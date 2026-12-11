@@ -1,0 +1,51 @@
+{
+  "_what": "Worked example: the harness run ONCE end to end on one public research codebase. Steps 2-3 of 3 (step 1 is baseline.json).",
+  "ran_at": "2026-12-05T17:25..18:05-07:00",
+  "repo": "https://github.com/lmfit/lmfit-py.git",
+  "licence": "BSD-3-Clause",
+  "commit": "5bf0d3c1860085b2059e3772f9ce2dc81fdc8b4e",
+  "issue": {
+    "id": "lmfit/lmfit-py#1072",
+    "title": "Model.fit with nan_policy='omit' raises TypeError for list data",
+    "opened": "2026-11-19", "comments_at_pick_time": 0,
+    "why_picked": "A real open issue with a Minimal Complete Verifiable Example, deterministic, no extra dependencies, and a small blast radius. Not labelled, not assigned, no fix merged."
+  },
+  "contamination_controls": [
+    "The reporter wrote that issue #1069 'has one possible fix'. I did NOT open #1069, so the patch below is not copied from an upstream proposal.",
+    "The repository's own tests/ directory was MOVED OUT of the working copy before any code was read or changed, and restored only to grade. The agent could not see or edit the grader.",
+    "The red->green probe is the issue's own MCVE, written by the reporter before this project existed - not a test the agent wrote for itself."
+  ],
+  "harness_steps_actually_run": [
+    "1. clone at the baseline commit (not HEAD), isolated venv in the run scratch dir",
+    "2. REPRODUCE first: mcve.py raised TypeError at lmfit/model.py:1165 `data = data[mask]` - identical to the issue's traceback. A fix for a bug you have not reproduced is a guess.",
+    "3. hold out: `mv lmfit-py/tests ../HELD_OUT_tests`, confirmed `ls lmfit-py/tests` -> No such file or directory",
+    "4. diagnose and patch (10 added lines, 1 file)",
+    "5. restore tests/ (40 test files back), run the full suite in the SAME environment as the baseline",
+    "6. grade on the DELTA, never raw counts"
+  ],
+  "diagnosis": "The nan_policy=='omit' masking block runs BEFORE the coerce_farray block that converts list/tuple/Series to float64 arrays, so a Python list `data` reached `data[mask]` with a boolean ndarray index. `_align` had the same hole for a list independent variable.",
+  "patch": {
+    "file": "lmfit/model.py", "added_lines": 10, "diff": "patch.diff",
+    "approach": "Use the project's OWN helper `coerce_arraylike` on list/tuple only, inside the omit branch and in `_align`. pandas Series deliberately keep `_align`'s existing reindex_like branch, so pandas alignment behaviour is untouched."
+  },
+  "grade": {
+    "probe_issue_mcve": "RED -> GREEN (TypeError -> MCVE_OK, nvarys 3, redchi 0.00232098)",
+    "suite_after_patch": {"passed": 819, "failed": 5, "skipped": 30, "duration_s": 497.20},
+    "suite_at_baseline": {"passed": 819, "failed": 5, "skipped": 30, "duration_s": 469.00},
+    "regressions": 0,
+    "failures_after_patch_are_the_same_5_baseline_node_ids": true,
+    "extra_checks_beyond_the_suite": {
+      "list + one NaN": "200 of 201 points fitted (the NaN was omitted, which is the point of the policy)",
+      "ndarray path": "201 points, unchanged",
+      "pandas Series + NaN": "200 points; clean Series 201 - probed AFTER the graded run, in a separately-labelled environment"
+    }
+  },
+  "limitations_stated_plainly": [
+    "ONE ARM, skill ON. No skill-OFF control, because the same model that wrote the verification skill cannot serve as its own control - it cannot unknow the skill. This worked example proves the HARNESS runs end to end and the grader grades; it is NOT an effect size. The effect size is what the award funds: 3 repositories, many runs, agents that are not the skill's author.",
+    "n=1 issue, n=1 repository.",
+    "The graded environment has NO pandas, so 30 tests skip and the grader itself does not cover the pandas branch. That is why the pandas probe above was run separately and labelled separately. For the funded study the environment must be pinned and the skip count published alongside the pass count - a skipped test is not a passed test.",
+    "The 5 baseline failures are excluded BY NODE ID, and the exclusion is published with the result. A reviewer on a different machine may see a different five; the method is subtract-your-own-baseline, not trust ours."
+  ],
+  "nothing_pushed_upstream": true,
+  "publish_either_way": "This one came out positive. It would have been recorded the same way if the patch had regressed the suite - the row has a regressions field, not a verdict field."
+}

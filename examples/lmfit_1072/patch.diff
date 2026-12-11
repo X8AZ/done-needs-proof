@@ -1,0 +1,28 @@
+diff --git a/lmfit/model.py b/lmfit/model.py
+index da74bab..59dcaf3 100644
+--- a/lmfit/model.py
++++ b/lmfit/model.py
+@@ -38,6 +38,10 @@ def _align(var, mask, data):
+     if isinstance(data, Series) and isinstance(var, Series):
+         return var.reindex_like(data).dropna()
+     elif mask is not None:
++        if isinstance(var, (list, tuple)):
++            # A boolean mask cannot index a list or tuple (GitHub issue #1072).
++            # Series keep the branch above, so pandas alignment is unchanged.
++            var = coerce_arraylike(var)
+         return var[mask]
+     return var
+ 
+@@ -1160,6 +1164,12 @@ class Model:
+ 
+         mask = None
+         if self.nan_policy == 'omit':
++            if coerce_farray and isinstance(data, (list, tuple)):
++                # The coercion further down would have made this safe, but it
++                # runs AFTER the mask, so a list `data` reached `data[mask]`
++                # and raised TypeError (GitHub issue #1072). Series are left
++                # alone here so `_align`'s pandas branch still applies.
++                data = coerce_arraylike(data)
+             mask = ~isnull(data)
+             if mask is not None:
+                 data = data[mask]

@@ -1,0 +1,38 @@
+{
+  "_what": "Worked example, step 1 of 3: the held-out grader's BASELINE on a pristine clone.",
+  "_keep_rule": "One row per repository per baseline run. Never store the clone, the bars or the coverage HTML (rule 11) - the clone is re-made with the commit below. Cap: 20 rows / 100 KB.",
+  "_why_this_row_exists": "A repository's own test suite is NOT automatically a clean grader. Measured here, upstream HEAD on a stock environment already has 5 failures. Grading an agent on raw pass counts would have charged it for all five. The grader must subtract this baseline.",
+  "repo": "https://github.com/lmfit/lmfit-py.git",
+  "why_this_repo": "Real research software (non-linear least-squares fitting, University of Chicago), OSI licence, its own pytest suite, no institutional permission needed.",
+  "licence": "BSD-3-Clause",
+  "commit": "5bf0d3c1860085b2059e3772f9ce2dc81fdc8b4e",
+  "commit_date": "2026-12-03T16:34:46-06:00",
+  "ran_at": "2026-12-05T17:20-07:00",
+  "command": "python -m pytest tests -q --no-header -p no:cacheprovider",
+  "duration_s": 469.0,
+  "passed": 819,
+  "failed": 5,
+  "skipped": 30,
+  "warnings": 170,
+  "baseline_failures": [
+    {"node": "tests/test_manypeaks_speed.py::test_manypeaks_speed",
+     "kind": "wall-clock assertion", "ours": false,
+     "note": "asserts a speed budget; fails on a shared/loaded machine. Not a defect in the code under test."},
+    {"node": "tests/test_model_saveload.py::test_load_saved_path_preserves_directory[False-long-False]",
+     "kind": "platform (Windows long path)", "ours": false},
+    {"node": "tests/test_model_saveload.py::test_load_saved_path_preserves_directory[False-long-True]",
+     "kind": "platform (Windows long path)", "ours": false},
+    {"node": "tests/test_model_saveload.py::test_load_saved_path_preserves_directory[True-long-False]",
+     "kind": "platform (Windows long path)", "ours": false},
+    {"node": "tests/test_model_saveload.py::test_load_saved_path_preserves_directory[True-long-True]",
+     "kind": "platform (Windows long path)", "ours": false}
+  ],
+  "environment": {
+    "python": "3.13.14", "numpy": "2.5.5", "scipy": "1.18.1",
+    "asteval": "1.0.10", "uncertainties": "3.2.3", "dill": "0.4.1",
+    "platform": "win32", "venv": "isolated, built in a scratch directory; the host system's own virtualenv was not touched"
+  },
+  "grading_rule_this_forces": "The measure is the DELTA against this row, never a raw count: (a) regressions = tests that pass here and fail after the agent's patch, (b) the issue's own test goes red->green. The 5 rows above are excluded by node id and the exclusion is published with the result.",
+  "status": "baseline DONE. Next: pick one real open issue, hide tests/ from the agent's copy, run skill OFF then ON, restore tests/ and grade on the delta.",
+  "nothing_pushed_upstream": true
+}

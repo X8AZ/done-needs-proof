@@ -1,0 +1,703 @@
+{
+ "_what": "Stripped export of one private task board's AI code-review log. Ticket ids and verdicts only.",
+ "_why": "The proposal's headline (50 of 83 hand-ins rejected) is re-countable from this file by anyone.",
+ "_privacy": "No task text, titles, comment bodies, file paths or human names. Ticket ids are the board's own numbers under a neutral 'T-' prefix. 'handed_in_by' is an AI role.",
+ "generated_at": "2026-12-03T18:10:54-07:00",
+ "definition": "false done = an AI handed a ticket in as done (moved to review) and the independent review stage returned changes_requested (FAIL). Rate = FAILs / review decisions.",
+ "headline_window": {
+  "from": "2026-11-24T07:00:00Z",
+  "to": "2026-11-28T07:00:00Z",
+  "local": "2026-11-24 to 2026-11-27 MST (four days)",
+  "decisions": 83,
+  "not_approved": 50,
+  "rate": 0.602,
+  "verdicts": {
+   "approved": 33,
+   "changes_requested": 50
+  }
+ },
+ "whole_board_for_comparison": {
+  "note": "Every decision the board has ever recorded, including outside the headline window. Published so a reviewer who counts all rows sees a different number and knows exactly why.",
+  "decisions": 96,
+  "not_approved": 59,
+  "verdicts": {
+   "approved": 37,
+   "changes_requested": 59
+  }
+ },
+ "how_to_recount": "python -c \"import json;d=json.load(open('examples/board_review_log.json'));w=[r for r in d['rows'] if r['in_window']];print(len(w), sum(1 for r in w if r['verdict']!='approved'))\"",
+ "rows": [
+  {
+   "ticket": "T-54",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T18:43:57.883Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-23",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T19:06:02.891Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-22",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T19:11:07.289Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-67",
+   "verdict": "changes_requested",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-24T19:30:34.430Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-23",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T19:40:21.916Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-68",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T19:41:53.270Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-68",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:00:50.753Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-71",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:02:17.736Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-73",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:06:52.026Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-121",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:08:12.428Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-152",
+   "verdict": "changes_requested",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-24T22:09:13.592Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-71",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:10:30.835Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-68",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:12:08.306Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-121",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:17:29.069Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-23",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:19:14.872Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-71",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:21:06.561Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-121",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:23:07.159Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-73",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:25:07.206Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-62",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:29:28.109Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-22",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-24T22:31:25.057Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-69",
+   "verdict": "approved",
+   "handed_in_by": "Inspector General (Codex)",
+   "at": "2026-11-25T00:11:59.373Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-156",
+   "verdict": "approved",
+   "handed_in_by": "Inspector General (Codex)",
+   "at": "2026-11-25T00:12:17.008Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-27",
+   "verdict": "approved",
+   "handed_in_by": "Inspector General (Codex)",
+   "at": "2026-11-25T00:12:52.766Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-50",
+   "verdict": "approved",
+   "handed_in_by": "Inspector General (Codex)",
+   "at": "2026-11-25T00:12:53.149Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-155",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T00:31:27.196Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-155",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T00:43:00.778Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-152",
+   "verdict": "changes_requested",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-25T02:43:45.825Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-160",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T02:46:19.559Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-187",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T02:54:53.343Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-53",
+   "verdict": "changes_requested",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-25T02:55:38.762Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-188",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T03:01:24.067Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-191",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T03:03:20.309Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-188",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T04:25:39.765Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-160",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T04:29:39.698Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-191",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T04:47:14.334Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-68",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T08:01:30.048Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-121",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T08:04:08.081Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-23",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T08:13:27.426Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-61",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T08:19:41.657Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-126",
+   "verdict": "approved",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-25T15:32:27.516Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-63",
+   "verdict": "changes_requested",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-25T16:19:55.248Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-186",
+   "verdict": "changes_requested",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-25T16:52:28.648Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-63",
+   "verdict": "approved",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-25T17:22:49.257Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-249",
+   "verdict": "changes_requested",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-25T20:12:46.150Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-244",
+   "verdict": "changes_requested",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-25T21:14:50.950Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-270",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T21:41:09.371Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-136",
+   "verdict": "approved",
+   "handed_in_by": "board (CJ)",
+   "at": "2026-11-25T21:42:09.328Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-270",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T22:21:02.623Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-244",
+   "verdict": "approved",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-25T22:32:49.671Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-270",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T22:34:43.453Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-48",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T22:53:30.499Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-48",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-25T23:02:07.762Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-125",
+   "verdict": "approved",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-25T23:02:10.800Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-67",
+   "verdict": "changes_requested",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-25T23:24:20.032Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-250",
+   "verdict": "changes_requested",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-25T23:33:41.816Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-196",
+   "verdict": "approved",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-26T00:06:27.688Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-221",
+   "verdict": "approved",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-26T00:06:28.224Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-138",
+   "verdict": "approved",
+   "handed_in_by": "board (CJ)",
+   "at": "2026-11-26T00:07:03.731Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-186",
+   "verdict": "changes_requested",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-26T01:02:15.888Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-293",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-26T01:26:47.721Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-293",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-26T01:36:05.340Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-293",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-26T01:43:30.321Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-260",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-26T02:06:57.022Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-260",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-26T02:16:02.108Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-317",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-26T15:31:14.560Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-317",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-26T15:47:19.205Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-317",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-26T16:09:58.696Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-325",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-26T16:47:50.186Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-67",
+   "verdict": "changes_requested",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-27T00:08:00.529Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-300",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-27T05:20:20.096Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-249",
+   "verdict": "approved",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-27T07:07:56.851Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-346",
+   "verdict": "approved",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-27T16:31:43.222Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-347",
+   "verdict": "approved",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-27T16:31:44.088Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-313",
+   "verdict": "approved",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-27T16:31:44.655Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-358",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-27T19:27:14.683Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-317",
+   "verdict": "changes_requested",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-27T20:02:02.460Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-317",
+   "verdict": "approved",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-27T20:18:20.313Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-321",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-27T20:22:50.554Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-250",
+   "verdict": "changes_requested",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-27T20:52:04.302Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-250",
+   "verdict": "approved",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-27T21:04:01.339Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-290",
+   "verdict": "approved",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-27T21:04:39.401Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-292",
+   "verdict": "approved",
+   "handed_in_by": "Operations (Hermes)",
+   "at": "2026-11-27T22:01:58.445Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-372",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-27T22:05:54.932Z",
+   "in_window": true
+  },
+  {
+   "ticket": "T-522",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-11-30T01:12:42.027Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-483",
+   "verdict": "approved",
+   "handed_in_by": "Builder (Cursor)",
+   "at": "2026-11-30T02:11:01.447Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-551",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-01T19:16:36.114Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-556",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-01T21:25:26.344Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-556",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-01T21:31:41.586Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-518",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-02T15:39:59.429Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-518",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-02T15:46:51.409Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-585",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-03T01:28:58.402Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-585",
+   "verdict": "approved",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-03T01:43:16.418Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-577",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-03T02:15:44.981Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-577",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-03T02:28:44.960Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-598",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-03T05:53:10.933Z",
+   "in_window": false
+  },
+  {
+   "ticket": "T-598",
+   "verdict": "changes_requested",
+   "handed_in_by": "Chief of Staff (Claude)",
+   "at": "2026-12-03T06:03:27.590Z",
+   "in_window": false
+  }
+ ]
+}

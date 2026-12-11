@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "id": "DNP-001",
+      "claim": "The checker's own test suite passes",
+      "cmd": "python -m pytest -q tests",
+      "expect_regex": "\\d+ passed",
+      "reject_regex": "\\d+ (failed|error)"
+    },
+    {
+      "id": "DNP-002",
+      "claim": "A claims file with a duplicate id is refused, not graded",
+      "cmd": "python -c \"import done_check as d; print(d.validate({'claims':[{'id':'a','cmd':'x','expect':'y'},{'id':'a','cmd':'x','expect':'y'}]}))\"",
+      "expect": "duplicate id"
+    },
+    {
+      "id": "DNP-003",
+      "claim": "The skill file tells agents that the author cannot be the only check",
+      "cmd": "python -c \"print(open('AGENTS_SKILL.md', encoding='utf-8').read())\"",
+      "expect_all": [
+        "re-run",
+        "different reviewer",
+        "UNVERIFIED"
+      ]
+    },
+    {
+      "id": "DNP-004",
+      "claim": "The README's headline (50 of 83 hand-ins rejected, 24-27 Nov 2026 MST) re-counts from the published review log, so a reader never has to take the number on trust",
+      "cmd": "python -c \"import json;d=json.load(open('examples/board_review_log.json'));w=[r for r in d['rows'] if r['in_window']];print(len(w), sum(1 for r in w if r['verdict']!='approved'))\"",
+      "expect": "83 50"
+    },
+    {
+      "id": "DNP-005",
+      "claim": "The ticket-level figure (27 of 47 tickets not approved at least once, 24-27 Nov 2026 MST) re-counts from the published review log",
+      "cmd": "python -c \"import json;d=json.load(open('examples/board_review_log.json'));w=[r for r in d['rows'] if r['in_window']];t={};[t.setdefault(r['ticket'],[]).append(r['verdict']) for r in w];print(len(t), sum(1 for v in t.values() if any(x!='approved' for x in v)))\"",
+      "expect": "47 27"
+    }
+  ]
+}
