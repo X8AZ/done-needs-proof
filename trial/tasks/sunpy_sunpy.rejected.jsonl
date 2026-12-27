@@ -1,0 +1,1 @@
+{"at": "2026-12-27T23:36:47Z", "detail": "all changed tests already pass on the parent; flaky 0, pass_to_pass 12", "fix_date": "2026-05-20T16:56:39+01:00", "fix_sha": "1c2343d7625b8adac883f269898922ace1511f0a", "reason": "no_fail_to_pass", "repo": "sunpy/sunpy", "seconds": 62.3, "task_id": "sunpy__sunpy-1c2343d762"}
