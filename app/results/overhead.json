@@ -1,0 +1,36 @@
+{
+ "measured_at": "2026-12-27T23:04:58+00:00",
+ "conclusions": [
+  "success",
+  "success",
+  "success",
+  "success",
+  "success",
+  "success",
+  "success",
+  "success",
+  "success",
+  "success"
+ ],
+ "seconds_per_run": [
+  1.6,
+  1.7,
+  1.7,
+  1.8,
+  1.8,
+  1.9,
+  1.9,
+  1.9,
+  1.9,
+  2.0
+ ],
+ "median": 1.85,
+ "worst": 2.0,
+ "load_average": [
+  26.2294921875,
+  30.08642578125,
+  29.00830078125
+ ],
+ "cpus": 4,
+ "note": "shared machine, busy with other jobs"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "done-check",
+  "url": "https://github.com/X8AZ/done-needs-proof",
+  "description": "Re-runs a pull request's claims of done on a clean machine its author cannot touch.",
+  "public": false,
+  "hook_attributes": {"url": "https://YOUR-HOST/webhook", "active": true},
+  "default_permissions": {"contents": "read", "pull_requests": "read", "checks": "write"},
+  "default_events": ["pull_request", "pull_request_review"]
+}

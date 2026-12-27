@@ -1,0 +1,20 @@
+# systemd unit for the app itself. NOT RUN HERE.
+[Unit]
+Description=done-check GitHub App
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=done-check
+SupplementaryGroups=docker
+WorkingDirectory=/opt/done-needs-proof
+EnvironmentFile=/etc/done-check/settings.env
+ExecStart=/usr/bin/python3 -m app serve
+Restart=always
+StateDirectory=done-check
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
