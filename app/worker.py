@@ -87,7 +87,7 @@ def check(settings, github: GitHub, pull: dict, runner, client, work: Path) -> O
     approvers = github.approvers(pull)
     refused = rules.refused(new_files)
     weakened = rules.needs_approval(old_files, new_files, rules.claims_in(raw_old), rules.claims_in(raw_new),
-                                    lambda path: co.read(new_files, path))
+                                    lambda path: co.read(new_files, path, skip_large=True))
     lines += [f"REFUSED: {p}." for p in refused]
     lines += [f"{'Approved' if approvers else 'NEEDS APPROVAL'}: {p}." for p in weakened]
     lines.append(f"Approved this exact commit, with write access, not the author: {', '.join(approvers) or 'nobody'}.")

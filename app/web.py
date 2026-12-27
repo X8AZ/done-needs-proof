@@ -6,6 +6,8 @@ import hashlib
 import hmac
 import json
 import logging
+import re
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 MAX_BODY = 5 << 20
@@ -56,9 +58,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/webhook":
             return self.reply(404, "nothing here")
         length = self.headers.get("Content-Length", "")
-        if not length.isdigit() or int(length) > MAX_BODY:
+        if not re.fullmatch("[0-9]{1,9}", length) or int(length) > MAX_BODY:
             return self.reply(413, "too large, or no length given")
-        body = self.rfile.read(int(length))
+        body, end = b"", time.monotonic() + self.timeout
+        while len(body) < int(length):              # not one read(): a byte every ten seconds would hold us for ever
+            part = self.rfile.read1(int(length) - len(body))
+            if not part or time.monotonic() > end:
+                return self.reply(408, "too slow")
+            body += part
         if not signed(self.server.secret, body, self.headers.get("X-Hub-Signature-256")):
             log.warning("refused a delivery with a bad signature")
             return self.reply(401, "bad signature")
@@ -67,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(400, "no delivery number")
         try:
             jobs = jobs_from(event, json.loads(body), self.server.store.pulls_with)
-        except (ValueError, KeyError, TypeError, AttributeError):
+        except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
             return self.reply(400, "not a payload we understand")
         if not self.server.store.accept(delivery, body, jobs):
             return self.reply(200, "seen before, ignored")
@@ -78,9 +85,13 @@ class Handler(BaseHTTPRequestHandler):
         log.info("%s %s", self.address_string(), form % args)
 
 
-def server(listen: str, secret: str, store, wake) -> ThreadingHTTPServer:
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    request_queue_size = 512        # Python's own 5 drops part of a burst, and GitHub does not send again
+
+
+def server(listen: str, secret: str, store, wake) -> Server:
     host, port = listen.rsplit(":", 1)
-    s = ThreadingHTTPServer((host, int(port)), Handler)
-    s.daemon_threads = True
+    s = Server((host, int(port)), Handler)
     s.secret, s.store, s.wake = secret, store, wake
     return s

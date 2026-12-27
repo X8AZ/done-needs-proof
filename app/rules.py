@@ -92,7 +92,17 @@ def needs_approval(old_files: dict, new_files: dict, old_claims: dict, new_claim
             source = echo_source(claim, changed, read)
             if source:
                 problems.append(f"claim {name} only repeats its answer: the expected text is already written in {source}")
+            elif data := broken_data(claim, changed):
+                problems.append(f"claim {name} is shown to depend on {data} and on nothing else; that is a data file this change "
+                                "brings, so nothing shows that its numbers were computed rather than typed in")
     return problems
+
+
+def broken_data(claim: dict, changed: set) -> str:
+    """The control is what a claim is seen to depend on. '' unless that is a data file this pull request adds or edits."""
+    control = claim.get("control")
+    path = control.get("file") if isinstance(control, dict) else None
+    return path if isinstance(path, str) and path in changed and path.lower().endswith(DATA) else ""
 
 
 def echo_source(claim: dict, changed: set, read) -> str:
@@ -119,7 +129,7 @@ def echo_source(claim: dict, changed: set, read) -> str:
     for path in sorted(changed):
         if path in mentioned and not path.lower().endswith(CODE):
             raw = read(path)
-            if raw is None or len(raw) > 5_000_000:
+            if raw is None:
                 continue
             text = raw.decode("utf-8", "replace")
             lines = {ln.strip() for ln in text.splitlines()}

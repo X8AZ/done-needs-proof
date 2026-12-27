@@ -11,6 +11,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -19,6 +20,7 @@ from pathlib import Path
 NAME = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 PERMISSIONS = {"contents": "read", "pull_requests": "read", "checks": "write"}      # as in manifest.json
 MAX_FILES, MAX_BYTES = 100_000, 1 << 30        # a pull request that unpacks to more than this is not run
+MAX_LISTING, MAX_READ = 64 << 20, 5 << 20      # bytes taken into our own memory: a list of files, one file
 
 
 class GitHubError(Exception):
@@ -157,18 +159,29 @@ class Checkout:
                 env[f"GIT_CONFIG_KEY_{n}"], env[f"GIT_CONFIG_VALUE_{n}"] = k, v
         return env
 
-    def git(self, *args, stdin: bytes | None = None, ok=(0,), network=False, **env) -> bytes:
-        try:
-            p = subprocess.run(["prlimit", f"--as={4 << 30}", f"--fsize={2 << 30}", "git", "--git-dir", str(self.dir),
-                                *args], input=stdin, capture_output=True,
-                               env={**self.env(network), **env}, timeout=600)
-        except subprocess.TimeoutExpired:
-            raise CannotCheck(f"git {args[0]} took longer than ten minutes") from None
-        if p.returncode not in ok:
-            problem = f"git {args[0]} failed: {p.stderr[-500:].decode('utf-8', 'replace')}"
-            raise GitHubError(problem)
-        self.returncode = p.returncode
-        return p.stdout
+    def git(self, *args, stdin: bytes = b"", ok=(0,), network=False, most=MAX_LISTING, cut=False, **env) -> bytes:
+        """What git prints, never more than `most` bytes of it: a few small objects can describe a billion files, and
+        this runs in the app's own process. More than that is an error, or with cut=True, cut off."""
+        with tempfile.TemporaryFile(dir=self.dir) as given, tempfile.TemporaryFile(dir=self.dir) as errors:
+            given.write(stdin)
+            given.seek(0)
+            p = subprocess.Popen(["timeout", "-s", "KILL", "600", "prlimit", f"--as={4 << 30}", f"--fsize={2 << 30}", "git",
+                                  "--git-dir", str(self.dir), *args], stdin=given, stdout=subprocess.PIPE, stderr=errors,
+                                 env={**self.env(network), **env})
+            with p.stdout:
+                out = p.stdout.read(most + 1)
+            code = p.wait()                         # closing the pipe ends a git that has more to say
+            errors.seek(0)
+            problem = errors.read()[-500:].decode("utf-8", "replace")
+        if len(out) > most:
+            if not cut:
+                raise CannotCheck(f"git {args[0]} gave more than {most >> 20} MB; this is too large to check")
+        elif code in (137, -9):
+            raise CannotCheck(f"git {args[0]} took longer than ten minutes")
+        elif code not in ok:
+            raise GitHubError(f"git {args[0]} failed: {problem}")
+        self.returncode = code
+        return out[:most]
 
     def fetch(self, base_ref: str, number: int) -> tuple[str, str]:
         """(tip of the base branch now, head of the pull request now)."""
@@ -193,10 +206,16 @@ class Checkout:
         return {path.decode("utf-8", "surrogateescape"): (meta.split()[0].decode(), meta.split()[2].decode())
                 for meta, path in rows}
 
-    def read(self, files: dict, path: str) -> bytes | None:
+    def read(self, files: dict, path: str, skip_large=False) -> bytes | None:
         """A regular file's content straight from git, never through the file system (so never through a link)."""
         mode, oid = files.get(path, ("", ""))
-        return self.git("cat-file", "blob", oid, network=True) if mode in ("100644", "100755") else None
+        if mode not in ("100644", "100755"):
+            return None
+        if int(self.git("cat-file", "-s", oid, network=True)) > MAX_READ:
+            if skip_large:
+                return None
+            raise CannotCheck(f"{path} is larger than {MAX_READ >> 20} MB; this is too large to check")
+        return self.git("cat-file", "blob", oid, most=MAX_READ)
 
     def export(self, tree: str, files: dict, folder: Path) -> None:
         """Write the tree's files to `folder`. Submodules are left empty; hooks and filters do not exist here."""
@@ -215,4 +234,6 @@ class Checkout:
                  GIT_INDEX_FILE=str(self.dir / f"index-{folder.name}"))
 
     def diff(self, base: str, tree: str, *options) -> bytes:
-        return self.git("diff", "--no-ext-diff", "--no-textconv", "--no-renames", *options, base, tree, network=True)
+        """At most MAX_READ of it; the review sends less and says when it was cut."""
+        return self.git("diff", "--no-ext-diff", "--no-textconv", "--no-renames", *options, base, tree, network=True,
+                        most=MAX_READ, cut=True)

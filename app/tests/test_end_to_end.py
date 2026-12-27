@@ -3,12 +3,15 @@ the real box; only GitHub and the second vendor are stand-ins."""
 
 import json
 import os
+import re
 import signal
+import subprocess
 import time
 from pathlib import Path
 
 import pytest
 
+from app.tests.fake_github import git
 from app.tests.site import KEY, ROOT, SECRET, Site
 
 pytestmark = pytest.mark.skipif(os.geteuid() != 0, reason="the local back end needs root to set limits")
@@ -263,6 +266,38 @@ def test_tokens_are_for_one_repository_and_the_manifests_permissions(site):
     manifest = json.loads((ROOT / "app/manifest.json").read_text())["default_permissions"]
     assert site.github.tokens and all(len(t["repos"]) == 1 for t in site.github.tokens.values())
     assert all(set(t["permissions"].items()) <= set(manifest.items()) for t in site.github.tokens.values())
+
+
+def test_a_huge_file_or_a_billion_file_tree_cannot_eat_the_apps_memory(site):
+    def peak():
+        return int(re.search(r"VmHWM:\s+(\d+)", Path(f"/proc/{site.p.pid}/status").read_text())[1]) >> 10
+    before = peak()
+    c = site.try_pull(BASE, {"claims.json": "[" + "[]," * 4_000_000 + "[]]"})
+    assert c["conclusion"] == "cancelled" and "claims.json is larger than" in said(c)
+
+    g, repo = site.github, "owner/bomb"
+    n = g.pull(repo, BASE, {"n.txt": "n\n"})
+    bare = ["git", "--git-dir", str(g.folder / "repos" / f"{repo}.git")]
+
+    def tree(lines):
+        return subprocess.run([*bare, "mktree"], input="\n".join(lines) + "\n", capture_output=True, text=True, check=True).stdout.strip()
+    top = subprocess.run([*bare, "ls-tree", "main"], capture_output=True, text=True, check=True).stdout.splitlines()
+    level = tree(top)
+    for _ in range(9):
+        level = tree(f"040000 tree {level}\td{i}" for i in range(10))
+    sha = git(bare[2], "commit-tree", tree([*top, f"040000 tree {level}\tbomb"]), "-p", "main", "-m", "bomb")
+    git(bare[2], "update-ref", f"refs/pull/{n}/head", sha)
+    g.pulls[repo, n]["head"] = {"sha": sha}
+    site.deliver("pull_request", g.payload(repo, n))
+    c = site.result(repo, sha)
+    assert c["conclusion"] == "cancelled" and "too large to check" in said(c)
+    assert peak() - before < 200
+
+
+def test_a_large_data_file_named_by_a_claim_is_no_obstacle(site):
+    new = {**SHOW, "id": "R-3", "cmd": "python show.py big.csv"}
+    c = site.try_pull(BASE, {"big.csv": "1,2,3\n" * 1_000_000, "claims.json": claims(CLAIM, SHOW, new)})
+    assert c["conclusion"] == "success", said(c)
 
 
 def test_half_characters_do_not_stop_the_report(site):
