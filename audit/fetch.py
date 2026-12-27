@@ -565,14 +565,17 @@ def main():
         for b in bad:
             fh.write("%s\t%d\t%s\n" % b)
     done = load_done(os.path.join(args.out, "repos.jsonl"))
-    work = [e for k, e in todo.items()
-            if k not in done or (done[k].get("status") == "error" and not args.no_retry_errors)]
+    wanted = list(todo.items())
     if args.only_groups:
         og = set(args.only_groups.split(","))
-        work = [e for e in work if og & set(e["groups"])]
+        wanted = [(k, e) for k, e in wanted if og & set(e["groups"])]
+    work = [e for k, e in wanted
+            if k not in done or (done[k].get("status") == "error" and not args.no_retry_errors)]
+    n_done = len(wanted) - len(work)
     if args.limit:
         work = work[:args.limit]
-    print(f"listed {len(todo)} repositories ({len(bad)} unusable rows); already done {len(todo) - len(work)}; to do {len(work)}", flush=True)
+    print(f"listed {len(todo)} repositories ({len(bad)} unusable rows); selected {len(wanted)}; "
+          f"already done {n_done}; to do now {len(work)}", flush=True)
     net, store = Net(os.path.join(args.out, "requests.tsv")), Store(args.out)
     out = open(os.path.join(args.out, "repos.jsonl"), "a", buffering=1)
     wlock, t0, counts = threading.Lock(), time.time(), collections.Counter()

@@ -204,8 +204,9 @@ baseline label (`kw`) that is published next to the model's so the two can be co
 ## Stage 2: a model reads the file against the definitions
 
 For B, C, D, E and F, keywords are not enough (the trial's hand checks: 9 of 16 to 16 of 22 keyword hits correct).
-Stage 2 sends each distinct text once to a model with the definitions above and asks, per rule, for yes or no
-plus a quote.
+Stage 2 sends each distinct text once to a model with the definitions above and asks, per rule, for the
+closest passage quoted word for word, one sentence saying whether that passage meets the definition, and
+then yes or no.
 
 - Command: `claude -p --model claude-haiku-5-5 --output-format json --system-prompt <SYSTEM> --tools ""
   --strict-mcp-config --no-session-persistence --disable-slash-commands --setting-sources ""`, file text on
@@ -221,5 +222,18 @@ plus a quote.
 - The file is untrusted text: the prompt says to treat it as data, the model has no tools, and nothing it
   returns is used except yes/no and a quote that must appear in the file.
 
+- Texts shorter than 40 characters are not sent (they cannot hold a rule) and skill files are sent only with
+  `--model-skills`.
+
 Final labels: A and A_CMD from stage 1; B to F from stage 2 where it has been run, otherwise from stage 1
 (the results file says which).
+
+### What changed after the first test, and what it measured
+
+The definitions above were written before the 40-file validation sample was read and have not been changed.
+The output section of the prompt has: the first version asked only for a quote and an answer
+(`validation/prompt_v1_output_section.txt`), and both models answered no on a file that says "A human must
+review, understand and test every change" while answering yes when asked to explain. The current version asks
+for the one-sentence reason before the answer. Agreement with the hand labels under both versions, the cost
+per 1,000 files, and a check of the model's yes answers outside the sample are in [README.md](README.md).
+Changing anything between the definition markers changes the prompt hash, so every text is asked again.

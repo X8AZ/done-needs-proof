@@ -17,12 +17,14 @@ defined in [RULES.md](RULES.md). This folder holds the tools; fetched files and 
 ## Run it
 
 ```
-python3 audit/fetch.py --out DATA --workers 16 LISTS/a.jsonl LISTS/b.jsonl ...
+python3 audit/fetch.py --out DATA --workers 16 [--only-groups research,general] LISTS/a.jsonl LISTS/b.jsonl ...
 python3 audit/classify.py --data DATA --lists LISTS/a.jsonl LISTS/b.jsonl ... --model claude-haiku-5-5 --workers 8
 python3 audit/report.py --data DATA --out DATA/report.md --json DATA/report.json --examples DATA/strong_examples.tsv
 ```
 
-All three can be stopped and started again: `fetch.py` skips repositories it has a final record for,
+Pass every list file to both commands (a repository listed twice keeps all its groups; `classify.py --lists`
+reads the groups again and leaves out repositories that are no longer listed). `--only-groups` fetches a part
+first without losing that. All three can be stopped and started again: `fetch.py` skips repositories it has a final record for,
 `classify.py` skips texts already answered by the same model with the same prompt. Python 3.9+ standard
 library, `git`, and for stage 2 the `claude` command line tool.
 
@@ -77,11 +79,17 @@ related but are not collected (49 `AI_POLICY.md`, 20 `llms.txt` in the trial) ar
 
 Numbers here are re-countable from files named in the job's hand-over note; the validation ones from `validation/`.
 
-- **Fetch rate.** 2,400 repositories drawn at random from the registry lists, 16 workers: 126 seconds,
-  19.1 repositories a second, 55 requests a second counting clones; one HTTP 429 (from the git endpoint), after
-  which the run paused and went on; no errors. 268 did not exist, 3 were empty, 541 had files.
-  The 892 well-known repositories, which are much larger, took 405 seconds at 8 workers on a machine under
-  heavy load from other jobs (2.2 a second).
+- **Fetch rate.** Sustained run: 10,000 repositories drawn at random from the research and general lists,
+  16 workers, on a machine whose four processors were shared with other heavy jobs (load average 25 to 31):
+  1,458 seconds, 6.9 repositories a second, 15.8 requests a second counting clones (13,485 HTTP requests and
+  9,506 clones), no HTTP 429 or 5xx, no failed repository. 489 did not exist, 5 were empty, 1,037 had files
+  (1,986 distinct non-skill texts). Short run on a quieter machine (load about 9): 2,400 repositories drawn
+  from all six lists in 126 seconds, 19.1 a second, one HTTP 429 from the git endpoint, after which the run
+  paused and went on. So 60,000 repositories take between 53 minutes and 2.4 hours here; the clones are
+  limited by the processor, not by GitHub, at these rates. The 892 well-known repositories, which are much
+  larger, ran at 2.2 a second with 8 workers.
+- **Model-stage speed.** 76 to 82 files a minute with 8 workers, which is the slowest part of a full run:
+  about 5 hours for every 25,000 distinct texts.
 - **Agreement with 40 hand-labelled files** (20 root-level files and 20 nested or rule files, drawn with a
   fixed seed; labelled by reading each file in full before any classifier output existed).
   `python3 audit/agreement.py audit/validation/sample.json audit/validation/hand_labels.json audit/validation/labels_<name>.jsonl`

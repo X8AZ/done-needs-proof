@@ -404,6 +404,15 @@ def model_labels(model, sysprompt, prompt_sha, text, sha, cache_dir):
 
 
 # ---------------------------------------------------------------- driver
+def _stage1(job):
+    """Keyword labels for one stored file; a top-level function so that worker processes can run it."""
+    sha, path = job
+    with open(path, "rb") as fh:
+        text = normalise(fh.read())
+    kw, kq = keyword_labels(text)
+    return sha, len(text), is_pointer(text), kw, kq
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--data")
@@ -414,6 +423,7 @@ def main():
     ap.add_argument("--model-skills", action="store_true", help="also send skills/commands files to stage 2")
     ap.add_argument("--lists", nargs="*", default=None, help="the list files given to fetch.py; if given, each repository's "
                     "groups and sources are taken from them again (lists may have changed since the fetch)")
+    ap.add_argument("--stage1-procs", type=int, default=3, help="processes for the keyword stage")
     ap.add_argument("--print-prompt", action="store_true")
     args = ap.parse_args()
     sysprompt = system_prompt()
@@ -440,6 +450,9 @@ def main():
         for key, r in last.items():
             if key in listed:
                 r["groups"], r["sources"] = listed[key]["groups"], listed[key]["sources"]
+        repos = [r for key, r in last.items() if key in listed]
+        print(f"--lists: {len(listed)} repositories listed, {len(repos)} of them fetched, "
+              f"{len(last) - len(repos)} fetched but no longer listed (left out)", flush=True)
 
     # distinct texts
     texts = {}                                   # text_sha -> {blob, kinds, n_files, repos, example}
@@ -456,12 +469,19 @@ def main():
             return normalise(fh.read())
 
     labels = {}
-    for sha in texts:
-        text = read(sha)
-        kw, kq = keyword_labels(text)
-        labels[sha] = {"text_sha": sha, "chars": len(text), "pointer": is_pointer(text), "kinds": sorted(texts[sha]["kinds"]),
+    jobs = [(sha, os.path.join(D, "blobs", t["blob"][:2], t["blob"])) for sha, t in texts.items()]
+    if args.stage1_procs > 1 and len(jobs) > 200:
+        import multiprocessing
+        with multiprocessing.Pool(args.stage1_procs) as pool:
+            stage1 = pool.imap_unordered(_stage1, jobs, chunksize=50)
+            stage1 = list(stage1)
+    else:
+        stage1 = [_stage1(j) for j in jobs]
+    for sha, chars, pointer, kw, kq in stage1:
+        labels[sha] = {"text_sha": sha, "chars": chars, "pointer": pointer, "kinds": sorted(texts[sha]["kinds"]),
                        "n_files": texts[sha]["n_files"], "n_repos": len(texts[sha]["repos"]), "example": texts[sha]["example"],
                        "kw": kw, "kw_q": kq, "model": None}
+    labels = {sha: labels[sha] for sha in texts}             # keep the order of first appearance
     print(f"{len(repos)} repositories, {len(texts)} distinct texts; stage 1 done", flush=True)
 
     cache_dir = os.path.join(D, "model_cache")
