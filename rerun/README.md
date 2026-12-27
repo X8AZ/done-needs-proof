@@ -55,6 +55,7 @@ versions. Authors' own marks are honoured: doctest options, and pytest-doctestpl
 2. If the examples import one of a short allowlist of common scientific modules that the package does not
    depend on (numpy, pandas, matplotlib, ... see `EXTRAS` in `rig.py`), it is added and recorded as added.
    So is a module that turns out to be missing and that the release itself declares as an optional dependency.
+   The examples then run again with it, unless the runs so far took more than half the package's time limit.
 3. The examples run with `unshare --net --pid --mount`: no network, a throwaway uid (61000 + worker slot),
    a private mount table in which `/tmp`, `/home`, `/dev/shm` are empty and only the package's own work folder
    is visible (read-only environment, a 512 MB writable home), a cgroup memory limit (4 GB) and process

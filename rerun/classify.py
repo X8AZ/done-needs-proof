@@ -473,7 +473,7 @@ def classify(ex: dict, rec: dict | None, ctx: dict) -> dict:
         if v["status"] in ("exact", "tolerance") or v.get("kind") == "cosmetic":
             return v
         rv = ctx["roots"][root]
-        base = {"exception": v["exception"]} if "exception" in v else {}
+        base = {"exception": v["exception"]} if "exception" in v else {"was_rule": v["rule"]}
         if rv.get("status") == "not_run":   # the statement it depends on could not be run: same reason
             return {"status": "not_run", "rule": rv["rule"], "root": root, "cascade": True, **base}
         return {"status": "errors" if "exception" in v else "differs", "kind": rv.get("kind") or "unclassified",

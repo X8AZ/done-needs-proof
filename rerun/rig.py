@@ -818,6 +818,9 @@ def do_package(pkg: dict, slot: int, args) -> dict:
             need = sorted({d for d in (module_dist(m, declared) for m in missing) if d} - set(found))
             if not need or not inst["ok"] or STOP.is_set():
                 break
+            if sinfo.get("run_secs", 0) + sinfo.get("earlier_runs_secs", 0) > LIMITS["run_secs"] / 2:
+                summary["modules_not_added_for_lack_of_time"] = need      # bounds one package to about three full runs
+                break
             found = sorted({*found, *need})
             inst2 = install(pkg, sources, work, out, more_extras=tuple(found))
             if inst2.get("reason") == "index_rate_limited":
