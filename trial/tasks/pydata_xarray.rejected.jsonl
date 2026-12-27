@@ -1,0 +1,1 @@
+{"at": "2026-12-27T19:26:05Z", "detail": "all changed tests already pass on the parent; flaky 0, pass_to_pass 1049", "fix_date": "2026-06-03T18:22:49+02:00", "fix_sha": "c3a398e856f7fcff1c18bc72bfd1ab9c64d5a2e7", "reason": "no_fail_to_pass", "repo": "pydata/xarray", "seconds": 384.2, "task_id": "pydata__xarray-c3a398e856"}
