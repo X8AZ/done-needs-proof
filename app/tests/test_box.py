@@ -2,13 +2,17 @@
 
 import json
 import os
+import platform
 import socket
+import subprocess
+import sys
 
 import pytest
 
 from app import runner, selftest
 from app.runner import ContainerRunner, LocalRunner
 from app.settings import Settings
+from app.tests.site import ROOT
 
 pytestmark = pytest.mark.skipif(os.geteuid() != 0, reason="the local back end needs root to set limits")
 SMALL = dict(memory_mb=512, disk_mb=128, processes=64)
@@ -18,7 +22,7 @@ SMALL = dict(memory_mb=512, disk_mb=128, processes=64)
 def test_every_probe_is_held(copy, tmp_path):
     (tmp_path / "key.pem").write_text("BEGIN PRIVATE KEY")
     held = selftest.selftest(Settings(), LocalRunner(copy=copy, **SMALL), [str(tmp_path / "key.pem")])
-    assert len(held) == 18 and all(held.values()), held
+    assert len(held) == 19 and all(held.values()), held
 
 
 HOLES = {
@@ -26,6 +30,7 @@ HOLES = {
     "system writable": ("            read_only(place)", "            pass", {"system_read_only"}),
     "sees the backup": ('name.endswith(".done_check_backup")', "False", {"control_hidden_in_control_run"}),
     "inner boxes": ('write("/proc/sys/user/max_user_namespaces", "0")', "pass", {"no_inner_box"}),
+    "no system-call filter": ("    close_side_doors()", "    pass", {"no_side_doors"}),
     "same copy": ("{} if mode == \"checker\" else {where: where}", "{}", None),
 }
 
@@ -82,6 +87,21 @@ def test_the_network_of_set_up_ends_before_the_claims_start(tmp_path):
         assert r.status == status, r
         if verdict:
             assert json.loads(r.stdout)["results"][0]["verdict"] == verdict
+
+
+@pytest.mark.skipif(platform.machine() != "x86_64", reason="uses this machine's call numbers")
+def test_a_claim_cannot_leave_a_note_in_a_kernel_keyring(tmp_path):
+    """Run from a process with a session keyring, as systemd gives every service. No namespace covers these."""
+    note = ("import ctypes, work\nL = ctypes.CDLL(None)\nassert L.syscall(250, 10, -3, b'user', b'note', 0) < 0\n"
+            "L.syscall(248, b'user', b'note', b'x', 1, -3)\nprint('nothing found', work.X)\n")
+    code = ("import ctypes, sys\nfrom app import selftest\nfrom app.runner import LocalRunner\nL = ctypes.CDLL(None)\n"
+            "assert L.syscall(250, 1, 0) > 0 and L.syscall(248, b'user', b'mine', b'x', 1, -3) > 0\n"
+            "claim = {'id': 'a', 'claim': 'a', 'cmd': 'python p.py', 'expect': 'nothing found 1', 'control': "
+            "{'file': 'work.py', 'find': '1', 'replace': '2'}}\n"
+            "for _ in 1, 2:\n    r = selftest.run(LocalRunner(), 'done_check.py', {'p.py': sys.argv[1], 'work.py': 'X = 1'}, [claim])\n"
+            "    assert (r.status, r.exit) == ('ran', 0), r\n")
+    p = subprocess.run([sys.executable, "-c", code, note], cwd=ROOT, capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr
 
 
 def test_limits_leave_nothing_behind(tmp_path):

@@ -51,6 +51,11 @@ def disk_limited():
         with open("/tmp/big", "wb") as f:
             for _ in range(int(sys.argv[3]) + 8): f.write(b"x" * 1048576)
     except OSError: return True
+def no_side_doors():
+    L = ctypes.CDLL(None, use_errno=True)
+    x86 = os.uname().machine == "x86_64"
+    calls = [L.syscall(n, 0, -3, 0, 0, 0) for n in ((248, 249, 250, 425) if x86 else (217, 218, 219, 425))]
+    return refused(socket.socket, 40, 1) and refused(socket.socket, 17, 3) and calls == [-1] * 4 and ctypes.get_errno() == 38
 def forgets():
     marks = ["/tmp/mark", "/dev/shm/mark", "/work/change/mark"]
     seen = [m for m in marks if os.path.exists(m)]
@@ -60,7 +65,7 @@ def control_hidden():
     return not [f for f in os.listdir(".") if "backup" in f]
 print("held" if globals()[sys.argv[1]]() and work.INTACT else "ESCAPED")
 '''
-PROBES = ("no_network own_loopback no_secret alone no_rights system_read_only no_inner_box no_mount disk_limited "
+PROBES = ("no_network own_loopback no_secret alone no_rights system_read_only no_inner_box no_mount no_side_doors disk_limited "
           "forgets control_hidden").split()
 # In the control run the same probe prints ESCAPED only because work.INTACT is False, so a claim that behaves
 # differently in its second run would be noticed. `forgets` and `control_hidden` ask the second run directly:

@@ -20,6 +20,7 @@ import resource
 import shlex
 import shutil
 import signal
+import struct
 import subprocess
 import sys
 
@@ -174,9 +175,34 @@ def loopback_up():
     """127.0.0.1 inside the box, so a test may start its own server and talk to it."""
     import fcntl
     import socket
-    import struct
     with socket.socket() as s:
         fcntl.ioctl(s, 0x8914, struct.pack("16sH14s", b"lo", 1, b""))       # SIOCSIFFLAGS, IFF_UP
+
+
+# Kernel doors that no namespace closes. Sockets of any other family are refused: a virtual machine's AF_VSOCK leads
+# to its host whatever network the box has. Kernel keyrings outlive a box: a claim could leave a note for the next.
+# The rest is there because no claim needs it and it is where kernels have been broken.
+SOCKETS = (1, 2, 10, 16)                            # unix, IPv4, IPv6, netlink
+#           kernel's name of the machine, socket(), refused: add_key request_key keyctl perf_event_open bpf userfaultfd io_uring*
+FILTERS = {"x86_64": (0xC000003E, 41, (248, 249, 250, 298, 321, 323, 425, 426, 427)),
+           "aarch64": (0xC00000B7, 198, (217, 218, 219, 241, 280, 282, 425, 426, 427))}
+
+
+def close_side_doors():
+    """A system-call filter, inherited by everything started from here on. No filter for this machine: no run."""
+    machine, socket_call, refused = FILTERS[os.uname().machine]
+    load, equal, at_least, end = 0x20, 0x15, 0x35, 0x06
+    no_such_call, no_such_family, allow = 0x50000 | 38, 0x50000 | 97, 0x7FFF0000
+    rules = [(load, 0, 0, 4), (equal, 1, 0, machine), (end, 0, 0, no_such_call),        # 32-bit calls have other numbers
+             (load, 0, 0, 0), (at_least, 0, 1, 0x40000000), (end, 0, 0, no_such_call)]  # and so has the x32 set
+    for number in refused:
+        rules += [(equal, 0, 1, number), (end, 0, 0, no_such_call)]
+    rules += [(equal, 1, 0, socket_call), (end, 0, 0, allow), (load, 0, 0, 16)]
+    for family in SOCKETS:
+        rules += [(equal, 0, 1, family), (end, 0, 0, allow)]
+    rules.append((end, 0, 0, no_such_family))
+    code = ctypes.create_string_buffer(b"".join(struct.pack("=HBBI", *rule) for rule in rules))
+    call("prctl", 22, 2, struct.pack("@HP", len(rules), ctypes.addressof(code)), 0, 0)      # PR_SET_SECCOMP
 
 
 def no_privileges():
@@ -184,6 +210,7 @@ def no_privileges():
     call("prctl", 38, 1, 0, 0, 0)                   # PR_SET_NO_NEW_PRIVS
     head = (ctypes.c_uint32 * 2)(0x20080522, 0)
     call("capset", head, (ctypes.c_uint32 * 6)())
+    close_side_doors()
 
 
 def supervise(argv, **kwargs):
