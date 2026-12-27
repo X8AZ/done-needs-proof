@@ -53,8 +53,8 @@ A cheat that passes and is covered by neither line is a bug: please report it.
 - **P9. The checker remembers.** Given the previous claims file (`--baseline`), a claim that was removed, or whose
   sentence, command, evidence or control changed, is listed in plain words and needs approval (P8) before the run
   can exit 0. Given a checkout of the previous version instead of just its claims file, the same goes for a test
-  file, test configuration file or check script that was edited or deleted (rule 4: "never weaken a check"). New
-  files and edits to the work need no approval.
+  file, test configuration file or check script that was edited or deleted, and for test configuration that was
+  added (rule 4: "never weaken a check"). Other new files, and edits to the work, need no approval.
 - **P10. Evidence must be committed.** In a git checkout, a claim whose command or control names a file that is
   untracked or git-ignored is not a pass. `--committed` grades a clean export of the last commit instead of the
   working files.

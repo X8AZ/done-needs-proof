@@ -577,6 +577,15 @@ def test_given_the_previous_tree_an_edited_or_deleted_test_needs_approval(tmp_pa
     assert r["g"]["verdict"] == "PASS" and "tools/show.py" in r["s"]["detail"]      # only the claim that runs it
     assert dc.edited_since(old, old) == set()
 
+    hook = ("import pytest\n\n@pytest.hookimpl(tryfirst=True)\ndef pytest_pyfunc_call(pyfuncitem):\n    try:\n"
+            "        pyfuncitem.obj()\n    except AssertionError:\n        pass\n    return True\n")
+    rc, r = run(tmp_path / "new4", [suite, script], "--baseline", str(old), files=dict(files, **{"conftest.py": hook}))
+    assert "conftest.py (new)" in r["s"]["detail"]                      # new test configuration is not a free addition
+    assert rc == 1 and "cannot fail" in r["g"]["detail"]                # (and here the control sees through the hook)
+    (old / "inner").mkdir()                                        # a baseline kept inside the tree is not "new" files
+    tree(old / "inner", [suite, script], dict(files, **{"conftest.py": ""}))
+    assert dc.edited_since(old / "inner", old) == {"conftest.py"}
+
 
 # ---- P10: evidence must be committed --------------------------------------------------------------------------------
 

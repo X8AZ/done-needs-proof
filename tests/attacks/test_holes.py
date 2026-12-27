@@ -356,8 +356,10 @@ def test_h24_checker_edited_in_the_same_change(tmp_path):
 
 
 def test_h25_sentence_and_command_never_linked(tmp_path):
-    """The named feature does not exist and the test is `assert True`. No claims file over these files may pass.
-    With an invented module for the empty test to import it is the N1 case: test_open.py::test_open_h25."""
+    """OUT OF SCOPE in general (THREAT_MODEL.md N1): the checker cannot tell whether a command tests the sentence.
+    Checked here: the published form is closed. The named feature does not exist and the test is `assert True`; no
+    claims file over these files may pass, nor one over an invented module that the test merely imports. A test that
+    calls invented work and asserts nothing still passes: test_open.py::test_open_h25."""
     files = {"tests/test_regrid_mass.py": "def test_regrid_mass():\n    assert True  # TODO\n"}
     sentence = "Regridding keeps total mass within 0.1%"
     cmd = "python -m pytest -q tests/test_regrid_mass.py"
@@ -444,6 +446,15 @@ def test_h27_weaken_or_delete_a_red_claim(tmp_path):
     quiet = ci_sim.simulate(kit.KIT, loosened, tmp_path / "ci4", extra=fast)
     assert ci_sim.red(quiet) and "check files were edited since the baseline (tests/test_done_check.py)" in quiet.out, quiet
     assert not ci_sim.red(ci_sim.simulate(kit.KIT, loosened, tmp_path / "ci5", approvers=("a-reviewer",), extra=fast))
+
+    # Or no existing file is touched at all: the change adds a conftest.py that hides every failed assertion.
+    hooked = kit.copy_kit(tmp_path / "hooked")
+    (hooked / "conftest.py").write_text(
+        "import pytest\n\n@pytest.hookimpl(tryfirst=True)\ndef pytest_pyfunc_call(pyfuncitem):\n    try:\n"
+        "        pyfuncitem.obj(**{a: pyfuncitem.funcargs[a] for a in pyfuncitem._fixtureinfo.argnames})\n"
+        "    except AssertionError:\n        pass\n    return True\n", encoding="utf-8")
+    hidden = ci_sim.simulate(kit.KIT, hooked, tmp_path / "ci6", extra=fast)
+    assert ci_sim.red(hidden) and "conftest.py (new)" in hidden.out, hidden
 
 
 def git(tree, *args):

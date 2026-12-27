@@ -206,6 +206,8 @@ EXTRA = [
           'f"claims   {path if not args.committed else report_dir / path.name}"')),
     ("x_edited_tests_ok", "a test file edited since the baseline needs no approval",
      edit(D, 'if files and c["id"] in {o["id"] for o in old}:', "if False:")),
+    ("x_new_conftest_ok", "a conftest.py added since the baseline needs no approval",
+     edit(D, 'if name.lower() in CHECK_CONFIG and not os.path.exists(os.path.join(old_root, rel)):', "if False:")),
     ("x_duplicate_keys_ok", "a JSON object that gives a key twice is accepted", edit(D, "if len(keys) != len(set(keys)):", "if False:")),
     ("x_forged_lines_ok", "control characters in a claim's text are accepted",
      edit(D, "and not FORGERY.search(value)", "and True")),

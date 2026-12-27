@@ -23,7 +23,8 @@ UNVERIFIED until they are updated. Nothing is graded more kindly than before.
 | `--jobs N` | removed | A control edits a file in place for one run, so claims run one at a time. |
 | an empty `"claims": []` passed | refused, exit 1 | Nothing claimed is nothing proven. |
 
-New command-line options: `--baseline FILE` (the previous claims file: removed or changed claims need
+New command-line options: `--baseline PATH` (the previous claims file, or a checkout of the previous version:
+removed or changed claims, and with a checkout also edited tests and added test configuration, need
 `--approved-by`), `--approved-by NAMES`, `--require-review`, `--committed` (grade a clean export of the last commit),
 `--list` (print every command, run nothing), `--wrap CMD` (your sandbox in front of every command), `--pass-env NAME`.
 
@@ -48,7 +49,7 @@ Other behaviour that changed:
 | (none) | DNP-006 pins the review log by a fingerprint of its content; DNP-009 pins the CI workflow's trusted-checker lines |
 | (none) | DNP-007 (slow) runs the 39-hole attack suite; DNP-008 (slow) runs the planted-break suite |
 | `tests/test_done_check.py`, 7 tests | the same 7 names, migrated, plus the tests for 0.2. `test_missing_command_is_unverified_not_pass` used to assert `grade(..., 127, ...) == UNVERIFIED`, which was hole 29; it now runs a program that does not exist. |
-| `.github/workflows/done-check.yml` ran the pull request's own `done_check.py` on `pull_request` | runs the base branch's `done_check.py` on `pull_request_target`, with the base branch's `claims.json` as baseline and GitHub's list of approvers |
+| `.github/workflows/done-check.yml` ran the pull request's own `done_check.py` on `pull_request` | runs the base branch's `done_check.py` on `pull_request_target`, with the base branch's checkout as baseline and GitHub's list of approvers |
 | `examples/lmfit_1072/`, `examples/board_review_log.json` | unchanged. The worked example has no claims file of its own, so there was nothing to migrate. |
 
 ## Two things to know before switching a repository over

@@ -519,15 +519,22 @@ def since_baseline(old_claims: list, new_claims: list):
 
 
 def edited_since(old_root, root) -> set:
-    """P9: files of the previous tree that are missing or different in the tree being checked. New files are fine."""
-    edited = set()
+    """P9: files of the previous tree that are missing or different in the tree being checked. New files are fine,
+    except new test configuration (a conftest.py can switch every existing test off without editing one)."""
+    edited, skip = set(), (".git", "__pycache__", ".pytest_cache")
     for folder, dirs, files in os.walk(old_root):
-        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache")]
+        dirs[:] = [d for d in dirs if d not in skip]
         for name in files:
             rel = os.path.relpath(os.path.join(folder, name), old_root)
             new = os.path.join(root, rel)
             if not (os.path.isfile(new) and filecmp.cmp(os.path.join(folder, name), new, shallow=False)):
                 edited.add(rel.replace(os.sep, "/"))
+    for folder, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in skip and not os.path.samefile(os.path.join(folder, d), old_root)]
+        for name in files:
+            rel = os.path.relpath(os.path.join(folder, name), root)
+            if name.lower() in CHECK_CONFIG and not os.path.exists(os.path.join(old_root, rel)):
+                edited.add(rel.replace(os.sep, "/") + " (new)")
     return edited
 
 
@@ -535,8 +542,8 @@ def weakened_checks(claim: dict, edited: set) -> list[str]:
     """Edited or deleted files that are part of this claim's check: tests and test configuration anywhere, and
     whatever script or folder the command names. An edit there may have loosened the check, so it needs approval."""
     named = [norm_path(w.split("::")[0]).lower() for w in words_of(claim["cmd"])[1:]]
-    return sorted(f for f in edited
-                  if is_check_file(f) or any(f.lower() == n or f.lower().startswith(n + "/") for n in named))
+    return sorted(f for f in edited if f.endswith(" (new)") or is_check_file(f)
+                  or any(f.lower() == n or f.lower().startswith(n + "/") for n in named))
 
 
 def review_problem(claim: dict, why: str, approvers: set) -> str:
