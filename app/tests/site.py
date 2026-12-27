@@ -52,9 +52,9 @@ class Site:
     def deliver(self, event, payload, **more):
         return self.github.deliver(self.url, SECRET, event, payload, **more)
 
-    def result(self, repo, sha, after=0, seconds=600) -> dict:
+    def result(self, repo, sha, after=0) -> dict:
         """The newest finished check run on this commit, once there are more than `after` of them."""
-        end = time.time() + seconds
+        end = time.time() + 300 + 60 * float(self.settings.get("minutes", 30))
         while time.time() < end:
             runs = [c for c in self.github.checks if c["repo"] == repo and c["head_sha"] == sha]
             if len(runs) > after and runs[-1]["status"] == "completed":

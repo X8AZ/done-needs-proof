@@ -24,6 +24,8 @@ DONE_CHECK_BACKEND=local python3 -m app selftest       # does the box hold on th
 python3 -m pytest -q app/tests                         # all tests (several minutes)
 ```
 
+`results/` holds the last test run, the measured overhead, and this repository's own seven fast claims going through the app.
+
 ## Design
 
 1. `web.py` proves a webhook is GitHub's, refuses replays (by content, since GitHub does not sign the delivery number)

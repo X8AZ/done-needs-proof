@@ -1,0 +1,23 @@
+This repository's own claims through the whole app (fake GitHub, local back end), 2026-12-27, shared busy machine.
+Base: commit 60d11fd. Change: the same plus app/. The two slow claims, DNP-007 and DNP-008, were left out of both:
+a first try with them had not finished when the caller stopped waiting after ten minutes.
+
+done-check (main): SUCCESS - 7 of 7 claims were re-run and passed
+
+````text
+PASS        DNP-001: The checker's own unit tests pass
+PASS        DNP-002: A claims file with a duplicate id is refused, and nothing in it is run
+PASS        DNP-003: The skill file tells agents that the author cannot be the only check, and that a claim not seen red is not done
+PASS        DNP-004: The README's headline (50 of 83 hand-ins rejected, 24-27 Nov 2026 MST) re-counts from the published review log, and the README states the number the log gives
+PASS        DNP-005: The ticket-level figure (27 of 47 tickets not approved at least once) and the whole-board figure (59 of 96 decisions) re-count from the published review log, and the README states them
+PASS        DNP-006: The published review log is, row for row, the export these numbers were first counted from
+PASS        DNP-009: The CI workflow takes the checker and the previous claims from the base branch, never from the pull request
+
+Graded: the result of merging f870a1e39e6c into main at da0941983ac7 (tree 0b08b15ac6be). Checker, previous claims and configuration come from the base branch.
+Approved this exact commit, with write access, not the author: nobody.
+Ran for 55 s on: local: new unprivileged namespaces, no network for claims, 2048 MB memory, 1024 MB scratch disk, 256 processes.
+Checker: done_check 0.2, the base branch's own copy, sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59.
+````
+
+A pass means each check reproduces, can fail, and was not quietly weakened. It does not mean the check is a good test of its sentence: that is still review.
+
