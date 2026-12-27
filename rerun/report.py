@@ -114,13 +114,47 @@ def table(c: dict, rows: list[dict], pkgs: list[dict]) -> str:
     return "\n".join(out)
 
 
+def recheck(rows: list[dict]) -> tuple[int, int, int, list[str]]:
+    """Recompute the verdict of every row that ran without raising from the expected and actual text kept
+    in the row, with the rules as they are in classify.py now. Returns (recomputed, agree, skipped, ids that
+    disagree). Skipped: rows whose text was cut for length, and rows decided by an exception or by a reason
+    for not running (those depend on the run, not on the two texts)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import classify
+    done = agree = skipped = 0
+    bad = []
+    for r in rows:
+        if r["status"] not in ("exact", "tolerance", "differs") or "exception" in r or r["rule"].startswith("expected_exception"):
+            continue
+        if "more characters, sha256" in r["expected"] or "more characters, sha256" in r["actual"]:
+            skipped += 1
+            continue
+        v = classify.compare_output(r["expected"], r["actual"], r.get("options"))
+        done += 1
+        same = v["status"] == r["status"] and v["rule"] in (r["rule"], r.get("was_rule"))
+        if not same and r["rule"] == "version_string" and v["status"] == "differs":
+            same = True
+        if same:
+            agree += 1
+        else:
+            bad.append(r["id"])
+    return done, agree, skipped, bad
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", type=Path, required=True)
     ap.add_argument("--get", help="dotted path of one number, e.g. outputs.status.exact")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--recheck", action="store_true", help="recompute text verdicts from the rows and compare")
     a = ap.parse_args()
     rows, pkgs = load(a.run)
+    if a.recheck:
+        done, agree, skipped, bad = recheck(rows)
+        print(f"recheck: {done} rows recomputed, {agree} agree, {done - agree} disagree, {skipped} skipped (text cut for length)")
+        for b in bad[:20]:
+            print("  disagrees:", b)
+        return 0 if done == agree else 1
     c = count(rows, pkgs)
     if a.get:
         print(f"{a.get} = {dig(c, a.get)}")

@@ -2,6 +2,7 @@
 
     python3 rerun/rig.py run --packages rerun/packages.jsonl --out OUTDIR --jobs 2
     python3 rerun/rig.py merge --out OUTDIR          # rebuild OUTDIR/results.jsonl from the per-package files
+    python3 rerun/rig.py regrade --out OUTDIR        # apply changed rules to the saved records; runs nothing
 
 Per package (see README.md in this folder for the full description):
   1 read the release's metadata from PyPI; the README is the long description of that exact release
@@ -20,6 +21,7 @@ import argparse
 import collections
 import concurrent.futures as cf
 import fcntl
+import gzip
 import hashlib
 import io
 import json
@@ -89,13 +91,10 @@ def wait_out_rate_limit(url: str = "https://pypi.org/simple/pip/") -> None:
             except urllib.error.HTTPError as e:
                 if e.code != 429:
                     break
-                try:
-                    pause = min(float(e.headers.get("Retry-After") or 60), 300) + 5
-                except ValueError:
-                    pause = 65.0
+                pause = 300.0   # probe rarely: a refusal here can last an hour and every request may count
             except Exception:  # noqa: BLE001
-                pause = 60.0
-            if RATE["log"] and waited % 600 < pause:
+                pause = 120.0
+            if RATE["log"] and waited % 900 < pause:
                 log(RATE["log"], f"rate limited by {url.split('/')[2]}; waiting (so far {int(waited)} s)")
             STOP.wait(pause)
             waited += pause
@@ -450,6 +449,7 @@ for d in /tmp /var/tmp /dev/shm /run/lock /home /var/lib/php/sessions; do
 done
 mount -t tmpfs -o size=${HOME_MB}m,uid=$SBX_UID,gid=$SBX_UID,mode=700 tmpfs /mnt/sbx/home
 cd /mnt/sbx/home
+echo -900 > /proc/self/oom_score_adj 2>/dev/null || true   # the runner's driver survives; example processes raise theirs
 exec setpriv --reuid "$SBX_UID" --regid "$SBX_UID" --clear-groups --no-new-privs \
   env -i HOME=/mnt/sbx/home PATH=/mnt/sbx/venv/bin:/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 \
   MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
@@ -663,6 +663,8 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
                    "source": name, "origin": s["origin"], "example": e["i"], "line": e["line"], "style": e["style"],
                    "code": cut(e["code"]), "expected": cut(e["want"]), "actual": cut(v.pop("_actual", "")),
                    "status": v.pop("status"), "kind": v.pop("kind", None), "rule": v.pop("rule")}
+            if e["options"]:
+                row["options"] = e["options"]
             secs = v.pop("_secs", None)
             if secs is not None:
                 row["secs"] = secs
@@ -741,15 +743,17 @@ def do_package(pkg: dict, slot: int, args) -> dict:
             spec = {"own_modules": inst["own_modules"], "sources": run_sources, "elsewhere": elsewhere, "example_secs": LIMITS["example_secs"],
                     "source_secs": LIMITS["source_secs"], "deadline_secs": LIMITS["run_secs"]}
             recs, sinfo = sandbox_run(work, slot, spec)
-            if args.keep_records:
-                (out / "records").mkdir(exist_ok=True)
-                (out / "records" / f"{norm(pkg['name'])}.jsonl").write_text("\n".join(json.dumps(r) for r in recs))
             summary["sandbox"] = sinfo
             summary["state"] = "ran"
         rows, extra = grade(pkg, sources, recs, sinfo, ctx)
         for r in rows:
             r["python"] = summary.get("python")
         summary.update(extra)
+        # everything grading needs, so that a rule change can be applied later without running anything again
+        (out / "raw").mkdir(exist_ok=True)
+        with gzip.open(out / "raw" / f"{norm(pkg['name'])}.json.gz", "wt", encoding="utf-8") as f:
+            json.dump({"pkg": pkg, "sources": sources, "records": recs, "sandbox": sinfo,
+                       "ctx": {**ctx, "own_modules": sorted(ctx["own_modules"])}}, f)
     except Exception as e:  # noqa: BLE001  (a rig failure on one package must not stop the run)
         summary["state"] = "rig_error"
         summary["rig_error"] = f"{type(e).__name__}: {e}"[:400]
@@ -788,6 +792,35 @@ def merge(out: Path) -> tuple[int, int]:
     (out / "results.jsonl.tmp").rename(out / "results.jsonl")
     (out / "packages_run.jsonl.tmp").rename(out / "packages_run.jsonl")
     return len(files), n_rows
+
+
+def regrade(out: Path) -> tuple[int, int]:
+    """Apply the rules as they are now to the saved raw records; nothing is fetched, installed or run."""
+    changed = n = 0
+    for f in sorted((out / "raw").glob("*.json.gz")):
+        done = out / "done" / (f.name[:-len(".json.gz")] + ".json")
+        if not done.exists():
+            continue
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            raw = json.load(fh)
+        d = json.loads(done.read_text(encoding="utf-8"))
+        ctx = {**raw["ctx"], "own_modules": set(raw["ctx"]["own_modules"])}
+        rows, extra = grade(raw["pkg"], raw["sources"], raw["records"], raw["sandbox"], ctx)
+        for r in rows:
+            r["python"] = d["summary"].get("python")
+            r["package_state"] = d["summary"]["state"]
+        old = [(r["status"], r["kind"], r["rule"]) for r in d["rows"]]
+        new = [(r["status"], r["kind"], r["rule"]) for r in rows]
+        changed += sum(a != b for a, b in zip(old, new)) + abs(len(old) - len(new))
+        n += len(rows)
+        d["rows"] = rows
+        d["summary"].update(extra)
+        d["summary"]["status_counts"] = dict(collections.Counter(r["status"] for r in rows))
+        tmp = done.with_suffix(".tmp")
+        tmp.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        tmp.rename(done)
+    merge(out)
+    return n, changed
 
 
 def select_packages(args) -> list[dict]:
@@ -901,7 +934,7 @@ def run(args) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["run", "merge"])
+    ap.add_argument("mode", choices=["run", "merge", "regrade"])
     ap.add_argument("--packages", type=Path, default=HERE / "packages.jsonl")
     ap.add_argument("--out", type=Path, required=True, help="scratch folder for environments, the uv cache and results")
     ap.add_argument("--jobs", type=int, default=2)
@@ -911,7 +944,6 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--redo", action="store_true", help="run packages again even if done")
-    ap.add_argument("--keep-records", action="store_true", help="also save the runner's raw records under OUT/records/")
     ap.add_argument("--extract-only", action="store_true", help="stop after counting stated outputs; install nothing")
     ap.add_argument("--min-free-gb", type=float, default=12.0, help="stop when the disk has less than this free")
     ap.add_argument("--cache-max-gb", type=float, default=15.0, help="clear this run's uv cache above this size")
@@ -920,6 +952,10 @@ def main() -> int:
     args = ap.parse_args()
     if args.mode == "merge":
         print(merge(args.out))
+        return 0
+    if args.mode == "regrade":
+        n, changed = regrade(args.out)
+        print(f"regraded {n} rows from saved records; {changed} verdicts changed")
         return 0
     return run(args)
 

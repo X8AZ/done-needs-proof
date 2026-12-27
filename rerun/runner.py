@@ -90,6 +90,11 @@ def run_cell(code, style, ns, fname):
 
 def child(src, spec, out_fd, prelude_names, pass_no):
     os.setsid()
+    try:   # under memory pressure this process goes first, not the driver that reports what happened
+        with open("/proc/self/oom_score_adj", "w") as f:
+            f.write("1000")
+    except OSError:
+        pass
     signal.signal(signal.SIGALRM, _alarm)
     emit = lambda rec: os.write(out_fd, (json.dumps(rec) + "\n").encode())  # noqa: E731
     ns = {"__name__": "__main__", "__builtins__": __builtins__}

@@ -1,0 +1,76 @@
+"""Write rerun/claims.json: the headline numbers of a run as claims done_check.py can re-run.
+
+    python3 rerun/make_claims.py --run rerun/sample        (then: python3 done_check.py --claims rerun/claims.json)
+
+Each claim's command re-counts one number from the results file; the expected value is what the count is
+now. A claim fails when the results file, the list or the counting code changes and the number moves.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import report  # noqa: E402
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--run", type=Path, default=HERE / "sample")
+    a = ap.parse_args()
+    run = a.run.resolve().relative_to(HERE)
+    rows, pkgs = report.load(a.run)
+    c = report.count(rows, pkgs)
+    claims = []
+
+    def add(cid: str, text: str, cmd: str, value, **kw) -> None:
+        claims.append({"id": cid, "claim": text, "cmd": cmd, "expect_regex": rf"= {value}$", **kw})
+
+    def num(cid: str, path: str, text: str) -> None:
+        v = report.dig(c, path)
+        add(cid, text.format(v=v), f"python3 report.py --run {run} --get {path}", v)
+
+    n_list = sum(1 for ln in (HERE / "packages.jsonl").read_text(encoding="utf-8").split("\n") if ln.strip())
+    add("RR-L01", f"The package list holds {n_list} packages, each with how it was chosen",
+        "python3 -c \"import json;r=[json.loads(l) for l in open('packages.jsonl') if l.strip()];"
+        "print('list =', sum(1 for x in r if x['how_chosen'] and x['version']))\"", n_list)
+    num("RR-S01", "packages.attempted", "Sample: {v} packages were put through the rig")
+    num("RR-S02", "packages.no_stated_output", "Sample: {v} packages publish no example with a stated output that the rig reads")
+    num("RR-S03", "packages.ran", "Sample: {v} packages had their examples run")
+    num("RR-S04", "outputs.stated", "Sample: {v} stated outputs, one row each")
+    num("RR-S05", "outputs.status.exact", "Sample: {v} stated outputs reproduce exactly")
+    num("RR-S06", "outputs.status.tolerance", "Sample: {v} reproduce within the stated numeric tolerance")
+    num("RR-S07", "outputs.status.differs", "Sample: {v} differ")
+    num("RR-S08", "outputs.status.errors", "Sample: {v} raise an error")
+    num("RR-S09", "outputs.status.not_run", "Sample: {v} were not run, each with a reason")
+    for k, v in c["outputs"]["kind"].items():
+        add(f"RR-S10-{k.replace('.', '-')}", f"Sample: {v} rows are '{k.split('.')[0]}' of kind '{k.split('.')[1]}'",
+            f"python3 report.py --run {run} --get outputs.kind.{k}", v)
+    done, agree, skipped, _ = report.recheck(rows)
+    claims.append({"id": "RR-S11", "claim": f"Every text verdict in the sample recomputes from the row itself: {done} recomputed, all agree",
+                   "cmd": f"python3 report.py --run {run} --recheck", "expect": f"recheck: {done} rows recomputed, {agree} agree, 0 disagree"})
+    hc = a.run / "handcheck.jsonl"
+    if hc.exists():
+        h = [json.loads(ln) for ln in hc.read_text(encoding="utf-8").split("\n") if ln.strip()]
+        cnt = collections.Counter(x["hand_verdict"] for x in h)
+        text = " ".join(f"{k}={v}" for k, v in sorted(cnt.items()))
+        claims.append({"id": "RR-H01", "claim": f"Hand-check of {len(h)} sample rows marked 'differs': {text}",
+                       "cmd": "python3 -c \"import json,collections;h=[json.loads(l) for l in open('%s/handcheck.jsonl') if l.strip()];"
+                              "c=collections.Counter(x['hand_verdict'] for x in h);print(len(h), ' '.join(f'{k}={v}' for k,v in sorted(c.items())))\"" % run,
+                       "expect": f"{len(h)} {text}"})
+    claims.append({"id": "RR-T01", "claim": "The extractor, rule and grader tests pass",
+                   "cmd": "python3 -m pytest -q tests", "expect_regex": r"\d+ passed", "reject_regex": r"\d+ (failed|error)"})
+    claims.append({"id": "RR-T02", "claim": "The sandbox holds against hostile examples (needs root, about a minute)",
+                   "cmd": "python3 tests/sandbox_selftest.py", "expect_regex": r"sandbox selftest: \d+ passed, 0 failed",
+                   "tier": "slow"})
+    (HERE / "claims.json").write_text(json.dumps({"claims": claims}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{len(claims)} claims written to {HERE / 'claims.json'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
