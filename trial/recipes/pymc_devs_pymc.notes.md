@@ -15,18 +15,18 @@ Numbers re-count from `trial/tasks/pymc_devs_pymc.*`; the logs named below are i
 - Time: 1,206.6 s. Parent run 546.5 s, first fix run 530.8 s, second fix run 42.8 s. The first run in each tree
   compiles C from an empty cache; the second fix run reuses it. The machine was shared with other jobs.
 
-## Open defect: no BLAS on the machine
+## Open defect: pytensor cannot link to a BLAS
 
 The 4 tests that fail at the fix commit fail because of the environment, not the bug: `test_scan` and three
 `test_custom_dist_multivariate_logp` cases in `tests/distributions/test_custom.py`. pytensor warns "could not link
 to a BLAS installation" and the warning is raised as an error. They fail in all three reference runs, so they drop
-out of both id sets, but a bug whose own new test meets this warning would be wrongly rejected as `no_fail_to_pass`.
+out of both id sets (this machine has the runtime `libblas.so.3` but no development link), but a bug whose own new test meets this warning would be wrongly rejected as `no_fail_to_pass`.
 
 **Fix this before validating the rest.** Likely repair, not tried: install a system BLAS with its development link
 (`apt-get install libopenblas-dev`) and, if pytensor does not find it by itself, set
 `PYTENSOR_FLAGS=blas__ldflags=-lopenblas` in the recipe's `ENV`. Then run
 `python -m trial.validate pymc --jobs 1 --only 53e0774685` with its existing record removed (a decided candidate is
-not run again) and check that `failing_at_fix_count` falls from 4 to 0. The committed record was made without BLAS.
+not run again) and check that `failing_at_fix_count` falls from 4 to 0. The committed record was made before this repair.
 
 ## Not tested
 
