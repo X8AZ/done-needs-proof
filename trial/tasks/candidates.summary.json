@@ -1,0 +1,33 @@
+{
+ "source": "/tmp/claude-0/s/518496990074/scratchpad/big-bets/work/trial/tasks.jsonl",
+ "written": "2026-12-27T18:01:15Z",
+ "candidates": 1408,
+ "split_rule": "sha256(\"done-needs-proof-trial-v1:\" + lowercased name), first 5 held back",
+ "held_back": {
+  "networkx/networkx": 140,
+  "astropy/astropy": 256,
+  "sympy/sympy": 434,
+  "sunpy/sunpy": 73,
+  "lmfit/lmfit-py": 12
+ },
+ "development": {
+  "scikit-image/scikit-image": 29,
+  "MDAnalysis/mdanalysis": 56,
+  "mwaskom/seaborn": 3,
+  "pydata/xarray": 272,
+  "hgrecco/pint": 72,
+  "arviz-devs/arviz": 9,
+  "pymc-devs/pymc": 41,
+  "lmfit/uncertainties": 6,
+  "Unidata/MetPy": 5
+ },
+ "prior_trial_flagged": [
+  "lmfit__lmfit-py-fe389bbbd1",
+  "lmfit__lmfit-py-545e3ecc58",
+  "lmfit__lmfit-py-1bbf0fd3ba",
+  "lmfit__lmfit-py-f9aea20830"
+ ],
+ "left_out_not_a_trial_codebase": {
+  "statsmodels/statsmodels": 1961
+ }
+}

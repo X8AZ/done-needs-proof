@@ -1,0 +1,1 @@
+{"at": "2026-12-27T18:10:41Z", "detail": "all changed tests already pass on the parent; flaky 0, pass_to_pass 591", "fix_date": "2026-11-03T23:37:42+00:00", "fix_sha": "c2a61a9f54bbc62ec95cea3dd3a476a150f0c92f", "reason": "no_fail_to_pass", "repo": "hgrecco/pint", "seconds": 69.8, "task_id": "hgrecco__pint-c2a61a9f54"}
