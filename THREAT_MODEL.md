@@ -70,8 +70,9 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   and whatever it is called (a helper that holds the assertion, a file of expected values). It also goes for added
   test configuration, and for an added file with the name of something the check loads. **Free of approval** are the
   work, meaning the file the claim names as its control and whatever only that file uses, and other new files. Names
-  are found by reading text, not by running the code: a file that a check reaches only through a name put together at
-  run time is not seen, and a file that a check merely mentions may be listed for no good reason.
+  are found by reading imports and quoted text, not by running the code: a file that a check reaches only through a
+  name put together at run time is not seen, and a file that a check merely mentions may be listed for no good
+  reason. Where tests import most of a package, most of that package counts as part of the check.
 - **P10. Evidence must be committed.** In a git checkout, a claim whose command or control names a file that is
   untracked or git-ignored is not a pass. Python's compiled files (`__pycache__`) that came with the change are never
   used, since they need not match the source. The report says how many other git-ignored files are present;

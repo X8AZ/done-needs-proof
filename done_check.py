@@ -40,6 +40,7 @@ if __name__ == "__main__":
     sys.path[:] = [p for p in sys.path if os.path.realpath(p or os.getcwd()) not in _planted]
 
 import argparse
+import ast
 import contextlib
 import filecmp
 import hashlib
@@ -73,6 +74,7 @@ CHECK_CONFIG = {"conftest.py", "pytest.ini", ".pytest.ini", "pytest.toml", ".pyt
 TEST_FILE = re.compile(r"(test[_-].*|.*[_.-](test|spec)s?\.\w+)$")
 PYTHON = re.compile(r"python[\d.]*$")
 DATA_FILE = re.compile(r".*\.(json|csv|tsv|txt|ya?ml|toml|ini|cfg|xml|dat|npy|npz|nc|h5|hdf5|pkl|parquet)$", re.I)
+DOCUMENT = re.compile(r".*\.(md|rst|html?|pdf|png|jpe?g|svg|ipynb)$", re.I)
 CRASH = "Traceback (most recent call last)"
 MAX_BYTES = 5_000_000        # of a claims file, and of each output stream of one run, held in the checker's memory
 PATTERN_SECONDS = 10         # for one use of an author's regular expression
@@ -378,6 +380,7 @@ SUMMARY = re.compile(rf"(?:[\w .()/\[\]-]{{1,60}}:\s+(?:\w+\.\s+)?)?(no tests ra
                      r"(?:[,;]?\s+(?:finished )?in \d.{0,60})?\.?")
 UNITTEST = re.compile(r"^Ran (\d{1,9}) tests? in [^\n]*\n\s*(?:OK|FAILED|NO TESTS RAN)(?: \(([^)\n]*)\))?\s*$", re.M)
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+HINT = re.compile(r"\d (?:subtests )?(?:passed|failed|error|skipped|xfailed|xpassed|deselected)|no tests ran")
 
 
 def counts_in(line: str, exact: bool):
@@ -402,7 +405,7 @@ def counts_in(line: str, exact: bool):
 def test_counts(stdout: str, stderr: str = ""):
     """What the test runners in this output counted, or None if none did (P6). A command may run several suites:
     every summary counts, so a clean run at the end cannot hide a failed one before it."""
-    lines = stdout.splitlines()
+    lines = [ln for ln in stdout.splitlines() if ln and HINT.search(ln)]
     found = [c for c in (counts_in(ln, exact=True) for ln in lines) if c]
     for ran, extra in UNITTEST.findall(stderr) + UNITTEST.findall(stdout):
         n = {k.strip(): int(v) for k, v in re.findall(r"([a-z ]+)=(\d{1,9})", extra)}
@@ -705,9 +708,17 @@ def edited_since(old_root, root) -> set:
     return edited | {rel + " (new)" for rel in set(files_of(root, leave_out=old_root)) - set(old)}
 
 
+def names_in(text: str) -> set:
+    """Everything in a text that could be the name of a module ("limits") or of a file ("limits.py")."""
+    return set(re.findall(r"\w+", text)) | set(re.findall(r"[\w.-]+", text))
+
+
 def mentioned(path: str, words: set, folders: bool = True) -> bool:
-    """Does text made of these words name this file: its module or file name or, for a data file, its folder?"""
+    """Do these words name this file: a module or script by its name, a document by its full name ("notes.md"), a
+    data file by its name or its folder's?"""
     *parents, name = path.split("/")
+    if DOCUMENT.match(name):
+        return name in words
     stem = name.lstrip(".").split(".")[0]
     if stem == "__init__" and parents:
         stem = parents[-1]
@@ -715,25 +726,48 @@ def mentioned(path: str, words: set, folders: bool = True) -> bool:
     return any(part and part <= words for part in (set(re.findall(r"\w+", n)) for n in names))
 
 
+def words_in(path: str, program: bool) -> set:
+    """The words of a file that can name another file. In Python: what it imports, and short pieces of quoted text
+    (not every variable and comment). In other languages, or if the Python cannot be parsed: every word. A data file
+    or a document loads nothing."""
+    if not program and (DATA_FILE.match(path) or DOCUMENT.match(path)):
+        return set()
+    try:
+        with open(path, "rb") as handle:
+            text = handle.read(MAX_BYTES).decode("utf-8", "replace")
+    except OSError:
+        return set()
+    names = [text]
+    if path.endswith(".py"):
+        with contextlib.suppress(SyntaxError, ValueError, RecursionError, MemoryError):
+            nodes = list(ast.walk(ast.parse(text)))
+            names = [getattr(n, "module", None) or "" for n in nodes if isinstance(n, ast.ImportFrom)]
+            names += [a.name for n in nodes if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names]
+            names += [n.value for n in nodes if isinstance(n, ast.Constant) and isinstance(n.value, str)
+                      and len(n.value) <= 200 and "\n" not in n.value]
+    return names_in(" ".join(names))
+
+
 def read_by_check(claim: dict, old_root, old_files: list[str]) -> tuple[set, set]:
-    """P9: which files of the previous tree this claim's check is made of, and every word written in them. It starts
-    from what the command names (all tests, if it names none) and follows names: a helper that holds the assertion
-    or a file of expected values is mentioned by a test, or by something a test mentions. It stops at the work, the
-    file the claim's control names, so what only the work uses is not part of the check."""
+    """P9: which files of the previous tree this claim's check is made of, and every name those files mention. It
+    starts from what the command names (all tests, if it names none) and follows names: a helper that holds the
+    assertion or a file of expected values is mentioned by a test, or by something a test mentions. It stops at the
+    work, the file the claim's control names, so what only the work uses is not part of the check."""
     words = words_of(claim["cmd"])
-    named, seen = command_files(words), set(re.findall(r"\w+", " ".join(words)))
+    named, seen = command_files(words), names_in(" ".join(words))
     work = norm_path(claim["control"]["file"]) if "control" in claim else ""
     packages = {(folder / "__init__.py").as_posix() for folder in Path(work).parents}     # they import the work: stop
     config = {f for f in old_files if posixpath.basename(f).lower() in CHECK_CONFIG}
     start = {f for f in old_files if is_named(f, named) or mentioned(f, seen)} - config
     if not (any(map(is_check_file, start)) if "expect_tests" in claim else start):
-        start |= set(filter(is_check_file, old_files))
+        start |= set(filter(is_check_file, old_files)) - config
+    if PYTHON.match(program_name(words[0])) or program_name(words[0]) in ("pytest", "py.test"):
+        config = {f for f in config if f.endswith("conftest.py")}      # a makefile says what runs only if make runs it
     part, todo = set(), (start | config) - {work}
     while todo:
         part |= todo
         for f in todo - packages:
-            with contextlib.suppress(OSError), open(os.path.join(old_root, f), "rb") as handle:
-                seen |= set(re.findall(r"\w+", handle.read(MAX_BYTES).decode("utf-8", "replace")))
+            seen |= words_in(os.path.join(old_root, f), program=bool(is_named(f, named)))
         todo = {f for f in old_files if f not in part and f != work and mentioned(f, seen)}
     return part, seen
 

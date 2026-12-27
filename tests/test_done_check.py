@@ -954,6 +954,22 @@ def test_what_a_check_loads_is_part_of_the_check(tmp_path, edits, flagged):
     assert dc.weakened_checks(text, edited, old, files) == [f for f in sorted(edited) if "entry_points" in f]
 
 
+def test_only_names_that_load_something_are_followed(tmp_path):
+    """Otherwise every word in a comment would make a file part of the check, and every edit would need approval."""
+    files = {"work.py": "import core\n\ndef total():\n    return 3\n", "core.py": "", "plot.py": "", "speed.py": "", "limits.py": "",
+             "lib/loaders.py": "", "docs/total.md": "", "docs/used.md": "", "data/a.csv": "", "Makefile": "x:\n\tpython speed.py\n",
+             "helper.py": "from lib import loaders\nimport importlib\nm = importlib.import_module('limits')\n",
+             "tests/test_a.py": '"""\nSee plot and speed for more.\n"""\nimport helper\nfrom work import total\n\n\n'
+                                "def test_a():\n    plot = open('docs/used.md')  # like speed\n    assert open('data/' + 'a' + '.csv')\n"}
+    suite = claim(cmd="python -m pytest -q", expect=None, expect_tests={"passed": 1})
+    tree(tmp_path, [suite], files)
+    part = lambda c: dc.read_by_check(c, tmp_path, dc.files_of(tmp_path))[0]      # noqa: E731
+    assert part(suite) == {"tests/test_a.py", "helper.py", "limits.py", "lib/loaders.py", "docs/used.md", "data/a.csv"}
+    assert part(dict(suite, cmd="make x")) == part(suite) | {"Makefile", "speed.py"}          # there the makefile is the script
+    (tmp_path / "helper.py").write_text("this is not Python: limits\n")                       # then every word counts
+    assert "limits.py" in part(suite)
+
+
 def test_a_helper_swapped_for_a_link_is_an_edit(tmp_path):
     old, new = tmp_path / "old", tmp_path / "new"
     suite = claim(cmd="python -m pytest -q tests", expect=None, expect_tests={"passed": 1})

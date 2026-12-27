@@ -5,7 +5,7 @@
       "claim": "The checker's own unit tests pass",
       "cmd": "python -m pytest -q -x -p no:cacheprovider tests/test_done_check.py",
       "expect_tests": {
-        "passed": 215
+        "passed": 216
       },
       "control": {
         "file": "done_check.py",
