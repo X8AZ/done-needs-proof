@@ -11,7 +11,9 @@ defined in [RULES.md](RULES.md). This folder holds the tools; fetched files and 
 | `classify.py` | Stage 1 keywords; stage 2 a model reads each distinct text against RULES.md and must quote its evidence |
 | `report.py` | Every headline rate by group, with intervals, per repository and per distinct text; the strongest files |
 | `agreement.py` | Agreement between hand labels and the classifier, per rule |
-| `validation/` | The 40 hand-labelled files (which, not their text), the hand labels, the classifier's answers, a precision check |
+| `validation/` | First check: the 40 hand-labelled files (which, not their text), the hand labels, the classifier's answers, a precision check |
+| `validation/second_read/` | Second check: 320 texts (which, not their text) labelled by two readers, the rulings on their disagreements, the settled labels, each classifier's answers |
+| `validation/*.py` | `reader_agreement.py`, `settle.py`, `classifier_accuracy.py`, `compare_plans.py`: every figure of the second check |
 | `tests/` | Tests of the deterministic parts: `python -m pytest -q audit/tests` |
 
 ## Run it
@@ -19,7 +21,8 @@ defined in [RULES.md](RULES.md). This folder holds the tools; fetched files and 
 ```
 python3 audit/fetch.py --out DATA --workers 16 [--only-groups research,general] LISTS/a.jsonl LISTS/b.jsonl ...
 python3 audit/classify.py --data DATA --lists LISTS/a.jsonl LISTS/b.jsonl ... --model claude-haiku-5-5 --workers 8
-python3 audit/report.py --data DATA --out DATA/report.md --json DATA/report.json --examples DATA/strong_examples.tsv
+python3 audit/report.py --data DATA --out DATA/report.md --json DATA/report.json --examples DATA/strong_examples.tsv \
+    --accuracy audit/validation/second_read/accuracy.json --accuracy-weights weight_to_full_lists
 ```
 
 Pass every list file to both commands (a repository listed twice keeps all its groups; `classify.py --lists`
@@ -75,7 +78,7 @@ for every task. Paths under `node_modules/`, `vendor/`, `third_party/` and simil
 related but are not collected (49 `AI_POLICY.md`, 20 `llms.txt` in the trial) are logged per repository in
 `seen_not_collected` so the choice can be revisited without fetching again.
 
-## What was measured (2026-12-27, trial of 892 well-known repositories and a 2,400-repository draw from the real lists)
+## First check and speed (2026-12-27, trial of 892 well-known repositories and a 2,400-repository draw from the real lists)
 
 Numbers here are re-countable from files named in the job's hand-over note; the validation ones from `validation/`.
 
@@ -125,19 +128,92 @@ Numbers here are re-countable from files named in the job's hand-over note; the 
   files are now read, the model finds rules that single-line keywords missed (109 of its 249 B answers have
   no keyword hit), and B is defined generously on purpose. Given the F check above, the F figures are too high.
 
+## Second check: 320 texts, two readers, and what the classifiers get wrong
+
+320 texts from 282 repositories, half picked because they contain rule-like words and half at random, each with
+the inverse of its chance of being drawn as a weight. Two readers labelled all of them from RULES.md without seeing each other's
+labels or a classifier's. **Both readers, and the referee who settled their differences, are runs of a language model,
+not people**, and the classifiers come from the same family: a mistake they all share does not show up here.
+
+**Agreement of the two readers** (`reader_agreement.py`, first wording of the rules):
+
+| Rule | Both yes | One only | Agree | Cohen's kappa (95%) |
+|---|---|---|---|---|
+| A | 256 | 3 | 99.1% | 0.97 (0.93-1.00) |
+| A_CMD | 190 | 1 | 99.7% | 0.99 (0.98-1.00) |
+| B | 125 | 4 | 98.8% | 0.97 (0.95-0.99) |
+| C | 92 | 6 | 98.1% | 0.96 (0.91-0.99) |
+| D | 54 | 4 | 98.8% | 0.96 (0.91-0.99) |
+| E | 51 | 3 | 99.1% | 0.97 (0.92-1.00) |
+| F | 38 | 8 | 97.5% | 0.89 (0.80-0.96) |
+
+The 29 disagreements were settled by reading the file again (`rulings.jsonl`): reader A was right in 15, reader B in 14.
+In 18 the wording was at fault, and RULES.md now has a line for each. Those lines also cover 9 texts on
+which both readers had said no under the first wording (8 for F, 1 for D); these were changed and are listed in
+`recheck.jsonl`. They were looked for with text searches over the files both readers had refused, but some came to
+light only because Sonnet said yes, which favours Sonnet on F. With the labels from before this step, F reads: Haiku
+32 of 44 found and 12 of 44 wrong, Sonnet 42 of 44 and 15 of 57 (`classifier_accuracy.py --before-recheck`).
+`--without-reworded` leaves out all 25 texts that led to new wording or were re-checked.
+
+**Classifiers against the settled labels** (`classifier_accuracy.py`; 319 files). "Found" and "wrong" are counts in
+the sample. "Weighted" speaks for the 8,762 texts fetched when the sample was drawn; one case missed in the random half stands
+for about 54 texts, so those intervals are wide.
+
+| Rule | Classifier | True cases found | Wrong among its yes answers | Weighted: found | Weighted: right among yes |
+|---|---|---|---|---|---|
+| A | keywords | 256 of 257 (98-100%) | 13 of 269 (3-8%) | 100 (100-100) | 95 (90-98) |
+| A_CMD | keywords | 172 of 190 (86-94%) | 7 of 179 (2-8%) | 83 (74-91) | 94 (87-98) |
+| B | keywords | 60 of 127 (39-56%) | 6 of 66 (4-18%) | 37 (25-51) | 83 (65-99) |
+| B | Haiku | 98 of 127 (69-84%) | 3 of 101 (1-8%) | 75 (62-86) | 94 (81-100) |
+| B | Sonnet | 124 of 127 (93-99%) | 10 of 134 (4-13%) | 97 (92-100) | 90 (79-99) |
+| C | keywords | 49 of 97 (41-60%) | 6 of 55 (5-22%) | 25 (16-39) | 90 (81-97) |
+| C | Haiku | 83 of 97 (77-91%) | 2 of 85 (1-8%) | 90 (78-97) | 91 (76-100) |
+| C | Sonnet | 92 of 97 (88-98%) | 4 of 96 (2-10%) | 94 (85-100) | 90 (77-100) |
+| D | keywords | 38 of 59 (52-75%) | 23 of 61 (27-50%) | 46 (30-72) | 64 (51-76) |
+| D | Haiku | 45 of 59 (64-85%) | 0 of 45 (0-8%) | 69 (47-92) | 100 (100-100) |
+| D | Sonnet | 56 of 59 (86-98%) | 0 of 56 (0-6%) | 88 (69-100) | 100 (100-100) |
+| E | keywords | 30 of 53 (43-69%) | 11 of 41 (16-42%) | 14 (8-28) | 64 (47-83) |
+| E | Haiku | 42 of 53 (67-88%) | 2 of 44 (1-15%) | 62 (35-92) | 84 (56-100) |
+| E | Sonnet | 51 of 53 (87-99%) | 5 of 56 (4-19%) | 79 (54-100) | 85 (62-99) |
+| F | keywords | 29 of 52 (42-68%) | 14 of 43 (20-47%) | 21 (11-40) | 66 (49-82) |
+| F | Haiku | 37 of 52 (58-82%) | 7 of 44 (8-29%) | 55 (30-81) | 68 (39-94) |
+| F | Sonnet | 50 of 52 (87-99%) | 7 of 57 (6-23%) | 98 (93-100) | 92 (82-97) |
+
+Left out: T001, a list of known gaps 1.5 million characters long. Sonnet was not run on it, and its labels rest on a
+keyword search, not a full reading.
+
+**What a full run would cost and how sure the corrected rates would be** (`compare_plans.py`: a projection for 30,000 texts
+with the make-up of the weighted sample; percent of texts meeting the rule, 95% interval):
+
+| Plan | US dollars | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Keywords | 0 | 20.1-31.8 | 9.2-17.8 | 3.8-9.3 | 3.1-9.8 | 3.5-9.9 |
+| Haiku | 45 | 21.7-29.7 | 10.8-15.2 | 4.3-8.2 | 3.9-8.8 | 3.9-9.1 |
+| Haiku, then Sonnet on every text with any yes | 309 | 22.1-29.1 | 11.2-14.9 | 4.4-8.0 | 3.9-8.9 | 4.7-8.4 |
+| Sonnet | 588 | 22.7-28.2 | 10.9-15.1 | 4.7-7.7 | 4.0-8.2 | 4.8-7.5 |
+
+**Recommendation.** Keywords for A and A_CMD; Haiku for B to F, always published with the correction. Once corrected, Sonnet
+costs 13 times as much and hardly narrows C, D and E, because what limits them is the size of the second read, not the
+classifier. Sonnet is worth its price only where F has to be known closely (its interval is about half as wide)
+or where a statement is made about one named repository; for the second, a Sonnet or human look at just those files is cheaper.
+Reading more files for the second check would narrow every rule.
+
+**How the correction works** (`report.py --accuracy`). Texts are sorted by the classifier's answer and the keyword answer, four
+cells per rule. In each cell the weighted sample says what share truly meets the rule; the corrected rate is the
+average of those shares over the texts being reported. The interval includes the uncertainty of the shares. Use
+`--accuracy-weights weight` for the texts fetched when the sample was drawn and `weight_to_full_lists` for the finished
+set, whose mix of lists is different. Per repository two corrected values are given, because the sample does not say whether errors in
+one repository go together. The report refuses to correct labels made by a model or prompt that was not measured:
+**any edit to the definitions in RULES.md changes the prompt and the accuracy must be measured again.**
+
+Limits: the correction supposes that the classifier errs alike in every group, so a small corrected difference between groups
+is not proof of one; rates for root-level files alone are not corrected; the definitions were tightened on the same files the
+classifiers were then scored on. Cost of this check: 8.76 US dollars (Haiku 0.76, Sonnet 8.00).
+
 ## Known weaknesses
 
-- With so few hand-labelled yes cases for C to F (2 to 4 each), agreement of 37 to 40 out of 40 says little
-  about how many real yes cases are missed. Haiku missed 3 of the 4 hand-labelled D cases and 2 of the 3 E
-  cases; Sonnet missed 1 of each.
-- Rule F is the least reliable with Haiku: of 22 yes answers checked, 12 were clearly right. It takes
-  "verify against upstream docs" and descriptions of fixtures for checks against independent values. E picks
-  up self-review through a review skill and approvals that are permission, not review.
-- One reader wrote the rules and labelled the sample. The brief asks for two independent readers and 300 files.
-- Five of the 22 hand-labelled yes answers for B to F, and three no answers, were marked borderline by the
-  labeller (`validation/hand_labels.json`); the rules need a further decision on: review of regenerated
-  snapshots (D), approval needed to edit one class of tests (D), a run step inside a recipe (B), a human who
-  reads the agent's result before submitting it under their own name (E).
+- F is the hardest rule: the two readers agreed least on it, and Haiku finds 37 of 52 true cases with 7 of its 44 yes answers wrong.
+- Haiku misses true cases of B, D and E more often than it invents them, so its uncorrected rates for these are too low.
 - Haiku is not stable on such passages: between its two runs on the sample (first and current prompt) 5 of
   266 labels changed, 3 of them in rules E and F.
 - A repository that does not exist and a private one are indistinguishable (both HTTP 401).

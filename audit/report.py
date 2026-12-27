@@ -2,6 +2,7 @@
 """Headline rates from the audit's results files, by group, with intervals.
 
     python3 audit/report.py --data DATA_DIR [--out REPORT.md] [--json REPORT.json] [--examples EXAMPLES.tsv]
+        [--accuracy audit/validation/second_read/accuracy.json]
 
 Reads DATA_DIR/results.jsonl (one row per repository) and DATA_DIR/labels.jsonl (one row per distinct text),
 both written by classify.py. Every number printed is a count over those two files; --json writes the same
@@ -18,7 +19,7 @@ Rates are counted two ways:
 Intervals are 95% Wilson score intervals. They treat units as independent, which copied texts and
 repositories of one organisation are not, so read them as a lower bound on the uncertainty.
 """
-import argparse, collections, json, math, os, sys
+import argparse, collections, json, math, os, random, sys
 
 RULES = [("a", "mentions tests"), ("a_cmd", "gives a test command"), ("b", "run tests before done"),
          ("c", "evidence of what was run"), ("d", "forbids weakening tests"), ("e", "reviewer other than author"),
@@ -56,6 +57,99 @@ def table(header, rows):
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------- correction for the classifier's known errors
+# The second read (validation/second_read/) gives, for files drawn with known chances and labelled by two readers, the
+# share of files that truly meet a rule among those that share a classifier answer and a keyword-stage answer (a "cell").
+# The corrected rate is the mean of those shares over the texts being reported: wrong yes answers are taken out and
+# missed cases are put back in proportion. It assumes that a cell's share is the same in the reported texts as in
+# the texts the sample was drawn from.
+DRAWS = 2000
+MIN_CHARS = 40                                       # shorter texts are never sent to a model and hold no rule
+
+
+class Correction:
+    def __init__(self, accuracy, weights="weight", seed=1):
+        self.shares, self.draws, self.by_model = {}, {}, {}
+        rng = random.Random(seed)
+        for name, c in accuracy["classifiers"].items():
+            self.by_model[(c.get("model"), c.get("prompt_sha"))] = name
+            for rule, r in c["rules"].items():
+                for cell, v in r["cells"][weights].items():
+                    k = (name, rule, cell)
+                    self.shares[k] = v["share_true"]
+                    # weighted share on n_eff files -> a beta distribution; the added halves keep a cell with no true case
+                    # found from being treated as certainly empty
+                    t = v["share_true"] * v["n_eff"]
+                    self.draws[k] = [rng.betavariate(t + .5, v["n_eff"] - t + .5) for _ in range(DRAWS)]
+        self.noise = [rng.gauss(0, 1) for _ in range(DRAWS)]
+
+    def cell(self, L, rule):
+        """Which cell of the accuracy table a labelled text falls in; None for a text too short to hold a rule."""
+        if L["chars"] < MIN_CHARS:
+            return None
+        if L["final_from"][rule] == "model":
+            name = self.by_model.get((L.get("model_name"), L.get("prompt_sha")))
+            if name is None:
+                raise SystemExit(f"no measured accuracy for model {L.get('model_name')} with prompt {L.get('prompt_sha')}: "
+                                 "classify again with the measured prompt, or measure this one")
+        else:
+            name = "keywords"
+        k = (name, rule, f"{int(L['final'][rule])}{int(L['kw'][rule])}")
+        if k not in self.shares:
+            raise SystemExit(f"the second read holds no file in cell {k}")
+        return k
+
+    def texts(self, cells):
+        """Corrected share of texts that meet the rule. cells: one entry per text, as returned by cell()."""
+        n, count = len(cells), collections.Counter(c for c in cells if c)
+        if not n:
+            return None
+        f = lambda val: sum(m * val(k) for k, m in count.items()) / n
+        point = f(lambda k: self.shares[k])
+        ds = []
+        for i in range(DRAWS):
+            p = f(lambda k: self.draws[k][i])
+            ds.append(p + self.noise[i] * math.sqrt(p * (1 - p) / n))
+        return self._result(point, point, ds, ds, n)
+
+    def repositories(self, repos):
+        """Corrected share of repositories with at least one text that meets the rule. repos: a list of cells per repository.
+        The sample cannot say how a classifier's errors go together within one repository, so two answers are given: 'lo_model' if they
+        go together completely (the likeliest text decides) and 'hi_model' if they are independent (every text is
+        one more chance). The truth lies between; the interval runs from the low end of the first to the high end of the second."""
+        n = len(repos)
+        if not n:
+            return None
+        sigs = collections.Counter(tuple(sorted(collections.Counter(c for c in r if c).items())) for r in repos)
+
+        def both(val):
+            v = {k: val(k) for sig in sigs for k, _ in sig}
+            lo = sum(m * max((v[k] for k, _ in sig), default=0) for sig, m in sigs.items()) / n
+            hi = sum(m * (1 - math.prod((1 - v[k]) ** j for k, j in sig)) for sig, m in sigs.items()) / n
+            return lo, hi
+        lo, hi = both(lambda k: self.shares[k])
+        dl, dh = [], []
+        for i in range(DRAWS):
+            l, h = both(lambda k: self.draws[k][i])
+            dl.append(l + self.noise[i] * math.sqrt(l * (1 - l) / n))
+            dh.append(h + self.noise[i] * math.sqrt(h * (1 - h) / n))
+        return self._result(lo, hi, dl, dh, n)
+
+    @staticmethod
+    def _result(lo_model, hi_model, dl, dh, n):
+        dl, dh = sorted(dl), sorted(dh)
+        r = lambda x: round(100 * min(1.0, max(0.0, x)), 2)
+        return {"n": n, "pct_lo_model": r(lo_model), "pct_hi_model": r(hi_model),
+                "lo": r(dl[int(.025 * len(dl))]), "hi": r(dh[int(.975 * len(dh))])}
+
+
+def corrected_cell(k, n, c):
+    if not n or c is None:
+        return "-"
+    mid = f"{c['pct_lo_model']:.1f}" if c["pct_lo_model"] == c["pct_hi_model"] else f"{c['pct_lo_model']:.1f} to {c['pct_hi_model']:.1f}"
+    return f"{100 * k / n:.1f}% -> {mid}% ({c['lo']:.1f}-{c['hi']:.1f})"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--data", required=True)
@@ -64,6 +158,9 @@ def main():
     ap.add_argument("--examples", help="write every file that meets c, d, e or f, with its quote, as TSV")
     ap.add_argument("--precedence", default="research,general,ai-native")
     ap.add_argument("--max-list", type=int, default=40, help="rows shown per list in the report")
+    ap.add_argument("--accuracy", help="validation/second_read/accuracy.json: also give every rate corrected for the classifier's measured errors")
+    ap.add_argument("--accuracy-weights", default="weight", choices=["weight", "weight_to_full_lists"],
+                    help="which sampling weights the correction uses (weight: the texts fetched when the sample was drawn)")
     a = ap.parse_args()
     prec = a.precedence.split(",")
     repos = [json.loads(l) for l in open(os.path.join(a.data, "results.jsonl"), encoding="utf-8")]
@@ -174,6 +271,33 @@ def main():
     md += ["", "## Per distinct text", "",
            "A text carried by repositories of two groups is counted in both group columns and once under all.", "",
            table(["rule"] + [f"{g} (n={len(tb[g])})" for g in cols], rows)]
+
+    # ---- the same rates, corrected for what the classifier gets wrong
+    if a.accuracy:
+        with open(a.accuracy, encoding="utf-8") as fh:
+            corr = Correction(json.load(fh), a.accuracy_weights)
+        J["corrected"] = {"weights": a.accuracy_weights, "per_distinct_text": {}, "per_repository": {}}
+        rt, rr = [], []
+        for rule, name in RULES:
+            cell_of = {L["text_sha"]: corr.cell(L, rule) for L in tb["all"]}
+            row_t, row_r = [f"{rule.upper()} {name}"], [f"{rule.upper()} {name}"]
+            for g in cols:
+                ct = corr.texts([cell_of[L["text_sha"]] for L in tb[g]])
+                cr = corr.repositories([[cell_of[s] for s in {f["text_sha"] for f in r["files"] if f["kind"] in COUNTED}] for r in base[g]])
+                J["corrected"]["per_distinct_text"].setdefault(g, {})[rule] = ct
+                J["corrected"]["per_repository"].setdefault(g, {})[rule] = cr
+                row_t.append(corrected_cell(sum(L["final"][rule] for L in tb[g]), len(tb[g]), ct))
+                row_r.append(corrected_cell(sum(r["labels"][rule] for r in base[g]), len(base[g]), cr))
+            rt.append(row_t); rr.append(row_r)
+        md += ["", "## Rates corrected for the classifier's measured errors", "",
+               "Each cell: rate as classified -> corrected rate (95% interval that includes the uncertainty of the second read). "
+               "The correction uses the 319 files labelled independently by two readers (two runs of one language model) (`validation/second_read/`), weighted by "
+               "their chance of being drawn. It assumes the classifier errs alike in every group.", "",
+               "### Per distinct text", "", table(["rule"] + [f"{g} (n={len(tb[g])})" for g in cols], rt), "",
+               "### Per repository", "",
+               "Two corrected values: the first if errors within one repository go together, the second if they are independent. "
+               "The sample cannot tell which, and the gap is large for rules that are easy to miss in repositories with many files.", "",
+               table(["rule"] + [f"{g} (n={len(base[g])})" for g in cols], rr)]
 
     # ---- how the labels were made
     allt = tb["all"]

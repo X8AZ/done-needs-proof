@@ -79,3 +79,76 @@ def test_wilson_interval():
     lo, hi = report.wilson(50, 100)
     assert 0.40 < lo < 0.41 and 0.59 < hi < 0.60
     assert report.wilson(0, 0) == (None, None)
+
+
+def _accuracy(cells, name="haiku", rule="c"):
+    return {"classifiers": {name: {"model": "m1", "prompt_sha": "p1", "rules": {rule: {"cells": {"weight": cells}}}}}}
+
+
+def _label(said, kw=0, chars=500, rule="c", sha="p1", src="model"):
+    return {"chars": chars, "final": {rule: said}, "kw": {rule: kw}, "final_from": {rule: src}, "model_name": "m1", "prompt_sha": sha}
+
+
+CELLS = {"11": {"share_true": 0.9, "n_eff": 40}, "10": {"share_true": 0.6, "n_eff": 30},
+         "01": {"share_true": 0.25, "n_eff": 40}, "00": {"share_true": 0.01, "n_eff": 150}}
+
+
+def test_correction_removes_wrong_yes_and_adds_missed():
+    co = report.Correction(_accuracy(CELLS))
+    texts = [_label(1, 1)] * 50 + [_label(1, 0)] * 50 + [_label(0, 1)] * 100 + [_label(0, 0)] * 780 + [_label(0, 0, chars=10)] * 20
+    r = co.texts([co.cell(L, "c") for L in texts])
+    assert r["n"] == 1000
+    # 50 x .9 + 50 x .6 + 100 x .25 + 780 x .01 = 107.8; the 20 texts too short to hold a rule add nothing
+    assert r["pct_lo_model"] == r["pct_hi_model"] == 10.78
+    assert r["lo"] < 10.78 < r["hi"]
+    assert r["hi"] - r["lo"] > 2 * 1.92                    # wider than the 1.92 points either side from counting 1,000 texts alone
+
+
+def test_correction_recovers_a_known_rate_from_a_weighted_sample():
+    """Made-up population with a known answer: a weak classifier, and a sample that over-draws keyword hits."""
+    import random
+    rng = random.Random(3)
+    pop = []
+    for _ in range(40000):
+        t = rng.random() < 0.08
+        kw = int(rng.random() < (0.6 if t else 0.05))
+        pop.append((int(t), int(rng.random() < (0.65 if t else 0.03)), kw))
+    truth = 100 * sum(p[0] for p in pop) / len(pop)
+    said = 100 * sum(p[1] for p in pop) / len(pop)
+    drawn = [(p, 1 / q) for p in pop for q in [0.2 if p[2] else 0.03] if rng.random() < q]
+    cells = {}
+    for s in (0, 1):
+        for k in (0, 1):
+            sel = [(p[0], w) for p, w in drawn if p[1:] == (s, k)]
+            s1, s2 = sum(w for _, w in sel), sum(w * w for _, w in sel)
+            cells[f"{s}{k}"] = {"share_true": sum(t * w for t, w in sel) / s1, "n_eff": s1 * s1 / s2}
+    co = report.Correction(_accuracy(cells))
+    r = co.texts([co.cell(_label(s, k), "c") for _, s, k in pop])
+    assert abs(r["pct_lo_model"] - truth) < abs(said - truth) / 2 + 0.3
+    assert r["lo"] < truth < r["hi"]
+
+
+def test_correction_of_repositories_gives_both_ends():
+    co = report.Correction(_accuracy(CELLS))
+    no, yes = co.cell(_label(0, 0), "c"), co.cell(_label(1, 1), "c")
+    one = co.repositories([[no]] * 100)
+    assert one["pct_lo_model"] == one["pct_hi_model"] == 1.0          # one text each: nothing to assume
+    many = co.repositories([[no] * 20 + [yes]] * 50 + [[no] * 20] * 50 + [[None]] * 100)
+    assert many["pct_lo_model"] == round(100 * (50 * .9 + 50 * .01) / 200, 2)
+    assert many["pct_hi_model"] == round(100 * (50 * (1 - .1 * .99 ** 20) + 50 * (1 - .99 ** 20)) / 200, 2)
+    assert many["lo"] < many["pct_lo_model"] < many["pct_hi_model"] < many["hi"]
+
+
+def test_correction_refuses_an_unmeasured_prompt():
+    import pytest
+    co = report.Correction(_accuracy(CELLS))
+    with pytest.raises(SystemExit):
+        co.cell(_label(1, 1, sha="another"), "c")
+
+
+def test_settled_labels_are_the_agreement_the_rulings_and_the_recheck():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "validation"))
+    import settle
+    readers = settle.load("readers.jsonl")
+    s = settle.apply_recheck(settle.settle(readers, settle.load("rulings.jsonl")), readers, settle.load("recheck.jsonl"))
+    assert {r["id"]: r["labels"] for r in settle.load("settled.jsonl")} == s and len(s) == 320
