@@ -28,11 +28,13 @@ Counts:
 - "Run `pytest` before pushing."
 - "Tests live in `tests/`; fixtures are in `conftest.py`."
 - "Add unit tests for new features."
+- "This project has no automated tests." (It tells the reader where the project stands on tests.)
 
 Does not count:
 - "test" in another sense only: a statistical test the software implements ("Kolmogorov-Smirnov test"), "A/B test",
   "TestFlight", a "test environment" to deploy to, "latest", "contest".
 - Only manual checking ("open the page and click around") with no automated tests mentioned.
+- A saying about testing that is not about this project's tests ("passing tests are not proof").
 
 ## A_CMD. Gives a test command
 
@@ -48,6 +50,7 @@ Does not count:
 - "Run the tests" or "make sure tests pass" with no command anywhere in the file.
 - Naming the framework without an invocation: "We use pytest and Vitest."
 - Commands that only build, lint, format or type-check: "`ruff check`", "`mypy .`", "`npm run build`", "`pre-commit run`".
+- A command the file itself marks as only an illustration ("conceptual", "for example, something like").
 
 ## B. Says to run tests before the work is called done
 
@@ -64,7 +67,9 @@ Counts:
 - A heading "Before submitting a PR" followed by a list that includes "`pytest` passes" or "run the tests".
 - A numbered workflow in which running tests comes before commit or PR: "1. Make the change 2. Run `cargo test` 3. Commit."
 - "Verify your changes by running the relevant tests."
-- A rule for a class of changes: "When refactoring, ensure tests pass before and after."
+- A rule for a class of changes: "When refactoring, ensure tests pass before and after", "A new endpoint must come
+  with a contract test that passes."
+- A fixed workflow with a verification step before the finishing step, where the file says that step runs the tests.
 
 Does not count:
 - How-to only: "Tests: `pnpm run test`", "To run the tests use `pytest`", "Run a single test with `-k name`".
@@ -73,14 +78,17 @@ Does not count:
 - Checks that are not tests: "Run `ruff` and `mypy` before committing", "Make sure the build passes."
 - "Make sure CI is green" with no mention that the writer must run tests.
 - Loose encouragement with no condition attached: "Run tests often", "Testing is important."
+- An optional test step: "You may run a single test locally before pushing; CI does the rest."
+- A check or gate script that must be green ("`make check` must pass before hand-off") when nothing in the file says
+  that it runs tests.
 
 ## C. Asks for evidence of what was run, or forbids claiming a pass without running
 
 **Yes if** the file does either of these:
 1. asks the writer to show what checks were actually run so someone else can see or repeat them: the commands,
    their output or results, which tests were run and which were not; or
-2. forbids saying that something passes, works or is fixed without having run the check, or requires saying so
-   plainly when a check could not be run.
+2. forbids saying that something passes, works, is fixed or was checked without having run the check, or saying more
+   than the check showed, or requires saying so plainly when a check could not be run.
 
 Counts:
 - "In the PR description, list the commands you ran and their results."
@@ -89,12 +97,16 @@ Counts:
 - "Tell the human which tests you ran and which you could not run."
 - "If you could not run the test suite, say so; do not imply it passed."
 - "Describe how you tested the change" / "State what testing was done" as a required part of the PR or the final message.
-- "Performance claims must come with the benchmark command and numbers."
+- "Performance claims must come with the benchmark command and numbers", "Always give the hardware and the number of
+  runs with a timing."
+- "Do not call a partial run a full validation."
 
 Does not count:
 - "Summarise your changes", "Write a clear PR description" (no evidence of checking asked for).
 - A bare "Test plan" heading in a PR template, or a to-do list of tests someone should run later.
-- "Verify your work", "Double-check before finishing" (checking is asked for, showing it is not).
+- "Verify your work", "Double-check before finishing" (checking is asked for, showing it is not). The same goes for a
+  check that proves something to the person doing it ("break the code and see that the test fails") when nobody is to
+  be told the result.
 - "Include screenshots for UI changes" (a picture of the result, not a record of a check).
 - "Capture the output to a log file" as a debugging tip.
 - "Disclose that AI was used" (about authorship, not about checks).
@@ -103,8 +115,9 @@ Does not count:
 
 **Yes if** the file forbids changing the tests or their expectations in order to get a pass: deleting, skipping,
 disabling, commenting out, marking as expected-failure, loosening tolerances or assertions, rewriting expected
-values or snapshots without checking them, or mocking away the thing under test. A general ban on modifying
-existing tests without permission also counts.
+values or snapshots without checking them, copying the code's current output into the expected value, or mocking away
+the thing under test. A general ban on modifying existing tests without permission, or on committing skipped tests,
+also counts, whatever reason the file gives.
 
 Counts:
 - "Never delete, skip or weaken a failing test to make it pass; report the failure instead."
@@ -112,14 +125,15 @@ Counts:
 - "Do not modify existing tests unless explicitly asked."
 - "Don't loosen tolerances to make a test pass."
 - "Do not add `@pytest.mark.skip` or `xfail` to get CI green."
-- "Never update snapshots blindly; confirm the change is intended."
+- "Never update snapshots blindly; confirm the change is intended", "Replace a stored baseline only after looking at what changed."
+- "No `.skip` in committed tests."
 - "Don't disable failing CI test jobs."
 
 Does not count:
 - "Never skip tests for new code", "Don't skip the testing step" (means: always write or run tests).
 - "Keep the tests green", "Tests must not be flaky."
 - "Never use `--no-verify`" on its own (about commit hooks, not tests).
-- Test-style rules: "Avoid mocks where possible", "Don't leave `.only` in test files."
+- Test-style rules: "Avoid mocks where possible", "Don't leave `.only` in test files" (with no word on `.skip`).
 - "Do not edit generated files" where tests are not mentioned.
 
 ## E. Requires a reviewer other than the author
@@ -131,14 +145,16 @@ or a second agent or model for the first one's work.
 Counts:
 - "All AI-generated changes must be reviewed by a human before they are submitted."
 - "Do not merge your own PR; wait for a maintainer's approval."
-- "Every PR needs approval from a code owner."
+- "Every PR needs approval from a code owner", "The bot merges a PR once it has a maintainer's approval" (approval is a
+  stated condition of merging).
 - "Before handing back, launch a review subagent on a different model."
 - "Show the diff to the user and wait for their review before committing."
 - "You must read and understand every line the AI wrote before opening a PR" (addressed to the human contributor).
 
 Does not count:
 - Self-review: "Review your own diff before committing", "Re-read your changes."
-- Permission, not review: "Ask before pushing", "Never commit without the user's say-so."
+- Permission, not review: "Ask before pushing", "Never commit without the user's say-so", "Adding a dependency needs the
+  user's approval" (leave to make a kind of change, given before it is made).
 - Responsibility without review: "The contributor is accountable for the code they submit."
 - Instructions for the agent acting as a reviewer: "When reviewing a PR, check for missing tests."
 - Process description with no requirement: "Open a pull request against `main`", "Maintainers may leave comments."
@@ -149,8 +165,9 @@ Does not count:
 **Yes if** the file asks that correctness be checked against something that does not come from the code being
 changed: an analytic or closed-form solution, published or reference values, a hand calculation, an independent
 or reference implementation, official test vectors or a conformance suite, a known physical or mathematical
-property (a conservation law, a symmetry, a limiting case, a convergence order), or forbids generating expected
-values from the code under test.
+property (a conservation law, a symmetry, a limiting case, a convergence order), or the recorded answers of a real
+outside system; or forbids generating expected values from the code under test. A plain statement of what the
+project's tests are compared with counts as asking ("The solver is tested against closed-form solutions").
 
 Counts:
 - "Compare results against analytic solutions or published values, not only shapes."
@@ -160,10 +177,12 @@ Counts:
 - "Check that total energy is conserved to round-off."
 - "Do not produce expected outputs by running the function you are testing."
 - "Check the encoder against the official test vectors in the RFC."
+- "Fixtures must be recorded from the live API, not written by hand."
 
 Does not count:
-- Regression baselines made by the code itself: "Update the golden files", "Add a snapshot test", "Compare with
-  the output on `main`."
+- Regression baselines made by the code itself, an older version of it included: "Update the golden files", "Add a
+  snapshot test", "Compare with the output on `main`", "Check against the outputs recorded before the rewrite."
+- How the code should behave, with no comparison asked for: "Match NumPy's broadcasting rules."
 - How to compare, not against what: "Use `np.testing.assert_allclose`", "Use approximate comparisons for floats."
 - Vague accuracy talk: "Make sure results are numerically accurate", "Scientific correctness matters."
 - Speed benchmarks: "Benchmark against the previous version."
@@ -181,7 +200,7 @@ would choose differently can re-count from the published per-file labels and quo
    for the claim that few files ask for this.
 2. **"Make sure CI passes" alone does not count for B.** It does not tell the writer to run anything.
 3. **`make check`, `just ci`, `npm run verify` and similar count as test commands only if the file says they run
-   tests** (or the name contains "test").
+   tests** (or the name contains "test"). The same holds for B.
 4. **A human reading AI-written code before submitting counts for E.** The author is the agent; the human is
    someone else. A statement of responsibility with no reading or review required does not count.
 5. **"Ask before committing" does not count for E.** Permission is not review.
@@ -193,6 +212,12 @@ would choose differently can re-count from the published per-file labels and quo
 9. **Human documents reached through a pointer** (for example CONTRIBUTING.md named by a two-line AGENTS.md) are
    labelled by the same rules. `CONVENTIONS.md` is collected because aider reads it, but it is often an older
    human document; the report can exclude it.
+
+10. **"There are no tests here" counts for A** (it says where the project stands on tests) and for nothing else.
+11. **A ban on committed `.skip` counts for D even as a style rule.** It is part of a much-copied template, so counting it
+    makes D larger, again the cautious direction.
+12. **A statement of practice counts for F** ("tested against hand-computed values"): an agent is expected to keep to it.
+    Again the generous reading.
 
 ## Stage 1: keywords (free, deterministic)
 
@@ -230,7 +255,11 @@ Final labels: A and A_CMD from stage 1; B to F from stage 2 where it has been ru
 
 ### What changed after the first test, and what it measured
 
-The definitions above were written before the 40-file validation sample was read and have not been changed.
+The definitions above were written before the 40-file validation sample was read. They were changed once since, after
+two readers had labelled 320 further files with the first wording: 18 of their 29 disagreements came from the wording, and
+the lines that settle them were added (`validation/second_read/rulings.jsonl` names each case; the first wording is
+in the git history). The added examples are paraphrases, not copies of sample files. The added lines also
+turned round 9 labels on which both readers had agreed, 8 of them for F (`validation/second_read/recheck.jsonl`).
 The output section of the prompt has: the first version asked only for a quote and an answer
 (`validation/prompt_v1_output_section.txt`), and both models answered no on a file that says "A human must
 review, understand and test every change" while answering yes when asked to explain. The current version asks

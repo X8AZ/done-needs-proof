@@ -1,0 +1,14 @@
+{
+ "keywords": {
+  "model": null,
+  "prompt_sha": null
+ },
+ "haiku": {
+  "model": "claude-haiku-5-5",
+  "prompt_sha": "5919f06334fb"
+ },
+ "sonnet": {
+  "model": "claude-sonnet-5-6",
+  "prompt_sha": "5919f06334fb"
+ }
+}

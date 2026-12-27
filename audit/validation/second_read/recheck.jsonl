@@ -1,0 +1,9 @@
+{"id": "T009", "rule": "f", "both_readers_said": 0, "label": 1, "why": "'tau_tokens against the reference implementations' states what the token tests are compared with."}
+{"id": "T015", "rule": "f", "both_readers_said": 0, "label": 1, "why": "The conformance workflow is a suite run against another project's API specification."}
+{"id": "T093", "rule": "f", "both_readers_said": 0, "label": 1, "why": "Recordings must be made against the real provider and never written by hand: the added line on recorded answers of a real outside system."}
+{"id": "T096", "rule": "f", "both_readers_said": 0, "label": 1, "why": "States that the test suites assert the linearity of the transforms, a known mathematical property."}
+{"id": "T172", "rule": "f", "both_readers_said": 0, "label": 1, "why": "States that the ID generator is held equal to another implementation's by shared test vectors."}
+{"id": "T206", "rule": "f", "both_readers_said": 0, "label": 1, "why": "'Validation tests (against analytical solutions and experimental data)' is a plain statement of practice."}
+{"id": "T222", "rule": "f", "both_readers_said": 0, "label": 1, "why": "'closed-form behavior' tests: a plain statement of practice."}
+{"id": "T256", "rule": "f", "both_readers_said": 0, "label": 1, "why": "States that the exact types go through the ring and field law tests, known mathematical properties."}
+{"id": "T251", "rule": "d", "both_readers_said": 0, "label": 1, "why": "The recorded reference may be replaced only for an intended numerical change, in a commit of its own that says so: same ruling as T311."}

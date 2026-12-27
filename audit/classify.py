@@ -509,6 +509,7 @@ def main():
                 else:
                     labels[sha]["model"] = c["labels"]
                     labels[sha]["model_name"] = c["model"]
+                    labels[sha]["prompt_sha"] = c["prompt_sha"]
                 if not c["cached"]:
                     cost += c.get("cost_usd") or 0; n_new += 1; chars_new += c.get("chars") or 0
                 if done % 100 == 0 or done == len(want):
@@ -533,7 +534,7 @@ def main():
                 with open(os.path.join(cache_dir, sorted(fns)[0]), encoding="utf-8") as fh:
                     c = json.load(fh)
                 if c.get("labels"):
-                    labels[sha]["model"] = c["labels"]; labels[sha]["model_name"] = c["model"]
+                    labels[sha]["model"] = c["labels"]; labels[sha]["model_name"] = c["model"]; labels[sha]["prompt_sha"] = c["prompt_sha"]
 
     for sha, L in labels.items():
         final, src, fq, unverified = {}, {}, {}, []
