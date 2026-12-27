@@ -1,0 +1,500 @@
+{
+ "labelled_at": "2026-12-27T18:06:49Z",
+ "labeller": "the agent that wrote RULES.md (claude-fable-5-2), reading each file in full, before any classifier output existed",
+ "labels": {
+  "S01": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S02": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 1,
+   "c": 1,
+   "d": 0,
+   "e": 1,
+   "f": 0,
+   "quotes": {
+    "b": "After your changes are done, run `make format` ... then run the full suite with `make test`.",
+    "c": "please include the benchmark script, with inputs and results, in the pull request description",
+    "e": "a human must still validate it before opening issues or pull requests / The human submitter is responsible for: Reviewing all AI-generated code"
+   },
+   "borderline": {}
+  },
+  "S03": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S04": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S05": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 1,
+   "d": 0,
+   "e": 1,
+   "f": 0,
+   "quotes": {
+    "c": "Say tests pass, coverage rose, or benchmarks improved only if you ran them to completion.",
+    "e": "A human is in the loop. Choose the task, read the result before asking anyone else to"
+   },
+   "borderline": {}
+  },
+  "S06": {
+   "a": 1,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {
+    "c": "\"Explain the user impact, evidence, and trade-offs\" - evidence of the bug, not a record of checks run; labelled no"
+   }
+  },
+  "S07": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S08": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 1,
+   "c": 1,
+   "d": 1,
+   "e": 0,
+   "f": 0,
+   "quotes": {
+    "b": "run `make check` (or let the CI run) before asking for review",
+    "c": "In the PR description, say what you ran (build, tests, machine) and what you did not run.",
+    "d": "Do not change the last digits of existing references without a reason given in the PR."
+   },
+   "borderline": {}
+  },
+  "S09": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 1,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {
+    "b": "Before submitting any patch, at minimum: ... 2. Relevant tests pass."
+   },
+   "borderline": {
+    "c": "\"Before claiming a bug exists, reproduce it\" - about claiming a bug, not a pass; labelled no"
+   }
+  },
+  "S10": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 1,
+   "c": 0,
+   "d": 1,
+   "e": 0,
+   "f": 1,
+   "quotes": {
+    "b": "Run `make test` once, before you open the pull request.",
+    "d": "Never loosen a tolerance or search for a seed to make a test pass.",
+    "f": "compared with a value worked out by hand or with NumPy"
+   },
+   "borderline": {}
+  },
+  "S11": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 0,
+   "d": 1,
+   "e": 0,
+   "f": 0,
+   "quotes": {
+    "d": "After running the tests, always review the contents of any snapshots that have been added or updated."
+   },
+   "borderline": {
+    "d": "requires review of regenerated snapshots (positive form of \"never update snapshots blindly\"); labelled yes"
+   }
+  },
+  "S12": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S13": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S14": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 1,
+   "c": 0,
+   "d": 0,
+   "e": 1,
+   "f": 0,
+   "quotes": {
+    "b": "run them with `pytest` before submitting",
+    "e": "A human must review, understand and test every change"
+   },
+   "borderline": {}
+  },
+  "S15": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S16": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S17": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S18": {
+   "a": 1,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {
+    "a": "only \"test data\" in a list of things not to write; labelled yes"
+   }
+  },
+  "S19": {
+   "a": 1,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 1,
+   "e": 0,
+   "f": 0,
+   "quotes": {
+    "d": "Before making changes that are externally visible or scientifically consequential (... reproducibility-test edits ...) ... require explicit user approval"
+   },
+   "borderline": {
+    "d": "ban on editing one class of tests without approval; labelled yes"
+   }
+  },
+  "S20": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S21": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S22": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S23": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S24": {
+   "a": 1,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 1,
+   "quotes": {
+    "f": "A new rule is a new case in every file, never a generated fixture (contract tests that mirror Python redis-py behaviour)"
+   },
+   "borderline": {
+    "f": "cross-implementation contract tests required, generated fixtures forbidden; labelled yes"
+   }
+  },
+  "S25": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S26": {
+   "a": 1,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {
+    "b": "\"verify with the existing tests or a one-off command\" - tests are one of two options; labelled no"
+   }
+  },
+  "S27": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S28": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S29": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S30": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S31": {
+   "a": 1,
+   "a_cmd": 0,
+   "b": 1,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {
+    "b": "Run them for any change to the preview server, the dev server, the project serve path, the watchers or the port helpers."
+   },
+   "borderline": {}
+  },
+  "S32": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S33": {
+   "a": 1,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S34": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S35": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S36": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 1,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {
+    "b": "Verify without UPDATE before finishing: cargo test -p swc_ecma_parser."
+   },
+   "borderline": {}
+  },
+  "S37": {
+   "a": 0,
+   "a_cmd": 0,
+   "b": 0,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {},
+   "borderline": {}
+  },
+  "S38": {
+   "a": 1,
+   "a_cmd": 0,
+   "b": 1,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {
+    "b": "confirm from the test output that the case ran. Validate in double precision first"
+   },
+   "borderline": {
+    "b": "imperatives to validate with the tests for every change, no explicit \"run\"; labelled yes"
+   }
+  },
+  "S39": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 1,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {
+    "b": "Verify without UPDATE before finishing: cargo test -p swc_plugin_backend_tests."
+   },
+   "borderline": {}
+  },
+  "S40": {
+   "a": 1,
+   "a_cmd": 1,
+   "b": 1,
+   "c": 0,
+   "d": 0,
+   "e": 0,
+   "f": 0,
+   "quotes": {
+    "b": "### 6. Write tests ... Run: `pnpm exec jest --no-watch <camelCase>.test.ts`."
+   },
+   "borderline": {
+    "b": "run step inside a numbered recipe, no commit step after it; labelled yes"
+   }
+  }
+ }
+}

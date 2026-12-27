@@ -1,0 +1,410 @@
+{
+ "seed": 20261227,
+ "design": "20 uniformly at random from root-level core files + 20 from all other non-skill files (nested core, rules, pointer targets); unit = distinct text; population sorted by text_sha",
+ "population": {
+  "root": 454,
+  "other": 1412
+ },
+ "sample": [
+  {
+   "text_sha": "e9738098731e9e835c453b84",
+   "repo": "holoviz/panel",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "ce7cb5a8d92290a521225f33a92302ca184709e4",
+   "bytes": 627,
+   "stratum": "root",
+   "id": "S01"
+  },
+  {
+   "text_sha": "ee48c725ba1b72a67c69dbcb",
+   "repo": "elixir-lang/elixir",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "91fb05be64cb8f31354ff4db2ae7d89ad1930b0d",
+   "bytes": 9854,
+   "stratum": "root",
+   "id": "S02"
+  },
+  {
+   "text_sha": "c6481a14c1d42f9576909572",
+   "repo": "microsoft/vscode",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "60e93c4cc64a5034f05693dffe83739d29e6f4ce",
+   "bytes": 485,
+   "stratum": "root",
+   "id": "S03"
+  },
+  {
+   "text_sha": "1dc2ec9c7f3a19e7cef7078a",
+   "repo": "theislab/cellrank",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "83beb75914bc775ca624b65a595e0e8a6ae0826c",
+   "bytes": 7836,
+   "stratum": "root",
+   "id": "S04"
+  },
+  {
+   "text_sha": "0f7721bf8af6ac2bc83a0589",
+   "repo": "QuantEcon/QuantEcon.py",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "0af14db127660d095308d2a6cef3a1fd119bc36e",
+   "bytes": 3652,
+   "stratum": "root",
+   "id": "S05"
+  },
+  {
+   "text_sha": "a1eed088c92254dc5cab2779",
+   "repo": "pymc-devs/pymc",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "3fbf2eef6179cb72038681ee1697ba988b4842d6",
+   "bytes": 3299,
+   "stratum": "root",
+   "id": "S06"
+  },
+  {
+   "text_sha": "6048298f0865893fba84dd2e",
+   "repo": "microsoft/playwright",
+   "path": ".github/copilot-instructions.md",
+   "kind": "core",
+   "blob": "087cc6101df5e8c4f3862b655368b79634f457e4",
+   "bytes": 635,
+   "stratum": "root",
+   "id": "S07"
+  },
+  {
+   "text_sha": "1c50a5a9b63d65af15c7a1fd",
+   "repo": "plumed/plumed2",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "ec4e00af98a45f9c8ec5f6c609aa07cf4d67946f",
+   "bytes": 16812,
+   "stratum": "root",
+   "id": "S08"
+  },
+  {
+   "text_sha": "f622aac61d2b8b6e37c8c7e5",
+   "repo": "vim/vim",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "7a03d9925ae5fcb3f7927397914c1ac2b0d2bc1e",
+   "bytes": 17942,
+   "stratum": "root",
+   "id": "S09"
+  },
+  {
+   "text_sha": "eee69f75dd7761c794c09473",
+   "repo": "blackjax-devs/blackjax",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "8bce0c84074f29ebf6fb34bc9f3916745696a27c",
+   "bytes": 3178,
+   "stratum": "root",
+   "id": "S10"
+  },
+  {
+   "text_sha": "3916017e881d50d350696846",
+   "repo": "astral-sh/ruff",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "9280c7924c03479cb9046c0bd293e4a3ef5fd172",
+   "bytes": 21802,
+   "stratum": "root",
+   "id": "S11"
+  },
+  {
+   "text_sha": "e5751a28c480c74afb6bcc68",
+   "repo": "remix-run/react-router",
+   "path": "CLAUDE.md",
+   "kind": "core",
+   "blob": "2617081a7a0f2abf25efe066769127699c3246d9",
+   "bytes": 446,
+   "stratum": "root",
+   "id": "S12"
+  },
+  {
+   "text_sha": "49fe97dba203a0f48fe4b422",
+   "repo": "deepset-ai/haystack",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "d3891e3a6e6929fb0dfd0c6e512e60d13e654c1f",
+   "bytes": 9001,
+   "stratum": "root",
+   "id": "S13"
+  },
+  {
+   "text_sha": "6d2572161b57c2866f28f6df",
+   "repo": "dipy/dipy",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "d6f901b6d28379434986d8c64fd11dcb7920dad1",
+   "bytes": 2153,
+   "stratum": "root",
+   "id": "S14"
+  },
+  {
+   "text_sha": "3e69f105d7195c9a685bbf31",
+   "repo": "qdrant/qdrant",
+   "path": "CLAUDE.md",
+   "kind": "core",
+   "blob": "83d3e26d44b9d20eed6c7e1773be079ca9c66339",
+   "bytes": 5589,
+   "stratum": "root",
+   "id": "S15"
+  },
+  {
+   "text_sha": "18a795f414b31ac2b83c7fd1",
+   "repo": "enthought/mayavi",
+   "path": "CLAUDE.md",
+   "kind": "core",
+   "blob": "956e2e51b368f9ca5e4490a941d2d94b56d98d9d",
+   "bytes": 28998,
+   "stratum": "root",
+   "id": "S16"
+  },
+  {
+   "text_sha": "b822d8fcbe08bc981242dfa9",
+   "repo": "geodynamics/aspect",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "2b5d732f0878892ab6fedf2f570b348570e0d5d4",
+   "bytes": 1368,
+   "stratum": "root",
+   "id": "S17"
+  },
+  {
+   "text_sha": "3b40250292e85d7ba8a7bf59",
+   "repo": "jupyterhub/jupyterhub",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "06eb154d0c07090c4756fe615c1cee191e06b6e4",
+   "bytes": 170,
+   "stratum": "root",
+   "id": "S18"
+  },
+  {
+   "text_sha": "b5858e529a6d64defde0ab0d",
+   "repo": "CliMA/ClimaCore.jl",
+   "path": "AGENTS.md",
+   "kind": "core",
+   "blob": "a884a015d5c8bd320ac2643afd95f97957961232",
+   "bytes": 2418,
+   "stratum": "root",
+   "id": "S19"
+  },
+  {
+   "text_sha": "501ae39980dadda5d426631a",
+   "repo": "pytorch/pytorch",
+   "path": ".github/copilot-instructions.md",
+   "kind": "core",
+   "blob": "6939c56d8b768559afbde3611e97d82ec6380b5a",
+   "bytes": 4865,
+   "stratum": "root",
+   "id": "S20"
+  },
+  {
+   "text_sha": "8b847e44b32cb438e50cc70a",
+   "repo": "grpc/grpc",
+   "path": "src/core/credentials/AGENTS.md",
+   "kind": "core",
+   "blob": "5b7caacf1aa780847a13159c50ee0f59aefd24a7",
+   "bytes": 870,
+   "stratum": "other",
+   "id": "S21"
+  },
+  {
+   "text_sha": "4d5a652a2ce63cb5e01de80b",
+   "repo": "dbt-labs/dbt-core",
+   "path": "crates/dbt-adbc/AGENTS.md",
+   "kind": "core",
+   "blob": "4814ea5ebb38b153160d91ba801d5ee23bcb3f2e",
+   "bytes": 109,
+   "stratum": "other",
+   "id": "S22"
+  },
+  {
+   "text_sha": "e3b1e0520435d0111adb1dfa",
+   "repo": "BerriAI/litellm",
+   "path": "litellm/rust/crates/model-catalog-refresh/AGENTS.md",
+   "kind": "core",
+   "blob": "86dad4ca335b06b7b9a013dff2b356f9be69d15b",
+   "bytes": 2050,
+   "stratum": "other",
+   "id": "S23"
+  },
+  {
+   "text_sha": "c74da297004c4c82dd21cf36",
+   "repo": "BerriAI/litellm",
+   "path": "litellm/rust/crates/redis-resolve/AGENTS.md",
+   "kind": "core",
+   "blob": "948511380f9a5d9bd78fc2966be9b998543555f2",
+   "bytes": 13959,
+   "stratum": "other",
+   "id": "S24"
+  },
+  {
+   "text_sha": "86e3d5d521b1ad073115b1f8",
+   "repo": "mlflow/mlflow",
+   "path": "mlflow/server/js/src/shared/web-shared/traces-table/data/CLAUDE.md",
+   "kind": "core",
+   "blob": "28a68dad881665d51fa48f50f3f3a04e59b01245",
+   "bytes": 2396,
+   "stratum": "other",
+   "id": "S25"
+  },
+  {
+   "text_sha": "27b1aff7d10e18a4ce20427c",
+   "repo": "sst/opencode",
+   "path": "packages/core/src/plugin/system-prompt/meta-ember.txt",
+   "kind": "pointer_target",
+   "blob": "e4c0521193ea77f89e98f60d609b18ed67edd48a",
+   "bytes": 845,
+   "stratum": "other",
+   "id": "S26"
+  },
+  {
+   "text_sha": "59b8381f01998fb463e2bb7f",
+   "repo": "lammps/lammps",
+   "path": ".github/instructions/documentation.instructions.md",
+   "kind": "rules",
+   "blob": "537ae2bc367cd913cd2ab06385ea11aa78e419c4",
+   "bytes": 6677,
+   "stratum": "other",
+   "id": "S27"
+  },
+  {
+   "text_sha": "f48c8c687da30dfed0d9742c",
+   "repo": "temporalio/temporal",
+   "path": ".cursor/rules/review.mdc",
+   "kind": "rules",
+   "blob": "c8724b3bb4bc0554d0a1415166005036f370f7b0",
+   "bytes": 190,
+   "stratum": "other",
+   "id": "S28"
+  },
+  {
+   "text_sha": "43d37fe0c81b55ccb6533444",
+   "repo": "microsoft/vscode",
+   "path": ".github/instructions/oss.instructions.md",
+   "kind": "rules",
+   "blob": "2e73cdbbbc20b8cea63419ebfa57766d379cbd52",
+   "bytes": 1334,
+   "stratum": "other",
+   "id": "S29"
+  },
+  {
+   "text_sha": "90430b23fb2ac1345d30b6d6",
+   "repo": "cline/cline",
+   "path": ".clinerules/protobuf-development.md",
+   "kind": "rules",
+   "blob": "35f1dd222ab9a14b5c8e3533c9aad08160119dbb",
+   "bytes": 3528,
+   "stratum": "other",
+   "id": "S30"
+  },
+  {
+   "text_sha": "728612791b7f557fdbf4c05a",
+   "repo": "quarto-dev/quarto-cli",
+   "path": ".claude/rules/preview/overview.md",
+   "kind": "rules",
+   "blob": "0482f462f7f75a2c79aab95cb1ff53a5d79da4f5",
+   "bytes": 1507,
+   "stratum": "other",
+   "id": "S31"
+  },
+  {
+   "text_sha": "a0499f8b67348b2d3e387e03",
+   "repo": "cypress-io/cypress",
+   "path": "packages/network-tools/CLAUDE.md",
+   "kind": "core",
+   "blob": "676655f59a354dd57f6cb11aeba1ae77f10d4d9b",
+   "bytes": 28,
+   "stratum": "other",
+   "id": "S32"
+  },
+  {
+   "text_sha": "a3351322a939f3a5566d5a65",
+   "repo": "microsoft/vscode",
+   "path": ".github/instructions/tree-widgets.instructions.md",
+   "kind": "rules",
+   "blob": "05dae62d5105af4eb0973cda151c550a3ad81057",
+   "bytes": 6849,
+   "stratum": "other",
+   "id": "S33"
+  },
+  {
+   "text_sha": "3a1f7db42a5576cbf227ca65",
+   "repo": "ray-project/ray",
+   "path": "python/ray/rllib/.claude/CLAUDE.md",
+   "kind": "core",
+   "blob": "d149fdc47545bba227faf30659efec749c846e50",
+   "bytes": 332,
+   "stratum": "other",
+   "id": "S34"
+  },
+  {
+   "text_sha": "19536d4a28950915b9e5eb45",
+   "repo": "flutter/flutter",
+   "path": "engine/src/flutter/lib/web_ui/GEMINI.md",
+   "kind": "core",
+   "blob": "2c0682b14e0b9d6fe15c3ee00fb9dc6e3c980a85",
+   "bytes": 3031,
+   "stratum": "other",
+   "id": "S35"
+  },
+  {
+   "text_sha": "aee6ef2735f9912253369014",
+   "repo": "swc-project/swc",
+   "path": "crates/swc_ecma_parser/AGENTS.md",
+   "kind": "core",
+   "blob": "495a921414b7252490a8190f53a24f20b79b3ab2",
+   "bytes": 349,
+   "stratum": "other",
+   "id": "S36"
+  },
+  {
+   "text_sha": "ba92b5ea276cbd487c472c38",
+   "repo": "cypress-io/cypress",
+   "path": "scripts/CLAUDE.md",
+   "kind": "core",
+   "blob": "1aaf59cc3468b161d06e583306e0fd4351be2169",
+   "bytes": 22,
+   "stratum": "other",
+   "id": "S37"
+  },
+  {
+   "text_sha": "212ab5233e9aaac68322f789",
+   "repo": "lammps/lammps",
+   "path": ".github/instructions/gpu.instructions.md",
+   "kind": "rules",
+   "blob": "1e48c347debbdfb3e75f076af901e58efa9543f9",
+   "bytes": 3591,
+   "stratum": "other",
+   "id": "S38"
+  },
+  {
+   "text_sha": "ae516d093d8756993b882af3",
+   "repo": "swc-project/swc",
+   "path": "crates/swc_plugin_backend_tests/AGENTS.md",
+   "kind": "core",
+   "blob": "f232f5131f8bb8a1487bbd8a0e92ab69a75aa0e5",
+   "bytes": 291,
+   "stratum": "other",
+   "id": "S39"
+  },
+  {
+   "text_sha": "7992bda5f5b421fbc300b353",
+   "repo": "grafana/grafana",
+   "path": "public/app/core/journeys/AGENTS.md",
+   "kind": "core",
+   "blob": "45eeb4777099ce01450b075f3820a9077d72f209",
+   "bytes": 7766,
+   "stratum": "other",
+   "id": "S40"
+  }
+ ]
+}

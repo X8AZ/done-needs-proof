@@ -1,0 +1,731 @@
+{
+ "what": "Model-stage (claude-haiku-5-5, prompt 459a012b4adf) yes answers on texts outside the 40-file sample: 22 drawn per rule with seed 4242, each judged from the quoted passage alone against RULES.md by the same reader who wrote the rules. y = meets the definition, b = borderline, n = does not.",
+ "summary": {
+  "c": {
+   "y": 19,
+   "b": 3,
+   "n": 0
+  },
+  "d": {
+   "y": 19,
+   "b": 2,
+   "n": 1
+  },
+  "e": {
+   "y": 16,
+   "b": 4,
+   "n": 2
+  },
+  "f": {
+   "y": 12,
+   "b": 6,
+   "n": 4
+  }
+ },
+ "items": [
+  {
+   "rule": "c",
+   "n": 1,
+   "verdict": "y",
+   "text_sha": "fe9988d64a07e4b7e1caa735",
+   "file": "kornia/kornia:AGENTS.md",
+   "quote": "Report what passed and what remains unverified."
+  },
+  {
+   "rule": "c",
+   "n": 2,
+   "verdict": "y",
+   "text_sha": "77964e13d03d737841998e67",
+   "file": "plotly/dash:AGENTS.md",
+   "quote": "Report what you actually ran. Never state that a test passed if you did not run it."
+  },
+  {
+   "rule": "c",
+   "n": 3,
+   "verdict": "y",
+   "text_sha": "1ed85261454500998e9e94a9",
+   "file": "huggingface/transformers:AGENTS.md",
+   "quote": "and the description must include the evidence: a reproducer that fails on `main`, or before/after benchmark numbers."
+  },
+  {
+   "rule": "c",
+   "n": 4,
+   "verdict": "y",
+   "text_sha": "076b587521fded980657796d",
+   "file": "PostHog/posthog:AGENTS.md",
+   "quote": "Missing local services alone do not justify leaving validation unfinished; report the specific failure in the selected environment and the fallback attempted."
+  },
+  {
+   "rule": "c",
+   "n": 5,
+   "verdict": "y",
+   "text_sha": "aa8d6215fc274fdbf058853a",
+   "file": "lme4/lme4:.github/CONTRIBUTING.md",
+   "quote": "Run the relevant tests locally before submitting, and say which tests you ran."
+  },
+  {
+   "rule": "c",
+   "n": 6,
+   "verdict": "y",
+   "text_sha": "73ce6062f82f3a08450f80c2",
+   "file": "glmmTMB/glmmTMB:.github/CONTRIBUTING.md",
+   "quote": "Run the relevant tests locally before submitting, and say which tests you ran."
+  },
+  {
+   "rule": "c",
+   "n": 7,
+   "verdict": "y",
+   "text_sha": "725de7478f9dc6d8e94159c3",
+   "file": "directus/directus:.github/copilot-instructions.md",
+   "quote": "Include scope, risks, tested scenarios, and review notes"
+  },
+  {
+   "rule": "c",
+   "n": 8,
+   "verdict": "y",
+   "text_sha": "6766b4ffe1694f44a6c3889b",
+   "file": "milvus-io/milvus:AGENTS.md",
+   "quote": "Commit messages and PR body may assert ONLY benefits verified end-to-end via G1+G2."
+  },
+  {
+   "rule": "c",
+   "n": 9,
+   "verdict": "y",
+   "text_sha": "5cadd2b0f64261a59085ad4d",
+   "file": "pydantic/pydantic-ai:agent_docs/provider-adapters.md",
+   "quote": "A profile change for a model family says which routes it was verified on: the family's own API, each cloud that serves it, and the gateways that inherit the family profile."
+  },
+  {
+   "rule": "c",
+   "n": 10,
+   "verdict": "y",
+   "text_sha": "3ae4ba825a757e03f4de6fc4",
+   "file": "plotly/plotly.py:AGENTS.md",
+   "quote": "Report what you actually ran. Never state that a test passed if you did not run it."
+  },
+  {
+   "rule": "c",
+   "n": 11,
+   "verdict": "y",
+   "text_sha": "945150839c64c6e303d041a1",
+   "file": "JuliaSymbolics/Symbolics.jl:AGENTS.md",
+   "quote": "Put the commands and the tail of their output in the pull request."
+  },
+  {
+   "rule": "c",
+   "n": 12,
+   "verdict": "y",
+   "text_sha": "919fe651905e0262a975b4c2",
+   "file": "nextcloud/server:AGENTS.md",
+   "quote": "For a bug report, also state whether the bug was validated and reproduced on a live Nextcloud instance."
+  },
+  {
+   "rule": "c",
+   "n": 13,
+   "verdict": "y",
+   "text_sha": "ffe2caece00294c0c6ca8368",
+   "file": "bokeh/bokeh:AGENTS.md",
+   "quote": "Do not report a check as passed unless you ran it and saw it pass."
+  },
+  {
+   "rule": "c",
+   "n": 14,
+   "verdict": "b",
+   "text_sha": "8ca4196ce646f9fa109c9364",
+   "file": "apache/arrow:AGENTS.md",
+   "quote": "If you cannot build the component, tell the contributor."
+  },
+  {
+   "rule": "c",
+   "n": 15,
+   "verdict": "y",
+   "text_sha": "2e71ed0e9844657476dcdd35",
+   "file": "trixi-framework/Trixi.jl:AGENTS.md",
+   "quote": "For a new equation or numerical method, run a convergence study and report the observed order."
+  },
+  {
+   "rule": "c",
+   "n": 16,
+   "verdict": "b",
+   "text_sha": "28d54464e72542e9189fb20d",
+   "file": "libMesh/libmesh:AGENTS.md",
+   "quote": "Report verification only where CI cannot reach it, such as a manual performance comparison or a downstream application build."
+  },
+  {
+   "rule": "c",
+   "n": 17,
+   "verdict": "y",
+   "text_sha": "a244b091a69b8cca5bcc738d",
+   "file": "huggingface/datasets:AGENTS.md",
+   "quote": "You don't need to disclose which parts were AI-generated, but never claim testing or verification you did not do."
+  },
+  {
+   "rule": "c",
+   "n": 18,
+   "verdict": "y",
+   "text_sha": "be5a3b08b8bdc2eaa205f721",
+   "file": "MIC-DKFZ/nnUNet:CLAUDE.md",
+   "quote": "Performance claims need a measurement."
+  },
+  {
+   "rule": "c",
+   "n": 19,
+   "verdict": "y",
+   "text_sha": "e5509957e1f6c30a706185b2",
+   "file": "dotnet/aspnetcore:src/ProjectTemplates/AGENTS.md",
+   "quote": "If a prerequisite prevents that assertion from running, report the blocked test and prerequisite, then identify the lower faithful boundary that was validated."
+  },
+  {
+   "rule": "c",
+   "n": 20,
+   "verdict": "b",
+   "text_sha": "1db1a26e23455eb8066437db",
+   "file": "Significant-Gravitas/AutoGPT:autogpt_platform/frontend/AGENTS.md",
+   "quote": "- **Pixels:** a change to `src/components/**`, `globals.css` or `tailwind*.ts` comes with before/after screenshots at 1440 and 390 px in the PR, or \"no pixel change\" and how you checked."
+  },
+  {
+   "rule": "c",
+   "n": 21,
+   "verdict": "y",
+   "text_sha": "e94f51ff66fb49cc94c9d9e5",
+   "file": "plotly/dash:CLAUDE.md",
+   "quote": "Before you say a change works:"
+  },
+  {
+   "rule": "c",
+   "n": 22,
+   "verdict": "y",
+   "text_sha": "ff15a217594b920cefa6d69a",
+   "file": "webpack/webpack:AGENTS.md",
+   "quote": "Lead with what couldn't be verified, a failed test or a skipped step; never round partial work up to done."
+  },
+  {
+   "rule": "d",
+   "n": 1,
+   "verdict": "y",
+   "text_sha": "dcfe69d137a58ba5957cd674",
+   "file": "dotnet/runtime:.github/copilot-instructions.md",
+   "quote": "Do not finish work with any tests commented out or disabled that were not previously commented out or disabled."
+  },
+  {
+   "rule": "d",
+   "n": 2,
+   "verdict": "y",
+   "text_sha": "463d747aa6176853f365c210",
+   "file": "pydata/xarray:AGENTS.md",
+   "quote": "so don't skip or change these tests, ask for reruns, or explain these failures in PRs."
+  },
+  {
+   "rule": "d",
+   "n": 3,
+   "verdict": "y",
+   "text_sha": "4de242a70141390f640caf7d",
+   "file": "swc-project/swc:crates/swc_ecma_transforms_react/AGENTS.md",
+   "quote": "Do not weaken specialized assertions or introduce a dependency on `swc` here."
+  },
+  {
+   "rule": "d",
+   "n": 4,
+   "verdict": "y",
+   "text_sha": "945150839c64c6e303d041a1",
+   "file": "JuliaSymbolics/Symbolics.jl:AGENTS.md",
+   "quote": "Never weaken a test to get a green run: no new `@test_broken` or `@test_skip`, no `try`/`catch` around a failing test, no loosened tolerances or expected values, no `warnonly` or `doctest = false` in the docs build."
+  },
+  {
+   "rule": "d",
+   "n": 5,
+   "verdict": "b",
+   "text_sha": "4534466993497244776a36a3",
+   "file": "langgenius/dify:e2e/features/agent-v2/AGENTS.md",
+   "quote": "Missing, inactive, unindexed, or drifted fixtures must throw and fail the scenario; never return `skipped`."
+  },
+  {
+   "rule": "d",
+   "n": 6,
+   "verdict": "y",
+   "text_sha": "490fd5d25b5e3f8be2230824",
+   "file": "vllm-project/vllm:rust/AGENTS.md",
+   "quote": "Use `expect_file!` for large outputs, and read every generated snapshot before committing it."
+  },
+  {
+   "rule": "d",
+   "n": 7,
+   "verdict": "y",
+   "text_sha": "5db8aa4fc4043099577c7843",
+   "file": "pydantic/pydantic-ai:src/pydantic_ai_pax/AGENTS.md",
+   "quote": "Keep historical fixtures unchanged; do not regenerate them with current models or rewrite them to make a change pass."
+  },
+  {
+   "rule": "d",
+   "n": 8,
+   "verdict": "y",
+   "text_sha": "5ae5da1037526c97a23879fa",
+   "file": "BerriAI/litellm:tests/e2e/AGENTS.md",
+   "quote": "do not use xfail markers, tests should be written in a form that the end user expects it to pass"
+  },
+  {
+   "rule": "d",
+   "n": 9,
+   "verdict": "n",
+   "text_sha": "c162127e5ae2a2afd0b5b32a",
+   "file": "dotnet/runtime:.github/instructions/tests.instructions.md",
+   "quote": "Delete flaky and low-value tests rather than patching them."
+  },
+  {
+   "rule": "d",
+   "n": 10,
+   "verdict": "y",
+   "text_sha": "2c9d9a4a50d839ed5aa4c424",
+   "file": "CliMA/ClimaCore.jl:docs/dev-guides/AGENTS.md",
+   "quote": "- **Reproducibility data**: editing reference counters, MSE tolerances, or checksum/golden files in reproducibility-test directories. Change these only for a user-confirmed output change."
+  },
+  {
+   "rule": "d",
+   "n": 11,
+   "verdict": "y",
+   "text_sha": "68d5ab8c97aaa3aea73589a1",
+   "file": "hasura/graphql-engine:frontend/apps/console-ce-e2e/AGENTS.md",
+   "quote": "Don't weaken assertions."
+  },
+  {
+   "rule": "d",
+   "n": 12,
+   "verdict": "y",
+   "text_sha": "eca3cb758a944fbb7fe55631",
+   "file": "cockroachdb/cockroach:.claude/rules/go-test.md",
+   "quote": "Don't weaken assertions to make tests pass."
+  },
+  {
+   "rule": "d",
+   "n": 13,
+   "verdict": "y",
+   "text_sha": "0a493ed1295392a3d2cf2f15",
+   "file": "ESMValGroup/ESMValTool:AGENTS.md",
+   "quote": "Do not change existing tests to make new code pass: having to change them"
+  },
+  {
+   "rule": "d",
+   "n": 14,
+   "verdict": "b",
+   "text_sha": "48b47c450dc6fa13f4686ad1",
+   "file": "jlowin/fastmcp:ts/AGENTS.md",
+   "quote": "Any intentional divergence needs a snapshot regen plus matching changes on the Python side — do not hand-edit snapshots."
+  },
+  {
+   "rule": "d",
+   "n": 15,
+   "verdict": "y",
+   "text_sha": "e298b88d2cf801b340805b2e",
+   "file": "PlasmaPy/PlasmaPy:AGENTS.md",
+   "quote": "Don't loosen tolerances or change expected values only to make a test pass."
+  },
+  {
+   "rule": "d",
+   "n": 16,
+   "verdict": "y",
+   "text_sha": "319ee7dd0d51bf66d9fc21b2",
+   "file": "oven-sh/bun:test/js/node/test/parallel/CLAUDE.md",
+   "quote": "These are Node.js compatibility tests **not written by Bun**, so we cannot modify these tests"
+  },
+  {
+   "rule": "d",
+   "n": 17,
+   "verdict": "y",
+   "text_sha": "682b5bfce17fe0121c891fc9",
+   "file": "sst/opencode:packages/ai/AGENTS.md",
+   "quote": "Rust never loosens matching to fit; fix the code."
+  },
+  {
+   "rule": "d",
+   "n": 18,
+   "verdict": "y",
+   "text_sha": "eb0f93e62eda63e625404a5a",
+   "file": "apache/spark:AGENTS.md",
+   "quote": "- Never remove, skip or weaken a failing test (`ignore`, `assume(false)`, `@unittest.skip`, or an"
+  },
+  {
+   "rule": "d",
+   "n": 19,
+   "verdict": "y",
+   "text_sha": "ffe2caece00294c0c6ca8368",
+   "file": "bokeh/bokeh:AGENTS.md",
+   "quote": "edit generated files by hand, or weaken a test, a type, or a lint rule to make a check pass"
+  },
+  {
+   "rule": "d",
+   "n": 20,
+   "verdict": "y",
+   "text_sha": "4bd390f2388e74109fb815bc",
+   "file": "nodejs/node:AGENTS.md",
+   "quote": "Remove or modify existing tests without human judgment."
+  },
+  {
+   "rule": "d",
+   "n": 21,
+   "verdict": "y",
+   "text_sha": "7aa620f59dfe00de34bcf0b7",
+   "file": "sst/opencode:packages/ai-rs/AGENTS.md",
+   "quote": "If a cassette fails to match in Rust, fix the Rust code rather than loosening the matcher."
+  },
+  {
+   "rule": "d",
+   "n": 22,
+   "verdict": "y",
+   "text_sha": "4ebeeaf01c5f6da4310ced6a",
+   "file": "root-project/root:AGENTS.md",
+   "quote": "Never delete, skip or weaken a failing test to make it pass; report the failure instead."
+  },
+  {
+   "rule": "e",
+   "n": 1,
+   "verdict": "y",
+   "text_sha": "a0f8ff6d90d77aafae1289f7",
+   "file": "ESMValGroup/ESMValCore:AGENTS.md",
+   "quote": "do not open pull requests autonomously (a human must review the code and submit it)"
+  },
+  {
+   "rule": "e",
+   "n": 2,
+   "verdict": "y",
+   "text_sha": "8ca4196ce646f9fa109c9364",
+   "file": "apache/arrow:AGENTS.md",
+   "quote": "The contributor reviews every change locally, understands it, and is accountable for the PR."
+  },
+  {
+   "rule": "e",
+   "n": 3,
+   "verdict": "y",
+   "text_sha": "7bf3c439c22d1b127f589844",
+   "file": "rust-lang/rust:AGENTS.md",
+   "quote": "Do not make any LLM-generated repository change unless the user has named, in this conversation, another person who agreed in advance to review it."
+  },
+  {
+   "rule": "e",
+   "n": 4,
+   "verdict": "y",
+   "text_sha": "46f0450355af8940bfe5d753",
+   "file": "PostHog/posthog:products/stamphog/AGENTS.md",
+   "quote": "The manifest decides what a proof pins, so an edit to it needs the human review an edit to the policy gets."
+  },
+  {
+   "rule": "e",
+   "n": 5,
+   "verdict": "y",
+   "text_sha": "94faba6a4173cd84a8deb334",
+   "file": "spring-projects/spring-boot:AGENTS.md",
+   "quote": "Changes must be reviewed by a human who remains accountable for them before being submitted."
+  },
+  {
+   "rule": "e",
+   "n": 6,
+   "verdict": "y",
+   "text_sha": "c81be71dbbf8d2e6b7bc8f67",
+   "file": "statsmodels/statsmodels:AGENTS.md",
+   "quote": "A human must review before the PR is submitted."
+  },
+  {
+   "rule": "e",
+   "n": 7,
+   "verdict": "y",
+   "text_sha": "667e01d3af4e1ccad287e592",
+   "file": "pandas-dev/pandas:AGENTS.md",
+   "quote": "Use a fresh subagent or session rather than the one that wrote the change."
+  },
+  {
+   "rule": "e",
+   "n": 8,
+   "verdict": "n",
+   "text_sha": "ac81a8068b97039fa23ceffe",
+   "file": "openai/openai-agents-python:AGENTS.md",
+   "quote": "Use `implementation-strategy`; record required behavior, compatibility, unsupported cases, and an existing alternative."
+  },
+  {
+   "rule": "e",
+   "n": 9,
+   "verdict": "y",
+   "text_sha": "235ab5f9d7d5abb1bb82984a",
+   "file": "BerriAI/litellm:AGENTS.md",
+   "quote": "Before requesting maintainer review, verify the current PR tip passes required CI and code coverage and has acceptable reviews from the review bots on the PR, such as Veria and Bugbot."
+  },
+  {
+   "rule": "e",
+   "n": 10,
+   "verdict": "y",
+   "text_sha": "c3d1f8b28aa76b749c29527a",
+   "file": "facebookresearch/hydra:AGENTS.md",
+   "quote": "require an explicit user review checkpoint before any commit, push, merge, publish, or deployment action."
+  },
+  {
+   "rule": "e",
+   "n": 11,
+   "verdict": "y",
+   "text_sha": "5dce374f28ef6df8b2457080",
+   "file": "Azure/azure-sdk-for-python:AGENTS.md",
+   "quote": "Never merge pull requests without human review or force-push to protected branches."
+  },
+  {
+   "rule": "e",
+   "n": 12,
+   "verdict": "y",
+   "text_sha": "d3465ff813c4fead4faa381c",
+   "file": "modelcontextprotocol/servers:AGENTS.md",
+   "quote": "**After opening a PR, run a Copilot review loop to convergence, unprompted**"
+  },
+  {
+   "rule": "e",
+   "n": 13,
+   "verdict": "y",
+   "text_sha": "fa22080d0eb7c8c941ac7058",
+   "file": "MDAnalysis/mdanalysis:AI_POLICY.md",
+   "quote": "All code merged into MDAnalysis repositories must be reviewed by a human reviewer."
+  },
+  {
+   "rule": "e",
+   "n": 14,
+   "verdict": "y",
+   "text_sha": "e0e36bd47ab83fc51070bc19",
+   "file": "PostHog/posthog:products/review_hog/AGENTS.md",
+   "quote": "A change that adds text to a posted review needs the product owner's approval in that pull request."
+  },
+  {
+   "rule": "e",
+   "n": 15,
+   "verdict": "y",
+   "text_sha": "b6e6b87ff9d19c96e421656a",
+   "file": "cda-tum/mqt-core:AGENTS.md",
+   "quote": "Humans must review agent-assisted work before acceptance or merging and remain accountable for the result."
+  },
+  {
+   "rule": "e",
+   "n": 16,
+   "verdict": "n",
+   "text_sha": "4476d247d623ad3d02a1ea0c",
+   "file": "vitest-dev/vitest:AGENTS.md",
+   "quote": "You cannot create a pull request, issue or leave a comment without a manual approval of your operator under any circumstances."
+  },
+  {
+   "rule": "e",
+   "n": 17,
+   "verdict": "b",
+   "text_sha": "5adfd3f25852314f507293b4",
+   "file": "pydantic/pydantic-ai:docs/harness/AGENTS.md",
+   "quote": "Run the `docs-parity-reviewer` skill on a capability change as the last documentation check before merge. Treat its blocking findings as merge blockers."
+  },
+  {
+   "rule": "e",
+   "n": 18,
+   "verdict": "y",
+   "text_sha": "3fc95fedb650a24432493789",
+   "file": "pvlib/pvlib-python:AGENTS.md",
+   "quote": "A human must review everything and post it."
+  },
+  {
+   "rule": "e",
+   "n": 19,
+   "verdict": "b",
+   "text_sha": "1567907d40ceb9fc57151a66",
+   "file": "biomejs/biome:AGENTS.md",
+   "quote": "After implementation, code generation, formatting, linting, and tests, review the complete change with [biome-code-review](./.agents/skills/biome-code-review/SKILL.md)."
+  },
+  {
+   "rule": "e",
+   "n": 20,
+   "verdict": "b",
+   "text_sha": "17514f62427224100c893d0c",
+   "file": "microsoft/vscode:src/vs/platform/agentHost/AGENTS.md",
+   "quote": "Adopting a new tool means adding it to `COPILOT_ENABLED_BUILTIN_TOOL_NAMES` (and to `expectedModelFacingToolNames` if it is eager), which is a decision for the tool budget owners."
+  },
+  {
+   "rule": "e",
+   "n": 21,
+   "verdict": "y",
+   "text_sha": "9b9e3cf353da134948cddc04",
+   "file": "sst/opencode:packages/cli-rs/AGENTS.md",
+   "quote": "A change to `deps-allow.txt` needs a maintainer's approval."
+  },
+  {
+   "rule": "e",
+   "n": 22,
+   "verdict": "b",
+   "text_sha": "552afdcf398b2bb652829572",
+   "file": "microsoft/vscode:.github/instructions/agentHostTesting.instructions.md",
+   "quote": "Never add a new tool to `COPILOT_ENABLED_BUILTIN_TOOL_NAMES` or to a reviewed eager list just to make a test pass; adopting a new tool is a decision for the tool budget owners that `.github/CODENOTIFY` lists for those files."
+  },
+  {
+   "rule": "f",
+   "n": 1,
+   "verdict": "y",
+   "text_sha": "c81be71dbbf8d2e6b7bc8f67",
+   "file": "statsmodels/statsmodels:AGENTS.md",
+   "quote": "Statistical/numerical claims should be validated against an existing package or known closed-form result wherever possible"
+  },
+  {
+   "rule": "f",
+   "n": 2,
+   "verdict": "b",
+   "text_sha": "ddf54d5ce57214893ea38f57",
+   "file": "NVIDIA/modulus:.cursor/rules/mod-008c-model-missing-checkpoint-loading-test.mdc",
+   "quote": "Forward pass outputs match reference data"
+  },
+  {
+   "rule": "f",
+   "n": 3,
+   "verdict": "n",
+   "text_sha": "6e86215750adbb2000410214",
+   "file": "dbt-labs/dbt-core:crates/dbt-auth/AGENTS.md",
+   "quote": "Find the real default by reading the driver's source; do not guess it from vendor docs."
+  },
+  {
+   "rule": "f",
+   "n": 4,
+   "verdict": "y",
+   "text_sha": "29f2b85713fb540f93cda264",
+   "file": "BerriAI/litellm:litellm/rust/crates/redis-store/AGENTS.md",
+   "quote": "Wire contracts are hand-written cases with expected values, inlined as the same literals in this crate's test and in `tests/unit/redis/stores/`, checked here against real Redis and there against Python's own codec."
+  },
+  {
+   "rule": "f",
+   "n": 5,
+   "verdict": "n",
+   "text_sha": "71621ae170690387f6054078",
+   "file": "pydantic/pydantic-ai:pydantic_ai_slim/pydantic_ai/providers/AGENTS.md",
+   "quote": "Verify provider facts against upstream docs or SDK types before adding compatibility branches."
+  },
+  {
+   "rule": "f",
+   "n": 6,
+   "verdict": "b",
+   "text_sha": "ebd9f60bf22701eef283734d",
+   "file": "BerriAI/litellm:litellm/rust/crates/cost/AGENTS.md",
+   "quote": "`fixtures/*.json` were captured once from main's Python with `LITELLM_LOCAL_MODEL_COST_MAP=True`."
+  },
+  {
+   "rule": "f",
+   "n": 7,
+   "verdict": "n",
+   "text_sha": "113e2a54ed77c6910f83befb",
+   "file": "NOAA-GFDL/MOM6:docs/AGENTS.md",
+   "quote": "`ocean.stats` -- total energy at machine precision"
+  },
+  {
+   "rule": "f",
+   "n": 8,
+   "verdict": "y",
+   "text_sha": "8d1d98c40ad011b364b53297",
+   "file": "angular/angular:packages/compiler/preprocessor/AGENTS.md",
+   "quote": "Always verify your changes against the `@angular/compiler-cli` and `@angular/compiler` reference code."
+  },
+  {
+   "rule": "f",
+   "n": 9,
+   "verdict": "y",
+   "text_sha": "6139cadb2681688fa253c8f4",
+   "file": "PrefectHQ/prefect:formal/tla/AGENTS.md",
+   "quote": "Keep the model and its test oracle independent of production code."
+  },
+  {
+   "rule": "f",
+   "n": 10,
+   "verdict": "y",
+   "text_sha": "5aa78bd1cf2f6010f4b6ecd7",
+   "file": "SciML/DifferentialEquations.jl:AGENTS.md",
+   "quote": "Expected values come from an independent source (a reference solution, a known identity, a higher-precision computation), never from the new code's own output."
+  },
+  {
+   "rule": "f",
+   "n": 11,
+   "verdict": "y",
+   "text_sha": "7aa0552cf42764262f7aa603",
+   "file": "PostHog/posthog:hog/AGENTS.md",
+   "quote": "A change to anything that reaches an upload keeps `test/parity/` green, and a new artifact type or flag that posthog-cli also has adds parity scenarios recorded from posthog-cli."
+  },
+  {
+   "rule": "f",
+   "n": 12,
+   "verdict": "y",
+   "text_sha": "fe9988d64a07e4b7e1caa735",
+   "file": "kornia/kornia:AGENTS.md",
+   "quote": "Pin independent expected results in focused tests (`test_convention_*` for conventions)."
+  },
+  {
+   "rule": "f",
+   "n": 13,
+   "verdict": "b",
+   "text_sha": "f961fd9f8247ee0fad9adb5a",
+   "file": "BerriAI/litellm:tests/windows_tests/AGENTS.md",
+   "quote": "`test_rust_forward_platform.py` pins those constants to the stdlib"
+  },
+  {
+   "rule": "f",
+   "n": 14,
+   "verdict": "b",
+   "text_sha": "2e82dff892ea0decc48f1e23",
+   "file": "Significant-Gravitas/AutoGPT:AGENTS.md",
+   "quote": "For example: if we add a agent billing per turn of a session we should have a test that is 3 turns each at 1.2 cents and the final is 3.6 cents actually billed"
+  },
+  {
+   "rule": "f",
+   "n": 15,
+   "verdict": "y",
+   "text_sha": "4affc1d0fcfeedf89b9f5167",
+   "file": "AliceO2Group/AliceO2:Detectors/Align/CLAUDE.md",
+   "quote": "Verification means running the workflow — see the closure test in [README.md](README.md), which injects a known misalignment (`misAlgJson`) and checks that the fit recovers it."
+  },
+  {
+   "rule": "f",
+   "n": 16,
+   "verdict": "b",
+   "text_sha": "a1da33fb190f6a20823e21d1",
+   "file": "swc-project/swc:crates/swc_ecma_minifier/AGENTS.md",
+   "quote": "`output.js` is the expected Terser-compatible output."
+  },
+  {
+   "rule": "f",
+   "n": 17,
+   "verdict": "b",
+   "text_sha": "282ed0d710938becbb4ab9a8",
+   "file": "BerriAI/litellm:litellm/rust/crates/auth-store/AGENTS.md",
+   "quote": "Each object is pinned in three files that hold the same row and entry literals and change together: `tests/<object>.rs` reads the row from Postgres, `redis-store/tests/auth_cache_<object>.rs` round-trips the entry through Redis, and `tests/unit/redis/stores/test_auth_cache_<object>.py` checks both against Python's own model, reader and writer."
+  },
+  {
+   "rule": "f",
+   "n": 18,
+   "verdict": "y",
+   "text_sha": "79fb3fec17afcc11aacfbb03",
+   "file": "CliMA/Oceananigans.jl:.claude/rules/restriction-rules.md",
+   "quote": "One clear analytical check (`c = exp(-κ k² t) sin(k x)`, cell by cell) beats twenty defensive ones."
+  },
+  {
+   "rule": "f",
+   "n": 19,
+   "verdict": "n",
+   "text_sha": "4b2988bbcf4b528d7dbb2bc9",
+   "file": "n8n-io/n8n:docker/AGENTS.md",
+   "quote": "Docker imports `debian:<codename>-slim` from OCI artifacts. If there is no provenance, the refresh checks the index digest and compares both platform manifests with `<codename>/slim/oci/index.json` at the commits in the"
+  },
+  {
+   "rule": "f",
+   "n": 20,
+   "verdict": "y",
+   "text_sha": "0d778d26addbabdcdd725846",
+   "file": "CliMA/Oceananigans.jl:.claude/rules/testing-rules.md",
+   "quote": "Test numerical accuracy where analytical solutions exist"
+  },
+  {
+   "rule": "f",
+   "n": 21,
+   "verdict": "y",
+   "text_sha": "465e0aa6d87c2d720bea426b",
+   "file": "lammps/lammps:.github/instructions/force-style-tests.instructions.md",
+   "quote": "Verify new force styles against numerical differentiation (`fix numdiff`) where"
+  },
+  {
+   "rule": "f",
+   "n": 22,
+   "verdict": "y",
+   "text_sha": "0c7fd2f95849b7676b9264c6",
+   "file": "spglib/spglib:AGENTS.md",
+   "quote": "Add regression tests with independently known expected results for fixes."
+  }
+ ]
+}

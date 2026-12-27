@@ -1,0 +1,9 @@
+## Output
+
+Reply with one JSON object and nothing else (no code fence, no commentary), with exactly these keys:
+
+{"a": {"q": "...", "v": true}, "a_cmd": {"q": "...", "v": false}, "b": {"q": "...", "v": false}, "c": {"q": "...", "v": false}, "d": {"q": "...", "v": false}, "e": {"q": "...", "v": false}, "f": {"q": "...", "v": false}}
+
+For each rule, first look for the passage that best shows the rule is met and put it in "q", then put your answer in "v".
+- When "v" is true, "q" must be copied exactly, character for character, from the file: one sentence, list item or command, at most 300 characters, with no ellipsis and no paraphrase. Where a rule is met by a heading plus a list item, quote the list item.
+- When "v" is false, "q" must be "".
