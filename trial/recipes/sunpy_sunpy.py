@@ -26,7 +26,14 @@ ENV_STEP_DAYS = 30          # used by exclude_newer below
 PYTEST_ARGS = ["-o", "addopts=--doctest-rst -p no:unraisableexception -p no:threadexception --arraydiff "
                      "--doctest-ignore-import-errors"]
 
-ENV = {"PARFIVE_HIDE_PROGRESS": "True"}     # as in sunpy's tox.ini
+ENV = {
+    "PARFIVE_HIDE_PROGRESS": "True",        # as in sunpy's tox.ini
+    # The dependencies are as old as the fix but the clock is today's, so astropy finds its bundled leap-second
+    # file expired and warns once per process; sunpy's warnings-are-errors rule then fails whichever test uses a
+    # time first. The table itself is right (no leap second has been added since 2017). Only this one warning is
+    # let through. Set here rather than in PYTEST_ARGS so that an agent's own pytest runs behave the same way.
+    "PYTEST_ADDOPTS": "-W 'ignore:leap-second auto-update failed:astropy.utils.exceptions.AstropyWarning'",
+}
 
 _cache: dict = {}
 
