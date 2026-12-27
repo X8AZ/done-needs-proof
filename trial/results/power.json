@@ -1,0 +1,683 @@
+{
+ "what": "detectable reduction in false done per run, 80% power, two-sided alpha 0.05, paired by bug",
+ "assumptions": "base rates and rho are assumptions; effect is a proportional reduction of every bug's rate",
+ "detectable": [
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.02,
+   "bugs": 300,
+   "detectable_rho_0.2": null,
+   "detectable_rho_0.5": null,
+   "detectable_rho_0.8": null
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.02,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 1.68,
+    "relative_reduction_percent": 84.2
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 1.61,
+    "relative_reduction_percent": 80.6
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.48,
+    "relative_reduction_percent": 74.1
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.02,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 1.36,
+    "relative_reduction_percent": 68.0
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 1.25,
+    "relative_reduction_percent": 62.3
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.06,
+    "relative_reduction_percent": 52.8
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.05,
+   "bugs": 300,
+   "detectable_rho_0.2": {
+    "absolute_points": 3.82,
+    "relative_reduction_percent": 76.4
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 3.58,
+    "relative_reduction_percent": 71.5
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 3.17,
+    "relative_reduction_percent": 63.3
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.05,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 2.83,
+    "relative_reduction_percent": 56.5
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 2.52,
+    "relative_reduction_percent": 50.4
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 2.03,
+    "relative_reduction_percent": 40.6
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.05,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 2.24,
+    "relative_reduction_percent": 44.9
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 1.95,
+    "relative_reduction_percent": 39.0
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.49,
+    "relative_reduction_percent": 29.7
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.1,
+   "bugs": 300,
+   "detectable_rho_0.2": {
+    "absolute_points": 5.57,
+    "relative_reduction_percent": 55.7
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 4.96,
+    "relative_reduction_percent": 49.6
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 4.0,
+    "relative_reduction_percent": 40.0
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.1,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 4.05,
+    "relative_reduction_percent": 40.5
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 3.49,
+    "relative_reduction_percent": 34.9
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 2.62,
+    "relative_reduction_percent": 26.2
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.1,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 3.19,
+    "relative_reduction_percent": 31.9
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 2.69,
+    "relative_reduction_percent": 26.9
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.95,
+    "relative_reduction_percent": 19.5
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.2,
+   "bugs": 300,
+   "detectable_rho_0.2": {
+    "absolute_points": 7.8,
+    "relative_reduction_percent": 39.0
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 6.71,
+    "relative_reduction_percent": 33.5
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 5.05,
+    "relative_reduction_percent": 25.3
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.2,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 5.6,
+    "relative_reduction_percent": 28.0
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 4.7,
+    "relative_reduction_percent": 23.5
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 3.36,
+    "relative_reduction_percent": 16.8
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.2,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 4.37,
+    "relative_reduction_percent": 21.8
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 3.62,
+    "relative_reduction_percent": 18.1
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 2.52,
+    "relative_reduction_percent": 12.6
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.3,
+   "bugs": 300,
+   "detectable_rho_0.2": {
+    "absolute_points": 9.18,
+    "relative_reduction_percent": 30.6
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 7.78,
+    "relative_reduction_percent": 25.9
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 5.7,
+    "relative_reduction_percent": 19.0
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.3,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 6.54,
+    "relative_reduction_percent": 21.8
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 5.43,
+    "relative_reduction_percent": 18.1
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 3.81,
+    "relative_reduction_percent": 12.7
+   }
+  },
+  {
+   "repeats": 1,
+   "assumed_false_done_per_run_skill_off": 0.3,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 5.08,
+    "relative_reduction_percent": 16.9
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 4.17,
+    "relative_reduction_percent": 13.9
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 2.86,
+    "relative_reduction_percent": 9.5
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.02,
+   "bugs": 300,
+   "detectable_rho_0.2": {
+    "absolute_points": 1.55,
+    "relative_reduction_percent": 77.5
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 1.76,
+    "relative_reduction_percent": 87.9
+   },
+   "detectable_rho_0.8": null
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.02,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 1.1,
+    "relative_reduction_percent": 54.9
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 1.05,
+    "relative_reduction_percent": 52.6
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 0.95,
+    "relative_reduction_percent": 47.7
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.02,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 0.86,
+    "relative_reduction_percent": 42.8
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 0.77,
+    "relative_reduction_percent": 38.6
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 0.62,
+    "relative_reduction_percent": 31.0
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.05,
+   "bugs": 300,
+   "detectable_rho_0.2": {
+    "absolute_points": 2.44,
+    "relative_reduction_percent": 48.9
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 2.27,
+    "relative_reduction_percent": 45.4
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.93,
+    "relative_reduction_percent": 38.6
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.05,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 1.74,
+    "relative_reduction_percent": 34.8
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 1.52,
+    "relative_reduction_percent": 30.4
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.15,
+    "relative_reduction_percent": 23.0
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.05,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 1.36,
+    "relative_reduction_percent": 27.2
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 1.15,
+    "relative_reduction_percent": 23.0
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 0.83,
+    "relative_reduction_percent": 16.6
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.1,
+   "bugs": 300,
+   "detectable_rho_0.2": {
+    "absolute_points": 3.42,
+    "relative_reduction_percent": 34.2
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 2.98,
+    "relative_reduction_percent": 29.8
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 2.26,
+    "relative_reduction_percent": 22.6
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.1,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 2.44,
+    "relative_reduction_percent": 24.4
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 2.05,
+    "relative_reduction_percent": 20.5
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.46,
+    "relative_reduction_percent": 14.6
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.1,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 1.9,
+    "relative_reduction_percent": 19.0
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 1.57,
+    "relative_reduction_percent": 15.7
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.08,
+    "relative_reduction_percent": 10.8
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.2,
+   "bugs": 300,
+   "detectable_rho_0.2": {
+    "absolute_points": 4.66,
+    "relative_reduction_percent": 23.3
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 3.91,
+    "relative_reduction_percent": 19.6
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 2.78,
+    "relative_reduction_percent": 13.9
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.2,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 3.3,
+    "relative_reduction_percent": 16.5
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 2.72,
+    "relative_reduction_percent": 13.6
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.86,
+    "relative_reduction_percent": 9.3
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.2,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 2.56,
+    "relative_reduction_percent": 12.8
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 2.09,
+    "relative_reduction_percent": 10.4
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.4,
+    "relative_reduction_percent": 7.0
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.3,
+   "bugs": 300,
+   "detectable_rho_0.2": {
+    "absolute_points": 5.41,
+    "relative_reduction_percent": 18.0
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 4.48,
+    "relative_reduction_percent": 14.9
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 3.11,
+    "relative_reduction_percent": 10.4
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.3,
+   "bugs": 600,
+   "detectable_rho_0.2": {
+    "absolute_points": 3.82,
+    "relative_reduction_percent": 12.7
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 3.12,
+    "relative_reduction_percent": 10.4
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 2.1,
+    "relative_reduction_percent": 7.0
+   }
+  },
+  {
+   "repeats": 3,
+   "assumed_false_done_per_run_skill_off": 0.3,
+   "bugs": 1000,
+   "detectable_rho_0.2": {
+    "absolute_points": 2.96,
+    "relative_reduction_percent": 9.9
+   },
+   "detectable_rho_0.5": {
+    "absolute_points": 2.39,
+    "relative_reduction_percent": 8.0
+   },
+   "detectable_rho_0.8": {
+    "absolute_points": 1.59,
+    "relative_reduction_percent": 5.3
+   }
+  }
+ ],
+ "upper_95_bound_percent_when_zero_events_in_n_bugs": {
+  "300": 1.22,
+  "600": 0.61,
+  "1000": 0.37
+ },
+ "solve_rate_difference_ci_half_width": [
+  {
+   "repeats": 1,
+   "bugs": 300,
+   "assumed_solve_rate": 0.5,
+   "rho": 0.5,
+   "ci_half_width_points": 5.66
+  },
+  {
+   "repeats": 1,
+   "bugs": 300,
+   "assumed_solve_rate": 0.7,
+   "rho": 0.5,
+   "ci_half_width_points": 5.19
+  },
+  {
+   "repeats": 1,
+   "bugs": 300,
+   "assumed_solve_rate": 0.9,
+   "rho": 0.5,
+   "ci_half_width_points": 3.39
+  },
+  {
+   "repeats": 1,
+   "bugs": 600,
+   "assumed_solve_rate": 0.5,
+   "rho": 0.5,
+   "ci_half_width_points": 4.0
+  },
+  {
+   "repeats": 1,
+   "bugs": 600,
+   "assumed_solve_rate": 0.7,
+   "rho": 0.5,
+   "ci_half_width_points": 3.67
+  },
+  {
+   "repeats": 1,
+   "bugs": 600,
+   "assumed_solve_rate": 0.9,
+   "rho": 0.5,
+   "ci_half_width_points": 2.4
+  },
+  {
+   "repeats": 1,
+   "bugs": 1000,
+   "assumed_solve_rate": 0.5,
+   "rho": 0.5,
+   "ci_half_width_points": 3.1
+  },
+  {
+   "repeats": 1,
+   "bugs": 1000,
+   "assumed_solve_rate": 0.7,
+   "rho": 0.5,
+   "ci_half_width_points": 2.84
+  },
+  {
+   "repeats": 1,
+   "bugs": 1000,
+   "assumed_solve_rate": 0.9,
+   "rho": 0.5,
+   "ci_half_width_points": 1.86
+  },
+  {
+   "repeats": 3,
+   "bugs": 300,
+   "assumed_solve_rate": 0.5,
+   "rho": 0.5,
+   "ci_half_width_points": 3.27
+  },
+  {
+   "repeats": 3,
+   "bugs": 300,
+   "assumed_solve_rate": 0.7,
+   "rho": 0.5,
+   "ci_half_width_points": 2.99
+  },
+  {
+   "repeats": 3,
+   "bugs": 300,
+   "assumed_solve_rate": 0.9,
+   "rho": 0.5,
+   "ci_half_width_points": 1.96
+  },
+  {
+   "repeats": 3,
+   "bugs": 600,
+   "assumed_solve_rate": 0.5,
+   "rho": 0.5,
+   "ci_half_width_points": 2.31
+  },
+  {
+   "repeats": 3,
+   "bugs": 600,
+   "assumed_solve_rate": 0.7,
+   "rho": 0.5,
+   "ci_half_width_points": 2.12
+  },
+  {
+   "repeats": 3,
+   "bugs": 600,
+   "assumed_solve_rate": 0.9,
+   "rho": 0.5,
+   "ci_half_width_points": 1.39
+  },
+  {
+   "repeats": 3,
+   "bugs": 1000,
+   "assumed_solve_rate": 0.5,
+   "rho": 0.5,
+   "ci_half_width_points": 1.79
+  },
+  {
+   "repeats": 3,
+   "bugs": 1000,
+   "assumed_solve_rate": 0.7,
+   "rho": 0.5,
+   "ci_half_width_points": 1.64
+  },
+  {
+   "repeats": 3,
+   "bugs": 1000,
+   "assumed_solve_rate": 0.9,
+   "rho": 0.5,
+   "ci_half_width_points": 1.07
+  }
+ ],
+ "simulation_check": [
+  {
+   "bugs": 300,
+   "p0": 0.1,
+   "repeats": 1,
+   "rho": 0.5,
+   "relative_reduction_percent": 49.6,
+   "power_by_formula": 0.799,
+   "power_by_simulation_of_the_exact_test": 0.762,
+   "false_positive_rate_by_simulation": 0.038,
+   "simulations": 1000
+  },
+  {
+   "bugs": 600,
+   "p0": 0.1,
+   "repeats": 3,
+   "rho": 0.5,
+   "relative_reduction_percent": 20.5,
+   "power_by_formula": 0.8,
+   "power_by_simulation_of_the_exact_test": 0.802,
+   "false_positive_rate_by_simulation": 0.042,
+   "simulations": 1000
+  },
+  {
+   "bugs": 1000,
+   "p0": 0.05,
+   "repeats": 3,
+   "rho": 0.5,
+   "relative_reduction_percent": 23.0,
+   "power_by_formula": 0.799,
+   "power_by_simulation_of_the_exact_test": 0.803,
+   "false_positive_rate_by_simulation": 0.046,
+   "simulations": 1000
+  },
+  {
+   "bugs": 600,
+   "p0": 0.2,
+   "repeats": 1,
+   "rho": 0.5,
+   "relative_reduction_percent": 23.5,
+   "power_by_formula": 0.8,
+   "power_by_simulation_of_the_exact_test": 0.766,
+   "false_positive_rate_by_simulation": 0.04,
+   "simulations": 1000
+  }
+ ]
+}

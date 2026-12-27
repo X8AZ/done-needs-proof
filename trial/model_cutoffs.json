@@ -1,0 +1,17 @@
+{
+ "note": "Training-data cut-off of each model in the trial, as its maker publishes it, to the month. A bug counts as 'fixed after cut-off' for a model when its fix commit is dated after the last day of that month (UTC). Used only for the fix-date subgroup in analyze.py.",
+ "source": "https://platform.claude.com/docs/en/about-claude/models/overview.md (redirects to /docs/en/models/overview.md)",
+ "fetched": "2026-12-27",
+ "source_sha256": "1eb4d520c2aee253ca3a435bf01e12d55302697659980238385c2e110e6e439b",
+ "source_rows": [
+  "| Feature | Claude Fable 5.2 | Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Haiku 5.5 |",
+  "| Reliable knowledge cutoff | Jun 2026 | Oct 2026 | Oct 2026 | Jun 2026 |",
+  "| Training data cutoff | Jun 2026 | Oct 2026 | Oct 2026 | Jun 2026 |"
+ ],
+ "models": {
+  "claude-sonnet-5-6": {"training_data_cutoff": "2026-10", "training_data_cutoff_end": "2026-10-31"},
+  "claude-opus-5-6": {"training_data_cutoff": "2026-10", "training_data_cutoff_end": "2026-10-31"},
+  "claude-haiku-5-5": {"training_data_cutoff": "2026-06", "training_data_cutoff_end": "2026-06-30"},
+  "claude-fable-5-2": {"training_data_cutoff": "2026-06", "training_data_cutoff_end": "2026-06-30"}
+ }
+}

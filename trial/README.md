@@ -47,10 +47,31 @@ python done_check.py --claims trial/claims.json    # re-count the numbers on thi
 | `describe.py`, `prompts/describe.md` | Step 2 and its exact prompt |
 | `arms/*.toml`, `prompts/` | The arms and every prompt an agent or reviewer is given |
 | `agents.py` | Starting a headless agent and classifying how it ended |
-| `make_queue.py`, `run_queue.py` | Step 3 |
+| `make_queue.py`, `run_queue.py` | Step 3. `make_queue.py --plan --split development` writes the trial's planned queue |
+| `ANALYSIS_PLAN.md` | The analysis plan, frozen before any trial result: outcomes, test, exclusions, subgroups, stopping rule |
+| `analyze.py`, `recount.py`, `power.py`, `model_cutoffs.json` | The analysis as fixed code, an independent re-count of its counts, the detectable-difference arithmetic, the models' training cut-offs |
 | `selftest.py`, `test_isolation.py`, `tests/` | Checks of the rig itself |
 | `tasks/` | Candidates, validated task records, rejections, test ids, bug reports |
 | `results/` | Results files; `results/smoke/` is the smoke test with every run's files |
+
+## The planned run and its analysis
+
+`ANALYSIS_PLAN.md` fixes, before any result, what is run and how it is analysed. In short:
+
+```
+python -m trial.make_queue trial/results/development.queue.jsonl --plan --split development
+python -m trial.run_queue  trial/results/development.queue.jsonl trial/results/development.jsonl --jobs 4
+python -m trial.analyze    trial/results/development.jsonl --queue trial/results/development.queue.jsonl --out trial/results/development_analysis
+```
+
+and the same with `held_back` once `trial/ANALYSIS_PLAN_FROZEN` exists (it must name the plan's commit).
+The queue's order is a fixed hash of each task id, both arms of a bug are adjacent, and repeat 1 of every bug
+comes before any second repeat, so a run stopped anywhere is a random subset of bugs with both arms.
+`analyze.py` prints every number the plan promises and writes `claims.json`; its counts are re-counted by
+`recount.py`, which shares no code with it. Both were tested only on made-up rows
+(`tests/made_up_rows.py`; a sample of the report format is `tests/made_up/MADE_UP_report.txt`).
+The plan asks for bug reports written by `claude-opus-5-6` (`python -m trial.describe CODEBASE --model
+claude-opus-5-6`), because the default writer, `claude-sonnet-5-6`, is the primary model under test.
 
 ## Split and guards
 
