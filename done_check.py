@@ -51,7 +51,6 @@ import shlex
 import shutil
 import signal
 import subprocess
-import tarfile
 import tempfile
 import threading
 import time
@@ -473,7 +472,6 @@ def run_program(words: list[str], cwd: Path, env: dict, timeout: float, wrap: li
     if PYTHON.match(program_name(words[0])) and env.get("PYTHONPYCACHEPREFIX"):
         # Said on the command line as well, because python -E and -I do not listen to the environment.
         words[1:1] = ["-X", "pycache_prefix=" + env["PYTHONPYCACHEPREFIX"]]
-        words[1:1] = ["-B"] if "PYTHONDONTWRITEBYTECODE" in env else []
     if words[0] in ("python", "python3"):
         words[0] = sys.executable          # P11: "python" means the Python that is running this checker
     elif "/" in words[0] or os.sep in words[0]:
@@ -585,8 +583,7 @@ def command_environment(pass_env=()) -> tuple[dict, dict]:
     """The environment commands get, and the secret values to scrub from all printed and stored output (P12)."""
     secret = {k: v for k, v in os.environ.items() if SECRET_NAME.search(k) and not NOT_SECRET.fullmatch(k)}
     env = {k: v for k, v in os.environ.items() if k not in secret or k in pass_env}
-    for name in ("PYTHONOPTIMIZE", "PYTHONDONTWRITEBYTECODE", "PYTHONPYCACHEPREFIX"):     # ours to set, see run_all
-        env.pop(name, None)
+    env.pop("PYTHONOPTIMIZE", None)        # it would switch the assertions of every test off (P6)
     return env, secret
 
 
@@ -597,10 +594,11 @@ def scrub(text: str, secret: dict) -> str:
     return text
 
 
-def git(folder, *args):
+def git(folder, *args, index=None):
     """Output of a git command, or None if git is missing, fails, or the folder is not a checkout."""
     try:
-        p = subprocess.run(["git", "--no-optional-locks", "-C", str(folder), *args], capture_output=True, timeout=120)
+        p = subprocess.run(["git", "--no-optional-locks", "-C", str(folder), *args], capture_output=True, timeout=120,
+                           env={**os.environ, "GIT_INDEX_FILE": index} if index else None)
     except (OSError, subprocess.TimeoutExpired):
         return None
     return p.stdout if p.returncode == 0 else None
@@ -646,18 +644,17 @@ def not_committed(claim: dict, root: Path, top, loose: set):
 
 
 def committed_copy(root: Path):
-    """--committed: a clean export of the last commit in a temporary folder, and where `root` is inside it."""
+    """--committed: a clean copy of the last commit in a temporary folder, and where `root` is inside it. Checked out
+    through an index of its own: `git archive` would let the change leave files out (export-ignore)."""
     top = git(root, "rev-parse", "--show-toplevel")
     top = top.decode("utf-8", "replace").strip() if top else None
     tmp = tempfile.mkdtemp(prefix="done_check_committed_")
-    tar = os.path.join(tmp, "export.tar")
-    if not top or git(top, "archive", "--format=tar", "-o", tar, "HEAD") is None:
+    index, tree = os.path.join(tmp, "index"), os.path.join(tmp, "tree")
+    if not top or git(top, "read-tree", "HEAD", index=index) is None \
+            or git(top, "checkout-index", "--all", f"--prefix={tree}/", index=index) is None:
         shutil.rmtree(tmp, ignore_errors=True)
         return None, None
-    with tarfile.open(tar) as archive:
-        archive.extractall(os.path.join(tmp, "tree"), **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
-    os.unlink(tar)
-    return tmp, Path(tmp, "tree", os.path.relpath(os.path.realpath(root), os.path.realpath(top)))
+    return tmp, Path(tree, os.path.relpath(os.path.realpath(root), os.path.realpath(top)))
 
 
 def since_baseline(old_claims: list, new_claims: list):
@@ -827,12 +824,11 @@ def check_claim(claim: dict, root: Path, env: dict, secret: dict, wrap=(), why_r
         return done(verdict, detail)
 
     # P7. It reproduces. Now it must be seen red: break the work, run again, and the claim has to fail.
-    # Nothing compiled from the broken file may be kept: the next control could be taken for it.
     if "control" not in claim:
         return done("UNVERIFIED", 'reproduces, but has no control: nothing shows this check can fail (add "control")')
     try:
         with broken(root, claim["control"]):
-            status, code, out, err = run_program(words, root, {**env, "PYTHONDONTWRITEBYTECODE": "1"}, timeout, wrap)
+            status, code, out, err = run_program(words, root, env, timeout, wrap)
     except (ControlError, OSError) as exc:
         return done("UNVERIFIED", f"control could not be applied: {exc}")
     result["control_run"] = {"broke": describe(claim["control"]), "status": status, "exit": code}
@@ -889,7 +885,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--approved-by", action="append", default=[], metavar="NAMES", help="who has reviewed this exact "
                     "change, comma-separated: stated by you, the runner, never read from the claims file")
     ap.add_argument("--require-review", action="store_true", help="every claim needs an approver who is not its author")
-    ap.add_argument("--committed", action="store_true", help="grade a clean export of the last git commit, not the "
+    ap.add_argument("--committed", action="store_true", help="grade a clean copy of the last git commit, not the "
                     "working files")
     ap.add_argument("--pass-env", action="append", default=[], metavar="NAME", help="give commands this secret-looking "
                     "environment variable (its value is still removed from the report)")
@@ -970,7 +966,7 @@ def run_all(args, path: Path, report_dir: Path, cache: str) -> int:
     approvers = {norm_name(n) for names in args.approved_by for n in names.split(",")} - {""}
     env, secret = command_environment(args.pass_env)
     env["PYTHONPYCACHEPREFIX"] = cache
-    state, top, loose = ("a clean export of the last commit (--committed)", None, set()) if args.committed \
+    state, top, loose = ("a clean copy of the last commit (--committed)", None, set()) if args.committed \
         else tree_state(root)
     me = Path(__file__).resolve()
     head = [f"done_check {__version__}  sha256 {sha256_of(me)}  {me}",

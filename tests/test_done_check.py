@@ -624,9 +624,9 @@ def test_untracked_and_ignored_evidence_is_not_a_pass(tmp_path, capsys):
     assert "out/result.txt is not committed" in out and "git commit" in out and "uncommitted change" in out
     git(tmp_path, "commit", "-qam", "claims")
     (tmp_path / "work.py").write_text("def total():\n    return 3  # edited\n")
-    assert dc.main(["--claims", str(f), "--committed"]) == 1          # in a clean export out/ does not exist
+    assert dc.main(["--claims", str(f), "--committed"]) == 1          # in a clean copy out/ does not exist
     report = json.loads((tmp_path / "claims_report.json").read_text())
-    assert report["tree"].startswith("a clean export") and [r["verdict"] for r in report["results"]] == ["PASS", "FAIL"]
+    assert report["tree"].startswith("a clean copy") and [r["verdict"] for r in report["results"]] == ["PASS", "FAIL"]
     assert (tmp_path / "work.py").read_text().endswith("# edited\n")
 
 
@@ -634,6 +634,21 @@ def test_committed_needs_a_git_checkout(tmp_path):
     assert dc.main(["--claims", str(tree(tmp_path, [claim()])), "--committed"]) == 2
     git(tmp_path, "init", "-q")
     assert dc.main(["--claims", str(tmp_path / "claims.json"), "--committed"]) == 2            # no commit yet
+
+
+def test_committed_grades_every_committed_file(tmp_path):
+    """.gitattributes can keep files out of `git archive`: here, the failing test."""
+    files = {"work.py": WORK["work.py"], ".gitattributes": "tests/test_bad.py export-ignore\n",
+             "tests/test_bad.py": "def test_bad():\n    assert False\n",
+             "tests/test_ok.py": "from work import total\n\ndef test_ok():\n    assert total() == 3\n"}
+    f = tree(tmp_path, [claim(cmd="python -m pytest -q tests", expect=None, expect_tests={"passed": 1})], files)
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "work")
+    assert dc.main(["--claims", str(f), "--committed"]) == 1
+    assert "1 failed" in json.loads((tmp_path / "claims_report.json").read_text())["results"][0]["detail"]
+    status = subprocess.run(["git", "status", "--porcelain", "-uno"], cwd=tmp_path, capture_output=True, text=True).stdout
+    assert status == ""                                                                      # the checkout's own index is untouched
 
 
 def test_tree_state_words(tmp_path):
@@ -883,10 +898,11 @@ def test_compiled_files_that_came_with_the_change_are_not_used(tmp_path, options
 
 
 def test_two_controls_on_one_file_do_not_share_compiled_files(tmp_path):
-    """Both broken files have the same size and time; the second must not be served the first one's compiled form."""
-    claims = [claim(id="a"), claim(id="b", expect=None, expect_regex="total [34]", control=dict(CONTROL, replace="return 5"))]
-    rc, r = run(tmp_path, claims)
-    assert rc == 0 and [r[i]["verdict"] for i in "ab"] == ["PASS", "PASS"]
+    """Both broken files have the same size and time; the second must not be served the first one's compiled form.
+    (The first claim ends at its control, so no later run of the whole file has replaced that compiled form.)"""
+    either = {"expect": None, "expect_regex": "total [34]"}
+    rc, r = run(tmp_path, [claim(id="a", **either), claim(id="b", **either, control=dict(CONTROL, replace="return 5"))])
+    assert rc == 1 and (r["a"]["verdict"], r["b"]["verdict"]) == ("FAIL", "PASS")
 
 
 def test_a_red_run_that_has_nothing_to_do_with_the_control_is_not_enough(tmp_path):

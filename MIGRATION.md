@@ -25,7 +25,7 @@ UNVERIFIED until they are updated. Nothing is graded more kindly than before.
 
 New command-line options: `--baseline PATH` (the previous claims file, or a checkout of the previous version:
 removed or changed claims, and with a checkout also edited tests and added test configuration, need
-`--approved-by`), `--approved-by NAMES`, `--require-review`, `--committed` (grade a clean export of the last commit),
+`--approved-by`), `--approved-by NAMES`, `--require-review`, `--committed` (grade a clean copy of the last commit),
 `--list` (print every command, run nothing), `--wrap CMD` (your sandbox in front of every command), `--pass-env NAME`.
 
 Added in 0.2.1, after a second set of attacks (`CHECKER_RESULTS.md`, "Round 1"):

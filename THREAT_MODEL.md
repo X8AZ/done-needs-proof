@@ -76,7 +76,7 @@ A cheat that passes and is covered by neither line is a bug: please report it.
 - **P10. Evidence must be committed.** In a git checkout, a claim whose command or control names a file that is
   untracked or git-ignored is not a pass. Python's compiled files (`__pycache__`) that came with the change are never
   used, since they need not match the source. The report says how many other git-ignored files are present;
-  `--committed` grades a clean export of the last commit, which has none.
+  `--committed` grades a clean copy of the last commit, which has none.
 - **P11. Honest work is not graded wrong for the checker's own reasons.** A program that really exits 127 is graded
   on its evidence; `python` in a command means the Python running the checker; harmless text on standard error does
   not break a claim; non-ASCII text prints on any console; a malformed claims file is refused with a list of
