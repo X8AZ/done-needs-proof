@@ -25,6 +25,9 @@ What shapes it:
    runs of a tree draw the same examples and a busy machine does not turn a pass into a DeadlineExceeded.
 7. Six environments, the dates below. The requirement list is the same for every commit, so the date alone decides.
    2026-02-24 is a boundary because mpmath 1.4.0 came out the day before and sympy adapted to it that week.
+8. pyglet draws off screen (PYGLET_HEADLESS), because the sandbox has no X display and pyglet's window tests otherwise
+   stop at import. Needs the system packages libegl1 libegl-mesa0 libglu1-mesa libgl1-mesa-dri (software rendering).
+   One candidate (e54e0df288) changes such a test; nothing else reads the variable.
 """
 from __future__ import annotations
 
@@ -45,7 +48,7 @@ REQUIREMENTS = [
     "z3-solver", "python-sat", "pycosat", "cython", "ipython", "cloudpickle", "wurlitzer", "uncertainties", "pyglet",
 ]
 
-ENV = {"SYMPY_GROUND_TYPES": "python"}
+ENV = {"SYMPY_GROUND_TYPES": "python", "PYGLET_HEADLESS": "1"}
 
 # Dependencies are resolved as of the last of these dates (00:00 UTC) that is not after the fix commit.
 ENV_DATES = ["2024-12-28", "2025-06-01", "2025-11-15", "2026-02-24", "2026-07-15", "2026-11-01"]
