@@ -29,40 +29,79 @@ python -c "import json;d=json.load(open('examples/board_review_log.json'));w=[r 
 
 Expected: `47 27`. The file also carries all 96 decisions the board has ever recorded (59 not approved), labelled,
 so a wider count gives a different number for a reason you can see rather than a discrepancy you have to guess at.
+`python examples/recount.py` prints all three counts and checks that this README states the same numbers.
 
 ## What is here
 
 | File | What it is |
 |---|---|
 | `AGENTS_SKILL.md` | The skill: rules to paste into AGENTS.md / CLAUDE.md / SKILL.md |
-| `done_check.py` | The checker: re-runs every claim in `claims.json`; no dependencies beyond Python 3.9+ |
+| `done_check.py` | The checker: re-runs every claim in `claims.json`; one file, no dependencies beyond Python 3.9+ |
+| `THREAT_MODEL.md` | Who the checker defends, what a PASS promises, and what it cannot promise |
 | `claims.json` | This repository's own claims about itself, checked the same way |
-| `.github/workflows/done-check.yml` | Runs the checker on every pull request |
-| `tests/` | Tests for the checker |
+| `.github/workflows/done-check.yml` | Runs the base branch's checker on every pull request (not yet run on GitHub) |
+| `tests/test_done_check.py` | Tests for the checker |
+| `tests/attacks/` | Every cheat found so far, as a regression suite, plus the ones known to still work |
+| `CHECKER_RESULTS.md`, `MIGRATION.md` | Before and after the 0.2 rebuild, with commands; how to move a 0.1 claims file over |
 | `examples/lmfit_1072/` | Worked example: the method run once on a public research codebase, with its limits |
 | `examples/board_review_log.json` | The review log behind the numbers above, stripped to ticket ids and verdicts |
 
 ## Try it (2 minutes)
 
 ```
-python done_check.py
+python done_check.py --fast
 ```
 
-Expected: `PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5` and exit code 0. Break something, for example
-change an `expect` value in `claims.json`, and it fails with the reason. Two of those five claims re-count the headline
-numbers above, so the figure this project argues from is itself re-checked on every run.
+Expected: seven lines ending in `PASS`, then `PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9` and exit code 2,
+because `--fast` skips the two slow claims and a skipped claim is not a pass. Without `--fast` all nine run (about
+fifteen minutes: the slow two are the attack suites) and the exit code is 0. Break something, for example change a
+number in the README's headline, and the claim about it fails with the reason. Three of those claims re-count the
+headline numbers above, so the figure this project argues from is itself re-checked on every run.
 
 A claim looks like this:
 
 ```json
 {"id": "C-012", "claim": "Regridding keeps total mass within 0.1%",
- "cmd": "python -m pytest -q tests/test_regrid_mass.py", "expect_regex": "\\d+ passed",
- "reject_regex": "\\d+ (failed|error)", "author": "agent-claude", "reviewer": "agent-codex"}
+ "cmd": "python -m pytest -q tests/test_regrid_mass.py",
+ "expect_tests": {"passed": 4},
+ "control": {"file": "regrid.py", "find": "* weights", "replace": ""},
+ "author": "agent-claude", "reviewer": "agent-codex"}
 ```
+
+It passes only if all of this holds:
+
+1. The command, run as one program with no shell, exits 0 and its summary says at least 4 tests passed and none
+   failed, were skipped or were deselected.
+2. **It has been seen red.** The checker applies the control (here: removes `* weights` from `regrid.py`), runs the
+   command again, requires a test to fail, and puts the file back. A check that cannot fail does not pass.
+3. The reviewer is confirmed by whoever runs the checker (`--approved-by agent-codex`), not by the claims file.
+
+Other evidence keys: `expect` (one whole line of standard output), `expect_all` (several), `expect_regex` (a pattern
+for one whole line), `expect_empty`. A control without `find`/`replace` empties the file.
+
+## If you are the reviewer
+
+The author controls everything in the change, including its copy of `done_check.py`. So:
+
+```
+python /your/own/done_check.py --claims their_checkout/claims.json --list          # read what would run
+python /your/own/done_check.py --claims their_checkout/claims.json \
+       --baseline previous_checkout --approved-by your-name                         # run it
+```
+
+`--baseline` makes the checker list every claim that was removed or changed, and every test file that was edited,
+since the previous version; those need your `--approved-by`. Exit code 0 means every claim passed; 1 means a claim
+failed; 2 means something could not be checked. The commands are the author's code and run with your rights: see
+`THREAT_MODEL.md` (N2) before running a stranger's claims, and for everything else a PASS does not tell you. The
+short version: the checker shows that a check reproduces, can fail, and was not quietly weakened. It cannot show
+that the check is a good test of the sentence. That part is still review.
 
 ## Status
 
-Version 0.1, extracted from a working private system. Planned: an audit of public agent instruction files for what
+Version 0.2. The checker was rebuilt after a red-team run found 39 ways to get a wrong verdict out of 0.1; all 39
+are now regression tests, and the seven cheats known to still work are listed with the reason in
+`tests/attacks/test_open.py` (see `CHECKER_RESULTS.md`). Not yet done: a real GitHub Actions run of the workflow, a
+run on Windows or macOS, and a second set of attacks written by people who have not seen this code. Planned: an audit of public agent instruction files for what
 they say about testing, a measured trial on three public research codebases (agents work real open issues with the skill off and on, graded by each repository's own held-out test suite), and published before/after results.
 
 ## Licence

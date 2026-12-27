@@ -1,16 +1,40 @@
 name: done-check
+# The checker, the previous claims and this file itself are taken from the base branch. The pull request's own copies
+# of them are files to be checked, never programs to be trusted (THREAT_MODEL.md P1, N6).
+# NOT YET RUN ON GITHUB: exercised only by the local simulation in tests/attacks/ci_sim.py.
 on:
-  pull_request:
+  pull_request_target:
   push:
     branches: [main]
+permissions:
+  contents: read
+  pull-requests: read
 jobs:
   claims:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Trusted copy - the base branch (on a push, the commit before it)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref || github.event.before }}
+          path: trusted
+      - name: The change under review - checked, never trusted
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: change
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pytest
-      - name: Re-run every claim of "done"
-        run: python done_check.py --claims claims.json
+      - name: Ask GitHub who approved exactly this commit (not read from the pull request's files)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWS: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: if [ -n "$HEAD_SHA" ]; then gh api "$REVIEWS" --paginate --jq ".[] | select(.state == \"APPROVED\" and .commit_id == \"$HEAD_SHA\") | .user.login" > approvers.txt; else true > approvers.txt; fi
+      - name: Re-run every claim of "done" with the trusted checker
+        env:
+          EVENT: ${{ github.event_name }}
+        run: if [ "$EVENT" = push ]; then python -I trusted/done_check.py --claims change/claims.json; else python -I trusted/done_check.py --claims change/claims.json --baseline trusted --approved-by "$(paste -sd, approvers.txt)"; fi

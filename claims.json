@@ -2,38 +2,136 @@
   "claims": [
     {
       "id": "DNP-001",
-      "claim": "The checker's own test suite passes",
-      "cmd": "python -m pytest -q tests",
-      "expect_regex": "\\d+ passed",
-      "reject_regex": "\\d+ (failed|error)"
+      "claim": "The checker's own unit tests pass",
+      "cmd": "python -m pytest -q -x -p no:cacheprovider tests/test_done_check.py",
+      "expect_tests": {
+        "passed": 153
+      },
+      "control": {
+        "file": "done_check.py",
+        "find": "if returncode != want_exit:",
+        "replace": "if False:"
+      }
     },
     {
       "id": "DNP-002",
-      "claim": "A claims file with a duplicate id is refused, not graded",
-      "cmd": "python -c \"import done_check as d; print(d.validate({'claims':[{'id':'a','cmd':'x','expect':'y'},{'id':'a','cmd':'x','expect':'y'}]}))\"",
-      "expect": "duplicate id"
+      "claim": "A claims file with a duplicate id is refused, and nothing in it is run",
+      "cmd": "python -m pytest -q -p no:cacheprovider tests/test_done_check.py::test_invalid_file_is_refused_not_graded",
+      "expect_tests": {
+        "passed": 1
+      },
+      "control": {
+        "file": "done_check.py",
+        "find": "errors.append(f\"{tag}: duplicate id\")",
+        "replace": "pass"
+      }
     },
     {
       "id": "DNP-003",
-      "claim": "The skill file tells agents that the author cannot be the only check",
+      "claim": "The skill file tells agents that the author cannot be the only check, and that a claim not seen red is not done",
       "cmd": "python -c \"print(open('AGENTS_SKILL.md', encoding='utf-8').read())\"",
       "expect_all": [
-        "re-run",
-        "different reviewer",
-        "UNVERIFIED"
-      ]
+        "3. **You cannot be the only check on your own work.** If you wrote the code, a test you also wrote is not enough on",
+        "its own when the change can alter results. Mark such work for a different reviewer (a person, or an AI from a",
+        "different vendor) and record them in the claim's `reviewer` field. The checker refuses a claim whose reviewer is",
+        "output. A claim that cannot be run, or has not been seen red, is UNVERIFIED. UNVERIFIED is not done."
+      ],
+      "control": {
+        "file": "AGENTS_SKILL.md",
+        "find": "3. **You cannot be the only check on your own work.**",
+        "replace": "3. **You may be the only check on your own work.**"
+      }
     },
     {
       "id": "DNP-004",
-      "claim": "The README's headline (50 of 83 hand-ins rejected, 24-27 Nov 2026 MST) re-counts from the published review log, so a reader never has to take the number on trust",
-      "cmd": "python -c \"import json;d=json.load(open('examples/board_review_log.json'));w=[r for r in d['rows'] if r['in_window']];print(len(w), sum(1 for r in w if r['verdict']!='approved'))\"",
-      "expect": "83 50"
+      "claim": "The README's headline (50 of 83 hand-ins rejected, 24-27 Nov 2026 MST) re-counts from the published review log, and the README states the number the log gives",
+      "cmd": "python examples/recount.py",
+      "expect_all": [
+        "hand-ins in the window: 83, not approved: 50",
+        "README headline matches the log"
+      ],
+      "control": {
+        "file": "README.md",
+        "find": "**50 of 83 hand-ins**",
+        "replace": "**70 of 83 hand-ins**"
+      }
     },
     {
       "id": "DNP-005",
-      "claim": "The ticket-level figure (27 of 47 tickets not approved at least once, 24-27 Nov 2026 MST) re-counts from the published review log",
-      "cmd": "python -c \"import json;d=json.load(open('examples/board_review_log.json'));w=[r for r in d['rows'] if r['in_window']];t={};[t.setdefault(r['ticket'],[]).append(r['verdict']) for r in w];print(len(t), sum(1 for v in t.values() if any(x!='approved' for x in v)))\"",
-      "expect": "47 27"
+      "claim": "The ticket-level figure (27 of 47 tickets not approved at least once) and the whole-board figure (59 of 96 decisions) re-count from the published review log, and the README states them",
+      "cmd": "python examples/recount.py",
+      "expect_all": [
+        "tickets in the window: 47, not approved at least once: 27",
+        "README ticket figure matches the log",
+        "decisions ever recorded: 96, not approved: 59",
+        "README whole-board figure matches the log"
+      ],
+      "control": {
+        "file": "README.md",
+        "find": "27 of them were not approved",
+        "replace": "12 of them were not approved"
+      }
+    },
+    {
+      "id": "DNP-006",
+      "claim": "The published review log is, row for row, the export these numbers were first counted from",
+      "cmd": "python examples/recount.py",
+      "expect": "log fingerprint be07dc2db97a104f9da9033cc7fb3fa7ed2c682cae427ce15a840e631ee6a5e7",
+      "control": {
+        "file": "examples/board_review_log.json",
+        "find": "\"generated_at\": \"2026-12-03T18:10:54-07:00\"",
+        "replace": "\"generated_at\": \"2026-12-04T18:10:54-07:00\""
+      }
+    },
+    {
+      "id": "DNP-009",
+      "claim": "The CI workflow takes the checker and the previous claims from the base branch, never from the pull request",
+      "cmd": "python -c \"print(open('.github/workflows/done-check.yml', encoding='utf-8').read())\"",
+      "expect_all": [
+        "pull_request_target:",
+        "contents: read",
+        "path: trusted",
+        "path: change",
+        "persist-credentials: false",
+        "run: if [ \"$EVENT\" = push ]; then python -I trusted/done_check.py --claims change/claims.json; else python -I trusted/done_check.py --claims change/claims.json --baseline trusted --approved-by \"$(paste -sd, approvers.txt)\"; fi"
+      ],
+      "control": {
+        "file": ".github/workflows/done-check.yml",
+        "find": "--baseline trusted --approved-by",
+        "replace": "--approved-by"
+      }
+    },
+    {
+      "id": "DNP-007",
+      "claim": "All 39 holes found in v0.1 on 2026-12-26 stay closed or mitigated, the 4 checks that held still hold, and exactly 7 known gaps (THREAT_MODEL.md N1, N2, N4, N7) remain",
+      "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_holes.py tests/attacks/test_held.py tests/attacks/test_open.py tests/attacks/test_sandbox.py",
+      "expect_tests": {
+        "passed": 43,
+        "xfailed": 7,
+        "skipped": 1
+      },
+      "tier": "slow",
+      "timeout": 1800,
+      "control": {
+        "file": "done_check.py",
+        "find": "text = text.replace(value, f\"[{name} withheld]\")",
+        "replace": "pass"
+      }
+    },
+    {
+      "id": "DNP-008",
+      "claim": "Every planted break of this repository (the 27 from 2026-12-26 and the extra ones for 0.2) turns a simulated CI run red, and the unbroken repository stays green",
+      "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_mutants.py",
+      "expect_tests": {
+        "passed": 61
+      },
+      "tier": "slow",
+      "timeout": 3600,
+      "control": {
+        "file": "done_check.py",
+        "find": "return (\"FAIL\", \"; \".join(problems)) if problems else (\"PASS\", \"\")",
+        "replace": "return (\"FAIL\", \"broken on purpose\")"
+      }
     }
   ]
 }
