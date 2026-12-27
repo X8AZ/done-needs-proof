@@ -16,6 +16,9 @@ any is run again, so a queue stopped early is a small version of the whole one.
 Repeats are numbered 100 x stage + k (stage 3: 301, 302, 303), so no two stages, and no run of the main trial, share a
 run id. The final uses 1, 2, 3 as the main trial does: it is the main trial's own held-back queue with the frozen
 winner put next to each off/on pair. Take the winner's rows out and the main trial's planned queue is left, row for row.
+
+If the search fell back to claude-haiku-5-5, the final is a queue of its own: off, on and the winner on that model, three
+times on every held-back bug (repeats 401 to 403). The main trial's queue then stays as make_queue.py writes it.
 """
 from __future__ import annotations
 
@@ -40,6 +43,7 @@ LEFT_OUT = {"hgrecco__pint-c810b9fbfc", "lmfit__uncertainties-19865cc0e8"}      
 HARD_CAP, EASY_PER_STAGE = 60, 20
 HARD_SWEEPS = {1: 1, 2: 2, 3: 3}
 SALT = C.SPLIT_SALT + "skill-search:"
+FALLBACK_MODEL = "claude-haiku-5-5"
 WINNER_FILE = HERE / "WINNER_FROZEN.json"
 
 
@@ -88,6 +92,17 @@ def final_rows(tasks, winner: str, secondary_n: int) -> list[dict]:
         out += block
         i += 2
     return [{**r, "kind": "all"} for r in out]
+
+
+def fallback_final_rows(tasks, winner: str, model: str) -> list[dict]:
+    """The three arms on the fallback model, in the bug order of the main trial's phases A, C and D."""
+    rows = []
+    for k, phase in enumerate("ACD", 1):
+        for t in M.ordered(tasks, phase):
+            block = M.pair(t, model, 400 + k, phase)
+            block.insert(int(rank(f"final:{phase}", t), 16) % 3, {**block[0], "arm": winner})
+            rows += [{**r, "kind": "all"} for r in block]
+    return rows
 
 
 # ---- guards ------------------------------------------------------------------------------------------------
@@ -143,6 +158,8 @@ def check_frozen(path: Path) -> dict:
     if not frozen.get("winner"):
         raise SystemExit(f"refused: {path.name} records that no version won. The held-back run then has two arms: "
                          "python -m trial.make_queue OUT --plan --split held_back")
+    if not frozen.get("model"):
+        raise SystemExit(f"refused: {path.name} does not say which model the search used")
     if not frozen.get("skill_file_sha256"):
         raise SystemExit(f"refused: {path.name} gives no hash of the winner's file")
     now = winner_files(frozen["winner"])
@@ -157,10 +174,13 @@ def check_frozen(path: Path) -> dict:
     return frozen
 
 
-def held_back_already_run(folder: Path = C.RESULTS) -> list[str]:
-    """Published results files with a held-back agent run. The three arms are run once and together, so there must be none."""
+def held_back_already_run(frozen: dict, folder: Path = C.RESULTS) -> list[str]:
+    """Published results files with a held-back run that the final would repeat. The three arms are run once and together:
+    on the main model any held-back run counts, on the fallback model (a queue of its own) only runs of the winner."""
+    own = frozen["model"] != M.PRIMARY_MODEL
     return [str(p) for p in sorted([*folder.rglob("*.jsonl"), *folder.rglob("*.jsonl.gz")]) if any(
-        r.get("split") == "held_back" and not str(r.get("model")).startswith("fake:") for r in A.read_jsonl(p))]
+        r.get("split") == "held_back" and not str(r.get("model")).startswith("fake:")
+        and (not own or r.get("arm") == frozen["winner"]) for r in A.read_jsonl(p))]
 
 
 # ---- building ----------------------------------------------------------------------------------------------
@@ -218,15 +238,15 @@ def build_final(folder: Path, data, tasks: dict, frozen: dict, secondary_n: int,
     if d["pick"] != frozen["winner"]:
         raise SystemExit(f"refused: stage 3 chose {d['pick']}, but {frozen['winner']} is frozen")
     model = d["_stage"]["model"]
-    if model != M.PRIMARY_MODEL:
-        raise SystemExit(f"refused: the search used {model}, but the shared held-back runs of off and on use "
-                         f"{M.PRIMARY_MODEL}. The coordinator must decide what the final compares (PLAN.md section 6).")
+    if model != frozen.get("model") or model not in (M.PRIMARY_MODEL, FALLBACK_MODEL):
+        raise SystemExit(f"refused: the search used {model}, but {frozen.get('model')} is frozen")
     wrong = [t for t, repo in tasks.items() if C.split_of(repo) != "held_back"]
     if wrong or not tasks:
         raise SystemExit(f"refused: the final needs held-back bugs only, got {wrong[:5] or 'none'}")
     winner = frozen["winner"]
     hashes, words = arm_facts(["off", "on", winner])
-    return final_rows(tasks, winner, secondary_n), {
+    rows = final_rows(tasks, winner, secondary_n) if model == M.PRIMARY_MODEL else fallback_final_rows(tasks, winner, model)
+    return rows, {
         "stage": "final", "model": model, "candidates": [winner], "controls": ["on", "off"], "arms": ["off", "on", winner],
         "arm_sha256": hashes, "words": words, "codebases": tasks, "frozen": frozen,
         "deviations": [f"stage 3 was stopped early: {stopped}"] if stopped else []}
@@ -254,7 +274,8 @@ def main(argv=None) -> int:
     ap.add_argument("stage", choices=["0", "1", "2", "3", "freeze", "final"])
     ap.add_argument("--results", type=Path, nargs="+", default=[])
     ap.add_argument("--dir", type=Path, default=S.STAGES_DIR)
-    ap.add_argument("--model", default=M.PRIMARY_MODEL, help="stage 0 only: the worker model of the whole search")
+    ap.add_argument("--model", default=M.PRIMARY_MODEL, choices=[M.PRIMARY_MODEL, FALLBACK_MODEL],
+                    help="stage 0 only: the worker model of the whole search")
     ap.add_argument("--stopped", metavar="REASON", help="decide on an incomplete stage; recorded as a deviation")
     ap.add_argument("--replace", action="store_true", help="overwrite a queue that differs, if none of its runs exist (never the final)")
     o = ap.parse_args(argv)
@@ -266,7 +287,7 @@ def main(argv=None) -> int:
     if o.stage == "freeze":
         d = S.decide(o.dir, 3, data, o.stopped)
         facts = winner_files(d["pick"]) if d["pick"] else {"winner": None}
-        text = json.dumps({**facts, "why": d["why"], "stage3_queue_sha256": d["_stage"]["queue_sha256"],
+        text = json.dumps({**facts, "model": d["_stage"]["model"], "why": d["why"], "stage3_queue_sha256": d["_stage"]["queue_sha256"],
                            "results_sha256": {p.name: sha256(p) for p in o.results}, "stopped_early": o.stopped}, indent=1) + "\n"
         if WINNER_FILE.exists() and WINNER_FILE.read_text() != text:
             raise SystemExit(f"refused: {WINNER_FILE} already exists and says something else")
@@ -282,7 +303,7 @@ def main(argv=None) -> int:
         man = {"stage": 0, "model": o.model, "arms": ["off", "on"], "arm_sha256": hashes, "codebases": dict(sorted(tasks.items())),
                "left_out": sorted(map(list, left_out))}
     elif o.stage == "final":
-        used = held_back_already_run()
+        used = held_back_already_run(frozen)
         if used:
             raise SystemExit(f"refused: held-back runs already exist in {', '.join(used)}; the three arms are run once, together")
         tasks, left_out = eligible("held_back")

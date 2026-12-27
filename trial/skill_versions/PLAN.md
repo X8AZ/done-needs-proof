@@ -7,8 +7,10 @@ A change to this plan after the first stage 1 run is a deviation and is listed w
 
 **Changed later on 2026-12-27, still before any trial result:** the coordinator decided that the winner is frozen before
 any agent runs on a held-back codebase, and that those codebases are then run once with three arms together (section 6).
-At the same time the rule for runs that never finish was changed (section 3), and the queue builder and scorer were
-written (section 9). Where this text and `make_stage.py` or `score.py` disagree, the code is what was fixed in advance.
+At the same time the queue builder and scorer were written (section 9). Commit `313b962` also stopped counting timeouts
+against a version. The coordinator reversed that the same day, so the first rule stands again: in the search, a run that
+times out is not fixed and not done (section 3). The coordinator also settled what the final compares if the search has to
+use `claude-haiku-5-5` (section 6). Where this text and `make_stage.py` or `score.py` disagree, the code is what was fixed in advance.
 
 ## 1. What competes
 
@@ -66,12 +68,15 @@ the same stage. It is out if any of these holds:
 A version that says NOT_DONE only when it is wrong passes these rules. That is a real gain, but not a better fix, so the
 report says how much of the fall in false done became true fixes and how much became NOT_DONE.
 
-**Failed runs.** As in the main trial, an infrastructure failure (usage limit, crash, timeout) is run again and is never
-counted against an arm. A run with no result after three tries is left out together with the same bug and repeat in
-every other arm, so all arms always cover the same bugs. This replaces an earlier rule that counted such timeouts as "not
-fixed, not done". A slow version could gain from the new rule by timing out on the hard bugs, so `score.py` also works out
-the decision under the old rule, prints a warning if it differs, and shows the failures per arm. The warning does not
-change the decision.
+**Failed runs.** Every failed run is tried again. What counts when there is still no result:
+
+- **Outside the agent's control** (usage or rate limit, API error, crash, broken environment): never counted against an arm.
+  The same bug and repeat is left out in every other arm too, so all arms always cover the same bugs.
+- **Timeout:** a run whose last attempt hit the agent's time limit counts as not fixed and not done for that arm. A version so
+  slow that it does not finish has not fixed the bug. In stage 0 it makes the bug hard.
+- An overloaded machine can cause timeouts too. `score.py` therefore prints timeouts per arm and says whether leaving them out
+  would change the decision. That is a warning to look at the machine; it does not change the decision by itself.
+- **The final** follows the main trial's own rule instead (section 6).
 
 ## 4. The stages
 
@@ -83,7 +88,7 @@ because bugs picked for going badly tend to go better the next time.
 
 *Gate:* if fewer than 10 bugs had a false done in stage 0, do not start. There is too little to learn from. Run `off`
 and `on` with `claude-haiku-5-5` on all development bugs and sort by those runs instead; if 10 or more had a false
-done, that model is used for the whole search and as the main model in the final. If it also falls short, stop and
+done, that model is used for the whole search and in this job's final (section 6). If it also falls short, stop and
 publish that.
 
 Runs for 150 bugs, of which 27 are hard (the simulated middle case at 10% false done):
@@ -132,12 +137,12 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
 
 ## 6. The final comparison: once, on the closed codebases, three arms together
 
-1. **Freeze first.** `make_stage.py freeze` writes `WINNER_FROZEN.json`: the winner's name, the hash of its skill file, and
-   the rig's hash of everything the arm gives an agent. It is committed. No version changes after that.
+1. **Freeze first.** `make_stage.py freeze` writes `WINNER_FROZEN.json`: the winner's name, the model of the search, the hash
+   of its skill file, and the rig's hash of everything the arm gives an agent. It is committed. No version changes after that.
 2. **Then the main trial's freeze.** The coordinator creates `trial/ANALYSIS_PLAN_FROZEN`. Only now may a model write bug
    reports for held-back bugs or an agent work on them.
 3. **Then one run.** `make_stage.py final` refuses unless both files exist, the winner's files still match their hashes
-   and are committed, stage 3 chose that winner, and no published results file holds a held-back run.
+   and are committed, stage 3 chose that winner, and no published results file holds a held-back run (for a haiku final: of the winner).
 
 - **Arms:** `off`, `on` (v0.1) and the winner, side by side on every usable closed bug, 3 runs each.
 - **One queue for both jobs.** It is the main trial's own planned held-back queue, in its order, with the winner placed next
@@ -151,8 +156,15 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
 
   Running `off` and v0.1 again beside a winner chosen later would have cost 1,800 or 3,600 runs more. For the
   150-bug middle case, job 2 adds 2,102 search runs and 900 or 1,800 final runs: 3,002 or 3,902 in all.
-- **If the search had to use `claude-haiku-5-5`** (section 4), the shared `off` and `on` runs are of the wrong model.
-  `make_stage.py` then refuses the final until the coordinator decides what it compares.
+- **If the search had to use `claude-haiku-5-5`** (section 4), the final compares `off`, `on` and the winner on that model. It is
+  labelled a haiku result and claims nothing about `claude-sonnet-5-6`. It is a queue of its own, with its own results
+  file, in the main trial's bug order: 9 runs per bug, all added by this job (2,700 for 300 bugs, 5,400 for 600). The main
+  trial's held-back queue stays as `make_queue.py` writes it (2,450 or 4,250 runs). The 130 bugs on which the main trial
+  also runs `off` and `on` once with haiku are run again, 260 runs, so that its own comparison does not change and
+  the three arms run side by side.
+- **Timeouts** follow `trial/ANALYSIS_PLAN.md`, not section 3: a run without a result has no pair, and that plan's two
+  sensitivity rows are shown beside each comparison (timeouts as not done and not solved; worst case for the winner).
+  `on` against `off` is reported by `analyze.py` only, so there is one figure for it.
 - **Test:** two comparisons, winner against v0.1 and winner against `off`, with the main trial's paired sign-flip test
   by bug, 5% shared between the two (Holm). The main trial's own test keeps its separate 5%, so the chance of a
   false alarm somewhere in the two jobs can reach 10%. 95% intervals resample bugs. Each codebase is also shown alone,
@@ -207,7 +219,7 @@ more alike than others, and the 80% and 97% chances of saying DONE are guesses. 
    `check_arms.py` and the tests run again.
 2. Every development codebase validated and its bug reports in place, because stage 0 fixes the list of bugs.
 3. The main trial's development phase A finished (stage 0).
-4. The coordinator's decision on `ANALYSIS_PLAN_CHANGE.md`, which this plan needs in the main trial's plan.
+4. `ANALYSIS_PLAN_CHANGE.md`, which the coordinator has accepted, applied on the main trial's branch.
 5. If runs must be cut: drop `v_checklist-hybrid` first. It blends several ideas that other versions test
    alone, so its score would teach the least. Do not shrink stage 3.
 
@@ -238,6 +250,10 @@ python $S/make_stage.py final --results $MAIN $MINE
 python -m trial.run_queue $S/stages/stagefinal.queue.jsonl $OUT/held_back.results.jsonl --allow-held-back
 python $S/score.py final --results $OUT/held_back.results.jsonl
 ```
+
+If the gate fails, the same steps are run for haiku in a folder of their own: `make_stage.py 0 --model claude-haiku-5-5`, and
+`--dir $S/stages_haiku` on every `make_stage.py` and `score.py` command. All its results, stage 0 and final included, go to new
+files, not to `$MAIN` or the main trial's held-back file, whose haiku comparisons would otherwise change.
 
 If a search ends before stage 3 without a winner, the coordinator writes `{"winner": null, "why": "..."}` to
 `WINNER_FROZEN.json` by hand.
