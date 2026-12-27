@@ -11,7 +11,7 @@ python gate/install.py PATH-TO-REPO --uninstall  # put every settings file back
 
 Installing twice is safe. Existing hooks and settings are kept and come back byte for byte on uninstall. The program, its memory
 and its log live in `~/.done-gate`, outside the repository. For a task board, follow [INSTALL_ON_BOARD.md](INSTALL_ON_BOARD.md).
-To measure the effect, see [MEASURE.md](MEASURE.md).
+To measure the effect, see [MEASURE.md](MEASURE.md). An independent hidden test: [results/](results/README.md).
 
 ## What happens when an agent stops
 
@@ -41,7 +41,7 @@ The decisions of those runs are in `tests/live/decisions.jsonl`; the scripted mo
 the plumbing, not a measure of benefit. The first real run (`c1`) went wrong: the gate took "I broke it on purpose and the test
 failed" for an honest hand-over and let an unproven "done" through. That was fixed and the message is now a test. In `c6` the ticket
 had passed and was then marked not done because of a closing list headed "Not done"; also fixed. After all eight runs one sentence was
-added asking agents not to mention the gate; no real run has tested whether they obey.
+added asking agents not to mention the gate; in four of six later runs they still told the person about the claims file (`results/README.md`).
 
 Not run at all: Windows, macOS, Cursor's app and CLI, Codex or Hermes with a real model.
 
