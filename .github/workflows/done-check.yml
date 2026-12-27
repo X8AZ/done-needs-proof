@@ -1,6 +1,8 @@
 name: done-check
 # The checker, the previous claims and this file itself are taken from the base branch. The pull request's own copies
 # of them are files to be checked, never programs to be trusted (THREAT_MODEL.md P1, N6).
+# The pull request's commands run here with this job's token, so the token is read-only, is not left in either
+# checkout, and no secrets may ever be added to this job (THREAT_MODEL.md N2).
 # NOT YET RUN ON GITHUB: exercised only by the local simulation in tests/attacks/ci_sim.py.
 on:
   pull_request_target:
@@ -18,6 +20,7 @@ jobs:
         with:
           ref: ${{ github.base_ref || github.event.before }}
           path: trusted
+          persist-credentials: false
       - name: The change under review - checked, never trusted
         uses: actions/checkout@v4
         with:
