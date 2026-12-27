@@ -10,7 +10,7 @@ broken copy (simulated, see ci_sim.py), and require the run to go red.
 
 The simulated CI runs with --fast so that this suite does not start itself again inside each copy; a run counts as
 red when any claim that ran is FAIL or UNVERIFIED. Set DNP_JOBS to change how many copies are checked at once
-(default 2) and DNP_MUTANT_LOG to a file name to keep one line of JSON per mutant.
+(default 4, or fewer on a smaller machine) and DNP_MUTANT_LOG to a file name to keep one line of JSON per mutant.
 """
 
 from __future__ import annotations
@@ -278,7 +278,7 @@ def simulated(tmp_path_factory):
                                           i for i, v in run.verdicts.items() if v != "PASS")}) + "\n")
         return run
 
-    pool = ThreadPoolExecutor(max_workers=int(os.environ.get("DNP_JOBS", "2")))
+    pool = ThreadPoolExecutor(max_workers=int(os.environ.get("DNP_JOBS", min(4, os.cpu_count() or 1))))
     clean = pool.submit(lambda: ci_sim.simulate(kit.KIT, kit.copy_kit(base / "unbroken" / "change"), base / "unbroken" / "ci",
                                                 extra=FAST))
     futures = {case[1]: pool.submit(one, case) for case in CASES}

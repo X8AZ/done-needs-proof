@@ -55,7 +55,7 @@ python done_check.py --fast
 Expected: seven lines that say `PASS` and which file turned the claim red, then
 `PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9` and exit code 2, because `--fast` skips the two slow claims and
 a skipped claim is not a pass. Without `--fast` all nine run and the exit code is 0; the slow two are the attack
-suites, and each claim runs three times, so allow an hour. Break something, for example change a number in the
+suites, and each claim runs three times, so allow an hour or two. Break something, for example change a number in the
 README's headline, and the claim about it fails with the reason. Three of those claims re-count the
 headline numbers above, so the figure this project argues from is itself re-checked on every run.
 
