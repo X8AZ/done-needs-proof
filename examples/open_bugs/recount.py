@@ -3,6 +3,7 @@
 candidates.jsonl           one open bug per line. No bug has been run yet.
 policies.jsonl             one codebase per line: its stance on AI-assisted patches, quoted, with file and commit.
 checked_and_dropped.jsonl  issue pages that were opened and left out, with the reason.
+archive_search.json        which hours of GH Archive were searched for the reporters' own words, and what was found.
 
 How the policies were found: contribution guides, agent files, policy files and pull request templates were searched by
 script for terms about AI, and the passages found were read. "silent" means the search found no rule on AI-assisted
