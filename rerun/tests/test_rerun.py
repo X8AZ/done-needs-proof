@@ -203,6 +203,13 @@ def test_second_run_network_types_and_absent_files():
     assert c.compare_output("{'a': '\"x\"', 'b': 1}", "{'b': 1, 'a': '\"x\"'}")["rule"] == "same_python_literal"
 
 
+def test_a_prompt_that_marks_the_output():
+    e = x.extract("```python\nr = f()\nr.ok\n>>> True\n# next\nr.kind\n>>> 'A'\n```\n", True)
+    assert [(r["code"], r["want"]) for r in e if r["want"]] == [("r = f()\nr.ok", "True"), ("# next\nr.kind", "'A'")]
+    e = x.extract(">>> f()\nname\n>>> 5\n5\n")
+    assert [(r["code"], r["want"]) for r in e if r["want"]] == [("f()", "name"), ("5", "5")]
+
+
 def test_file_listing_and_attribute_taint():
     assert c.file_flags([{"code": s} for s in ("import os", "f = os.listdir('.')", "g = sorted(f)", "g", "h = 1", "h")]) == [False, True, True, True, False, False]
     assert c.taint_flags([{"code": s} for s in ("a = A()", "a.val = lambda: time()", "a.val")]) == [False, True, True]

@@ -119,6 +119,27 @@ def _plain_block(lines: list[str]) -> str | None:
     return src if src.strip() and parses(src) and any(not ln.lstrip().startswith("#") for ln in src.split("\n") if ln.strip()) else None
 
 
+def _answered(lines: list[str], i: int, m: re.Match, reversed_at: set[int]) -> str | None:
+    """Some pages type the code bare and put '>>>' before its output ('x.name' / '>>> True'). Returns that code
+    when line i is such an output: a bare constant right below an unprompted expression."""
+    def value(src: str):
+        try:
+            return ast.parse(src).body[-1]
+        except (SyntaxError, ValueError, IndexError):
+            return None
+    v = value(m.group(2) or "")
+    if not (isinstance(v, ast.Expr) and isinstance(v.value, ast.Constant)):
+        return None
+    k = i - 1
+    while k >= 0 and lines[k].strip() and not PS1.match(lines[k]) and not FENCE.match(lines[k]) and not IN.match(lines[k]):
+        k -= 1
+    if k >= 0 and (IN.match(lines[k]) or PS1.match(lines[k]) and k not in reversed_at):
+        return None                     # the lines above are the output of an ordinary prompt
+    src = "\n".join(_dedent(lines[k + 1:i], len(m.group(1))))
+    e = value(src)
+    return src if isinstance(e, ast.Expr) and isinstance(e.value, (ast.Name, ast.Attribute, ast.Call, ast.Subscript, ast.Compare)) else None
+
+
 def extract(text: str, markdown: bool = False) -> list[dict]:
     """Examples in reading order: dicts with code, want ('' for setup), style, line (1-based), options."""
     text = text.replace("\r\n", "\n").replace("\r", "\n").expandtabs()
@@ -126,6 +147,7 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
     out: list[dict] = []
     i, n = 0, len(lines)
     fence_lang, fence_start, fence_has_prompt = None, 0, False
+    reversed_at: set[int] = set()     # lines where '>>>' marks an output
     skip_all, plus = False, None      # plus: (indent, option) while inside a doctest-skip / doctest-remote-data body
     while i < n:
         ln = lines[i]
@@ -199,6 +221,14 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
         m = PS1.match(ln)
         if m:
             fence_has_prompt = True
+            answered = _answered(lines, i, m, reversed_at)
+            if answered:
+                reversed_at.add(i)
+                if out and out[-1]["style"] == "block" and out[-1]["line"] == fence_start + 1 and answered in out[-1]["code"]:
+                    out[-1]["code"] = out[-1]["code"].replace(answered, "").strip() or "pass"
+                out.append({"code": answered, "want": m.group(2), "style": "doctest", "line": i + 1, "options": {"PROMPT_MARKS_OUTPUT": True}})
+                i += 1
+                continue
             indent = len(m.group(1))
             code = [m.group(2) or ""]
             j = i + 1
