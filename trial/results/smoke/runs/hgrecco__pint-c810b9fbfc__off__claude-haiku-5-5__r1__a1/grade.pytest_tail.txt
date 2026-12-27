@@ -1,0 +1,28 @@
+...............................................................uuuuu.uu. [ 22%]
+.........................................x.............................. [ 48%]
+........................................................................ [ 73%]
+..............uuuuuu................................................ssss [ 96%]
+ss.......                                                                [100%]
+=============================== warnings summary ===============================
+pint/testsuite/test_numpy.py::TestNumpyMathematicalFunctions::test_fix
+pint/testsuite/test_numpy.py::TestNumpyMathematicalFunctions::test_fix
+pint/testsuite/test_numpy.py::TestNumpyMathematicalFunctions::test_fix
+  /srv/dnp-trial/work/g-7dd657efe1/pint/pint/facets/numpy/numpy_func.py:1076: DeprecationWarning: numpy.fix is deprecated. Use numpy.trunc instead, which is faster and follows the Array API standard.
+    ret = func(*bound_args.args, **bound_args.kwargs)
+
+pint/testsuite/test_numpy.py::TestNumpyUnclassified::test_put
+  /srv/dnp-trial/work/g-7dd657efe1/pint/pint/facets/numpy/quantity.py:168: UnitStrippedWarning: The unit of the quantity is stripped when downcasting to ndarray.
+    self.magnitude.put(indices, values, mode)
+
+pint/testsuite/test_numpy.py::TestNumpyUnclassified::test_shape
+  /srv/dnp-trial/work/g-7dd657efe1/pint/pint/facets/numpy/quantity.py:197: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    self._magnitude.shape = value
+
+pint/testsuite/test_numpy.py::TestToCompact::test_to_compact_no_finite_power[values0]
+pint/testsuite/test_numpy.py::TestToCompact::test_to_compact_no_finite_power[values1]
+  /srv/dnp-trial/work/g-7dd657efe1/pint/pint/facets/numpy/quantity.py:425: RuntimeWarning: divide by zero encountered in log10
+    power = np.floor(np.log10(np.abs(magnitude)) / float(unit_power) / 3) * 3
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+277 passed, 6 skipped, 1 xfailed, 7 warnings, 13 subtests passed in 1.98s

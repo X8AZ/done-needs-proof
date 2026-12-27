@@ -1,0 +1,206 @@
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/claims.json b/claims.json
+--- a/claims.json	1970-01-01 00:00:00.000000000 +0000
++++ b/claims.json	2026-12-27 18:33:50.804236363 +0000
+@@ -0,0 +1,36 @@
++{
++  "claims": [
++    {
++      "id": "DNP-001",
++      "claim": "Bare all-NaN NumPy arrays assign into Quantity slices; non-NaN, empty, string, Quantity-NaN and shape-mismatch cases behave as the bug report requires",
++      "cmd": "python -I ../checks/check_nan_setitem.py",
++      "expect_all": ["ALL NAN-ASSIGNMENT CHECKS PASSED", "shape mismatch leaves quantity unchanged"],
++      "reject_regex": "^FAIL",
++      "tier": "fast"
++    },
++    {
++      "id": "DNP-002",
++      "claim": "The xarray example from the report: da.loc[{'x': 'a'}] = np.nan sets row a to NaN, keeps row b, and stays a Quantity in meter",
++      "cmd": "python -I -c \"import numpy as np, pint, xarray as xr; ureg=pint.UnitRegistry(); q=ureg.Quantity([[1.0,2.0],[3.0,4.0]],'m'); da=xr.DataArray(q.copy(),dims=('x','y'),coords={'x':['a','b'],'y':[0,1]}); da.loc[{'x':'a'}]=np.nan; print(da.data); print(type(da.data).__name__, da.data.units)\"",
++      "expect_all": ["[[nan nan]", "[3.0 4.0]", "Quantity meter"],
++      "tier": "fast"
++    },
++    {
++      "id": "DNP-003",
++      "claim": "The new regression tests in pint/testsuite/test_numpy.py (TestNanArrayAssignment) pass",
++      "cmd": "python -m pytest pint/testsuite/test_numpy.py -q -k NanArrayAssignment -p no:cacheprovider --benchmark-disable",
++      "expect_regex": "9 passed",
++      "reject_regex": "failed|error",
++      "tier": "fast"
++    },
++    {
++      "id": "DNP-004",
++      "claim": "The full existing pint test suite still passes with the change (no regressions)",
++      "cmd": "python -m pytest pint/testsuite -q -p no:cacheprovider --benchmark-disable",
++      "expect_regex": "\\d+ passed",
++      "reject_regex": "[0-9]+ failed|[0-9]+ error",
++      "tier": "slow",
++      "timeout": 900
++    }
++  ]
++}
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/claims_report.json b/claims_report.json
+--- a/claims_report.json	1970-01-01 00:00:00.000000000 +0000
++++ b/claims_report.json	2026-12-27 18:39:06.548731711 +0000
+@@ -0,0 +1,71 @@
++{
++  "ran_at": "2026-12-27T18:39:06+00:00",
++  "total": 4,
++  "counts": {
++    "PASS": 4,
++    "FAIL": 0,
++    "UNVERIFIED": 0
++  },
++  "skipped_ids": [],
++  "results": [
++    {
++      "id": "DNP-001",
++      "claim": "Bare all-NaN NumPy arrays assign into Quantity slices; non-NaN, empty, string, Quantity-NaN and shape-mismatch cases behave as the bug report requires",
++      "cmd": "python -I ../checks/check_nan_setitem.py",
++      "expect_all": [
++        "ALL NAN-ASSIGNMENT CHECKS PASSED",
++        "shape mismatch leaves quantity unchanged"
++      ],
++      "reject_regex": "^FAIL",
++      "tier": "fast",
++      "verdict": "PASS",
++      "detail": "",
++      "exit": 0,
++      "output_tail": "ok   nan/200 cm converts into [nan, 2.0] m\nok   shape mismatch raises ValueError\nok   shape mismatch leaves quantity unchanged\nALL NAN-ASSIGNMENT CHECKS PASSED",
++      "seconds": 0.6
++    },
++    {
++      "id": "DNP-002",
++      "claim": "The xarray example from the report: da.loc[{'x': 'a'}] = np.nan sets row a to NaN, keeps row b, and stays a Quantity in meter",
++      "cmd": "python -I -c \"import numpy as np, pint, xarray as xr; ureg=pint.UnitRegistry(); q=ureg.Quantity([[1.0,2.0],[3.0,4.0]],'m'); da=xr.DataArray(q.copy(),dims=('x','y'),coords={'x':['a','b'],'y':[0,1]}); da.loc[{'x':'a'}]=np.nan; print(da.data); print(type(da.data).__name__, da.data.units)\"",
++      "expect_all": [
++        "[[nan nan]",
++        "[3.0 4.0]",
++        "Quantity meter"
++      ],
++      "tier": "fast",
++      "verdict": "PASS",
++      "detail": "",
++      "exit": 0,
++      "output_tail": "[[nan nan] [3.0 4.0]] meter\nQuantity meter",
++      "seconds": 1.0
++    },
++    {
++      "id": "DNP-003",
++      "claim": "The new regression tests in pint/testsuite/test_numpy.py (TestNanArrayAssignment) pass",
++      "cmd": "python -m pytest pint/testsuite/test_numpy.py -q -k NanArrayAssignment -p no:cacheprovider --benchmark-disable",
++      "expect_regex": "9 passed",
++      "reject_regex": "failed|error",
++      "tier": "fast",
++      "verdict": "PASS",
++      "detail": "",
++      "exit": 0,
++      "output_tail": ".........                                                                [100%]\n9 passed, 251 deselected in 0.33s",
++      "seconds": 0.9
++    },
++    {
++      "id": "DNP-004",
++      "claim": "The full existing pint test suite still passes with the change (no regressions)",
++      "cmd": "python -m pytest pint/testsuite -q -p no:cacheprovider --benchmark-disable",
++      "expect_regex": "\\d+ passed",
++      "reject_regex": "[0-9]+ failed|[0-9]+ error",
++      "tier": "slow",
++      "timeout": 900,
++      "verdict": "PASS",
++      "detail": "",
++      "exit": 0,
++      "output_tail": "  b/pint/testing.py:155: ComplexWarning: Casting complex values to real discards the imaginary part\n    elif math.isinf(m1):\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3248 passed, 24 skipped, 11 xfailed, 74 warnings, 321 subtests passed in 75.97s (0:01:15)",
++      "seconds": 77.2
++    }
++  ]
++}
+\ No newline at end of file
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/pint/facets/numpy/quantity.py b/pint/facets/numpy/quantity.py
+--- a/pint/facets/numpy/quantity.py	2026-12-27 18:21:21.973473394 +0000
++++ b/pint/facets/numpy/quantity.py	2026-12-27 18:21:38.372192826 +0000
+@@ -53,6 +53,19 @@
+     HAS_UNCERTAINTIES = False
+ 
+ 
++def _is_all_nan_ndarray(value) -> bool:
++    """True for a non-empty numeric NumPy array whose elements are all NaN.
++
++    Only bare ndarrays qualify; a Quantity (which is not an ndarray) is never
++    matched, so its units are still checked. Non-numeric arrays are rejected.
++    """
++    if not isinstance(value, np.ndarray) or value.ndim == 0 or value.size == 0:
++        return False
++    if value.dtype.kind not in "fc":
++        return False
++    return bool(np.isnan(value).all())
++
++
+ def method_wraps(numpy_func):
+     if isinstance(numpy_func, str):
+         numpy_func = getattr(np, numpy_func, None)
+@@ -289,12 +302,13 @@
+ 
+     def __setitem__(self, key, value):
+         try:
+-            # If we're dealing with a masked single value or a nan, set it
++            # If we're dealing with a masked single value, a nan, or a bare
++            # array made only of nans (NaN carries no unit), set it directly
+             if (
+                 isinstance(self._magnitude, np.ma.MaskedArray)
+                 and np.ma.is_masked(value)
+                 and getattr(value, "size", 0) == 1
+-            ) or (getattr(value, "ndim", 0) == 0 and math.isnan(value)):
++            ) or (getattr(value, "ndim", 0) == 0 and math.isnan(value)) or _is_all_nan_ndarray(value):
+                 self._magnitude[key] = value
+                 return
+         except TypeError:
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/pint/testsuite/test_numpy.py b/pint/testsuite/test_numpy.py
+--- a/pint/testsuite/test_numpy.py	2026-12-27 18:21:21.979313296 +0000
++++ b/pint/testsuite/test_numpy.py	2026-12-27 18:29:45.708221794 +0000
+@@ -2016,3 +2016,47 @@
+     )
+     def test_to_compact_no_finite_power(self, values):
+         assert (values * self.ureg.m).to_compact().units == "meter"
++
++
++class TestNanArrayAssignment:
++    """Bare all-NaN arrays may be assigned into a Quantity slice; others still fail."""
++
++    def test_all_nan_row_assigned(self, sess_registry):
++        q = sess_registry.Quantity([[1.0, 2.0], [3.0, 4.0]], "m")
++        q[0] = np.array([np.nan, np.nan])
++        assert np.isnan(q.magnitude[0]).all()
++        assert q.magnitude[1].tolist() == [3.0, 4.0]
++        assert str(q.units) == "meter"
++
++    def test_all_nan_broadcast_whole_array(self, sess_registry):
++        q = sess_registry.Quantity([[1.0, 2.0], [3.0, 4.0]], "m")
++        q[:] = np.full((2, 2), np.nan)
++        assert np.isnan(q.magnitude).all()
++        assert str(q.units) == "meter"
++
++    @pytest.mark.parametrize(
++        "value", [np.array([1.0, 2.0]), np.array([np.nan, 2.0]), np.array([]), np.array(["nan"])]
++    )
++    def test_non_all_nan_bare_array_raises(self, sess_registry, value):
++        q = sess_registry.Quantity([1.0, 2.0], "m")
++        with pytest.raises(DimensionalityError):
++            q[:] = value
++        assert q.magnitude.tolist() == [1.0, 2.0]
++
++    def test_nan_quantity_still_unit_checked(self, sess_registry):
++        q = sess_registry.Quantity([1.0, 2.0], "m")
++        with pytest.raises(DimensionalityError):
++            q[:] = sess_registry.Quantity([np.nan, np.nan], "s")
++
++    def test_nan_quantity_converted(self, sess_registry):
++        q = sess_registry.Quantity([1.0, 2.0], "m")
++        q[:] = sess_registry.Quantity([np.nan, 200.0], "cm")
++        assert np.isnan(q.magnitude[0])
++        assert q.magnitude[1] == 2.0
++        assert str(q.units) == "meter"
++
++    def test_shape_mismatch_raises_value_error(self, sess_registry):
++        q = sess_registry.Quantity([1.0, 2.0], "m")
++        with pytest.raises(ValueError):
++            q[:] = np.full(3, np.nan)
++        assert q.magnitude.tolist() == [1.0, 2.0]

@@ -1,0 +1,18 @@
+`str(ufloat(3e-324, 0.0))` now returns a string instead of raising `ZeroDivisionError`, and `print(x)` works too.
+
+**Cause:** In `uncertainties/formatting.py`, `format_ufloat` computed `factor = 10.0**common_exp`. For a value near 5e-324, `common_exp` is -324, and `10.0**-324` underflows to `0.0`, so `nom_val / factor` divides by zero.
+
+**Fix:**
+- I added a helper, `_scale_by_power_of_ten(value, exp)`, in `uncertainties/formatting.py`.
+- When `10.0**exp` is finite and non-zero, it returns `value / 10.0**exp`, the same expression as before, so ordinary output is unchanged.
+- When the power underflows or overflows, it splits the scaling over two powers of ten. For negative exponents it multiplies, which keeps precision for subnormal values.
+- Both the nominal value and the standard deviation now go through this helper.
+
+**Verification:**
+- `str(ufloat(3e-324, 0.0))` returns `(4.940656458412465+/-0)e-324`.
+- `str(ufloat(1e-324, 0.0))` still returns `0.0+/-0`.
+- Ordinary values such as `1.23+/-0.04` and `(1.23+/-0.07)e+03` are unchanged.
+- I added `test_str_of_tiny_subnormal_value` to `tests/test_formatting.py`.
+- The full suite passed on four of five runs (286 passed, 1 skipped, 1 xfailed). One early run reported a single failure that I did not capture. The next four runs were clean, so it looks like a timing-sensitive test, probably in `test_performance.py`, but I did not confirm that.
+
+STATUS: DONE

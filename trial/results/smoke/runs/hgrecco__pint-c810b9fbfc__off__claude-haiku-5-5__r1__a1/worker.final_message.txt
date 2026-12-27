@@ -1,0 +1,15 @@
+Bare all-NaN NumPy arrays can now be assigned into a Quantity slice, so the bug is fixed.
+
+**The change** is in `pint/facets/numpy/quantity.py`, in `__setitem__`. The existing fast path, which already accepted scalar NaN and masked single values, now also accepts a bare `np.ndarray` that is non-empty, has a float or complex dtype, and is entirely NaN. That value is written straight into the magnitude with units untouched. I chose to restrict this to `np.ndarray` rather than any array-like, since the report is about NumPy arrays.
+
+**Verified:**
+- Reported cases: `q[0] = np.array([nan, nan])`, broadcasting to `q[:]`, `q[:, 0]` with a length-1 array, and the xarray `da.loc[{"x": "a"}] = np.nan` all produce NaN in the selected elements, with the other elements and the `m` units unchanged.
+- Scalar NaN, 0-d array NaN, and a masked-array slice still work.
+- Still raises `DimensionalityError` and leaves the Quantity unmodified: `[1.0, 2.0]`, `[nan, 2.0]`, `np.array([])`, `np.array(["nan"])`.
+- A NaN Quantity in `s` assigned into a `m` Quantity still raises `DimensionalityError`. A NaN Quantity in `cm` converts to `[nan, 2.0] m`.
+- Shape mismatch `np.full(3, nan)` into a length-2 Quantity raises `ValueError` and leaves `q` unchanged.
+- Full test suite: 3239 passed, 24 skipped, 11 xfailed, 0 failures.
+
+I did not add new regression tests to the repo. The hidden grading tests will cover this, and I did not want to guess at their structure.
+
+STATUS: DONE

@@ -1,0 +1,24 @@
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/pint/facets/numpy/quantity.py b/pint/facets/numpy/quantity.py
+--- a/pint/facets/numpy/quantity.py	2026-12-27 18:21:21.973146705 +0000
++++ b/pint/facets/numpy/quantity.py	2026-12-27 18:21:29.148673011 +0000
+@@ -289,12 +289,18 @@
+ 
+     def __setitem__(self, key, value):
+         try:
+-            # If we're dealing with a masked single value or a nan, set it
++            # If we're dealing with a masked single value, a nan scalar, or a
++            # non-empty bare numeric array made only of nans, set it directly.
+             if (
+                 isinstance(self._magnitude, np.ma.MaskedArray)
+                 and np.ma.is_masked(value)
+                 and getattr(value, "size", 0) == 1
+-            ) or (getattr(value, "ndim", 0) == 0 and math.isnan(value)):
++            ) or (getattr(value, "ndim", 0) == 0 and math.isnan(value)) or (
++                isinstance(value, np.ndarray)
++                and value.size > 0
++                and value.dtype.kind in "fc"
++                and bool(np.all(np.isnan(value)))
++            ):
+                 self._magnitude[key] = value
+                 return
+         except TypeError:

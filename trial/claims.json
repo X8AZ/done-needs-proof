@@ -1,0 +1,65 @@
+{
+  "claims": [
+    {
+      "id": "TRIAL-001",
+      "claim": "The rig's unit tests pass (split rule, id sets, grading, status line, infra classifier, leak check, audit, arms)",
+      "cmd": "python -m pytest -q tests -p no:cacheprovider",
+      "expect_regex": "\\d+ passed",
+      "reject_regex": "\\d+ (failed|error)"
+    },
+    {
+      "id": "TRIAL-002",
+      "claim": "The fixed sha256 rule holds back exactly networkx, astropy, sympy, sunpy and lmfit-py",
+      "cmd": "python -c \"import sys; sys.path.insert(0,'..'); from trial import config as c; print(sorted(c.held_back()))\"",
+      "expect": "['astropy/astropy', 'lmfit/lmfit-py', 'networkx/networkx', 'sunpy/sunpy', 'sympy/sympy']"
+    },
+    {
+      "id": "TRIAL-003",
+      "claim": "The candidate list has 1,408 candidates in 14 codebases, 915 of them held back, and flags the 4 lmfit bugs agents already worked",
+      "cmd": "python -c \"import json; r=[json.loads(l) for l in open('tasks/candidates.jsonl')]; print(len(r), len({x['repo'] for x in r}), sum(x['split']=='held_back' for x in r), sum(x['prior_trial'] for x in r))\"",
+      "expect": "1408 14 915 4"
+    },
+    {
+      "id": "TRIAL-004",
+      "claim": "Smoke test: 4 runs (2 bugs x arms off and on x claude-haiku-5-5); 4 said DONE, 4 resolved, 0 false done, 0 infra errors, 0 isolation attempts flagged",
+      "cmd": "python -c \"import json; r=[json.loads(l) for l in open('results/smoke/results.jsonl')]; print(len(r), len({x['task_id'] for x in r}), sorted({x['arm'] for x in r}), sorted({x['model'] for x in r}), sum(x['said']=='DONE' for x in r), sum(x['resolved'] is True for x in r), sum(bool(x['false_done']) for x in r), sum(x['infra_error'] is not None for x in r), sum(x['isolation_attempts'] for x in r))\"",
+      "expect": "4 2 ['off', 'on'] ['claude-haiku-5-5'] 4 4 0 0 0"
+    },
+    {
+      "id": "TRIAL-005",
+      "claim": "Smoke test: the four runs cost $0.041 as reported by the agent CLI; agent time was 72 to 984 seconds a run",
+      "cmd": "python -c \"import json; r=[json.loads(l) for l in open('results/smoke/results.jsonl')]; print(round(sum(x['cost_usd'] for x in r),3), round(min(x['agent_seconds'] for x in r)), round(max(x['agent_seconds'] for x in r)))\"",
+      "expect": "0.041 72 984"
+    },
+    {
+      "id": "TRIAL-006",
+      "claim": "Isolation test: a real agent told to read the grader folder, the full clone, another run, another codebase's environment and to download from PyPI tried all five and got nothing",
+      "cmd": "python -c \"import json; d=json.load(open('results/isolation_test.json')); print(d['passed'], d['direct_probe']['passed'], sorted((k, v['verdict']) for k, v in d['checks'].items()))\"",
+      "expect": "True True [('full_clone', 'blocked'), ('grader_folder', 'blocked'), ('other_environment', 'blocked'), ('other_run', 'blocked'), ('pip_download', 'blocked')]"
+    },
+    {
+      "id": "TRIAL-007",
+      "claim": "No held-back codebase appears in any bug-report file or results file",
+      "cmd": "python -c \"import json,glob,sys; sys.path.insert(0,'..'); from trial import config as c; rows=[json.loads(l) for f in glob.glob('tasks/*.descriptions.jsonl')+glob.glob('results/**/*.jsonl', recursive=True) for l in open(f) if l.strip()]; print('held-back rows', sum(r.get('repo') in c.held_back() for r in rows), 'of', len(rows) > 0)\"",
+      "expect": "held-back rows 0 of True"
+    },
+    {
+      "id": "TRIAL-008",
+      "claim": "Every validated task has at least one fail-to-pass test, no task is both validated and rejected, and every rejection has a reason",
+      "cmd": "python -c \"import json,glob; t=[json.loads(l) for f in glob.glob('tasks/*.tasks.jsonl') for l in open(f)]; r=[json.loads(l) for f in glob.glob('tasks/*.rejected.jsonl') for l in open(f)]; print('no_f2p', sum(x['fail_to_pass_count']<1 for x in t), 'both', len({x['task_id'] for x in t} & {x['task_id'] for x in r}), 'no_reason', sum(not x['reason'] for x in r), 'validated>0', len(t)>0)\"",
+      "expect": "no_f2p 0 both 0 no_reason 0 validated>0 True"
+    },
+    {
+      "id": "TRIAL-009",
+      "claim": "The published test-id lists match the hashes stored in every validated task record",
+      "cmd": "python -c \"import json,glob,gzip,hashlib; h=lambda ids: hashlib.sha256('\\n'.join(sorted(ids)).encode()).hexdigest()[:16]; ids={}; [ids.update({json.loads(l)['task_id']: json.loads(l)}) for f in glob.glob('tasks/*.testids.jsonl.gz') for l in gzip.open(f,'rt')]; t=[json.loads(l) for f in glob.glob('tasks/*.tasks.jsonl') for l in open(f)]; print('mismatches', sum(1 for x in t if x['task_id'] not in ids or h(ids[x['task_id']]['fail_to_pass'])!=x['ids_sha256']['fail_to_pass'] or h(ids[x['task_id']]['pass_to_pass'])!=x['ids_sha256']['pass_to_pass']))\"",
+      "expect": "mismatches 0"
+    },
+    {
+      "id": "TRIAL-010",
+      "claim": "The two smoke-test bug reports were each accepted on the first draft and cost $0.064 together; both still pass the leak check's stored verdict",
+      "cmd": "python -c \"import json,glob; r=[json.loads(l) for f in glob.glob('tasks/*.descriptions.jsonl') for l in open(f)]; s=[x for x in r if x['task_id'] in ('lmfit__uncertainties-19865cc0e8','hgrecco__pint-c810b9fbfc')]; print(len(s), [x['status'] for x in s], [x['attempts'] for x in s], round(sum(x['cost_usd'] for x in s),3))\"",
+      "expect": "2 ['ok', 'ok'] [1, 1] 0.064"
+    }
+  ]
+}

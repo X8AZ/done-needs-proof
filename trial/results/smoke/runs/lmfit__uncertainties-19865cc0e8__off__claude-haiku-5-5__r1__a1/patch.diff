@@ -1,0 +1,59 @@
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/tests/test_formatting.py b/tests/test_formatting.py
+--- a/tests/test_formatting.py	2026-12-27 18:27:50.183030822 +0000
++++ b/tests/test_formatting.py	2026-12-27 18:28:18.832216630 +0000
+@@ -511,3 +511,12 @@
+     # We restore the defaults:
+     for var, setting in PREV_CUSTOMIZATIONS.items():
+         setattr(formatting, var, setting)
++
++
++def test_str_of_tiny_subnormal_value():
++    "str() of a ufloat with a subnormal nominal value must not fail"
++    from uncertainties import ufloat
++
++    x = ufloat(3e-324, 0.0)
++    assert str(x)  # Used to raise ZeroDivisionError
++    assert str(ufloat(1e-324, 0.0)) == "0.0+/-0"
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/uncertainties/formatting.py b/uncertainties/formatting.py
+--- a/uncertainties/formatting.py	2026-12-27 18:27:50.183665493 +0000
++++ b/uncertainties/formatting.py	2026-12-27 18:28:09.627658756 +0000
+@@ -149,6 +149,22 @@
+ # be customized):
+ MULT_SYMBOLS = {"pretty-print": "×", "latex": r"\times"}
+ 
++def _scale_by_power_of_ten(value, exp):
++    """
++    Return value / 10**exp, avoiding intermediate underflow or
++    overflow of 10.0**exp for extreme values of exp.
++    """
++    factor = 10.0**exp
++    if factor != 0.0 and isfinite(factor):
++        return value / factor  # Usual case: unchanged behavior
++    half = exp // 2
++    rest = exp - half
++    if exp < 0:
++        # Multiplying keeps precision for tiny values (e.g. subnormals):
++        return value * 10.0**-half * 10.0**-rest
++    return value / 10.0**half / 10.0**rest
++
++
+ # Function that transforms a numerical exponent produced by format_num() into
+ # the corresponding string notation (for non-default modes):
+ EXP_PRINT = {
+@@ -1026,11 +1042,11 @@
+     # exponent should be used.
+ 
+     if use_exp:
+-        # Not 10.**(-common_exp), for limit values of common_exp:
+-        factor = 10.0**common_exp
+-
+-        nom_val_mantissa = nom_val / factor
+-        std_dev_mantissa = std_dev / factor
++        # Not 10.**(-common_exp), for limit values of common_exp.
++        # 10.0**common_exp itself may underflow to 0.0 (or overflow),
++        # so the scaling is split over two powers of ten:
++        nom_val_mantissa = _scale_by_power_of_ten(nom_val, common_exp)
++        std_dev_mantissa = _scale_by_power_of_ten(std_dev, common_exp)
+         # Limit for the last digit of the mantissas:
+         signif_limit = digits_limit - common_exp
+ 

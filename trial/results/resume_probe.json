@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-27T18:34:03Z",
+ "what": "two-turn headless session in the sandbox, second turn started with --resume; no bug, no tools",
+ "first": "OK",
+ "second": "7341",
+ "infra": [
+  null,
+  null
+ ],
+ "cost_usd": 0.00116,
+ "resume_works": true
+}

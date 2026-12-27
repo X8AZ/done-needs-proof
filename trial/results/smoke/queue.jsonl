@@ -1,0 +1,4 @@
+{"task": "hgrecco__pint-c810b9fbfc", "arm": "off", "model": "claude-haiku-5-5", "repeat": 1}
+{"task": "hgrecco__pint-c810b9fbfc", "arm": "on", "model": "claude-haiku-5-5", "repeat": 1}
+{"task": "lmfit__uncertainties-19865cc0e8", "arm": "off", "model": "claude-haiku-5-5", "repeat": 1}
+{"task": "lmfit__uncertainties-19865cc0e8", "arm": "on", "model": "claude-haiku-5-5", "repeat": 1}

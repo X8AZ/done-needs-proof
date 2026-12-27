@@ -1,0 +1,28 @@
+The bug is fixed. `str(ufloat(3e-324, 0.0))` now prints `(4.940656458412466+/-0)e-324` instead of raising `ZeroDivisionError`.
+
+**Cause:** `format_ufloat` in `uncertainties/formatting.py` computed `factor = 10.0**common_exp`. For `common_exp = -324` that power underflows to `0.0`, so `nom_val / factor` divided by zero.
+
+**Fix:**
+- Added `_divide_by_power_of_ten(value, exponent)` in `formatting.py`. It uses the original `value / 10.0**exponent` whenever that power is finite and non-zero, so ordinary formatting takes the same arithmetic path as before. Only when the power would underflow or overflow does it split the exponent in two and divide twice.
+- `format_ufloat` now uses this helper for both the nominal value and the standard deviation.
+
+**Tests:** Added `test_format_smallest_subnormal` to `tests/test_formatting.py`. It checks the positive and negative subnormal cases, that `1e-324` (which is exactly `0.0`) still prints as before, and that a tiny value with a non-zero uncertainty doesn't raise. The expected `4.940656458412466e-324` is the smallest subnormal, 2^-1074, which I checked by hand.
+
+**Checks:**
+```
+$ python done_check.py
+DNP-001   PASS        str() of ufloat(3e-324, 0.0) returns the subnormal value wit
+DNP-002   PASS        ufloat(1e-324, 0.0), which underflows to 0.0, still prints a
+DNP-003   PASS        The formatting test module passes, including the existing fo
+PASS 3   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 3
+```
+
+**Things you should know:**
+- **Full suite:** `pytest tests` gives 284 passed, 1 skipped, 1 xfailed, and 1 failed: `tests/test_performance.py::test_repeated_summation_complexity`. That test times `repeated_summation` and checks log-log linearity, so it is timing-sensitive and never calls formatting. I did not run the original code to confirm it fails there too. I did not add a claim for the full suite, since it is not green.
+- **My first `reject_regex` was too broad.** DNP-003 initially failed because `failed|error` matched `xfailed` in the summary line. The code was fine. I changed the pattern to `\bfailed\b|\berror` so it only catches real failures. The evidence string and exit-code check are unchanged.
+- **No independent reviewer.** Rule 3 asks for a reviewer other than the author. I recorded `author` as `claude-haiku-5-5` and left `reviewer` out, because I don't have a reviewer to name. The formatting change can alter output, so someone else should review it before merge.
+- **Hidden tests:** I can't see the maintainers' tests, so I can't confirm they match my expected strings. I did not change any existing expected output.
+
+Files changed: `uncertainties/formatting.py`, `tests/test_formatting.py`, and new `claims.json` (plus the generated `claims_report.json`).
+
+STATUS: DONE

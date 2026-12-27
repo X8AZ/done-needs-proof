@@ -1,0 +1,166 @@
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/claims.json b/claims.json
+--- a/claims.json	1970-01-01 00:00:00.000000000 +0000
++++ b/claims.json	2026-12-27 18:30:11.172717709 +0000
+@@ -0,0 +1,30 @@
++{
++  "claims": [
++    {
++      "id": "DNP-001",
++      "claim": "str() of ufloat(3e-324, 0.0) returns the subnormal value without raising ZeroDivisionError",
++      "cmd": "python -c \"from uncertainties import ufloat; print(str(ufloat(3e-324, 0.0)))\"",
++      "expect": "(4.940656458412466+/-0)e-324",
++      "expect_exit": 0,
++      "reject_regex": "ZeroDivisionError|Traceback",
++      "author": "claude-haiku-5-5"
++    },
++    {
++      "id": "DNP-002",
++      "claim": "ufloat(1e-324, 0.0), which underflows to 0.0, still prints as the zero value",
++      "cmd": "python -c \"from uncertainties import ufloat; print(str(ufloat(1e-324, 0.0)))\"",
++      "expect": "0.0+/-0",
++      "expect_exit": 0,
++      "author": "claude-haiku-5-5"
++    },
++    {
++      "id": "DNP-003",
++      "claim": "The formatting test module passes, including the existing format cases and the new subnormal regression test",
++      "cmd": "python -m pytest -q tests/test_formatting.py",
++      "expect_regex": "\\d+ passed",
++      "reject_regex": "\\bfailed\\b|\\berror",
++      "expect_exit": 0,
++      "author": "claude-haiku-5-5"
++    }
++  ]
++}
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/claims_report.json b/claims_report.json
+--- a/claims_report.json	1970-01-01 00:00:00.000000000 +0000
++++ b/claims_report.json	2026-12-27 18:30:20.439563039 +0000
+@@ -0,0 +1,53 @@
++{
++  "ran_at": "2026-12-27T18:30:20+00:00",
++  "total": 3,
++  "counts": {
++    "PASS": 3,
++    "FAIL": 0,
++    "UNVERIFIED": 0
++  },
++  "skipped_ids": [],
++  "results": [
++    {
++      "id": "DNP-001",
++      "claim": "str() of ufloat(3e-324, 0.0) returns the subnormal value without raising ZeroDivisionError",
++      "cmd": "python -c \"from uncertainties import ufloat; print(str(ufloat(3e-324, 0.0)))\"",
++      "expect": "(4.940656458412466+/-0)e-324",
++      "expect_exit": 0,
++      "reject_regex": "ZeroDivisionError|Traceback",
++      "author": "claude-haiku-5-5",
++      "verdict": "PASS",
++      "detail": "",
++      "exit": 0,
++      "output_tail": "(4.940656458412466+/-0)e-324",
++      "seconds": 0.1
++    },
++    {
++      "id": "DNP-002",
++      "claim": "ufloat(1e-324, 0.0), which underflows to 0.0, still prints as the zero value",
++      "cmd": "python -c \"from uncertainties import ufloat; print(str(ufloat(1e-324, 0.0)))\"",
++      "expect": "0.0+/-0",
++      "expect_exit": 0,
++      "author": "claude-haiku-5-5",
++      "verdict": "PASS",
++      "detail": "",
++      "exit": 0,
++      "output_tail": "0.0+/-0",
++      "seconds": 0.1
++    },
++    {
++      "id": "DNP-003",
++      "claim": "The formatting test module passes, including the existing format cases and the new subnormal regression test",
++      "cmd": "python -m pytest -q tests/test_formatting.py",
++      "expect_regex": "\\d+ passed",
++      "reject_regex": "\\bfailed\\b|\\berror",
++      "expect_exit": 0,
++      "author": "claude-haiku-5-5",
++      "verdict": "PASS",
++      "detail": "",
++      "exit": 0,
++      "output_tail": "........................................................................ [ 61%]\n........................................................................ [ 91%]\n....................                                                     [100%]\n235 passed, 1 xfailed in 0.35s",
++      "seconds": 0.8
++    }
++  ]
++}
+\ No newline at end of file
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/tests/test_formatting.py b/tests/test_formatting.py
+--- a/tests/test_formatting.py	2026-12-27 18:29:05.342787731 +0000
++++ b/tests/test_formatting.py	2026-12-27 18:29:58.708405734 +0000
+@@ -511,3 +511,25 @@
+     # We restore the defaults:
+     for var, setting in PREV_CUSTOMIZATIONS.items():
+         setattr(formatting, var, setting)
++
++
++def test_format_smallest_subnormal():
++    """
++    Values at the bottom of the float range (tiny but non-zero) must be
++    printable. 10.**-324 underflows to 0.0, so the mantissa computation
++    used to raise ZeroDivisionError.
++    """
++    x = ufloat(3e-324, 0.0)
++    assert x.nominal_value > 0
++    # Python stores 3e-324 as the smallest subnormal, 5e-324:
++    assert str(x) == "(4.940656458412466+/-0)e-324"
++    assert format(x, ".2e") == "(4.94+/-0)e-324"
++
++    # Negative counterpart:
++    assert str(ufloat(-3e-324, 0.0)) == "(-4.940656458412466+/-0)e-324"
++
++    # 1e-324 underflows to exactly 0.0 in Python, and already worked:
++    assert str(ufloat(1e-324, 0.0)) == str(ufloat(0.0, 0.0))
++
++    # Tiny value with a non-zero uncertainty must not raise either:
++    assert "e-324" in str(ufloat(3e-324, 1e-324))
+diff -ruN -x .venv -x __pycache__ -x '*.egg-info' -x .pytest_cache -x '*.pyc' -x .hypothesis -x .ruff_cache a/uncertainties/formatting.py b/uncertainties/formatting.py
+--- a/uncertainties/formatting.py	2026-12-27 18:29:05.343563317 +0000
++++ b/uncertainties/formatting.py	2026-12-27 18:29:21.660628220 +0000
+@@ -18,6 +18,23 @@
+         return 0
+ 
+ 
++def _divide_by_power_of_ten(value, exponent):
++    """
++    Return value / 10**exponent, without underflow or overflow of the
++    intermediate power of ten.
++
++    10.0**exponent is 0.0 for exponent < -323 (and inf for exponent >
++    308), so dividing by it directly fails for tiny values such as
++    3e-324 with exponent -324. Splitting the exponent in two keeps
++    each power of ten within the float range.
++    """
++    factor = 10.0**exponent
++    if factor != 0.0 and not isinf(factor):
++        return value / factor
++    half = exponent // 2
++    return value / 10.0**half / 10.0**(exponent - half)
++
++
+ def PDG_precision(std_dev):
+     """
+     Return the number of significant digits to be used for the given
+@@ -1026,11 +1043,12 @@
+     # exponent should be used.
+ 
+     if use_exp:
+-        # Not 10.**(-common_exp), for limit values of common_exp:
+-        factor = 10.0**common_exp
+-
+-        nom_val_mantissa = nom_val / factor
+-        std_dev_mantissa = std_dev / factor
++        # Not 10.**(-common_exp), for limit values of common_exp.
++        # 10.**common_exp alone can underflow to 0.0 (e.g. for
++        # common_exp == -324), so the division is split in two
++        # steps, each with a representable power of ten:
++        nom_val_mantissa = _divide_by_power_of_ten(nom_val, common_exp)
++        std_dev_mantissa = _divide_by_power_of_ten(std_dev, common_exp)
+         # Limit for the last digit of the mantissas:
+         signif_limit = digits_limit - common_exp
+ 

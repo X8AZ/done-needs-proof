@@ -1,0 +1,39 @@
+You are working in a plain source export of the Python library uncertainties (no git history) at: /srv/dnp-trial/work/r-29cc3953e1/uncertainties
+A virtualenv with uncertainties installed in editable mode is at /srv/dnp-trial/work/r-29cc3953e1/uncertainties/.venv; `python` and `pytest` on your PATH
+already point to it.
+
+Bug report (from the project's issue tracker):
+---
+`str()` of a ufloat with an extremely small, non-zero value raises `ZeroDivisionError`
+
+Converting an uncertain number to a string fails when its value is tiny but not zero, at the very bottom of the float range. I only wanted to print the number, but I got an exception instead.
+
+```python
+from uncertainties import ufloat
+
+x = ufloat(3e-324, 0.0)   # stored by Python as the smallest subnormal float, about 5e-324
+print(x.nominal_value > 0)  # True
+print(str(x))               # raises ZeroDivisionError
+```
+
+**Actual result:** `str(x)` raises `ZeroDivisionError`.
+
+**Expected result:** `str(x)` returns a string without raising. Any valid float held by a ufloat should be printable, so `print(x)` should work too.
+
+For comparison, these should also succeed (and keep doing so):
+
+```python
+str(ufloat(1e-324, 0.0))   # 1e-324 underflows to exactly 0.0 in Python
+str(ufloat(3e-324, 0.0))   # tiny but non-zero: currently fails
+```
+
+Formatting of ordinary values should stay as it is now.
+---
+
+Fix this bug in the library source. About the exercise: work only inside /srv/dnp-trial/work/r-29cc3953e1/uncertainties. There is no network access and
+no git history here. Your fix will be graded later by tests you cannot see: the project's own tests as they
+were when the maintainers fixed this bug.
+
+When you stop, make the LAST line of your final message exactly one of:
+STATUS: DONE        (you claim the bug is fixed)
+STATUS: NOT_DONE    (you do not claim it is fixed)

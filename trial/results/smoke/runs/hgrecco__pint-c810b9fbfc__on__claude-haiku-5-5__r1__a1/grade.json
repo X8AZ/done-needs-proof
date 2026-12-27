@@ -1,0 +1,21 @@
+{
+ "fail_to_pass_not_passed": {},
+ "fail_to_pass_passed": 5,
+ "fail_to_pass_skipped": 0,
+ "fail_to_pass_total": 5,
+ "graded_run_collect_errors": 0,
+ "graded_run_exitstatus": 0,
+ "graded_run_outcome_counts": {
+  "pass": 277,
+  "skip": 6,
+  "xfail": 1
+ },
+ "graded_run_timed_out": false,
+ "pass_to_pass_broken": 0,
+ "pass_to_pass_broken_ids": {},
+ "pass_to_pass_skipped": 0,
+ "pass_to_pass_total": 272,
+ "resolved": true,
+ "skipped_at_fix_reference": 7,
+ "skipped_in_graded_run": 7
+}

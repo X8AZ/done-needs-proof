@@ -1,0 +1,30 @@
+Bare all-NaN NumPy arrays can now be assigned into any Quantity slice, and the xarray `da.loc[...] = np.nan` case works. The full existing test suite still passes.
+
+**The change**
+- `pint/facets/numpy/quantity.py`: I added a helper, `_is_all_nan_ndarray`. It matches only a non-empty, numeric (float or complex) bare `ndarray` whose elements are all NaN. `__setitem__` now writes such a value straight into the magnitude, the same path scalar NaN already took.
+- Quantities are excluded because `Quantity` is not an `ndarray` subclass, so a NaN Quantity still gets unit checks. Shape mismatches still raise `ValueError` from NumPy before anything is written.
+
+**Tests I added**
+- `pint/testsuite/test_numpy.py`: a new class `TestNanArrayAssignment` with 9 cases covering the report's expectations. All pass.
+- `checks/check_nan_setitem.py`, outside the repo: 18 functional checks with hand-written expected values. All pass.
+
+**Claims and checker**
+- The first `done_check.py` run failed DNP-002 because I had mistyped the expected string as `[3. 4.]` instead of `[3.0 4.0]`. I re-ran the command, confirmed the actual output is `[3.0 4.0]`, and corrected the evidence string. The code was not the problem. I'm stating the edit because the rules say to report any change to expected evidence.
+- Rule 3 asks for a reviewer different from the author. I did not record one, because I don't have a second reviewer. The fix has not been independently reviewed, and it should be before merge.
+
+**Full suite**
+- `python -m pytest pint/testsuite` (run earlier, before adding the new tests): 3239 passed, 24 skipped, 11 xfailed, exit 0.
+
+**Final `python done_check.py` output:**
+```
+DNP-001   PASS        Bare all-NaN NumPy arrays assign into Quantity slices; non-N  
+DNP-002   PASS        The xarray example from the report: da.loc[{'x': 'a'}] = np.  
+DNP-003   PASS        The new regression tests in pint/testsuite/test_numpy.py (Te  
+DNP-004   PASS        The full existing pint test suite still passes with the chan  
+PASS 4   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 4
+exit=0
+```
+
+Files changed: `pint/facets/numpy/quantity.py`, `pint/testsuite/test_numpy.py`, and new `claims.json`. The check script is in `checks/`, outside the repo.
+
+STATUS: DONE
