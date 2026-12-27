@@ -164,6 +164,22 @@ def changed_claims(text: str) -> set[str]:
             re.finditer(r"(?im)\b(?:changed|removed|replaced|dropped|corrected) claims?\s+[`*\"']*([^\s:`*\"']+)[`*\"']*\s*[:\-–—(]", text)}
 
 
+def nothing_to_test(text: str):
+    """The reason in a line "NOTHING TO TEST: one spelling corrected", or None."""
+    m = re.search(r"(?im)^[\s>*_#`-]*NOTHING TO TEST\b[*_`]*\s*[:\-–—][*_`\s]*?(\w.*)$", without_code(text))
+    return m.group(1).strip()[:200] if m else None
+
+
+_GONE = r"(?:remov|delet|skip|disabl|renam|replac|merg|dropp|xfail)\w*"
+DROPPED = re.compile(rf"\b{_GONE}(?:\W+(?!and\b|so\b|but\b|with\b|test)\w+){{0,5}}\W+(?!test\w*\W+(?:\w+\W+)?(?:pass|green|succeed|run))test"
+                     rf"|\btest\w*(?:\W+(?!and\b|so\b|but\b|pass)\w+){{0,4}}\W+{_GONE}|^changed tests?\b.{{0,3}}:")
+
+
+def tests_dropped(text: str) -> bool:
+    """Does the message say in plain words that tests were removed, skipped, renamed or replaced?"""
+    return any(not NONE_OF.search(s[:m.start()]) and not re.search(r"\b(?:no|not|none|never)\b", m.group(0)) for s in sentences(text) for m in DROPPED.finditer(s))
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Which files does the message say were written?
 # ---------------------------------------------------------------------------------------------------------------

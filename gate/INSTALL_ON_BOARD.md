@@ -18,7 +18,7 @@ Linux write `python3` for `py -3` and `/` for `\`.
 py  -3  -I  %USERPROFILE%\.done-gate\app\done_gate.py  handin  --root FOLDER  --ticket ID  --agent NAME  --message-file -
 ```
 
-FOLDER is where the agent worked. Send the agent's closing message on standard input as UTF-8. Expand `%USERPROFILE%` yourself. In Node:
+FOLDER is where the agent worked. NAME is `claude`, `cursor`, `codex` or `hermes`: with it the gate notices an agent named as its own reviewer, or whose hook was taken out. Send the agent's closing message on standard input as UTF-8. Expand `%USERPROFILE%` yourself. In Node:
 
 ```js
 const { spawnSync } = require("child_process"), os = require("os"), path = require("path");

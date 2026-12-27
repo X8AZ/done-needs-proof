@@ -272,6 +272,8 @@ def install(args) -> int:
         elif agent != "hermes" and existed and done_gate.git(root, "ls-files", "--error-unmatch", str(path)) is not None:
             print(f"               {path.name} is tracked by git and now holds paths of this machine: do not commit that change")
     done_gate.write_json(repo.dir / "config.json", {**config, "root": str(root)})
+    if not (repo.dir / "start.json").is_file():
+        repo.save("start.json", done_gate.snapshot(root))    # what the board's hand-in step compares the first ticket with
     record.update(agents=wanted, files=files, at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     private(repo.dir / "install.json", record)
     if "hermes" in wanted:

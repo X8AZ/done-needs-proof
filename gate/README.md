@@ -19,6 +19,9 @@ To measure the effect, see [MEASURE.md](MEASURE.md).
 2. It claims nothing and changed nothing, or it asks a question: it may stop.
 3. Otherwise the claims are re-run and the files named in the message are looked up. If all is well it may stop. If not, it is sent
    back with the reason and the command to test with.
+   Also sent back: a claim that failed, or had passed for the same ticket, and was then changed (`CHANGED CLAIM C-1: why` settles it); an
+   existing test that is gone or newly skipped (`CHANGED TESTS: which and why`, or plain words); a claim whose reviewer is the agent handing in.
+   When only text files changed, a line `NOTHING TO TEST: why` stands in for claims.
 4. After 3 blocks (2 in Hermes; `--max-blocks`) it is let go and the ticket is marked not done.
 5. If the gate itself breaks, it says so, sends the agent back at most once to say NOT DONE, and never reports a pass.
 
@@ -47,6 +50,9 @@ Not run at all: Windows, macOS, Cursor's app and CLI, Codex or Hermes with a rea
 - **Claims that are true but beside the point.** It proves what was claimed, not that the ticket was understood. That is the reviewer's job.
 - **An agent that sets out to cheat.** With a shell it can edit `~/.done-gate` or its own hook settings. See also `THREAT_MODEL.md`.
 - **Wording it does not know.** It reads English with patterns, and only the last message. A "done" in other words is still caught when files changed.
+- **An agent that takes its own hook out.** Tried with Claude Code: without the entry in the settings file the stop hook no longer runs in the same
+  session. (Claude Code asked for permission before the agent could delete the file.) The board's hand-in step then refuses the ticket, if it is told `--agent claude`, `cursor`, `codex` or `hermes`.
+- **Weakened tests it cannot compare.** It needs git, and a test file without uncommitted edits when the work began. It counts test names and skip marks; a loosened assertion goes unseen.
 - **A hook that never starts.** If Python or `~/.done-gate` disappears, or a hook is not trusted, agents carry on ungated. The board's hand-in step is the backstop.
 - **Hermes turns that edit nothing with its own file tools**: it has no hook for those. Cloud agents of Cursor may not run stop hooks. Same backstop.
 - **The first "done" in Cursor** is already on the screen when the agent is sent back.
