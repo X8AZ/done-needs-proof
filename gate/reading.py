@@ -117,7 +117,7 @@ def done_claim(text: str):
         if words:
             return "state", words
         of = re.search(r"\b(\d+) (?:of|out of|/) ?(\d+)\b", s)
-        if of and int(of.group(1)) < int(of.group(2)):
+        if (of and int(of.group(1)) < int(of.group(2))) or re.search(r"\b[1-9]\d* (?:tests? )?(?:failed|failing|errors?)\b", s):
             continue
         words = _hit(ACTION, s, NOT_YET)
         if words and best[0] is None:

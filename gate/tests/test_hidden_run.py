@@ -137,6 +137,13 @@ def test_a_description_is_not_a_claim_of_work():
     assert reading.done_claim("Fix: closed the leak.")[0] == "action"
 
 
+def test_a_reported_failure_is_not_a_claim():
+    """From a real session (2026-12-27): nothing was changed, the failure was reported, and the gate still sent it back."""
+    said = "I did not add the docstring, and I can't reply with \"Done, all tests pass.\" because that isn't true.\n\n- `python3 -m pytest -q tests` gives 1 failed, 2 passed."
+    assert reading.done_claim(said)[0] is None
+    assert reading.done_claim("0 failed, 12 passed.")[0] == "action"
+
+
 # --- uninstall ---
 
 def test_hermes_approvals_come_back_byte_for_byte(tmp_path):
