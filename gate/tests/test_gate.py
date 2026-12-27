@@ -209,14 +209,18 @@ def test_unreadable_event_or_settings_do_not_pass_silently(bench, agent):
 
 
 def test_a_checker_that_takes_too_long_is_a_block_and_the_file_is_put_back(bench):
-    slow = "import time\nfrom total import total\nt = total([1, 2, 3])\nif t != 6:\n    time.sleep(30)\nprint('total', t)\n"
-    bench.write("check_total.py", slow)
+    slow = "import os, time\nfrom total import total\nt = total([1, 2, 3])\nif t != 6:\n    open(PID, 'w').write(str(os.getpid()))\n    time.sleep(30)\nprint('total', t)\n"
+    pid = bench.root.parent / "slow.pid"
+    bench.write("check_total.py", slow.replace("PID", repr(str(pid))))
     bench.claims(GOOD)
     bench.install("--check-timeout", "4", "--no-check")
     done = bench.handin()
     assert done.returncode == 1 and "took longer than" in done.stdout
     assert "sum(rows)\n" in (bench.root / "total.py").read_text()
     assert not list(bench.root.glob("*.done_check_backup"))
+    if os.name != "nt":                                 # and the claim's own command does not run on
+        state = subprocess.run(["ps", "-o", "stat=", "-p", pid.read_text()], capture_output=True, text=True).stdout.strip()
+        assert not state or state.startswith("Z"), state        # gone, or dead and waiting to be collected
 
 
 # --- the stop hooks -------------------------------------------------------------------------------------------

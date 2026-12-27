@@ -314,8 +314,22 @@ def only_one_check(repo: Repo, wait: float):
                 os.rmdir(lock)
 
 
+def groups_below(pid: int) -> set[int]:
+    """Process groups of everything this process started. The checker gives each claim's command a group of its own."""
+    try:
+        said = subprocess.run(["ps", "-A", "-o", "pid=,ppid=,pgid="], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=10).stdout
+        rows = [tuple(map(int, ln.split())) for ln in said.decode("ascii", "replace").splitlines()]
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return set()
+    family = {pid}
+    while more := {child for child, parent, _ in rows if parent in family} - family:
+        family |= more
+    return {group for child, _, group in rows if child in family and group in family}
+
+
 def stop_process(process) -> None:
     """Ask first: on SIGTERM the checker puts the file it broke back. Windows has no such signal, only the kill."""
+    groups = groups_below(process.pid) if os.name != "nt" else set()
     if os.name == "nt":
         subprocess.run(["taskkill", "/T", "/F", "/PID", str(process.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
@@ -324,8 +338,9 @@ def stop_process(process) -> None:
             process.wait(10)
         except subprocess.TimeoutExpired:
             pass
-        with contextlib.suppress(OSError):
-            os.killpg(process.pid, signal.SIGKILL)
+        for group in groups | {process.pid}:            # a claim's command would otherwise run on after the checker is gone
+            with contextlib.suppress(OSError):
+                os.killpg(group, signal.SIGKILL)
     with contextlib.suppress(subprocess.TimeoutExpired):
         process.wait(10)
 
