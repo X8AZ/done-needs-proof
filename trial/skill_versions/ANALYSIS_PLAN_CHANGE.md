@@ -1,7 +1,7 @@
 # Proposed change to trial/ANALYSIS_PLAN.md
 
-Written 2026-12-27, before any trial result. Not applied: another agent is editing that file on the main trial's branch.
-It must be in place before `ANALYSIS_PLAN_FROZEN` is created. The text to paste is quoted. The question, outcomes, test,
+Written 2026-12-27, before any trial result. **Accepted by the coordinator the same day**, who will have it applied on the main
+trial's branch, with the guard in part 5. It must be in place before `ANALYSIS_PLAN_FROZEN` is created. The text to paste is quoted. The question, outcomes, test,
 intervals, sample and stopping rule do not change.
 
 ## 1. Section 2, replace the bullet "Order across the two sets"
@@ -15,6 +15,9 @@ intervals, sample and stopping rule do not change.
 >   600. The queue is built by `skill_versions/make_stage.py final`. It is the queue `make_queue.py` would write, row for row
 >   and in the same order, with the winner's run put at a hash-chosen place beside each `off`/`on` pair. If nothing won,
 >   `make_queue.py --plan --split held_back` builds the two-arm queue.
+> - **If job 2 had to search with `claude-haiku-5-5`** (its plan, section 4), this trial's held-back queue keeps two arms and is
+>   built by `make_queue.py`. Job 2 then runs `off`, `on` and the winner on haiku from a queue and results file of its own. That
+>   is a haiku result only and is not read by this trial's analysis.
 > - **Why the winner is frozen first.** No version can then have been chosen with a held-back result in view, and all three
 >   arms meet the same bugs under the same conditions. No agent works on a held-back codebase before both freezes.
 
@@ -24,7 +27,10 @@ intervals, sample and stopping rule do not change.
 > `on` and the winner against `off`, on the held-back bugs, for false done per run. They use this section's pairing, test
 > and intervals and share their own 5% (Holm). They answer a separate question from section 1, whose test keeps its 5%.
 > With both, the chance of a false alarm somewhere can reach 10%, and the report says so. `skill_versions/score.py final`
-> computes them. The three-arm run changes nothing in the comparison of `on` with `off`, which ignores the winner's rows.
+> computes them. The three-arm run changes nothing in the comparison of `on` with `off`, which ignores the winner's rows and is
+> computed by `analyze.py` only. Section 4's timeout rule and its two sensitivity analyses apply to the winner's
+> comparisons too. (While choosing a version, on development bugs only, job 2 counts a timeout as not done and not solved.)
+> If job 2 searched with `claude-haiku-5-5`, its two comparisons are on that model and claim nothing about `claude-sonnet-5-6`.
 
 ## 3. Section 13, replace the last paragraph ("Other arms added later ...")
 
@@ -43,5 +49,5 @@ intervals, sample and stopping rule do not change.
   `model_cutoffs.json`" should also name `skill_versions/PLAN.md`, `skill_versions/score.py`, `skill_versions/make_stage.py`
   and `skill_versions/WINNER_FROZEN.json`.
 - **`make_queue.py`:** it checks only `ANALYSIS_PLAN_FROZEN`, so `--plan --split held_back` could still build the two-arm
-  queue after a version has won. It should refuse unless `skill_versions/WINNER_FROZEN.json` exists and says that nothing
-  won.
+  queue after a version has won. It should refuse unless `skill_versions/WINNER_FROZEN.json` exists and either its
+  `winner` is null (nothing won) or its `model` is not `claude-sonnet-5-6` (job 2's final is then a separate queue).

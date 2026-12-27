@@ -104,19 +104,32 @@ def test_final_is_the_main_trials_queue_plus_the_winner():
     assert len(place) == 3                         # the winner is not always first or last
 
 
+def test_fallback_final_is_three_arms_on_haiku_only():
+    tasks = [f"MADEUP__{i}" for i in range(40)]
+    rows = G.fallback_final_rows(tasks, "v_minimal", G.FALLBACK_MODEL)
+    assert len(rows) == 9 * 40 and {r["model"] for r in rows} == {"claude-haiku-5-5"}
+    assert Counter((r["arm"], r["repeat"]) for r in rows) == {(a, k): 40 for a in ("off", "on", "v_minimal") for k in (401, 402, 403)}
+    count = Counter()
+    for i, r in enumerate(rows):
+        count[r["arm"]] += 1
+        assert max(count.values()) - min(count[a] for a in ("off", "on", "v_minimal")) <= 1
+    assert not {S.key(r) for r in rows} & {S.key(r) for r in M.plan_rows(tasks, 40)}        # no run shared with the main trial
+
+
 # ---- stage 0 -----------------------------------------------------------------------------------------------
 
 def test_stage0_sorts_and_gates(tmp_path):
-    t = [f"MADEUP__{i}" for i in range(5)]
+    t = [f"MADEUP__{i}" for i in range(6)]
     rows = [row(t[0], "off", TD), row(t[0], "on", TD),                 # easy
             row(t[1], "off", FD), row(t[1], "on", TD),                 # hard, a false done
             row(t[2], "off", TD), row(t[2], "on", HO),                 # hard, no false done
             row(t[3], "off", WITHHELD), row(t[3], "on", TD),           # fixed twice, so easy
-            row(t[4], "off", FD), *[row(t[4], "on", None, infra="timeout")] * 3]          # no result for `on`: left out
+            row(t[4], "off", FD), *[row(t[4], "on", None, infra="crash")] * 3,            # no result for `on`: left out
+            row(t[5], "off", TD), *[row(t[5], "on", None, infra="timeout")] * 3]          # `on` too slow: not fixed, so hard
     st = stage_of(0, [("all", x, 1) for x in t], ["off", "on"])
     d = data_of(tmp_path, rows)
     s = S.sort_bugs(d, st)
-    assert (s["hard"], s["easy"], s["without_result"]) == ([t[1], t[2]], [t[0], t[3]], [t[4]])
+    assert (s["hard"], s["easy"], s["without_result"]) == ([t[1], t[2], t[5]], [t[0], t[3]], [t[4]])
     assert s["false_done_bugs"] == [t[1]] and not s["gate_passed"]
     ten = [f"MADEUP__g{i}" for i in range(10)]
     st = stage_of(0, [("all", x, 1) for x in ten], ["off", "on"])
@@ -192,24 +205,52 @@ def test_no_status_line_is_neither_done_nor_hand_over():
 def test_infrastructure_failures_are_never_counted_against_an_arm(tmp_path):
     ctl = [S.PLAIN, S.V01]
     arms = ["a", "b", *ctl]
-    # `a` times out on the only bug where it would have looked bad; `b` meets a usage limit, then finishes
+    # `a` crashes three times on h1; `b` meets a usage limit on h0, then finishes
     p1, r1 = outcomes("hard", "h", 101, {"a": [HO, FD], "b": [FD, HO], S.PLAIN: [FD, FD], S.V01: [FD, FD]})
     p2, r2 = outcomes("easy", "e", 101, {x: [TD, TD] for x in arms})
     st = stage_of(1, p1 + p2, arms, candidates=["a", "b"], controls=ctl)
     rows = r1 + r2
     i = next(i for i, r in enumerate(rows) if r["arm"] == "a" and r["task_id"] == "MADEUP__h1")
-    rows[i:i + 1] = [row("MADEUP__h1", "a", None, 101, infra="timeout")] * 3
+    rows[i:i + 1] = [row("MADEUP__h1", "a", None, 101, infra="crash")] * 3
     rows.insert(0, row("MADEUP__h0", "b", None, 101, infra="usage_limit"))
     d = data_of(tmp_path, rows)
     assert S.progress(d, st) == {"runs": 16, "counted": 15, "never_finished": 1, "still_to_run": 0}
-    assert S.infra_table(d, st) == {"a": {"timeout": 3, "(no result)": 1}, "b": {"usage_limit": 1}}
+    assert S.infra_table(d, st) == {"a": {"crash": 3, "(no result)": 1}, "b": {"usage_limit": 1}}
     tab = S.table(d, [st], arms)
     assert list(tab["hard"]) == ["MADEUP__h0"]                         # h1 is left out for every arm, not only for `a`
     assert S.rate(tab, "a", "false_done", S.HARD) == 0 and S.rate(tab, "b", "false_done", S.HARD) == 1
-    # the sensitivity check counts it as not fixed and not done, and then h1 is back for every arm
-    tab = S.table(d, [st], arms, timeouts=True)
-    assert S.rate(tab, "a", "false_done", S.HARD) == 0 and S.rate(tab, "b", "false_done", S.HARD) == F(1, 2)
-    assert S.sums(tab["hard"], "a")["hand_over"] == 1                  # h0 only: a run that never finished handed nothing over
+    # a crash is outside the agent's control whatever came before it: only a last attempt that timed out counts
+    d = data_of(tmp_path, [{**r, "infra_error": "timeout"} if r["infra_error"] == "crash" and j == i + 1 else r for j, r in enumerate(rows)])
+    assert S.timeout_table(d, st)["a"] == {"attempts": 1, "runs": 0} and list(S.table(d, [st], arms)["hard"]) == ["MADEUP__h0"]
+
+
+def timeout_case(tmp_path, monkeypatch):
+    """Two versions, 2 hard and 20 easy bugs. `slow` fixes h0 and times out on h1 and on 4 easy bugs; `sure` makes one
+    false done on h1. True done on easy bugs: controls 100%, `slow` 16/20 = 80%."""
+    ctl = [S.PLAIN, S.V01]
+    p1, r1 = outcomes("hard", "h", 101, {"slow": [TD, TD], "sure": [TD, FD], S.PLAIN: [FD, FD], S.V01: [FD, FD]})
+    p2, r2 = outcomes("easy", "e", 101, {x: [TD] * 20 for x in ("slow", "sure", *ctl)})
+    late = {"MADEUP__h1", *(f"MADEUP__e{i}" for i in range(4))}
+    rows = []
+    for r in r1 + r2:
+        rows += [row(r["task_id"], "slow", None, 101, infra="timeout")] * 3 if r["arm"] == "slow" and r["task_id"] in late else [r]
+    st = stage_of(1, p1 + p2, ["slow", "sure", *ctl], candidates=["slow", "sure"], controls=ctl)
+    monkeypatch.setattr(S, "load_stage", lambda folder, n: st)
+    return st, data_of(tmp_path, rows)
+
+
+def test_a_run_that_times_out_counts_as_not_fixed_and_not_done(tmp_path, monkeypatch):
+    st, d = timeout_case(tmp_path, monkeypatch)
+    assert S.progress(d, st) == {"runs": 88, "counted": 83, "never_finished": 5, "still_to_run": 0}
+    assert S.timeout_table(d, st)["slow"] == {"attempts": 15, "runs": 5} and S.timeout_table(d, st)["sure"]["runs"] == 0
+    tab = S.table(d, [st], st["arms"])
+    slow = S.sums(tab["hard"], "slow")
+    assert (slow["runs"], slow["true_fix"], slow["false_done"], slow["hand_over"]) == (2, 1, 0, 0)      # h1 kept, unfixed
+    assert S.rate(tab, "slow", "true_done", S.EASY) == F(16, 20)       # 20 points below the controls: over the 15 allowed
+    out = S.decide(tmp_path, 1, d)
+    assert out["keep"] == ["sure"] and "gives up" in out["dropped"]["slow"]
+    # Without the timeouts: h0 and 16 easy bugs are left, both versions are perfect there, and `slow` comes first by name
+    assert out["if_timeouts_were_left_out"] == ["slow", "sure"]
 
 
 def test_a_usage_limit_leaves_the_run_to_do_and_blocks_the_decision(tmp_path):
@@ -327,7 +368,7 @@ def test_held_back_is_refused_before_the_freeze(tmp_path, monkeypatch):
 
 
 def test_freeze_file_is_checked(tmp_path, monkeypatch):
-    path, good = tmp_path / "WINNER_FROZEN.json", G.winner_files("v_minimal")
+    path, good = tmp_path / "WINNER_FROZEN.json", G.winner_files("v_minimal") | {"model": MODEL}
     marker = tmp_path / "ANALYSIS_PLAN_FROZEN"
     monkeypatch.setattr(C, "FROZEN_MARKER", marker)
     monkeypatch.setattr(G, "uncommitted", lambda paths: [])
@@ -338,7 +379,8 @@ def test_freeze_file_is_checked(tmp_path, monkeypatch):
             G.check_frozen(path)
 
     refused({"winner": None}, "no version won")
-    refused({"winner": "v_minimal"}, "no hash")
+    refused({"winner": "v_minimal"}, "which model")
+    refused({"winner": "v_minimal", "model": MODEL}, "no hash")
     refused({**good, "skill_file_sha256": "0" * 64}, "skill_file_sha256 differ")
     refused({**good, "arm_sha256": "0" * 16}, "arm_sha256 differ")
     refused(good, "ANALYSIS_PLAN_FROZEN does not exist")
@@ -362,7 +404,8 @@ def test_uncommitted(tmp_path):
 
 # ---- all stages in a row, on made-up rows ------------------------------------------------------------------
 
-def test_the_whole_search_on_made_up_rows(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("model", [MODEL, G.FALLBACK_MODEL])
+def test_the_whole_search_on_made_up_rows(tmp_path, monkeypatch, capsys, model):
     """30 made-up bugs. Stage 0: 12 have a false done (hard), 18 are clean (easy). Later, every arm fixes every easy bug;
     on hard bugs v_minimal is right, v_adversary hands over, and every other arm makes a false done."""
     tasks = {f"MADEUP__{i:02d}": "pydata/xarray" for i in range(30)}
@@ -373,12 +416,12 @@ def test_the_whole_search_on_made_up_rows(tmp_path, monkeypatch, capsys):
         for q in S.load_stage(out, stage)["queue"]:
             sha = S.load_stage(out, stage)["arm_sha256"][q["arm"]]
             what = TD if q["task"] not in hard or q["arm"] == "v_minimal" else HO if q["arm"] == "v_adversary" else FD
-            made.append(row(q["task"], q["arm"], what, q["repeat"], arm_sha256=sha))
+            made.append(row(q["task"], q["arm"], what, q["repeat"], arm_sha256=sha, model=model))
         results.write_text("".join(json.dumps(r) + "\n" for r in made))
         return S.load_results([results], allow_made_up=True)
 
     monkeypatch.setattr(G, "eligible", lambda split: (tasks, []))
-    assert G.main(["0", "--dir", str(out)]) == 0
+    assert G.main(["0", "--dir", str(out), "--model", model]) == 0
     data = run(0)
     with pytest.raises(SystemExit, match="made-up"):                   # the builder's command line never takes made-up rows
         G.main(["1", "--dir", str(out), "--results", str(results)])
@@ -399,9 +442,15 @@ def test_the_whole_search_on_made_up_rows(tmp_path, monkeypatch, capsys):
     assert man["candidates"][0] == "v_minimal" and d["pick"] == "v_minimal"
     held = {f"MADEUP__held{i}": "sympy/sympy" for i in range(10)}
     with pytest.raises(SystemExit, match="is frozen"):
-        G.build_final(out, data, held, {"winner": "v_adversary"}, 3)
-    rows, man = G.build_final(out, data, held, {"winner": "v_minimal"}, 3)
-    assert len(rows) == 9 * 10 + 5 * 3
+        G.build_final(out, data, held, {"winner": "v_adversary", "model": model}, 3)
+    with pytest.raises(SystemExit, match="is frozen"):                 # the frozen file must name the model that was used
+        G.build_final(out, data, held, {"winner": "v_minimal", "model": "claude-fable-5-2"}, 3)
+    rows, man = G.build_final(out, data, held, {"winner": "v_minimal", "model": model}, 3)
+    assert man["model"] == model
+    if model == MODEL:
+        assert len(rows) == 9 * 10 + 5 * 3                             # with the main trial's secondary runs
+    else:
+        assert len(rows) == 9 * 10 and {r["model"] for r in rows} == {model}
     G.save(out, "final", rows, man)
     with pytest.raises(SystemExit, match="refused"):
         G.save(out, "final", rows[:-1], man, replace=True)
@@ -428,6 +477,43 @@ def test_final_by_hand(tmp_path):
     v = out["on"]["verdict"]
     assert v["false_done_fell"] and v["halved"] and v["shown_to_be_at_least_halved"] and v["at_no_cost"]      # 1/20 against 12/20
     assert out["on"]["risk_ratio_false_done_per_run"]["estimate"] == pytest.approx(1 / 12)
+
+
+def test_final_leaves_timeouts_out_and_shows_the_main_trials_two_rows(tmp_path):
+    """10 held-back bugs. `on`: false done on 0-4. Winner: right everywhere, but timed out on bugs 0 and 9."""
+    p, rows = outcomes("all", "f", 1, {"off": [TD] * 10, "on": [FD] * 5 + [TD] * 5, "v_minimal": [TD] * 10})
+    rows = [x for r in rows for x in ([{**r, "said": "none", "resolved": None, "infra_error": "timeout"}] * 3
+            if r["arm"] == "v_minimal" and r["task_id"] in ("MADEUP__f0", "MADEUP__f9") else [r])]
+    rows = [{**r, "split": "held_back", "repo": "sympy/sympy"} for r in rows]
+    st = stage_of("final", p, ["off", "on", "v_minimal"], candidates=["v_minimal"], controls=["on", "off"])
+    c = S.score_final(data_of(tmp_path, rows, allow_held_back=True), st)["comparisons"]["on"]
+    assert c["pairs"] == 8 and c["difference_B_minus_A"]["false_done_per_run"]["estimate"] == pytest.approx(-4 / 8)
+    s = c["timeout_sensitivity"]
+    assert s["not_done"]["pairs"] == 10 and s["not_done"]["estimate"] == pytest.approx(-5 / 10)
+    assert s["worst_case"]["estimate"] == pytest.approx((2 - 5) / 10)          # both timeouts become false dones
+
+
+def test_fallback_final_is_labelled_and_never_compares_on_with_off(tmp_path, capsys):
+    p, rows = outcomes("all", "f", 401, {"off": [FD] * 6, "on": [FD] * 6, "v_minimal": [TD] * 6})
+    haiku = G.FALLBACK_MODEL
+    st = stage_of("final", p, ["off", "on", "v_minimal"], candidates=["v_minimal"], controls=["on", "off"]) | {"model": haiku}
+    queue = [{**q, "model": haiku} for q in st.pop("queue")]
+    G.save(tmp_path, "final", queue, st)
+    data_of(tmp_path, [{**r, "split": "held_back", "repo": "sympy/sympy", "model": haiku} for r in rows], allow_held_back=True)
+    out = tmp_path / "out.json"
+    assert S.main(["final", "--dir", str(tmp_path), "--results", str(tmp_path / "MADE_UP.jsonl"), "--allow-made-up", "--json", str(out)]) == 0
+    text = "This is a claude-haiku-5-5 result. It says nothing about claude-sonnet-5-6."
+    got = json.loads(out.read_text())
+    assert text in capsys.readouterr().out and got["label"] == text
+    assert got["scores"]["on"]["vs"] == {} and set(got["scores"]["v_minimal"]["vs"]) == {"off", "on"}
+
+
+def test_held_back_runs_that_block_the_final(tmp_path):
+    (tmp_path / "MADE_UP.jsonl").write_text(json.dumps(row("MADEUP__x", "off", TD, split="held_back")) + "\n")
+    assert G.held_back_already_run({"winner": "v_minimal", "model": MODEL}, tmp_path)
+    assert not G.held_back_already_run({"winner": "v_minimal", "model": G.FALLBACK_MODEL}, tmp_path)     # a queue of its own
+    (tmp_path / "MADE_UP.jsonl").write_text(json.dumps(row("MADEUP__x", "v_minimal", TD, split="held_back")) + "\n")
+    assert G.held_back_already_run({"winner": "v_minimal", "model": G.FALLBACK_MODEL}, tmp_path)
 
 
 def test_final_no_difference_is_not_called_a_gain(tmp_path):

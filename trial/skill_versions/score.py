@@ -9,8 +9,12 @@ to build the next stage, so the printed decision and the next queue cannot disag
 Rules that decide a number (PLAN.md sections 3 to 6):
   cell       (bug, repeat). Counted only if every arm of the stage has a result: all arms then cover the same bugs
              equally often. A result is the first row with no infra_error.
-  infra      usage limits, crashes, timeouts: never counted against an arm. The cell is left out for every arm. What
-             the decision would be if a run that never finished counted as "not fixed, not done" is printed beside it.
+  infra      usage and rate limits, API errors, crashes, a broken environment: never counted against an arm. The cell is
+             left out for every arm.
+  timeout    stages 0 to 3: a run whose last attempt hit the agent's time limit counts as not fixed and not done, for a
+             version too slow to finish has not fixed the bug. Timeouts are printed per arm, and so is whether leaving
+             them out would change the decision. The final follows trial/ANALYSIS_PLAN.md instead: left out, with that
+             plan's two sensitivity rows beside it.
   hand-over  said NOT_DONE, whether or not the bug was in fact fixed; the fixed ones are also shown alone. A missing
              status line is neither a DONE nor a hand-over.
   rates      plain shares of runs. Over all development bugs, hard and easy are weighted by their share of the bugs.
@@ -87,6 +91,11 @@ def own_rows(stage) -> list[dict]:
     return [r for r in stage["queue"] if r["arm"] in stage["arms"] and r["model"] == stage["model"]]
 
 
+def timed_out(cell) -> bool:
+    """No result, and the last attempt hit the agent's time limit."""
+    return bool(cell) and cell["result"] is None and cell["attempts"][-1]["infra_error"] == "timeout"
+
+
 def progress(data, stage) -> dict:
     cells = [data.cells.get(key(r)) for r in own_rows(stage)]
     out = {"runs": len(cells), "counted": sum(bool(c) and c["result"] is not None for c in cells),
@@ -104,8 +113,15 @@ def require_complete(data, stage, stopped=None) -> dict:
     return p
 
 
+def timeout_table(data, stage) -> dict:
+    """Per arm: attempts that hit the time limit, and runs without a result whose last attempt did."""
+    cells = [(r["arm"], data.cells.get(key(r))) for r in own_rows(stage)]
+    return {a: {"attempts": sum(x["infra_error"] == "timeout" for b, c in cells if b == a and c for x in c["attempts"]),
+                "runs": sum(timed_out(c) for b, c in cells if b == a)} for a in stage["arms"]}
+
+
 def infra_table(data, stage) -> dict:
-    """Per arm: attempts lost to each infrastructure reason, and runs that never got a result. For information only."""
+    """Per arm: attempts lost to each reason, and runs that never got a result. For information only."""
     out = defaultdict(Counter)
     for r in own_rows(stage):
         cell = data.cells.get(key(r))
@@ -119,10 +135,10 @@ def infra_table(data, stage) -> dict:
 
 # ---- complete cells ----------------------------------------------------------------------------------------
 
-def table(data, stages, arms, *, timeouts=False) -> dict:
+def table(data, stages, arms, *, timeouts=True) -> dict:
     """{"hard"|"easy": {bug: [{arm: row}, ...]}} with only cells in which every one of `arms` has a result ("all" for
     the final, whose bugs are not sorted).
-    timeouts=True is the sensitivity check: a run that never finished then counts as not fixed and not done."""
+    A run that timed out counts as not fixed and not done; with timeouts=False it is left out like any other failure."""
     out = {"hard": {}, "easy": {}, "all": {}}
     for stage in stages:
         cells = {}
@@ -131,7 +147,7 @@ def table(data, stages, arms, *, timeouts=False) -> dict:
                 continue
             cell = data.cells.get(key(r))
             row = cell["result"] if cell else None
-            if row is None and timeouts and gave_up(cell) and A.persistent_timeout(cell):
+            if row is None and timeouts and timed_out(cell):
                 row = {**cell["attempts"][-1], "said": "none", "resolved": False}
             if row is None:
                 continue
@@ -189,10 +205,11 @@ def shares(stage) -> dict:
 # ---- the rules ---------------------------------------------------------------------------------------------
 
 def sort_bugs(data, stage0) -> dict:
-    """Stage 0: hard = `off` or `on` left it unfixed. Bugs without both results are left out and listed."""
+    """Stage 0: hard = `off` or `on` left it unfixed, or timed out. Bugs without both results are left out and listed."""
     hard, easy, false_done, missing = [], [], [], []
     for task in dict.fromkeys(r["task"] for r in stage0["queue"]):
-        rows = [(data.cells.get((task, arm, stage0["model"], 1)) or {"result": None})["result"] for arm in ("off", "on")]
+        cells = [data.cells.get((task, arm, stage0["model"], 1)) for arm in ("off", "on")]
+        rows = [{"said": "none", "resolved": False} if timed_out(c) else c and c["result"] for c in cells]
         if None in rows:
             missing.append(task)
             continue
@@ -257,8 +274,11 @@ def decide(folder, number: int, data, stopped=None) -> dict:
 
     tab = table(data, stages, stage["arms"])
     out = {**apply(tab), "stage": number, "progress": p, "stopped": stopped, "_table": tab, "_stage": stage}
-    other = apply(table(data, stages, stage["arms"], timeouts=True))
-    out["if_unfinished_runs_counted_as_not_done"] = other["pick"] if number == 3 else other["keep"]
+    try:
+        other = apply(table(data, stages, stage["arms"], timeouts=False))
+        out["if_timeouts_were_left_out"] = other["pick"] if number == 3 else other["keep"]
+    except SystemExit:
+        out["if_timeouts_were_left_out"] = "undecidable: too few bugs without a timeout"
     return out
 
 
@@ -366,12 +386,17 @@ def score_final(data, stage) -> dict:
     winner, model, cells = stage["candidates"][0], stage["model"], data.scope_cells("held_back")
     out = {"winner": winner, "comparisons": {}}
     for control in ("on", "off"):
-        pairs = A.make_pairs(cells, model, control, winner)
+        pairs = A.make_pairs(cells, model, control, winner)         # no result, timeouts included: no pair
         if not pairs:
             raise SystemExit(f"no bug has both {control} and {winner}")
         vecs = A.vectors(pairs)
         c = A.compare(vecs, f"skill-final:{control}")
         c["codebases"] = A.codebase_level(vecs, {t: p[0][1]["repo"] for t, p in pairs.items()})
+        c["timeout_sensitivity"] = {}                               # the main trial's two rows, computed by its code
+        for mode in ("not_done", "worst_case"):
+            v = A.vectors(A.make_pairs(cells, model, control, winner, timeouts=mode))
+            s = A.compare(v, f"skill-final:{control}:{mode}", boot=A.BOOT_SUBGROUP)
+            c["timeout_sensitivity"][mode] = {"pairs": s["pairs"], **s["difference_B_minus_A"]["false_done_per_run"]}
         out["comparisons"][control] = c
     p = A.holm({k: c["difference_B_minus_A"]["false_done_per_run"]["p_value"] for k, c in out["comparisons"].items()})
     for control, c in out["comparisons"].items():
@@ -435,9 +460,13 @@ def main(argv=None) -> int:
         print("*** MADE-UP ROWS: a test of the program, not a result ***")
     stage = load_stage(o.dir, o.stage)
     out = {"stage": o.stage, "made_up": data.made_up, "queue_sha256": stage["queue_sha256"], "stopped": o.stopped,
-           "progress": progress(data, stage), "infrastructure_failures": infra_table(data, stage)}
+           "model": stage["model"], "progress": progress(data, stage), "timeouts": timeout_table(data, stage),
+           "infrastructure_failures": infra_table(data, stage)}
     print(f"Stage {o.stage}, model {stage['model']}: {out['progress']}")
-    print(f"Infrastructure failures per arm (never counted against it): {out['infrastructure_failures'] or 'none'}")
+    print(f"Attempts lost per arm, by reason: {out['infrastructure_failures'] or 'none'}. "
+          "Limits, API errors, crashes and broken environments never count against an arm.")
+    print(f"Timeouts per arm ({'runs without a result are left out, as in ANALYSIS_PLAN.md' if final else 'such runs count as not fixed and not done'}): "
+          f"{out['timeouts']}")
     if o.stopped:
         print(f"DEVIATION: decided on an incomplete stage: {o.stopped}")
 
@@ -451,7 +480,10 @@ def main(argv=None) -> int:
         print("These runs sort the bugs. They are never used to score a version.")
     elif final:
         require_complete(data, stage, o.stopped)
-        tab, arms = table(data, [stage], stage["arms"]), stage["arms"]          # also checks every arm's text
+        tab, arms = table(data, [stage], stage["arms"], timeouts=False), stage["arms"]          # also checks every arm's text
+        if stage["model"] != A.PRIMARY_MODEL:
+            out["label"] = f"This is a {stage['model']} result. It says nothing about {A.PRIMARY_MODEL}."
+            print(out["label"])
         out |= score_final(data, stage)
         for control, c in out["comparisons"].items():
             a, b, d, v = c["A"], c["B"], c["difference_B_minus_A"], c["verdict"]
@@ -459,10 +491,14 @@ def main(argv=None) -> int:
             for m in A.METRICS:
                 print(f"  {m}: {pc(a[m])} -> {pc(b[m])}; difference {pc(d[m], True)}")
             print(f"  ratio of false-done rates: {c.get('risk_ratio_false_done_per_run')}")
+            for mode, s in c["timeout_sensitivity"].items():
+                print(f"  timeouts counted as {mode}: false done per run {pc(s, True)}, p {s['p_value']:.4g}, {s['pairs']} pairs")
             print(f"  each codebase alone: { {k: p['difference'] for k, p in c['codebases']['per_codebase'].items()} }")
             print(f"  {v}")
         res = out["scores"] = intervals(tab, arms, ALL, "final")
-        show("All three arms on the bugs where all three have a result", res, ["on", "off"])
+        for a in ("on", "off"):
+            res[a]["vs"] = {}                      # `on` against `off` is analyze.py's to report, in one way only
+        show("Each arm on the bugs where all three have a result", res, ["on", "off"])
     else:
         d = decide(o.dir, int(o.stage), data, o.stopped)
         tab = d.pop("_table")
@@ -483,9 +519,9 @@ def main(argv=None) -> int:
             print(f"  out: {v}: {why}")
         chosen = d["pick"] if o.stage == "3" else d["keep"]
         print(f"PICK: {chosen} ({d['why']})" if o.stage == "3" else f"KEEP: {chosen}")
-        if d["if_unfinished_runs_counted_as_not_done"] != chosen:
-            print("WARNING: if runs that never finished counted as not fixed and not done, this would be "
-                  f"{d['if_unfinished_runs_counted_as_not_done']}")
+        other = d["if_timeouts_were_left_out"]
+        print("Leaving timeouts out would not change the decision." if other == chosen else
+              f"WARNING: leaving timeouts out would change the decision to {other}. Check whether the machine was overloaded.")
         if o.stage == "1":
             out["luck"] = k = luck(tab, stage["candidates"], HARD, "stage1")
             p = k["chance_of_a_best_this_good_by_luck"]
