@@ -28,6 +28,18 @@ removed or changed claims, and with a checkout also edited tests and added test 
 `--approved-by`), `--approved-by NAMES`, `--require-review`, `--committed` (grade a clean export of the last commit),
 `--list` (print every command, run nothing), `--wrap CMD` (your sandbox in front of every command), `--pass-env NAME`.
 
+Added in 0.2.1, after a second set of attacks (`CHECKER_RESULTS.md`, "Round 1"):
+
+- A claim runs three times: as it is, with the control applied, and again with the control undone. A command that
+  cannot be run twice in the same folder (it fails if its output folder exists, for example) is UNVERIFIED.
+- `python -O`, `PYTHONOPTIMIZE=`, `env -S`, and `os.system` or `shell=True` inside `python -c` are refused in `cmd`.
+- With `--baseline` and a folder, helpers and data files that a test mentions count as part of the check, not only
+  files named like tests.
+- Every test summary in the output counts, not only the last.
+- A left-over `<file>.done_check_backup` stops the run. It used to be moved back without asking.
+- A claims file that is a symbolic link, output over 5 MB, and a pattern that runs for more than 10 seconds are not graded.
+- Commands get an empty cache for Python's compiled files, so the first import of a large package is slower.
+
 Other behaviour that changed:
 
 - Environment variables whose names look secret (TOKEN, SECRET, PASSWORD, KEY, AUTH, ...) are not passed to commands

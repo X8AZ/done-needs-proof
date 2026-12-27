@@ -8,9 +8,10 @@ of the work which, when the checker breaks it, must turn the claim red.
      "expect_tests": {"passed": 4},
      "control": {"file": "regrid.py", "find": "* weights", "replace": ""}}
 
-A claim PASSES only when its command exits with the expected code, prints the expected evidence, and goes red when
-its control is applied. Anything that could not be checked is UNVERIFIED, never PASS. Who this defends, what it
-promises and what it cannot promise is in THREAT_MODEL.md; the P and N numbers in the comments below point there.
+A claim PASSES only when its command exits with the expected code, prints the expected evidence, goes red when its
+control is applied, and passes again once the control is undone. Anything that could not be checked is UNVERIFIED,
+never PASS. Who this defends, what it promises and what it cannot promise is in THREAT_MODEL.md; the P and N numbers
+in the comments below point there.
 
 Usage:
     python done_check.py                        # claims.json in the current folder
@@ -42,7 +43,6 @@ import argparse
 import contextlib
 import filecmp
 import hashlib
-import io
 import json
 import posixpath
 import re
@@ -52,12 +52,13 @@ import signal
 import subprocess
 import tarfile
 import tempfile
+import threading
 import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-__version__ = "0.2"
+__version__ = "0.2.1"
 
 VALID_KEYS = {"id", "claim", "cmd", "expect", "expect_all", "expect_regex", "expect_empty", "expect_tests",
               "expect_exit", "reject_regex", "control", "tier", "timeout", "author", "reviewer"}
@@ -66,11 +67,16 @@ CHECK_FIELDS = ("claim", "cmd", *EVIDENCE_KEYS, "expect_exit", "reject_regex", "
 TEST_ALLOWANCES = ("skipped", "xfailed", "xpassed", "deselected")
 SHELL_WORDS = {"|", "||", "&&", ";", "&", "|&"}
 SHELLS = {"sh", "bash", "dash", "zsh", "ksh", "fish", "csh", "tcsh", "cmd", "powershell", "pwsh"}
-CHECK_CONFIG = {"conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "pyproject.toml", "noxfile.py", "makefile",
-                "gnumakefile", "justfile", "package.json"}
+CHECK_CONFIG = {"conftest.py", "pytest.ini", ".pytest.ini", "pytest.toml", ".pytest.toml", "tox.ini", "tox.toml",
+                "setup.cfg", "pyproject.toml", "noxfile.py", "makefile", "gnumakefile", "justfile", "package.json",
+                "entry_points.txt"}      # the last one: pytest loads plug-ins that a *.dist-info folder here announces
 TEST_FILE = re.compile(r"(test[_-].*|.*[_.-](test|spec)s?\.\w+)$")
+PYTHON = re.compile(r"python[\d.]*$")
+DATA_FILE = re.compile(r".*\.(json|csv|tsv|txt|ya?ml|toml|ini|cfg|xml|dat|npy|npz|nc|h5|hdf5|pkl|parquet)$", re.I)
 CRASH = "Traceback (most recent call last)"
-FORGERY = re.compile(r"[\x00-\x08\x0a-\x1f\x7f\u202a-\u202e\u2066-\u2069]")   # line breaks, escapes, direction marks
+MAX_BYTES = 5_000_000        # of a claims file, and of each output stream of one run, held in the checker's memory
+PATTERN_SECONDS = 10         # for one use of an author's regular expression
+PIPE_GRACE = 1.0             # seconds to wait for output after the program itself has ended
 SECRET_NAME = re.compile(r"TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|PRIVATE|APIKEY|_KEY|AUTH(?!OR)|COOKIE|_PAT$", re.I)
 NOT_SECRET = re.compile(r"SSH_AUTH_SOCK|XAUTHORITY|GIT_CONFIG_KEY_\d+")       # names that only look secret
 _NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -80,9 +86,22 @@ _NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 # 1. The claims file: everything that would force the checker to guess is refused before anything runs (P5).
 # ---------------------------------------------------------------------------------------------------------------
 
+def forges(ch: str) -> bool:
+    """Could this character make a reader see a line, or an order of words, that is not there? Every control
+    character but the tab, every Unicode line break (U+0085, U+2028, U+2029), direction marks and other invisible
+    characters, and half characters. The two joiners that ordinary writing needs are allowed."""
+    return ch not in "\t\u200c\u200d" and unicodedata.category(ch) in ("Cc", "Cf", "Cs", "Zl", "Zp")
+
+
 def is_line(value) -> bool:
-    """One non-empty line of text, with no control or direction-override characters to forge what a reader sees."""
-    return isinstance(value, str) and bool(value.strip()) and not FORGERY.search(value)
+    """One non-empty line of text with nothing in it that could forge what a reader sees (P5)."""
+    return isinstance(value, str) and bool(value.strip()) and not any(map(forges, value))
+
+
+def say(line: str) -> None:
+    """Everything the checker prints for a reader goes through here: one call, one line. Text from the change (a
+    word of a command, a file name) cannot start a line of its own; such characters are shown as escapes (P5)."""
+    print("".join(ch.encode("unicode_escape").decode() if forges(ch) else ch for ch in str(line)))
 
 
 def is_count(value) -> bool:
@@ -114,6 +133,37 @@ def program_name(word: str) -> str:
     return name[:-4] if name.endswith(".exe") else name
 
 
+def python_options(words: list[str], i: int) -> tuple[str, str]:
+    """For the Python started by word i: its one-letter options, and the program text given with -c (or "")."""
+    letters, options = "", iter(words[i + 1:])
+    for option in options:
+        if option == "--check-hash-based-pycs":
+            next(options, None)
+        elif not option.startswith("-") or option == "-":
+            break                                     # the script; what follows is no longer Python's
+        elif not option.startswith("--"):
+            plain, special, rest = re.match(r"-([^cmWX]*)([cmWX]?)(.*)", option, re.S).groups()
+            letters += plain
+            if special in ("c", "m"):
+                return letters, (rest or next(options, "")) if special == "c" else ""
+            if special and not rest:
+                next(options, None)                   # -W and -X take the next word
+    return letters, ""
+
+
+def command_files(words: list[str]) -> list[str]:
+    """What the command names as files or folders: the scripts, tests and data it runs on."""
+    named = [norm_path(w.split("::")[0]) for w in words if not w.startswith("-")]
+    return named + [norm_path(w.replace(".", "/")) for flag, w in zip(words, words[1:]) if flag == "-m"]
+
+
+def is_named(path: str, named: list[str]) -> str:
+    """The word of the command that names this file, or its folder, or its module; "" if none does."""
+    here = path.lower()                               # lower case: some file systems ignore case
+    return next((n for n in named if here in (n.lower().rstrip("/"), n.lower().rstrip("/") + ".py")
+                 or here.startswith(n.lower().rstrip("/") + "/")), "")
+
+
 def command_problems(cmd) -> list[str]:
     if cmd is None or cmd == [] or (isinstance(cmd, str) and not cmd.strip()):
         return ["empty cmd"]
@@ -123,6 +173,8 @@ def command_problems(cmd) -> list[str]:
         words = words_of(cmd)
     except ValueError as exc:
         return [f"cmd cannot be split into words: {exc}"]
+    if not is_line(words[0]) or any(forges(ch) and ch != "\n" for w in words for ch in w):
+        return ["cmd contains control or invisible characters (only a line break inside an argument is allowed)"]
     problems = []
     shellish = [w for w in words if w in SHELL_WORDS or re.match(r"\d*(>>?|<)(?!=)", w)
                 or (w.endswith(";") and " " not in w and "(" not in w)]
@@ -133,6 +185,20 @@ def command_problems(cmd) -> list[str]:
         runs_text = any(re.fullmatch(r"-[a-z]*c|/c|-command", w.lower()) for w in words[i + 1:])
         if program_name(word) in SHELLS and runs_text:
             problems.append(f"cmd runs an inline shell ({word} -c ...); put the commands in a committed script")
+        if program_name(word) == "env":
+            for w in words[i + 1:]:
+                if re.match(r"-[a-zA-Z0]*S|--split-string", w):
+                    problems.append("cmd hides a second command line in one word (env -S); write its words out")
+                if not w.startswith("-") and "=" not in w:
+                    break
+        if PYTHON.match(program_name(word)):
+            letters, code = python_options(words, i)
+            if re.search(r"\bos\s*\.\s*(system|popen)\b|\bshell\s*=\s*True", code):
+                problems.append("cmd runs an inline shell (from python -c); put the commands in a committed script")
+            if "O" in letters or re.search(r"PYTHONOPTIMIZE|(^|[\s'\"])-O{1,2}($|[\s'\"])", code):
+                problems.append("cmd switches Python's assertions off (-O): a test whose assertion is false would pass")
+        if word.startswith("PYTHONOPTIMIZE="):
+            problems.append("cmd switches Python's assertions off (PYTHONOPTIMIZE)")
     return problems
 
 
@@ -152,28 +218,25 @@ def control_problems(control, words: list[str], claims_name: str) -> list[str]:
     if is_check_file(path) or posixpath.basename(path).lower() in (claims_name.lower(), "claims_report.json"):
         return [f"control file {path} is part of the check (a test, test configuration or the claims file); "
                 "the control must break the work the claim is about"]
-    named = [norm_path(w.split("::")[0]) for w in words if not w.startswith("-")]
-    named += [norm_path(w.replace(".", "/")) for flag, w in zip(words, words[1:]) if flag == "-m"]
-    for name in named:
-        low, here = name.lower().rstrip("/"), path.lower()      # lower case: some file systems ignore case
-        if here == low or here == low + ".py" or here.startswith(low + "/"):
-            return [f"control file {path} is what the command itself runs ({name}); "
-                    "the control must break the work, not the check"]
+    name = is_named(path, command_files(words))
+    if name:
+        return [f"control file {path} is what the command itself runs ({name}); "
+                "the control must break the work, not the check"]
     return []
 
 
 def loose_summary(claim: dict):
     """P6: a failing, skipping or empty test summary that this claim's pattern would accept, or None."""
-    text_only = {k: claim[k] for k in ("expect", "expect_all", "expect_regex", "reject_regex") if k in claim}
     numbers = {"0", "1", "3"} | set(re.findall(r"\d+", claim["expect_regex"]))
-    for n in sorted(numbers, key=int):
-        for bad in ("0 passed", "no tests ran", f"{n} passed, 1 skipped", f"{n} passed, 1 xfailed",
-                    f"{n} passed, 1 deselected", f"{n} passed, 1 error", f"{n} passed, 1 failed",
-                    f"1 failed, {n} passed"):
-            for summary in (bad, bad + " in 0.01s"):
-                if not evidence_problems(text_only, summary, ""):
-                    return summary
-    return None
+    bad = [text for n in sorted(numbers, key=int) for text in (
+        "0 passed", "no tests ran", f"{n} passed, 1 skipped", f"{n} passed, 1 xfailed", f"{n} passed, 1 deselected",
+        f"{n} passed, 1 error", f"{n} passed, 1 failed", f"1 failed, {n} passed")]
+    bad += [text + " in 0.01s" for text in bad]
+    accepted = matching(claim["expect_regex"], "fullmatch", bad)
+    if accepted and "reject_regex" in claim:
+        accepted -= matching(claim["reject_regex"], "search", bad)
+    also = {t.strip() for t in [claim.get("expect"), *claim.get("expect_all", [])] if t}
+    return next((bad[i] for i in sorted(accepted) if also <= {bad[i]}), None)
 
 
 def claim_problems(c: dict, claims_name: str = "claims.json") -> list[str]:
@@ -181,8 +244,8 @@ def claim_problems(c: dict, claims_name: str = "claims.json") -> list[str]:
     unknown = sorted(set(c) - VALID_KEYS)
     if unknown:
         problems.append(f"unknown keys {unknown}")
-    if not is_line(c.get("id")):
-        problems.append("missing id")
+    if not is_line(c.get("id")) or not c["id"].isprintable():
+        problems.append("missing id (or it has invisible characters)")
     if not is_line(c.get("claim")):
         problems.append("missing claim (the sentence being claimed)")
     command = command_problems(c.get("cmd"))
@@ -203,7 +266,7 @@ def claim_problems(c: dict, claims_name: str = "claims.json") -> list[str]:
         if key in c:
             try:
                 empty = re.search(c[key], "") if key == "reject_regex" else re.fullmatch(c[key], "")
-            except (re.error, TypeError) as exc:
+            except (re.error, TypeError, ValueError, OverflowError, RecursionError) as exc:
                 evidence.append(f"{key} is not a valid pattern: {exc}")
             else:
                 if empty:
@@ -215,7 +278,11 @@ def claim_problems(c: dict, claims_name: str = "claims.json") -> list[str]:
             evidence.append('expect_tests must look like {"passed": 12}: at least 12 passed, none failed; '
                             'optional "skipped", "xfailed", "xpassed", "deselected" give the most allowed')
     if "expect_regex" in c and not evidence:
-        loose = loose_summary(c)
+        try:
+            loose = loose_summary(c)
+        except PatternError as exc:
+            loose = None
+            evidence.append(str(exc))
         if loose:
             evidence.append(f"its pattern would also accept the test summary {loose!r}; "
                             'state test results with expect_tests, for example {"passed": 12}')
@@ -227,7 +294,7 @@ def claim_problems(c: dict, claims_name: str = "claims.json") -> list[str]:
     if c.get("tier", "fast") not in ("fast", "slow"):
         problems.append(f"bad tier {c.get('tier')!r}")
     for who in ("author", "reviewer"):
-        if who in c and not is_line(c[who]):
+        if who in c and not (is_line(c[who]) and c[who].strip().isprintable()):
             problems.append(f"{who} must be a name")
     if norm_name(c.get("author")) and norm_name(c.get("author")) == norm_name(c.get("reviewer")):
         problems.append("reviewer is the author; review must come from someone else")
@@ -243,7 +310,12 @@ def load_json(path: Path):
         if len(keys) != len(set(keys)):
             raise ValueError(f"the key {max(keys, key=keys.count)!r} appears twice in one object")
         return dict(pairs)
-    return json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=no_duplicates)
+    if os.path.getsize(path) > MAX_BYTES:
+        raise ValueError(f"larger than {MAX_BYTES:,} bytes")
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=no_duplicates)
+    except RecursionError:
+        raise ValueError("nested too deeply") from None
 
 
 def validate(spec, claims_name: str = "claims.json") -> list[str]:
@@ -280,24 +352,69 @@ def timeout_of(claim: dict):
 # 2. Grading one finished run. Pure functions: easy to read, easy to test.
 # ---------------------------------------------------------------------------------------------------------------
 
-def test_counts(stdout: str, stderr: str = ""):
-    """Counts from a test runner's summary line (pytest style, or unittest's 'Ran N tests'), or None if none."""
-    for line in reversed(stdout.splitlines()):
-        found = re.findall(r"(\d+) (passed|failed|errors?|skipped|xfailed|xpassed|deselected)\b", line)
-        if found or "no tests ran" in line:
-            counts = dict.fromkeys(("passed", "failed", "error", *TEST_ALLOWANCES), 0)
-            for number, word in found:
-                counts["error" if word.startswith("error") else word] += int(number)
-            return counts
-    ran = re.search(r"^Ran (\d+) tests? in .*?^(OK|FAILED)(?: \((.*?)\))?\s*$", stderr + "\n" + stdout, re.M | re.S)
-    if not ran:
+class PatternError(Exception):
+    """An author's regular expression that could not be applied in reasonable time."""
+
+
+def matching(pattern: str, how: str, texts: list[str], flags: int = 0) -> set[int]:
+    """Which of these texts the pattern matches ('search' or 'fullmatch'), as positions. The author chose both the
+    pattern and the text, and some pairs take longer than anyone can wait, so this runs in a process of its own
+    that can be stopped (P2)."""
+    code = ("import json, re, sys\nq = json.load(sys.stdin)\nhit = getattr(re.compile(q[0], q[3]), q[1])\n"
+            "print(json.dumps([i for i, text in enumerate(q[2]) if hit(text)]))")
+    try:
+        p = subprocess.run([sys.executable, "-I", "-c", code], input=json.dumps([pattern, how, texts, int(flags)]),
+                           capture_output=True, text=True, timeout=PATTERN_SECONDS, creationflags=_NO_WINDOW)
+    except subprocess.TimeoutExpired:
+        raise PatternError(f"pattern {pattern!r} did not finish matching in {PATTERN_SECONDS}s") from None
+    if p.returncode != 0:
+        raise PatternError(f"pattern {pattern!r} could not be applied")
+    return set(json.loads(p.stdout))
+
+
+COUNTED = ("passed", "failed", "error", *TEST_ALLOWANCES)
+_ITEM = r"\d{1,9} [a-z]+(?: [a-z]+)?"
+SUMMARY = re.compile(rf"(?:[\w .()/\[\]-]{{1,60}}:\s+(?:\w+\.\s+)?)?(no tests ran|{_ITEM}(?:[,;]\s+{_ITEM})*)"
+                     r"(?:[,;]?\s+(?:finished )?in \d.{0,60})?\.?")
+UNITTEST = re.compile(r"^Ran (\d{1,9}) tests? in [^\n]*\n\s*(?:OK|FAILED|NO TESTS RAN)(?: \(([^)\n]*)\))?\s*$", re.M)
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def counts_in(line: str, exact: bool):
+    """Test counts stated by one line of output, or None. `exact`: only if the whole line is a runner's summary
+    ("1 failed, 6 passed, 2 warnings in 0.5s"), not a sentence that happens to contain "2 failed"."""
+    line = ANSI.sub("", line).strip(" \t=")
+    whole = SUMMARY.fullmatch(line) if exact and len(line) <= 500 else None
+    if exact and not whole:
         return None
-    extra = {k.strip(): int(v) for k, v in re.findall(r"([a-z ]+)=(\d+)", ran.group(3) or "")}
-    counts = {"failed": extra.get("failures", 0), "error": extra.get("errors", 0), "skipped": extra.get("skipped", 0),
-              "xfailed": extra.get("expected failures", 0), "xpassed": extra.get("unexpected successes", 0),
-              "deselected": 0}
-    counts["passed"] = int(ran.group(1)) - sum(counts.values())
-    return counts
+    items = re.split(r"[,;]\s+", whole[1]) if exact else re.findall(r"\b\d{1,9} (?:subtests )?[a-z]+\b", line)
+    counts, known = dict.fromkeys(COUNTED, 0), "no tests ran" in line
+    for item in items:
+        number, _, word = item.partition(" ")
+        word = {"errors": "error", "subtests failed": "failed"}.get(word, word)
+        if word in counts:
+            known = True
+            if word != "passed" or not re.match(r"test (suites|files)\b", line, re.I):    # jest counts files as well
+                counts[word] += int(number)
+    return counts if known else None
+
+
+def test_counts(stdout: str, stderr: str = ""):
+    """What the test runners in this output counted, or None if none did (P6). A command may run several suites:
+    every summary counts, so a clean run at the end cannot hide a failed one before it."""
+    lines = stdout.splitlines()
+    found = [c for c in (counts_in(ln, exact=True) for ln in lines) if c]
+    for ran, extra in UNITTEST.findall(stderr) + UNITTEST.findall(stdout):
+        n = {k.strip(): int(v) for k, v in re.findall(r"([a-z ]+)=(\d{1,9})", extra)}
+        c = {"failed": n.get("failures", 0), "error": n.get("errors", 0), "skipped": n.get("skipped", 0),
+             "xfailed": n.get("expected failures", 0), "xpassed": n.get("unexpected successes", 0), "deselected": 0}
+        found.append({"passed": int(ran) - sum(c.values()), **c})
+    if found:
+        return {k: sum(c[k] for c in found) for k in COUNTED}
+    # No line is exactly a summary: read the counts inside sentences. The last one says how many passed, and the
+    # worst one how many did not.
+    found = [c for c in (counts_in(ln, exact=False) for ln in lines) if c]
+    return {**{k: max(c[k] for c in found) for k in COUNTED}, "passed": found[-1]["passed"]} if found else None
 
 
 def evidence_problems(claim: dict, stdout: str, stderr: str) -> list[str]:
@@ -311,7 +428,7 @@ def evidence_problems(claim: dict, stdout: str, stderr: str) -> list[str]:
             where = (" (it appears only inside a longer line; evidence must be a whole line)" if text.strip() in stdout
                      else " (it appears on standard error, which is not evidence)" if text.strip() in stderr else "")
             problems.append(f"missing evidence line {text!r}{where}")
-    if "expect_regex" in claim and not any(re.fullmatch(claim["expect_regex"], ln) for ln in lines):
+    if "expect_regex" in claim and not matching(claim["expect_regex"], "fullmatch", lines):
         problems.append(f"no whole line of output matches {claim['expect_regex']!r}")
     if "expect_tests" in claim:
         want, counts = claim["expect_tests"], test_counts(stdout, stderr)
@@ -323,7 +440,7 @@ def evidence_problems(claim: dict, stdout: str, stderr: str) -> list[str]:
             problems += [f"{counts[k]} {k}" for k in ("failed", "error") if counts[k]]
             problems += [f"{counts[k]} {k}, the claim allows {want.get(k, 0)}" for k in TEST_ALLOWANCES
                          if counts[k] > want.get(k, 0)]
-    if "reject_regex" in claim and re.search(claim["reject_regex"], stdout + "\n" + stderr, re.M):
+    if "reject_regex" in claim and matching(claim["reject_regex"], "search", [stdout + "\n" + stderr], re.M):
         problems.append(f"rejected pattern {claim['reject_regex']!r} present")
     return problems
 
@@ -336,7 +453,10 @@ def grade(claim: dict, returncode: int, stdout: str, stderr: str = "") -> tuple[
         problems.append(f"exit {returncode} != {want_exit}")
     if returncode != 0 and CRASH in stderr:
         problems.append("the program crashed with an uncaught Python traceback; a crash is not evidence")
-    problems += evidence_problems(claim, stdout, stderr)
+    try:
+        problems += evidence_problems(claim, stdout, stderr)
+    except PatternError as exc:
+        return "UNVERIFIED", str(exc)
     return ("FAIL", "; ".join(problems)) if problems else ("PASS", "")
 
 
@@ -347,6 +467,10 @@ def grade(claim: dict, returncode: int, stdout: str, stderr: str = "") -> tuple[
 def run_program(words: list[str], cwd: Path, env: dict, timeout: float, wrap: list[str] = ()):
     """Returns (status, exit code, stdout, stderr). status is 'ran', or the reason nothing could be graded."""
     words = list(words)
+    if PYTHON.match(program_name(words[0])) and env.get("PYTHONPYCACHEPREFIX"):
+        # Said on the command line as well, because python -E and -I do not listen to the environment.
+        words[1:1] = ["-X", "pycache_prefix=" + env["PYTHONPYCACHEPREFIX"]]
+        words[1:1] = ["-B"] if "PYTHONDONTWRITEBYTECODE" in env else []
     if words[0] in ("python", "python3"):
         words[0] = sys.executable          # P11: "python" means the Python that is running this checker
     elif "/" in words[0] or os.sep in words[0]:
@@ -355,19 +479,49 @@ def run_program(words: list[str], cwd: Path, env: dict, timeout: float, wrap: li
         return f"program not found: {words[0]}", None, "", ""
     try:
         p = subprocess.Popen([*wrap, *words], cwd=str(cwd), env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                             stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace",
-                             start_new_session=(os.name == "posix"), creationflags=_NO_WINDOW)
-    except OSError as exc:
+                             stderr=subprocess.PIPE, bufsize=0, start_new_session=(os.name == "posix"),
+                             creationflags=_NO_WINDOW)
+    except (OSError, ValueError) as exc:
         return f"not runnable: {exc}", None, "", ""
+
+    kept, flooded = (bytearray(), bytearray()), threading.Event()
+
+    def collect(stream, into):
+        with contextlib.suppress(OSError, ValueError):
+            for chunk in iter(lambda: stream.read(65536), b""):
+                if len(into) + len(chunk) > MAX_BYTES:
+                    flooded.set()          # P2: the author's output must not be able to exhaust the checker's memory
+                    break
+                into += chunk
+    readers = [threading.Thread(target=collect, args=pair, daemon=True) for pair in zip((p.stdout, p.stderr), kept)]
+    ended, limit = False, time.monotonic() + timeout
     try:
-        out, err = p.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        if os.name == "posix":
-            with contextlib.suppress(OSError):
-                os.killpg(p.pid, signal.SIGKILL)   # the program and anything it started
-        p.kill()
-        p.communicate()
+        for reader in readers:
+            reader.start()
+        while not (ended or flooded.is_set()) and time.monotonic() < limit:
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                p.wait(timeout=0.05)
+                ended = True
+        # The program's end is the end of the run. Something it left behind may hold the pipes open; do not wait for it.
+        grace = time.monotonic() + PIPE_GRACE
+        while ended and any(r.is_alive() for r in readers) and time.monotonic() < grace:
+            time.sleep(0.005)
+    finally:
+        if not ended or any(r.is_alive() for r in readers):
+            if os.name == "posix":
+                with contextlib.suppress(OSError):
+                    os.killpg(p.pid, signal.SIGKILL)   # the program and anything it started
+            p.kill()
+            p.wait()
+    for reader, stream in zip(readers, (p.stdout, p.stderr)):
+        reader.join(PIPE_GRACE)
+        if not reader.is_alive():
+            stream.close()
+    if flooded.is_set():
+        return f"printed more than {MAX_BYTES:,} bytes; have it write its log to a file", None, "", ""
+    if not ended:
         return f"timeout after {timeout:g}s", None, "", ""
+    out, err = (bytes(b).decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n") for b in kept)
     return "ran", p.returncode, out, err
 
 
@@ -375,24 +529,23 @@ class ControlError(Exception):
     pass
 
 
-def restore_leftover(root: Path, control) -> None:
-    """If an earlier run was killed while a control was applied, put the original file back before anything else."""
-    if isinstance(control, dict) and is_line(control.get("file")):
-        backup = Path(root, control["file"] + ".done_check_backup")
-        if backup.is_file():
-            os.replace(backup, Path(root, control["file"]))
+def backup_of(root: Path, control: dict) -> Path:
+    return Path(root, control["file"] + ".done_check_backup")
 
 
 @contextlib.contextmanager
 def broken(root: Path, control: dict):
     """Break the control file for the length of one run, then put back the original, byte for byte."""
-    path = Path(root, control["file"])
-    backup = Path(root, control["file"] + ".done_check_backup")
+    path, backup = Path(root, control["file"]), backup_of(root, control)
     inside = os.path.realpath(path).startswith(os.path.realpath(root) + os.sep)
     if not path.is_file() or path.is_symlink() or not inside:
         raise ControlError(f"{control['file']} is not a regular file inside the claims folder")
+    if os.path.lexists(backup):
+        raise ControlError(f"{backup.name} is in the way")
     text = ""
     if "find" in control:
+        if path.stat().st_size > 20 * MAX_BYTES:
+            raise ControlError(f"{control['file']} is too large to edit; leave out find and replace to empty it")
         try:
             with open(path, encoding="utf-8", newline="") as f:
                 text = f.read()
@@ -429,7 +582,8 @@ def command_environment(pass_env=()) -> tuple[dict, dict]:
     """The environment commands get, and the secret values to scrub from all printed and stored output (P12)."""
     secret = {k: v for k, v in os.environ.items() if SECRET_NAME.search(k) and not NOT_SECRET.fullmatch(k)}
     env = {k: v for k, v in os.environ.items() if k not in secret or k in pass_env}
-    env["PYTHONDONTWRITEBYTECODE"] = "1"   # leave no compiled files behind, least of all while a control is applied
+    for name in ("PYTHONOPTIMIZE", "PYTHONDONTWRITEBYTECODE", "PYTHONPYCACHEPREFIX"):     # ours to set, see run_all
+        env.pop(name, None)
     return env, secret
 
 
@@ -455,18 +609,21 @@ def tree_state(root: Path):
     status = git(root, "status", "--porcelain", "--ignored", "-z") if top else None
     if not top or status is None:
         return "not a git checkout", None, set()
-    entries, loose, changed = status.decode("utf-8", "replace").split("\0"), set(), 0
+    entries, loose, changed, ignored = status.decode("utf-8", "replace").split("\0"), set(), 0, 0
     while entries:
         entry = entries.pop(0)
         if entry[:2] in ("??", "!!"):
             loose.add(entry[3:])
             changed += entry[:2] == "??"
+            ignored += entry[:2] == "!!" and posixpath.basename(entry[3:]) != "claims_report.json"
         elif entry:
             changed += 1
             if entry[0] in "RC":
                 entries.pop(0)             # a rename or copy carries its old name as one more field
     commit = head.decode().strip() if head else "(no commit yet)"
     note = "working files match it" if not changed else f"plus {changed} uncommitted change(s) or untracked file(s)"
+    if ignored:
+        note += f"; {ignored} git-ignored file(s) or folder(s) are also here (--committed grades without them)"
     return f"git commit {commit}, {note}", top.decode("utf-8", "replace").strip(), loose
 
 
@@ -489,13 +646,15 @@ def committed_copy(root: Path):
     """--committed: a clean export of the last commit in a temporary folder, and where `root` is inside it."""
     top = git(root, "rev-parse", "--show-toplevel")
     top = top.decode("utf-8", "replace").strip() if top else None
-    tar = git(top, "archive", "--format=tar", "HEAD") if top else None
-    if tar is None:
-        return None, None
     tmp = tempfile.mkdtemp(prefix="done_check_committed_")
-    with tarfile.open(fileobj=io.BytesIO(tar)) as archive:
-        archive.extractall(tmp, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
-    return tmp, Path(tmp, os.path.relpath(os.path.realpath(root), os.path.realpath(top)))
+    tar = os.path.join(tmp, "export.tar")
+    if not top or git(top, "archive", "--format=tar", "-o", tar, "HEAD") is None:
+        shutil.rmtree(tmp, ignore_errors=True)
+        return None, None
+    with tarfile.open(tar) as archive:
+        archive.extractall(os.path.join(tmp, "tree"), **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+    os.unlink(tar)
+    return tmp, Path(tmp, "tree", os.path.relpath(os.path.realpath(root), os.path.realpath(top)))
 
 
 def since_baseline(old_claims: list, new_claims: list):
@@ -518,32 +677,81 @@ def since_baseline(old_claims: list, new_claims: list):
     return changed, removed
 
 
-def edited_since(old_root, root) -> set:
-    """P9: files of the previous tree that are missing or different in the tree being checked. New files are fine,
-    except new test configuration (a conftest.py can switch every existing test off without editing one)."""
-    edited, skip = set(), (".git", "__pycache__", ".pytest_cache")
-    for folder, dirs, files in os.walk(old_root):
-        dirs[:] = [d for d in dirs if d not in skip]
-        for name in files:
-            rel = os.path.relpath(os.path.join(folder, name), old_root)
-            new = os.path.join(root, rel)
-            if not (os.path.isfile(new) and filecmp.cmp(os.path.join(folder, name), new, shallow=False)):
-                edited.add(rel.replace(os.sep, "/"))
+SKIP_FOLDERS = (".git", "__pycache__", ".pytest_cache")
+
+
+def files_of(root, leave_out=None) -> list[str]:
+    """Every file under root, as relative paths with '/'. A link to a folder is listed like a file, not followed."""
+    found = []
     for folder, dirs, files in os.walk(root):
-        dirs[:] = [d for d in dirs if d not in skip and not os.path.samefile(os.path.join(folder, d), old_root)]
-        for name in files:
-            rel = os.path.relpath(os.path.join(folder, name), root)
-            if name.lower() in CHECK_CONFIG and not os.path.exists(os.path.join(old_root, rel)):
-                edited.add(rel.replace(os.sep, "/") + " (new)")
-    return edited
+        linked = [d for d in dirs if os.path.islink(os.path.join(folder, d))]
+        dirs[:] = [d for d in dirs if d not in SKIP_FOLDERS and d not in linked
+                   and not (leave_out and os.path.samefile(os.path.join(folder, d), leave_out))]
+        found += [os.path.relpath(os.path.join(folder, f), root).replace(os.sep, "/") for f in files + linked]
+    return found
 
 
-def weakened_checks(claim: dict, edited: set) -> list[str]:
-    """Edited or deleted files that are part of this claim's check: tests and test configuration anywhere, and
-    whatever script or folder the command names. An edit there may have loosened the check, so it needs approval."""
-    named = [norm_path(w.split("::")[0]).lower() for w in words_of(claim["cmd"])[1:]]
-    return sorted(f for f in edited if f.endswith(" (new)") or is_check_file(f)
-                  or any(f.lower() == n or f.lower().startswith(n + "/") for n in named))
+def same_file(was: str, now: str) -> bool:
+    if os.path.isfile(was):
+        return os.path.isfile(now) and filecmp.cmp(was, now, shallow=False)
+    return os.path.islink(was) and os.path.islink(now) and os.readlink(was) == os.readlink(now)
+
+
+def edited_since(old_root, root) -> set:
+    """P9: files of the previous tree that are missing or different in the tree being checked, and files that are
+    new in it (marked " (new)")."""
+    old = files_of(old_root)
+    edited = {rel for rel in old if not same_file(os.path.join(old_root, rel), os.path.join(root, rel))}
+    return edited | {rel + " (new)" for rel in set(files_of(root, leave_out=old_root)) - set(old)}
+
+
+def mentioned(path: str, words: set, folders: bool = True) -> bool:
+    """Does text made of these words name this file: its module or file name or, for a data file, its folder?"""
+    *parents, name = path.split("/")
+    stem = name.lstrip(".").split(".")[0]
+    if stem == "__init__" and parents:
+        stem = parents[-1]
+    names = [stem] + (parents[-1:] if folders and DATA_FILE.match(name) else [])
+    return any(part and part <= words for part in (set(re.findall(r"\w+", n)) for n in names))
+
+
+def read_by_check(claim: dict, old_root, old_files: list[str]) -> tuple[set, set]:
+    """P9: which files of the previous tree this claim's check is made of, and every word written in them. It starts
+    from what the command names (all tests, if it names none) and follows names: a helper that holds the assertion
+    or a file of expected values is mentioned by a test, or by something a test mentions. It stops at the work, the
+    file the claim's control names, so what only the work uses is not part of the check."""
+    words = words_of(claim["cmd"])
+    named, seen = command_files(words), set(re.findall(r"\w+", " ".join(words)))
+    work = norm_path(claim["control"]["file"]) if "control" in claim else ""
+    packages = {(folder / "__init__.py").as_posix() for folder in Path(work).parents}     # they import the work: stop
+    config = {f for f in old_files if posixpath.basename(f).lower() in CHECK_CONFIG}
+    start = {f for f in old_files if is_named(f, named) or mentioned(f, seen)} - config
+    if not (any(map(is_check_file, start)) if "expect_tests" in claim else start):
+        start |= set(filter(is_check_file, old_files))
+    part, todo = set(), (start | config) - {work}
+    while todo:
+        part |= todo
+        for f in todo - packages:
+            with contextlib.suppress(OSError), open(os.path.join(old_root, f), "rb") as handle:
+                seen |= set(re.findall(r"\w+", handle.read(MAX_BYTES).decode("utf-8", "replace")))
+        todo = {f for f in old_files if f not in part and f != work and mentioned(f, seen)}
+    return part, seen
+
+
+def weakened_checks(claim: dict, edited: set, old_root, old_files: list[str]) -> list[str]:
+    """P9: the edits since the previous tree that may have loosened this claim's check, and so need approval: to
+    tests and test configuration anywhere, and to anything else the check is made of. An added file counts only if
+    it is test configuration or takes the name of something the check loads (it would be loaded instead)."""
+    part, seen = read_by_check(claim, old_root, old_files)
+    named, found = command_files(words_of(claim["cmd"])), []
+    for f in edited:
+        if f.endswith(" (new)"):
+            hit = posixpath.basename(f[:-6]).lower() in CHECK_CONFIG or mentioned(f[:-6], seen, folders=False)
+        else:
+            hit = is_check_file(f) or bool(is_named(f, named)) or f in part
+        if hit:
+            found.append(f)
+    return sorted(found)
 
 
 def review_problem(claim: dict, why: str, approvers: set) -> str:
@@ -576,7 +784,6 @@ def check_claim(claim: dict, root: Path, env: dict, secret: dict, wrap=(), why_r
         result.update(verdict=verdict, detail=scrub(detail, secret), seconds=round(time.monotonic() - t0, 1))
         return result
 
-    restore_leftover(root, claim.get("control"))
     status, code, out, err = run_program(words, root, env, timeout, wrap)
     if status != "ran":
         return done("UNVERIFIED", status)
@@ -586,21 +793,33 @@ def check_claim(claim: dict, root: Path, env: dict, secret: dict, wrap=(), why_r
         return done(verdict, detail)
 
     # P7. It reproduces. Now it must be seen red: break the work, run again, and the claim has to fail.
+    # Nothing compiled from the broken file may be kept: the next control could be taken for it.
     if "control" not in claim:
         return done("UNVERIFIED", 'reproduces, but has no control: nothing shows this check can fail (add "control")')
     try:
         with broken(root, claim["control"]):
-            status, code, out, err = run_program(words, root, env, timeout, wrap)
+            status, code, out, err = run_program(words, root, {**env, "PYTHONDONTWRITEBYTECODE": "1"}, timeout, wrap)
     except (ControlError, OSError) as exc:
         return done("UNVERIFIED", f"control could not be applied: {exc}")
     result["control_run"] = {"broke": describe(claim["control"]), "status": status, "exit": code}
-    if status == "ran" and grade(claim, code, out, err)[0] == "PASS":
+    red, why = grade(claim, code, out, err) if status == "ran" else ("FAIL", status)
+    if red == "PASS":
         return done("FAIL", f"cannot fail: still passes with {describe(claim['control'])}")
+    if red == "UNVERIFIED":
+        return done(red, f"with {describe(claim['control'])}: {why}")
     if "expect_tests" in claim and not (test_counts(out, err) or {}).get("failed"):
         # Tests that merely stop loading when a file is emptied prove that they import the work, not that they
         # test it. The control has to make at least one test run and fail.
         return done("UNVERIFIED", f"with {describe(claim['control'])} no test failed (the tests errored or did not "
                                   "run); a control must make a test fail, so use an edit that changes a result")
+    # The red run came second. If the claim does not pass again now that the work is whole, then the order, the time
+    # or something an earlier run left behind decides the result, and the red says nothing about the work.
+    status, code, out, err = run_program(words, root, env, timeout, wrap)
+    again, why = grade(claim, code, out, err) if status == "ran" else ("UNVERIFIED", status)
+    result["repeat_run"] = {"status": status, "exit": code}
+    if again != "PASS":
+        return done("UNVERIFIED", f"not repeatable: passed, but not again after the control was undone ({why}), so its "
+                                  "red run does not show that it tests the work")
 
     loose_file = not_committed(claim, root, top, loose)
     if loose_file:                                                                                    # P10
@@ -609,7 +828,8 @@ def check_claim(claim: dict, root: Path, env: dict, secret: dict, wrap=(), why_r
     awaiting = review_problem(claim, why_review, approvers)
     if awaiting:                                                                                      # P8, P9
         return done("UNVERIFIED", "passes, awaiting review: " + awaiting)
-    return done("PASS", "")
+    control = claim["control"]
+    return done("PASS", f"red when {control['file']} is {'edited' if 'find' in control else 'emptied'}")
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -646,32 +866,49 @@ def main(argv: list[str] | None = None) -> int:
     with contextlib.suppress(ValueError, OSError):
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))    # so a control is undone if the run is stopped
 
-    report_dir = Path(args.claims).resolve().parent
-    path, scratch = Path(args.claims).resolve(), None
+    report_dir, scratch = Path(args.claims).parent.resolve(), None
+    path = report_dir / Path(args.claims).name
     if args.committed:
         scratch, root = committed_copy(report_dir)
         if scratch is None:
-            print("--committed needs a git checkout with at least one commit")
+            say("--committed needs a git checkout with at least one commit")
             return 2
         path = root / path.name
+    if not args.list:           # whatever happens next, nobody should find an older or planted report and believe it
+        with contextlib.suppress(OSError):
+            (report_dir / "claims_report.json").unlink()
+    # Compiled files that came with the change may not match its source (a .pyc states its source's size and time, and
+    # both can be forged), so Python is pointed at a cache of this run's own, empty to begin with (P10).
+    cache = tempfile.mkdtemp(prefix="done_check_pycache_")
     try:
-        return run_all(args, path, report_dir)
+        return run_all(args, path, report_dir, cache)
     finally:
-        if scratch:
-            shutil.rmtree(scratch, ignore_errors=True)
+        for folder in filter(None, (scratch, cache)):
+            shutil.rmtree(folder, ignore_errors=True)
 
 
-def run_all(args, path: Path, report_dir: Path) -> int:
+def write_report(path: Path, report: dict) -> None:
+    """The author's tree may hold a link by this name, leading anywhere: replace what is there, never write into it."""
+    with contextlib.suppress(OSError):
+        path.unlink()
+    with contextlib.suppress(OSError):
+        with open(path, "x", encoding="utf-8") as f:             # "x" creates a new file or fails; it follows no link
+            json.dump(report, f, indent=2)
+
+
+def run_all(args, path: Path, report_dir: Path, cache: str) -> int:
     root = path.parent
     try:
+        if path.is_symlink():      # it could lead to another tree, for example the trusted one, and grade that instead
+            raise ValueError("it is a symbolic link; the claims file must be a regular file")
         spec = load_json(path)
         errors = validate(spec, path.name)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, RecursionError) as exc:
         errors = [f"cannot read {path.name}: {exc}"]
     if errors:
-        print("CLAIMS FILE INVALID - refusing to grade:")
+        say("CLAIMS FILE INVALID - refusing to grade:")
         for e in errors:
-            print("  -", e)
+            say(f"  - {e}")
         return 1
     all_claims = spec["claims"]
 
@@ -686,16 +923,19 @@ def run_all(args, path: Path, report_dir: Path) -> int:
             old = [c for c in old if isinstance(c, dict) and is_line(c.get("id"))]
             changed, removed = since_baseline(old, all_claims)
         except (OSError, ValueError, TypeError, KeyError) as exc:
-            print(f"BASELINE UNREADABLE - cannot tell what changed: {args.baseline}: {exc!r}")
+            say(f"BASELINE UNREADABLE - cannot tell what changed: {args.baseline}: {exc!r}")
             return 2
         edited = edited_since(old_tree, root) if old_tree else set()
+        edited -= {n + new for n in (path.name, "claims_report.json") for new in ("", " (new)")}   # compared above
+        old_files = files_of(old_tree) if edited else []
         for c in all_claims:
-            files = weakened_checks(c, edited)
+            files = weakened_checks(c, edited, old_tree, old_files) if edited else []
             if files and c["id"] in {o["id"] for o in old}:
                 changed[c["id"]] = "; ".join(filter(None, [changed.get(c["id"]), "its check files were edited since "
                                              f"the baseline ({', '.join(files[:4])}{', ...' if files[4:] else ''})"]))
     approvers = {norm_name(n) for names in args.approved_by for n in names.split(",")} - {""}
     env, secret = command_environment(args.pass_env)
+    env["PYTHONPYCACHEPREFIX"] = cache
     state, top, loose = ("a clean export of the last commit (--committed)", None, set()) if args.committed \
         else tree_state(root)
     me = Path(__file__).resolve()
@@ -711,11 +951,24 @@ def run_all(args, path: Path, report_dir: Path) -> int:
                     "a reviewer should run their own copy (THREAT_MODEL.md N4)")
 
     if args.list:
-        print("\n".join(head + ["withheld " + ", ".join(withheld)] * bool(withheld)))
+        for line in head + ["withheld " + ", ".join(withheld)] * bool(withheld):
+            say(line)
         for c in all_claims:
-            print(f"{c['id']:<10}{c['claim'][:90]}\n{'':<10}runs:   {shlex.join(words_of(c['cmd']))}")
-            print(f"{'':<10}breaks: {describe(c['control']) if 'control' in c else '(no control)'}")
-        print(f"LISTED {len(all_claims)} claims; nothing was run")
+            say(f"{c['id']:<10}{c['claim'][:90]}")
+            say(f"{'':<10}runs:   {shlex.join(words_of(c['cmd']))}")
+            say(f"{'':<10}breaks: {describe(c['control']) if 'control' in c else '(no control)'}")
+        say(f"LISTED {len(all_claims)} claims; nothing was run")
+        return 2
+
+    # A backup from a run that was killed is not put back by itself: the author can commit a file of that name, and the
+    # checker would then grade the backup instead of the work, and overwrite the work with it (P7).
+    left = sorted({c["control"]["file"] for c in all_claims
+                   if "control" in c and os.path.lexists(backup_of(root, c["control"]))})
+    if left:
+        say("NOT GRADED - nothing was run:")
+        for name in left:
+            say(f"  - {name}.done_check_backup exists. If an earlier run was killed, it is the original and {name} is "
+                "broken on purpose: move it back. If it came with the change, find out why. Then run again")
         return 2
 
     skipped = [c["id"] for c in all_claims if args.fast and c.get("tier", "fast") == "slow"]
@@ -738,18 +991,18 @@ def run_all(args, path: Path, report_dir: Path) -> int:
               "baseline": args.baseline, "approved_by": sorted(approvers),
               "removed_with_approval": [o["id"] for o in removed if approvers - {norm_name(o.get("author"))}],
               "total": total, "counts": counts, "skipped_ids": skipped, "results": results}
-    with contextlib.suppress(OSError):
-        (report_dir / "claims_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    write_report(report_dir / "claims_report.json", report)
 
     if args.json:
         print(json.dumps(report, indent=2))
     else:
-        print("\n".join(head))
+        for line in head:
+            say(line)
         for r in results:
-            print(f"{r['id']:<10}{r['verdict']:<12}{r['claim'][:60]:<62}{r['detail']}")
+            say(f"{r['id']:<10}{r['verdict']:<12}{r['claim'][:60]:<62}{r['detail']}")
         for gone in report["removed_with_approval"]:
-            print(f"{gone:<10}removed since the baseline, approved by {', '.join(sorted(approvers))}")
-        print(f"PASS {counts['PASS']}   FAIL {counts['FAIL']}   UNVERIFIED {counts['UNVERIFIED']}   "
+            say(f"{gone:<10}removed since the baseline, approved by {', '.join(sorted(approvers))}")
+        say(f"PASS {counts['PASS']}   FAIL {counts['FAIL']}   UNVERIFIED {counts['UNVERIFIED']}   "
               f"SKIPPED {len(skipped)}   TOTAL {total}")
     if counts["FAIL"]:
         return 1

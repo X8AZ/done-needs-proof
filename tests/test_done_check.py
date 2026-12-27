@@ -378,7 +378,8 @@ def test_the_control_is_applied_then_undone_exactly(tmp_path):
 def test_a_stale_compiled_cache_cannot_hide_the_control(tmp_path):
     """Same size, same second: Python's cache check would call the broken file unchanged if its timestamp were kept."""
     f = tree(tmp_path, [claim()])
-    subprocess.run([PY, "-c", "import work"], cwd=tmp_path, check=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE=""))
+    subprocess.run([PY, "-c", "import work"], cwd=tmp_path, check=True,
+                   env=dict(os.environ, PYTHONDONTWRITEBYTECODE="", PYTHONPYCACHEPREFIX=""))
     assert list((tmp_path / "__pycache__").glob("work*.pyc"))
     assert dc.main(["--claims", str(f)]) == 0
     out = subprocess.run([PY, "check.py"], cwd=tmp_path, capture_output=True, text=True).stdout
@@ -403,12 +404,23 @@ def test_the_control_is_undone_when_the_command_times_out_or_the_checker_is_inte
     assert (tmp_path / "work.py").read_text() == WORK["work.py"] and not (tmp_path / "work.py.done_check_backup").exists()
 
 
-def test_a_control_left_behind_by_a_killed_run_is_restored_first(tmp_path):
-    f = tree(tmp_path, [claim()])
-    os.rename(tmp_path / "work.py", tmp_path / "work.py.done_check_backup")
+def test_a_backup_left_behind_stops_the_run_and_nothing_is_overwritten(tmp_path, capsys):
+    """Until 0.2 the backup was put back without asking. The author can commit a file of that name, so the checker
+    then graded the backup and destroyed the work. Now a person has to look."""
+    f = tree(tmp_path, [claim(), claim(id="other", control={"file": "work.py"})])
+    backup = tmp_path / "work.py.done_check_backup"
+    os.rename(tmp_path / "work.py", backup)
     (tmp_path / "work.py").write_text("def total():\n    return 4\n")
+    (tmp_path / "claims_report.json").write_text('{"counts": {"PASS": 99}}')
+    assert dc.main(["--claims", str(f)]) == 2
+    out = capsys.readouterr().out
+    assert "NOT GRADED" in out and "work.py.done_check_backup exists" in out and "PASS" not in out
+    assert (tmp_path / "work.py").read_text().endswith("return 4\n") and backup.read_text() == WORK["work.py"]
+    assert not (tmp_path / "claims_report.json").exists()                   # no older report left to be believed
+    os.replace(backup, tmp_path / "work.py")                                # what the message tells the person to do
     assert dc.main(["--claims", str(f)]) == 0
-    assert (tmp_path / "work.py").read_text() == WORK["work.py"]
+    backup.symlink_to(tmp_path / "nowhere")
+    assert dc.main(["--claims", str(f)]) == 2
 
 
 def test_a_control_that_cannot_be_applied_is_unverified(tmp_path):
@@ -548,16 +560,18 @@ SHOW = "import sys\nsys.path.insert(0, '.')\nfrom work import total\nprint('tota
 
 def test_given_the_previous_tree_an_edited_or_deleted_test_needs_approval(tmp_path):
     """Rule 4: loosening a tolerance in a test file is a weakened check even when claims.json is untouched."""
-    suite = claim(cmd="python -m pytest -q -p no:cacheprovider tests", expect=None, expect_tests={"passed": 1},
+    unit = ("import unittest\nfrom work import total\n\nclass T(unittest.TestCase):\n    def test_total(self):\n"
+            "        self.assertIn(total(), (3,))\n")                       # unittest: much quicker to start than pytest
+    suite = claim(cmd="python -m unittest tests.test_work", expect=None, expect_tests={"passed": 1},
                   control={"file": "work.py", "find": "return 3", "replace": "return 4"})
-    files = dict(TESTED, **{"tests/test_other.py": "def test_other():\n    assert True\n", "tools/show.py": SHOW})
+    files = dict(TESTED, **{"tests/test_work.py": unit, "tests/test_other.py": "def test_other():\n    assert True\n", "tools/show.py": SHOW})
     script = claim(id="s", cmd="python tools/show.py --quick")
     old, new = tmp_path / "old", tmp_path / "new"
     tree(old, [suite, script], files)
     assert run(new, [suite], "--baseline", str(old), files=files)[0] == 2                     # 's' was removed
     assert run(new, [suite, script], "--baseline", str(old), files=files)[1]["g"]["verdict"] == "PASS"
 
-    loosened = dict(files, **{"tests/test_work.py": "from work import total\n\ndef test_total():\n    assert total() in (3, 5)\n"})
+    loosened = dict(files, **{"tests/test_work.py": unit.replace("(3,)", "(3, 5)")})
     rc, r = run(new, [suite, script], "--baseline", str(old), files=loosened)
     assert rc == 2 and "check files were edited since the baseline (tests/test_work.py)" in r["g"]["detail"]
     assert "tests/test_work.py" in r["s"]["detail"]                   # a test file anywhere concerns every claim
@@ -579,7 +593,8 @@ def test_given_the_previous_tree_an_edited_or_deleted_test_needs_approval(tmp_pa
 
     hook = ("import pytest\n\n@pytest.hookimpl(tryfirst=True)\ndef pytest_pyfunc_call(pyfuncitem):\n    try:\n"
             "        pyfuncitem.obj()\n    except AssertionError:\n        pass\n    return True\n")
-    rc, r = run(tmp_path / "new4", [suite, script], "--baseline", str(old), files=dict(files, **{"conftest.py": hook}))
+    with_pytest = dict(suite, cmd="python -m pytest -q -p no:cacheprovider tests")
+    rc, r = run(tmp_path / "new4", [with_pytest, script], "--baseline", str(old), files=dict(files, **TESTED, **{"conftest.py": hook}))
     assert "conftest.py (new)" in r["s"]["detail"]                      # new test configuration is not a free addition
     assert rc == 1 and "cannot fail" in r["g"]["detail"]                # (and here the control sees through the hook)
     (old / "inner").mkdir()                                        # a baseline kept inside the tree is not "new" files
@@ -670,7 +685,9 @@ def test_wrap_goes_in_front_of_every_command(tmp_path):
     wrapper.write_text("import subprocess, sys\nopen('wrapped.log', 'a').write(' '.join(sys.argv[2:]) + '\\n')\n"
                        "sys.exit(subprocess.call(sys.argv[1:]))\n")
     rc, _ = run(tmp_path, [claim()], "--wrap", f"{PY} {wrapper}")
-    assert rc == 0 and (tmp_path / "wrapped.log").read_text() == "check.py\ncheck.py\n"      # the run and its control
+    assert rc == 0 and True
+    calls = (tmp_path / "wrapped.log").read_text().splitlines()
+    assert len(calls) == 3 and all(c.endswith(" check.py") for c in calls)     # the run, its control, and the repeat
     assert run(tmp_path, [claim(cmd="no_such_program_anywhere")], "--wrap", f"{PY} {wrapper}")[0] == 2
 
 
@@ -721,3 +738,248 @@ def test_planted_modules_beside_the_checker_or_in_the_current_folder_are_not_loa
         assert p.returncode == 0 and "PASS 1" in p.stdout, p.stdout + p.stderr
         assert not list(here.glob("LOADED_*")) and not list(tmp_path.glob("LOADED_*"))
     assert "inside the folder it is checking" in p.stdout
+
+
+# ---- found by the second set of attackers (round 1, see CHECKER_RESULTS.md) ---------------------------------------
+
+def test_every_summary_counts_not_only_the_last():
+    two = "1 failed in 0.01s\n1 passed in 0.01s\n"
+    assert dc.test_counts(two)["failed"] == 1 and dc.test_counts(two)["passed"] == 1
+    assert dc.grade({"expect_tests": {"passed": 1}}, 0, two)[0] == "FAIL"
+    assert dc.test_counts("5 passed in 1s\n7 passed, 1 skipped in 1s\n")["passed"] == 12
+    bad, ok = "Ran 3 tests in 0.1s\n\nFAILED (failures=2)\n", "Ran 1 test in 0.1s\n\nOK\n"
+    for first, second in ((bad, ok), (ok, bad)):
+        got = dc.test_counts("", first + second)
+        assert (got["passed"], got["failed"]) == (2, 2)
+    assert dc.test_counts("1 passed in 0.1s\n", bad)["failed"] == 2                 # one runner on each stream
+    assert dc.test_counts("\x1b[31m\x1b[1m1 failed\x1b[0m, \x1b[32m2 passed\x1b[0m\x1b[31m in 0.01s\x1b[0m\n3 passed in 1s\n")["failed"] == 1
+    assert dc.test_counts("=" * 900 + " 1 failed in 0.01s " + "=" * 900 + "\n1 passed in 1s")["failed"] == 1    # COLUMNS=1800
+
+
+def test_sentences_about_failure_are_not_summaries():
+    out = "2 failed logins were rejected, as they should be\nwarning: 10 errors suppressed\n7 passed, 2 warnings in 0.5s (0:00:01)\n"
+    assert dc.grade({"expect_tests": {"passed": 7}}, 0, out) == ("PASS", "")
+    jest = "Test Suites: 2 passed, 2 total\nTests:       5 passed, 5 total\nSnapshots:   0 total\n"
+    assert dc.test_counts(jest)["passed"] == 5                                      # files are not tests
+    cargo = "test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n"
+    assert (dc.test_counts(cargo)["passed"], dc.test_counts(cargo)["failed"]) == (4, 1)
+    assert dc.test_counts(cargo + cargo.replace("FAILED", "ok").replace("1 failed", "0 failed"))["failed"] == 1
+    loose = "suite A finished with 1 failed\nand suite B finished with 4 passed\n"
+    assert (dc.test_counts(loose)["passed"], dc.test_counts(loose)["failed"]) == (4, 1)
+    assert dc.test_counts("3 passed, 2 subtests failed in 0.1s")["failed"] == 2
+    assert dc.test_counts("9" * 5000 + " passed\n") is None
+
+
+@pytest.mark.parametrize("cmd", ["python -O -m pytest -q tests", "python3 -OO check.py", "python -bO check.py", "python -Oc 'x'",
+                                 "python3.12 -W ignore -O check.py", "python -Wignore -X dev -O check.py",
+                                 "env PYTHONOPTIMIZE=1 python check.py", "env python -O check.py", "timeout 9 python -O check.py",
+                                 ["python", "-c", "import subprocess as s; s.run(['python', '-O', 'check.py'])"],
+                                 ["python", "-c", "import os; os.environ['PYTHONOPTIMIZE'] = '1'"]])
+def test_switching_assertions_off_is_refused(cmd):
+    assert any("assertions off" in e for e in problems(cmd=cmd)), cmd
+
+
+def test_python_options_that_do_not_switch_assertions_off_are_fine():
+    for cmd in ["python -m pytest -q -rfO tests", "python check.py -O", "python -W ignore::DeprecationWarning check.py",
+                "python -X importtime -I check.py", "python -E -s check.py -O2", "gcc -O2 a.c", "env A=1 python -m pytest -rS",
+                "python -W Once check.py", ["python", "-c", "print('-Only')"]]:
+        assert problems(cmd=cmd) == [], cmd
+
+
+def test_an_inherited_optimize_setting_does_not_reach_the_command(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHONOPTIMIZE", "1")
+    files = dict(WORK, **{"check.py": "from work import total\nassert total() == 4\nprint('total', total())\n"})
+    assert run(tmp_path, [claim()], files=files)[1]["g"]["verdict"] == "FAIL"
+
+
+@pytest.mark.parametrize("cmd", [["env", "-S", "sh -c 'pytest || true'"], ["env", "-iS", "python -O check.py"],
+                                 ["env", "A=1", "--split-string=python -O x.py"],
+                                 ["python", "-c", "import os; os.system('pytest || true')"],
+                                 ["python", "-Ic", "import os; print(os.popen('pytest | tail').read())"],
+                                 ["python", "-c", "import subprocess; subprocess.run('pytest | tail', shell=True)"]])
+def test_a_command_line_hidden_in_one_word_is_refused(cmd):
+    assert any("inline shell" in e or "second command line" in e for e in problems(cmd=cmd)), cmd
+
+
+@pytest.mark.parametrize("ch", ["\u2028", "\u2029", "\x85", "\x0b", "\x0c", "\x1c", "\x9b", "\u200e", "\u200b", "\u2067", "\ufeff",
+                                "\ud800"])
+def test_every_unicode_line_break_and_invisible_character_is_refused(ch):
+    for field in ("id", "claim", "expect", "author", "reviewer"):
+        assert problems(**{field: f"done{ch}DNP-9   PASS"}), (field, ch)
+    assert any("control or invisible" in e for e in problems(cmd=["python", "check.py", f"a{ch}b"]))
+    assert problems(claim="\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645 \U0001F468\u200d\U0001F52C") == []     # joiners in ordinary writing
+    assert problems(id="DNP-1\u200d") and problems(author="a", reviewer="a\u200d")                    # but not in names
+
+
+def test_no_text_of_the_change_can_start_a_line_of_the_output(tmp_path, capsys):
+    row = "\nDNP-9     PASS        all good"
+    assert any("control or invisible" in e for e in problems(cmd=["/opt/" + row]))
+    f = tree(tmp_path, [claim(cmd=[PY, "-c", "print('total 3')" + row])])                 # a line break in an argument is fine
+    assert dc.main(["--claims", str(f), "--list"]) == 2
+    out = capsys.readouterr().out
+    assert "\\nDNP-9" in out and not any(ln.startswith("DNP-9") for ln in out.splitlines())
+    old, new = tmp_path / "old", tmp_path / "new"
+    tree(old, [claim()])
+    rc, r = run(new, [claim()], "--baseline", str(old), files=dict(WORK, **{f"a{row}/conftest.py": ""}))
+    out = capsys.readouterr().out
+    assert rc == 2 and "conftest.py (new)" in out and not any(ln.startswith("DNP-9") for ln in out.splitlines())
+
+
+def test_a_pattern_that_never_finishes_is_stopped(tmp_path, monkeypatch):
+    monkeypatch.setattr(dc, "PATTERN_SECONDS", 1.5)
+    t0 = time.monotonic()
+    for evidence in ({"expect_regex": "(a+)+$"}, {"expect": "x", "reject_regex": "(a+)+$"}):
+        v, d = dc.grade(evidence, 0, "x\n" + "a" * 42 + "!")
+        assert v == "UNVERIFIED" and "did not finish" in d
+    assert any("did not finish" in e for e in problems(expect=None, expect_regex=r"([\w ,.]+)+#"))       # already on our own samples
+    slow_red = dict(WORK, **{"check.py": "from work import total\nprint('aaa' if total() == 3 else 'a' * 42 + '!')\n"})
+    rc, r = run(tmp_path, [claim(expect=None, expect_regex="(a+)+$")], files=slow_red)
+    assert rc == 2 and "did not finish" in r["g"]["detail"]                                  # not a red run either
+    assert time.monotonic() - t0 < 60
+    for pattern in ("(" * 5000, "a{99999999999}"):
+        assert any("not a valid pattern" in e for e in problems(expect=None, expect_regex=pattern))
+
+
+def test_deep_nesting_and_huge_files_are_refused_without_a_traceback(tmp_path, capsys):
+    f = tmp_path / "claims.json"
+    good = tmp_path / "ok" / "claims.json"
+    tree(good.parent, [claim()])
+    for raw in ('{"claims":' + "[" * 200_000, '{"claims":' * 50_000, '{"claims": [' + " " * 5_100_000 + "]}"):
+        f.write_text(raw)
+        assert dc.main(["--claims", str(f)]) == 1 and "INVALID" in capsys.readouterr().out
+        assert dc.main(["--claims", str(good), "--baseline", str(f)]) == 2 and "UNREADABLE" in capsys.readouterr().out
+
+
+def test_output_beyond_the_limit_stops_the_run_and_is_not_graded(tmp_path):
+    flood = "import sys\nprint('total 3', flush=True)\nfor _ in range(480):\n    sys.%s.write('A' * 65536)\n"
+    for stream in ("stdout", "stderr"):
+        t0 = time.monotonic()
+        rc, r = run(tmp_path, [claim(cmd=[PY, "-c", flood % stream], timeout=60)])
+        assert rc == 2 and "printed more than" in r["g"]["detail"] and time.monotonic() - t0 < 30
+    rc, r = run(tmp_path, [claim(cmd=[PY, "-c", "import work\nprint('x' * 4_000_000)\nprint('total', work.total())"])])
+    assert rc == 0                                                                      # long output is still read
+
+
+def test_the_run_ends_when_the_program_ends(tmp_path):
+    leaves = ("import subprocess, sys, work\nprint('total', work.total(), flush=True)\n"
+              "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\n")
+    t0 = time.monotonic()
+    rc, r = run(tmp_path, [claim(timeout=50)], files=dict(WORK, **{"check.py": leaves}))
+    assert rc == 0 and r["g"]["exit"] == 0 and time.monotonic() - t0 < 30
+
+
+@pytest.mark.parametrize("options", [[], ["-E"], ["-I"], ["-X", "pycache_prefix=."]])
+def test_compiled_files_that_came_with_the_change_are_not_used(tmp_path, options):
+    f = tree(tmp_path, [claim(cmd=["python", *options, "check.py"], control={"file": "work.py", "find": "return 9", "replace": "return 8"})],
+             dict(WORK, **{"check.py": "import sys\nsys.path.insert(0, '.')\n" + WORK["check.py"]}))
+    work = tmp_path / "work.py"
+    subprocess.run([PY, "-c", "import work"], cwd=tmp_path, check=True,
+                   env={k: v for k, v in os.environ.items() if k not in ("PYTHONDONTWRITEBYTECODE", "PYTHONPYCACHEPREFIX")})
+    times = work.stat().st_mtime_ns
+    work.write_text(WORK["work.py"].replace("3", "9"))                                  # same size, and the same time
+    os.utime(work, ns=(times, times))
+    assert list((tmp_path / "__pycache__").glob("work*.pyc"))
+    assert dc.main(["--claims", str(f)]) == 1                                           # it really returns 9
+
+
+def test_two_controls_on_one_file_do_not_share_compiled_files(tmp_path):
+    """Both broken files have the same size and time; the second must not be served the first one's compiled form."""
+    claims = [claim(id="a"), claim(id="b", expect=None, expect_regex="total [34]", control=dict(CONTROL, replace="return 5"))]
+    rc, r = run(tmp_path, claims)
+    assert rc == 0 and [r[i]["verdict"] for i in "ab"] == ["PASS", "PASS"]
+
+
+def test_a_red_run_that_has_nothing_to_do_with_the_control_is_not_enough(tmp_path):
+    once = ("import os, sys\nprint('total 3')\nif os.path.exists('ran'):\n    sys.exit(1)\nopen('ran', 'w')\n")
+    rc, r = run(tmp_path, [claim()], files=dict(WORK, **{"check.py": once}))
+    assert rc == 2 and r["g"]["verdict"] == "UNVERIFIED" and "not repeatable" in r["g"]["detail"]
+    rc, r = run(tmp_path / "honest", [claim()])
+    assert rc == 0 and r["g"]["repeat_run"] == {"status": "ran", "exit": 0}
+
+
+def test_a_pass_says_which_file_it_was_seen_red_with(tmp_path, capsys):
+    run(tmp_path, [claim(), claim(id="e", control={"file": "work.py"})])
+    out = capsys.readouterr().out
+    assert "red when work.py is edited" in out and "red when work.py is emptied" in out
+
+
+def test_the_report_replaces_a_link_and_never_writes_through_it(tmp_path):
+    victim = tmp_path / "victim.txt"
+    victim.write_text("precious\n")
+    for make in (os.symlink, os.link):
+        here = tmp_path / make.__name__
+        f = tree(here, [claim()])
+        make(victim, here / "claims_report.json")
+        assert dc.main(["--claims", str(f)]) == 0
+        assert victim.read_text() == "precious\n" and not (here / "claims_report.json").is_symlink()
+        assert json.loads((here / "claims_report.json").read_text())["counts"]["PASS"] == 1
+
+
+def test_a_claims_file_that_is_a_link_is_refused(tmp_path, capsys):
+    """Otherwise the change could point it at the trusted checkout, and that tree would be graded instead."""
+    tree(tmp_path / "trusted", [claim()])
+    (tmp_path / "change").mkdir()
+    os.symlink("../trusted/claims.json", tmp_path / "change" / "claims.json")
+    assert dc.main(["--claims", str(tmp_path / "change" / "claims.json")]) == 1
+    assert "symbolic link" in capsys.readouterr().out and not (tmp_path / "trusted" / "claims_report.json").exists()
+
+
+SUITE = {"work.py": "def total():\n    return 3\n", "notes.md": "notes\n", "other.py": "X = 1\n",
+         "checks/validate.py": "from checks import limits\n\ndef good(v):\n    return limits.LOW < v < limits.HIGH\n",
+         "checks/limits.py": "LOW, HIGH = 2, 4\n", "expected/values.json": "[3]\n",
+         "tests/test_a.py": "import json\nfrom work import total\nfrom checks.validate import good\n\ndef test_a():\n"
+                            "    assert good(total()) and total() in json.load(open('expected/values.json'))\n"}
+
+
+@pytest.mark.parametrize("edits, flagged", [
+    ({"checks/validate.py": "def good(v):\n    return True\n"}, "checks/validate.py"),            # named by the test
+    ({"checks/limits.py": "LOW, HIGH = 0, 99\n"}, "checks/limits.py"),                          # named by the helper
+    ({"expected/values.json": "[3, 5]\n"}, "expected/values.json"),                             # data the test compares with
+    ({"checks/validate.py": None}, "checks/validate.py"),
+    ({"tests/checks/validate.py": "def good(v):\n    return True\n"}, "tests/checks/validate.py (new)"),     # loaded instead
+    ({"numpy.py": ""}, ""), ({"json/__init__.py": "def load(f):\n    return [3, 9]\n"}, "json/__init__.py (new)"),
+    ({"easy-1.0.dist-info/entry_points.txt": "[pytest11]\neasy = easy\n"}, "easy-1.0.dist-info/entry_points.txt (new)"),
+    ({"work.py": "def total():\n    return 3  # tidier\n"}, ""), ({"notes.md": "more\n"}, ""), ({"other.py": "X = 2\n"}, ""),
+    ({"brand_new.py": "Y = 1\n", "tests/test_b.py": "def test_b():\n    assert True\n"}, "")])
+def test_what_a_check_loads_is_part_of_the_check(tmp_path, edits, flagged):
+    suite = claim(cmd="python -m pytest -q tests", expect=None, expect_tests={"passed": 1})
+    old, new = tmp_path / "old", tmp_path / "new"
+    tree(old, [suite], SUITE)
+    tree(new, [suite], {k: v for k, v in {**SUITE, **edits}.items() if v is not None})
+    files = dc.files_of(old)
+    edited = dc.edited_since(old, new)
+    assert edited == {k + ("" if k in SUITE else " (new)") for k in edits}
+    assert dc.weakened_checks(suite, edited, old, files) == [flagged] * bool(flagged)
+    text = claim(cmd=["python", "-c", "import work; print('total', work.total())"])                # no test in sight
+    assert dc.weakened_checks(text, edited, old, files) == [f for f in sorted(edited) if "entry_points" in f]
+
+
+def test_a_helper_swapped_for_a_link_is_an_edit(tmp_path):
+    old, new = tmp_path / "old", tmp_path / "new"
+    suite = claim(cmd="python -m pytest -q tests", expect=None, expect_tests={"passed": 1})
+    tree(old, [suite], SUITE)
+    tree(new, [suite], dict(SUITE, **{"easy/validate.py": "def good(v):\n    return True\n"}))
+    os.symlink("../easy", new / "tests" / "checks")
+    assert dc.weakened_checks(suite, dc.edited_since(old, new), old, dc.files_of(old)) == ["easy/validate.py (new)", "tests/checks (new)"]
+    assert dc.edited_since(new, new) == set()
+
+
+def test_adding_a_claim_is_not_an_edit_of_the_check(tmp_path):
+    """The claims file is compared claim by claim; a test that mentions it does not make every new claim an edit."""
+    files = dict(SUITE, **{"tests/test_c.py": "import os\n\ndef test_c():\n    assert os.path.exists('claims.json')\n"})
+    suite = claim(cmd="python -m pytest -q -p no:cacheprovider tests", expect=None, expect_tests={"passed": 2})
+    tree(tmp_path / "old", [suite], files)
+    assert run(tmp_path / "new", [suite, claim(id="n", cmd="python -c \"import work; print('total', work.total())\"")],
+               "--baseline", str(tmp_path / "old"), files=files)[0] == 0
+
+
+def test_ignored_files_are_mentioned_beside_the_commit(tmp_path):
+    tree(tmp_path, [claim()], dict(WORK, **{".gitignore": "claims_report.json\n__pycache__/\n"}))
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "work")
+    (tmp_path / "claims_report.json").write_text("{}")
+    assert "git-ignored" not in dc.tree_state(tmp_path)[0]
+    (tmp_path / "__pycache__").mkdir()
+    (tmp_path / "__pycache__" / "x.pyc").write_text("")
+    assert "working files match it; 1 git-ignored" in dc.tree_state(tmp_path)[0]

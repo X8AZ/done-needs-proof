@@ -52,10 +52,11 @@ so a wider count gives a different number for a reason you can see rather than a
 python done_check.py --fast
 ```
 
-Expected: seven lines ending in `PASS`, then `PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9` and exit code 2,
-because `--fast` skips the two slow claims and a skipped claim is not a pass. Without `--fast` all nine run (about
-fifteen minutes: the slow two are the attack suites) and the exit code is 0. Break something, for example change a
-number in the README's headline, and the claim about it fails with the reason. Three of those claims re-count the
+Expected: seven lines that say `PASS` and which file turned the claim red, then
+`PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9` and exit code 2, because `--fast` skips the two slow claims and
+a skipped claim is not a pass. Without `--fast` all nine run and the exit code is 0; the slow two are the attack
+suites, and each claim runs three times, so allow an hour. Break something, for example change a number in the
+README's headline, and the claim about it fails with the reason. Three of those claims re-count the
 headline numbers above, so the figure this project argues from is itself re-checked on every run.
 
 A claim looks like this:
@@ -73,7 +74,8 @@ It passes only if all of this holds:
 1. The command, run as one program with no shell, exits 0 and its summary says at least 4 tests passed and none
    failed, were skipped or were deselected.
 2. **It has been seen red.** The checker applies the control (here: removes `* weights` from `regrid.py`), runs the
-   command again, requires a test to fail, and puts the file back. A check that cannot fail does not pass.
+   command again, requires a test to fail, puts the file back, and requires the claim to pass once more. A check that
+   cannot fail does not pass.
 3. The reviewer is confirmed by whoever runs the checker (`--approved-by agent-codex`), not by the claims file.
 
 Other evidence keys: `expect` (one whole line of standard output), `expect_all` (several), `expect_regex` (a pattern
@@ -89,8 +91,10 @@ python /your/own/done_check.py --claims their_checkout/claims.json \
        --baseline previous_checkout --approved-by your-name                         # run it
 ```
 
-`--baseline` makes the checker list every claim that was removed or changed, and every test file that was edited,
-since the previous version; those need your `--approved-by`. Exit code 0 means every claim passed; 1 means a claim
+`--baseline` makes the checker list every claim that was removed or changed, and every test, or helper or data file a
+test uses, that was edited since the previous version; those need your `--approved-by`. A PASS says which file turned
+the check red ("red when regrid.py is edited"): look whether that file is what the sentence is about, because the
+checker cannot. Exit code 0 means every claim passed; 1 means a claim
 failed; 2 means something could not be checked. The commands are the author's code and run with your rights: see
 `THREAT_MODEL.md` (N2) before running a stranger's claims, and for everything else a PASS does not tell you. The
 short version: the checker shows that a check reproduces, can fail, and was not quietly weakened. It cannot show
@@ -98,10 +102,11 @@ that the check is a good test of the sentence. That part is still review.
 
 ## Status
 
-Version 0.2. The checker was rebuilt after a red-team run found 39 ways to get a wrong verdict out of 0.1; all 39
-are now regression tests, and the seven cheats known to still work are listed with the reason in
-`tests/attacks/test_open.py` (see `CHECKER_RESULTS.md`). Not yet done: a real GitHub Actions run of the workflow, a
-run on Windows or macOS, and a second set of attacks written by people who have not seen this code. Planned: an audit of public agent instruction files for what
+Version 0.2.1. The checker was rebuilt after a red-team run found 39 ways to get a wrong verdict out of 0.1. Fresh
+attackers then reported 16 attacks on the rebuilt version, all of which worked; 15 are closed and one is a limit of
+what a checker can know. All of these are regression tests, and the nine cheats known to still work are listed with
+the reason in `tests/attacks/test_open.py` (see `CHECKER_RESULTS.md`). Not yet done: a real GitHub Actions run of the
+workflow, and a run on Windows or macOS. Planned: an audit of public agent instruction files for what
 they say about testing, a measured trial on three public research codebases (agents work real open issues with the skill off and on, graded by each repository's own held-out test suite), and published before/after results.
 
 ## Licence
