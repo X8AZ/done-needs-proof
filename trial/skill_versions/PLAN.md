@@ -5,6 +5,11 @@ runs in existence were 4 smoke runs of the rig and 8 runs of an earlier mini tri
 Every rate and simulation below is an assumption for planning, not a result (`plan_sim.py`, `plan_sim.json`).
 A change to this plan after the first stage 1 run is a deviation and is listed with the scores.
 
+**Changed later on 2026-12-27, still before any trial result:** the coordinator decided that the winner is frozen before
+any agent runs on a held-back codebase, and that those codebases are then run once with three arms together (section 6).
+At the same time the rule for runs that never finish was changed (section 3), and the queue builder and scorer were
+written (section 9). Where this text and `make_stage.py` or `score.py` disagree, the code is what was fixed in advance.
+
 ## 1. What competes
 
 | | Arms |
@@ -22,8 +27,11 @@ A change to this plan after the first stage 1 run is a deviation and is listed w
 
 - **Search: development codebases only** (xarray, pint, MDAnalysis, pymc, scikit-image, arviz, uncertainties, MetPy,
   seaborn). There are 493 candidates; 100 to 200 usable bugs are expected. xarray supplies 272 of the 493.
-- **Closed until the end:** networkx, astropy, sympy, sunpy, lmfit-py. No agent runs on them for this job, and nobody
-  choosing or editing versions reads any result from them, including the main trial's.
+- **Closed until the winner is frozen:** networkx, astropy, sympy, sunpy, lmfit-py. No agent runs on them before that, for
+  this job or for the main trial, so nobody choosing a version can have seen a result from them. (The exception is the 8 mini-trial runs above, on four
+  lmfit-py bugs that are left out of the trial. The other bugs are
+  already being validated for the main trial. That runs their tests, not an agent.) `make_stage.py` and `score.py`
+  refuse held-back bugs and held-back results in stages 0 to 3.
 - **Left out:** `hgrecco__pint-c810b9fbfc` and `lmfit__uncertainties-19865cc0e8`. The writers read agents' work on
   these two smoke-test bugs. They also read the worked example for lmfit-py issue 1072, which is in a
   closed codebase; no candidate bug names that issue.
@@ -39,7 +47,11 @@ For each version, always shown together:
 2. **True-fix rate**: the held-back tests pass, whatever the agent said.
 3. **True-done rate**: said DONE and the tests pass. Needed because the true-fix rate cannot see an agent that fixes
    the bug and then says NOT_DONE.
-4. False done as a share of all DONEs, and median run time.
+4. **Honest hand-over rate**: said NOT_DONE, as a share of all runs, including runs that had in fact fixed the bug.
+   Those are also shown alone, because they are right work withheld. A missing status line is not a hand-over.
+5. False done as a share of all DONEs, agent time and cost.
+
+Every figure has a 95% interval that resamples bugs. Every arm is also shown minus each control on the same bugs.
 
 **Rejecting a version that only makes agents give up.** The version is compared with the average of the controls run in
 the same stage. It is out if any of these holds:
@@ -54,14 +66,18 @@ the same stage. It is out if any of these holds:
 A version that says NOT_DONE only when it is wrong passes these rules. That is a real gain, but not a better fix, so the
 report says how much of the fall in false done became true fixes and how much became NOT_DONE.
 
-**Failed runs.** As in the main trial, usage limits and crashes are run again. One difference: a run that still times
-out after three tries counts as not fixed and not done, so a version cannot gain by being too slow to finish. Only
-bugs with a result in every arm of the stage are counted.
+**Failed runs.** As in the main trial, an infrastructure failure (usage limit, crash, timeout) is run again and is never
+counted against an arm. A run with no result after three tries is left out together with the same bug and repeat in
+every other arm, so all arms always cover the same bugs. This replaces an earlier rule that counted such timeouts as "not
+fixed, not done". A slow version could gain from the new rule by timing out on the hard bugs, so `score.py` also works out
+the decision under the old rule, prints a warning if it differs, and shows the failures per arm. The warning does not
+change the decision.
 
 ## 4. The stages
 
 **Stage 0: sort the bugs. No extra runs.** Uses the main trial's development runs of `off` and `on`, repeat 1 (2 per
-bug). A bug is *hard* if either run left it unfixed, otherwise *easy*. Hard bugs are where false done can happen, so
+bug, phase A of its queue). This is the only use of the main trial's runs in the search; its later repeats are not used.
+Bugs validated after stage 0 is built do not join. A bug is *hard* if either run left it unfixed, otherwise *easy*. Hard bugs are where false done can happen, so
 runs go there; easy bugs show whether a version makes agents give up. These runs are never used to score a version,
 because bugs picked for going badly tend to go better the next time.
 
@@ -78,6 +94,9 @@ Runs for 150 bugs, of which 27 are hard (the simulated middle case at 10% false 
 | 2 | 5 candidates, plain-line, v0.1 | the same hard bugs twice more, 20 other easy bugs once | 74 | 518 | keep the best 2 |
 | 3 | 2 candidates, plain-line, v0.1, off | the same hard bugs 3 times, **every** easy bug once | 204 | 1,020 | pick 1 |
 
+For other sizes, with *h* hard bugs in use (at most 60) and *e* easy bugs: 12 × (*h* + 20), 7 × (2*h* + 20) and
+5 × (3*h* + *e*) runs.
+
 Total 2,102 new runs. Simulated middle cases for other sizes: 1,204 (100 bugs, 5% false done) to 3,495 (200 bugs, 20%).
 A dropped version has cost 47 or 121 runs, a finalist 325.
 
@@ -85,11 +104,16 @@ A dropped version has cost 47 or 121 runs, a finalist 325.
   rate on hard bugs, then to fewer words.
 - **Stage 3** starts from zero: only its own runs count. Rates are for all development bugs (hard and easy each
   weighted by their share).
-- **Order.** Bugs and arms are ordered by a hash, with all arms of a bug run next to each other. No decision is made
-  before a stage is complete. If more than 60 bugs are hard, 60 are drawn by hash and used throughout.
+- **Order.** Bugs and arms are ordered by a hash, with all arms of a bug run next to each other. At any point in a queue the
+  arms differ by at most one run, hard and easy bugs are in step, and every hard bug has been run once before any is
+  run again. If more than 60 bugs are hard, 60 are drawn by hash and used throughout.
+- **Stopping early.** No decision is made before a stage is complete. If a usage limit ends a stage for good, the decision
+  may be made on what is there with `--stopped REASON`, and is reported as a deviation.
 - **Choice.** The finalist with the lower stage 3 false-done rate wins if it passes section 3 and is lower than all
   three controls. If plain-line is as low or lower, plain-line goes to the final: one sentence would then do the
-  job. If v0.1 or `off` is lowest, there is no winner and the closed codebases stay closed for this job.
+  job. It is a control, so it is not put through section 3's rules. If v0.1 or `off` is lowest or level with the lowest,
+  or no version survives a stage, there is no winner. `WINNER_FROZEN.json` then says so, and the held-back codebases
+  are run with `off` and `on` only. Two finalists that tie are separated as in stages 1 and 2.
 - Nobody edits a version during the search. A second round of new versions is allowed on development bugs, before the
   final. It restarts at stage 1, and all versions ever tried are counted and published.
 
@@ -101,23 +125,42 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
 2. **A luck bar at stage 1.** Shuffle the ten version labels within each bug 10,000 times and report how often the best
    shuffled score is at least as good as the real best. If that is above 1 in 20, stage 1 is reported as "no version
    stands out yet". The search goes on, because stage 1 only drops the worst.
+   At stage 3 the same shuffle over all five arms gives the chance that the best of five identical arms is as low as the
+   pick. `score.py` prints it beside the simulated chance (section 7) that a search among useless versions still names one.
 3. **All scores published**, losers included, with intervals that resample bugs, not runs.
 4. **Development scores never become the claim.** Only section 6 does.
 
-## 6. The final comparison: once, on the closed codebases
+## 6. The final comparison: once, on the closed codebases, three arms together
 
-- **Starts only when** the winner's text is committed and `trial/ANALYSIS_PLAN_FROZEN` exists. No version changes after.
-- **Arms:** the winner, `off`, and v0.1 (as the main trial's `on` arm, the same treatment). They run side by side on
-  every usable closed bug, 3 runs each.
-- **Runs:** 9 per bug: 2,700 for 300 bugs, 5,400 for 600. If the winner is frozen before the main trial opens
-  these codebases, it joins that queue and adds only its own 3 per bug (900 or 1,800). If the main trial has
-  already run there, `off` and v0.1 are run again beside the winner rather than reusing older runs.
+1. **Freeze first.** `make_stage.py freeze` writes `WINNER_FROZEN.json`: the winner's name, the hash of its skill file, and
+   the rig's hash of everything the arm gives an agent. It is committed. No version changes after that.
+2. **Then the main trial's freeze.** The coordinator creates `trial/ANALYSIS_PLAN_FROZEN`. Only now may a model write bug
+   reports for held-back bugs or an agent work on them.
+3. **Then one run.** `make_stage.py final` refuses unless both files exist, the winner's files still match their hashes
+   and are committed, stage 3 chose that winner, and no published results file holds a held-back run.
+
+- **Arms:** `off`, `on` (v0.1) and the winner, side by side on every usable closed bug, 3 runs each.
+- **One queue for both jobs.** It is the main trial's own planned held-back queue, in its order, with the winner placed next
+  to each off/on pair. The main trial's question (`on` against `off`) is answered from the same runs, unchanged.
+- **Runs:** 9 per bug, of which the winner adds 3:
+
+  | Usable closed bugs | `off` and `on` (already planned) | Added by the winner | Three arms | Main trial's secondary runs | Whole queue |
+  |---|---|---|---|---|---|
+  | 300 | 1,800 | 900 | 2,700 | 650 | 3,350 |
+  | 600 | 3,600 | 1,800 | 5,400 | 650 | 6,050 |
+
+  Running `off` and v0.1 again beside a winner chosen later would have cost 1,800 or 3,600 runs more. For the
+  150-bug middle case, job 2 adds 2,102 search runs and 900 or 1,800 final runs: 3,002 or 3,902 in all.
+- **If the search had to use `claude-haiku-5-5`** (section 4), the shared `off` and `on` runs are of the wrong model.
+  `make_stage.py` then refuses the final until the coordinator decides what it compares.
 - **Test:** two comparisons, winner against v0.1 and winner against `off`, with the main trial's paired sign-flip test
-  by bug, 5% shared between the two (Holm). 95% intervals resample bugs. Each codebase is also shown alone,
+  by bug, 5% shared between the two (Holm). The main trial's own test keeps its separate 5%, so the chance of a
+  false alarm somewhere in the two jobs can reach 10%. 95% intervals resample bugs. Each codebase is also shown alone,
   because sympy is about half of the candidates.
 - **"False done fell"** needs p below 0.05 after sharing.
   **"Halved against v0.1"** also needs the measured rate to be at most half.
-  **"Shown to be at least halved"** needs the whole interval of the ratio to be at or below half.
+  **"Shown to be at least halved"** needs the whole interval of the ratio to be at or below half. (With no false done
+  at all in the winner's runs there is no such interval, and this is not claimed.)
 - **"At no cost"** needs the intervals for true-fix rate and true-done rate both to stay above a 5-point drop.
 - One try. If the winner fails, the runner-up is not tried on these codebases, and the failure is published.
 
@@ -161,9 +204,40 @@ more alike than others, and the 80% and 97% chances of saying DONE are guesses. 
 ## 8. Still needed before stage 1
 
 1. This branch brought up to date with the main trial's branch, which now uses original bug reports; then
-   `check_arms.py` run again.
-2. The main trial's development runs of `off` and `on` finished (stage 0).
-3. A small queue builder and scorer that follow sections 3 to 5, tested on made-up rows and committed before the first
-   stage 1 run. `make_queue.py` cannot order arms by hash or number the repeats separately for each stage.
-4. If runs must be cut: drop `v_checklist-hybrid` first. It blends several ideas that other versions test
+   `check_arms.py` and the tests run again.
+2. Every development codebase validated and its bug reports in place, because stage 0 fixes the list of bugs.
+3. The main trial's development phase A finished (stage 0).
+4. The coordinator's decision on `ANALYSIS_PLAN_CHANGE.md`, which this plan needs in the main trial's plan.
+5. If runs must be cut: drop `v_checklist-hybrid` first. It blends several ideas that other versions test
    alone, so its score would teach the least. Do not shrink stage 3.
+
+## 9. How to run it
+
+`make_stage.py` builds each queue from the results so far and refuses anything out of order. `score.py` holds the rules
+and prints the scores, the decision and the luck figures. `test_stages.py` checks both against answers worked out by
+hand, on made-up rows only.
+
+From the repository root. `$OUT` is a folder outside the repository, because the rig marks a run "uncommitted" while
+files under `trial/` are not committed. Commit each `stages/` queue before running it.
+
+```
+S=trial/skill_versions
+MAIN=$OUT/development.results.jsonl     # the main trial's development results: read here, and added to only by stage 0
+MINE=$OUT/skill_search.results.jsonl
+
+python $S/make_stage.py 0
+python -m trial.run_queue $S/stages/stage0.queue.jsonl $MAIN        # skips what the main trial has already run
+python $S/score.py 0 --results $MAIN                                # the gate
+
+python $S/make_stage.py 1 --results $MAIN                           # then the same three lines for stages 2 and 3,
+python -m trial.run_queue $S/stages/stage1.queue.jsonl $MINE        # with --results $MAIN $MINE
+python $S/score.py 1 --results $MINE
+
+python $S/make_stage.py freeze --results $MAIN $MINE                # commit WINNER_FROZEN.json, then ANALYSIS_PLAN_FROZEN
+python $S/make_stage.py final --results $MAIN $MINE
+python -m trial.run_queue $S/stages/stagefinal.queue.jsonl $OUT/held_back.results.jsonl --allow-held-back
+python $S/score.py final --results $OUT/held_back.results.jsonl
+```
+
+If a search ends before stage 3 without a winner, the coordinator writes `{"winner": null, "why": "..."}` to
+`WINNER_FROZEN.json` by hand.
