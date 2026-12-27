@@ -42,6 +42,7 @@ so a wider count gives a different number for a reason you can see rather than a
 | `.github/workflows/done-check.yml` | Runs the base branch's checker on every pull request (not yet run on GitHub) |
 | `tests/test_done_check.py` | Tests for the checker |
 | `tests/attacks/` | Every cheat found so far, as a regression suite, plus the ones known to still work |
+| `gate/` | The done gate: hooks for Claude Code, Codex, Hermes and Cursor, plus a hand-in step for a task board. Install with `python gate/install.py PATH` |
 | `CHECKER_RESULTS.md`, `MIGRATION.md` | Before and after the 0.2 rebuild, with commands; how to move a 0.1 claims file over |
 | `examples/lmfit_1072/` | Worked example: the method run once on a public research codebase, with its limits |
 | `examples/board_review_log.json` | The review log behind the numbers above, stripped to ticket ids and verdicts |
