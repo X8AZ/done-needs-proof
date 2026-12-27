@@ -1,0 +1,15 @@
+done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /home/user/wt/job4-checker/done_check.py
+claims   /home/user/wt/job4-checker/claims.json  sha256 abd485119746c2e2224e3dee6c201bf3d7dd7db6ef3867cde70bec390286009d
+tree     git commit d925c60477fb, working files match it
+env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+note     this copy of the checker is inside the folder it is checking; a reviewer should run their own copy (THREAT_MODEL.md N4)
+DNP-001   PASS        The checker's own unit tests pass                             
+DNP-002   PASS        A claims file with a duplicate id is refused, and nothing in  
+DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+DNP-006   PASS        The published review log is, row for row, the export these n  
+DNP-009   PASS        The CI workflow takes the checker and the previous claims fr  
+DNP-007   PASS        All 39 holes found in v0.1 on 2026-12-26 stay closed or miti  
+DNP-008   PASS        Every planted break of this repository (the 27 from 2026-12-  
+PASS 9   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 9
