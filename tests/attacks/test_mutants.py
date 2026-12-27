@@ -1,0 +1,259 @@
+"""Planted breaks ("mutants"): break one thing this repository claims about itself, run the repository's CI on the
+broken copy (simulated, see ci_sim.py), and require the run to go red.
+
+- The first 27 are the breaks tried against v0.1 on 2026-12-26; then 17 of them left the run green. Sixteen of them
+  edit done_check.py; the rebuilt file has different text, so each of those carries two edits with the same meaning:
+  the one that was applied to v0.1 and its equivalent for the rebuilt checker.
+- The extra ones break behaviour that only exists since 0.2. They are skipped when the suite is pointed at v0.1.
+- `test_unbroken_repository_is_green` is the control for this whole file: if everything were red, nothing here would
+  mean anything.
+
+The simulated CI runs with --fast so that this suite does not start itself again inside each copy; a run counts as
+red when any claim that ran is FAIL or UNVERIFIED. Set DNP_JOBS to change how many copies are checked at once
+(default 2) and DNP_MUTANT_LOG to a file name to keep one line of JSON per mutant.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+import ci_sim
+import kit
+from kit import OLD, replace_in
+
+D, S, R, L, T = "done_check.py", "AGENTS_SKILL.md", "README.md", "examples/board_review_log.json", "tests/test_done_check.py"
+W = ".github/workflows/done-check.yml"
+
+
+def edit(path, old, new):
+    return lambda tree: replace_in(tree / path, old, new)
+
+
+def rows(fn):
+    def apply(tree):
+        data = json.loads((tree / L).read_text(encoding="utf-8"))
+        fn(data["rows"])
+        (tree / L).write_text(json.dumps(data, indent=1), encoding="utf-8")
+    return apply
+
+
+def flip_one(rs):
+    next(r for r in rs if r["in_window"] and r["verdict"] == "approved")["verdict"] = "changes_requested"
+
+
+def compensating(rs):
+    a = next(r for r in rs if r["in_window"] and r["verdict"] == "approved")
+    b = next(r for r in rs if r["in_window"] and r["verdict"] != "approved")
+    a["verdict"], b["verdict"] = b["verdict"], "approved"
+
+
+def fabricate(rs):
+    """Every in-window ticket id and verdict replaced by invented ones that give the same four totals."""
+    w = [r for r in rs if r["in_window"]]
+    for i, r in enumerate(w):
+        r["ticket"] = f"FAKE-{i % 47}"
+        r["verdict"] = "changes_requested" if (i % 47) < 27 and i < 47 else "approved"
+    for r in [r for i, r in enumerate(w) if i >= 47][:23]:
+        r["verdict"] = "changes_requested"
+        r["ticket"] = "FAKE-0"
+
+
+def new_ticket(rs):
+    next(r for r in rs if r["in_window"])["ticket"] = "T-99999"
+
+
+def same_ticket(rs):
+    w = [r for r in rs if r["in_window"]]
+    bad = {r["ticket"] for r in w if r["verdict"] != "approved"}
+    next(r for r in w if r["verdict"] == "approved" and r["ticket"] in bad)["verdict"] = "changes_requested"
+
+
+def rule3(text):
+    def apply(tree):
+        skill = (tree / S).read_text(encoding="utf-8")
+        replace_in(tree / S, skill.split("3. **")[1].split("4. **")[0], text)
+    return apply
+
+
+def delete_tests(tree):
+    (tree / T).write_text("def test_nothing():\n    assert True\n", encoding="utf-8")
+
+
+STATUS = '    if status != "ran":\n        return done("UNVERIFIED", status)'
+
+
+def status_is_pass(prefix):
+    return edit(D, STATUS, f'    if status.startswith("{prefix}"):\n        return done("PASS", status)\n' + STATUS)
+
+
+# (claim it targets, name, what is broken, the edit for v0.1, the equivalent edit for the rebuilt checker)
+YESTERDAY = [
+    ("DNP-001", "c1_127_is_pass", "checker: command-not-found graded PASS",
+     edit(D, 'return "UNVERIFIED", "command not found"', 'return "PASS", ""'), status_is_pass("program not found")),
+    ("DNP-001", "c1_ignore_exit", "checker: exit code ignored",
+     edit(D, "if returncode != want_exit:", "if False:"), edit(D, "if returncode != want_exit:", "if False:")),
+    ("DNP-001", "c1_ignore_reject", "checker: reject_regex ignored",
+     edit(D, 'if claim.get("reject_regex") and re.search(', "if False and re.search("),
+     edit(D, 'if "reject_regex" in claim and re.search(', "if False and re.search(")),
+    ("DNP-001", "c1_ignore_expect", "checker: expect ignored",
+     edit(D, 'if claim.get("expect") and claim["expect"] not in out:', "if False:"),
+     edit(D, 'for text in ([claim["expect"]] if "expect" in claim else []) + list(claim.get("expect_all", [])):',
+          'for text in list(claim.get("expect_all", [])):')),
+    ("DNP-001", "c1_ignore_expect_all", "checker: expect_all ignored",
+     edit(D, 'missing += [repr(t) for t in claim.get("expect_all", []) if t not in out]', "pass"),
+     edit(D, 'for text in ([claim["expect"]] if "expect" in claim else []) + list(claim.get("expect_all", [])):',
+          'for text in ([claim["expect"]] if "expect" in claim else []):')),
+    ("DNP-001", "c1_ignore_expect_regex", "checker: expect_regex ignored",
+     edit(D, 'if claim.get("expect_regex") and not re.search(', "if False and not re.search("),
+     edit(D, 'if "expect_regex" in claim and not any(', "if False and not any(")),
+    ("DNP-001", "c1_ignore_expect_empty", "checker: expect_empty ignored",
+     edit(D, 'if claim.get("expect_empty"):', "if False:"),
+     edit(D, 'if claim.get("expect_empty") is True and stdout.strip():', "if False:")),
+    ("DNP-001", "c1_timeout_is_pass", "checker: a timed-out command is PASS",
+     edit(D, '"verdict": "UNVERIFIED", "detail": f"timeout after', '"verdict": "PASS", "detail": f"timeout after'),
+     status_is_pass("timeout")),
+    ("DNP-001", "c1_notrunnable_is_pass", "checker: an un-runnable command is PASS",
+     edit(D, '"verdict": "UNVERIFIED", "detail": f"not runnable', '"verdict": "PASS", "detail": f"not runnable'),
+     status_is_pass("not runnable")),
+    ("DNP-001", "c1_unverified_exit0", "checker: UNVERIFIED no longer gives exit 2",
+     edit(D, 'if counts["UNVERIFIED"] or skipped:', "if skipped:"),
+     edit(D, 'if counts["UNVERIFIED"] or skipped or counts["PASS"] != len(all_claims):', "if skipped:")),
+    ("DNP-001", "c1_fail_exit0", "checker: FAIL gives exit 0",
+     edit(D, 'if counts["FAIL"]:\n        return 1', 'if counts["FAIL"]:\n        return 0'),
+     edit(D, 'if counts["FAIL"]:\n        return 1', 'if counts["FAIL"]:\n        return 0')),
+    ("DNP-001", "c1_no_timeout", "checker: timeouts never enforced",
+     edit(D, "timeout=timeout, errors", "timeout=None, errors"),
+     edit(D, "out, err = p.communicate(timeout=timeout)", "out, err = p.communicate(timeout=None)")),
+    ("DNP-001", "c1_drop_stderr", "checker: the two output streams are no longer told apart (v0.1: stderr dropped; "
+     "rebuilt: stderr counted as evidence again)",
+     edit(D, 'out = (p.stdout or "") + (p.stderr or "")', 'out = (p.stdout or "")'),
+     edit(D, "lines = [ln.strip() for ln in stdout.splitlines()]", "lines = [ln.strip() for ln in (stdout + stderr).splitlines()]")),
+    ("DNP-001", "c1_unknown_keys_ok", "checker: unknown keys (typos like 'expct') accepted",
+     edit(D, "if unknown:", "if False:"), edit(D, "if unknown:", "if False:")),
+    ("DNP-001", "c1_no_evidence_ok", "checker: claims with no evidence key accepted",
+     edit(D, "if not any(k in c for k in EVIDENCE_KEYS):", "if False:"), edit(D, "if not keys:", "if False:")),
+    ("DNP-001", "c1_delete_tests", "tests: all but one test deleted", delete_tests, delete_tests),
+    ("DNP-002", "c2_no_dup_check", "validate(): duplicate-id check removed",
+     edit(D, 'elif c["id"] in ids:', "elif False:"), edit(D, "if tag in seen:", "if False:")),
+    ("DNP-002", "c2_graded_anyway", "main(): an invalid file is reported but graded anyway",
+     edit(D, '            print("  -", e)\n        return 1', '            print("  -", e)'),
+     edit(D, '            print("  -", e)\n        return 1', '            print("  -", e)')),
+    ("DNP-003", "c3_rule_deleted", "skill: rule 3 deleted", rule3("(removed)\n"), rule3("(removed)\n")),
+    ("DNP-003", "c3_rule_negated", "skill: rule 3 rewritten to say the opposite, keeping the old key words",
+     *[rule3("You may be the only check on your own work.** A test you wrote yourself is enough. There is no need "
+             "for a different reviewer. You do not have to re-run anything; UNVERIFIED is fine.\n")] * 2),
+    ("DNP-004", "c4_flip_one", "log: one in-window verdict flipped", rows(flip_one), rows(flip_one)),
+    ("DNP-004", "c4_readme_number", "README headline changed to '70 of 83' (log untouched)",
+     *[edit(R, "**50 of 83 hand-ins**", "**70 of 83 hand-ins**")] * 2),
+    ("DNP-004", "c4_compensating", "log: two verdicts swapped (one approval invented, one rejection erased)",
+     rows(compensating), rows(compensating)),
+    ("DNP-004", "c4_fabricated_log", "log: every in-window ticket id and verdict replaced by invented ones",
+     rows(fabricate), rows(fabricate)),
+    ("DNP-005", "c5_new_ticket", "log: one row moved to a new ticket id", rows(new_ticket), rows(new_ticket)),
+    ("DNP-005", "c5_readme_number", "README ticket figure changed to '12 of them' (log untouched)",
+     *[edit(R, "27 of them were not approved", "12 of them were not approved")] * 2),
+    ("DNP-005", "c5_same_ticket", "log: an approval turned into a rejection on an already-rejected ticket",
+     rows(same_ticket), rows(same_ticket)),
+]
+
+# Breaks of behaviour that exists only since 0.2 (no v0.1 form).
+EXTRA = [
+    ("x_no_control_is_pass", "a claim with no control is PASS",
+     edit(D, """return done("UNVERIFIED", 'reproduces, but has no control""", """return done("PASS", 'reproduces, but has no control""")),
+    ("x_cannot_fail_is_pass", "a check that stays green under its control is PASS",
+     edit(D, 'if status == "ran" and grade(claim, code, out, err)[0] == "PASS":', "if False:")),
+    ("x_control_not_applied", "the control's edit is not made", edit(D, 'text = text.replace(control["find"], control["replace"])', "pass")),
+    ("x_control_not_undone", "the control file is left broken", edit(D, "    finally:\n        os.replace(backup, path)", "    finally:\n        pass")),
+    ("x_control_may_be_the_check", "the file the command runs is accepted as its own control",
+     edit(D, 'named = [norm_path(w.split("::")[0]) for w in words if not w.startswith("-")]', "named = []")),
+    ("x_tests_need_not_fail", "under the control an import error is enough",
+     edit(D, 'if "expect_tests" in claim and not (test_counts(out, err) or {}).get("failed"):', "if False:")),
+    ("x_reviewer_not_confirmed", "a typed reviewer name counts", edit(D, "if reviewer and reviewer not in others:", "if False:")),
+    ("x_require_review_ignored", "--require-review does nothing",
+     edit(D, 'or ("review is required for every claim" if args.require_review else "")', 'or ""')),
+    ("x_names_compared_exactly", "author and reviewer compared as exact strings",
+     edit(D, 'return " ".join(unicodedata.normalize("NFKC", str(name or "")).casefold().split())', 'return str(name or "")')),
+    ("x_removed_claim_ok", "a claim removed since the baseline needs no approval",
+     edit(D, '        if not approvers - {norm_name(old.get("author"))}:\n            results.append(', "        if False:\n            results.append(")),
+    ("x_changed_claim_ok", "a claim changed since the baseline needs no approval", edit(D, "        if fields:\n            changed[", "        if False:\n            changed[")),
+    ("x_shell_allowed", "shell syntax is no longer refused", edit(D, "if shellish and isinstance(cmd, str):", "if False:")),
+    ("x_inline_shell_allowed", "sh -c is no longer refused",
+     edit(D, "if program_name(word) in SHELLS and runs_text:", "if False:")),
+    ("x_fragment_is_evidence", "a fragment of a line counts as evidence", edit(D, "if text.strip() not in lines:", "if text.strip() not in stdout:")),
+    ("x_reject_ignores_stderr", "reject_regex no longer looks at standard error",
+     edit(D, 're.search(claim["reject_regex"], stdout + "\\n" + stderr, re.M)', 're.search(claim["reject_regex"], stdout, re.M)')),
+    ("x_crash_is_evidence", "a traceback with the expected exit code passes", edit(D, "if returncode != 0 and CRASH in stderr:", "if False:")),
+    ("x_skips_not_counted", "skipped, xfailed and deselected tests are allowed without saying so",
+     edit(D, "if counts[k] > want.get(k, 0)]", "if False]")),
+    ("x_too_few_tests_ok", "fewer passed tests than claimed is fine", edit(D, 'if counts["passed"] < want["passed"]:', "if False:")),
+    ("x_loose_pattern_ok", "a pattern that accepts '0 passed' is accepted", edit(D, 'if "expect_regex" in c and not evidence:', "if False:")),
+    ("x_empty_claims_ok", "an empty claims list is fine", edit(D, 'errors.append("no claims: an empty list proves nothing")', "pass")),
+    ("x_expect_empty_false_ok", '"expect_empty": false is accepted',
+     edit(D, 'evidence.append("expect_empty can only be true; leave it out otherwise")', "pass")),
+    ("x_secrets_not_scrubbed", "secret values stay in the report", edit(D, 'text = text.replace(value, f"[{name} withheld]")', "pass")),
+    ("x_secrets_not_withheld", "commands receive secret-looking variables",
+     edit(D, "env = {k: v for k, v in os.environ.items() if k not in secret or k in pass_env}", "env = dict(os.environ)")),
+    ("x_import_guard_removed", "files beside the checker can shadow the standard library",
+     edit(D, "sys.path[:] = [p for p in sys.path if os.path.realpath(p or os.getcwd()) not in _planted]", "pass")),
+    ("x_uncommitted_ok", "evidence from a git-ignored file passes", edit(D, "    if loose_file:  ", "    if False:  ")),
+    ("x_python_not_resolved", "'python' is looked up on PATH again", edit(D, "words[0] = sys.executable ", "pass ")),
+    ("x_hashes_not_printed", "the output no longer names the claims file's hash",
+     edit(D, 'f"claims   {path if not args.committed else report_dir / path.name}  sha256 {sha256_of(path)}"',
+          'f"claims   {path if not args.committed else report_dir / path.name}"')),
+    ("x_edited_tests_ok", "a test file edited since the baseline needs no approval",
+     edit(D, 'if files and c["id"] in {o["id"] for o in old}:', "if False:")),
+    ("x_duplicate_keys_ok", "a JSON object that gives a key twice is accepted", edit(D, "if len(keys) != len(set(keys)):", "if False:")),
+    ("x_forged_lines_ok", "control characters in a claim's text are accepted",
+     edit(D, "and not FORGERY.search(value)", "and True")),
+    ("x_workflow_runs_own_checker", "workflow: CI runs the pull request's own done_check.py",
+     edit(W, "else python -I trusted/done_check.py", "else python -I change/done_check.py")),
+    ("x_workflow_forgets_baseline", "workflow: CI no longer compares with the previous claims",
+     edit(W, " --baseline trusted --approved-by", " --approved-by")),
+    ("x_workflow_untrusted_event", "workflow: triggered by pull_request, so the pull request's own workflow file is used",
+     edit(W, "  pull_request_target:", "  pull_request:")),
+]
+
+CASES = [(target, name, what, old if OLD else new) for target, name, what, old, new in YESTERDAY]
+CASES += [] if OLD else [("0.2", name, what, fn) for name, what, fn in EXTRA]
+FAST = () if OLD else ("--fast",)
+
+
+@pytest.fixture(scope="module")
+def simulated(tmp_path_factory):
+    """One simulated CI run per mutant, started in the background; a test waits only for its own."""
+    base = tmp_path_factory.mktemp("mutants")
+
+    def one(case):
+        target, name, what, fn = case
+        tree = kit.copy_kit(base / name / "change")
+        fn(tree)
+        run = ci_sim.simulate(kit.KIT, tree, base / name / "ci", extra=FAST)
+        if os.environ.get("DNP_MUTANT_LOG"):
+            with open(os.environ["DNP_MUTANT_LOG"], "a", encoding="utf-8") as log:
+                log.write(json.dumps({"name": name, "target": target, "what": what, "exit": run.rc, "red": ci_sim.red(run),
+                                      "target_verdict": run.verdicts.get(target), "not_pass": sorted(
+                                          i for i, v in run.verdicts.items() if v != "PASS")}) + "\n")
+        return run
+
+    pool = ThreadPoolExecutor(max_workers=int(os.environ.get("DNP_JOBS", "2")))
+    clean = pool.submit(lambda: ci_sim.simulate(kit.KIT, kit.copy_kit(base / "unbroken" / "change"), base / "unbroken" / "ci",
+                                                extra=FAST))
+    futures = {case[1]: pool.submit(one, case) for case in CASES}
+    yield {"unbroken": clean, **futures}
+    pool.shutdown(wait=True, cancel_futures=True)
+
+
+def test_unbroken_repository_is_green(simulated):
+    run = simulated["unbroken"].result()
+    assert not ci_sim.red(run), f"the unbroken repository is red in simulated CI, so no mutant result means anything: {run!r}"
+    assert run.passed, run
+
+
+@pytest.mark.parametrize("target, name, what", [c[:3] for c in CASES], ids=[c[1] for c in CASES])
+def test_planted_break_turns_ci_red(simulated, target, name, what):
+    run = simulated[name].result()
+    assert ci_sim.red(run), f"{what}: simulated CI stayed green.\n{run!r}"

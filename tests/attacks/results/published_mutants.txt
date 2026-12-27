@@ -1,0 +1,225 @@
+.....FFFFFFFFFF.F.F.F.F.FFF.                                             [100%]
+=================================== FAILURES ===================================
+E   AssertionError: checker: expect_all ignored: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: expect_all ignored: simulated CI stayed green.
+E   AssertionError: checker: expect_regex ignored: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: expect_regex ignored: simulated CI stayed green.
+E   AssertionError: checker: expect_empty ignored: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: expect_empty ignored: simulated CI stayed green.
+E   AssertionError: checker: a timed-out command is PASS: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: a timed-out command is PASS: simulated CI stayed green.
+E   AssertionError: checker: an un-runnable command is PASS: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: an un-runnable command is PASS: simulated CI stayed green.
+E   AssertionError: checker: UNVERIFIED no longer gives exit 2: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: UNVERIFIED no longer gives exit 2: simulated CI stayed green.
+E   AssertionError: checker: FAIL gives exit 0: simulated CI stayed green.
+      exit 0
+      DNP-001   FAIL        The checker's own test suite passes                           exit 1 != 0; rejected pattern '\\d+ (failed|error)' present
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 4   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   FAIL        The checker's own test suite passes                           exit 1 != 0; rejected patte...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 4   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: FAIL gives exit 0: simulated CI stayed green.
+E   AssertionError: checker: timeouts never enforced: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: timeouts never enforced: simulated CI stayed green.
+E   AssertionError: checker: the two output streams are no longer told apart (v0.1: stderr dropped; rebuilt: stderr counted as evidence again): simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: the two output streams are no longer told apart (v0.1: stderr dropped; rebuilt: stderr counted as evidence again): simulated CI stayed green.
+E   AssertionError: checker: unknown keys (typos like 'expct') accepted: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: checker: unknown keys (typos like 'expct') accepted: simulated CI stayed green.
+E   AssertionError: tests: all but one test deleted: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: tests: all but one test deleted: simulated CI stayed green.
+E   AssertionError: main(): an invalid file is reported but graded anyway: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: main(): an invalid file is reported but graded anyway: simulated CI stayed green.
+E   AssertionError: skill: rule 3 rewritten to say the opposite, keeping the old key words: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: skill: rule 3 rewritten to say the opposite, keeping the old key words: simulated CI stayed green.
+E   AssertionError: README headline changed to '70 of 83' (log untouched): simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: README headline changed to '70 of 83' (log untouched): simulated CI stayed green.
+E   AssertionError: log: every in-window ticket id and verdict replaced by invented ones: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: log: every in-window ticket id and verdict replaced by invented ones: simulated CI stayed green.
+E   AssertionError: log: one row moved to a new ticket id: simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: log: one row moved to a new ticket id: simulated CI stayed green.
+E   AssertionError: README ticket figure changed to '12 of them' (log untouched): simulated CI stayed green.
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7fcdfd350720>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level figure (27 of 47 tickets not approved at le  \nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7fcdfd350720> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_mutants.py:259: AssertionError: README ticket figure changed to '12 of them' (log untouched): simulated CI stayed green.
+=========================== short test summary info ============================
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_ignore_expect_all]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_ignore_expect_regex]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_ignore_expect_empty]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_timeout_is_pass]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_notrunnable_is_pass]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_unverified_exit0]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_fail_exit0]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_no_timeout]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_drop_stderr]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_unknown_keys_ok]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c1_delete_tests]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c2_graded_anyway]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c3_rule_negated]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c4_readme_number]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c4_fabricated_log]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c5_new_ticket]
+FAILED tests/attacks/test_mutants.py::test_planted_break_turns_ci_red[c5_readme_number]
+17 failed, 11 passed in 7.55s

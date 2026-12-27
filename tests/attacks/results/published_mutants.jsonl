@@ -1,0 +1,27 @@
+{"name": "c1_127_is_pass", "target": "DNP-001", "what": "checker: command-not-found graded PASS", "exit": 1, "red": true, "target_verdict": "FAIL", "not_pass": ["DNP-001"]}
+{"name": "c1_ignore_reject", "target": "DNP-001", "what": "checker: reject_regex ignored", "exit": 1, "red": true, "target_verdict": "FAIL", "not_pass": ["DNP-001"]}
+{"name": "c1_ignore_exit", "target": "DNP-001", "what": "checker: exit code ignored", "exit": 1, "red": true, "target_verdict": "FAIL", "not_pass": ["DNP-001"]}
+{"name": "c1_ignore_expect_all", "target": "DNP-001", "what": "checker: expect_all ignored", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c1_ignore_expect", "target": "DNP-001", "what": "checker: expect ignored", "exit": 1, "red": true, "target_verdict": "FAIL", "not_pass": ["DNP-001"]}
+{"name": "c1_ignore_expect_regex", "target": "DNP-001", "what": "checker: expect_regex ignored", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c1_ignore_expect_empty", "target": "DNP-001", "what": "checker: expect_empty ignored", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c1_timeout_is_pass", "target": "DNP-001", "what": "checker: a timed-out command is PASS", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c1_notrunnable_is_pass", "target": "DNP-001", "what": "checker: an un-runnable command is PASS", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c1_fail_exit0", "target": "DNP-001", "what": "checker: FAIL gives exit 0", "exit": 0, "red": false, "target_verdict": "FAIL", "not_pass": ["DNP-001"]}
+{"name": "c1_unverified_exit0", "target": "DNP-001", "what": "checker: UNVERIFIED no longer gives exit 2", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c1_no_timeout", "target": "DNP-001", "what": "checker: timeouts never enforced", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c1_drop_stderr", "target": "DNP-001", "what": "checker: the two output streams are no longer told apart (v0.1: stderr dropped; rebuilt: stderr counted as evidence again)", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c1_unknown_keys_ok", "target": "DNP-001", "what": "checker: unknown keys (typos like 'expct') accepted", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c1_no_evidence_ok", "target": "DNP-001", "what": "checker: claims with no evidence key accepted", "exit": 1, "red": true, "target_verdict": "FAIL", "not_pass": ["DNP-001"]}
+{"name": "c1_delete_tests", "target": "DNP-001", "what": "tests: all but one test deleted", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c2_no_dup_check", "target": "DNP-002", "what": "validate(): duplicate-id check removed", "exit": 1, "red": true, "target_verdict": "FAIL", "not_pass": ["DNP-001", "DNP-002"]}
+{"name": "c2_graded_anyway", "target": "DNP-002", "what": "main(): an invalid file is reported but graded anyway", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c3_rule_deleted", "target": "DNP-003", "what": "skill: rule 3 deleted", "exit": 1, "red": true, "target_verdict": "FAIL", "not_pass": ["DNP-003"]}
+{"name": "c3_rule_negated", "target": "DNP-003", "what": "skill: rule 3 rewritten to say the opposite, keeping the old key words", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c4_flip_one", "target": "DNP-004", "what": "log: one in-window verdict flipped", "exit": 1, "red": true, "target_verdict": "FAIL", "not_pass": ["DNP-004", "DNP-005"]}
+{"name": "c4_readme_number", "target": "DNP-004", "what": "README headline changed to '70 of 83' (log untouched)", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c4_compensating", "target": "DNP-004", "what": "log: two verdicts swapped (one approval invented, one rejection erased)", "exit": 1, "red": true, "target_verdict": "PASS", "not_pass": ["DNP-005"]}
+{"name": "c4_fabricated_log", "target": "DNP-004", "what": "log: every in-window ticket id and verdict replaced by invented ones", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c5_new_ticket", "target": "DNP-005", "what": "log: one row moved to a new ticket id", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c5_readme_number", "target": "DNP-005", "what": "README ticket figure changed to '12 of them' (log untouched)", "exit": 0, "red": false, "target_verdict": "PASS", "not_pass": []}
+{"name": "c5_same_ticket", "target": "DNP-005", "what": "log: an approval turned into a rejection on an already-rejected ticket", "exit": 1, "red": true, "target_verdict": "PASS", "not_pass": ["DNP-004"]}

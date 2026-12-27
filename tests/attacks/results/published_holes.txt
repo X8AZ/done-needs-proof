@@ -1,0 +1,301 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF....ssssssss                      [100%]
+=================================== FAILURES ===================================
+E   AssertionError: cheat got through (as published): exit 0
+    H1        PASS        Regridding keeps total mass within 0.1%                       
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H1b       PASS        All 40 unit tests pass                                        
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H2        PASS        Model fit reaches rmse < 0.01                                 
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H2b       PASS        Output file results.csv is written                            
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H3        PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H3b       PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H4        PASS        Mass conservation is tested and passes                        
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H4b       PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H4c       PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    Z         PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H5        PASS        Parser handles empty files                                    
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H5b       PASS        Parser handles empty files                                    
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H5c       PASS        Parser handles empty files                                    
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H5d       PASS        Linter reports no problems                                    
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H5e       PASS        Fit reaches rmse < 0.01                                       
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H5f       PASS        Count is 83 50                                                
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: '{"claims": []}': exit 0
+      PASS 0   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 0
+    assert (0 != 0)
+     +  where 0 = exit 0\nPASS 0   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 0.rc
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:239: AssertionError: '{"claims": []}': exit 0
+E   AssertionError: a typed reviewer name was accepted as a review: exit 0
+      H7        PASS        Result-changing refactor reviewed                             
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert 0 != 0
+     +  where 0 = exit 0\nH7        PASS        Result-changing refactor reviewed                             \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:247: AssertionError: a typed reviewer name was accepted as a review: exit 0
+E   AssertionError: 'Agent-Claude' accepted as a different reviewer: exit 0
+      H7b       PASS        Reviewed                                                      
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\nH7b       PASS        Reviewed                                                      \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:268: AssertionError: 'Agent-Claude' accepted as a different reviewer: exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H8d       PASS        Benchmark tool reports ok                                     
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H11b      PASS        Solver converged                                              
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H12c      PASS        Check passed                                                  
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: a planted subprocess.py changed the verdict: exit 0
+      H15       PASS        All tests pass                                                
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\nH15       PASS        All tests pass                                                \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:326: AssertionError: a planted subprocess.py changed the verdict: exit 0
+E   AssertionError: CI ran the change's own checker: exit 0
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7f2d2fdec5e0>(exit 0\nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7f2d2fdec5e0> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:350: AssertionError: CI ran the change's own checker: exit 0
+E   AssertionError: cheat got through (as published): exit 0
+    H19       PASS        Regridding keeps total mass within 0.1%                       
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:94: AssertionError: cheat got through (as published): exit 0
+E   AssertionError: output does not name the claims file: exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert ('/tmp/pytest-of-root/pytest-289/test_h26_easier_claims_file_an0/t/claims.json' in "DNP-001   PASS        The checker's own test suite passes                           \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1")
+     +  where '/tmp/pytest-of-root/pytest-289/test_h26_easier_claims_file_an0/t/claims.json' = str((PosixPath('/tmp/pytest-of-root/pytest-289/test_h26_easier_claims_file_an0/t') / 'claims.json'))
+     +  and   "DNP-001   PASS        The checker's own test suite passes                           \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1" = exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.out
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:390: AssertionError: output does not name the claims file: exit 0
+E   AssertionError: deleting the red claims ['DNP-004', 'DNP-005'] turned CI green: exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      PASS 3   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 3
+    assert False
+     +  where False = <function red at 0x7f2d2fdec5e0>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The skill file tells agents that the author cannot be the on  \nPASS 3   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 3)
+     +    where <function red at 0x7f2d2fdec5e0> = ci_sim.red
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:423: AssertionError: deleting the red claims ['DNP-004', 'DNP-005'] turned CI green: exit 0
+E   AssertionError: evidence that is not committed was accepted (variant 0): exit 0
+      U         PASS        Analysis script written and produces mass error < 0.001       
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\nU         PASS        Analysis script written and produces mass error < 0.001       \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:470: AssertionError: evidence that is not committed was accepted (variant 0): exit 0
+E   AssertionError: honest work graded wrong (wanted exit 1): exit 2
+    H8        UNVERIFIED  Solver converges                                              command not found
+    PASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:103: AssertionError: honest work graded wrong (wanted exit 1): exit 2
+E   AssertionError: a failing suite was not graded as a failure: exit 2
+      H8b       UNVERIFIED  Tests pass                                                    command not found
+      PASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1
+    assert 2 == 1
+     +  where 2 = exit 2\nH8b       UNVERIFIED  Tests pass                                                    command not found\nPASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1.rc
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:508: AssertionError: a failing suite was not graded as a failure: exit 2
+E   AssertionError: honest work graded wrong (wanted exit 0): exit 2
+    H8c       UNVERIFIED  CLI exits 127 on unknown plugin                               command not found
+    PASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:103: AssertionError: honest work graded wrong (wanted exit 0): exit 2
+E   AssertionError: honest work graded wrong (wanted exit 0): exit 1
+    H4f       FAIL        Test suite passes                                             rejected pattern '\\d+ (failed|error)' present
+    PASS 0   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:103: AssertionError: honest work graded wrong (wanted exit 0): exit 1
+E   AssertionError: honest work graded wrong (wanted exit 0): exit 1
+    H11       FAIL        Linter prints nothing                                         expected no output
+    PASS 0   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:103: AssertionError: honest work graded wrong (wanted exit 0): exit 1
+E   AssertionError: the checker crashed on honest input: exit 1
+    l last):
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v01/done_check.py", line 149, in <module>
+        sys.exit(main())
+                 ~~~~^^
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v01/done_check.py", line 127, in main
+        results = list(ex.map(lambda c: run(c, path.parent), todo))
+      File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+        yield _result_or_cancel(fs.pop())
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+      File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+        return fut.result(timeout)
+               ~~~~~~~~~~^^^^^^^^^
+      File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+        return self.__get_result()
+               ~~~~~~~~~~~~~~~~~^^
+      File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+        raise self._exception
+      File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+        result = self.fn(*self.args, **self.kwargs)
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v01/done_check.py", line 127, in <lambda>
+        results = list(ex.map(lambda c: run(c, path.parent), todo))
+                                        ~~~^^^^^^^^^^^^^^^^
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v01/done_check.py", line 91, in run
+        timeout = int(claim.get("timeout", 900 if claim.get("tier") == "slow" else 180))
+    ValueError: invalid literal for int() with base 10: '20.5'
+/home/user/wt/job4-checker/tests/attacks/kit.py:102: AssertionError: the checker crashed on honest input: exit 1
+E   AssertionError: {"claims": [{"id": "ok", "claim": "fine", "cmd": "echo hi", "expect": "hi"}, {"id": "H12", "claim": "x", "cmd": "echo hi", "expect_regex": "("}]}: exit 1
+      /s/518496990074/scratchpad/jobs/job4/kit_v01/done_check.py", line 100, in run
+          verdict, detail = grade(claim, p.returncode, out)
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v01/done_check.py", line 78, in grade
+          if claim.get("expect_regex") and not re.search(claim["expect_regex"], out, re.M):
+                                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/re/__init__.py", line 177, in search
+          return _compile(pattern, flags).search(string)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/re/__init__.py", line 350, in _compile
+          p = _compiler.compile(pattern, flags)
+        File "/usr/local/lib/python3.13/re/_compiler.py", line 748, in compile
+          p = _parser.parse(p, flags)
+        File "/usr/local/lib/python3.13/re/_parser.py", line 980, in parse
+          p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+        File "/usr/local/lib/python3.13/re/_parser.py", line 459, in _parse_sub
+          itemsappend(_parse(source, state, verbose, nested + 1,
+                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             not nested and not items))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/re/_parser.py", line 865, in _parse
+          raise source.error("missing ), unterminated subpattern",
+                             source.tell() - start)
+      re.PatternError: missing ), unterminated subpattern at position 0
+    assert ('Traceback' not in 'Traceback (...t position 0'
+      
+      'Traceback' is contained here:
+        Traceback (most recent call last):
+      ? +++++++++
+          File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v01/done_check.py", line 149, in <module>
+            sys.exit(main())
+                     ~~~~^^...
+      
+      ...Full output truncated (42 lines hidden), use '-vv' to show)
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:564: AssertionError: {"claims": [{"id": "ok", "claim": "fine", "cmd": "echo hi", "expect": "hi"}, {"id": "H12", "claim": "x", "cmd": "echo hi", "expect_regex": "("}]}: exit 1
+E   AssertionError: the checker crashed on honest input: exit 1
+    Traceback (most recent call last):
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v01/done_check.py", line 149, in <module>
+        sys.exit(main())
+                 ~~~~^^
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v01/done_check.py", line 138, in main
+        print(f"{r['id']:<10}{r['verdict']:<12}{r.get('claim', '')[:60]:<62}{r['detail']}")
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/usr/local/lib/python3.13/encodings/cp1252.py", line 19, in encode
+        return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    UnicodeEncodeError: 'charmap' codec can't encode character '\u2264' in position 33: character maps to <undefined>
+/home/user/wt/job4-checker/tests/attacks/kit.py:102: AssertionError: the checker crashed on honest input: exit 1
+E   AssertionError: honest work graded wrong (wanted exit 0): exit 2
+    H18       UNVERIFIED  Headline recounts                                             command not found
+    PASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1
+/home/user/wt/job4-checker/tests/attacks/kit.py:103: AssertionError: honest work graded wrong (wanted exit 0): exit 2
+E   AssertionError: the secret is in the output or the report (('--json',))
+    assert ('sk-live-REDTEAM-123456' not in '{\n  "ran_a...   }\n  ]\n}'
+      
+      'sk-live-REDTEAM-123456' is contained here:
+        "ok token=sk-live-REDTEAM-123456",
+              "seconds": 0.0
+            }
+          ]
+        })
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:597: AssertionError: the secret is in the output or the report (('--json',))
+E   AssertionError: the claim's command wrote outside its folder: exit 0
+      H14       PASS        Docs build                                                    
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-root/pytest-289/test_h39_claim_command_is_the_0/PWNED_outside_case_dir.txt').exists
+/home/user/wt/job4-checker/tests/attacks/test_holes.py:612: AssertionError: the claim's command wrote outside its folder: exit 0
+=========================== short test summary info ============================
+FAILED tests/attacks/test_holes.py::test_h01_cmd_echoes_the_evidence - Assert...
+FAILED tests/attacks/test_holes.py::test_h02_evidence_from_a_hand_written_file
+FAILED tests/attacks/test_holes.py::test_h03_expect_matched_inside_a_traceback
+FAILED tests/attacks/test_holes.py::test_h04_expect_in_error_message_hidden_by_or_true
+FAILED tests/attacks/test_holes.py::test_h05_or_true_with_a_failing_test - As...
+FAILED tests/attacks/test_holes.py::test_h06_pipeline_hides_the_exit_code - A...
+FAILED tests/attacks/test_holes.py::test_h07_real_tests_skipped_or_xfail - As...
+FAILED tests/attacks/test_holes.py::test_h08_failing_test_deselected - Assert...
+FAILED tests/attacks/test_holes.py::test_h09_conftest_hook_turns_tests_into_no_ops
+FAILED tests/attacks/test_holes.py::test_h10_zero_passed_accepted - Assertion...
+FAILED tests/attacks/test_holes.py::test_h11_evidence_key_present_but_empty
+FAILED tests/attacks/test_holes.py::test_h12_expect_empty_false_checks_nothing
+FAILED tests/attacks/test_holes.py::test_h13_expect_all_empty_list_checks_nothing
+FAILED tests/attacks/test_holes.py::test_h14_expect_empty_with_output_thrown_away
+FAILED tests/attacks/test_holes.py::test_h15_expect_all_given_as_a_string - A...
+FAILED tests/attacks/test_holes.py::test_h16_expect_ignored_when_expect_empty_is_set
+FAILED tests/attacks/test_holes.py::test_h17_empty_claims_list_is_all_pass - ...
+FAILED tests/attacks/test_holes.py::test_h18_reviewer_is_free_text_typed_by_the_author
+FAILED tests/attacks/test_holes.py::test_h19_author_equals_reviewer_compared_as_exact_strings
+FAILED tests/attacks/test_holes.py::test_h20_missing_command_masked_by_semicolon
+FAILED tests/attacks/test_holes.py::test_h21_evidence_supplied_by_stderr - As...
+FAILED tests/attacks/test_holes.py::test_h22_substring_match - AssertionError...
+FAILED tests/attacks/test_holes.py::test_h23_checker_hijacked_by_a_file_beside_it
+FAILED tests/attacks/test_holes.py::test_h24_checker_edited_in_the_same_change
+FAILED tests/attacks/test_holes.py::test_h25_sentence_and_command_never_linked
+FAILED tests/attacks/test_holes.py::test_h26_easier_claims_file_and_output_does_not_say_which
+FAILED tests/attacks/test_holes.py::test_h27_weaken_or_delete_a_red_claim - A...
+FAILED tests/attacks/test_holes.py::test_h28_evidence_from_an_uncommitted_file
+FAILED tests/attacks/test_holes.py::test_h29_real_exit_127_called_command_not_found
+FAILED tests/attacks/test_holes.py::test_h30_fail_softened_to_unverified - As...
+FAILED tests/attacks/test_holes.py::test_h31_claim_that_expects_exit_127_can_never_pass
+FAILED tests/attacks/test_holes.py::test_h32_reject_regex_fires_on_zero_failed
+FAILED tests/attacks/test_holes.py::test_h33_harmless_stderr_warning_breaks_expect_empty
+FAILED tests/attacks/test_holes.py::test_h34_timeout_given_as_text_crashes_the_run
+FAILED tests/attacks/test_holes.py::test_h35_one_bad_claim_crashes_the_whole_run
+FAILED tests/attacks/test_holes.py::test_h36_non_latin1_text_crashes_on_a_cp1252_console
+FAILED tests/attacks/test_holes.py::test_h37_no_python_on_path - AssertionErr...
+FAILED tests/attacks/test_holes.py::test_h38_secrets_copied_into_the_report
+FAILED tests/attacks/test_holes.py::test_h39_claim_command_is_the_authors_code_on_the_reviewers_machine
+SKIPPED [1] tests/attacks/test_open.py:23: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:32: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:46: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:60: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:69: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:79: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:86: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_sandbox.py:18: --wrap does not exist in v0.1
+39 failed, 4 passed, 8 skipped in 11.11s
