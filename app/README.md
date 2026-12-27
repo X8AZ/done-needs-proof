@@ -35,7 +35,7 @@ python3 -m pytest -q app/tests                         # all tests (several minu
 3. `runner.py` starts `cage.py`: an outer box for the checker, and inside it, through the checker's own `--wrap` option, a new
    inner box for every run of every claim. `done_check.py` is called as a program and is not changed.
 4. `rules.py` adds what the checker does not look at: a changed checker or configuration, edited files of expected answers,
-   files that would replace a real module, claims whose answer is already written down.
+   files that would replace a real module, claims whose answer is already written down or that are only seen to depend on a data file the change brings.
 5. `review.py` may add a second vendor's objection. `worker.decide` looks at the claims first; no opinion can turn a
    failure around or count as an approval.
 
@@ -56,15 +56,15 @@ name for all, a pass against some branch without claims would also count against
 
 A read-only system, an empty `/tmp`, its own throw-away copy of the merged files at `/work/change` (no `.git`), no network
 except its own `127.0.0.1`, no privileges, and an environment built from nothing. Not the checker, not the base branch's copy,
-not other processes, not its own previous run. It is stopped at the memory, disk, process and time limits. The app's key,
+not other processes, not its own previous run. Sockets other than ordinary ones, and kernel keyrings, are refused. It is stopped at the memory, disk, process and time limits. The app's key,
 tokens, webhook secret and reviewer key exist only in the app's own process and files, outside both boxes.
 
 ## What this does not do
 
 - **It cannot tell that a check is a good test of its sentence** (`../THREAT_MODEL.md` N1). An invented script that prints an
   invented result, with a control that breaks it, passes. That is what the human and the second vendor are for.
-- **The local back end is not for strangers' code.** It rests on this kernel alone, with no system-call filter, and
-  `cage.py` is new and has been attacked only by its author. The container back end adds gVisor, and has not been run.
+- **The local back end is not for strangers' code.** It rests on this kernel alone, with a short system-call
+  filter and no limit on processor time, and `cage.py` is new: its author and one tester have attacked it (`results/attacks.txt`). The container back end adds gVisor, and has not been run.
 - **"A different vendor" is only as true as the change's own words.** The app compares the reviewer's vendor with the models
   named in commit trailers and claims, and says so when there are none. It cannot find out who really wrote the code.
 - **Approval by a colleague who also pushed to the branch counts.** GitHub's "require approval of the most recent push"

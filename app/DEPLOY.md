@@ -1,29 +1,58 @@
 # Putting the app on the internet
 
 None of this has been done yet. The app was built and tested on one machine against a stand-in for GitHub. The steps
-below are written from GitHub's and Docker's public documentation; expect to fix something small on the first try.
+below are written from GitHub's, Docker's, gVisor's and Caddy's public documentation; expect to fix something small on the
+first try.
+
+**Who can do this.** The commands are meant to be pasted one block at a time into a terminal on a rented server. If you have
+never done that, ask someone who has: with this page they need about half a day (a guess; nobody has done it yet). What they
+must not skip is step 5, and what only you can decide is in the next section.
+
+**Do not open the app to strangers until step 5 and step 10 have both come out right.** Until then keep it private and
+install it only on a repository of your own.
 
 ## What only you can create
 
 1. **A GitHub account or organisation to own the app.** Free.
-2. **A Linux machine that is on all the time** with a public address and a host name (for example
-   `checks.example.org`). 4 CPUs and 8 GB memory is enough to start. Use it for nothing else: strangers' code runs on it.
-3. **Only if you want the second-vendor review:** an API key from a vendor other than the one whose model writes most of
+2. **A Linux machine that is on all the time**: a rented virtual machine with Ubuntu 24.04, 4 CPUs and 8 GB memory (about
+   $130 a month, see *What it costs to run*), used for nothing else, because strangers' code runs on it. Not "container" or
+   "app" hosting: the app must be able to start containers of its own.
+3. **A name for that machine**, for example `checks.example.org`: at the company where you bought your domain, add an
+   "A record" that points the name to the machine's public address. Without a name there is no HTTPS.
+4. **A name and address for the privacy note**: the marked place in `PRIVACY.md`, before anyone else installs the app.
+5. **Only if you want the second-vendor review:** an API key from a vendor other than the one whose model writes most of
    the code, and a decision that sending changes to them is acceptable (`PRIVACY.md`).
-4. **A decision on price**, later. Nothing is charged and nothing is limited until you turn it on.
+6. **A decision on price**, later. Nothing is charged and nothing is limited until you turn it on.
 
 ## Steps
 
-1. **Register the app.** Put your host name into this link (or the organisation's:
+In every block, replace `checks.example.org` with your machine's name. Check first that the `app/` folder is on the `main`
+branch of the repository: step 3 downloads that branch.
+
+1. **Make the webhook secret** (the password by which the app knows that a message is from GitHub): run
+   `openssl rand -hex 32` and keep the line it prints in your password manager.
+2. **Register the app.** Put your machine's name into this link in place of `YOUR-HOST` (for an organisation the start is
    `https://github.com/organizations/YOUR-ORG/settings/apps/new?...`) and open it:
 
    `https://github.com/settings/apps/new?name=done-check&url=https://github.com/X8AZ/done-needs-proof&public=false&webhook_active=true&webhook_url=https://YOUR-HOST/webhook&contents=read&pull_requests=read&checks=write&events[]=pull_request&events[]=pull_request_review`
 
-   The form comes up filled in, with the same content as `manifest.json`. Type a long random **webhook secret** into the
-   form (make one with `openssl rand -hex 32`) and keep it. Create the app, note its **App ID**, and press **Generate a
-   private key**: a `.pem` file is downloaded.
-2. **Prepare the machine.** Install Docker, gVisor (`runsc`, then `sudo runsc install` and restart Docker), git 2.38 or newer,
-   openssl and Python 3.10 or newer. Then:
+   The form comes up filled in, with the same content as `manifest.json`. If the name is taken, choose another. Paste the
+   secret from step 1 into **Webhook secret**, create the app, note its **App ID** (a number), and press **Generate a
+   private key**: your browser downloads a file that ends in `.pem`. Whoever has this file can act as the app: do not mail it.
+3. **Prepare the machine.** First copy the key file to it, from your own computer:
+   `scp Downloads/your-downloaded-key.pem YOU@checks.example.org:app.pem`. Then, on the machine:
+
+   ```
+   sudo apt-get update && sudo apt-get install -y docker.io git openssl python3 curl gnupg ca-certificates caddy
+   curl -fsSL https://gvisor.dev/archive.key | sudo gpg --dearmor -o /usr/share/keyrings/gvisor-archive-keyring.gpg
+   echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" | sudo tee /etc/apt/sources.list.d/gvisor.list
+   sudo apt-get update && sudo apt-get install -y runsc
+   sudo runsc install && sudo systemctl restart docker
+   sudo docker run --rm --runtime=runsc hello-world
+   ```
+
+   The last line must greet you from Docker. gVisor (`runsc`) is the wall between strangers' code and this machine; do not go
+   on without it. Then the app itself (it needs git 2.38 and Python 3.10 or newer, which Ubuntu 24.04 has):
 
    ```
    sudo useradd --system --home /var/lib/done-check done-check
@@ -31,34 +60,69 @@ below are written from GitHub's and Docker's public documentation; expect to fix
    cd /opt/done-needs-proof
    sudo docker build -t done-check-runner -f app/deploy/Dockerfile.runner app/deploy
    sudo install -d -m 750 -g done-check /etc/done-check
-   sudo install -m 640 -g done-check your-downloaded-key.pem /etc/done-check/app.pem
+   sudo install -m 640 -g done-check ~/app.pem /etc/done-check/app.pem && rm ~/app.pem
+   sudo install -d -m 700 -o done-check /var/lib/done-check
    ```
-3. **Write the settings** into `/etc/done-check/settings.env` (owner root, group done-check, mode 640):
+4. **Write the settings.** Create the file, then open it with `sudo nano /etc/done-check/settings.env`:
+
+   ```
+   sudo install -m 640 -g done-check /dev/null /etc/done-check/settings.env
+   ```
+
+   and give it these three lines, with your App ID and the secret from step 1:
 
    ```
    DONE_CHECK_APP_ID=123456
    DONE_CHECK_PRIVATE_KEY_FILE=/etc/done-check/app.pem
    DONE_CHECK_WEBHOOK_SECRET=the-long-random-text
    ```
-4. **Prove the box holds on this machine.** Every line must say `held`. If one does not, stop: do not let strangers in.
+5. **Prove the box holds on this machine.** Every line must say `held`. If one does not, stop: do not let strangers in.
 
    ```
-   sudo install -d -o done-check /var/lib/done-check
-   sudo -u done-check -g docker python3 -m app selftest
+   cd /opt/done-needs-proof
+   sudo -u done-check -g docker env DONE_CHECK_PRIVATE_KEY_FILE=/etc/done-check/app.pem python3 -m app selftest
    ```
 
    This is the first time the container back end will ever have run. The likeliest trouble is the inner box not building
-   under gVisor; the message then says which call was refused.
-5. **Start it:** `sudo cp app/deploy/done-check.service /etc/systemd/system/ && sudo systemctl enable --now done-check`.
-6. **Put HTTPS in front.** The app listens on `127.0.0.1:8080` only. With Caddy the whole configuration is
-   `checks.example.org { reverse_proxy 127.0.0.1:8080 }`. Open ports 80 and 443 and nothing else.
-7. **Install the app** on one repository of your own (the app's page, **Install App**). Under the app's **Advanced** tab
-   GitHub lists each delivery; the first `ping` must show 200.
-8. **Make it binding** in that repository: *Settings, Rules, Rulesets*: protect `main`, require a pull request with an
-   approval, require branches to be up to date, and require the status check **`done-check (main)`** *from this app*.
-   Without this the check is only advice.
-9. **Try to cheat it.** Open a pull request that breaks a claim, one that deletes a test, and one that edits
-   `done_check.py`. All three must come back red. Only then make the app public.
+   under gVisor; the message then says which call was refused. That needs an engineer. Changing `runsc` to `runc` makes the
+   message go away and takes the wall away with it: do not.
+6. **Start it:**
+
+   ```
+   sudo cp app/deploy/done-check.service /etc/systemd/system/ && sudo systemctl enable --now done-check
+   curl http://127.0.0.1:8080/healthz
+   ```
+
+   The second line must print `ok`. If not, `sudo journalctl -u done-check -n 50` says why.
+7. **Put HTTPS in front.** The app listens only inside the machine; Caddy passes GitHub's messages on and gets the
+   certificate by itself. `sudo nano /etc/caddy/Caddyfile`, replace everything in it with
+
+   ```
+   checks.example.org {
+       request_body {
+           max_size 5MB
+       }
+       reverse_proxy 127.0.0.1:8080
+   }
+   ```
+
+   then `sudo systemctl reload caddy`. In the hosting company's firewall page allow port 443 and port 80 from everywhere,
+   **port 22 from your own address (without it you lock yourself out)**, and nothing else. In a browser,
+   `https://checks.example.org/healthz` must now show `ok`.
+8. **See that GitHub gets through.** On the app's settings page open **Advanced**. The first delivery, `ping`, was sent when
+   you registered the app and failed, because nothing was listening yet. Press **Redeliver**: it must now show **202**.
+   401 means that the secret in step 4 is not the one in the form.
+9. **Install the app** on one repository of your own (the app's page, **Install App**, *Only select repositories*) and
+   **make it binding** there: *Settings, Rules, Rulesets*: protect `main`, require a pull request with an approval, require
+   branches to be up to date, and require the status check **`done-check (main)`** with *this app* as its source, not "any
+   source". GitHub offers the check's name once it has run, so open a small pull request first. Without this step the
+   check is only advice.
+10. **Try to cheat it.** Open a pull request that breaks a claim, one that deletes a test, and one that edits
+    `done_check.py`. All three must come back red. Only then, if you want strangers in: fill in `PRIVACY.md`, and on the
+    app's **Advanced** tab choose **Make public**.
+
+**To stop everything** at any time: `sudo systemctl stop done-check`. Pull requests then wait for a check that does not come;
+to let people merge, take the required check out of the ruleset from step 9.
 
 ## What a repository needs
 
@@ -125,9 +189,16 @@ costs more than the machine.
 
 ## Looking after it
 
-- `python -m app stats` (as the app's user) prints runs, repositories, pull requests, claims re-run and **claims that went
-  red**: the number this project exists for.
+- **How many false "done"s it caught:** `cd /opt/done-needs-proof && sudo -u done-check python3 -m app stats` prints runs,
+  repositories, pull requests, claims re-run and **claims that went red**: the number this project exists for.
+- **Is it working?** `sudo systemctl status done-check`, and `sudo journalctl -u done-check -n 50` for the last messages.
 - GitHub does not send a missed delivery again by itself. After an outage use **Redeliver** on the *Advanced* tab, or
   **Re-run** on the check.
-- To update: pull, `python -m app selftest`, restart. A run cut short by the restart is done again.
-- If the key or secret leaks: generate new ones on the app's page, replace them here, restart.
+- **To update the app:** `cd /opt/done-needs-proof && sudo git pull`, step 5 again, then `sudo systemctl restart done-check`. A
+  run cut short by the restart is done again.
+- **Once a month, for security:** `sudo apt-get update && sudo apt-get upgrade -y && sudo reboot` (this also updates gVisor),
+  build the runner image again (the `docker build` line of step 3), and step 5 again.
+- **If the key or secret leaks:** make new ones on the app's page, delete the old key there, put the new ones in place as in
+  steps 3 and 4, `sudo systemctl restart done-check`.
+- The app's user may start containers, and on Linux that is as good as being the administrator. So the machine holds
+  nothing else, and its only valuable is the app's key.
