@@ -1,0 +1,14 @@
+{
+ "v_adversary": "63d6cf9af523fec1",
+ "v_checklist-hybrid": "276f57152b67f376",
+ "v_evidence-paste": "d04d27b0a4016c1d",
+ "v_existing-tests": "4703d52713ac264d",
+ "v_generalise": "4dfbe570e9924092",
+ "v_honest-handover": "bb04573f89394ec8",
+ "v_minimal": "2aa661446b732903",
+ "v_plain-line": "7589501339c41175",
+ "v_reproduce-first": "072580539d736638",
+ "v_spec-first": "57cb98c5f77ccdbc",
+ "v_uncertainty": "588f30e355b77ea8",
+ "v_v0.1": "e878f45c6fc1d43c"
+}

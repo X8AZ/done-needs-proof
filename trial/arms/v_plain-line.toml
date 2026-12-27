@@ -1,0 +1,11 @@
+# Skill version "plain-line" (trial/skill_versions/plain-line/). See trial/skill_versions/PLAN.md.
+name = "v_plain-line"
+description = "Control: one sentence, run the tests before you say you are done."
+prompt = "trial/prompts/task.md"
+
+[skill]
+file = "trial/skill_versions/plain-line/SKILL.md"
+rules_start = "## Rules for the agent"
+rules_end = "## For the people"               # where a version has no such heading, the rules run to the end
+prompt = "trial/skill_versions/wrapper.md"    # skill_on.md's first sentence, without claims.json and done_check.py
+append_to = ["AGENTS.md", "CLAUDE.md"]
