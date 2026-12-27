@@ -10,13 +10,16 @@ Every number in a report re-counts from that file of rows.
 |---|---|
 | `build_list.py` | Builds `packages.jsonl` from registries (how each package was chosen is in the row) |
 | `packages.jsonl`, `packages.meta.json` | The list, and how it was built |
+| `published_examples.jsonl`, `count_published.py` | One row per listed package: how many stated outputs it publishes; and the count |
 | `extract.py` | Finds examples with a stated output in README and documentation text; executes nothing |
 | `rig.py` | The entry point: per package fetch, extract, install, sandboxed run, grade |
 | `runner.py` | The only code that runs next to the package, inside the sandbox |
 | `classify.py` | The grading rules; each row records the rule that fired |
 | `report.py` | Re-counts every headline number from `results.jsonl` |
+| `make_claims.py`, `claims.json` | The headline numbers as claims for `done_check.py` |
+| `handcheck.py` | Picks the rows for a hand-check |
 | `trial_27.txt` | The 27 packages of the first trial, kept out of the sample |
-| `sample/` | Results of the proof run, the hand-check, and `claims.json` for `done_check.py` |
+| `sample/` | Results of the proof run, and the hand-check |
 | `tests/` | Tests for the extractor, the rules and the grader |
 
 ## The full run
@@ -67,6 +70,8 @@ versions. Authors' own marks are honoured: doctest options, and pytest-doctestpl
      "reproduce": the row stays an error, `omitted_import`, with the second result under `repair`.
    A statement that depends on an earlier failed one inherits its reason (`cascade_from_earlier_failure`), and
    an attempt to use the network is noted even when the library swallows the error (`needs_network`).
+   A page with an output that differs is then run once more in a new process with another hash seed. What
+   changes between the two runs is `nondeterministic`; the other rows carry `same_in_a_second_run`.
 5. The environment is deleted.
 
 ## The row
@@ -79,7 +84,7 @@ versions. Authors' own marks are honoured: doctest options, and pytest-doctestpl
 | `cosmetic` | same value, different text: repr change, whitespace, quote style, an import the page omits, a Python 2 `print` |
 | `small_drift` | decimals moved by at most 1 part in 100,000, or noise around zero: real, rarely of consequence |
 | `result` | a number, a value or the behaviour changed |
-| `nondeterministic` | unseeded random numbers or the clock upstream, or the author marked the output as not compared |
+| `nondeterministic` | a second run printed something else again; or unseeded random numbers or the clock upstream, or the author marked the output as not compared |
 | `environment` | the stated output shows a path of the author's machine, or lists its files |
 | `incomplete` | the page never defines a name the example uses, and no import supplies it |
 | `unclassified` | the text changed and no rule here can say which of the above it is |

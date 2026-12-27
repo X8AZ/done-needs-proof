@@ -11,8 +11,8 @@ kind     for differs/errors: cosmetic | small_drift | result | nondeterministic 
          small_drift     decimals moved by at most 1 part in 100,000, or noise around zero: beyond the tolerance,
                          real, and rarely of consequence
          result          a number, a value or the behaviour changed
-         nondeterministic the source draws unseeded random numbers or reads the clock, or its author marked the
-                         output as not to be compared
+         nondeterministic a second run in a new process printed something else again, or the source draws unseeded
+                         random numbers or reads the clock, or its author marked the output as not to be compared
          environment     the stated output shows a path of the author's machine
          incomplete      the page never defines a name the example uses, and no import supplies it
          unclassified    the text changed and no rule here can say which of the above it is
@@ -42,7 +42,7 @@ SEEDED = re.compile(r"seed\s*\(|random_state\s*=|default_rng\s*\(\s*\w|RandomSta
 NETWORK = re.compile(r"Network is unreachable|Name or service not known|Temporary failure in name resolution|"
                      r"Max retries exceeded|Connection refused|ConnectError|ConnectionError|gaierror|URLError|"
                      r"Failed to resolve|No address associated|Cannot connect to host|getaddrinfo|ConnectTimeout|"
-                     r"All connection attempts failed|network connection|Could not reach|offline", re.I)
+                     r"resolve host|\bDNS\b|All connection attempts failed|network connection|Could not reach|offline", re.I)
 NETWORK_TYPES = {"gaierror", "URLError", "ConnectionError", "ConnectError", "MaxRetryError", "ConnectTimeout",
                  "NewConnectionError", "ClientConnectorError", "ConnectionRefusedError", "SSLError", "ProxyError",
                  "LocalEntryNotFoundError", "OfflineModeIsEnabled", "ClientConnectorDNSError", "NameResolutionError"}
@@ -351,8 +351,9 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
         if c and c[0] in ("equal", "equal_int_float", "rtol", "printed_precision", "printed_precision_truncated"):
             return {"status": "differs", "kind": "cosmetic", "rule": applied[-1], "transforms": applied,
                     "max_rel_diff": c[1]}
-    ok_w, lw = literal(tw)
-    ok_g, lg = literal(tg)
+    (ok_w, lw), (ok_g, lg) = literal(w), literal(g)
+    if not (ok_w and ok_g):
+        (ok_w, lw), (ok_g, lg) = literal(tw), literal(tg)
     if ok_w and ok_g:
         try:
             if lw == lg and type(lw) is type(lg):
@@ -423,7 +424,7 @@ def environment_reason(exc: dict, own_modules: set[str]) -> str | None:
         return "needs_external_program"
     if SYSLIB.search(msg):
         return "needs_system_library"
-    if t in NETWORK_TYPES or NETWORK.search(msg) or exc.get("errno") in (101, -2, -3, 111):
+    if t in NETWORK_TYPES or set(exc.get("bases") or []) & (NETWORK_TYPES - {"URLError"}) or NETWORK.search(msg) or exc.get("errno") in (101, -2, -3, 111):
         return "needs_network"
     if t in ("FileNotFoundError", "NotADirectoryError") or re.search(r"no such file or directory", msg, re.I):
         return "needs_file_not_shipped"
@@ -492,6 +493,8 @@ def classify(ex: dict, rec: dict | None, ctx: dict) -> dict:
                 return {"status": "exact", "rule": "author_ignore_exception_detail", **base}
             return {"status": "differs", "kind": "cosmetic", "rule": "exception_message_changed", **base}
         env = environment_reason(exc, ctx.get("own_modules", set()))
+        if not env and rec.get("absent_files") and exc["type"] not in ("AttributeError", "NameError", "TypeError", "ImportError", "SyntaxError"):
+            env = "needs_file_not_shipped"      # the code names a file that is not there, and the library words it its own way
         if env:
             return {"status": "not_run", "rule": env, **base}
         if exc["type"] == "NameError" and exc.get("name") or rec.get("missing_name"):
@@ -519,6 +522,11 @@ def classify(ex: dict, rec: dict | None, ctx: dict) -> dict:
             v = {**v, "kind": "environment", "rule": "depends_on_files_of_the_authors_machine", "was_rule": v["rule"]}
         elif MACHINE_PATH.search(want):
             v = {**v, "kind": "environment", "rule": "stated_output_shows_a_machine_path", "was_rule": v["rule"]}
+        elif ctx.get("second_out") is not None:
+            if ADDR.sub("", ctx["second_out"]) != ADDR.sub("", got):
+                v = {**v, "kind": "nondeterministic", "rule": "changes_from_run_to_run", "was_rule": v["rule"]}
+            else:
+                v["same_in_a_second_run"] = True
     return v
 
 

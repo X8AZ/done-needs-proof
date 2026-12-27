@@ -11,7 +11,8 @@ Per package (see README.md in this folder for the full description):
   4 fresh uv environment, wheels only, the released version, dependencies as resolved now (the set is recorded)
   5 run the examples with no network, as a throwaway unprivileged user that sees only its own folder,
      under a memory, process-count and time limit (runner.py)
-  6 grade every stated output with the rules in classify.py; write OUTDIR/done/<name>.json; delete the environment
+  6 pages with an output that differs are run once more in a new process, to set apart what changes by itself;
+    grade every stated output with the rules in classify.py; write OUTDIR/done/<name>.json; delete the environment
 Unattended and resumable: a package whose done-file exists is skipped; kill the run and start it again with
 the same command. Needs root on Linux (unshare, mount, cgroup v1 memory controller), uv and git.
 """
@@ -490,12 +491,12 @@ exec setpriv --reuid "$SBX_UID" --regid "$SBX_UID" --clear-groups --no-new-privs
   env -i HOME=/mnt/sbx/home PATH=/mnt/sbx/venv/bin:/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 \
   MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
   VECLIB_MAXIMUM_THREADS=1 RAYON_NUM_THREADS=1 TF_CPP_MIN_LOG_LEVEL=3 PYTHONDONTWRITEBYTECODE=1 \
-  PYTHONWARNINGS=ignore TQDM_DISABLE=1 NO_COLOR=1 TERM=dumb COLUMNS=80 LINES=24 \
-  prlimit --core=0 --fsize=$((1024*1024*1024)) -- nice -n 10 /mnt/sbx/venv/bin/python -I /mnt/sbx/in/runner.py /mnt/sbx/in/examples.json
+  PYTHONWARNINGS=ignore TQDM_DISABLE=1 NO_COLOR=1 TERM=dumb COLUMNS=80 LINES=24 PYTHONHASHSEED="$HASHSEED" \
+  prlimit --core=0 --fsize=$((1024*1024*1024)) -- nice -n 10 /mnt/sbx/venv/bin/python -P -s /mnt/sbx/in/runner.py /mnt/sbx/in/examples.json
 """
 
 
-def sandbox_run(work: Path, slot: int, spec: dict) -> tuple[list[dict], dict]:
+def sandbox_run(work: Path, slot: int, spec: dict, hashseed: int = 0) -> tuple[list[dict], dict]:
     """No network, own PID and mount namespace, unprivileged uid, cgroup memory and pid limits."""
     (work / "in").mkdir(exist_ok=True)
     (work / "home").mkdir(exist_ok=True)
@@ -522,7 +523,7 @@ def sandbox_run(work: Path, slot: int, spec: dict) -> tuple[list[dict], dict]:
         except OSError as e:
             info[f"cgroup_{ctl}_error"] = str(e)[:120]
     env = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "PYSYS": sys.executable, "WORK": str(work), "SBX_UID": str(61000 + slot),
-           "HOME_MB": str(LIMITS["home_tmpfs_mb"]), "CG_MEM": str(cg.get("memory", "/nonexistent")),
+           "HASHSEED": str(hashseed), "HOME_MB": str(LIMITS["home_tmpfs_mb"]), "CG_MEM": str(cg.get("memory", "/nonexistent")),
            "CG_PID": str(cg.get("pids", "/nonexistent"))}
     cmd = ["unshare", "--net", "--mount", "--pid", "--fork", "--kill-child", "--mount-proc", "--propagation", "private",
            "--", "sh", "-c", SANDBOX_SH]
@@ -610,7 +611,18 @@ def cut(s: str) -> str:
     return s if len(s) <= TEXT_KEEP else s[:TEXT_KEEP] + f"\n[... {len(s) - TEXT_KEEP} more characters, sha256 {hashlib.sha256(s.encode()).hexdigest()[:16]}]"
 
 
-def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_base: dict) -> tuple[list[dict], dict]:
+def second_run(sources: list[dict], rows: list[dict], spec: dict, work: Path, slot: int) -> list[dict]:
+    """Run the pages that have an output that differs once more, in a new process with another hash seed. An output
+    that changes between the two runs is not a finding about the release."""
+    pages = {r["source"] for r in rows if r["status"] == "differs" and r["kind"] in ("result", "unclassified", "small_drift")}
+    if not pages:
+        return []
+    recs, _ = sandbox_run(work, slot, {**spec, "sources": [s for s in spec["sources"] if s["source"] in pages],
+                                       "deadline_secs": min(300, spec["deadline_secs"])}, hashseed=1)
+    return [{k: r[k] for k in ("source", "pass", "i", "out")} for r in recs if "i" in r and "event" not in r and not r.get("exc")]
+
+
+def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_base: dict, again: list[dict] = ()) -> tuple[list[dict], dict]:
     """One row per stated output. `recs` are the runner's records (possibly none at all)."""
     by: dict = collections.defaultdict(dict)       # (source, pass) -> i -> record
     begun: dict = collections.defaultdict(list)    # (source, pass) -> [i started]
@@ -632,6 +644,7 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
         elif ev is None and "i" in r:
             by[key][r["i"]] = r
     oom = bool(sinfo.get("oom_kills"))
+    second = {(r["source"], r["pass"], r["i"]): r["out"] for r in again}
     rows, extra = [], {"setup_statements_failed": 0}
     for s in sources:
         name = s["source"]
@@ -645,7 +658,7 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
             out, roots = {}, {}
             for e in s["examples"]:
                 rec = by[key].get(e["i"])
-                ctx = {**ctx_base, "tainted": taint[e["i"]], "files": files[e["i"]], "roots": roots}
+                ctx = {**ctx_base, "tainted": taint[e["i"]], "files": files[e["i"]], "second_out": second.get((name, pass_no, e["i"])), "roots": roots}
                 if rec is None:
                     if ctx_base.get("why_missing"):
                         pass
@@ -823,13 +836,16 @@ def do_package(pkg: dict, slot: int, args) -> dict:
             sinfo["earlier_runs_secs"] = round(earlier, 1)
             summary["sandbox"] = sinfo
             rows, extra = grade(pkg, sources, recs, sinfo, ctx)
+        again = second_run(sources, rows, spec, work, slot) if inst["ok"] and not STOP.is_set() else []
+        if again:
+            rows, extra = grade(pkg, sources, recs, sinfo, ctx, again)
         for r in rows:
             r["python"] = summary.get("python")
         summary.update(extra)
         # everything grading needs, so that a rule change can be applied later without running anything again
         (out / "raw").mkdir(exist_ok=True)
         with gzip.open(out / "raw" / f"{norm(pkg['name'])}.json.gz", "wt", encoding="utf-8") as f:
-            json.dump({"pkg": pkg, "sources": sources, "records": recs, "sandbox": sinfo,
+            json.dump({"pkg": pkg, "sources": sources, "records": recs, "second_run": again, "sandbox": sinfo,
                        "ctx": {**ctx, "own_modules": sorted(ctx["own_modules"])}}, f)
     except Exception as e:  # noqa: BLE001  (a rig failure on one package must not stop the run)
         summary["state"] = "rig_error"
@@ -884,7 +900,7 @@ def regrade(out: Path) -> tuple[int, int]:
             raw = json.load(fh)
         d = json.loads(done.read_text(encoding="utf-8"))
         ctx = {**raw["ctx"], "own_modules": set(raw["ctx"]["own_modules"])}
-        rows, extra = grade(raw["pkg"], raw["sources"], raw["records"], raw["sandbox"], ctx)
+        rows, extra = grade(raw["pkg"], raw["sources"], raw["records"], raw["sandbox"], ctx, raw.get("second_run") or [])
         for r in rows:
             r["python"] = d["summary"].get("python")
             r["package_state"] = d["summary"]["state"]

@@ -15,6 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import count_published  # noqa: E402
 import report  # noqa: E402
 
 
@@ -38,6 +39,11 @@ def main() -> int:
     add("RR-L01", f"The package list holds {n_list} packages, each with how it was chosen",
         "python3 -c \"import json;r=[json.loads(l) for l in open('packages.jsonl') if l.strip()];"
         "print('list =', sum(1 for x in r if x['how_chosen'] and x['version']))\"", n_list)
+    pub = count_published.count()
+    for cid, key, text in (("RR-L02", "no_stated_output", "Of the listed packages, {v} publish no example with a stated output that the rig reads"),
+                           ("RR-L03", "with_stated_output", "Of the listed packages, {v} publish at least one"),
+                           ("RR-L04", "stated_outputs", "The listed packages publish {v} stated outputs in all")):
+        add(cid, text.format(v=pub[key]), f"python3 count_published.py --get {key}", pub[key])
     num("RR-S01", "packages.attempted", "Sample: {v} packages were put through the rig")
     num("RR-S02", "packages.no_stated_output", "Sample: {v} packages publish no example with a stated output that the rig reads")
     num("RR-S03", "packages.ran", "Sample: {v} packages had their examples run")

@@ -191,6 +191,18 @@ def test_only_known_or_declared_modules_are_added():
     assert [rig.module_dist(m, d) for m in ("bs4", "numpy", "torch", "evil", "IPython")] == ["beautifulsoup4", "numpy", None, None, "ipython"]
 
 
+def test_second_run_network_types_and_absent_files():
+    def cl(want, rec, **ctx):
+        r = c.classify({"code": "f('data.h5')", "want": want, "options": {}}, rec, {"own_modules": set(), **ctx})
+        return r["status"], r.get("kind"), r["rule"]
+    assert cl("Au, Cu", {"out": "Cu, Au\n"}, second_out="Au, Cu\n") == ("differs", "nondeterministic", "changes_from_run_to_run")
+    assert cl("5.34", {"out": "5.01\n"}, second_out="5.01\n") == ("differs", "result", "number_changed")
+    assert cl("1", {"exc": {"type": "DNSError", "msg": "x", "bases": ["ConnectionError"]}})[2] == "needs_network"
+    e = {"type": "ValidationError", "msg": "Invalid dtype"}
+    assert cl("1", {"exc": e, "absent_files": ["data.h5"]})[2] == "needs_file_not_shipped" and cl("1", {"exc": e})[1] == "result"
+    assert c.compare_output("{'a': '\"x\"', 'b': 1}", "{'b': 1, 'a': '\"x\"'}")["rule"] == "same_python_literal"
+
+
 def test_file_listing_and_attribute_taint():
     assert c.file_flags([{"code": s} for s in ("import os", "f = os.listdir('.')", "g = sorted(f)", "g", "h = 1", "h")]) == [False, True, True, True, False, False]
     assert c.taint_flags([{"code": s} for s in ("a = A()", "a.val = lambda: time()", "a.val")]) == [False, True, True]

@@ -1,6 +1,6 @@
 """Runs inside the sandbox, as the throwaway user, with the package's own environment and no network.
 
-usage: python -I runner.py EXAMPLES.json     (records are written as JSON lines to the original stdout)
+usage: python -P -s runner.py EXAMPLES.json     (records are written as JSON lines to the original stdout)
 
 EXAMPLES.json: {"own_modules": [...], "sources": [{"source": str, "examples": [{"i", "code", "style", "skip"}]}],
                 "example_secs": 30, "source_secs": 120, "deadline_secs": 600}
@@ -154,6 +154,8 @@ def acted_on(code):
     return out
 
 
+FILE_NAME = re.compile(r"""['"]([\w./~-]+\.(?:h5|hdf5?|csv|tsv|txt|fits?|png|jpe?g|gif|tiff?|nc|json|ya?ml|npy|npz|xlsx?|parquet|"""
+                       r"""zip|gz|mp4|avi|wav|las|dat|pdf|xml|cif|pdb|db|sqlite|mat|pkl|root|nii|bam|fa|fasta|shp|geojson|reg))['"]""")
 SHOWS_ERROR = re.compile(r"Traceback \(|^\s*(?:\w+\.)*\w*(?:Error|Exception|Interrupt|Exit)\b", re.M)
 
 
@@ -290,6 +292,9 @@ def child(src, spec, out_fd, prelude_names, pass_no, blocks):
         if py2:
             rec["py2_print"] = True
         if exc is not None:
+            absent = [f for f in FILE_NAME.findall(ex["code"]) if not os.path.exists(os.path.expanduser(f))]
+            if absent:
+                rec["absent_files"] = absent[:5]
             try:
                 msg = str(exc)
             except Exception:  # noqa: BLE001
