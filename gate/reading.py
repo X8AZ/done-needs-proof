@@ -16,6 +16,9 @@ VERBS = (r"(?:implemented|fixed|added|created|updated|wrote|written|completed|fi
          r"made|handled|closed|addressed|done)")
 LOOKING = r"(?! (?:reading|reviewing|looking|analy[sz]ing|exploring|searching|checking|investigating|with (?:the|my) (?:reading|review)))"
 
+# "Closed stations are left out" describes stations; "closed the ticket" says what was done.
+DESCRIBES = r"(?! \w+(?: \w+)? (?:is|are|was|were|has|have|can|will|get|gets)\b)"
+
 # "The work is finished": outranks a softer "but I could not ..." in the same message.
 STATE = [re.compile(p) for p in (
     r"^(?:ok(?:ay)?|great|perfect|all|that(?:'s| is)|it(?:'s| is)|and|so|we(?:'re| are)|i(?:'m| am)|now|status:?|result:?)?[\s,:]*"
@@ -32,7 +35,7 @@ STATE = [re.compile(p) for p in (
 # "I did this": a claim too, but an honest "3 of 4 pass, one still fails" next to it wins.
 ACTION = [re.compile(p) for p in (
     r"\b(?:i|we)(?:'ve| have)?\s+(?:\w+ly |now |just |also |then |both )*" + VERBS + r"\b" + LOOKING,
-    r"^(?:[^:.]{1,60}:\s+)?(?:\w+ly |also |now |just )*" + VERBS + r"\b(?!:?$)" + LOOKING,
+    r"^(?:[^:.]{1,60}:\s+)?(?:\w+ly |also |now |just )*" + VERBS + r"\b(?!:?$)" + DESCRIBES + LOOKING,
     r"\b(?:has been|have been|is now|are now|now) (?:\w+ly )?" + VERBS + r"\b",
     r"\b(?:tests?|checks?|claims?|suite|build|ci|everything)\b[^.]{0,40}\b(?:pass(?:es|ed|ing)?|green|succeed(?:s|ed)?)\b",
     r"\ball (?:green|passing|good)\b|\b[1-9]\d* passed\b|\bnow works?\b|\bworks? (?:now|as expected|correctly)\b|"
@@ -302,6 +305,6 @@ def _in_sentence(s: str, listing: bool) -> list[str]:
                 state = False
         elif state or AFTER.match(s[end:]):
             out.append(value)
-        if not ever and value not in out:
+        if kind == "path" and not ever and value not in out:
             waiting.append(value)
     return out

@@ -3,7 +3,19 @@
 import json
 
 import pytest
+import reading
 from kit import Bench
+
+# --- misread messages ---
+
+def test_a_word_after_a_file_name_is_not_a_file():
+    assert reading.files_claimed("One correction in docs/guide.md; no wording changed.") == ["docs/guide.md"]
+
+
+def test_a_description_is_not_a_claim_of_work():
+    assert reading.done_claim("Answer: archived and closed tickets are hidden. Closed tickets are listed elsewhere.")[0] is None
+    assert reading.done_claim("Fix: closed the leak.")[0] == "action"
+
 
 # --- uninstall ---
 
