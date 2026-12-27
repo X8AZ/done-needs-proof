@@ -266,6 +266,7 @@ def install(args) -> int:
             text = exclude.read_text(encoding="utf-8") if exclude.is_file() else ""
             if line not in text.splitlines():
                 exclude.parent.mkdir(parents=True, exist_ok=True)
+                record.setdefault("exclude_was", base64.b64encode(exclude.read_bytes()).decode() if exclude.is_file() else None)
                 exclude.write_text(text + ("" if not text or text.endswith("\n") else "\n") + line + "\n", encoding="utf-8")
                 record.setdefault("excluded", []).append(line)
         elif agent != "hermes" and existed and done_gate.git(root, "ls-files", "--error-unmatch", str(path)) is not None:
@@ -275,7 +276,7 @@ def install(args) -> int:
     private(repo.dir / "install.json", record)
     if "hermes" in wanted:
         if args.approve_hermes:
-            shared["approved"] = approve_hermes(timeout, patterns)
+            approve_hermes(timeout, patterns, shared)
         private(shared_record(), shared)
     print(f"  gate         {app()}\n  log          {done_gate.home() / 'log.jsonl'}")
     if "hermes" not in wanted and not args.agents:
@@ -297,13 +298,45 @@ def allowlist() -> Path:
     return hermes.config_file().parent / "shell-hooks-allowlist.json"
 
 
-def approve_hermes(timeout, tools) -> bool:
-    """What Hermes writes itself when the person answers yes to its first-use question (documented as manual allowlisting)."""
-    value = done_gate.read_json(allowlist(), {})
+def read_approvals(raw: bytes) -> dict:
+    """The allowlist without the gate's approvals; an empty or unreadable one counts as empty."""
+    try:
+        value = json.loads(raw.decode("utf-8-sig"))
+    except ValueError:
+        value = {}
     value = value if isinstance(value, dict) else {}
-    have = [a for a in value.get("approvals", []) if MARK not in str(a.get("command"))]
-    private(allowlist(), {**value, "approvals": have + [{**p, "approved_at": done_gate.now()} for p in hermes_pairs(timeout, tools)]})
-    return True
+    have = value.get("approvals")
+    return {**value, "approvals": [a for a in have if MARK not in str(a)] if isinstance(have, list) else []}
+
+
+def approve_hermes(timeout, tools, shared) -> None:
+    """What Hermes writes itself when the person answers yes to its first-use question (documented as manual allowlisting)."""
+    raw = allowlist().read_bytes() if allowlist().is_file() else None
+    old = shared.get("allowlist")
+    if not (old and raw is not None and sha(raw) == old["written"]):
+        clean = raw if raw is None or MARK.encode() not in raw else json.dumps(read_approvals(raw), indent=2).encode()
+        old = {"original": None if clean is None else base64.b64encode(clean).decode()}
+    value = read_approvals(raw or b"")
+    value["approvals"] += [{**p, "approved_at": done_gate.now()} for p in hermes_pairs(timeout, tools)]
+    new = json.dumps(value, indent=2).encode()
+    replace_file(allowlist(), new)
+    if raw is None:
+        with contextlib.suppress(OSError):
+            os.chmod(allowlist(), 0o600)
+    shared.update(approved=True, allowlist={**old, "written": sha(new)})
+
+
+def unapprove_hermes(shared) -> None:
+    """The original bytes if nobody touched the file since, otherwise only the gate's approvals go."""
+    if not shared.get("approved") or not allowlist().is_file():
+        return
+    raw, old = allowlist().read_bytes(), shared.get("allowlist") or {}
+    if sha(raw) != old.get("written"):
+        replace_file(allowlist(), json.dumps(read_approvals(raw), indent=2).encode())
+    elif old["original"] is None:
+        allowlist().unlink()
+    else:
+        replace_file(allowlist(), base64.b64decode(old["original"]))
 
 
 def take_out(repo, agents) -> list:
@@ -336,10 +369,7 @@ def take_out(repo, agents) -> list:
                     replace_file(path, original)
                     print(f"  restored     {path}")
             if agent == "hermes":
-                if book.get("approved") and allowlist().is_file():
-                    value = done_gate.read_json(allowlist(), {})
-                    value["approvals"] = [a for a in value.get("approvals", []) if MARK not in str(a.get("command"))]
-                    done_gate.write_json(allowlist(), value)
+                unapprove_hermes(book)
                 shared_record().unlink()
             else:
                 del book[key]
@@ -368,7 +398,14 @@ def uninstall(args) -> int:
     exclude, _ = git_exclude(root)
     if exclude and exclude.is_file() and record.get("excluded"):
         lines = exclude.read_text(encoding="utf-8").splitlines(keepends=True)
-        exclude.write_text("".join(ln for ln in lines if ln.strip() not in record["excluded"]), encoding="utf-8")
+        kept = "".join(ln for ln in lines if ln.strip() not in record["excluded"]).encode("utf-8")
+        was = record.get("exclude_was", "")
+        if was is None and not kept:
+            exclude.unlink()
+        elif was and kept.rstrip(b"\r\n") == base64.b64decode(was).rstrip(b"\r\n"):
+            exclude.write_bytes(base64.b64decode(was))        # its last line had no line end before
+        else:
+            exclude.write_bytes(kept)
     if problems:
         print("NOT FULLY REMOVED. These still call the gate; take the lines with done_gate.py out by hand, then run this again:")
         print("\n".join("  " + p for p in problems))
@@ -461,7 +498,9 @@ def check(root: Path) -> int:
         elif agent == "cursor":
             todo.append("Cursor: open Settings > Hooks and see that the done_gate entries are listed. Cloud agents may not run stop hooks: use the board's hand-in step for them.")
         elif agent == "hermes":
-            have = {(a.get("event"), a.get("command")) for a in done_gate.read_json(allowlist(), {}).get("approvals", []) if isinstance(a, dict)}
+            have = set()
+            with contextlib.suppress(OSError, ValueError, AttributeError, TypeError):
+                have = {(a.get("event"), a.get("command")) for a in done_gate.read_json(allowlist(), {}).get("approvals", []) if isinstance(a, dict)}
             if not {(p["event"], p["command"]) for p in hermes_pairs()} <= have:
                 todo.append("Hermes: its hooks are not approved yet, so it skips them. Run this installer with --approve-hermes, or start `hermes chat` once and answer yes.")
     if todo:
