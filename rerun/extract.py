@@ -26,6 +26,7 @@ IN = re.compile(r"^(\s*)In \[(\d+)\]: ?(.*)$")
 OUT = re.compile(r"^\s*Out\[\d+\]: ?")
 DIRECTIVE = re.compile(r"^(\s*)\.\. (testcode|testoutput|testsetup|testcleanup|doctest|ipython)::(.*)$")
 FENCE = re.compile(r"^\s*(```+|~~~+)\s*\{?\.?([\w+-]*)")
+RST_FENCE = re.compile(r"^\s*(```+)\s*\{?\.?([\w+-]*)")      # in reStructuredText a line of '~~~' underlines a heading
 OPTION = re.compile(r"#\s*doctest:\s*([^\n#]*)")
 OPTION_NAMES = ("SKIP", "ELLIPSIS", "NORMALIZE_WHITESPACE", "IGNORE_EXCEPTION_DETAIL",
                 "FLOAT_CMP", "IGNORE_OUTPUT", "SHOW_WARNINGS", "REMOTE_DATA", "IGNORE_WARNINGS")   # second line: pytest-doctestplus
@@ -110,6 +111,25 @@ def _unprompt(body: list[str]) -> str:
     return "\n".join(out)
 
 
+def _leading_code(body: list[str]) -> str | None:
+    """Code typed above the first prompt of a block ('class A: ...', then '>>> A()'). A docstring quote that
+    opens the transcript is dropped."""
+    k = next((k for k, b in enumerate(body) if PS1.match(b) or IN.match(b)), None)
+    if not k:
+        return None
+    head = body[:k]
+    while head and re.fullmatch(r"\s*(?:\"\"\"|\'\'\')?\s*", head[-1]):
+        head = head[:-1]
+    return _plain_block(head) if head else None
+
+
+def _useful(src: str) -> bool:
+    """Literal blocks are often shell or data: take one only if it imports, defines, assigns or calls something."""
+    return bool(re.search(r"=|\(|^\s*(?:import|from)\s", src, re.M)) and any(
+        isinstance(nd, (ast.Import, ast.ImportFrom, ast.Assign, ast.FunctionDef, ast.ClassDef, ast.With, ast.For))
+        or isinstance(nd, ast.Expr) and isinstance(nd.value, ast.Call) for nd in ast.parse(src).body)
+
+
 def _plain_block(lines: list[str]) -> str | None:
     """The code of a python block that shows no prompt, dedented; None when it is not runnable python."""
     if any(PS1.match(b) or IN.match(b) for b in lines):
@@ -145,6 +165,7 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
     text = text.replace("\r\n", "\n").replace("\r", "\n").expandtabs()
     lines = text.split("\n")
     out: list[dict] = []
+    fence = FENCE if markdown else RST_FENCE
     i, n = 0, len(lines)
     fence_lang, fence_start, fence_has_prompt = None, 0, False
     reversed_at: set[int] = set()     # lines where '>>>' marks an output
@@ -169,21 +190,27 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
                 out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
                 i = j
             else:
+                src = _leading_code(body)
+                if src:
+                    out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
                 i += 1
             continue
         if fence_lang is None and not markdown and re.search(r"\S.*::\s*$", ln) and not re.match(r"\s*(?:\.\.\s|:+\s*$)", ln) and not PS1.match(ln):
             body, j = _block(lines, i, len(ln) - len(ln.lstrip()))     # 'as follows::' and an indented literal block
             src = _plain_block(body)
-            if src and re.search(r"=|\(|^\s*(?:import|from)\s", src, re.M) and any(
-                    isinstance(nd, (ast.Import, ast.ImportFrom, ast.Assign, ast.FunctionDef, ast.ClassDef, ast.With, ast.For))
-                    or isinstance(nd, ast.Expr) and isinstance(nd.value, ast.Call) for nd in ast.parse(src).body):
+            if src and _useful(src):
                 out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
                 i = j
                 continue
-        f = FENCE.match(ln)
+            src = _leading_code(body)
+            if src and _useful(src):
+                out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
+                i += 1
+                continue
+        f = fence.match(ln)
         if f and fence_lang is None and f.group(2).lower() in PY_FENCE:
             j = i + 1
-            while j < n and not (FENCE.match(lines[j]) and not FENCE.match(lines[j]).group(2)):
+            while j < n and not (fence.match(lines[j]) and not fence.match(lines[j]).group(2)):
                 j += 1
             src = _plain_block(lines[i + 1:j])
             if src and j < n:
@@ -243,7 +270,7 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
             want = []
             while j < n:
                 w = lines[j]
-                if not w.strip() or PS1.match(w) or FENCE.match(w) or IN.match(w) or re.match(r"^\s*>> ?\w", w) \
+                if not w.strip() or PS1.match(w) or fence.match(w) or IN.match(w) or re.match(r"^\s*>> ?\w", w) \
                         or re.fullmatch(r"\s*(?:\"\"\"|\'\'\')\s*", w) and parses("\n".join(code)):   # a mistyped prompt, or the end of a docstring shown as source
                     break
                 if len(w) - len(w.lstrip()) < indent:  # dedent: the transcript block ended
@@ -290,7 +317,7 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
             want, seen_out = [], False
             while j < n:
                 w = lines[j]
-                if IN.match(w) or FENCE.match(w) or PS1.match(w):
+                if IN.match(w) or fence.match(w) or PS1.match(w):
                     break
                 if not w.strip():
                     # one blank line may separate printed text from Out[n]; otherwise a blank line ends the cell

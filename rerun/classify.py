@@ -375,10 +375,13 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
     if nc and nc[0] == "changed":
         return {"status": "differs", "kind": "result", "rule": "number_changed", "max_rel_diff": nc[1],
                 "transforms": applied}
+    if isinstance(lw, str) and isinstance(lg, bytes) and ok_w and ok_g and lw.encode("latin-1", "replace") == lg:
+        return {"status": "differs", "kind": "cosmetic", "rule": "python2_string_shown_for_bytes"}
     if ok_w and ok_g:
         return {"status": "differs", "kind": "result", "rule": "value_changed"}
     if not g:
-        return {"status": "differs", "kind": "unclassified", "rule": "no_output_produced"}
+        # the page shows a value and the statement now returns None: a change; for any other text, no telling
+        return {"status": "differs", "kind": "result" if ok_w else "unclassified", "rule": "no_output_produced"}
     wrap = same_tokens_extra_wrapper(tw, tg)
     if wrap == "same":
         return {"status": "differs", "kind": "cosmetic", "rule": "same_values_different_wrapper", "transforms": applied}
@@ -433,7 +436,7 @@ def environment_reason(exc: dict, own_modules: set[str]) -> str | None:
     if t == "Error" and "locale" in msg or t == "TclError" or "DISPLAY" in msg or "no display" in msg.lower():
         return "needs_display_or_locale"
     if re.search(r"\b(?:pip|conda|mamba) install\b|optional dependenc|requires the '?[\w-]+'? (?:package|module|library)|"
-                 r"(?:is|are) not installed|must be installed|needs to be installed|[Pp]lease install", msg):
+                 r"(?:is|are) not installed|not found in your environment|must be installed|needs to be installed|[Pp]lease install", msg):
         return "needs_optional_dependency"
     return None
 
@@ -522,6 +525,8 @@ def classify(ex: dict, rec: dict | None, ctx: dict) -> dict:
             v = {**v, "kind": "environment", "rule": "depends_on_files_of_the_authors_machine", "was_rule": v["rule"]}
         elif MACHINE_PATH.search(want):
             v = {**v, "kind": "environment", "rule": "stated_output_shows_a_machine_path", "was_rule": v["rule"]}
+        elif ctx.get("skipped"):
+            return {"status": "not_run", "rule": "depends_on_a_step_the_author_marked_skip", "was_rule": v["rule"]}
         elif ctx.get("second_out") is not None:
             if ADDR.sub("", ctx["second_out"]) != ADDR.sub("", got):
                 v = {**v, "kind": "nondeterministic", "rule": "changes_from_run_to_run", "was_rule": v["rule"]}
@@ -547,6 +552,45 @@ def _names(code: str) -> tuple[set[str], set[str]]:
 def file_flags(examples: list[dict]) -> list[bool]:
     """Same tracking for examples that list whatever files happen to be on the machine."""
     return taint_flags(examples, FILES)
+
+
+def skip_flags(examples: list[dict]) -> list[bool]:
+    """For each example: does it depend on a statement its author marked to be skipped? 'BFGS(h2).run()  # +SKIP'
+    may change h2, and what is then written to 'db' from h2, and what is read back from 'db'."""
+    out, tainted = [], set()
+    for e in examples:
+        loads, stores = _names(e["code"])
+        opts = e.get("options", {})
+        hit = bool(loads & tainted)
+        if opts.get("SKIP"):
+            shown = re.match(r"\s*(?:print\(|for |\w+\s*$)", e["code"])
+            touched = set() if shown else {n for n in loads if n[:1].islower() and n not in PURE and n not in _callees(e["code"])}
+            tainted |= stores | touched
+        elif hit:
+            tainted |= stores | _receivers(e["code"])
+        else:
+            tainted -= stores
+        out.append(hit)
+    return out
+
+
+PURE = {"print", "len", "np", "plt", "pd", "range", "str", "type", "list", "dict", "sorted", "repr", "time", "os", "sys"}
+
+
+def _callees(code: str) -> set[str]:
+    try:
+        return {n.func.id for n in ast.walk(ast.parse(code)) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
+    except SyntaxError:
+        return set()
+
+
+def _receivers(code: str) -> set[str]:
+    """'db.write(h2)' -> {'db'}"""
+    try:
+        return {n.func.value.id for n in ast.walk(ast.parse(code)) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                and isinstance(n.func.value, ast.Name)} - PURE
+    except SyntaxError:
+        return set()
 
 
 def taint_flags(examples: list[dict], what: re.Pattern = NONDET) -> list[bool]:

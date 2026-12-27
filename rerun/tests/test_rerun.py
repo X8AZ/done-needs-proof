@@ -50,7 +50,8 @@ def test_result_and_unclassified():
     assert v("5 apples", "5 rotten apples") == ("differs", "unclassified", "text_changed")
     assert v("x is valid", "x is not valid") == ("differs", "unclassified", "text_changed")
     assert v("<Quantity(1.98287528e+14, 'fathom / fortnight')>", 'Quantity(198287924976377.94, "fathom / fortnight")') == ("differs", "small_drift", "number_moved_less_than_1e-5")
-    assert v("42", "") == ("differs", "unclassified", "no_output_produced")
+    assert v("42", "") == ("differs", "result", "no_output_produced")       # a value was shown, now None
+    assert v("some words", "") == ("differs", "unclassified", "no_output_produced")
 
 
 def cl(code, want, rec, **ctx):
@@ -208,6 +209,23 @@ def test_a_prompt_that_marks_the_output():
     assert [(r["code"], r["want"]) for r in e if r["want"]] == [("r = f()\nr.ok", "True"), ("# next\nr.kind", "'A'")]
     e = x.extract(">>> f()\nname\n>>> 5\n5\n")
     assert [(r["code"], r["want"]) for r in e if r["want"]] == [("f()", "name"), ("5", "5")]
+
+
+def test_code_above_the_first_prompt_and_rst_headings():
+    rst = "Title\n~~~~~\n\nAn example::\n\n    class A:\n        b = 1\n\n    \"\"\"\n    >>> A().b\n    1\n\nAnother::\n\n    import os\n    c = 2\n\n::\n\n    >>> c\n    2\n"
+    e = x.extract(rst)
+    assert [(r["style"], r["code"], r["want"]) for r in e] == [
+        ("block", "class A:\n    b = 1", ""), ("doctest", "A().b", "1"), ("block", "import os\nc = 2", ""), ("doctest", "c", "2")]
+
+
+def test_a_skipped_step_taints_what_follows_from_it():
+    ex = [{"code": k, "options": o} for k, o in (("BFGS(h2).run()", {"SKIP": True}), ("db.write(h2)", {}), ("h = Atoms('H')", {}),
+                                                ("e = db.get(1)", {}), ("h.x", {}), ("print(e)", {}), ("e = 3", {}), ("e", {}))]
+    assert c.skip_flags(ex) == [False, True, False, True, False, True, False, False]
+    r = c.classify({"code": "print(e)", "want": "5.3", "options": {}}, {"out": "5.0\n"}, {"own_modules": set(), "skipped": True})
+    assert (r["status"], r["rule"]) == ("not_run", "depends_on_a_step_the_author_marked_skip")
+    assert c.compare_output("'abc'", "b'abc'")["rule"] == "python2_string_shown_for_bytes"
+    assert c.compare_output("'abc'", "b'abd'")["kind"] == "result"
 
 
 def test_file_listing_and_attribute_taint():

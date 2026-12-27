@@ -49,7 +49,7 @@ sys.path.insert(0, str(HERE))
 import classify  # noqa: E402
 import extract  # noqa: E402
 
-RIG_VERSION = "0.2"
+RIG_VERSION = "0.3"
 PYTHONS = ["/usr/local/bin/python3.13", "/usr/bin/python3.12", "/usr/bin/python3.11"]
 UA = {"User-Agent": "rerun-rig/0.1 (research software example re-run)"}
 LIMITS = {
@@ -649,16 +649,17 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
     for s in sources:
         name = s["source"]
         taint, files = classify.taint_flags(s["examples"]), classify.file_flags(s["examples"])
+        skipped = classify.skip_flags(s["examples"])
 
         def verdicts(pass_no: int) -> dict:
             key = (name, pass_no)
             why = stopped.get(key)
             started = begun.get(key, [])
             dead_at = started[-1] if why and started and started[-1] not in by[key] else None
-            out, roots = {}, {}
+            out, roots, patches = {}, {}, []
             for e in s["examples"]:
                 rec = by[key].get(e["i"])
-                ctx = {**ctx_base, "tainted": taint[e["i"]], "files": files[e["i"]], "second_out": second.get((name, pass_no, e["i"])), "roots": roots}
+                ctx = {**ctx_base, "tainted": taint[e["i"]], "files": files[e["i"]], "skipped": skipped[e["i"]], "second_out": second.get((name, pass_no, e["i"])), "roots": roots}
                 if rec is None:
                     if ctx_base.get("why_missing"):
                         pass
@@ -678,6 +679,13 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
                     elif pass_no == 1 and key not in prelude:
                         ctx["why_missing"] = "package_time_limit" if any(r.get("event") == "deadline" for r in recs) else "sandbox_failed"
                 v = classify.classify(e, rec, ctx)
+                if v["status"] == "errors" and v.get("exception", "").startswith("AttributeError") and patches:
+                    # the page imports a module only for what it adds to the package, and that module is not here
+                    v = {"status": "not_run", "rule": patches[-1][1], "root": patches[-1][0], "exception": v["exception"], "was_rule": v["rule"]}
+                elif v["status"] == "not_run" and v["rule"].startswith("needs_module") and "root" not in v:
+                    m = re.fullmatch(r"import (\w+)", e["code"].strip())
+                    if m and not any(re.search(rf"\b{m.group(1)}\b", x["code"]) for x in s["examples"] if x["i"] > e["i"]):
+                        patches.append((e["i"], v["rule"]))
                 if rec is not None and not rec.get("died"):
                     v["_actual"] = rec.get("out", "") + (("\n" if rec.get("out") else "") + v["exception"] if "exception" in v else "")
                     v["_secs"] = rec.get("secs")
@@ -724,6 +732,10 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
                         repair["actual"] = cut(r.get("_actual", ""))[:1000]
                     # still an error with a guessed import: the guess may be the wrong one, so nothing is claimed
                     v["repair"] = repair
+                name_gap = False
+            if name_gap and v["status"] == "errors" and b and b["rule"].startswith(("after_", "source_time_limit", "package_time_limit", "memory_limit")):
+                # with the page's own code blocks the name is defined, but that pass hit a limit before this statement
+                v = {**b, "page_code_blocks_used": True, "transcript_alone": v["rule"]}
             row = {"id": f"{norm(pkg['name'])}/{name}#{e['i']}", "package": pkg["name"], "version": pkg["version"],
                    "source": name, "origin": s["origin"], "example": e["i"], "line": e["line"], "style": e["style"],
                    "code": cut(e["code"]), "expected": cut(e["want"]), "actual": cut(v.pop("_actual", "")),
