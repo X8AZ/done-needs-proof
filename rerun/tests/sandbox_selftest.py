@@ -45,6 +45,11 @@ def main() -> int:
         ("has no network", "import socket; socket.create_connection(('1.1.1.1', 443), 3)", lambda r: r.get("exc")),
         ("cannot reach the host's proxy on localhost", "import socket; socket.create_connection(('127.0.0.1', int(%r)), 3)"
          % (os.environ.get("HTTPS_PROXY", "http://127.0.0.1:1").rsplit(":", 1)[-1].strip("/") or "1"), lambda r: r.get("exc")),
+        ("a server on its own loopback works", "import socket; a = socket.create_server(('127.0.0.1', 0)); b = socket.create_connection(a.getsockname(), 3); print('up')",
+         lambda r: r["out"].strip() == "up"),
+        ("an attempt to reach another machine is noted even when swallowed",
+         "import socket\ntry:\n    socket.getaddrinfo('example.org', 80)\nexcept OSError:\n    pass\n", lambda r: r.get("net") and not r.get("exc")),
+        ("output of C code and child processes is captured", "import subprocess; _ = subprocess.run(['echo', 'child'])", lambda r: r["out"].strip() == "child"),
         ("sees no other processes", "import os; len([p for p in os.listdir('/proc') if p.isdigit()])", lambda r: int(r["out"]) < 10),
         ("has no inherited secrets in its environment", "import os; sorted(k for k in os.environ if 'TOKEN' in k or 'KEY' in k or 'PROXY' in k.upper())",
          lambda r: r["out"].strip() == "[]"),

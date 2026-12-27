@@ -5,11 +5,14 @@ status   exact      reproduces exactly as stated
          differs    ran and printed something else
          errors     raised when the documentation shows a result
          not_run    could not be run here; the rule says why
-kind     for differs/errors: cosmetic | result | nondeterministic | unclassified
+kind     for differs/errors: cosmetic | result | nondeterministic | environment | incomplete | unclassified
          cosmetic        the value is the same, the text is not (repr change, whitespace, quote style, an
                          import the transcript left out and that the rig could supply)
          result          a number, a value or the behaviour changed
-         nondeterministic the source draws unseeded random numbers or reads the clock
+         nondeterministic the source draws unseeded random numbers or reads the clock, or its author marked the
+                         output as not to be compared
+         environment     the stated output shows a path of the author's machine
+         incomplete      the page never defines a name the example uses, and no import supplies it
          unclassified    the text changed and no rule here can say which of the above it is
 rule     the name of the first rule in the ladder that matched; rules are tried in the order they are written.
 
@@ -32,7 +35,7 @@ NP_BOOL = re.compile(r"\b(?:np|numpy)\.(True|False)_\b")
 ARRAY_NOISE = re.compile(r",\s*(?:dtype=[\w.'<>|\[\]= ]+?|shape=\([\d, ]*\))(?=[,)])")
 PY2 = re.compile(r"\bu(?=['\"])|(?<=\d)L\b")
 NONDET = re.compile(r"\b(random|rand|randn|randint|uuid\d?|urandom|shuffle|now|today|utcnow|time\.time|perf_counter|"
-                    r"timeit|getpid|id|hash|default_rng|normal|uniform|choice|sample|token_hex)\s*\(|^\s*%time", re.M)
+                    r"timeit|getpid|id|hash|default_rng|normal|uniform|choice|sample|token_hex)\s*\(|\btime\(\)|^\s*%time", re.M)
 SEEDED = re.compile(r"seed\s*\(|random_state\s*=|default_rng\s*\(\s*\w|RandomState\s*\(\s*\d|PRNGKey\s*\(|manual_seed|seed\s*=")
 NETWORK = re.compile(r"Network is unreachable|Name or service not known|Temporary failure in name resolution|"
                      r"Max retries exceeded|Connection refused|ConnectError|ConnectionError|gaierror|URLError|"
@@ -41,6 +44,14 @@ NETWORK = re.compile(r"Network is unreachable|Name or service not known|Temporar
 NETWORK_TYPES = {"gaierror", "URLError", "ConnectionError", "ConnectError", "MaxRetryError", "ConnectTimeout",
                  "NewConnectionError", "ClientConnectorError", "ConnectionRefusedError", "SSLError", "ProxyError",
                  "LocalEntryNotFoundError", "OfflineModeIsEnabled", "ClientConnectorDNSError", "NameResolutionError"}
+CREDENTIALS = re.compile(r"\bAPI[ _-]?key|access[ _-]token|\bcredentials?\b|\blog ?in\b|authenticat|unauthori[sz]ed|identifying you|"
+                         r"(?:set|provide|missing)\b.{0,40}\b(?:token|password|secret)\b", re.I)
+PROGRAM = re.compile(r"error code 127|exit status 127|command not found|executable .{0,60}(?:not|be) found|not (?:found )?(?:in|on) (?:your |the )?\$?PATH\b|"
+                     r"(?:could|can)(?: ?not|n't) find .{0,40}(?:executable|binary|program)", re.I)
+SYSLIB = re.compile(r"cannot open shared object|librar(?:y|ies) (?:was |is |were )?not found|(?:could|can)(?: ?not|n't) (?:find|load) .{0,40}librar|"
+                    r"no (?:usable )?.{0,20}(?:shared|native|system) library", re.I)
+HOME = re.compile(r"/mnt/sbx/home|/Users/[\w.-]+|/home/[\w.-]+|/root\b|[A-Za-z]:(?:\\\\?|/)Users(?:\\\\?|/)[\w.-]+")
+MACHINE_PATH = re.compile(r"(?:^|[\s'\"(=])(?:/(?:opt|usr|Users|home|var|tmp|private|Library|mnt|data)/|[A-Za-z]:\\)")
 TRACEBACK = re.compile(r"^\s*Traceback \((?:most recent call last|innermost last)\):", re.M)
 
 
@@ -72,15 +83,24 @@ def _decimals(tok: str) -> float:
     return 0.5 * 10.0 ** (exp - frac)
 
 
+def _truncates(a: str, b: str) -> bool:
+    if _decimals(a) == _decimals(b):
+        return False
+    short, long = (a, b) if _decimals(a) > _decimals(b) else (b, a)
+    x, y = abs(float(short)), abs(float(long))
+    return float(short) * float(long) > 0 and 0 <= y - x < 2 * _decimals(short) * (1 - 1e-9) \
+        and len(re.sub(r"[eE].*|\D", "", short).lstrip("0")) >= 4
+
+
 def numbers_close(w: str, g: str) -> tuple[str, float] | None:
     """Same text once every number is blanked (whitespace ignored). Returns (how, largest relative
-    difference): how is 'equal', 'equal_int_float', 'rtol', 'printed_precision' or 'changed'. None when the
+    difference): how is 'equal', 'equal_int_float', 'rtol', 'printed_precision', 'printed_precision_truncated' or 'changed'. None when the
     skeletons differ."""
     wn, gn = NUM.findall(w), NUM.findall(g)
     if not wn or len(wn) != len(gn) or nows(NUM.sub("#", w)) != nows(NUM.sub("#", g)):
         return None
     how, worst = "equal", 0.0
-    rank = {"equal": 0, "equal_int_float": 0.5, "rtol": 1, "printed_precision": 2, "changed": 3}
+    rank = {"equal": 0, "equal_int_float": 0.5, "rtol": 1, "printed_precision": 2, "printed_precision_truncated": 2.5, "changed": 3}
     for a, b in zip(wn, gn):
         try:
             x, y = float(a), float(b)
@@ -97,6 +117,8 @@ def numbers_close(w: str, g: str) -> tuple[str, float] | None:
             h = "rtol"
         elif not any_int and abs(x - y) <= max(_decimals(a), _decimals(b)) * (1 + 1e-9) and _decimals(a) != _decimals(b):
             h = "printed_precision"  # one side prints fewer digits and the other rounds to it
+        elif not any_int and _truncates(a, b):
+            h = "printed_precision_truncated"  # the shorter side cut the digits off instead of rounding
         else:
             h = "changed"
         if rank[h] > rank[how]:
@@ -172,7 +194,12 @@ def _t_wrap(w, g):
 
 
 def _t_addr(w, g):
-    return ADDR.sub("0x", w), ADDR.sub("0x", g)
+    f = lambda s: re.sub(r"(<[A-Za-z][\w. ]* )\d{9,}>", r"\1ID>", ADDR.sub("0x", s))  # noqa: E731  also '<parsing state 4504427096>'
+    return f(w), f(g)
+
+
+def _t_home(w, g):
+    return HOME.sub("~", w), HOME.sub("~", g)
 
 
 def _t_np_scalar(w, g):
@@ -200,6 +227,18 @@ def _t_angle(w, g):
     return (f(w), f(g)) if w.startswith("<") != g.startswith("<") else (w, g)
 
 
+def _t_class_function(w, g):
+    # '<function __main__.f(x: int) -> int>' (IPython) against '<function f at 0x...>' (plain repr)
+    # and '<class 'pkg.mod.Name'>' against '<type 'pkg.Name'>' or IPython's 'pkg.Name'
+    if re.search(r"<(?:class|type) '", w + g):
+        c = lambda s: re.sub(r"<(?:class|type) '(?:\w+\.)*(?:<locals>\.)?(\w+)'>", r"<class \1>", s)  # noqa: E731
+        w, g = c(w), c(g)
+        if re.fullmatch(r"(?:\w+\.)*\w+", w) and re.fullmatch(r"<class \w+>", g):
+            w = f"<class {w.split('.')[-1]}>"
+    f = lambda s: re.sub(r"<function (?:[\w.]+\.)?(\w+)(?:\(.*?\)(?: -> [^>]+)?| at 0x[0-9a-fA-F]*)>", r"<function \1>", s)  # noqa: E731
+    return f(w), f(g)
+
+
 def _t_py2(w, g):
     return PY2.sub("", w), PY2.sub("", g)
 
@@ -211,7 +250,46 @@ def _t_nan(w, g):
 
 TRANSFORMS = [("stated_output_has_trailing_comment", _t_annotation), ("ansi_colour_codes", _t_ansi), ("terminal_line_wrap", _t_wrap),
               ("memory_address", _t_addr), ("numpy2_scalar_repr", _t_np_scalar), ("numpy_array_dtype_or_shape", _t_array),
-              ("quote_style", _t_quotes), ("angle_bracket_repr", _t_angle), ("python2_repr", _t_py2), ("nan_inf_spelling", _t_nan)]
+              ("quote_style", _t_quotes), ("class_or_function_repr_style", _t_class_function), ("angle_bracket_repr", _t_angle), ("home_directory_path", _t_home), ("python2_repr", _t_py2), ("nan_inf_spelling", _t_nan)]
+
+
+def _float_cmp(w: str, g: str, rtol: float = 1e-5, atol: float = 1e-8) -> bool:
+    """pytest-doctestplus FLOAT_CMP, which the author asked for on this example: same text, numbers within rtol."""
+    if nows(NUM.sub("#", w)) != nows(NUM.sub("#", g)):
+        return False
+    a, b = NUM.findall(w), NUM.findall(g)
+    return len(a) == len(b) > 0 and all(abs(float(x) - float(y)) <= atol + rtol * abs(float(x)) for x, y in zip(a, b))
+
+
+def _only_near_zero(w: str, g: str) -> bool:
+    """The only numbers that changed are tiny (both below 1e-7) next to others in the same output that did not."""
+    pairs = [(float(x), float(y)) for x, y in zip(NUM.findall(w), NUM.findall(g))]
+    off = [(x, y) for x, y in pairs if abs(x - y) > ATOL * 1e-6 + RTOL * abs(x)]
+    top = max((abs(x) for x, _ in pairs), default=0.0)
+    return bool(off) and top > 1e-3 and all(max(abs(x), abs(y)) < 1e-7 for x, y in off)
+
+
+def _elements(s: str) -> list:
+    out = []
+    for t in TOKEN.findall(s):
+        try:
+            out.append(("n", float(t)))
+        except ValueError:
+            out.append(("w", t))
+    return sorted(out)
+
+
+FIELD = re.compile(r",?\s*\b([A-Za-z_]\w*)=('[^']*'|\"[^\"]*\"|[^\s,()\[\]{}<>'\"]+)(?=[\s,)\]>])")
+
+
+def fields_added(w: str, g: str) -> list[str] | None:
+    """Names of the 'name=value' fields that only one side's repr shows, when everything else is the same."""
+    a, b = {m.group(1) for m in FIELD.finditer(w)}, {m.group(1) for m in FIELD.finditer(g)}
+    odd = a ^ b
+    if not odd or len(odd) > 3:
+        return None
+    f = lambda s: nows(FIELD.sub(lambda m: "" if m.group(1) in odd else m.group(0), s)).replace("(,", "(")  # noqa: E731
+    return sorted(odd) if f(w) == f(g) and len(f(w)) > 6 else None
 
 
 def compare_output(want: str, got: str, options: dict | None = None) -> dict:
@@ -224,17 +302,23 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
         return {"status": "exact", "rule": "exact_text_common_indent_removed"}
     if ellipsis_match(w, g):
         return {"status": "exact", "rule": "stated_ellipsis"}
+    if textwrap.dedent(w) and textwrap.dedent(g).startswith(textwrap.dedent(w) + "\n\n"):
+        # a blank line ends the stated output in every doctest-style reader; the page goes on after it
+        return {"status": "exact", "rule": "exact_text_up_to_blank_line"}
     if options.get("NORMALIZE_WHITESPACE") and " ".join(w.split()) == " ".join(g.split()):
         return {"status": "exact", "rule": "author_normalize_whitespace"}
     if options.get("ELLIPSIS") and options.get("NORMALIZE_WHITESPACE") and ellipsis_match(" ".join(w.split()), " ".join(g.split())):
         return {"status": "exact", "rule": "author_ellipsis_normalize_whitespace"}
     nc = numbers_close(w, g)
-    if nc and nc[0] in ("rtol", "printed_precision", "equal") and nows(w) != nows(g):
+    if nc and nc[0] in ("rtol", "printed_precision", "printed_precision_truncated", "equal") and nows(w) != nows(g):
         return {"status": "tolerance", "rule": {"rtol": "numeric_rtol_1e-6", "printed_precision": "numeric_printed_precision",
+                                                "printed_precision_truncated": "numeric_printed_precision_truncated",
                                                 "equal": "numeric_same_value_more_digits"}[nc[0]], "max_rel_diff": nc[1]}
     if nows(w) == nows(g):
         return {"status": "differs", "kind": "cosmetic", "rule": "whitespace_only"}
-    if ellipsis_match(" ".join(w.split()), " ".join(g.split())):
+    if options.get("FLOAT_CMP") and _float_cmp(w, g):
+        return {"status": "tolerance", "rule": "author_float_cmp_rtol_1e-5", "max_rel_diff": numbers_close(w, g)[1]}
+    if "..." in w and ellipsis_match(nows(w), nows(g)):
         return {"status": "differs", "kind": "cosmetic", "rule": "whitespace_only_with_stated_ellipsis"}
     tw, tg, applied = w, g, []
     for name, fn in TRANSFORMS:
@@ -243,10 +327,10 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
             continue
         tw, tg = nw, ng
         applied.append(name)
-        if nows(tw) == nows(tg) or ellipsis_match(" ".join(tw.split()), " ".join(tg.split())):
+        if nows(tw) == nows(tg) or "..." in tw and ellipsis_match(nows(tw), nows(tg)):
             return {"status": "differs", "kind": "cosmetic", "rule": applied[-1], "transforms": applied}
         c = numbers_close(tw, tg)
-        if c and c[0] in ("equal", "equal_int_float", "rtol", "printed_precision"):
+        if c and c[0] in ("equal", "equal_int_float", "rtol", "printed_precision", "printed_precision_truncated"):
             return {"status": "differs", "kind": "cosmetic", "rule": applied[-1], "transforms": applied,
                     "max_rel_diff": c[1]}
     ok_w, lw = literal(tw)
@@ -260,6 +344,15 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
     nc = numbers_close(tw, tg)
     if nc and nc[0] in ("equal", "equal_int_float"):  # 1 against 1.0
         return {"status": "differs", "kind": "cosmetic", "rule": "same_number_different_format", "transforms": applied}
+    if options.get("FLOAT_CMP") and _float_cmp(tw, tg):
+        return {"status": "differs", "kind": "cosmetic", "rule": applied[-1] if applied else "whitespace_only", "transforms": applied + ["author_float_cmp"]}
+    if len(TOKEN.findall(tw)) > 1 and _elements(tw) == _elements(tg):
+        return {"status": "differs", "kind": "result", "rule": "same_elements_different_order_or_container", "transforms": applied}
+    odd = fields_added(tw, tg)
+    if odd:
+        return {"status": "differs", "kind": "cosmetic", "rule": "repr_field_added_or_removed", "fields": odd, "transforms": applied}
+    if nc and nc[0] == "changed" and _only_near_zero(tw, tg):
+        return {"status": "differs", "kind": "unclassified", "rule": "number_changed_only_near_zero", "max_rel_diff": nc[1]}
     if nc and nc[0] == "changed":
         return {"status": "differs", "kind": "result", "rule": "number_changed", "max_rel_diff": nc[1],
                 "transforms": applied}
@@ -276,13 +369,19 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
             "similarity": round(difflib.SequenceMatcher(None, w[:2000], g[:2000], autojunk=False).ratio(), 3)}
 
 
-def _last_line(want: str) -> str:
-    ls = [ln for ln in want.strip().split("\n") if ln.strip()]
-    # the exception line is the last line that starts at the left margin of the traceback
-    for ln in reversed(ls):
-        if re.match(r"[\w.]+(:|$)", ln.strip()) and not ln.startswith(" "):
-            return ln.strip()
-    return ls[-1].strip() if ls else ""
+def stated_exception(want: str) -> tuple[str, str] | None:
+    """(type name, message) of a stated traceback: as in doctest, the message starts at the first line after the
+    'Traceback' header that begins at the margin with a word, and runs to the end. Without a header, the whole
+    stated output must read 'SomeError: message' (documentation often shows only that)."""
+    m = TRACEBACK.search(want)
+    body = want[m.end():] if m else want
+    pat = re.compile(r"^([A-Za-z_][\w.]*)[ ]*(?::(?P<msg>.*))?$" if m else r"\A\s*([A-Za-z_][\w.]*)[ ]*:(?P<msg>.*)$", re.M)
+    hits = list(pat.finditer(textwrap.dedent(body.strip("\n"))))
+    if not hits:
+        return None
+    h = hits[0]
+    rest = textwrap.dedent(body.strip("\n"))[h.end():]
+    return h.group(1).split(".")[-1], ((h.group("msg") or "") + rest).strip()
 
 
 def environment_reason(exc: dict, own_modules: set[str]) -> str | None:
@@ -296,7 +395,16 @@ def environment_reason(exc: dict, own_modules: set[str]) -> str | None:
         top = (exc.get("name") or "").split(".")[0]
         if top and top not in own_modules:
             return f"needs_module_not_installed_with_package:{top}"
-        return None
+        if top:
+            return None
+        m = re.search(r"pypi\.org/project/([\w.-]+)|requires? (?:the )?[`'\"]?([\w.-]+)[`'\"]? (?:package|module|library)", msg)
+        return "needs_module_not_installed_with_package:" + (m.group(1) or m.group(2)) if m else "needs_optional_dependency"
+    if CREDENTIALS.search(msg):
+        return "needs_credentials"
+    if PROGRAM.search(msg):
+        return "needs_external_program"
+    if SYSLIB.search(msg):
+        return "needs_system_library"
     if t in NETWORK_TYPES or NETWORK.search(msg) or exc.get("errno") in (101, -2, -3, 111):
         return "needs_network"
     if t in ("FileNotFoundError", "NotADirectoryError") or (t == "OSError" and "No such file" in msg):
@@ -324,34 +432,52 @@ def classify(ex: dict, rec: dict | None, ctx: dict) -> dict:
         return {"status": "not_run", "rule": ctx.get("why_missing") or "no_record"}
     if rec.get("died"):
         return {"status": "errors", "kind": "result", "rule": "process_died", "exception": rec["died"]}
+    if rec.get("py2_print") and not ctx.get("_py3"):
+        # the line is Python 2 and stops with SyntaxError as published; the runner added the brackets to see the value
+        v = classify(ex, rec, {**ctx, "_py3": True})
+        if v["status"] == "not_run" or v["rule"] == "cascade_from_earlier_failure":
+            return v
+        same = v["status"] in ("exact", "tolerance") or v.get("kind") == "cosmetic"
+        return {"status": "errors", "kind": "cosmetic" if same else v.get("kind") or "unclassified",
+                "rule": "python2_print_statement" if same else "python2_print_statement_then_" + v["rule"],
+                **{k: x for k, x in v.items() if k in ("exception", "max_rel_diff")}}
+    if (rec.get("net") or ex.get("options", {}).get("REMOTE_DATA")) and not ctx.get("_net"):
+        v = classify(ex, rec, {**ctx, "_net": True})
+        if want and (v["status"] in ("exact", "tolerance") or v.get("kind") == "cosmetic"):
+            return v
+        base = {"exception": v["exception"]} if "exception" in v else {}
+        return {"status": "not_run", "rule": "needs_network", **base}
+    root = rec.get("cascade_of")
+    if root is not None and root in ctx.get("roots", {}) and not ctx.get("_plain"):
+        # this statement used a name that an earlier failed or skipped statement should have (re)bound
+        v = classify(ex, rec, {**ctx, "_plain": True})
+        if v["status"] in ("exact", "tolerance") or v.get("kind") == "cosmetic":
+            return v
+        rv = ctx["roots"][root]
+        base = {"exception": v["exception"]} if "exception" in v else {}
+        if rv.get("status") == "not_run":   # the statement it depends on could not be run: same reason
+            return {"status": "not_run", "rule": rv["rule"], "root": root, "cascade": True, **base}
+        return {"status": "errors" if "exception" in v else "differs", "kind": rv.get("kind") or "unclassified",
+                "rule": "cascade_from_earlier_failure", "root": root, "root_rule": rv.get("rule", ""), **base}
     exc = rec.get("exc")
     wants_tb = bool(TRACEBACK.search(want))
     got = rec.get("out", "")
     if exc:
         shown = f"{exc['type']}: {exc['msg']}".strip().rstrip(":")
         base = {"exception": shown[:500]}
-        if wants_tb:
-            last = _last_line(want)
-            wtype = last.split(":")[0].strip().split(".")[-1]
-            if wtype == exc["type"]:
-                wmsg = last.split(":", 1)[1].strip() if ":" in last else ""
-                if wmsg == exc["msg"].strip() or ellipsis_match(wmsg, exc["msg"].strip()) or nows(wmsg) == nows(exc["msg"]):
-                    return {"status": "exact", "rule": "exception_type_and_message", **base}
-                if ex.get("options", {}).get("IGNORE_EXCEPTION_DETAIL"):
-                    return {"status": "exact", "rule": "author_ignore_exception_detail", **base}
-                return {"status": "differs", "kind": "cosmetic", "rule": "exception_message_changed", **base}
+        se = stated_exception(want)
+        if se and se[0] == exc["type"]:
+            wmsg, gmsg = se[1], exc["msg"].strip()
+            if nows(wmsg) == nows(gmsg) or ellipsis_match(nows(wmsg), nows(gmsg)):
+                return {"status": "exact", "rule": "exception_type_and_message" if wants_tb else "exception_shown_without_traceback", **base}
+            if ex.get("options", {}).get("IGNORE_EXCEPTION_DETAIL"):
+                return {"status": "exact", "rule": "author_ignore_exception_detail", **base}
+            return {"status": "differs", "kind": "cosmetic", "rule": "exception_message_changed", **base}
         env = environment_reason(exc, ctx.get("own_modules", set()))
         if env:
             return {"status": "not_run", "rule": env, **base}
-        if exc["type"] == "NameError" and exc.get("name"):
-            root = rec.get("cascade_of")
-            if root is not None:
-                rv = ctx.get("roots", {}).get(root, {})
-                if rv.get("status") == "not_run":   # the statement it depends on could not be run: same reason
-                    return {"status": "not_run", "rule": rv["rule"], "root": root, "cascade": True, **base}
-                return {"status": "errors", "kind": rv.get("kind") or "unclassified", "rule": "cascade_from_earlier_failure",
-                        "root": root, "root_rule": rv.get("rule", ""), **base}
-            return {"status": "errors", "kind": "unclassified", "rule": "name_not_defined_in_transcript", **base}
+        if exc["type"] == "NameError" and exc.get("name") or rec.get("missing_name"):
+            return {"status": "errors", "kind": "incomplete", "rule": "name_not_defined_in_transcript", **base}
         if wants_tb:
             return {"status": "differs", "kind": "result", "rule": "exception_type_changed", **base}
         if exc["type"] == "SyntaxError" or exc["type"] in ("IndentationError", "TabError"):
@@ -361,23 +487,49 @@ def classify(ex: dict, rec: dict | None, ctx: dict) -> dict:
         return {"status": "errors", "kind": "result", "rule": f"unexpected_exception:{exc['type']}", **base}
     if wants_tb:
         return {"status": "differs", "kind": "result", "rule": "expected_exception_not_raised"}
+    if got and not want:
+        return {"status": "exact", "rule": "setup_statement"}
     v = compare_output(want, got, ex.get("options"))
+    if v["status"] == "differs" and ex.get("options", {}).get("IGNORE_OUTPUT"):
+        return {**v, "kind": "nondeterministic", "rule": "author_ignore_output", "was_rule": v["rule"]}
     if v["status"] == "differs" and v["kind"] != "cosmetic":
-        if re.search(r"__version__|\bversion\b", ex["code"]) and len(want) < 80:
+        if re.search(r"__version__|\bversions?\b", ex["code"]) and len(want) < 80:
             v = {"status": "differs", "kind": "cosmetic", "rule": "version_string"}
         elif ctx.get("tainted"):
             v = {**v, "kind": "nondeterministic", "rule": "unseeded_random_or_clock_in_source", "was_rule": v["rule"]}
+        elif MACHINE_PATH.search(want):
+            v = {**v, "kind": "environment", "rule": "stated_output_shows_a_machine_path", "was_rule": v["rule"]}
     return v
 
 
+def _names(code: str) -> tuple[set[str], set[str]]:
+    """(names read, names bound) by a piece of example code; empty sets when it does not parse."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return set(), set()
+    loads = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+    stores = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)):
+            stores.add(node.name)
+    return loads, stores
+
+
 def taint_flags(examples: list[dict]) -> list[bool]:
-    """For each example: has the source, up to and including it, used unseeded randomness or the clock?"""
-    out, tainted, seeded = [], False, False
+    """For each example: does it call unseeded randomness or the clock itself, or read a variable that was
+    computed from such a call earlier in the source? Tracked by variable name, so an unrelated later example
+    in the same page is not tainted."""
+    out, tainted, seeded = [], set(), False
     for e in examples:
         code = e["code"]
+        loads, stores = _names(code)
         if SEEDED.search(code):
             seeded = True
-        if NONDET.search(code) and not seeded:
-            tainted = True
-        out.append(tainted)
+        hit = bool(NONDET.search(code)) and not seeded or bool(loads & tainted)
+        if hit:
+            tainted |= stores
+        else:
+            tainted -= stores
+        out.append(hit)
     return out

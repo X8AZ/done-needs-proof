@@ -48,7 +48,7 @@ sys.path.insert(0, str(HERE))
 import classify  # noqa: E402
 import extract  # noqa: E402
 
-RIG_VERSION = "0.1"
+RIG_VERSION = "0.2"
 PYTHONS = ["/usr/local/bin/python3.13", "/usr/bin/python3.12", "/usr/bin/python3.11"]
 UA = {"User-Agent": "rerun-rig/0.1 (research software example re-run)"}
 LIMITS = {
@@ -304,21 +304,42 @@ def uv_env(out: Path) -> dict:
     return env
 
 
-def uv_install(venv: Path, specs: list[str], timeout: float, env: dict) -> tuple[int, str, int]:
+def uv_pip(venv: Path, args: list[str], timeout: float, env: dict) -> tuple[int, str, int]:
     """uv pip install, wheels only. When the index refuses us for rate (not the package's fault) wait and
     try again, up to 8 times. Returns (exit code, output, number of waits)."""
     waits = 0
     while True:
-        rc, o = run_cmd(["uv", "pip", "install", "--quiet", "--python", str(venv / "bin" / "python"),
-                         "--only-binary", ":all:", *specs], timeout, env)
+        rc, o = run_cmd(["uv", "pip", "install", "--python", str(venv / "bin" / "python"), "--only-binary", ":all:", *args],
+                        timeout, env)
         if rc == 0 or rc == 124 or not RATE_LIMITED.search(o) or STOP.is_set() or waits >= 8:
             return rc, o, waits
         wait_out_rate_limit()
         waits += 1
 
 
-def install(pkg: dict, work: Path, out: Path) -> dict:
-    """Fresh venv; wheels only, so no package build script ever runs as root. Tries each Python in turn."""
+def installed_set(venv: Path) -> list[str]:
+    """name==version of everything in the environment, read from the dist-info folders (no code is run)."""
+    out = []
+    for meta in venv.glob("lib/python*/site-packages/*.dist-info/METADATA"):
+        name = ver = ""
+        for ln in meta.read_text(encoding="utf-8", errors="replace").split("\n"):
+            if ln.startswith("Name: ") and not name:
+                name = ln[6:].strip()
+            elif ln.startswith("Version: ") and not ver:
+                ver = ln[9:].strip()
+            elif not ln.strip():
+                break
+        if name:
+            out.append(f"{name}=={ver}")
+    return sorted(out, key=str.lower)
+
+
+def install(pkg: dict, sources: list[dict], work: Path, out: Path, more_extras: tuple = ()) -> dict:
+    """Fresh venv, the released version, dependencies as resolved now; wheels only, so no build script runs.
+    Order matters for safety: uv starts the environment's interpreter only while the environment is still
+    empty (the dry run and the start of the one real install). After the package is in, nothing here runs
+    that interpreter as root again; the resolved set is read from the dist-info folders.
+    Tries each Python in PYTHONS until one resolves."""
     res: dict = {"attempts": []}
     env = uv_env(out)
     spec = f"{pkg['name']}=={pkg['version']}"
@@ -330,17 +351,27 @@ def install(pkg: dict, work: Path, out: Path) -> dict:
         shutil.rmtree(venv, ignore_errors=True)
         rc, o = run_cmd(["uv", "venv", "--quiet", "--python", py, str(venv)], 120, env)
         if rc == 0:
-            rc, o, waits = uv_install(venv, [spec], LIMITS["install_secs"], env)
+            rc, o, waits = uv_pip(venv, ["--dry-run", spec], LIMITS["install_secs"], env)
             if waits:
                 res["rate_limit_waits"] = res.get("rate_limit_waits", 0) + waits
                 t0 = time.time() - 1
         if rc == 0:
-            rc2, frozen = run_cmd(["uv", "pip", "freeze", "--python", str(venv / "bin" / "python")], 60, env)
+            base = sorted(m.group(1) for m in re.finditer(r"^ \+ (\S+==\S+)", o, re.M))
+            have = {norm(b.split("==")[0]) for b in base}
+            extras = sorted(({EXTRAS[m] for m in imported_modules(sources) if m in EXTRAS and norm(EXTRAS[m]) not in have}
+                             | set(more_extras)) - {norm(pkg["name"])})
+            rc, o, _ = uv_pip(venv, ["--quiet", spec, *extras], LIMITS["install_secs"], env)
+            if rc != 0 and extras and rc != 124 and not any(venv.glob("lib/python*/site-packages/*.dist-info")):
+                res["extras_failed"] = extras
+                extras = []
+                rc, o, _ = uv_pip(venv, ["--quiet", spec], LIMITS["install_secs"], env)
+        if rc == 0:
             rc3, ver = run_cmd([py, "-c", "import sys;print(sys.version.split()[0])"], 30)
-            res.update(ok=True, python=ver.strip(), python_path=py,
-                       resolved=sorted(ln.strip() for ln in frozen.split("\n") if "==" in ln or " @ " in ln),
-                       install_secs=round(time.time() - t0, 1))
-            res["own_modules"] = own_modules(venv, pkg["name"])
+            res.update(ok=True, python=ver.strip(), python_path=py, resolved=installed_set(venv),
+                       install_secs=round(time.time() - t0, 1), own_modules=own_modules(venv, pkg["name"]))
+            if extras:
+                res["extras_added"] = extras
+                res["resolved_before_extras"] = base
             return res
         tail = " | ".join(ln.strip() for ln in o.strip().split("\n")[-6:])[:600]
         res["attempts"].append({"python": py, "rc": rc, "error": tail})
@@ -379,7 +410,8 @@ def own_modules(venv: Path, name: str) -> list[str]:
 
 
 # Modules that documentation examples commonly import without the package depending on them. When an example
-# imports one of these and it is not in the environment, the rig adds it (wheels only) and records that it did.
+# imports one of these and the package's own resolution does not bring it, the rig adds it to the install
+# (wheels only, same single resolution) and records that it did.
 # Anything else an example imports and the package does not install stays 'not_run: needs_module...'.
 EXTRAS = {
     "numpy": "numpy", "scipy": "scipy", "pandas": "pandas", "matplotlib": "matplotlib", "pylab": "matplotlib",
@@ -412,35 +444,14 @@ def imported_modules(sources: list[dict]) -> set[str]:
     return found
 
 
-def add_extras(pkg: dict, sources: list[dict], work: Path, out: Path, inst: dict) -> None:
-    venv = work / "venv"
-    have = set().union(*modules_by_dist(venv).values()) if modules_by_dist(venv) else set()
-    want = sorted({EXTRAS[m] for m in imported_modules(sources) if m in EXTRAS and m not in have} - {norm(pkg["name"])})
-    if not want:
-        return
-    env = uv_env(out)
-    added = []
-    rc, o, _ = uv_install(venv, [f"{pkg['name']}=={pkg['version']}", *want], 600, env)
-    if rc == 0:
-        added = want
-    else:
-        for w in want:
-            rc, o, _ = uv_install(venv, [f"{pkg['name']}=={pkg['version']}", w], 300, env)
-            if rc == 0:
-                added.append(w)
-    if added:
-        rc, frozen = run_cmd(["uv", "pip", "freeze", "--python", str(venv / "bin" / "python")], 60, env)
-        inst["extras_added"] = added
-        inst["resolved_before_extras"] = inst["resolved"]
-        inst["resolved"] = sorted(ln.strip() for ln in frozen.split("\n") if "==" in ln or " @ " in ln)
-
-
 # ---------------------------------------------------------------- sandbox
 
 SANDBOX_SH = r"""
 set -e
 echo $$ > "$CG_MEM/cgroup.procs" 2>/dev/null || true
 echo $$ > "$CG_PID/cgroup.procs" 2>/dev/null || true
+"$PYSYS" -I -c 'import fcntl,socket,struct
+s=socket.socket(); fcntl.ioctl(s,0x8914,struct.pack("16sh",b"lo",1))' || true   # loopback only: local servers work, nothing else is reachable
 mount -t tmpfs -o size=1m,mode=755 tmpfs /mnt
 mkdir /mnt/sbx
 mount --bind "$WORK" /mnt/sbx
@@ -485,7 +496,7 @@ def sandbox_run(work: Path, slot: int, spec: dict) -> tuple[list[dict], dict]:
             cg[ctl] = d
         except OSError as e:
             info[f"cgroup_{ctl}_error"] = str(e)[:120]
-    env = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "WORK": str(work), "SBX_UID": str(61000 + slot),
+    env = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "PYSYS": sys.executable, "WORK": str(work), "SBX_UID": str(61000 + slot),
            "HOME_MB": str(LIMITS["home_tmpfs_mb"]), "CG_MEM": str(cg.get("memory", "/nonexistent")),
            "CG_PID": str(cg.get("pids", "/nonexistent"))}
     cmd = ["unshare", "--net", "--mount", "--pid", "--fork", "--kill-child", "--mount-proc", "--propagation", "private",
@@ -580,6 +591,7 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
     begun: dict = collections.defaultdict(list)    # (source, pass) -> [i started]
     stopped: dict = {}
     prelude: dict = {}
+    with_blocks: dict = {}
     for r in recs:
         key = (r.get("source"), r.get("pass"))
         ev = r.get("event")
@@ -589,6 +601,7 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
             stopped[key] = r["why"]
         elif ev == "start":
             prelude[key] = r.get("prelude", [])
+            with_blocks[key] = bool(r.get("blocks"))
         elif ev == "deadline":
             stopped.setdefault(key, "package_time_limit")
         elif ev is None and "i" in r:
@@ -598,7 +611,6 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
     for s in sources:
         name = s["source"]
         taint = classify.taint_flags(s["examples"])
-        last_pass = max([p for (src, p) in by if src == name] or [1])
 
         def verdicts(pass_no: int) -> dict:
             key = (name, pass_no)
@@ -636,29 +648,44 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
                 out[e["i"]] = v
             return out
 
+        ok = lambda v: v["status"] in ("exact", "tolerance") or v.get("kind") == "cosmetic"  # noqa: E731
         v1 = verdicts(1)
-        v2 = verdicts(last_pass) if last_pass > 1 else {}
-        used = prelude.get((name, last_pass), [])
+        # the page as a reader follows it: transcript plus the page's own code blocks, nothing added
+        b_pass = next((p for (src, p), on in sorted(with_blocks.items()) if src == name and on and not prelude[(src, p)]), None)
+        vb = verdicts(b_pass) if b_pass else {}
+        # with statements added for names that are still undefined
+        p_pass = max((p for (src, p), pre in prelude.items() if src == name and pre and by[(src, p)]), default=None)
+        v2 = verdicts(p_pass) if p_pass else {}
+        used = prelude.get((name, p_pass), [])
         for e in s["examples"]:
             v = v1[e["i"]]
             if not e["want"]:
                 if v["status"] == "errors":
                     extra["setup_statements_failed"] += 1
                 continue
+            b = vb.get(e["i"])
+            if b and not ok(v) and (ok(b) or v["status"] in ("errors", "not_run") and not b["rule"].startswith("after_")):
+                v = {**b, "page_code_blocks_used": True, "transcript_alone": v["rule"]}
             name_gap = v["rule"] == "name_not_defined_in_transcript" or \
                 (v["rule"] == "cascade_from_earlier_failure" and v.get("root_rule") in ("name_not_defined_in_transcript", "omitted_import"))
-            if v["status"] == "errors" and name_gap and used and e["i"] in v2 and all(u["how"] == "stated" for u in used):
-                # the source itself states these definitions, outside the transcript: this is the published example
-                v = dict(v2[e["i"]])
-                v["stated_definitions_used"] = [u["stmt"] for u in used]
-            elif v["status"] == "errors" and name_gap and used and e["i"] in v2:
-                r = v2[e["i"]]
-                v["repair"] = {"added": [u["stmt"] for u in used], "status": r["status"], "kind": r.get("kind"), "rule": r["rule"]}
-                if r["status"] in ("exact", "tolerance") or r.get("kind") == "cosmetic":
-                    v["was_rule"], v["rule"], v["kind"] = v["rule"], "omitted_import", "cosmetic"
-                elif r["rule"] not in ("name_not_defined_in_transcript", "cascade_from_earlier_failure"):
-                    v["was_rule"], v["rule"], v["kind"] = v["rule"], "omitted_import_then_" + r["rule"], r.get("kind") or "unclassified"
-                    v["repair"]["actual"] = cut(r.get("_actual", ""))[:1000]
+            r = v2.get(e["i"])
+            if v["status"] == "errors" and name_gap and used and r:
+                added = [u["stmt"] for u in used]
+                if all(u["how"] == "stated" for u in used):
+                    # the source itself states these definitions, in prose: this is the published example
+                    v = {**r, "stated_definitions_used": added}
+                else:
+                    was, repair = v["rule"], {"added": added, "status": r["status"], "kind": r.get("kind"), "rule": r["rule"]}
+                    if ok(r):
+                        v.update(was_rule=was, rule="omitted_import", kind="cosmetic")
+                    elif r["status"] == "not_run":     # with the import it gets as far as needing something not here
+                        v = {"status": "not_run", "rule": r["rule"], "was_rule": was,
+                             **{k: v[k] for k in ("exception", "_actual", "_secs") if k in v}}
+                    elif r["status"] == "differs":
+                        v.update(was_rule=was, rule="omitted_import_then_" + r["rule"], kind=r.get("kind") or "unclassified")
+                        repair["actual"] = cut(r.get("_actual", ""))[:1000]
+                    # still an error with a guessed import: the guess may be the wrong one, so nothing is claimed
+                    v["repair"] = repair
             row = {"id": f"{norm(pkg['name'])}/{name}#{e['i']}", "package": pkg["name"], "version": pkg["version"],
                    "source": name, "origin": s["origin"], "example": e["i"], "line": e["line"], "style": e["style"],
                    "code": cut(e["code"]), "expected": cut(e["want"]), "actual": cut(v.pop("_actual", "")),
@@ -713,7 +740,7 @@ def do_package(pkg: dict, slot: int, args) -> dict:
         if args.extract_only:
             summary["state"] = "extract_only"
             return finish(out, pkg, summary, rows, t0)
-        inst = install(pkg, work, out)
+        inst = install(pkg, sources, work, out)
         summary["install"] = {k: v for k, v in inst.items() if k != "own_modules"}
         ctx = {"own_modules": set(inst.get("own_modules", []))}
         recs, sinfo = [], {}
@@ -721,8 +748,6 @@ def do_package(pkg: dict, slot: int, args) -> dict:
             summary["state"] = "install_failed"
             ctx["why_missing"] = "install_failed:" + inst["reason"]
         else:
-            add_extras(pkg, sources, work, out, inst)
-            summary["install"] = {k: v for k, v in inst.items() if k != "own_modules"}
             summary["python"] = inst["python"]
             run_sources = []
             for s in sources:
@@ -731,6 +756,7 @@ def do_package(pkg: dict, slot: int, args) -> dict:
                     if e.get("over_cap"):
                         break
                     exs.append({"i": e["i"], "code": e["code"], "style": e["style"],
+                                "want": e["want"], "warn": bool(e["options"].get("SHOW_WARNINGS")),
                                 "skip": bool(e["options"].get("SKIP") or e["options"].get("MAGIC"))})
                 if exs:
                     run_sources.append({"source": s["source"], "examples": exs, "stated": s["stated"]})
@@ -746,6 +772,23 @@ def do_package(pkg: dict, slot: int, args) -> dict:
             summary["sandbox"] = sinfo
             summary["state"] = "ran"
         rows, extra = grade(pkg, sources, recs, sinfo, ctx)
+        # an allowlisted module turned out to be needed only at run time (imported by the package itself, or
+        # inside an example the import scan could not read): build the environment once more with it and run again
+        need = sorted({EXTRAS[r["rule"].split(":", 1)[1]] for r in rows
+                       if r["rule"].startswith("needs_module_not_installed_with_package:") and r["rule"].split(":", 1)[1] in EXTRAS})
+        if need and inst["ok"] and not STOP.is_set():
+            inst2 = install(pkg, sources, work, out, more_extras=tuple(need))
+            if inst2["ok"]:
+                inst = inst2
+                summary["install"] = {k: v for k, v in inst.items() if k != "own_modules"}
+                summary["install"]["extras_found_at_run_time"] = need
+                ctx = {"own_modules": set(inst.get("own_modules", []))}
+                spec["own_modules"] = inst["own_modules"]
+                recs, sinfo2 = sandbox_run(work, slot, spec)
+                sinfo2["first_run_secs"] = sinfo.get("run_secs")
+                sinfo = sinfo2
+                summary["sandbox"] = sinfo
+                rows, extra = grade(pkg, sources, recs, sinfo, ctx)
         for r in rows:
             r["python"] = summary.get("python")
         summary.update(extra)
@@ -773,6 +816,8 @@ def finish(out: Path, pkg: dict, summary: dict, rows: list[dict], t0: float) -> 
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False), encoding="utf-8")
     tmp.rename(path)
+    if not transient:
+        (out / "failed" / path.name).unlink(missing_ok=True)
     return summary
 
 
@@ -882,7 +927,7 @@ def run(args) -> int:
         cond.wait_for(lambda: not state["cleaning"])
         free = disk_free_gb(out)
         state["n"] += 1
-        if state["n"] % 20 == 0 or free < args.min_free_gb:
+        if state["n"] % 5 == 0 or free < args.min_free_gb:
             rc, o = run_cmd(["du", "-s", "-BM", str(out / "uv-cache")], 600)
             size = int(re.match(r"(\d+)", o).group(1)) / 1024 if rc == 0 and re.match(r"\d+", o) else 0
             if size > args.cache_max_gb or free < args.min_free_gb:
@@ -925,10 +970,17 @@ def run(args) -> int:
                     cond.notify_all()
             slots.put(slot)
 
-    with cf.ThreadPoolExecutor(args.jobs) as ex:
-        list(ex.map(worker, todo))
+    for attempt in range(4):   # a package that could not be fetched (rate limit, network) is tried again at the end
+        with cf.ThreadPoolExecutor(args.jobs) as ex:
+            list(ex.map(worker, todo))
+        todo = [p for p in todo if not (out / "done" / f"{norm(p['name'])}.json").exists()]
+        if STOP.is_set() or not todo:
+            break
+        if attempt < 3:
+            log(out, f"{len(todo)} packages could not be fetched; trying them again")
+            STOP.wait(60)
     n_pk, n_rows = merge(out)
-    log(out, f"run end{' (stopped early)' if STOP.is_set() else ''}: {n_pk} packages done, {n_rows} rows in {out / 'results.jsonl'}")
+    log(out, f"run end{' (stopped early)' if STOP.is_set() else ''}: {n_pk} packages done, {len(todo)} still to do, {n_rows} rows in {out / 'results.jsonl'}")
     return 3 if STOP.is_set() else 0
 
 

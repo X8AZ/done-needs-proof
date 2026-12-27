@@ -4,24 +4,33 @@ usage: python -I runner.py EXAMPLES.json     (records are written as JSON lines 
 
 EXAMPLES.json: {"own_modules": [...], "sources": [{"source": str, "examples": [{"i", "code", "style", "skip"}]}],
                 "example_secs": 30, "source_secs": 120, "deadline_secs": 600}
-One child process per source and per pass, one namespace per source (as doctest does per file). Pass 1 runs
-the transcript as published. If statements failed with NameError for names the transcript never defines and
-a statement defining the name is known, a second pass runs the same source again with those statements
-first. 'stated': the statement is written in the same source outside the transcript (a plain code block,
-an import in prose). 'guessed': it is written in another source of the package, or is a conventional alias
-(ALIASES), a module of that name, or an attribute of the package. The rig treats a pass that needed only
-stated statements as the published example, and one that needed a guess only as a 'repair'.
+One child process per source and per pass, one namespace per source (as doctest does per file).
+  pass 1   the transcript as published
+  blocks   only when pass 1 left an example failing or not matching and the page also has python code blocks
+           without prompts: the whole page again, with those blocks executed in their place. That is the page
+           as a reader would follow it, so the rig accepts this pass as the published example.
+  prelude  only when names are still undefined and a statement defining them is known: the page again with
+           those statements first. 'stated': the statement is written in the same source (an import in prose).
+           'guessed': it is written in another source of the package, or is a conventional alias (ALIASES), a
+           module of that name, or an attribute of the package. A pass that needed a guess is only a 'repair'.
+Records also say when an example tried to use the network ('net', seen by an audit hook, so a library that
+swallows the error is still noticed), when a Python 2 print statement was rewritten to run at all ('py2_print'),
+and which failed or skipped statement an example depends on ('cascade_of').
 Standard library only; works on Python 3.9+.
 """
 import ast
+import builtins
+import ctypes
 import io
 import json
 import os
+import re
 import select
 import signal
 import sys
 import time
 import traceback
+import warnings
 
 ALIASES = {
     "np": "import numpy as np", "numpy": "import numpy", "pd": "import pandas as pd", "plt": "import matplotlib.pyplot as plt",
@@ -35,6 +44,62 @@ ALIASES = {
     "Decimal": "from decimal import Decimal", "Fraction": "from fractions import Fraction",
 }
 MAX_OUT = 20000
+NET = [False]
+
+
+def _audit(event, args):
+    """Notes attempts to reach another machine; there is no network here, and some libraries hide the failure."""
+    try:
+        if event in ("socket.getaddrinfo", "socket.gethostbyname"):
+            host = args[0]
+        elif event == "socket.connect":
+            host = args[1][0] if isinstance(args[1], tuple) else "localhost"
+        else:
+            return
+        host = host.decode() if isinstance(host, bytes) else str(host or "localhost")
+        if not (host.startswith("127.") or host in ("localhost", "::1", "0.0.0.0", "::", os.uname().nodename)):
+            NET[0] = True
+    except Exception:  # noqa: BLE001
+        pass
+
+
+class Capture:
+    """Standard output of an example, taken at file-descriptor level so that prints from C code, child
+    processes and code that asks sys.stdout for its fileno() behave as they do at a terminal."""
+
+    def __init__(self):
+        self.fd = os.memfd_create("out") if hasattr(os, "memfd_create") else os.open("/tmp/out", os.O_RDWR | os.O_CREAT)
+        os.dup2(self.fd, 1)
+        self.libc = ctypes.CDLL(None)
+
+    def start(self):
+        os.dup2(self.fd, 1)
+        os.ftruncate(self.fd, 0)
+        os.lseek(self.fd, 0, os.SEEK_SET)
+        sys.stdout = sys.__stdout__ = io.TextIOWrapper(io.FileIO(1, "w", closefd=False), encoding="utf-8",
+                                                       errors="backslashreplace", write_through=True)
+
+    def stop(self):
+        try:
+            sys.stdout.flush()
+        except Exception:  # noqa: BLE001
+            pass
+        self.libc.fflush(None)
+        size = os.fstat(self.fd).st_size
+        return os.pread(self.fd, MAX_OUT * 4, 0).decode("utf-8", "replace").replace("\r\n", "\n"), size
+
+
+def fix_print(code):
+    """'print x, y' -> 'print(x, y)', line by line; None when nothing changed or it still does not compile."""
+    new = re.sub(r"^((?:.*[:;])?[ \t]*)print[ \t]+(?![=(])(.+?)[ \t]*$", r"\1print(\2)", code, flags=re.M)
+    new = re.sub(r"^((?:.*[:;])?[ \t]*)print[ \t]+(\(.+\).*?[^)\s].*|\(.+\)[ \t]*[%.,\[].*)$", r"\1print(\2)", new, flags=re.M)
+    if new == code:
+        return None
+    try:
+        ast.parse(new)
+        return new
+    except SyntaxError:
+        return None
 
 
 class ExampleTimeout(BaseException):
@@ -65,6 +130,30 @@ def defined_names(code):
     return names
 
 
+def loaded_names(code):
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return set()
+    return {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+
+
+def strip_magic(code):
+    """'%timeit x = f()' and 'timeit x = f()' still tell which names the line would have bound."""
+    out = []
+    for ln in code.split("\n"):
+        t = ln.lstrip()
+        for pre in ("%%timeit", "%timeit", "%time", "timeit", "time"):
+            if t.startswith(pre + " "):
+                t = t[len(pre) + 1:]
+                while t.startswith("-"):          # options such as -n 10 -r 3
+                    parts = t.split(None, 2)
+                    t = parts[2] if len(parts) > 2 and parts[1].isdigit() else (parts[1] if len(parts) > 1 else "")
+                break
+        out.append(t)
+    return "\n".join(out)
+
+
 def run_cell(code, style, ns, fname):
     """Execute one example the way the prompt it was written at would."""
     if style == "doctest":
@@ -88,8 +177,20 @@ def run_cell(code, style, ns, fname):
         exec(compile(tree, fname, "exec"), ns)
 
 
-def child(src, spec, out_fd, prelude_names, pass_no):
+def undefined_builtin(code, ns, exc, src, spec):
+    """'ascii.write(...)' with no import of ascii fails on the builtin function of that name, not with NameError."""
+    if not isinstance(exc, (AttributeError, TypeError)):
+        return None
+    for nm in sorted(loaded_names(code)):
+        if nm not in ns and hasattr(builtins, nm) and (nm in src.get("stated", {}) or nm in spec.get("elsewhere", {})) \
+                and re.search(r"\b%s\." % re.escape(nm), code):
+            return nm
+    return None
+
+
+def child(src, spec, out_fd, prelude_names, pass_no, blocks):
     os.setsid()
+    sys.addaudithook(_audit)
     try:   # under memory pressure this process goes first, not the driver that reports what happened
         with open("/proc/self/oom_score_adj", "w") as f:
             f.write("1000")
@@ -98,19 +199,21 @@ def child(src, spec, out_fd, prelude_names, pass_no):
     signal.signal(signal.SIGALRM, _alarm)
     emit = lambda rec: os.write(out_fd, (json.dumps(rec) + "\n").encode())  # noqa: E731
     ns = {"__name__": "__main__", "__builtins__": __builtins__}
-    real_out = sys.stdout
+    cap = Capture()
+    cap.start()
     prelude = []
     for name in prelude_names:
         cands = [(st, "stated") for st in src.get("stated", {}).get(name, [])]      # written in this source
         cands += [(st, "guessed") for st in spec.get("elsewhere", {}).get(name, [])]  # written in another source
         if name in ALIASES:
             cands.append((ALIASES[name], "guessed"))
+        cands += [(st, "stated") for st in src.get("stated", {}).get("*", [])]
         cands.append(("import " + name, "guessed"))
         cands += [("from %s import %s" % (m, name), "guessed") for m in spec.get("own_modules", [])]
         for stmt, how in cands:
             try:
                 signal.alarm(spec["example_secs"])
-                sys.stdout = io.StringIO()
+                cap.start()
                 exec(stmt, ns)
                 if name not in ns:
                     continue
@@ -120,33 +223,53 @@ def child(src, spec, out_fd, prelude_names, pass_no):
                 continue
             finally:
                 signal.alarm(0)
-                sys.stdout = real_out
-    emit({"event": "start", "source": src["source"], "pass": pass_no, "prelude": prelude})
-    lost = {}  # name -> index of the failed statement that would have defined it
+    emit({"event": "start", "source": src["source"], "pass": pass_no, "prelude": prelude, "blocks": blocks})
+    # name -> index of the statement that failed (or was not run) and would have bound it. A name stays
+    # 'lost' even if an older value is still bound: what follows would be computed from the wrong object.
+    lost = {}
     for ex in src["examples"]:
-        if ex.get("skip"):
+        if ex["style"] == "block" and not blocks:
             continue
-        buf = io.StringIO()
+        if ex.get("skip"):
+            for nm in defined_names(strip_magic(ex["code"])):
+                lost[nm] = ex["i"]
+            continue
+        stale = [lost[n] for n in sorted(loaded_names(ex["code"])) if n in lost]
         exc = None
+        code, py2 = ex["code"], False
+        NET[0] = False
         emit({"event": "begin", "source": src["source"], "pass": pass_no, "i": ex["i"]})
         t0 = time.time()
-        sys.stdout = buf
+        caught = []
+        cap.start()
         try:
             signal.alarm(spec["example_secs"])
-            run_cell(ex["code"], ex["style"], ns, "<example %d>" % ex["i"])
+            with warnings.catch_warnings(record=bool(ex.get("warn"))) as caught:
+                if ex.get("warn"):
+                    warnings.simplefilter("always")
+                try:
+                    run_cell(code, ex["style"], ns, "<example %d>" % ex["i"])
+                except SyntaxError as e:
+                    fixed = fix_print(code) if "print" in (e.msg or "") else None
+                    if not fixed:
+                        raise
+                    code, py2 = fixed, True
+                    run_cell(code, ex["style"], ns, "<example %d>" % ex["i"])
         except BaseException as e:  # noqa: BLE001  (SystemExit and KeyboardInterrupt in examples are results too)
             exc = e
         finally:
             signal.alarm(0)
-            sys.stdout = real_out
+        text, size = cap.stop()
         rec = {"source": src["source"], "pass": pass_no, "i": ex["i"], "secs": round(time.time() - t0, 3)}
-        try:
-            text = buf.getvalue()
-        except Exception:  # noqa: BLE001
-            text = ""
+        for w in caught or []:
+            text += "%s%s: %s\n" % ("" if not text or text.endswith("\n") else "\n", w.category.__name__, w.message)
         rec["out"] = text[:MAX_OUT]
         if len(text) > MAX_OUT:
-            rec["out_truncated"] = len(text)
+            rec["out_truncated"] = size
+        if NET[0]:
+            rec["net"] = True
+        if py2:
+            rec["py2_print"] = True
         if exc is not None:
             try:
                 msg = str(exc)
@@ -164,14 +287,32 @@ def child(src, spec, out_fd, prelude_names, pass_no):
                 rec["exc"]["msg_chain"] = cause[:500]
             except Exception:  # noqa: BLE001
                 pass
+            missing = rec["exc"]["name"] if isinstance(exc, NameError) else undefined_builtin(code, ns, exc, src, spec)
+            if missing and missing not in lost:
+                rec["missing_name"] = missing
             if isinstance(exc, NameError) and rec["exc"]["name"] in lost:
                 rec["cascade_of"] = lost[rec["exc"]["name"]]
-            for nm in defined_names(ex["code"]):
-                if nm not in ns:
-                    lost.setdefault(nm, rec.get("cascade_of", ex["i"]))
+            elif stale:
+                rec["cascade_of"] = min(stale)
+            for nm in defined_names(code):
+                lost[nm] = rec.get("cascade_of", ex["i"])
+        elif stale:
+            rec["cascade_of"] = min(stale)          # ran, but on something an earlier failure left stale
+            for nm in defined_names(code):
+                lost[nm] = rec["cascade_of"]
+        elif NET[0] and not re.match(r"\s*(?:import|from)\s", code):
+            for nm in defined_names(code):      # ran, but whatever it fetched is missing
+                lost[nm] = ex["i"]
+        else:
+            for nm in defined_names(code):
+                lost.pop(nm, None)
         emit(rec)
     emit({"event": "end", "source": src["source"], "pass": pass_no})
     os._exit(0)
+
+
+def bare(s):
+    return re.sub(r"\s+", "", s or "")
 
 
 def main():
@@ -183,8 +324,10 @@ def main():
     emit = lambda rec: os.write(out_fd, (json.dumps(rec) + "\n").encode())  # noqa: E731
     deadline = time.time() + spec["deadline_secs"]
     for src in spec["sources"]:
-        prelude_names = []
-        for pass_no in (1, 2, 3):
+        prelude_names, blocks = [], False
+        has_blocks = any(ex["style"] == "block" for ex in src["examples"])
+        wants = {ex["i"]: ex.get("want", "") for ex in src["examples"] if not ex.get("skip")}
+        for pass_no in (1, 2, 3, 4):
             if time.time() > deadline - 2:
                 emit({"event": "deadline", "source": src["source"], "pass": pass_no})
                 break
@@ -193,13 +336,13 @@ def main():
             if pid == 0:
                 os.close(r)
                 try:
-                    child(src, spec, w, prelude_names, pass_no)
+                    child(src, spec, w, prelude_names, pass_no, blocks)
                 finally:
                     os._exit(1)
             os.close(w)
             limit = min(spec["source_secs"], deadline - time.time())
             t0 = time.time()
-            missing, buf, status, eof = [], b"", None, False
+            missing, buf, status, eof, off = [], b"", None, False, False
             while True:
                 left = limit - (time.time() - t0)
                 if left <= 0:
@@ -218,10 +361,12 @@ def main():
                             rec = json.loads(line)
                         except ValueError:
                             continue
-                        e = rec.get("exc")
-                        if e and e["type"] == "NameError" and e.get("name") and "cascade_of" not in rec \
-                                and e["name"] not in prelude_names and e["name"] not in missing:
-                            missing.append(e["name"])
+                        if "i" in rec and "event" not in rec and (rec.get("exc") or wants.get(rec["i"])
+                                                                  and bare(rec.get("out")) != bare(wants[rec["i"]])):
+                            off = True
+                        nm = rec.get("missing_name")
+                        if nm and nm not in prelude_names and nm not in missing:
+                            missing.append(nm)
             os.close(r)
             done, st = os.waitpid(pid, os.WNOHANG)
             t1 = time.time()
@@ -249,7 +394,12 @@ def main():
                 pass
             if status:
                 emit({"event": "stopped", "source": src["source"], "pass": pass_no, "why": status})
-            if not missing or status:
+            if status:
+                break
+            if off and has_blocks and not blocks:
+                blocks = True
+                continue
+            if not missing:
                 break
             prelude_names = prelude_names + missing
     emit({"event": "all_done"})

@@ -16,7 +16,7 @@ top-15,000 these are mostly LLM service SDKs, not research software). 'joss_link
 the PyPI metadata of the release mentions joss.theoj.org or a 10.21105/joss DOI (joss.theoj.org itself is
 not reachable from here).
 
-usage: build_list.py fetch  --cache DIR [--threads 16]   # network: one pypi.org/pypi/<name>/json per candidate
+usage: build_list.py fetch  --cache DIR [--interval 0.4]  # network: one pypi.org/pypi/<name>/json per candidate
        build_list.py select --cache DIR --out rerun/packages.jsonl [--target 2000]
 """
 from __future__ import annotations
@@ -29,6 +29,7 @@ import random
 import re
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -48,6 +49,7 @@ AI_TOPIC = "Topic :: Scientific/Engineering :: Artificial Intelligence"
 JOSS = re.compile(r"joss\.theoj\.org|10\.21105/joss", re.I)
 REPO = re.compile(r"https?://(?:www\.)?(github\.com|gitlab\.com|codeberg\.org|bitbucket\.org)/([\w.-]+)/([\w.-]+)", re.I)
 UA = {"User-Agent": "rerun-list-builder/0.1 (research software example re-run)"}
+PACE = {"lock": threading.Lock(), "last": 0.0, "interval": 0.4}
 
 
 def norm(name: str) -> str:
@@ -59,6 +61,11 @@ def get(url: str, tries: int = 4, patience: float = 3600.0) -> bytes | None:
     waited out for up to `patience` seconds using Retry-After, and does not count as a try."""
     t0, i, err = time.time(), 0, None
     while i < tries:
+        with PACE["lock"]:   # spread requests out: the proxy here refuses a site for an hour when it is hit too fast
+            gap = PACE["interval"] - (time.time() - PACE["last"])
+            if gap > 0:
+                time.sleep(gap)
+            PACE["last"] = time.time()
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60,
                                         context=ssl.create_default_context()) as r:
@@ -72,7 +79,7 @@ def get(url: str, tries: int = 4, patience: float = 3600.0) -> bytes | None:
                     wait = float(e.headers.get("Retry-After") or 30)
                 except ValueError:
                     wait = 30.0
-                time.sleep(min(wait, 120) + random.uniform(0.2, 3.0))
+                time.sleep(max(wait, 240) + random.uniform(0.2, 30.0))
                 continue
         except Exception as e:  # noqa: BLE001  (network errors are retried, then reported)
             err = e
@@ -270,6 +277,8 @@ if __name__ == "__main__":
     ap.add_argument("--cache", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parent / "packages.jsonl")
     ap.add_argument("--target", type=int, default=2000)
-    ap.add_argument("--threads", type=int, default=16)
+    ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--interval", type=float, default=0.4, help="seconds between requests to PyPI")
     a = ap.parse_args()
+    PACE["interval"] = a.interval
     fetch(a.cache, a.threads) if a.mode == "fetch" else select(a.cache, a.out, a.target)

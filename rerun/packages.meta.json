@@ -1,0 +1,24 @@
+{
+ "built_utc": "2026-12-27T22:16Z",
+ "target": 2000,
+ "packages": 2000,
+ "top_pypi_packages_last_update": "2026-12-01 06:58:41",
+ "top_pypi_rows": 15000,
+ "from_curated_registries": 133,
+ "top15000_with_research_classifier": 2394,
+ "lowest_download_rank_included": 14813,
+ "how_chosen_counts": {
+  "pyOpenSci peer-reviewed": 68,
+  "astropy affiliated package": 54,
+  "scientific-python core project": 14,
+  "PyPI research classifier, top-15000 by downloads": 1889
+ },
+ "joss_linked": 91,
+ "dropped_by_rule": {
+  "pyOpenSci entry: no PyPI project with the same repository link": 16,
+  "only research classifier is the Artificial Intelligence topic (mostly LLM service SDKs)": 220,
+  "type-stub package": 4,
+  "not on PyPI under that name": 4
+ },
+ "with_repository_link": 1716
+}

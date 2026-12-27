@@ -40,7 +40,9 @@ cache) lives under `--out` and is deleted or capped as the run goes (`--cache-ma
 
 Not read, and counted per package so the gap is visible: notebooks, code blocks whose output is given in a
 comment or in prose, figures, numbers in running text, module docstrings, documentation websites.
-Changelogs and release notes are skipped on purpose: they show the output of old versions.
+Changelogs, release notes, archived pages and design proposals are skipped on purpose: they describe other
+versions. Authors' own marks are honoured: doctest options, and pytest-doctestplus's `FLOAT_CMP`,
+`IGNORE_OUTPUT`, `SHOW_WARNINGS`, `REMOTE_DATA` and `doctest-skip` directives.
 
 ## How one package is run
 
@@ -53,20 +55,40 @@ Changelogs and release notes are skipped on purpose: they show the output of old
    a private mount table in which `/tmp`, `/home`, `/dev/shm` are empty and only the package's own work folder
    is visible (read-only environment, a 512 MB writable home), a cgroup memory limit (4 GB) and process
    limit, 30 s per example, 150 s per source file, 600 s per package, one BLAS/OpenMP thread.
-4. One namespace per source file, statements in reading order. If a statement fails with NameError for a
-   name the transcript never defines and an import can be guessed, the source is run a second time with
-   that import added; the row keeps the as-published verdict and records the second run under `repair`.
+4. One namespace per source file, statements in reading order, output captured at file-descriptor level.
+   Up to three kinds of pass over a page:
+   - the transcript as published;
+   - if anything failed or did not match and the page also has python code blocks without prompts: the page
+     again with those blocks run in their place, as a reader would follow it. The rig accepts this as the
+     published example (`page_code_blocks_used` in the row);
+   - if names are still undefined: the page again with an import that defines them. An import written in the
+     page's own prose counts as published (`stated_definitions_used`). A guessed one never makes a row
+     "reproduce": the row stays an error, `omitted_import`, with the second result under `repair`.
+   A statement that depends on an earlier failed one inherits its reason (`cascade_from_earlier_failure`), and
+   an attempt to use the network is noted even when the library swallows the error (`needs_network`).
 5. The environment is deleted.
 
 ## The row
 
 `status` is one of `exact`, `tolerance`, `differs`, `errors`, `not_run`. `rule` names the rule in
-`classify.py` that decided it. For `differs` and `errors`, `kind` says whether the rule could tell what
-sort of change it is: `cosmetic` (same value, different text: repr change, whitespace, quote style, an import
-the transcript omits), `result` (a number, a value or the behaviour changed), `nondeterministic` (unseeded
-random numbers or the clock upstream), or `unclassified` (the text changed and no rule can say which).
-`tolerance` means every number agrees within rtol 1e-6, or to the digits the shorter side prints; integers
-must match exactly. `not_run` always carries the reason as its rule.
+`classify.py` that decided it. For `differs` and `errors`, `kind` keeps the harmless apart from the rest:
+
+| kind | meaning |
+|---|---|
+| `cosmetic` | same value, different text: repr change, whitespace, quote style, an import the page omits, a Python 2 `print` |
+| `result` | a number, a value or the behaviour changed |
+| `nondeterministic` | unseeded random numbers or the clock upstream, or the author marked the output as not compared |
+| `environment` | the stated output shows a path of the author's machine |
+| `incomplete` | the page never defines a name the example uses, and no import supplies it |
+| `unclassified` | the text changed and no rule here can say which of the above it is |
+
+`tolerance` means every number agrees within rtol 1e-6, or to the digits the shorter side prints (rounded or
+cut off), or within rtol 1e-5 where the author wrote `FLOAT_CMP`; integers must match exactly. `not_run` always
+carries the reason as its rule: a module, file, program, system library, credential or the network it needs,
+the author's skip mark, a limit of the rig, or a release that did not install.
+
+PyPI answering 429 is never a result: all workers wait and probe until it answers again, and a package that
+still could not be fetched goes to `OUT/failed/`, not `OUT/done/`, so the next start of the same command tries it.
 
 ## Limits (measured on the sample; see `sample/HANDCHECK.md`)
 

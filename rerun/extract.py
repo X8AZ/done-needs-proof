@@ -8,8 +8,9 @@ What counts as an example with a stated output (each is one row in the results):
   testcode  a Sphinx '.. testcode::' block followed by a '.. testoutput::' block
 Prompts with no output after them and '.. testsetup::' blocks are kept as setup statements: they are run
 in order so later examples have their variables, but they are not rows. Python code blocks without prompts
-are not run; the names they define (imports, assignments, functions) are collected by stated_definitions()
-so that a transcript which relies on one of them can be given exactly that statement.
+that stand before the last stated output are kept with style 'block': the runner executes them, in their place
+in the page, only in a second pass, when the transcript on its own did not give the stated outputs.
+stated_definitions() collects imports written in prose and top-level statements of such blocks by name.
 
 Not read (counted per package so the gap is visible): notebooks, code blocks whose output is given in a
 comment or in the following prose, figures, numbers in running text, module docstrings.
@@ -17,6 +18,7 @@ comment or in the following prose, figures, numbers in running text, module docs
 from __future__ import annotations
 
 import ast
+import codeop
 import re
 
 PS1 = re.compile(r"^(\s*)>>>(?!>) ?(.*)$")   # '>>>code' without the space is a common README typo
@@ -25,8 +27,14 @@ OUT = re.compile(r"^\s*Out\[\d+\]: ?")
 DIRECTIVE = re.compile(r"^(\s*)\.\. (testcode|testoutput|testsetup|testcleanup|doctest|ipython)::(.*)$")
 FENCE = re.compile(r"^\s*(```+|~~~+)\s*\{?\.?([\w+-]*)")
 OPTION = re.compile(r"#\s*doctest:\s*([^\n#]*)")
-OPTION_NAMES = ("SKIP", "ELLIPSIS", "NORMALIZE_WHITESPACE", "IGNORE_EXCEPTION_DETAIL")
-SKIP_FILE = re.compile(r"(change|whatsnew|whats_new|release|history|news|migrat|upgrad)", re.I)
+OPTION_NAMES = ("SKIP", "ELLIPSIS", "NORMALIZE_WHITESPACE", "IGNORE_EXCEPTION_DETAIL",
+                "FLOAT_CMP", "IGNORE_OUTPUT", "SHOW_WARNINGS", "REMOTE_DATA", "IGNORE_WARNINGS")   # second line: pytest-doctestplus
+SKIP_FILE = re.compile(r"(change|whatsnew|whats_new|release|history|news|migrat|upgrad)|"
+                       r"(?:^|/)(?:old|archived?|archives|legacy|deprecated|obsolete|proposals?|enhancement[-_]proposals?|"
+                       r"neps|apes|biaps|skips|xips|jeps)/|(?:^|/)new[-_]in[-_]", re.I)
+PLUS_DIRECTIVE = re.compile(r"^(\s*)\.\. doctest-(skip-all|skip|remote-data|requires|requires-all)::(.*)$")
+CODE_DIRECTIVE = re.compile(r"^(\s*)\.\. (?:(?:code-block|code|sourcecode)::[ ]*(?:python|py|python3|ipython|ipython3)|ipython::[ ]*(?:python|python3)?)[ ]*$", re.I)
+PY_FENCE = ("python", "py", "python3", "pycon")
 DOC_DIRS = ("docs", "doc", "documentation")
 DOC_SUFFIX = (".rst", ".md", ".txt", ".myst", ".rst.txt", ".inc")
 MAGIC = re.compile(r"^\s*[%!?]|\?\s*$|^\s*(?:timeit|time|run|cd|ls|pip|conda|prun)\s+[^=\s(.,:\[]")
@@ -44,7 +52,7 @@ def is_doc_path(rel: str) -> bool:
 
 
 def is_history_path(rel: str) -> bool:
-    """Changelogs and release notes show the output of old versions on purpose; they are not re-run."""
+    """Changelogs, release notes, archived pages and design proposals describe other versions on purpose; not re-run."""
     return bool(SKIP_FILE.search(rel))
 
 
@@ -85,6 +93,32 @@ def _block(lines: list[str], start: int, indent: int) -> tuple[list[str], int]:
     return [b[ind:] for b in body], i
 
 
+def _unprompt(body: list[str]) -> str:
+    """A testsetup/testcode body is sometimes written with prompts; keep the code, drop prompts and outputs."""
+    if not any(PS1.match(b) for b in body):
+        return "\n".join(body)
+    out, on = [], False
+    for b in body:
+        m = PS1.match(b)
+        if m:
+            out.append(m.group(2))
+            on = True
+        elif on and re.match(r"^\s*\.\.\.(?: |$)", b):
+            out.append(re.sub(r"^\s*\.\.\. ?", "", b))
+        else:
+            on = False
+    return "\n".join(out)
+
+
+def _plain_block(lines: list[str]) -> str | None:
+    """The code of a python block that shows no prompt, dedented; None when it is not runnable python."""
+    if any(PS1.match(b) or IN.match(b) for b in lines):
+        return None
+    ind = min((len(b) - len(b.lstrip()) for b in lines if b.strip()), default=0)
+    src = "\n".join(b[ind:] for b in lines).strip("\n")
+    return src if src.strip() and parses(src) and any(not ln.lstrip().startswith("#") for ln in src.split("\n") if ln.strip()) else None
+
+
 def extract(text: str, markdown: bool = False) -> list[dict]:
     """Examples in reading order: dicts with code, want ('' for setup), style, line (1-based), options."""
     text = text.replace("\r\n", "\n").replace("\r", "\n").expandtabs()
@@ -92,9 +126,39 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
     out: list[dict] = []
     i, n = 0, len(lines)
     fence_lang, fence_start, fence_has_prompt = None, 0, False
+    skip_all, plus = False, None      # plus: (indent, option) while inside a doctest-skip / doctest-remote-data body
     while i < n:
         ln = lines[i]
+        if plus and ln.strip() and len(ln) - len(ln.lstrip()) <= plus[0]:
+            plus = None
+        pd = PLUS_DIRECTIVE.match(ln)
+        if pd:
+            if pd.group(2) == "skip-all":
+                skip_all = True
+            elif pd.group(2) in ("skip", "remote-data"):
+                plus = (len(pd.group(1)), "SKIP" if pd.group(2) == "skip" else "REMOTE_DATA")
+            i += 1
+            continue
+        cd = CODE_DIRECTIVE.match(ln) if fence_lang is None else None
+        if cd:
+            body, j = _block(lines, i, len(cd.group(1)))
+            src = _plain_block(body)
+            if src:
+                out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
+                i = j
+            else:
+                i += 1
+            continue
         f = FENCE.match(ln)
+        if f and fence_lang is None and f.group(2).lower() in PY_FENCE:
+            j = i + 1
+            while j < n and not (FENCE.match(lines[j]) and not FENCE.match(lines[j]).group(2)):
+                j += 1
+            src = _plain_block(lines[i + 1:j])
+            if src and j < n:
+                out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
+                i = j + 1
+                continue
         if f:
             if fence_lang is None:
                 fence_lang, fence_start, fence_has_prompt = f.group(2).lower() or "?", i, False
@@ -107,10 +171,11 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
             body, j = _block(lines, i, len(d.group(1)))
             kind = d.group(2)
             head = "\n".join(lines[i:i + 4])
+            code_body = _unprompt(body)
             if kind == "testsetup" and body:
-                out.append({"code": "\n".join(body), "want": "", "style": "testsetup", "line": i + 1, "options": {}})
+                out.append({"code": code_body, "want": "", "style": "testsetup", "line": i + 1, "options": {}})
             elif kind == "testcode" and body:
-                out.append({"code": "\n".join(body), "want": "", "style": "testcode", "line": i + 1, "options": {}})
+                out.append({"code": code_body, "want": "", "style": "testcode", "line": i + 1, "options": {}})
             elif kind == "testoutput" and body and out and out[-1]["style"] == "testcode" and not out[-1]["want"]:
                 out[-1]["want"] = _clean_want(body)
                 m = re.search(r":options:\s*(.*)", head)
@@ -127,19 +192,47 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
             while j < n and re.match(r"^\s{%d}\.\.\.(?: |$)" % indent, lines[j]) and not PS1.match(lines[j]):
                 code.append(lines[j][indent + 4:])
                 j += 1
+            # continuation lines written with '>>>' instead of '...': an unfinished block whose next prompt is indented
+            while j < n and PS1.match(lines[j]) and re.match(r"\s+\S", PS1.match(lines[j]).group(2)) \
+                    and (_incomplete("\n".join(code)) or code[-1][:1].isspace()):
+                code.append(PS1.match(lines[j]).group(2))
+                j += 1
             want = []
             while j < n:
                 w = lines[j]
-                if not w.strip() or PS1.match(w) or FENCE.match(w) or IN.match(w):
+                if not w.strip() or PS1.match(w) or FENCE.match(w) or IN.match(w) or re.match(r"^\s*>> ?\w", w) \
+                        or re.fullmatch(r"\s*(?:\"\"\"|\'\'\')\s*", w) and parses("\n".join(code)):   # a mistyped prompt, or the end of a docstring shown as source
                     break
                 if len(w) - len(w.lstrip()) < indent:  # dedent: the transcript block ended
                     break
                 want.append(w[indent:])
                 j += 1
             src = "\n".join(code)
+            joined = 0
+            while want and _incomplete(src) and joined < 40:
+                # the statement is not finished and the page continues it without '...': read on as code
+                src += "\n" + want.pop(0)
+                joined += 1
+            while joined and want and want[0][:1].isspace() and re.match(r"(?:async |def |class |for |while |with |if |try|@)", src):
+                src += "\n" + want.pop(0)   # the rest of an indented block body
+                joined += 1
+            if joined and (_incomplete(src) or not parses(src)):
+                want = src.split("\n")[len(code):] + want      # joining did not help: leave it as published
+                src, joined = "\n".join(code), 0
+            if want and all(re.match(r"\s*#", w) for w in want) and "print" not in src:
+                want = []          # only comment lines follow: the author's remark, not an output
+            prev = out[-1] if out else None
+            if want and src.strip() and all(re.match(r"\s*(#|$)", c) for c in code) and prev and prev["style"] == "doctest" \
+                    and not prev["want"] and prev["line"] + prev["code"].count("\n") + 1 == i + 1:
+                prev["code"] += "\n" + src     # a comment typed at its own prompt; the output belongs to the statement above
+                prev["want"] = _clean_want(want)
+                prev["options"].update(_options(src))
+                i = j
+                continue
             if src.strip():
                 out.append({"code": src, "want": _clean_want(want), "style": "doctest", "line": i + 1,
-                            "options": _options(src)})
+                            "options": {**_options(src), **({plus[1]: True} if plus else {}),
+                                        **({"JOINED_CONTINUATION": joined} if joined else {})}})
             i = j
             continue
         m = IN.match(ln)
@@ -178,7 +271,11 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
             i = j
             continue
         i += 1
+    last = max((k for k, e in enumerate(out) if e["want"]), default=-1)
+    out = [e for k, e in enumerate(out) if k <= last or e["style"] != "block"]   # blocks after the last output are no help
     for e in out:
+        if skip_all:
+            e["options"]["SKIP"] = True
         if any(MAGIC.search(c) for c in e["code"].split("\n")) and not parses(e["code"]):
             e["options"]["MAGIC"] = True
         if e["style"] in ("doctest", "ipython") and e["want"]:
@@ -194,12 +291,12 @@ def _strip_prose_tail(want: str) -> str:
 
 PLAIN_BLOCK = re.compile(r"(?:```+|~~~+)[ \t]*\{?\.?(?:python|py|python3|pycon)\b[^\n]*\n(.*?)(?:```+|~~~+)", re.S | re.I)
 RST_BLOCK = re.compile(r"\.\. (?:code-block|code|sourcecode|testsetup|ipython)::[ \t]*(?:python|py|python3|ipython)?[ \t]*\n((?:[ \t]*\n|[ \t]+[^\n]*\n)+)")
-INLINE_IMPORT = re.compile(r"(?<![\w.])(import[ \t]+[A-Za-z_][\w.]*[ \t]+as[ \t]+[A-Za-z_]\w*|from[ \t]+[A-Za-z_][\w.]*[ \t]+import[ \t]+[A-Za-z_]\w*(?:[ \t]+as[ \t]+[A-Za-z_]\w*)?(?:[ \t]*,[ \t]*[A-Za-z_]\w*(?:[ \t]+as[ \t]+[A-Za-z_]\w*)?)*|import[ \t]+[A-Za-z_][\w.]*)")
+INLINE_IMPORT = re.compile(r"(?<![\w.])(import[ \t]+[A-Za-z_][\w.]*[ \t]+as[ \t]+[A-Za-z_]\w*|from[ \t]+[A-Za-z_][\w.]*[ \t]+import[ \t]+\*|from[ \t]+[A-Za-z_][\w.]*[ \t]+import[ \t]+[A-Za-z_]\w*(?:[ \t]+as[ \t]+[A-Za-z_]\w*)?(?:[ \t]*,[ \t]*[A-Za-z_]\w*(?:[ \t]+as[ \t]+[A-Za-z_]\w*)?)*|import[ \t]+[A-Za-z_][\w.]*)")
 
 
 def _bound(node) -> list[str]:
-    if isinstance(node, (ast.Import, ast.ImportFrom)):
-        return [(a.asname or a.name).split(".")[0] for a in node.names if a.name != "*"]
+    if isinstance(node, (ast.Import, ast.ImportFrom)):   # 'from x import *' is kept under the name '*'
+        return [(a.asname or a.name).split(".")[0] for a in node.names]
     if isinstance(node, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)):
         return [node.name]
     if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
@@ -256,6 +353,15 @@ def count_unread(text: str) -> dict:
         "of_those_with_output_comment": sum(bool(re.search(r"#\s*(=>|->|→|prints?\b|output\b|returns?\b|[\[\{\(\d'\"])", b, re.I))
                                            for b in plain),
     }
+
+
+def _incomplete(code: str) -> bool:
+    """True when the code is the start of a statement that needs more lines (open bracket, block header)."""
+    try:
+        return codeop.compile_command(code + "\n", "<example>", "exec") is None and codeop.compile_command(code + "\n\n", "<example>", "exec") is None \
+            or (code.rstrip().endswith(":") and "\n" not in code.strip())
+    except (SyntaxError, ValueError, OverflowError):
+        return code.rstrip().endswith(":") and "\n" not in code.strip() and not parses(code)
 
 
 def parses(code: str) -> bool:

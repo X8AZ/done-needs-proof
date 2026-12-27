@@ -1,4 +1,6 @@
 """Tests for the extractor and the grading rules. Run: python -m pytest -q rerun/tests"""
+import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -6,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import classify as c  # noqa: E402
 import extract as x  # noqa: E402
 import rig  # noqa: E402
+import runner  # noqa: E402
 
 
 def v(want, got, **opt):
@@ -38,6 +41,7 @@ def test_cosmetic_rules():
     assert v("1537.85 degree_Celsius", "<Quantity(1538.0, 'degree_Celsius')>") == ("differs", "result", "number_changed")
     assert v("<Quantity(9.8, 'meter / second ** 2')>", 'Quantity(9.8, "meter / second ** 2")')[:2] == ("differs", "cosmetic")
     assert v("1055.056 joule", 'Quantity(1055.056, "joule")') == ("differs", "cosmetic", "same_values_different_wrapper")
+    assert v("<function __main__.my_function(data:int) -> int>", "<function my_function at 0x7f473cce6f20>") == ("differs", "cosmetic", "class_or_function_repr_style")
 
 
 def test_result_and_unclassified():
@@ -67,7 +71,7 @@ def test_exceptions_and_environment():
     assert cl("import pandas", "1", exc("ModuleNotFoundError", "No module named 'pandas'", name="pandas"))[0] == "not_run"
     assert cl("import pkg.sub", "1", exc("ModuleNotFoundError", "No module named 'pkg.sub'", name="pkg.sub"))[0] == "errors"
     assert cl("get()", "1", exc("OSError", "[Errno 101] Network is unreachable", errno=101)) == ("not_run", None, "needs_network")
-    assert cl("x", "1", exc("NameError", "name 'x' is not defined", name="x")) == ("errors", "unclassified", "name_not_defined_in_transcript")
+    assert cl("x", "1", exc("NameError", "name 'x' is not defined", name="x")) == ("errors", "incomplete", "name_not_defined_in_transcript")
     assert cl("print x", "1", exc("SyntaxError", "Missing parentheses in call to 'print'")) == ("errors", "result", "python2_syntax")
     assert cl("f()", "1", exc("AttributeError", "gone")) == ("errors", "result", "unexpected_exception:AttributeError")
     assert cl("f()", "1", None, why_missing="package_time_limit") == ("not_run", None, "package_time_limit")
@@ -80,13 +84,30 @@ def test_cascade_takes_its_root():
     assert cl("d", "1", r, roots=roots) == ("not_run", None, "needs_network")
     r["cascade_of"] = 1
     assert cl("d", "1", r, roots=roots) == ("errors", "result", "cascade_from_earlier_failure")
+    # ran without error, but on a stale object left over from before the failed load: not a finding of its own
+    stale = {"out": "(2, 3, 4)\n", "cascade_of": 0}
+    assert cl("img.shape", "(128, 96, 24, 2)", stale, roots=roots) == ("not_run", None, "needs_network")
+    assert cl("img.shape", "(2, 3, 4)", stale, roots=roots) == ("exact", None, "exact_text")
+    assert cl("img.shape", "(2, 3, 4)", {"out": "(9,)\n", "cascade_of": 5}, roots=roots) == ("differs", "result", "value_changed")
+
+
+def test_taint_follows_variables():
+    ex = [{"code": c} for c in ["import numpy as np", "a = np.random.rand(3)", "b = a * 2", "b.sum()", "pkg.names", "a = 5", "a + 1"]]
+    assert c.taint_flags(ex) == [False, True, True, True, False, False, False]
+
+
+def test_statement_continued_without_dots_is_joined():
+    ex = x.extract(">>> t = [f(i)\n          for i in range(3)]\n>>> for i in t:\n    print(i)\n0\n")
+    assert ex[0]["code"] == "t = [f(i)\n          for i in range(3)]" and ex[0]["want"] == ""
+    assert ex[1]["code"] == "for i in t:\n    print(i)" and ex[1]["want"] == "0" and ex[1]["options"]["JOINED_CONTINUATION"] == 1
+    assert x.extract(">>> x = 1\n1\n")[0]["code"] == "x = 1"
 
 
 def test_extract_doctest_ipython_testcode():
     md = "Intro\n\n```python\nimport math\n```\n\n```python\n>>> math.sqrt(4)\n2.0\n>>>x = 1\n>>> for i in range(2):\n...     print(i)\n0\n1\n```\ntext\n"
     ex = x.extract(md, markdown=True)
     assert [(e["style"], e["code"], e["want"]) for e in ex] == [
-        ("doctest", "math.sqrt(4)", "2.0"), ("doctest", "x = 1", ""),
+        ("block", "import math", ""), ("doctest", "math.sqrt(4)", "2.0"), ("doctest", "x = 1", ""),
         ("doctest", "for i in range(2):\n    print(i)", "0\n1")]
     assert x.stated_definitions(md + "Use ``import portion as P`` first.") == {"math": ["import math"], "P": ["import portion as P"]}
     ip = "In [1]: a = 2\n\nIn [2]: a + 1\nOut[2]: 3\n\nIn [3]: print(a)\n2\n\nIn [4]: %timeit a\n10 ns\n"
@@ -130,3 +151,79 @@ def test_grade_marks_omitted_import_and_time_limit():
     rows, _ = rig.grade({"name": "p", "version": "1"}, src, recs, {}, {"own_modules": {"p"}})
     assert (rows[0]["status"], rows[0]["kind"], rows[0]["rule"]) == ("differs", "cosmetic", "numpy2_scalar_repr")
     assert rows[0]["stated_definitions_used"] == ["import numpy as np"]
+
+
+def test_extract_handles_how_pages_are_really_written():
+    # prompts inside a testsetup body are prompts, not code (hidden seeds were lost this way)
+    ex = x.extract(".. testsetup::\n\n    >>> import numpy as np\n    >>> np.random.seed(0)\n\n>>> 1\n1\n")
+    assert ex[0]["code"] == "import numpy as np\nnp.random.seed(0)"
+    # '>>>' used for continuation lines
+    ex = x.extract(">>> class A:\n>>>     x = 1\n>>> A.x\n1\n")
+    assert [e["code"] for e in ex] == ["class A:\n    x = 1", "A.x"]
+    # a comment at its own prompt between a statement and its output
+    ex = x.extract(">>> f(2)\n>>>    # which is\n(3, 4)\n")
+    assert len(ex) == 1 and ex[0]["want"] == "(3, 4)"
+    # comment lines are not an output; a mistyped prompt ends one
+    assert x.extract(">>> [1]\n# node 1\n# ...\n") == []
+    assert x.extract(">>> a\n(2)\n>> b\n3\n")[0]["want"] == "(2)"
+    # author's skip directives
+    assert x.extract(".. doctest-skip::\n\n   >>> k\n   5\n\n>>> 1\n1\n")[0]["options"] == {"SKIP": True}
+    # blocks after the last stated output are dropped, blocks before it are kept
+    ex = x.extract("```python\na = 1\n```\n>>> a\n1\n```python\nb = 1\n```\n")
+    assert [e["style"] for e in ex] == ["block", "doctest"]
+
+
+def test_rules_added_after_reading_the_sample():
+    def v(w, g, **o):
+        r = c.compare_output(w, g, o)
+        return r["status"], r.get("kind"), r["rule"]
+    assert v("1.10190", "1.1019062026405517") == ("tolerance", None, "numeric_printed_precision_truncated")
+    assert v("1.10180", "1.1019062026405517")[2] == "number_changed"
+    assert v("<type 'numpy.ndarray'>", "<class 'numpy.ndarray'>")[1:] == ("cosmetic", "class_or_function_repr_style")
+    assert v("pkg.Gene", "<class 'pkg.client.Gene'>")[1] == "cosmetic" and v("pkg.Gene", "<class 'pkg.client.Taxon'>")[1] != "cosmetic"
+    assert v("'/Users/me/dev'", "'/mnt/sbx/home/dev'")[2] == "home_directory_path"
+    assert v("{1, 2, 3}", "[3, 1, 2]") == ("differs", "result", "same_elements_different_order_or_container")
+    assert v("L(a='x', b=1)", "L(a='x', s='A', b=1)")[2] == "repr_field_added_or_removed"
+    assert v("L(a='x', b=1)", "L(a='x', s='A', b=2)")[1] != "cosmetic"
+    assert v("2.00001", "2.00002", FLOAT_CMP=True) == ("tolerance", None, "author_float_cmp_rtol_1e-5") and v("2.0", "2.1", FLOAT_CMP=True)[1] == "result"
+    assert v("Hi:", "Hi:\n\n  more")[0] == "exact" and v("Hi:", "Hi: more")[0] == "differs"
+    assert v("f(a,\n... b)", "f(a, b)")[1] == "cosmetic"
+
+
+def test_exceptions_environment_and_python2():
+    def cl(code, want, rec, opts=None, **ctx):
+        r = c.classify({"code": code, "want": want, "options": opts or {}}, rec, {"own_modules": {"pkg"}, **ctx})
+        return r["status"], r.get("kind"), r["rule"]
+    e = lambda t, m, **k: {"out": "", "exc": {"type": t, "msg": m, **k}}  # noqa: E731
+    assert cl("f()", "pkg.errors.TraitError: bad\nvalue", e("TraitError", "bad value")) == ("exact", None, "exception_shown_without_traceback")
+    assert cl("f()", "Traceback (most recent call last):\n  ...\nUnitsError : a unit\nof b", e("UnitsError", "a unit of b"))[0] == "exact"
+    assert cl("f()", "Traceback (most recent call last):\n  ...\nValueError: a\n'b' c", e("KeyError", "a 'b' c"))[2] == "exception_type_changed"
+    assert cl("g()", "1", e("CalculationFailed", "nwchem failed with error code 127"))[2] == "needs_external_program"
+    assert cl("g()", "1", e("LibraryMissingError", "libftdi library not found"))[2] == "needs_system_library"
+    assert cl("g()", "1", e("ValueError", "Provide API Key"))[2] == "needs_credentials"
+    assert cl("g()", "1", e("KeyError", "bbox"))[1] == "result" and cl("g()", "1", {**e("KeyError", "bbox"), "net": True})[2] == "needs_network"
+    assert cl("x", "2", {"out": "2\n", "net": True})[0] == "exact"
+    assert cl("print x", "2", {"out": "2\n", "py2_print": True}) == ("errors", "cosmetic", "python2_print_statement")
+    assert cl("print x", "2", {"out": "3\n", "py2_print": True}) == ("errors", "result", "python2_print_statement_then_number_changed")
+    assert cl("y", "2", e("NameError", "name 'y' is not defined", name="y"))[1] == "incomplete"
+    assert runner.fix_print("print r[0].name, 'a'") == "print(r[0].name, 'a')" and runner.fix_print("print(x)") is None
+
+
+def test_runner_uses_page_blocks_only_when_the_transcript_needs_them(tmp_path):
+    def run(text):
+        ex = x.extract(text, markdown=True)
+        for i, e in enumerate(ex):
+            e["i"] = i
+        spec = {"own_modules": [], "elsewhere": {}, "example_secs": 5, "source_secs": 20, "deadline_secs": 60, "sources": [
+            {"source": "p", "stated": {}, "examples": [{"i": e["i"], "code": e["code"], "style": e["style"], "want": e["want"], "skip": False} for e in ex]}]}
+        (tmp_path / "s.json").write_text(json.dumps(spec))
+        out = subprocess.run([sys.executable, "-I", runner.__file__, str(tmp_path / "s.json")], capture_output=True, text=True, timeout=60).stdout
+        recs = [json.loads(ln) for ln in out.split("\n") if ln]
+        src = [{"source": "p", "origin": "t", "examples": ex, "stated": {}}]
+        rows, _ = rig.grade({"name": "p", "version": "1"}, src, recs, {}, {"own_modules": set()})
+        return rows, max(r["pass"] for r in recs if "pass" in r)
+    rows, passes = run("```python\nstore = []\nstore.append(4)\n```\n>>> store\n[4]\n>>> nope\n1\n")
+    assert passes >= 2 and rows[0]["status"] == "exact" and rows[0]["page_code_blocks_used"]
+    assert (rows[1]["kind"], rows[1]["rule"]) == ("incomplete", "name_not_defined_in_transcript")
+    rows, passes = run("```python\na = 9\n```\n>>> a = 1\n>>> a\n1\n")
+    assert passes == 1 and "page_code_blocks_used" not in rows[0]

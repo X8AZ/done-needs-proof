@@ -58,7 +58,7 @@ def main() -> int:
         h = [json.loads(ln) for ln in hc.read_text(encoding="utf-8").split("\n") if ln.strip()]
         cnt = collections.Counter(x["hand_verdict"] for x in h)
         text = " ".join(f"{k}={v}" for k, v in sorted(cnt.items()))
-        claims.append({"id": "RR-H01", "claim": f"Hand-check of {len(h)} sample rows marked 'differs': {text}",
+        claims.append({"id": "RR-H01", "claim": f"Hand-check of {len(h)} sample rows marked 'differs' or 'errors' (was the rig's verdict right?): {text}",
                        "cmd": "python3 -c \"import json,collections;h=[json.loads(l) for l in open('%s/handcheck.jsonl') if l.strip()];"
                               "c=collections.Counter(x['hand_verdict'] for x in h);print(len(h), ' '.join(f'{k}={v}' for k,v in sorted(c.items())))\"" % run,
                        "expect": f"{len(h)} {text}"})

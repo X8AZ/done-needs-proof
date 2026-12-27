@@ -46,6 +46,7 @@ def count(rows: list[dict], pkgs: list[dict]) -> dict:
                 1 for p in pkgs if p["state"] == "ran" and by_pkg[p["package"]]
                 and set(by_pkg[p["package"]]) <= {"exact", "tolerance"}),
             "ran_with_a_result_change": len({r["package"] for r in real}),
+            "with_a_number_changed": len({r["package"] for r in real if r["rule"].endswith("number_changed")}),
             "extras_added": sum(1 for p in pkgs if p.get("install", {}).get("extras_added")),
             "docs_origin": dict(collections.Counter(
                 (p.get("sources_note", {}).get("docs_origin") or "none").split("@")[0] for p in pkgs)),
@@ -58,6 +59,10 @@ def count(rows: list[dict], pkgs: list[dict]) -> dict:
             "kind": dict(sorted(kinds.items())),
             "reproduce": status["exact"] + status["tolerance"],
             "reproduce_or_cosmetic": status["exact"] + status["tolerance"] + kinds["differs.cosmetic"] + kinds["errors.cosmetic"],
+            "number_changed_by_relative_size": {
+                k: sum(1 for r in real if r["rule"].endswith("number_changed") and lo <= r.get("max_rel_diff", -1) < hi)
+                for k, lo, hi in (("under_1e-4", 0, 1e-4), ("1e-4_to_1e-2", 1e-4, 1e-2), ("over_1e-2", 1e-2, float("inf")), ("size_not_measured", -1, 0))},
+            "needed_the_pages_own_code_blocks": sum(1 for r in rows if r.get("page_code_blocks_used")),
             "by_origin": dict(collections.Counter(r["origin"].split("@")[0] for r in rows)),
             "by_style": dict(collections.Counter(r["style"] for r in rows)),
             "rule": {s: dict(collections.Counter(r["rule"].split(":")[0] for r in rows if r["status"] == s).most_common())
@@ -80,6 +85,8 @@ def dig(d, path: str):
 def table(c: dict, rows: list[dict], pkgs: list[dict]) -> str:
     p, o = c["packages"], c["outputs"]
     s = o["status"]
+    def kinds(st: str) -> str:
+        return "  ".join(f"{k.split('.')[1]} {v}" for k, v in o["kind"].items() if k.startswith(st + "."))
     out = [
         f"packages attempted            {p['attempted']}",
         f"  no stated output at all     {p['no_stated_output']}  (of those, README has plain python blocks: "
@@ -91,8 +98,8 @@ def table(c: dict, rows: list[dict], pkgs: list[dict]) -> str:
         f"stated outputs                {o['stated']}",
         f"  reproduces exactly          {s['exact']}",
         f"  reproduces within tolerance {s['tolerance']}",
-        f"  differs                     {s['differs']}   " + "  ".join(f"{k.split('.')[1]} {v}" for k, v in o['kind'].items() if k.startswith('differs.')),
-        f"  errors                      {s['errors']}   " + "  ".join(f"{k.split('.')[1]} {v}" for k, v in o['kind'].items() if k.startswith('errors.')),
+        f"  differs                     {s['differs']}   {kinds('differs')}",
+        f"  errors                      {s['errors']}   {kinds('errors')}",
         f"  not run                     {s['not_run']}   " + "  ".join(f"{k} {v}" for k, v in list(o['rule']['not_run'].items())[:6]),
         f"machine time                  {c['machine']['total_secs']} s in all, {c['machine']['mean_secs_per_package']} s per package, longest {c['machine']['max_secs']} s",
         "",
