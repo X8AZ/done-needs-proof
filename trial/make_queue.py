@@ -1,34 +1,215 @@
 """Write a queue file for run_queue.py.
 
-    python -m trial.make_queue OUT.jsonl --codebases pint,uncertainties --arms off,on --models claude-haiku-5-5
-                               [--repeats 3] [--only TASK_ID,...] [--limit-per-codebase N] [--description-source auto]
+The trial's queue, exactly as ANALYSIS_PLAN.md section 2 fixes it:
 
-One row per (task, arm, model, repeat). Only validated tasks that have a usable description are included; the
-ones left out are listed on stderr with the reason. Held-back codebases are refused until the coordinator has
-created trial/ANALYSIS_PLAN_FROZEN. Rows are interleaved so that a queue stopped part-way still covers all arms.
+    python -m trial.make_queue trial/results/development.queue.jsonl --plan --split development
+    python -m trial.make_queue trial/results/held_back.queue.jsonl --plan --split held_back     # refused until frozen
+                               [--phases A,B,C,D] [--secondary-n N] [--codebases NAME,...] [--description-source auto]
+
+A small queue for trying the rig (the earlier interface, unchanged):
+
+    python -m trial.make_queue OUT.jsonl --codebases pint,uncertainties --arms off,on --models claude-haiku-5-5
+                               [--repeats 3] [--only TASK_ID,...] [--limit-per-codebase N]
+
+The planned queue has four phases, run in this order:
+
+    A  every eligible bug, claude-sonnet-5-6, arms off and on, repeat 1
+    B  the secondary sample of bugs: claude-haiku-5-5 off and on, claude-fable-5-2 off and on, and
+       claude-sonnet-5-6 on_review, all at repeat 1
+    C  as A, repeat 2
+    D  as A, repeat 3
+
+Nothing in the order is chosen by a person or by a result. A bug's place in a phase is the rank of
+sha256("done-needs-proof-trial-v1:queue:<phase>:<task id>"); the secondary sample is the first N bugs by
+sha256("...:queue:secondary-sample:<task id>"); which arm of a pair goes first is the parity of
+sha256("...:queue:arm-order:<phase>:<task id>:<model>"). The two arms of a bug are always next to each other, so a
+queue stopped at any row leaves a random subset of bugs with both arms run (plus at most one bug per worker cut
+in half). Because each bug's rank depends only on its own id, validating more bugs later and building the queue
+again inserts them without moving the others.
+
+Eligible: validated, has a usable bug report, not one of the bugs agents already worked (prior_trial), and the
+report was not written by a model that is under test in this queue. Held-back codebases are refused until the
+coordinator has created trial/ANALYSIS_PLAN_FROZEN. A manifest (what went in, what was left out and why, the
+secondary sample, a hash of the queue) is written next to the queue.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import sys
+from collections import Counter
+from pathlib import Path
 
 from . import config as C
-from . import describe
-from .validate import latest
+
+PRIMARY_MODEL = "claude-sonnet-5-6"
+SECONDARY_MODELS = ["claude-haiku-5-5", "claude-fable-5-2"]
+ARMS = ["off", "on"]
+REVIEW_ARM = "on_review"
+SECONDARY_N = {"development": 70, "held_back": 130}       # 200 bugs in all, in proportion to the candidates (493 : 915)
+PHASES = ["A", "B", "C", "D"]
+QUEUE_SALT = C.SPLIT_SALT + "queue:"
+
+
+def rank(tag: str, task_id: str) -> str:
+    return hashlib.sha256(f"{QUEUE_SALT}{tag}:{task_id}".encode()).hexdigest()
+
+
+def ordered(task_ids, tag: str) -> list[str]:
+    return sorted(task_ids, key=lambda t: rank(tag, t))
+
+
+def secondary_sample(task_ids, n: int) -> list[str]:
+    return ordered(task_ids, "secondary-sample")[:n]
+
+
+def pair(task: str, model: str, repeat: int, phase: str) -> list[dict]:
+    arms = list(ARMS)
+    if int(rank(f"arm-order:{phase}", f"{task}:{model}"), 16) % 2:
+        arms.reverse()
+    return [{"task": task, "arm": arm, "model": model, "repeat": repeat, "phase": phase} for arm in arms]
+
+
+def plan_rows(task_ids, secondary_n: int, phases=PHASES) -> list[dict]:
+    """The planned queue for one split. Pure: depends only on the task ids, the sample size and the phases."""
+    task_ids = sorted(set(task_ids))
+    rows: list[dict] = []
+    for phase in PHASES:
+        if phase not in phases:
+            continue
+        if phase == "B":
+            for task in ordered(secondary_sample(task_ids, secondary_n), "B"):
+                blocks = [pair(task, m, 1, "B") for m in SECONDARY_MODELS]
+                blocks.append([{"task": task, "arm": REVIEW_ARM, "model": PRIMARY_MODEL, "repeat": 1, "phase": "B"}])
+                turn = int(rank("block-order", task), 16) % len(blocks)
+                for block in blocks[turn:] + blocks[:turn]:
+                    rows += block
+        else:
+            repeat = {"A": 1, "C": 2, "D": 3}[phase]
+            for task in ordered(task_ids, phase):
+                rows += pair(task, PRIMARY_MODEL, repeat, phase)
+    return rows
+
+
+def describer_of(desc: dict) -> str | None:
+    if desc.get("describer_model"):
+        return desc["describer_model"]
+    m = re.match(r"model:([^/]+)/", desc.get("description_source") or "")
+    return m.group(1) if m else None
+
+
+def eligible(repos: list[str], description_source: str, models_under_test: set[str], *,
+             allow_describer_under_test: bool = False, include_prior_trial: bool = False):
+    """({task_id: task record}, [(task_id or codebase, reason left out)]) from the published task and report files."""
+    from . import describe
+    from .validate import latest
+    tasks, left_out = {}, []
+    for repo in repos:
+        path = C.TASKS / f"{C.recipe_name(repo)}.tasks.jsonl"
+        records = latest(path)
+        if not records:
+            left_out.append((repo, "no validated task (codebase not validated yet)"))
+        for tid, task in sorted(records.items()):
+            if task.get("prior_trial") and not include_prior_trial:
+                left_out.append((tid, "prior_trial: already worked by agents in the 2026-12-26 mini trial"))
+                continue
+            # describe.pick raises KeyError when a codebase has no report file yet, so look first
+            desc = describe.pick(tid, repo, description_source) if describe.store_path(repo).exists() else None
+            if desc is None:
+                left_out.append((tid, "no usable bug report"))
+                continue
+            who = describer_of(desc)
+            if who in models_under_test and not allow_describer_under_test:
+                left_out.append((tid, f"bug report written by {who}, a model under test in this queue"))
+                continue
+            tasks[tid] = {**task, "_description_source": desc["description_source"], "_describer": who}
+    return tasks, left_out
+
+
+def write_queue(out: Path, rows: list[dict]) -> str:
+    text = "".join(json.dumps(r) + "\n" for r in rows)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    return hashlib.sha256(text.encode()).hexdigest()
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("out")
-    ap.add_argument("--codebases", required=True)
-    ap.add_argument("--arms", required=True)
-    ap.add_argument("--models", required=True)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--plan", action="store_true", help="build the trial's planned queue for one split")
+    ap.add_argument("--split", choices=["development", "held_back"], help="with --plan")
+    ap.add_argument("--phases", default=",".join(PHASES), help="with --plan: which phases to write (default A,B,C,D)")
+    ap.add_argument("--secondary-n", type=int, default=None, help="with --plan: bugs in the secondary sample "
+                    f"(default {SECONDARY_N['development']} development, {SECONDARY_N['held_back']} held-back)")
+    ap.add_argument("--codebases", default="", help="with --plan: only these codebases of the split; otherwise required")
+    ap.add_argument("--arms", default="")
+    ap.add_argument("--models", default="")
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--only", default="")
     ap.add_argument("--limit-per-codebase", type=int, default=0)
     ap.add_argument("--description-source", default="auto")
+    ap.add_argument("--allow-describer-under-test", action="store_true",
+                    help="queue bugs whose report was written by a model under test (a deviation from the plan)")
+    ap.add_argument("--include-prior-trial", action="store_true", help="queue the four lmfit bugs agents already worked "
+                    "(the analysis leaves them out whatever is queued)")
     o = ap.parse_args(argv)
+
+    if o.plan:
+        if not o.split or o.arms or o.models or o.only or o.limit_per_codebase:
+            raise SystemExit("--plan needs --split and takes none of --arms, --models, --only, --limit-per-codebase")
+        if o.split == "held_back" and not C.plan_frozen():
+            raise SystemExit(f"the held-back queue cannot be built: {C.FROZEN_MARKER.name} does not exist")
+        repos = [r for r in C.split_order() if C.split_of(r) == o.split]
+        if o.codebases:
+            chosen = [C.repo_of(n) for n in o.codebases.split(",")]
+            wrong = [r for r in chosen if C.split_of(r) != o.split]
+            if wrong:
+                raise SystemExit(f"not {o.split} codebases: {', '.join(wrong)}")
+            repos = [r for r in repos if r in chosen]
+        phases = [p for p in o.phases.split(",") if p]
+        if set(phases) - set(PHASES):
+            raise SystemExit(f"unknown phase in {o.phases!r}; phases are {','.join(PHASES)}")
+        under_test = {PRIMARY_MODEL, *SECONDARY_MODELS}
+        tasks, left_out = eligible(repos, o.description_source, under_test,
+                                   allow_describer_under_test=o.allow_describer_under_test,
+                                   include_prior_trial=o.include_prior_trial)
+        n = SECONDARY_N[o.split] if o.secondary_n is None else o.secondary_n
+        rows = plan_rows(tasks, n, phases)
+        digest = write_queue(o.out, rows)
+        sample = secondary_sample(tasks, n)
+        manifest = {
+            "written": C.now(), "queue": str(o.out), "queue_sha256": digest, "rows": len(rows), "split": o.split,
+            "phases": phases, "rows_per_phase": dict(Counter(r["phase"] for r in rows)),
+            "rows_per_arm_and_model": dict(Counter(f"{r['arm']} / {r['model']}" for r in rows)),
+            "eligible_bugs": len(tasks), "eligible_bugs_per_codebase": dict(Counter(t["repo"] for t in tasks.values())),
+            "secondary_sample_size_asked": n, "secondary_sample": sample,
+            "secondary_sample_per_codebase": dict(Counter(tasks[t]["repo"] for t in sample)),
+            "description_sources": dict(Counter(t["_description_source"] for t in tasks.values())),
+            "report_writers": dict(Counter(str(t["_describer"]) for t in tasks.values())),
+            "left_out": [{"what": w, "reason": why} for w, why in left_out],
+            "left_out_by_reason": dict(Counter(re.sub(r"written by \S+ a model", "written by a model", why) for _, why in left_out)),
+            "deviations": [d for d, on in (("--allow-describer-under-test", o.allow_describer_under_test),
+                                           ("--include-prior-trial", o.include_prior_trial),
+                                           (f"--secondary-n {n}", o.secondary_n is not None),
+                                           (f"--codebases {o.codebases}", bool(o.codebases)),
+                                           (f"--phases {o.phases}", phases != PHASES)) if on],
+            "order_rule": f'sha256("{QUEUE_SALT}<phase>:<task id>"); see trial/make_queue.py',
+        }
+        mpath = o.out.with_name(o.out.name.removesuffix(".jsonl") + ".manifest.json")
+        mpath.write_text(json.dumps(manifest, indent=1) + "\n")
+        for why, k in sorted(manifest["left_out_by_reason"].items()):
+            print(f"left out {k}: {why}", file=sys.stderr)
+        print(f"{len(rows)} rows -> {o.out} ({len(tasks)} bugs, {len(sample)} in the secondary sample, "
+              f"{manifest['rows_per_phase']}); manifest -> {mpath}")
+        return 0
+
+    # ---- a small queue for trying the rig ----
+    if not (o.codebases and o.arms and o.models):
+        raise SystemExit("give --plan --split SPLIT, or all of --codebases, --arms and --models")
+    from . import describe
+    from .validate import latest
     rows, skipped = [], []
     for name in o.codebases.split(","):
         repo = C.repo_of(name)
@@ -49,9 +230,7 @@ def main(argv=None) -> int:
                     for arm in o.arms.split(","):
                         rows.append({"task": tid, "arm": arm, "model": model, "repeat": repeat})
     rows.sort(key=lambda r: (r["repeat"], r["task"], r["model"], r["arm"]))
-    with open(o.out, "w") as fh:
-        for r in rows:
-            fh.write(json.dumps(r) + "\n")
+    write_queue(o.out, rows)
     for tid, why in skipped:
         print(f"left out {tid}: {why}", file=sys.stderr)
     print(f"{len(rows)} rows -> {o.out} ({len(skipped)} tasks left out)")
