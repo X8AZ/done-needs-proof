@@ -1,0 +1,114 @@
+{"codebase": "lmfit/lmfit-py", "issue": 1072, "why_dropped": "project policy"}
+{"codebase": "dask/dask", "issue": 12612, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "obspy/obspy", "issue": 3844, "why_dropped": "someone said a pull request is coming"}
+{"codebase": "CamDavidsonPilon/lifelines", "issue": 1754, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "PyPSA/PyPSA", "issue": 2159, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "biotite-dev/biotite", "issue": 1067, "why_dropped": "closed"}
+{"codebase": "biotite-dev/biotite", "issue": 1074, "why_dropped": "closed"}
+{"codebase": "biotite-dev/biotite", "issue": 1116, "why_dropped": "closed"}
+{"codebase": "dask/dask", "issue": 12684, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "dask/dask", "issue": 12599, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "joshspeagle/dynesty", "issue": 537, "why_dropped": "the report carries a full patch"}
+{"codebase": "mdtraj/mdtraj", "issue": 2185, "why_dropped": "closed"}
+{"codebase": "lmcinnes/umap", "issue": 1392, "why_dropped": "closed"}
+{"codebase": "materialsproject/pymatgen", "issue": 4802, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "mne-tools/mne-python", "issue": 14693, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "networkx/networkx", "issue": 9008, "why_dropped": "closed"}
+{"codebase": "neuropsychology/NeuroKit", "issue": 1197, "why_dropped": "closed"}
+{"codebase": "pydata/xarray", "issue": 11867, "why_dropped": "closed"}
+{"codebase": "pysal/libpysal", "issue": 978, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "pydata/xarray", "issue": 12050, "why_dropped": "closed"}
+{"codebase": "pyscf/pyscf", "issue": 3715, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "python-control/python-control", "issue": 1269, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "qutip/qutip", "issue": 3088, "why_dropped": "closed"}
+{"codebase": "scikit-bio/scikit-bio", "issue": 2689, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "scikit-hep/awkward", "issue": 4726, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "scikit-hep/hist", "issue": 757, "why_dropped": "closed"}
+{"codebase": "astropy/astropy", "issue": 20500, "why_dropped": "described as intended by a contributor"}
+{"codebase": "astropy/astropy", "issue": 20807, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "scipy/scipy", "issue": 27422, "why_dropped": "the reporter said a pull request is coming"}
+{"codebase": "Ouranosinc/xclim", "issue": 2359, "why_dropped": "assigned; cause is in another package"}
+{"codebase": "scipy/scipy", "issue": 26852, "why_dropped": "probable duplicate of an old issue, limited by backward compatibility"}
+{"codebase": "scipy/scipy", "issue": 26832, "why_dropped": "someone said a pull request is coming"}
+{"codebase": "biopython/biopython", "issue": 5410, "why_dropped": "closed"}
+{"codebase": "scverse/anndata", "issue": 2810, "why_dropped": "claimed; no runnable report"}
+{"codebase": "scikit-bio/scikit-bio", "issue": 2815, "why_dropped": "the reporter said a pull request is coming"}
+{"codebase": "scikit-bio/scikit-bio", "issue": 2606, "why_dropped": "someone is preparing a patch; no runnable report"}
+{"codebase": "pandas-dev/pandas", "issue": 69011, "why_dropped": "the default branch now documents the behaviour as intended"}
+{"codebase": "pandas-dev/pandas", "issue": 72217, "why_dropped": "closed"}
+{"codebase": "pandas-dev/pandas", "issue": 73128, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "pydata/xarray", "issue": 12062, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "pydata/xarray", "issue": 11988, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "dask/dask", "issue": 12938, "why_dropped": "someone said a pull request is coming"}
+{"codebase": "h5py/h5py", "issue": 2915, "why_dropped": "disputed by a maintainer"}
+{"codebase": "networkx/networkx", "issue": 9184, "why_dropped": "a design question, not a defect"}
+{"codebase": "networkx/networkx", "issue": 9181, "why_dropped": "project asks for a two-week wait and tells AI assistants not to make a pull request"}
+{"codebase": "jobovy/galpy", "issue": 1761, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "pysal/libpysal", "issue": 1000, "why_dropped": "maintainer places the cause in pandas"}
+{"codebase": "pyvista/pyvista", "issue": 8234, "why_dropped": "invalid input explained by a contributor"}
+{"codebase": "PennyLaneAI/pennylane", "issue": 10655, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "matchms/matchms", "issue": 1083, "why_dropped": "the reporter said a pull request is coming"}
+{"codebase": "nipy/nibabel", "issue": 1687, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "dipy/dipy", "issue": 4329, "why_dropped": "a pull request is mentioned in a comment"}
+{"codebase": "dipy/dipy", "issue": 4381, "why_dropped": "project tells AI assistants not to make a pull request while the issue awaits triage"}
+{"codebase": "mne-tools/mne-python", "issue": 14788, "why_dropped": "report unreadable"}
+{"codebase": "dfm/emcee", "issue": 554, "why_dropped": "a method suggestion, no runnable report"}
+{"codebase": "lmfit/uncertainties", "issue": 384, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "CamDavidsonPilon/lifelines", "issue": 1701, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "sktime/sktime", "issue": 12326, "why_dropped": "several pull requests are mentioned in comments"}
+{"codebase": "stumpy-dev/stumpy", "issue": 1282, "why_dropped": "given to the reporter by a maintainer"}
+{"codebase": "PyWavelets/pywt", "issue": 877, "why_dropped": "explained as documented behaviour"}
+{"codebase": "pybamm-team/PyBaMM", "issue": 5401, "why_dropped": "the reporter now doubts it"}
+{"codebase": "scikit-hep/awkward", "issue": 4283, "why_dropped": "assigned to a member"}
+{"codebase": "pybamm-team/PyBaMM", "issue": 5414, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "calliope-project/calliope", "issue": 914, "why_dropped": "wanted result disputed; no runnable report"}
+{"codebase": "devitocodes/devito", "issue": 3150, "why_dropped": "only on a feature branch"}
+{"codebase": "devitocodes/devito", "issue": 3151, "why_dropped": "only on a feature branch"}
+{"codebase": "python-control/python-control", "issue": 1252, "why_dropped": "someone is working on it"}
+{"codebase": "hyperspy/hyperspy", "issue": 3617, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "hyperspy/hyperspy", "issue": 3615, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "pyxem/orix", "issue": 595, "why_dropped": "older than a year; a breaking design change"}
+{"codebase": "scikit-learn-contrib/hdbscan", "issue": 731, "why_dropped": "speed only, no runnable report"}
+{"codebase": "unionai-oss/pandera", "issue": 2555, "why_dropped": "given to the reporter by a maintainer"}
+{"codebase": "ecmwf/earthkit-data", "issue": 1084, "why_dropped": "a missing feature"}
+{"codebase": "ESMValGroup/ESMValCore", "issue": 3344, "why_dropped": "needs large climate data"}
+{"codebase": "pytroll/satpy", "issue": 3608, "why_dropped": "assigned to a member"}
+{"codebase": "OGGM/oggm", "issue": 1915, "why_dropped": "disputed by a maintainer"}
+{"codebase": "modflowpy/flopy", "issue": 2912, "why_dropped": "assigned to a member"}
+{"codebase": "choderalab/pymbar", "issue": 583, "why_dropped": "no runnable report"}
+{"codebase": "ParmEd/ParmEd", "issue": 1422, "why_dropped": "needs private input files"}
+{"codebase": "econ-ark/HARK", "issue": 1884, "why_dropped": "the reporter said a pull request is coming"}
+{"codebase": "bashtage/linearmodels", "issue": 780, "why_dropped": "commits on the default branch already address part of it"}
+{"codebase": "bashtage/arch", "issue": 867, "why_dropped": "commits on the default branch already address it"}
+{"codebase": "py-why/EconML", "issue": 1006, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "statsmodels/statsmodels", "issue": 10646, "why_dropped": "closed"}
+{"codebase": "statsmodels/statsmodels", "issue": 10659, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "scikit-learn/scikit-learn", "issue": 35317, "why_dropped": "closed"}
+{"codebase": "scikit-learn/scikit-learn", "issue": 35376, "why_dropped": "awaiting triage, several people waiting to fix it; project tells AI assistants not to make a pull request"}
+{"codebase": "scipy/scipy", "issue": 27105, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "scipy/scipy", "issue": 26610, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "scipy/scipy", "issue": 26727, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "numpy/numpy", "issue": 33488, "why_dropped": "closed"}
+{"codebase": "sktime/skpro", "issue": 1251, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "stan-dev/cmdstanpy", "issue": 882, "why_dropped": "closed"}
+{"codebase": "uber/causalml", "issue": 1091, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "deepchem/deepchem", "issue": 5373, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "lightkurve/lightkurve", "issue": 1606, "why_dropped": "documented default; no runnable report"}
+{"codebase": "Unidata/netcdf4-python", "issue": 1545, "why_dropped": "closed"}
+{"codebase": "astropy/astropy", "issue": 20415, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "pandas-dev/pandas", "issue": 72244, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "pandas-dev/pandas", "issue": 72949, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "pydata/xarray", "issue": 11878, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "numpy/numpy", "issue": 33324, "why_dropped": "issue page not found"}
+{"codebase": "pydata/xarray", "issue": 12120, "why_dropped": "no runnable report"}
+{"codebase": "scipy/scipy", "issue": 27351, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "statsmodels/statsmodels", "issue": 10257, "why_dropped": "closed"}
+{"codebase": "obspy/obspy", "issue": 3816, "why_dropped": "given to someone by a maintainer"}
+{"codebase": "scverse/squidpy", "issue": 1318, "why_dropped": "said to be fixed already"}
+{"codebase": "mne-tools/mne-bids", "issue": 1760, "why_dropped": "naming choice; no runnable report"}
+{"codebase": "neuropsychology/NeuroKit", "issue": 1241, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "UXARRAY/uxarray", "issue": 1948, "why_dropped": "fourth-best for its project; needs a tutorial download"}
+{"codebase": "econ-ark/HARK", "issue": 1868, "why_dropped": "claimed; no runnable report"}
+{"codebase": "landlab/landlab", "issue": 2306, "why_dropped": "could not be reproduced by a maintainer"}
+{"codebase": "unit8co/darts", "issue": 3452, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
+{"codebase": "biopython/biopython", "issue": 5136, "why_dropped": "could not be reproduced by a maintainer"}
