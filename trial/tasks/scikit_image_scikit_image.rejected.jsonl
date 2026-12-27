@@ -1,0 +1,1 @@
+{"at": "2026-12-27T23:21:33Z", "detail": "all changed tests already pass on the parent; flaky 0, pass_to_pass 78", "fix_date": "2026-12-23T19:39:47-08:00", "fix_sha": "45b83458262fa646095bb4ab03c511d91f2ce827", "reason": "no_fail_to_pass", "repo": "scikit-image/scikit-image", "seconds": 15.6, "task_id": "scikit-image__scikit-image-45b8345826"}

@@ -1,0 +1,51 @@
+"""Recipe for pydata/xarray (pure Python, setuptools + setuptools_scm, tests inside the package at xarray/tests/
+and hypothesis tests at properties/).
+
+No compiler, no build step and no data download: the test data files (xarray/tests/data/) are in the export,
+and every test that wants the network carries xarray's own `network` marker, which the codebase's root
+conftest.py skips unless --run-network-tests is given.
+"""
+import re
+
+REPO = "pydata/xarray"
+PACKAGE = "xarray"
+PYTHON = "3.12"                      # requires-python is >=3.10, then >=3.11 (2025-07), then >=3.12 (2026-10)
+
+# xarray's own tests skip themselves when an optional dependency is missing, and a skipped test can never be
+# fail-to-pass. "complete" is the codebase's own group (accel + etc + io + parallel + viz): scipy, bottleneck,
+# numbagg, numba, flox, opt_einsum, sparse, netCDF4, h5netcdf, zarr, fsspec, cftime, pooch, dask[complete],
+# cartopy, matplotlib, nc-time-axis, seaborn (pydap too, from 2025-07 on). Reading it from each commit's own
+# pyproject.toml keeps that commit's lower bounds and exclusions.
+EXTRAS = ["complete"]
+# The rest is what the codebase's CI environment (ci/requirements/environment.yml, later pixi.toml) adds for
+# the test run, minus what is left out on purpose (see README of this recipe at the bottom of the file).
+EXTRA_REQUIREMENTS = [
+    "pytest", "pytest-timeout", "pytest-asyncio", "pytest-env", "hypothesis", "pytz",
+    "pint", "array-api-strict", "numexpr", "pyarrow", "h5py", "lxml", "toolz", "distributed",
+]
+ENV_STEP_DAYS = 30                   # 272 candidates over 24 months with a heavy stack: one environment per
+                                     # 30-day window instead of one per commit
+
+# xarray's own addopts are "--strict-config --strict-markers", plus two pytest-mypy-plugins options between
+# 2025-02 and 2026 that stop pytest when that plugin is absent. The default (clear addopts) is kept. The
+# codebase's filterwarnings ("error:::xarray.*") live in the ini section, not in addopts, and stay in force.
+# CI runs with "--timeout 180" on faster machines with 4 workers; 600 s per test here keeps a hung test (a dask
+# cluster, a file lock) from eating the whole reference run without failing slow tests on a loaded machine.
+PYTEST_ARGS = ["-o", "addopts=", "--timeout=600"]
+TEST_TIMEOUT = 3600                  # test_backends.py and test_dataset.py are the two largest targets
+
+_TEST_PATH = re.compile(r"^(xarray/tests/|properties/)|(^|/)conftest\.py$")
+
+
+def is_test(path: str) -> bool:
+    """xarray/testing/ is public library code (xarray.testing.assert_*, hypothesis strategies), not the test
+    suite, so the default rule (any folder named testing/) is wrong here. The suite is xarray/tests/, the
+    hypothesis suite properties/, and the conftest.py files."""
+    return bool(_TEST_PATH.search(path))
+
+
+# Left out on purpose; the tests that need them are recorded as skipped (see skip_reasons_at_fix):
+#   scitools-iris  pins numpy/dask upper bounds that would hold the whole environment back
+#   rasterio, jax, cupy, polars, aiobotocore/boto3, pydap-server, dask-array
+#                  each used by a handful of tests; GPU, S3 or large wheels
+#   mypy, pytest-mypy-plugins   the `mypy` marker tests need --run-mypy and are skipped by default upstream too
