@@ -115,8 +115,7 @@ def eligible(repos: list[str], description_source: str, models_under_test: set[s
             if task.get("prior_trial") and not include_prior_trial:
                 left_out.append((tid, "prior_trial: already worked by agents in the 2026-12-26 mini trial"))
                 continue
-            # describe.pick raises KeyError when a codebase has no report file yet, so look first
-            desc = describe.pick(tid, repo, description_source) if describe.store_path(repo).exists() else None
+            desc = describe.pick(tid, repo, description_source)
             if desc is None:
                 left_out.append((tid, "no usable bug report"))
                 continue
@@ -124,7 +123,8 @@ def eligible(repos: list[str], description_source: str, models_under_test: set[s
             if who in models_under_test and not allow_describer_under_test:
                 left_out.append((tid, f"bug report written by {who}, a model under test in this queue"))
                 continue
-            tasks[tid] = {**task, "_description_source": desc["description_source"], "_describer": who}
+            tasks[tid] = {**task, "_description_source": desc["description_source"], "_describer": who,
+                          "_reporter_gives_fix": desc.get("reporter_gives_fix")}
     return tasks, left_out
 
 
@@ -187,6 +187,7 @@ def main(argv=None) -> int:
             "secondary_sample_size_asked": n, "secondary_sample": sample,
             "secondary_sample_per_codebase": dict(Counter(tasks[t]["repo"] for t in sample)),
             "description_sources": dict(Counter(t["_description_source"] for t in tasks.values())),
+            "original_reports_that_give_the_fix": sum(t["_reporter_gives_fix"] is True for t in tasks.values()),
             "report_writers": dict(Counter(str(t["_describer"]) for t in tasks.values())),
             "left_out": [{"what": w, "reason": why} for w, why in left_out],
             "left_out_by_reason": dict(Counter(re.sub(r"written by \S+ a model", "written by a model", why) for _, why in left_out)),

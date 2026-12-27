@@ -117,3 +117,71 @@ def test_arms_load_and_on_carries_the_published_rules_word_for_word():
     assert rules in published and rules.count("\n\n") == 0 and all(f"{n}. **" in rules for n in range(1, 7))
     assert run_queue.reviewer_for(rev, "claude-sonnet-5-6") == "claude-opus-5-6"
     assert run_queue.reviewer_for(rev, "claude-haiku-5-5") == "claude-sonnet-5-6"
+
+
+# ---- original reports --------------------------------------------------------------------------------------
+
+def _write_issue(tmp_path, monkeypatch, rows, stored=()):
+    import json
+    monkeypatch.setattr(C, "TASKS", tmp_path)
+    if rows:
+        (tmp_path / "hgrecco_pint.issues.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    if stored:
+        (tmp_path / "hgrecco_pint.descriptions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in stored))
+
+
+def _issue(n, title="crash", body="it crashes", **kw):
+    return {"task_id": "hgrecco__pint-aaaaaaaaaa", "repo": "hgrecco/pint", "issue": n, "title": title, "body": body,
+            "opened_at": "2025-01-01T00:00:00Z", "text_source": "opened_event", "reporter_gives_fix": False,
+            "edits_title": [], "edits_body": [], **kw}
+
+
+MODEL_ROW = {"task_id": "hgrecco__pint-aaaaaaaaaa", "description_source": "model:claude-opus-5-6/describe-v1", "status": "ok",
+             "title": "m", "body": "model text"}
+
+
+def test_no_report_file_is_no_report_not_a_crash(tmp_path, monkeypatch):
+    _write_issue(tmp_path, monkeypatch, [])
+    assert describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint") is None
+    assert describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint", "issue") is None
+    assert describe._store("hgrecco/pint") == []
+
+
+def test_the_original_report_comes_first_and_word_for_word(tmp_path, monkeypatch):
+    body = "Traceback:\r\n  boom\n\nFixed by #12 maybe"
+    _write_issue(tmp_path, monkeypatch, [_issue(9, "second", "b2", reporter_gives_fix=True), _issue(7, "first", body)], [MODEL_ROW])
+    d = describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint")
+    assert (d["description_source"], d["title"], d["issues"], d["reporter_gives_fix"]) == ("issue", "first", [7, 9], True)
+    assert d["body"] == body + describe.RELATED + "second\n\nb2"
+    assert describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint", "model:claude-opus-5-6/describe-v1")["body"] == "model text"
+    assert describe.pick("hgrecco__pint-bbbbbbbbbb", "hgrecco/pint") is None
+    edited = _issue(7, "first", body, edits_body=[{"find": "#12", "replace": "[link removed]", "why": "points to the fix"}])
+    _write_issue(tmp_path, monkeypatch, [edited])
+    d2 = describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint")
+    assert d2["body"] == body.replace("#12", "[link removed]") and d2["edits"] == 1
+    assert describe.text_sha256(d) != describe.text_sha256(d2)
+
+
+def test_models_under_test_may_not_write_reports():
+    import pytest
+    for model in describe.MODELS_UNDER_TEST:
+        with pytest.raises(SystemExit):
+            describe.main(["pint", "--model", model])
+    assert describe.DEFAULT_WRITER not in describe.MODELS_UNDER_TEST
+
+
+def test_issue_references():
+    from trial import fetch_issues as f
+    closing, mentioned = f.refs("Fixes #12, #13 and #14; see #99 <!-- Fixes #7 --> other/repo#5 closes: gh-8\n"
+                                'Use "Fixes #1234" to close automatically\nresolves https://github.com/sympy/sympy/issues/77', "sympy/sympy")
+    assert closing == {8, 12, 13, 14, 77} and mentioned == closing | {99}
+    assert [e["find"] for e in f.fix_link_edits("see #12, #123 and https://github.com/a/b/pull/12/files", "a/b", [12], [])] == \
+        ["https://github.com/a/b/pull/12/files", "#12"]
+
+
+def test_reporter_gives_fix_wording():
+    from trial import fetch_issues as f
+    assert f.gives_fix("## Suggested fix\nuse abs()", [])
+    assert f.gives_fix("Changing `a` to `b` in core fixes it", [])
+    assert f.gives_fix("boom", ["name introduced by the fix (and not needed by the tests) in report: _safe"])
+    assert not f.gives_fix("Calling f(1) raises TypeError, I expected 2. Please fix.", ["line-number reference"])

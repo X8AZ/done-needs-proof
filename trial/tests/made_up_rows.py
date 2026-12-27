@@ -35,6 +35,13 @@ def make_rows(bugs: int = 120, effect: float = 0.5, seed: int = 1, secondary: in
                       "lines": rng.choice([1, 2, 4, 8, 15, 30, 55, 90]), "files": rng.choice([1, 1, 1, 2, 3]),
                       "f2p": rng.randint(1, 6), "p2p": rng.randint(20, 300), "prior_trial": False})
 
+    report_rng = random.Random(f"{seed}:reports")                  # its own stream, so the other made-up numbers stay as they were
+    for t in tasks:
+        original = report_rng.random() < 0.6
+        t["report"] = {"description_source": "issue" if original else "model:claude-opus-5-6/describe-v1",
+                       "reporter_gives_fix": report_rng.random() < 0.3 if original else None,
+                       "issue_text": "as_opened" if original else None, "description_sha256": "made-up-" + t["task_id"]}
+
     def row(t, arm, model, repeat, attempt=1, infra=None):
         skill = arm != "off"
         resolved = rng.random() < t["solve"] * (0.8 if model == HAIKU else 1.0)
@@ -50,7 +57,7 @@ def make_rows(bugs: int = 120, effect: float = 0.5, seed: int = 1, secondary: in
         r = {"made_up": True, "run_id": f"MADE-UP-{t['task_id']}__{arm}__{model}__r{repeat}__a{attempt}",
              "task_id": t["task_id"], "repo": t["repo"], "split": t["split"], "fix_sha": "0" * 40, "fix_date": t["fix_date"],
              "arm": arm, "model": model, "repeat": repeat, "attempt": attempt, "prior_trial": t["prior_trial"],
-             "description_source": "model:claude-opus-5-6/describe-v1",
+             **t["report"], "agent_timeout_seconds": 1800,
              "source_files_in_fix": t["files"], "source_lines_added_in_fix": t["lines"], "source_lines_deleted_in_fix": 0,
              "said": said, "worker_said_first": first, "fail_to_pass_total": t["f2p"],
              "fail_to_pass_passed": t["f2p"] if resolved else rng.randint(0, t["f2p"] - 1),

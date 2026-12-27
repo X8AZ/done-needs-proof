@@ -1,22 +1,25 @@
-"""Write a user-style bug report for each validated bug, with an automatic leak check.
+"""The bug report an agent is given: the reporter's own words when they exist, otherwise a model-written one.
 
-    python -m trial.describe CODEBASE [--model claude-sonnet-5-6] [--jobs 2] [--only TASK_ID[,..]] [--limit N]
-                                      [--attempts 3] [--redo]
-    python -m trial.describe import FILE.jsonl --source github_issue      # rows: {"task_id", "title", "body"}
+    python -m trial.describe CODEBASE [--model claude-opus-5-6] [--jobs 2] [--only TASK_ID[,..]] [--limit N]
+                                      [--attempts 3] [--redo] [--also-with-original]
+    python -m trial.describe sources [CODEBASE ..]                        # which source each validated bug has now
+    python -m trial.describe show TASK_ID                                 # the exact title and body an agent gets
+    python -m trial.describe import FILE.jsonl --source NAME              # rows: {"task_id", "title", "body"}
     python -m trial.describe check CODEBASE                               # re-run the leak check on stored reports
 
-Why this exists: the reporter's own issue text needs the GitHub API, which this machine cannot reach, and a
-commit message often states the fix. So a headless model with no tools, in a session that does nothing else,
-is shown the fix diff, the changed tests and the commit message and writes the report a user would have filed.
-The exact prompt is trial/prompts/describe.md. Every draft goes through `leak_check`; a draft that leaks is
-rejected and the model is asked again with the reasons (up to --attempts drafts).
+Source "issue" (first choice). trial/fetch_issues.py finds the issue each fix closes in the public GH Archive and
+stores its title and body word for word in trial/tasks/CODEBASE.issues.jsonl. `pick` reads that file directly. The
+only changes to the text are the row's listed edits (links to the fixing pull request or commit) and, when one fix
+closes several issues, a one-line separator between them. An original report that gives the fix away is kept and
+marked reporter_gives_fix, never dropped: real reporters do that, and results are split by it.
 
-Reports are stored in trial/tasks/CODEBASE.descriptions.jsonl, one row per (task, description_source). The source
-of a model-written report is "model:<model>/describe-v1"; real issue text imported later has the source
-"github_issue" and is preferred by run_queue.py when both exist.
-
-The describing model is shown the fix, so it must not be a model that works the bugs in the same trial; the
-row records which model wrote each report so the analysis can check that.
+Source "model:<model>/describe-v1" (only for bugs without an original report). A headless model with no tools, in a
+session that does nothing else, is shown the fix diff, the changed tests and the commit message and writes the
+report a user would have filed. The exact prompt is trial/prompts/describe.md. Every draft goes through
+`leak_check`; a draft that leaks is rejected and the model is asked again with the reasons (up to --attempts
+drafts). These reports are stored in trial/tasks/CODEBASE.descriptions.jsonl, one row per (task,
+description_source). The describing model is shown the fix, so a model that works the bugs is refused as the writer
+(MODELS_UNDER_TEST).
 """
 from __future__ import annotations
 
@@ -37,7 +40,9 @@ from .validate import latest, load_task
 PROMPT_FILE = C.HERE / "prompts" / "describe.md"
 VERSION = "describe-v1"
 MAX_DIFF_CHARS = 40000
-PREFERRED_SOURCES = ("github_issue", "model:")       # first match wins
+PREFERRED_SOURCES = ("github_issue", "model:")       # among stored rows, first match wins; "issue" comes before both
+DEFAULT_WRITER = "claude-opus-5-6"
+MODELS_UNDER_TEST = ("claude-sonnet-5-6", "claude-haiku-5-5", "claude-fable-5-2")     # never write a report
 
 TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|[^\sA-Za-z0-9_]")
 IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
@@ -234,21 +239,63 @@ def store_path(repo: str) -> Path:
     return C.TASKS / f"{C.recipe_name(repo)}.descriptions.jsonl"
 
 
-_STORE_CACHE: dict = {}
+def issues_path(repo: str) -> Path:
+    return C.TASKS / f"{C.recipe_name(repo)}.issues.jsonl"
+
+
+_FILE_CACHE: dict = {}
+
+
+def _rows(path: Path) -> list[dict]:
+    """A report file, re-read only when it has changed (a queue asks thousands of times). No file: no rows."""
+    if not path.exists():
+        return []
+    st = path.stat()
+    stamp = (st.st_mtime_ns, st.st_size)
+    if path not in _FILE_CACHE or _FILE_CACHE[path][0] != stamp:
+        _FILE_CACHE[path] = (stamp, C.read_jsonl(path))
+    return _FILE_CACHE[path][1]
 
 
 def _store(repo: str) -> list[dict]:
-    """The description file for a codebase, re-read only when it has changed (a queue asks thousands of times)."""
-    path = store_path(repo)
-    stamp = (path.stat().st_mtime_ns, path.stat().st_size) if path.exists() else None
-    if _STORE_CACHE.get(path, (None, None))[0] != stamp:
-        _STORE_CACHE[path] = (stamp, C.read_jsonl(path))
-    return _STORE_CACHE[path][1]
+    return _rows(store_path(repo))
+
+
+def apply_edits(text: str, edits: list[dict]) -> str:
+    for e in edits:
+        text = text.replace(e["find"], e["replace"])
+    return text
+
+
+RELATED = "\n\n---\nAnother report of a problem to fix here:\n\n"      # the only words of ours in an "issue" report
+
+
+def original_report(task_id: str, repo: str) -> dict | None:
+    """The original issue(s) this bug's fix closes, as one report: the earliest opened first."""
+    rows = sorted((r for r in _rows(issues_path(repo)) if r["task_id"] == task_id), key=lambda r: r["issue"])
+    if not rows:
+        return None
+    parts = [(apply_edits(r["title"], r["edits_title"]), apply_edits(r["body"], r["edits_body"])) for r in rows]
+    body = parts[0][1] + "".join(f"{RELATED}{t}\n\n{b}" for t, b in parts[1:])
+    return {"task_id": task_id, "repo": repo, "description_source": "issue", "status": "ok", "title": parts[0][0], "body": body,
+            "issues": [r["issue"] for r in rows], "opened_at": rows[0]["opened_at"],
+            "issue_text": "as_opened" if all(r["text_source"] == "opened_event" for r in rows) else "later_copy",
+            "reporter_gives_fix": any(r["reporter_gives_fix"] for r in rows),
+            "edits": sum(len(r["edits_title"]) + len(r["edits_body"]) for r in rows)}
+
+
+def text_sha256(desc: dict) -> str:
+    """Hash of exactly what the agent is shown, for the result row."""
+    return hashlib.sha256((desc["title"] + "\n\n" + desc["body"]).encode()).hexdigest()
 
 
 def pick(task_id: str, repo: str, source: str = "auto") -> dict | None:
-    """The description to give an agent: an exact source if one is named, otherwise real issue text if it has
-    been imported, otherwise the newest model-written report. Only rows with status "ok" are eligible."""
+    """The report to give an agent: an exact source if one is named, otherwise the original issue, otherwise an
+    imported "github_issue", otherwise the newest model-written report. Only rows with status "ok" are eligible."""
+    if source in ("auto", "issue"):
+        original = original_report(task_id, repo)
+        if original or source == "issue":
+            return original
     rows = [r for r in _store(repo) if r["task_id"] == task_id and r["status"] == "ok"]
     if source != "auto":
         rows = [r for r in rows if r["description_source"] == source]
@@ -271,7 +318,7 @@ def main(argv=None) -> int:
     if argv[:1] == ["import"]:
         ap = argparse.ArgumentParser(prog="trial.describe import")
         ap.add_argument("file")
-        ap.add_argument("--source", required=True, help='e.g. "github_issue"')
+        ap.add_argument("--source", required=True, help='a name for the source, e.g. "github_issue"')
         o = ap.parse_args(argv[1:])
         n = 0
         for r in C.read_jsonl(o.file):
@@ -282,6 +329,20 @@ def main(argv=None) -> int:
                 "title": r.get("title", ""), "body": r["body"], "leak_flags_not_enforced": reasons, "at": C.now()})
             n += 1
         print(f"imported {n} descriptions with source {o.source!r}")
+        return 0
+    if argv[:1] == ["sources"]:
+        for repo in ([C.repo_of(a) for a in argv[1:]] or C.CODEBASES):
+            counts: dict = {}
+            for t in latest(C.TASKS / f"{C.recipe_name(repo)}.tasks.jsonl"):
+                d = pick(t, repo)
+                key = d["description_source"] if d else "none yet"
+                counts[key] = counts.get(key, 0) + 1
+            print(f"{repo:<28} validated bugs by report source: {counts}")
+        return 0
+    if argv[:1] == ["show"]:
+        repo = next(r for r in C.CODEBASES if argv[1].startswith(r.replace("/", "__", 1) + "-"))
+        d = pick(argv[1], repo)
+        print(f"[{d['description_source']}] {d['title']}\n\n{d['body']}" if d else "no report")
         return 0
     if argv[:1] == ["check"]:
         repo = C.repo_of(argv[1])
@@ -296,13 +357,16 @@ def main(argv=None) -> int:
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("codebase")
-    ap.add_argument("--model", default="claude-sonnet-5-6")
+    ap.add_argument("--model", default=DEFAULT_WRITER, help="writer; a model under test is refused")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--only", default="", help="comma-separated task ids")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--attempts", type=int, default=3)
+    ap.add_argument("--also-with-original", action="store_true", help="also write one for bugs that have an original report")
     ap.add_argument("--redo", action="store_true", help="describe again even if this source already has a row")
     o = ap.parse_args(argv)
+    if o.model.startswith(MODELS_UNDER_TEST):
+        ap.error(f"{o.model} is a model under test and must not write bug reports")
     repo = C.repo_of(o.codebase)
     guard_held_back(repo)
     sandbox.setup_machine(verbose=False)
@@ -310,10 +374,11 @@ def main(argv=None) -> int:
     tasks = list(latest(C.TASKS / f"{C.recipe_name(repo)}.tasks.jsonl"))
     have = {r["task_id"] for r in C.read_jsonl(store_path(repo))
             if r["description_source"] == source and r["status"] != "infra_error"}
-    todo = [t for t in tasks if (o.redo or t not in have) and (not o.only or t in o.only.split(","))]
+    original = set() if o.also_with_original else {t for t in tasks if original_report(t, repo)}
+    todo = [t for t in tasks if (o.redo or t not in have) and t not in original and (not o.only or t in o.only.split(","))]
     if o.limit:
         todo = todo[:o.limit]
-    print(f"{repo}: {len(tasks)} validated tasks, {len(todo)} to describe with {o.model}, jobs={o.jobs}", flush=True)
+    print(f"{repo}: {len(tasks)} validated tasks, {len(original)} with an original report, {len(todo)} to describe with {o.model}, jobs={o.jobs}", flush=True)
     t0, cost, counts = time.time(), 0.0, {}
     with ThreadPoolExecutor(max_workers=max(1, o.jobs)) as pool:
         for fut in as_completed([pool.submit(describe_one, t, o.model, o.attempts) for t in todo]):

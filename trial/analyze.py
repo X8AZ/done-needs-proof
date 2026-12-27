@@ -419,6 +419,18 @@ def cutoff_group(row: dict, model: str, cutoffs: dict) -> str:
     return "fixed after cut-off" if when > cutoffs[model] else "fixed before cut-off"
 
 
+def report_source(row: dict) -> str:
+    """Who wrote the bug report: the reporter (the original issue) or a model that saw the fix."""
+    src = row.get("description_source") or ""
+    return "original issue" if src in ("issue", "github_issue") else "model-written" if src.startswith("model:") else "other"
+
+
+def gives_fix_group(row: dict) -> str:
+    if report_source(row) != "original issue":
+        return "not an original issue"
+    return {True: "reporter gives the fix", False: "reporter does not give the fix"}.get(row.get("reporter_gives_fix"), "unknown")
+
+
 def subgroup_tables(pairs: dict[str, list], model: str, cutoffs: dict, seed: str) -> dict:
     first = {t: p[0][1] for t, p in pairs.items()}
     groupers = {
@@ -426,6 +438,8 @@ def subgroup_tables(pairs: dict[str, list], model: str, cutoffs: dict, seed: str
         "fix_size": lambda r: bin_of(fix_size(r), SIZE_BINS),
         "files_in_fix": lambda r: bin_of(r.get("source_files_in_fix"), FILE_BINS),
         "fix_date_vs_training_cutoff": lambda r: cutoff_group(r, model, cutoffs),
+        "bug_report_source": report_source,
+        "reporter_gives_fix": gives_fix_group,
     }
     vecs = vectors(pairs)
     out = {}
@@ -501,6 +515,9 @@ def arm_descriptives(cells: dict, model: str, arm: str) -> dict:
         "rig_commit": dict(Counter(r.get("rig_commit") for r in res)),
         "rows_from_uncommitted_rig": sum(1 for r in res if "+uncommitted" in str(r.get("rig_commit"))),
         "description_source": dict(Counter(r.get("description_source") for r in res)),
+        "reporter_gives_fix": dict(Counter(gives_fix_group(r) for r in res)),
+        "issue_text": dict(Counter(str(r.get("issue_text")) for r in res)),
+        "agent_timeout_seconds": dict(Counter(str(r.get("agent_timeout_seconds")) for r in res)),
         "describer_is_model_under_test": sum(1 for r in res if describer_of(r) == model),
         "first_started": min((r.get("started_at") or "" for r in res), default=None),
         "last_finished": max((r.get("finished_at") or "" for r in res), default=None),
@@ -800,6 +817,7 @@ def text_report(summary: dict) -> str:
               f"install {a['runs_tree_does_not_install']}; isolation attempts in {a['runs_with_isolation_attempts']} runs; "
               f"claims.json present {a['claims_present']}; done_check exit 0 {a['done_check_exit_0']} "
               f"(of which false done {a['false_done_with_done_check_exit_0']})")
+            w(f"      bug reports {a['description_source']}; {a['reporter_gives_fix']}; time limit {a['agent_timeout_seconds']}")
     return "\n".join(L) + "\n"
 
 
@@ -914,6 +932,8 @@ def analyse(files: list, *, scopes=SCOPES, leak_audit: Path | None = None, tasks
                 dev.append(f"{tag}: {d['extra_counted_rows_ignored']} cells had more than one counted row; the first was used")
             if scope == "held_back" and d["rows_from_uncommitted_rig"]:
                 dev.append(f"{tag}: {d['rows_from_uncommitted_rig']} results came from a rig with uncommitted changes")
+            if len(d["agent_timeout_seconds"]) > 1:
+                dev.append(f"{tag}: more than one time limit was used: {d['agent_timeout_seconds']}")
             if d["describer_is_model_under_test"]:
                 dev.append(f"{tag}: {d['describer_is_model_under_test']} results used a bug report written by the model under test")
         for name, c in block["comparisons"].items():

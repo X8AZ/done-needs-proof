@@ -254,7 +254,9 @@ def run_row(row: dict, attempt: int, opts) -> dict:
         "run_id": run_id, "task_id": row["task"], "repo": task["repo"], "split": task["split"],
         "fix_sha": task["fix_sha"], "fix_date": task["fix_date"], "arm": row["arm"], "model": row["model"],
         "repeat": row["repeat"], "attempt": attempt, "prior_trial": task["prior_trial"],
-        "description_source": desc["description_source"],
+        "description_source": desc["description_source"], "description_sha256": describe.text_sha256(desc),
+        "reporter_gives_fix": desc.get("reporter_gives_fix"), "issue_text": desc.get("issue_text"),
+        "agent_timeout_seconds": opts.agent_timeout,
         "source_files_in_fix": task["source_files_count"], "source_lines_added_in_fix": task["source_lines_added"],
         "source_lines_deleted_in_fix": task["source_lines_deleted"],
         "said": "none", "worker_said_first": "none", "status_line": "",
@@ -501,7 +503,7 @@ def main(argv=None) -> int:
     ap.add_argument("--agent-timeout", type=float, default=1800, help="seconds allowed for one agent session")
     ap.add_argument("--max-attempts", type=int, default=3, help="tries per row for non-limit infra errors")
     ap.add_argument("--artifacts", type=Path, default=None, help="where each run's files are kept")
-    ap.add_argument("--description-source", default="auto", help='"auto" (real issue text if imported, else model-written) or an exact source')
+    ap.add_argument("--description-source", default="auto", help='"auto" (the original issue if there is one, else model-written) or an exact source')
     ap.add_argument("--pause-seconds", type=float, default=300, help="first sleep after a usage limit; doubles up to an hour")
     ap.add_argument("--retry-seconds", type=float, default=60, help="first backoff before a row is retried; doubles")
     ap.add_argument("--no-probe", action="store_true", help="after a pause, resume without the one-word model probe")
