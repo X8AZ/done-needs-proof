@@ -49,7 +49,7 @@ def test_result_and_unclassified():
     assert v("True", "False") == ("differs", "result", "value_changed")
     assert v("5 apples", "5 rotten apples") == ("differs", "unclassified", "text_changed")
     assert v("x is valid", "x is not valid") == ("differs", "unclassified", "text_changed")
-    assert v("<Quantity(1.98287528e+14, 'fathom / fortnight')>", 'Quantity(198287924976377.94, "fathom / fortnight")') == ("differs", "result", "number_changed")
+    assert v("<Quantity(1.98287528e+14, 'fathom / fortnight')>", 'Quantity(198287924976377.94, "fathom / fortnight")') == ("differs", "small_drift", "number_moved_less_than_1e-5")
     assert v("42", "") == ("differs", "unclassified", "no_output_produced")
 
 
@@ -173,6 +173,29 @@ def test_extract_handles_how_pages_are_really_written():
     assert [e["style"] for e in ex] == ["block", "doctest"]
 
 
+def test_extract_finds_the_code_a_page_shows_without_prompts():
+    rst = "An example follows::\n\n    # map.py\n    class P:\n        m = 1\n\nThat gives::\n\n    >>> P().m\n    1\n\nTitle\n:::::\nIn words::\n\n    word\n\n>>> 2\n2\n"
+    assert [(e["style"], e["code"]) for e in x.extract(rst)] == [("block", "# map.py\nclass P:\n    m = 1"), ("doctest", "P().m"), ("doctest", "2")]
+    md = "```python\nc = 1\n\n>>> c\n1\n```\n"
+    assert [(e["style"], e["code"]) for e in x.extract(md, markdown=True)] == [("block", "c = 1"), ("doctest", "c")]
+
+
+def test_a_failed_call_taints_its_object_unless_the_page_shows_the_error():
+    assert runner.acted_on("client.connect(1).x()") == {"client"} and runner.acted_on("y = client.connect()") == set()
+    assert runner.SHOWS_ERROR.search("pkg.TraitError: no") and runner.SHOWS_ERROR.search("Traceback (most recent") and not runner.SHOWS_ERROR.search("3 errors")
+
+
+def test_only_known_or_declared_modules_are_added():
+    d = rig.declared_extras({"info": {"requires_dist": ["numpy>=1", "beautifulsoup4>=4.13; extra == 'net'", "torch; extra == 'all'"]}})
+    assert d == {"beautifulsoup4"}
+    assert [rig.module_dist(m, d) for m in ("bs4", "numpy", "torch", "evil", "IPython")] == ["beautifulsoup4", "numpy", None, None, "ipython"]
+
+
+def test_file_listing_and_attribute_taint():
+    assert c.file_flags([{"code": s} for s in ("import os", "f = os.listdir('.')", "g = sorted(f)", "g", "h = 1", "h")]) == [False, True, True, True, False, False]
+    assert c.taint_flags([{"code": s} for s in ("a = A()", "a.val = lambda: time()", "a.val")]) == [False, True, True]
+
+
 def test_rules_added_after_reading_the_sample():
     def v(w, g, **o):
         r = c.compare_output(w, g, o)
@@ -187,6 +210,9 @@ def test_rules_added_after_reading_the_sample():
     assert v("L(a='x', b=1)", "L(a='x', s='A', b=2)")[1] != "cosmetic"
     assert v("2.00001", "2.00002", FLOAT_CMP=True) == ("tolerance", None, "author_float_cmp_rtol_1e-5") and v("2.0", "2.1", FLOAT_CMP=True)[1] == "result"
     assert v("Hi:", "Hi:\n\n  more")[0] == "exact" and v("Hi:", "Hi: more")[0] == "differs"
+    assert v("2.0  # an aside", "2.0") == ("exact", None, "exact_text_authors_comment_removed")
+    assert v("(0.5, 1.8e-09, -0.01720925)", "(0.5, 7.8e-09, -0.01720929)") == ("differs", "small_drift", "number_moved_less_than_1e-5")
+    assert v("(0.5, 1.8e-09)", "(0.5, 7.8e-09)")[2] == "number_changed_only_near_zero" and v("(1000001, 2.0)", "(1000002, 2.0)")[1] == "result"
     assert v("f(a,\n... b)", "f(a, b)")[1] == "cosmetic"
 
 

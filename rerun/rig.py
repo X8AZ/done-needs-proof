@@ -380,6 +380,7 @@ def install(pkg: dict, sources: list[dict], work: Path, out: Path, more_extras: 
     res.update(ok=False, install_secs=round(time.time() - t0, 1))
     e = " ".join(a["error"] for a in res["attempts"])
     res["reason"] = ("index_rate_limited" if RATE_LIMITED.search(e) else "install_time_limit" if any(a["rc"] == 124 for a in res["attempts"]) else
+                     "dependency_has_no_wheel" if (m := re.search(r"Wheels are required for `([\w.-]+)`", e)) and norm(m.group(1)) != norm(pkg["name"]) else
                      "no_wheel_for_this_platform" if re.search(r"no (?:wheels|matching distribution)|only-binary|has no wheels|no usable wheels|doesn't have a .*wheel", e, re.I) else
                      "dependencies_do_not_resolve" if re.search(r"No solution found|unsatisfiable|conflict", e, re.I) else
                      "install_failed")
@@ -412,6 +413,7 @@ def own_modules(venv: Path, name: str) -> list[str]:
 # Modules that documentation examples commonly import without the package depending on them. When an example
 # imports one of these and the package's own resolution does not bring it, the rig adds it to the install
 # (wheels only, same single resolution) and records that it did.
+# So is a missing module that the package itself declares as an optional dependency (declared_extras).
 # Anything else an example imports and the package does not install stays 'not_run: needs_module...'.
 EXTRAS = {
     "numpy": "numpy", "scipy": "scipy", "pandas": "pandas", "matplotlib": "matplotlib", "pylab": "matplotlib",
@@ -423,6 +425,29 @@ EXTRAS = {
     "uncertainties": "uncertainties", "dateutil": "python-dateutil", "pytz": "pytz",
 }
 ALIAS_MODULES = {"np": "numpy", "pd": "pandas", "plt": "matplotlib"}
+
+
+DIST_OF = {"bs4": "beautifulsoup4", "cv2": "opencv-python", "OpenSSL": "pyopenssl", "Bio": "biopython", "osgeo": "gdal",
+           "serial": "pyserial", "usb": "pyusb", "docx": "python-docx", "dotenv": "python-dotenv", "igraph": "igraph"}
+TOO_LARGE = {"torch", "tensorflow", "torchvision", "torchaudio"}   # several GB each with their CUDA libraries: only when required
+
+
+def declared_extras(meta: dict) -> set[str]:
+    """Distributions the release lists as optional dependencies ('scipy; extra == "all"')."""
+    out = set()
+    for r in meta["info"].get("requires_dist") or []:
+        m = re.match(r"\s*([A-Za-z0-9][\w.-]*)", r)
+        if m and "extra" in r.split(";", 1)[-1]:
+            out.add(norm(m.group(1)))
+    return out - TOO_LARGE
+
+
+def module_dist(module: str, declared: set[str]) -> str | None:
+    """The distribution to add for a missing module: from the allowlist, or declared by the package itself."""
+    if module in EXTRAS:
+        return EXTRAS[module]
+    d = norm(DIST_OF.get(module, module))
+    return d if d in declared else None
 
 
 def imported_modules(sources: list[dict]) -> set[str]:
@@ -610,7 +635,7 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
     rows, extra = [], {"setup_statements_failed": 0}
     for s in sources:
         name = s["source"]
-        taint = classify.taint_flags(s["examples"])
+        taint, files = classify.taint_flags(s["examples"]), classify.file_flags(s["examples"])
 
         def verdicts(pass_no: int) -> dict:
             key = (name, pass_no)
@@ -620,7 +645,7 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
             out, roots = {}, {}
             for e in s["examples"]:
                 rec = by[key].get(e["i"])
-                ctx = {**ctx_base, "tainted": taint[e["i"]], "roots": roots}
+                ctx = {**ctx_base, "tainted": taint[e["i"]], "files": files[e["i"]], "roots": roots}
                 if rec is None:
                     if ctx_base.get("why_missing"):
                         pass
@@ -772,23 +797,32 @@ def do_package(pkg: dict, slot: int, args) -> dict:
             summary["sandbox"] = sinfo
             summary["state"] = "ran"
         rows, extra = grade(pkg, sources, recs, sinfo, ctx)
-        # an allowlisted module turned out to be needed only at run time (imported by the package itself, or
-        # inside an example the import scan could not read): build the environment once more with it and run again
-        need = sorted({EXTRAS[r["rule"].split(":", 1)[1]] for r in rows
-                       if r["rule"].startswith("needs_module_not_installed_with_package:") and r["rule"].split(":", 1)[1] in EXTRAS})
-        if need and inst["ok"] and not STOP.is_set():
-            inst2 = install(pkg, sources, work, out, more_extras=tuple(need))
-            if inst2["ok"]:
-                inst = inst2
-                summary["install"] = {k: v for k, v in inst.items() if k != "own_modules"}
-                summary["install"]["extras_found_at_run_time"] = need
-                ctx = {"own_modules": set(inst.get("own_modules", []))}
-                spec["own_modules"] = inst["own_modules"]
-                recs, sinfo2 = sandbox_run(work, slot, spec)
-                sinfo2["first_run_secs"] = sinfo.get("run_secs")
-                sinfo = sinfo2
-                summary["sandbox"] = sinfo
-                rows, extra = grade(pkg, sources, recs, sinfo, ctx)
+        # a module turned out to be missing at run time that is on the allowlist or that the package itself declares
+        # as an optional dependency: build the environment again with it and run again, up to three times
+        declared, found = declared_extras(meta), []
+        for _ in range(3):
+            missing = {r["rule"].split(":", 1)[1] for r in rows if r["rule"].startswith("needs_module_not_installed_with_package:")}
+            need = sorted({d for d in (module_dist(m, declared) for m in missing) if d} - set(found))
+            if not need or not inst["ok"] or STOP.is_set():
+                break
+            found = sorted({*found, *need})
+            inst2 = install(pkg, sources, work, out, more_extras=tuple(found))
+            if inst2.get("reason") == "index_rate_limited":
+                raise RuntimeError("GET https://pypi.org: rate limited while adding modules")   # try the package later
+            if not inst2["ok"] or inst2.get("extras_failed"):
+                summary["extras_that_did_not_install"] = need
+                break
+            inst = inst2
+            summary["install"] = {k: v for k, v in inst.items() if k != "own_modules"}
+            summary["install"]["extras_found_at_run_time"] = found
+            summary["python"] = inst["python"]
+            ctx = {"own_modules": set(inst.get("own_modules", []))}
+            spec["own_modules"] = inst["own_modules"]
+            earlier = sinfo.get("run_secs", 0) + sinfo.get("earlier_runs_secs", 0)
+            recs, sinfo = sandbox_run(work, slot, spec)
+            sinfo["earlier_runs_secs"] = round(earlier, 1)
+            summary["sandbox"] = sinfo
+            rows, extra = grade(pkg, sources, recs, sinfo, ctx)
         for r in rows:
             r["python"] = summary.get("python")
         summary.update(extra)

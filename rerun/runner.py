@@ -138,6 +138,25 @@ def loaded_names(code):
     return {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
 
 
+def acted_on(code):
+    """'client.connect()' -> {'client'}: what a failed call was meant to change."""
+    try:
+        body = ast.parse(code).body
+    except SyntaxError:
+        return set()
+    out = set()
+    for n in body:
+        n = n.value if isinstance(n, ast.Expr) else None
+        while isinstance(n, (ast.Call, ast.Attribute)):
+            n = n.func if isinstance(n, ast.Call) else n.value
+        if isinstance(n, ast.Name):
+            out.add(n.id)
+    return out
+
+
+SHOWS_ERROR = re.compile(r"Traceback \(|^\s*(?:\w+\.)*\w*(?:Error|Exception|Interrupt|Exit)\b", re.M)
+
+
 def strip_magic(code):
     """'%timeit x = f()' and 'timeit x = f()' still tell which names the line would have bound."""
     out = []
@@ -294,7 +313,8 @@ def child(src, spec, out_fd, prelude_names, pass_no, blocks):
                 rec["cascade_of"] = lost[rec["exc"]["name"]]
             elif stale:
                 rec["cascade_of"] = min(stale)
-            for nm in defined_names(code):
+            # an error the page shows on purpose leaves the object as it was; any other may not
+            for nm in defined_names(code) | (set() if SHOWS_ERROR.search(ex.get("want") or "") else acted_on(code)):
                 lost[nm] = rec.get("cascade_of", ex["i"])
         elif stale:
             rec["cascade_of"] = min(stale)          # ran, but on something an earlier failure left stale

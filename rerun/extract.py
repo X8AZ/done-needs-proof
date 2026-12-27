@@ -149,6 +149,15 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
             else:
                 i += 1
             continue
+        if fence_lang is None and not markdown and re.search(r"\S.*::\s*$", ln) and not re.match(r"\s*(?:\.\.\s|:+\s*$)", ln) and not PS1.match(ln):
+            body, j = _block(lines, i, len(ln) - len(ln.lstrip()))     # 'as follows::' and an indented literal block
+            src = _plain_block(body)
+            if src and re.search(r"=|\(|^\s*(?:import|from)\s", src, re.M) and any(
+                    isinstance(nd, (ast.Import, ast.ImportFrom, ast.Assign, ast.FunctionDef, ast.ClassDef, ast.With, ast.For))
+                    or isinstance(nd, ast.Expr) and isinstance(nd.value, ast.Call) for nd in ast.parse(src).body):
+                out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
+                i = j
+                continue
         f = FENCE.match(ln)
         if f and fence_lang is None and f.group(2).lower() in PY_FENCE:
             j = i + 1
@@ -159,6 +168,10 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
                 out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
                 i = j + 1
                 continue
+            head = next((k for k in range(i + 1, j) if PS1.match(lines[k]) or IN.match(lines[k])), None)
+            src = _plain_block(lines[i + 1:head]) if head else None
+            if src:      # code first, then prompts, in one fence
+                out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
         if f:
             if fence_lang is None:
                 fence_lang, fence_start, fence_has_prompt = f.group(2).lower() or "?", i, False

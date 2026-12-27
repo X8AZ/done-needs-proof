@@ -51,6 +51,7 @@ versions. Authors' own marks are honoured: doctest options, and pytest-doctestpl
    3.11 if the release does not install on the newer one.
 2. If the examples import one of a short allowlist of common scientific modules that the package does not
    depend on (numpy, pandas, matplotlib, ... see `EXTRAS` in `rig.py`), it is added and recorded as added.
+   So is a module that turns out to be missing and that the release itself declares as an optional dependency.
 3. The examples run with `unshare --net --pid --mount`: no network, a throwaway uid (61000 + worker slot),
    a private mount table in which `/tmp`, `/home`, `/dev/shm` are empty and only the package's own work folder
    is visible (read-only environment, a 512 MB writable home), a cgroup memory limit (4 GB) and process
@@ -76,9 +77,10 @@ versions. Authors' own marks are honoured: doctest options, and pytest-doctestpl
 | kind | meaning |
 |---|---|
 | `cosmetic` | same value, different text: repr change, whitespace, quote style, an import the page omits, a Python 2 `print` |
+| `small_drift` | decimals moved by at most 1 part in 100,000, or noise around zero: real, rarely of consequence |
 | `result` | a number, a value or the behaviour changed |
 | `nondeterministic` | unseeded random numbers or the clock upstream, or the author marked the output as not compared |
-| `environment` | the stated output shows a path of the author's machine |
+| `environment` | the stated output shows a path of the author's machine, or lists its files |
 | `incomplete` | the page never defines a name the example uses, and no import supplies it |
 | `unclassified` | the text changed and no rule here can say which of the above it is |
 

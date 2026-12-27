@@ -5,9 +5,11 @@ status   exact      reproduces exactly as stated
          differs    ran and printed something else
          errors     raised when the documentation shows a result
          not_run    could not be run here; the rule says why
-kind     for differs/errors: cosmetic | result | nondeterministic | environment | incomplete | unclassified
+kind     for differs/errors: cosmetic | small_drift | result | nondeterministic | environment | incomplete | unclassified
          cosmetic        the value is the same, the text is not (repr change, whitespace, quote style, an
                          import the transcript left out and that the rig could supply)
+         small_drift     decimals moved by at most 1 part in 100,000, or noise around zero: beyond the tolerance,
+                         real, and rarely of consequence
          result          a number, a value or the behaviour changed
          nondeterministic the source draws unseeded random numbers or reads the clock, or its author marked the
                          output as not to be compared
@@ -46,7 +48,8 @@ NETWORK_TYPES = {"gaierror", "URLError", "ConnectionError", "ConnectError", "Max
                  "LocalEntryNotFoundError", "OfflineModeIsEnabled", "ClientConnectorDNSError", "NameResolutionError"}
 CREDENTIALS = re.compile(r"\bAPI[ _-]?key|access[ _-]token|\bcredentials?\b|\blog ?in\b|authenticat|unauthori[sz]ed|identifying you|"
                          r"(?:set|provide|missing)\b.{0,40}\b(?:token|password|secret)\b", re.I)
-PROGRAM = re.compile(r"error code 127|exit status 127|command not found|executable .{0,60}(?:not|be) found|not (?:found )?(?:in|on) (?:your |the )?\$?PATH\b|"
+FILES = re.compile(r"\b(?:listdir|glob|iglob|rglob|scandir|getcwd|iterdir)\s*\(|Path\.cwd|os\.walk")
+PROGRAM = re.compile(r"(?:could|can)(?: ?not|n't) find .{1,40} installed|error code 127|exit status 127|command not found|executable .{0,60}(?:not|be) found|not (?:found )?(?:in|on) (?:your |the )?\$?PATH\b|"
                      r"(?:could|can)(?: ?not|n't) find .{0,40}(?:executable|binary|program)", re.I)
 SYSLIB = re.compile(r"cannot open shared object|librar(?:y|ies) (?:was |is |were )?not found|(?:could|can)(?: ?not|n't) (?:find|load) .{0,40}librar|"
                     r"no (?:usable )?.{0,20}(?:shared|native|system) library", re.I)
@@ -261,12 +264,25 @@ def _float_cmp(w: str, g: str, rtol: float = 1e-5, atol: float = 1e-8) -> bool:
     return len(a) == len(b) > 0 and all(abs(float(x) - float(y)) <= atol + rtol * abs(float(x)) for x, y in zip(a, b))
 
 
-def _only_near_zero(w: str, g: str) -> bool:
-    """The only numbers that changed are tiny (both below 1e-7) next to others in the same output that did not."""
-    pairs = [(float(x), float(y)) for x, y in zip(NUM.findall(w), NUM.findall(g))]
-    off = [(x, y) for x, y in pairs if abs(x - y) > ATOL * 1e-6 + RTOL * abs(x)]
-    top = max((abs(x) for x, _ in pairs), default=0.0)
-    return bool(off) and top > 1e-3 and all(max(abs(x), abs(y)) < 1e-7 for x, y in off)
+def _small_drift(w: str, g: str) -> str | None:
+    """Every number that changed is a decimal that moved by at most 1 part in 100,000, or is noise around zero
+    (both below 1e-7 in an output whose other numbers are above 1e-3). Returns the rule name, or None."""
+    pairs = list(zip(NUM.findall(w), NUM.findall(g)))
+    top = max((abs(float(a)) for a, _ in pairs), default=0.0)
+    drift = zero = False
+    for a, b in pairs:
+        x, y = float(a), float(b)
+        if abs(x - y) <= ATOL * 1e-6 + RTOL * abs(x):
+            continue
+        if re.fullmatch(r"[-+]?\d+", a) or re.fullmatch(r"[-+]?\d+", b):
+            return None
+        if top > 1e-3 and max(abs(x), abs(y)) < 1e-7:
+            zero = True
+        elif abs(x - y) <= 1e-5 * max(abs(x), abs(y)):
+            drift = True
+        else:
+            return None
+    return "number_moved_less_than_1e-5" if drift else "number_changed_only_near_zero" if zero else None
 
 
 def _elements(s: str) -> list:
@@ -302,6 +318,8 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
         return {"status": "exact", "rule": "exact_text_common_indent_removed"}
     if ellipsis_match(w, g):
         return {"status": "exact", "rule": "stated_ellipsis"}
+    if w and "#" in w and lines_norm(_t_annotation(w, g)[0]) == g:
+        return {"status": "exact", "rule": "exact_text_authors_comment_removed"}   # "2.0  # an aside" states 2.0
     if textwrap.dedent(w) and textwrap.dedent(g).startswith(textwrap.dedent(w) + "\n\n"):
         # a blank line ends the stated output in every doctest-style reader; the page goes on after it
         return {"status": "exact", "rule": "exact_text_up_to_blank_line"}
@@ -351,8 +369,8 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
     odd = fields_added(tw, tg)
     if odd:
         return {"status": "differs", "kind": "cosmetic", "rule": "repr_field_added_or_removed", "fields": odd, "transforms": applied}
-    if nc and nc[0] == "changed" and _only_near_zero(tw, tg):
-        return {"status": "differs", "kind": "unclassified", "rule": "number_changed_only_near_zero", "max_rel_diff": nc[1]}
+    if nc and nc[0] == "changed" and _small_drift(tw, tg):
+        return {"status": "differs", "kind": "small_drift", "rule": _small_drift(tw, tg), "max_rel_diff": nc[1], "transforms": applied}
     if nc and nc[0] == "changed":
         return {"status": "differs", "kind": "result", "rule": "number_changed", "max_rel_diff": nc[1],
                 "transforms": applied}
@@ -407,7 +425,7 @@ def environment_reason(exc: dict, own_modules: set[str]) -> str | None:
         return "needs_system_library"
     if t in NETWORK_TYPES or NETWORK.search(msg) or exc.get("errno") in (101, -2, -3, 111):
         return "needs_network"
-    if t in ("FileNotFoundError", "NotADirectoryError") or (t == "OSError" and "No such file" in msg):
+    if t in ("FileNotFoundError", "NotADirectoryError") or re.search(r"no such file or directory", msg, re.I):
         return "needs_file_not_shipped"
     if t == "EOFError":
         return "needs_interactive_input"
@@ -497,6 +515,8 @@ def classify(ex: dict, rec: dict | None, ctx: dict) -> dict:
             v = {"status": "differs", "kind": "cosmetic", "rule": "version_string"}
         elif ctx.get("tainted"):
             v = {**v, "kind": "nondeterministic", "rule": "unseeded_random_or_clock_in_source", "was_rule": v["rule"]}
+        elif ctx.get("files"):
+            v = {**v, "kind": "environment", "rule": "depends_on_files_of_the_authors_machine", "was_rule": v["rule"]}
         elif MACHINE_PATH.search(want):
             v = {**v, "kind": "environment", "rule": "stated_output_shows_a_machine_path", "was_rule": v["rule"]}
     return v
@@ -516,7 +536,12 @@ def _names(code: str) -> tuple[set[str], set[str]]:
     return loads, stores
 
 
-def taint_flags(examples: list[dict]) -> list[bool]:
+def file_flags(examples: list[dict]) -> list[bool]:
+    """Same tracking for examples that list whatever files happen to be on the machine."""
+    return taint_flags(examples, FILES)
+
+
+def taint_flags(examples: list[dict], what: re.Pattern = NONDET) -> list[bool]:
     """For each example: does it call unseeded randomness or the clock itself, or read a variable that was
     computed from such a call earlier in the source? Tracked by variable name, so an unrelated later example
     in the same page is not tainted."""
@@ -524,12 +549,15 @@ def taint_flags(examples: list[dict]) -> list[bool]:
     for e in examples:
         code = e["code"]
         loads, stores = _names(code)
-        if SEEDED.search(code):
+        m = re.fullmatch(r"\s*(\w+)\.\w+\s*=.*", code, re.S)
+        if m:
+            stores = stores | {m.group(1)}      # a.val = lambda: time()
+        if what is NONDET and SEEDED.search(code):
             seeded = True
-        hit = bool(NONDET.search(code)) and not seeded or bool(loads & tainted)
+        hit = bool(what.search(code)) and not seeded or bool(loads & tainted)
         if hit:
             tainted |= stores
         else:
-            tainted -= stores
+            tainted -= stores if not m else set()
         out.append(hit)
     return out
