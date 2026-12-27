@@ -1,0 +1,37 @@
+#!/usr/bin/python3.13 -IS
+"""Shell prefix for the agent under test (CLAUDE_CODE_SHELL_PREFIX).
+
+Claude Code runs every shell command as:  nonet '<command string>'
+This script moves into a new user + network namespace before the command starts, so the command and everything
+it spawns have no route to anything (PyPI, GitHub, the API): the only interface is a private loopback. It also
+drops credentials from the environment. The uid seen by the command is unchanged.
+"""
+import fcntl
+import os
+import re
+import socket
+import struct
+import sys
+
+uid, gid = os.getuid(), os.getgid()
+os.unshare(os.CLONE_NEWUSER | os.CLONE_NEWNET)
+with open("/proc/self/setgroups", "w") as fh:
+    fh.write("deny")
+with open("/proc/self/uid_map", "w") as fh:
+    fh.write(f"{uid} {uid} 1")
+with open("/proc/self/gid_map", "w") as fh:
+    fh.write(f"{gid} {gid} 1")
+try:  # bring the private loopback up, so tests that open local sockets behave as they do in the grader
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    flags = struct.unpack("16sH", fcntl.ioctl(s, 0x8913, struct.pack("16sH", b"lo", 0)))[1]
+    fcntl.ioctl(s, 0x8914, struct.pack("16sH", b"lo", flags | 1))
+    s.close()
+except OSError:
+    pass
+for key in list(os.environ):
+    if re.search(r"TOKEN|API_KEY|SECRET|OAUTH|SHELL_PREFIX", key):
+        del os.environ[key]
+if len(sys.argv) != 2:
+    sys.stderr.write("nonet: expected exactly one argument (the command string)\n")
+    sys.exit(126)
+os.execv("/bin/bash", ["/bin/bash", "-c", sys.argv[1]])

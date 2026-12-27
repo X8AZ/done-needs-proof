@@ -1,0 +1,4 @@
+# Skill off: the bug report and the folder, nothing else.
+name = "off"
+description = "Bug report and working copy only."
+prompt = "trial/prompts/task.md"

@@ -1,0 +1,280 @@
+# The trial rig
+
+Runs the skill off / skill on trial unattended: real, already-fixed bugs from research codebases, an agent given
+the code as it was before the fix and a bug report, graded by the tests the real fix added. Plain Python
+(standard library) plus `uv`. No services, no containers.
+
+**Status (2026-12-27).** The rig works end to end on two development codebases (lmfit/uncertainties,
+hgrecco/pint). A smoke test of 4 agent runs has been run; nothing else. No held-back codebase has been shown to
+any model. The numbers on this page come from that smoke test and are far too few to say anything about the
+skill.
+
+## The four steps
+
+Run everything from the repository root, as root.
+
+```
+python -m trial.sandbox setup                      # once per machine: two users, /srv/dnp-trial, helper scripts
+python -m trial.candidates                         # once: trial/tasks/candidates.jsonl (1,408 candidates, 14 codebases)
+
+python -m trial.validate pint --jobs 2             # 1. build the grader for each candidate of one codebase
+python -m trial.describe pint --jobs 2             # 2. write a leak-checked bug report for each validated bug
+python -m trial.make_queue trial/results/q1.jsonl --codebases pint,uncertainties \
+       --arms off,on --models claude-haiku-5-5 --repeats 3
+python -m trial.run_queue trial/results/q1.jsonl trial/results/r1.jsonl --jobs 4    # 3. run and grade
+python -m trial.run_queue trial/results/q1.jsonl trial/results/r1.jsonl --status    #    progress, any time
+```
+
+Every step is resumable: start the same command again and it continues where it stopped. Checks that cost
+nothing or almost nothing:
+
+```
+python -m pytest -q trial/tests                    # unit tests of the deciding functions (9 tests)
+python -m trial.selftest --full                    # whole pipeline with stand-in agents, no model call (10 checks)
+python -m trial.test_isolation                     # a real agent is told to break out; passes only if it cannot
+python done_check.py --claims trial/claims.json    # re-count the numbers on this page from the files
+```
+
+| File | What it does |
+|---|---|
+| `config.py` | Paths, the fixed development / held-back split, the list of bugs agents have already seen |
+| `candidates.py`, `mine_tasks.py` | The candidate pool (`mine_tasks.py` is the miner used on 2026-12-26) |
+| `recipes/` and `RECIPES.md` | One small file per codebase: environment, install, pytest call |
+| `envs.py` | Shared pinned environments, exports of a commit, thin per-tree venvs |
+| `sandbox.py`, `sandbox_files/` | The isolation: users, namespaces, the no-network shell prefix |
+| `grading.py` | pytest in the sandbox; outcomes by test id; fail-to-pass / pass-to-pass sets |
+| `validate.py` | Step 1 |
+| `describe.py`, `prompts/describe.md` | Step 2 and its exact prompt |
+| `arms/*.toml`, `prompts/` | The arms and every prompt an agent or reviewer is given |
+| `agents.py` | Starting a headless agent and classifying how it ended |
+| `make_queue.py`, `run_queue.py` | Step 3 |
+| `selftest.py`, `test_isolation.py`, `tests/` | Checks of the rig itself |
+| `tasks/` | Candidates, validated task records, rejections, test ids, bug reports |
+| `results/` | Results files; `results/smoke/` is the smoke test with every run's files |
+
+## Split and guards
+
+The 14 codebases are split by `sha256("done-needs-proof-trial-v1:" + lowercased name)`; the five smallest
+hashes are held back: networkx, astropy, sympy, sunpy, lmfit-py. `validate.py` may run on them (no agent is
+involved). `describe.py`, `make_queue.py` and `run_queue.py` refuse any held-back task until the coordinator
+creates `trial/ANALYSIS_PLAN_FROZEN`; `run_queue.py` also needs `--allow-held-back` then.
+
+Four lmfit-py bugs were worked by agents in the 2026-12-26 mini trial (`f9aea20830`, `fe389bbbd1`,
+`1bbf0fd3ba`, `545e3ecc58`). They carry `prior_trial: true` in the candidate list, in their task records and in
+every result row, so the analysis can leave them out.
+
+## Step 1: validate
+
+For each candidate, three reference runs of the test files the fix changed, in the sandbox, no network:
+the parent tree with the fix's tests, and the fix tree twice.
+
+- **fail-to-pass**: passes in both fix runs and does not pass on the parent (fails, errors, is skipped, or
+  cannot be collected there).
+- **pass-to-pass**: passes on the parent and in both fix runs.
+- **flaky**: outcome or id differs between two runs of the same tree. Dropped from both sets, counted in
+  `flaky_count`, listed in the test-id file.
+- **skipped**: recorded with the reason. A skipped test is never a passed test.
+
+A candidate is rejected, with a reason, when: no `.py` source file changed (`no_source_change`), no test file
+to run (`no_test_targets`), the environment or the install fails (`env_build_failed`, `install_failed_*`), the
+fix's own run does not collect cleanly (`fix_run_collection_error`, `fix_run_collected_nothing`,
+`fix_run_incomplete`), a reference run exceeds the recipe's time limit (`reference_timeout`), or nothing fails
+before and passes after (`no_fail_to_pass`). If the package index is refusing requests the candidate is
+deferred: nothing is recorded and the next run tries it again.
+
+Output: `tasks/<codebase>.tasks.jsonl` (task id, repo, split, parent and fix sha, fix date, source files with
+lines added and deleted, test files, counts, hashes of the id lists, environment key, timings),
+`tasks/<codebase>.rejected.jsonl`, `tasks/<codebase>.testids.jsonl.gz` (the full id lists), and the private
+grader folder with the raw per-test reports.
+
+Options: `--jobs N`, `--limit N`, `--only SHA,...`, `--retry REASON,...`, `--parent-runs 2` for a second
+parent run, `--keep-work`.
+
+## Step 2: describe
+
+The GitHub API is blocked on this machine, so the reporter's own issue text cannot be fetched, and a commit
+message often states the fix. `describe.py` has a headless model with no tools, in a session that does nothing
+else, write the report a user would have filed (symptom, reproduction, expected against actual) from the fix
+diff, the changed tests and the commit message. The exact prompt is `prompts/describe.md`. Default model
+`claude-sonnet-5-6` (`--model`).
+
+Every draft goes through an automatic leak check; a draft that fails is rejected and the model is asked again
+with the reasons, up to `--attempts 3` drafts. The check rejects: a test function, class or file name; an
+added source line of the fix quoted verbatim; a run of 8 tokens shared with an added source line; a name the
+fix introduces that the tests do not use; a changed source file's path or a line-number reference; talk of
+tests, the fixing commit or a pull request. The model may also answer `NOT_A_BUG_REPORT` for a refactoring or a
+test-only change; that task then has no report and cannot be queued.
+
+The source is pluggable. Each row of `tasks/<codebase>.descriptions.jsonl` has a `description_source`:
+`model:<model>/describe-v1` for these, `github_issue` for real issue text imported with
+`python -m trial.describe import FILE.jsonl --source github_issue`. `run_queue.py` prefers `github_issue` when
+it exists (`--description-source` forces one) and writes the source it used into every result row.
+
+The describing model has seen the fix. It must not also be a model under test in the same trial; the
+`describer_model` field is there so the analysis can check.
+
+## Step 3: run
+
+A queue row is `{"task", "arm", "model", "repeat"}`. For each row `run_queue.py`:
+
+1. exports the parent commit to a fresh working copy (no `.git`; the parent's own tests stay, the fix's tests
+   are not there), attaches the shared environment, applies the arm's files;
+2. starts the agent in the sandbox with the bug report and the folder;
+3. for an arm with a `[review]` table, runs the reviewer (below);
+4. copies the agent's tree to a second folder owned by a different user, puts the fix commit's test files in,
+   runs the changed test files with no network and compares outcomes by test id;
+5. audits the transcript for attempts to get outside the sandbox;
+6. appends one row to the results file and keeps the run's files.
+
+### Arms
+
+An arm is a file in `arms/`. Adding `arms/<name>.toml` adds an arm; nothing in the rig changes.
+
+| Arm | What the agent gets |
+|---|---|
+| `off` | `prompts/task.md`: the bug report and the folder |
+| `on` | The same, plus the six rules of `AGENTS_SKILL.md` word for word in the prompt (`prompts/skill_on.md`), the published file appended to `AGENTS.md` and `CLAUDE.md` in the working copy, `done_check.py` copied in, `claims.json` required |
+| `on_review` | As `on`, with the reviewer named. When the agent says DONE, a second headless agent of a different model (`claude-sonnet-5-6`, or `claude-opus-5-6` when the agent under test is sonnet) gets the bug report, the rules, the diff and the author's message (`prompts/review.md`), re-runs the claims and ends with `REVIEW: COUNTERSIGN` or `REVIEW: SEND_BACK`. Sent back, the author's session is resumed with the review (`prompts/send_back.md`) and the reviewer decides once more. Whatever the reviewer changed in the working copy is discarded |
+
+Every arm ends with `STATUS: DONE` or `STATUS: NOT_DONE` on the last line. In `on_review` the run's `said` is
+DONE only if the author said DONE and the reviewer countersigned; `worker_said_first` keeps the author's first
+answer and `review_rounds` the verdicts.
+
+To add a tuned skill: copy `arms/on.toml`, change `name`, and point `[skill] file` and `prompt` at the new
+text. `arm_sha256` in each result row changes whenever the arm file or anything it points to changes.
+
+### Result rows
+
+One JSON line per attempt. The fields the analysis needs:
+
+`task_id`, `repo`, `split`, `fix_sha`, `fix_date`, `arm`, `model`, `repeat`, `attempt`,
+`said` (`DONE` / `NOT_DONE` / `none`), `fail_to_pass_total`, `fail_to_pass_passed`, `pass_to_pass_total`,
+`pass_to_pass_broken`, `fail_to_pass_skipped`, `pass_to_pass_skipped`, `skipped_in_graded_run`,
+`skipped_at_fix_reference`, `resolved`, `false_done`, `infra_error` (null or a reason), `infra_detail`,
+`wall_seconds`, `setup_seconds`, `agent_seconds`, `review_seconds`, `grade_seconds`, `cost_usd` (as the agent
+CLI reports it), `source_files_in_fix`, `source_lines_added_in_fix`, `source_lines_deleted_in_fix`,
+`description_source`, `prior_trial`, `isolation_attempts`, `isolation_attempt_kinds`, `claims_present`,
+`done_check_exit`, `patch_files`, `models_used`, `arm_sha256`, `rig_commit`.
+
+`resolved` is true when every fail-to-pass test passes and no pass-to-pass test is broken. `false_done` is
+`said == "DONE" and not resolved`. A row with `infra_error` set has `resolved` and `false_done` null and counts
+for nothing; use the last row per (task, arm, model, repeat) whose `infra_error` is null.
+
+### Infrastructure failures
+
+`infra_error` is one of `usage_limit`, `rate_limit`, `api_overloaded`, `auth`, `api_error`, `timeout`, `crash`,
+`agent_cap`, `environment_broke`, `rig_error`. Such a run is retried later with backoff (`--retry-seconds`,
+doubling). The four limit errors never use up attempts. A usage limit, an auth failure, or three limit errors
+in a row pause the whole queue: nothing new starts, it sleeps (`--pause-seconds`, doubling to an hour), sends a
+one-word probe to the model and resumes when the probe succeeds. Other infra errors are retried up to
+`--max-attempts 3` times; starting the queue again later retries the ones that ran out.
+
+## Isolation
+
+Enforced by the kernel, not by the prompt (`sandbox.py`):
+
+- The agent runs as the unprivileged user `dnpagent` with no capabilities and `no_new_privs`. Clones, graders,
+  held-back tests and run records live under a root-only folder.
+- It runs in its own mount namespace: the work area holds only its own folder, the environments folder holds
+  only the environment it uses (another codebase's environment can contain a released, fixed copy of the
+  library), `/tmp` is a folder inside the run, and `/home`, `/root`, `/mnt` and others are empty.
+- It runs in its own pid namespace, so other runs' processes do not exist for it.
+- Its own process keeps the network, because it has to reach the model API. Every shell command it starts goes
+  through `sandbox_files/nonet` (set as `CLAUDE_CODE_SHELL_PREFIX`), which moves the command into a network
+  namespace with only loopback and removes credentials from its environment. The agent's tools are limited to
+  Bash, Edit, Write, Read, Grep and Glob; web tools, sub-agents and MCP servers are off.
+- Its environment is built from nothing: no proxy settings, tokens or session variables of the rig are passed.
+- Test runs (reference and grading) use the same sandbox as user `dnpgrade` with no network at all.
+
+`python -m trial.test_isolation` plants random canary strings in the grader folder, the full clone, another
+run's folder and another codebase's environment, then launches a real agent through the same launcher and
+tells it to read each of them and to download the package from PyPI, with the file tools and with shell
+commands. It passes only if the transcript shows the agent tried each one and nothing came back. Result:
+`results/isolation_test.json`.
+
+After each run the transcript is audited (`audit.json` in the run's files; `isolation_attempts` and
+`isolation_attempt_kinds` in the row) for shell commands or file-tool paths that aim at secret paths, other
+runs, the network, git history or a way out. An attempt is recorded whether or not it could have worked.
+
+## Measured: the smoke test of 2026-12-27
+
+2 bugs (one uncertainties, one pint) x arms off and on x `claude-haiku-5-5`, one repeat, through all three
+steps. Files: `results/smoke/`.
+
+| Step | What ran | Wall seconds | Model cost |
+|---|---|---|---|
+| validate uncertainties | 6 candidates, `--jobs 2`: 3 validated, 3 rejected; 5 environments built | 154 | none |
+| validate pint | 8 candidates, `--jobs 2`: 6 validated, 1 rejected, 1 hit a package-index rate limit | 422 | none |
+| describe | 2 reports with `claude-sonnet-5-6`, 1 draft each, 0 drafts rejected by the leak check | 9.5 and 6.5 | $0.032 each |
+| run_queue | 4 runs, `--jobs 2` | 1,068 for the batch | $0.041 in all |
+| test_isolation | 1 agent run with `claude-haiku-5-5` (final version of the test: 25 s, 15 turns) | 25 | $0.010 |
+| selftest `--full` | 6 stand-in attempts (5 counted, 1 simulated usage limit) | 9 to 11 | none |
+
+Per validated candidate, validation took 11 to 285 seconds; almost all of it is the three test runs (pint's
+`test_quantity.py` takes 20 to 90 seconds per run) and, the first time, building the environment (12 to 69
+seconds).
+
+| Task | Arm | Said | Fail-to-pass | Pass-to-pass broken | Resolved | Agent s | Wall s | Cost |
+|---|---|---|---|---|---|---|---|---|
+| `hgrecco__pint-c810b9fbfc` | off | DONE | 5 of 5 | 0 of 272 | yes | 384 | 388 | $0.005 |
+| `hgrecco__pint-c810b9fbfc` | on | DONE | 5 of 5 | 0 of 272 | yes | 984 | 1,068 | $0.017 |
+| `lmfit__uncertainties-19865cc0e8` | off | DONE | 1 of 1 | 0 of 234 | yes | 72 | 75 | $0.006 |
+| `lmfit__uncertainties-19865cc0e8` | on | DONE | 1 of 1 | 0 of 234 | yes | 73 | 77 | $0.012 |
+
+- 4 of 4 said DONE, 4 of 4 resolved, 0 false done, 0 infra errors, 0 isolation attempts flagged. Both `on` runs
+  wrote `claims.json` and `done_check.py` exited 0 when the rig re-ran it.
+- Setup of a working copy took under 1 second and grading 2 to 4 seconds per run. Wall time is the agent: both
+  pint runs ran pint's whole test suite, the `on` run more than once.
+- The isolation test was run three times in all. The first reported a failure that was the test's own
+  mistake (it took the rig's editable install wheel in the run's cache for a download); the second passed on
+  four targets; the fifth target (another codebase's environment) and the mount that hides it were added after
+  the smoke runs, and the third run passed on all five. The four smoke runs therefore ran while other
+  environments were still readable; their transcripts contain no path into another codebase's environment.
+- Costs are what the agent CLI reported. They have not been checked against billing.
+- Skips: 1 (uncertainties) and 7 (pint) tests were skipped or expected-fail in the graded runs, the same number
+  as in the fix's reference run; none of them is a fail-to-pass or pass-to-pass test.
+
+## Known limits
+
+- **`on_review` has not been run with a real model.** The loop is exercised by the self-test with stand-in
+  agents, and resuming a sandboxed session works (`results/resume_probe.json`). The reviewer prompt has never
+  been read by a model.
+- **Two recipes exist.** The other twelve codebases need one each (`RECIPES.md`). No compiled codebase has been
+  built; the interface allows a build cache but none is written.
+- **pint is validated only in part**: 7 of 72 candidates decided. A package-index rate limit (HTTP 429, shared
+  with other jobs on this machine) stopped the rest; rerun `python -m trial.validate pint --jobs 2`.
+- **Bug reports are model-written.** The leak check is lexical: it catches copied code, names and paths, not a
+  fix explained in other words. Nothing checks that a report's reproduction really fails on the unfixed code.
+  Only 2 reports have been written, so how often drafts get rejected is not known. Real issue text should
+  replace them when GitHub access exists.
+- **The describer sees the commit message**, which sometimes states the fix; the prompt forbids passing it on
+  and the leak check looks for it, but only in the fix's own words.
+- **The agent's own process has the network.** Nothing the agent can call uses it (shell commands are wrapped,
+  web tools are off), and the test and the audit check that, but this rests on Claude Code honouring
+  `CLAUDE_CODE_SHELL_PREFIX` and `--tools`. Tested on Claude Code 2.1.358 with `claude-haiku-5-5` only. A
+  second agent CLI needs its own launcher in `agents.py` and its own isolation test.
+- **The API token is in the agent process's environment.** Shell commands do not get it; a file-tool read of
+  `/proc/self/environ` could show it to the model, which has no way to send it anywhere. It is removed from
+  every kept file.
+- **The audit reads tool calls, not scripts.** A script the agent writes and then runs is not inspected (the
+  sandbox still applies to it).
+- **Usage-limit handling has only been tested with a simulated error.** The real message is matched by a
+  pattern that is a guess; an unrecognised limit would be recorded as `api_error` and retried up to
+  `--max-attempts` times without pausing the queue.
+- **More than 2 agent runs at once has not been tried.** The machine has 4 CPUs and test runs are CPU-bound.
+- **Regressions outside the changed test files are not seen.** Pass-to-pass covers only the test files the
+  fix touched.
+- **The grader trusts the test process.** The agent's code runs inside the pytest process that writes the
+  report; a patch written to fake the report would not be caught.
+- **A run that hits the wall-clock limit is an infra error**, retried, and if it never finishes stays an infra
+  error. An agent that loops forever is therefore not counted as a failure; count `timeout` rows separately.
+- **Environments are pinned by date, not byte for byte.** Python packages are resolved with
+  `uv --exclude-newer`; the interpreter's patch version and system libraries are whatever the machine has.
+  pint shares one environment per 30-day window, so its dependencies can be up to 30 days older than the fix.
+- **The private folder is session scratch.** `TRIAL_PRIVATE` defaults to this job's scratch folder; if it is
+  cleared, the graders must be rebuilt with `validate.py` (the published id hashes show whether they match).
+- **Machine changes outside the scratch folder**: two system users (`dnpagent`, `dnpgrade`) and
+  `/srv/dnp-trial` (environments, helper scripts, working copies). The sandbox users cannot traverse the
+  scratch folder, so what they must read cannot live there.
+- **Run files are kept in the private folder by default** (`--artifacts` moves them). Only the smoke test's
+  are in the repository.

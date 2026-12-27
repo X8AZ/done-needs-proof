@@ -1,0 +1,20 @@
+# Skill on, plus the independent reviewer that rule 3 asks for.
+name = "on_review"
+description = "As 'on', then a second headless agent of a different model re-runs the claims and countersigns or sends the work back once. The run's DONE is the state after review."
+prompt = "trial/prompts/task.md"
+
+[skill]
+file = "AGENTS_SKILL.md"
+rules_start = "## Rules for the agent"
+rules_end = "## For the people"
+prompt = "trial/prompts/skill_on_review.md"   # as skill_on.md, plus who the reviewer is ({author}, {reviewer})
+append_to = ["AGENTS.md", "CLAUDE.md"]
+copy = [["done_check.py", "done_check.py"]]
+require = ["claims.json"]
+
+[review]
+prompt = "trial/prompts/review.md"
+send_back_prompt = "trial/prompts/send_back.md"
+models = ["claude-sonnet-5-6", "claude-opus-5-6"]   # the first one that is not the model under test reviews
+max_send_back = 1
+timeout_seconds = 1200

@@ -1,0 +1,14 @@
+# Skill on, exactly as published in this repository (version 0.1).
+name = "on"
+description = "The six rules of AGENTS_SKILL.md, done_check.py copied in, claims.json required."
+prompt = "trial/prompts/task.md"
+
+[skill]
+file = "AGENTS_SKILL.md"                      # the published skill, relative to the repository root
+rules_start = "## Rules for the agent"        # the part between these two headings is pasted into the prompt,
+rules_end = "## For the people"               # word for word
+prompt = "trial/prompts/skill_on.md"          # the sentence around the rules ({rules}, {tree})
+append_to = ["AGENTS.md", "CLAUDE.md"]        # the whole published file is also appended to these files in the
+                                              # working copy (created if missing), as its first line instructs
+copy = [["done_check.py", "done_check.py"]]   # [source in this repository, destination in the working copy]
+require = ["claims.json"]                     # recorded per run as claims_present; done_check.py is re-run by the rig
