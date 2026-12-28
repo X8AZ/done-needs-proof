@@ -1,0 +1,41 @@
+{
+  "claims": [
+    {
+      "id": "SIMPEG-1872-1",
+      "claim": "In released simpeg 0.26.0 unit vectors given to M make the predicted field 50,000 times too small; with patch.diff applied it matches a point dipole within 0.1%, and the result without M does not change",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with simpeg==0.26.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL ram, M = unit vector down: bx bz = -5.73e-06 -3.66e-06 nT, dipole -0.286 -0.183 nT",
+        "after the patch: exit 0",
+        "ok   ram, M not set (always worked): bx bz = -0.286 -0.183 nT, dipole -0.286 -0.183 nT",
+        "ok   ram, M = unit vector down: bx bz = -0.286 -0.183 nT, dipole -0.286 -0.183 nT",
+        "ok   forward_only, M = unit vector east: bx bz = 0.0159 0.286 nT, dipole 0.0159 0.286 nT"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            self._M = M.reshape((self.nC, 3)) * self.survey.source_field.amplitude",
+        "replace": "+            self._M = M.reshape((self.nC, 3)) * 1.0"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SIMPEG-1872-2",
+      "claim": "In the recorded runs of 13 of the project's test files no test id changed outcome or disappeared; the three new ids are the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 620 passed, 0 failed, 4 skipped, 104 xfailed, 0 xpassed",
+        "after: 623 passed, 0 failed, 4 skipped, 104 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.pf.test_mag_nonLinear_Amplitude.AmpProblemTest::test_mag_inverse\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.pf.test_mag_nonLinear_Amplitude.AmpProblemTest::test_mag_inverse\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

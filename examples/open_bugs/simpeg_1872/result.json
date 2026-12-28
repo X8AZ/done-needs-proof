@@ -1,0 +1,165 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/simpeg/simpeg",
+  "licence": "MIT",
+  "commit": "82c5ff829f8363847b79b6b6d8e1abdefa9c9872",
+  "commit_date": "2026-12-08T10:55:14-07:00",
+  "issue": {
+    "id": "simpeg/simpeg#1872",
+    "title": "BUG: Magnetic Simulation3DIntegral ignores the field strength when M is set to unit vectors",
+    "opened": "2026-12-22",
+    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary with the reporter's script; the issue page itself was not opened"
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "The project's tests/ folder was moved out of the working copy before any code was read. File names in it that mention M or model_type were listed, not their contents. It was put back after the fix was written; the regression test was written after that, with the neighbouring tests in view.",
+    "simulation.py of the released 0.17.0 and 0.18.0 was read to check the report's claim about history. The 0.17.0 setter multiplies by the field strength, so the old project code confirms the fix."
+  ],
+  "cause": "The M setter's scalar branch stores the unit vectors as given. evaluate_integral uses M as the inducing field in nT (the default M is source_field.b0). 0.17.0 multiplied by the field strength; 0.18.0 does not. The docstring ('from unit vector orientation') did not change, and the vector branch of the same setter still multiplies.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "simpeg/potential_fields/magnetics/simulation.py: 1 line changed",
+    "test": "tests/pf/test_forward_Mag_Linear.py: 57 lines added (1 test, 3 cases)"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "editable install of the commit, dependencies from wheels (pymatsolver, pure Python, and simpeg itself from source)",
+    "packages": [
+      "choclo==0.5.0",
+      "click==8.5.1",
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "dask==2026.11.0",
+      "discretize==0.13.0",
+      "donfig==0.8.1.post1",
+      "fonttools==4.69.1",
+      "fsspec==2026.9.0",
+      "geoana==0.9.0",
+      "google-crc32c==1.9.1",
+      "iniconfig==2.3.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "libdlf==0.3.0",
+      "llvmlite==0.50.0",
+      "locket==1.0.0",
+      "matplotlib==3.11.2",
+      "msgspec==0.23.0",
+      "narwhals==2.31.0",
+      "numba==0.68.1",
+      "numcodecs==0.18.0",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "partd==1.4.2",
+      "pillow==13.0.0",
+      "plotly==7.3.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pymatsolver==0.5.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "pyyaml==6.0.5",
+      "scikit-learn==1.10.0",
+      "scipy==1.18.1",
+      "scooby==0.12.1",
+      "threadpoolctl==3.8.0",
+      "toolz==1.2.0",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6",
+      "zarr==3.5.0"
+    ]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=2 MPLBACKEND=Agg python -m pytest -p no:cacheprovider -W ignore::DeprecationWarning FILE -q -rfE --durations=5 --junitxml=OUT",
+    "how": "one file per process, on two copies of the commit that differ only in simulation.py and the new test",
+    "files": [
+      "tests/pf/test_mag_nonLinear_Amplitude.py",
+      "tests/pf/test_forward_Mag_Linear.py",
+      "tests/dask/test_mag_nonLinear_Amplitude.py",
+      "tests/pf/test_mag_MVI_Octree.py",
+      "tests/pf/test_mag_vector_amplitude.py",
+      "tests/pf/test_mag_inversion_linear.py",
+      "tests/pf/test_mag_inversion_linear_Octree.py",
+      "tests/pf/test_base_pf_simulation.py",
+      "tests/pf/test_mag_uniform_background_field.py",
+      "tests/pf/test_magnetics_IO.py",
+      "tests/pf/test_magnetics_analytics.py",
+      "tests/pf/test_pf_survey.py",
+      "tests/pf/test_pf_quadtree_inversion_linear.py"
+    ],
+    "baseline": {
+      "passed": 620,
+      "failed": 0,
+      "skipped": 4,
+      "xfailed": 104
+    },
+    "after": {
+      "passed": 623,
+      "failed": 0,
+      "skipped": 4,
+      "xfailed": 104
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/pf/test_forward_Mag_Linear.py::TestsMagSimulation::test_magnetic_field_w_magnetization_direction[disk]",
+      "tests/pf/test_forward_Mag_Linear.py::TestsMagSimulation::test_magnetic_field_w_magnetization_direction[forward_only]",
+      "tests/pf/test_forward_Mag_Linear.py::TestsMagSimulation::test_magnetic_field_w_magnetization_direction[ram]"
+    ],
+    "regressions": 0,
+    "not_run_to_a_before_and_after_pair": {
+      "tests/pf/test_forward_mag_differential.py": "16 tests; stopped after about 10 minutes for 2 to 3 of them on the overloaded machine, unpatched code. Does not set M.",
+      "tests/pf/test_mag_differential_functionality.py and test_mag_differential_jvecjtvec.py": "12 tests of the differential-equation simulation, a different class; left out for time",
+      "tests/pf/test_equivalent_sources.py, test_forward_Grav_Linear.py, test_grav_inversion_linear.py, test_gravity_IO.py": "826 tests; left out for time. None sets M.",
+      "tests/pf/test_sensitivity_PFproblem.py": "contains no tests",
+      "tests/dask/test_mag_MVI_Octree.py": "1 test; passed unpatched in 631 s, patched run stopped for time. Uses the vector model and does not set M.",
+      "tests/dask/test_mag_inversion_linear_Octree.py": "1 test; left out for time. Does not set M.",
+      "tests/base, flow, meta, utils, em, examples, docs, seis and the rest of dask": "not run"
+    },
+    "discarded_runs": "Two earlier unpatched runs, of all of tests/pf and of its magnetic files, were stopped because they would not finish in time. No failure had been printed in either. They are not counted."
+  },
+  "tests_that_set_M": "Only test_mag_nonLinear_Amplitude in tests/pf and in tests/dask. Both pass before and after. They add random noise without a seed and accept any residual below 1.0, so they did not catch the bug and say little about the fix.",
+  "new_test_without_the_fix": "3 failed (all 75 values differ in each); with the fix 3 passed",
+  "style": "black 26.10.1, ruff 0.16.6 and flake8 7.0.0 with the project's plugins and settings report nothing on the two files",
+  "other_inputs": {
+    "script": "other_inputs.py",
+    "before": [
+      "M as array matches the vector model: False",
+      "M as list matches the vector model: False",
+      "M as flat array matches the vector model: False",
+      "M along the inducing field matches M not set: False",
+      "the array passed in is not modified: True",
+      "reading M and setting it back multiplies it by 1",
+      "setting M with a vector model still changes nothing: True",
+      "with engine='choclo' setting M has no effect (not fixed here): True"
+    ],
+    "after": [
+      "M as array matches the vector model: True",
+      "M as list matches the vector model: True",
+      "M as flat array matches the vector model: True",
+      "M along the inducing field matches M not set: True",
+      "the array passed in is not modified: True",
+      "reading M and setting it back multiplies it by 50000",
+      "setting M with a vector model still changes nothing: True",
+      "with engine='choclo' setting M has no effect (not fixed here): True"
+    ]
+  },
+  "behaviour_changes_to_know": [
+    "Code that works around the bug by giving M in nT will get results too large by the field strength.",
+    "M reads back in nT, so setting M to a value read from M now multiplies it by the field strength.",
+    "The gallery example examples/03-magnetics/plot_inv_mag_nonLinear_Amplitude.py sets unit vectors, so its synthetic data grow by the field strength. The example was not run."
+  ],
+  "limits": [
+    "With engine='choclo' M is ignored completely, before and after. That is a separate problem and is not fixed.",
+    "Setting M after the sensitivity matrix has been computed was not looked at.",
+    "Not the full suite; see not_run_to_a_before_and_after_pair.",
+    "One platform and one Python version.",
+    "The maintainers may prefer to document M in nT instead. The row says the reporter offered a pull request once they choose."
+  ],
+  "time": "about 90 minutes against a budget of 45, mostly waiting for tests on the overloaded machine",
+  "nothing_sent_upstream": true,
+  "status": "fixed, not yet reviewed by a second agent or a person"
+}

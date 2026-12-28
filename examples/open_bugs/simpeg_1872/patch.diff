@@ -1,0 +1,81 @@
+diff --git a/simpeg/potential_fields/magnetics/simulation.py b/simpeg/potential_fields/magnetics/simulation.py
+index 7439cd1..bab6484 100644
+--- a/simpeg/potential_fields/magnetics/simulation.py
++++ b/simpeg/potential_fields/magnetics/simulation.py
+@@ -237,7 +237,7 @@ class Simulation3DIntegral(BasePFSimulation):
+             self._M = sdiag(mkvc(M) * self.survey.source_field.amplitude)
+         else:
+             M = np.asarray(M)
+-            self._M = M.reshape((self.nC, 3))
++            self._M = M.reshape((self.nC, 3)) * self.survey.source_field.amplitude
+ 
+     def fields(self, model):
+         self.model = model
+diff --git a/tests/pf/test_forward_Mag_Linear.py b/tests/pf/test_forward_Mag_Linear.py
+index 45a523c..6710f5c 100644
+--- a/tests/pf/test_forward_Mag_Linear.py
++++ b/tests/pf/test_forward_Mag_Linear.py
+@@ -524,6 +524,63 @@ class TestsMagSimulation:
+         np.testing.assert_allclose(data[:, 2], d[:, 2], rtol=rtol, atol=atol)
+         np.testing.assert_allclose(data[:, 3], d @ tmi, rtol=rtol, atol=atol)
+ 
++    @pytest.mark.parametrize("store_sensitivities", ("ram", "disk", "forward_only"))
++    def test_magnetic_field_w_magnetization_direction(
++        self,
++        store_sensitivities,
++        tmp_path,
++        mag_mesh,
++        two_blocks,
++        receiver_locations,
++        inducing_field,
++    ):
++        """
++        Test magnetic field when setting ``M`` as unit vectors that aren't parallel to
++        the inducing field (with susceptibility as model)
++        """
++        inducing_field_params, _ = inducing_field
++        amplitude = inducing_field_params[0]
++        direction1 = utils.mat_utils.dip_azimuth2cartesian(45, -40).squeeze()
++        direction2 = utils.mat_utils.dip_azimuth2cartesian(120, 32).squeeze()
++
++        chi1 = 0.01
++        chi2 = 0.02
++        model, active_cells = create_block_model(mag_mesh, two_blocks, (chi1, chi2))
++        directions, _ = create_block_model(
++            mag_mesh, two_blocks, (direction1, direction2)
++        )
++
++        survey = create_mag_survey(
++            components=["bx", "by", "bz"],
++            receiver_locations=receiver_locations,
++            inducing_field_params=inducing_field_params,
++        )
++        sim = mag.Simulation3DIntegral(
++            mag_mesh,
++            survey=survey,
++            chiMap=maps.IdentityMap(nP=int(sum(active_cells))),
++            active_cells=active_cells,
++            sensitivity_path=str(tmp_path / "sensitivities"),
++            store_sensitivities=store_sensitivities,
++            engine="geoana",
++        )
++        sim.M = directions[active_cells]
++        data = sim.dpred(model[active_cells]).reshape(-1, 3)
++
++        # Compute analytical response from magnetic prism
++        block1, block2 = two_blocks
++        prism_1 = MagneticPrism(
++            block1[:, 0], block1[:, 1], chi1 * amplitude * direction1 / mu_0
++        )
++        prism_2 = MagneticPrism(
++            block2[:, 0], block2[:, 1], chi2 * amplitude * direction2 / mu_0
++        )
++        expected = prism_1.magnetic_flux_density(
++            receiver_locations
++        ) + prism_2.magnetic_flux_density(receiver_locations)
++
++        np.testing.assert_allclose(data, expected, rtol=2e-6, atol=1e-6)
++
+     @pytest.mark.parametrize(
+         "engine, parallel_kwargs",
+         [
