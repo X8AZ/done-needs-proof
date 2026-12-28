@@ -1,0 +1,131 @@
+{
+  "ran_at": "2026-12-28T09:00:08+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/darts_3453/claims.json",
+    "sha256": "c121c631de11c19b323b8bf00ed8dd572f38d6577e1cedeb4f21a13813d936ae"
+  },
+  "tree": "a clean export of the last commit (--committed)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "DARTS-3453-1",
+      "claim": "At commit 3654e67cd688, on the report's constant series, MASE and MSSE give 1 and MARRE gives 0 to a forecast that is wrong by 1000 at three of four steps; with patch.diff applied all three give NaN, as RMSSE already does, and results with a scale that is not zero are the same",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'darts @ https://github.com/unit8co/darts/archive/3654e67cd6886e1593f4e2058312bc544d4deded.zip' --with numpy==2.5.5 --with pandas==3.1.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report, forecast [2, 1002, 1002, 1002], MAE 750, MASE: [1.0], expected [nan]",
+        "FAIL the report, forecast [2, 1002, 1002, 1002], MAE 750, MSSE: [1.0], expected [nan]",
+        "FAIL the report, forecast [2, 1002, 1002, 1002], MAE 750, MARRE: [0.0], expected [nan]",
+        "FAIL seasonal series, last step wrong by 4, MASE: [1.0], expected [nan]",
+        "after the patch: exit 0",
+        "ok   the report, forecast [2, 2, 2, 2], MAE 0, MASE: [1.0], expected [1]",
+        "ok   the report, forecast [2, 2, 2, 2], MAE 0, MARRE: [0.0], expected [0]",
+        "ok   the report, forecast [2, 1002, 1002, 1002], MAE 750, MASE: [nan], expected [nan]",
+        "ok   the report, forecast [2, 1002, 1002, 1002], MAE 750, MSSE: [nan], expected [nan]",
+        "ok   the report, forecast [2, 1002, 1002, 1002], MAE 750, MARRE: [nan], expected [nan]",
+        "ok   rising series, errors 0 1 0 3, MASE: [0.5], expected [0.5]"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    errors = _get_wrapped_metric(mae)(",
+        "replace": "+    errors = _get_wrapped_metric(mse)("
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   seasonal series, last step wrong by 4, RMSSE: [nan], expected [nan]\n  ok   rising series, errors 0 1 0 3, MASE: [0.5], expected [0.5]\n  ok   rising series, errors 0 1 0 3, MSSE: [0.625], expected [0.625]\n  ok   rising series, errors 0 1 0 3, MARRE: [16.666666667], expected [16.666666667]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    errors = _get_wrapped_metric(mae)(' replaced by '+    errors = _get_wrapped_metric(mse)(' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 3.3
+    },
+    {
+      "id": "DARTS-3453-2",
+      "claim": "On 1000 random inputs (9117 answers) checked against a plain NumPy calculation, the code at commit 3654e67cd688 gives a perfect score where NaN is right 1187 times; with patch.diff applied no answer is wrong",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'darts @ https://github.com/unit8co/darts/archive/3654e67cd6886e1593f4e2058312bc544d4deded.zip' --with numpy==2.5.5 --with pandas==3.1.2 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL MASE, zero scale: 445 of 1563 answers wrong",
+        "FAIL MSSE, zero scale: 445 of 1563 answers wrong",
+        "FAIL MARRE, zero scale: 297 of 1330 answers wrong",
+        "the wrong answers: {'1 where nan is right': 890, '0 where nan is right': 297}",
+        "after the patch: exit 0",
+        "ok   MASE, zero scale: 0 of 1563 answers wrong",
+        "ok   MSSE, zero scale: 0 of 1563 answers wrong",
+        "ok   MARRE, zero scale: 0 of 1330 answers wrong",
+        "ok   MASE, other scale: 0 of 1476 answers wrong",
+        "ok   MSSE, other scale: 0 of 1476 answers wrong",
+        "ok   MARRE, other scale: 0 of 1709 answers wrong"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        np.nanmean(np.abs(y_true - y_pred), axis=TIME_AX),",
+        "replace": "+        np.nanmax(np.abs(y_true - y_pred), axis=TIME_AX),"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   MASE, other scale: 0 of 1476 answers wrong\n  ok   MSSE, other scale: 0 of 1476 answers wrong\n  ok   MARRE, other scale: 0 of 1709 answers wrong\n  the wrong answers: none",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        np.nanmean(np.abs(y_true - y_pred), axis=TIME_AX),' replaced by '+        np.nanmax(np.abs(y_true - y_pred), axis=TIME_AX),' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 11.0
+    },
+    {
+      "id": "DARTS-3453-3",
+      "claim": "In the recorded runs of the chosen test files no test id changed outcome or disappeared; the 3 new ids are the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 3194 passed, 0 failed, 27 skipped, 0 xfailed, 0 xpassed",
+        "after: 3197 passed, 0 failed, 27 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 3",
+        "darts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config0] (passed)",
+        "darts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config1] (passed)",
+        "darts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config2] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_arre_constant_actual_elementwise\": [\"passed\", \"passed\"]",
+        "replace": "test_arre_constant_actual_elementwise\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "new ids: 3\ndarts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config0] (passed)\ndarts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config1] (passed)\ndarts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config2] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'test_arre_constant_actual_elementwise\": [\"passed\", \"passed\"]' replaced by 'test_arre_constant_actual_elementwise\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
