@@ -85,3 +85,21 @@ def test_command_line(tmp_path):
     done.unlink()
     (tmp_path / "m1.jsonl").write_text((tmp_path / "m1.jsonl").read_text() * 2)
     assert M.main(args + files) == 1 and not done.exists()
+
+
+def test_closed_machine_takes_nothing_and_pinned_bugs_stay():
+    w = M.assign(QUEUE, HOMES, closed=("m3",), pinned=("b/small",))
+    assert {t for t, m in w.items() if m == "m3"} == {"c__tiny-0000000001"}
+    assert all(w[t] == "m2" for t in TASKS if t.startswith("b__"))
+    assert any(w[t] == "m2" for t in TASKS if t.startswith("a__"))
+
+
+def test_earlier_split_is_kept(tmp_path):
+    first = M.assign(QUEUE, HOMES)
+    fewer = [r for r in QUEUE if r["task"] in TASKS[:12]]
+    again = M.assign(fewer, HOMES, before=first)
+    assert again == {t: first[t] for t in TASKS[:12]}
+    q, homes, kept = tmp_path / "q.jsonl", tmp_path / "h.json", tmp_path / "a.json"
+    q.write_text("".join(json.dumps(r) + "\n" for r in QUEUE)); homes.write_text(json.dumps(HOMES))
+    assert M.main(["split", str(q), str(tmp_path / "o"), "--homes", str(homes), "--assignments", str(kept)]) == 0
+    assert json.loads(kept.read_text()) == first
