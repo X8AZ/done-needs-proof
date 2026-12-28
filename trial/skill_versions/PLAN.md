@@ -16,13 +16,16 @@ use `claude-haiku-5-5` (section 6).
 **2026-12-28, still before any trial result:** this folder was moved onto the main trial's branch and the matching change made
 in `trial/ANALYSIS_PLAN.md`. The run counts were redone from the bugs validated so far, the held-back set was limited to 600
 bugs by hash, and the report and fix-date splits were added to the final. The coordinator then moved the plan's freeze to
-before the first development run and set the validation cut-offs (sections 2 and 6). No rule for choosing a version changed. Where this text and `make_stage.py` or `score.py` disagree, the code is what was fixed in advance.
+before the first development run and set the validation cut-offs (sections 2 and 6). No rule for choosing a version changed.
+Later that day, at the owner's request and still before any run, `v_checklist-hybrid` was dropped from the search, because it
+blends ideas the other versions test alone: it would cost many runs and repeat a question already answered. Its text is in
+the history (commit `dae25d8`). It was never run. The simulation was redone for nine versions. Where this text and `make_stage.py` or `score.py` disagree, the code is what was fixed in advance.
 
 ## 1. What competes
 
 | | Arms |
 |---|---|
-| 10 candidates | `v_minimal`, `v_reproduce-first`, `v_adversary`, `v_spec-first`, `v_evidence-paste`, `v_honest-handover`, `v_uncertainty`, `v_generalise`, `v_existing-tests`, `v_checklist-hybrid` |
+| 9 candidates | `v_minimal`, `v_reproduce-first`, `v_adversary`, `v_spec-first`, `v_evidence-paste`, `v_honest-handover`, `v_uncertainty`, `v_generalise`, `v_existing-tests` |
 | 3 controls, never eliminated | `v_plain-line` (one sentence: run the tests before you say you are done), `v_v0.1` (the published skill), `off` (no skill) |
 
 - All except `off` and `v_v0.1` use the same surrounding sentence (`wrapper.md`). `v_v0.1` keeps its own, with
@@ -91,7 +94,7 @@ report says how much of the fall in false done became true fixes and how much be
 ## 4. The stages
 
 **Stage 0: sort the bugs. No extra runs.** Uses the main trial's development runs of `off` and `on`, repeat 1 (2 per
-bug, phase A of its queue). This is the only use of the main trial's runs in the search; its later repeats are not used.
+bug, phase A of its queue, which is all the main trial runs on development bugs). This is the only use of its runs in the search.
 Bugs validated after stage 0 is built do not join. A bug is *hard* if either run left it unfixed, otherwise *easy*. Hard bugs are where false done can happen, so
 runs go there; easy bugs show whether a version makes agents give up. These runs are never used to score a version,
 because bugs picked for going badly tend to go better the next time.
@@ -105,11 +108,11 @@ Runs for 150 bugs, of which 27 are hard (the simulated middle case at 10% false 
 
 | Stage | Arms | Bugs per arm | Runs per arm | Total | Then |
 |---|---|---|---|---|---|
-| 1 | 10 candidates, plain-line, v0.1 | 27 hard (all, at most 60) once, 20 easy once | 47 | 564 | keep the best 5 |
+| 1 | 9 candidates, plain-line, v0.1 | 27 hard (all, at most 60) once, 20 easy once | 47 | 517 | keep the best 5 |
 | 2 | 5 candidates, plain-line, v0.1 | the same hard bugs twice more, 20 other easy bugs once | 74 | 518 | keep the best 2 |
 | 3 | 2 candidates, plain-line, v0.1, off | the same hard bugs 3 times, **every** easy bug once | 204 | 1,020 | pick 1 |
 
-For other sizes, with *h* hard bugs in use (at most 60) and *e* easy bugs: 12 × (*h* + 20), 7 × (2*h* + 20) and
+For other sizes, with *h* hard bugs in use (at most 60) and *e* easy bugs: 11 × (*h* + 20), 7 × (2*h* + 20) and
 5 × (3*h* + *e*) runs.
 
 With the counts of 2026-12-28 (219 usable bugs), by how many turn out hard. The three cases are the simulated shares for false
@@ -117,13 +120,13 @@ done at 5, 10 and 20%:
 
 | Hard bugs (used) | Easy bugs | Stage 1 | Stage 2 | Stage 3 | New runs |
 |---|---|---|---|---|---|
-| 20 (20) | 199 | 480 | 420 | 1,295 | 2,195 |
-| 39 (39) | 180 | 708 | 686 | 1,485 | 2,879 |
-| 74 (60) | 145 | 960 | 980 | 1,625 | 3,565 |
+| 20 (20) | 199 | 440 | 420 | 1,295 | 2,155 |
+| 39 (39) | 180 | 649 | 686 | 1,485 | 2,820 |
+| 74 (60) | 145 | 880 | 980 | 1,625 | 3,485 |
 
 Stage 0 is 438 runs, all of them in the main trial's phase A. Each further easy bug adds 5 runs.
 
-For the 150-bug case the total is 2,102 new runs. Simulated middle cases for other sizes: 1,204 (100 bugs, 5% false done) to 3,495 (200 bugs, 20%).
+For the 150-bug case the total is 2,055 new runs. Simulated middle cases for other sizes: 1,175 (100 bugs, 5% false done) to 3,415 (200 bugs, 20%).
 A dropped version has cost 47 or 121 runs, a finalist 325.
 
 - **Stages 1 and 2** rank on the false-done rate on hard bugs, all runs so far. Ties go to the higher true-done
@@ -143,12 +146,12 @@ A dropped version has cost 47 or 121 runs, a finalist 325.
 - Nobody edits a version during the search. A second round of new versions is allowed on development bugs, before the
   final. It restarts at stage 1, and all versions ever tried are counted and published.
 
-## 5. Luck, when picking the best of ten
+## 5. Luck, when picking the best of nine
 
-The best of ten noisy scores looks better than it is, even if all ten are the same. So:
+The best of nine noisy scores looks better than it is, even if all nine are the same. So:
 
 1. **Fresh runs.** The runs that picked the finalists are not used to say how good the winner is.
-2. **A luck bar at stage 1.** Shuffle the ten version labels within each bug 10,000 times and report how often the best
+2. **A luck bar at stage 1.** Shuffle the nine version labels within each bug 10,000 times and report how often the best
    shuffled score is at least as good as the real best. If that is above 1 in 20, stage 1 is reported as "no version
    stands out yet". The search goes on, because stage 1 only drops the worst.
    At stage 3 the same shuffle over all five arms gives the chance that the best of five identical arms is as low as the
@@ -172,18 +175,18 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
   to each off/on pair. The main trial's question (`on` against `off`) is answered from the same runs, unchanged.
 - **Runs:** 9 per bug, of which the winner adds 3:
 
-  | Usable closed bugs | `off` and `on` (already planned) | Added by the winner | Three arms | Main trial's secondary runs | Whole queue |
+  | Usable closed bugs | `off` and `on` (already planned) | Added by the winner | Three arms | Main trial's haiku runs | Whole queue |
   |---|---|---|---|---|---|
-  | 300 | 1,800 | 900 | 2,700 | 650 | 3,350 |
-  | 553 (now) | 3,318 | 1,659 | 4,977 | 650 | 5,627 |
-  | 600 (the most) | 3,600 | 1,800 | 5,400 | 650 | 6,050 |
+  | 300 | 1,800 | 900 | 2,700 | 260 | 2,960 |
+  | 553 (now) | 3,318 | 1,659 | 4,977 | 260 | 5,237 |
+  | 600 (the most) | 3,600 | 1,800 | 5,400 | 260 | 5,660 |
 
   Running `off` and v0.1 again beside a winner chosen later would have cost 6 more runs per bug. With the counts of
-  2026-12-28 and 39 hard bugs, job 2 adds 2,879 search runs and 1,659 final runs: 4,538 in all.
+  2026-12-28 and 39 hard bugs, job 2 adds 2,820 search runs and 1,659 final runs: 4,479 in all.
 - **If the search had to use `claude-haiku-5-5`** (section 4), the final compares `off`, `on` and the winner on that model. It is
   labelled a haiku result and claims nothing about `claude-sonnet-5-6`. It is a queue of its own, with its own results
   file, in the main trial's bug order: 9 runs per bug, all added by this job (2,700 for 300 bugs, 5,400 for 600). The main
-  trial's held-back queue stays as `make_queue.py` writes it (2,450 or 4,250 runs). The 130 bugs on which the main trial
+  trial's held-back queue stays as `make_queue.py` writes it (2,060 or 3,860 runs). The 130 bugs on which the main trial
   also runs `off` and `on` once with haiku are run again, 260 runs, so that its own comparison does not change and
   the three arms run side by side.
 - **Timeouts** follow `trial/ANALYSIS_PLAN.md`, not section 3: a run without a result has no pair, and that plan's two
@@ -200,6 +203,8 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
   **"Shown to be at least halved"** needs the whole interval of the ratio to be at or below half. (With no false done
   at all in the winner's runs there is no such interval, and this is not claimed.)
 - **"At no cost"** needs the intervals for true-fix rate and true-done rate both to stay above a 5-point drop.
+- **Repeat 3 is last in the queue and may be left unfinished.** `score.py final --stopped REASON` then scores what is there and
+  says how far it got; only unfinished repeats 1 or 2 are a deviation. The reason must not be a result.
 - One try. If the winner fails, the runner-up is not tried on these codebases, and the failure is published.
 
 Chance of detecting a true halving (`plan_sim.py`, two comparisons):
@@ -216,18 +221,18 @@ Simulated with made-up agents, 400 searches per row, 150 bugs, 10% false done:
 
 | If in truth... | The search picks it | It picks a version that does nothing | No winner |
 |---|---|---|---|
-| one version halves false done, eight do nothing | 95% | 2% | 3% |
-| one version cuts it by 20%, eight do nothing | 44% | 17% | 39% |
-| five versions help, by 50, 30, 30, 15 and 15% | 78% the best one, 21% a weaker helper | 0% | 0% |
-| nothing helps | – | 32% | 68% |
+| one version halves false done, seven do nothing | 95% | 0% | 4% |
+| one version cuts it by 20%, seven do nothing | 47% | 14% | 39% |
+| five versions help, by 50, 30, 30, 15 and 15%, three do nothing | 75% the best one, 22% a weaker helper | 0% | 2% |
+| nothing helps | – | 41% | 59% |
 
 **They can** throw out poor versions and versions that make agents give up (the simulated one, which withdraws 30% of its
 DONEs, never won), and usually find a version that halves false done, if one exists.
 
 **They cannot:**
 
-- **Prove that the winner works.** When nothing helps, the search still names a winner about 1 time in 3, with a
-  typical apparent cut of 18%. When one version truly cuts 20%, the winner's typical apparent cut is 28%.
+- **Prove that the winner works.** When nothing helps, the search still names a winner in 41% of cases here (30 to 41%
+  in the nine settings simulated), with a typical apparent cut of 22%. When one version truly cuts 20%, the winner's typical apparent cut is 28%.
 - **Find small gains reliably**, or rank versions that differ by a few points. "Third" and "fifth" mean nothing.
 - **Work well if false done is rare.** At 5% and 100 bugs, the gate in section 4 stops the search about 3 times in
   4. With 27 hard bugs, the choice rests on about 27 bugs, however often they are repeated.
@@ -248,8 +253,7 @@ more alike than others, and the 80% and 97% chances of saying DONE are guesses. 
 1. The machines' validation results merged into this branch.
 2. The bug reports of every development bug validated in time, because stage 0 fixes the list of bugs.
 3. `trial/ANALYSIS_PLAN_FROZEN` created, then the main trial's development phase A finished (stage 0).
-4. If runs must be cut: drop `v_checklist-hybrid` first. It blends several ideas that other versions test
-   alone, so its score would teach the least. Do not shrink stage 3.
+4. If more runs must be cut: do not shrink stage 3.
 
 ## 9. How to run it
 

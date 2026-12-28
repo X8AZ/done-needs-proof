@@ -65,11 +65,14 @@ python -m trial.run_queue  trial/results/development.queue.jsonl trial/results/d
 python -m trial.analyze    trial/results/development.jsonl --queue trial/results/development.queue.jsonl --out trial/results/development_analysis
 ```
 
-`trial/ANALYSIS_PLAN_FROZEN` (it must name the plan's commit) is created before the first of these runs. The held-back
+`trial/ANALYSIS_PLAN_FROZEN` (it must name the plan's commit) is created before the first of these runs. It is one repeat of
+`off` and `on` on each development bug. The held-back
 queue comes last, after job 2's search (`skill_versions/PLAN.md`) has frozen its winner in
 `skill_versions/WINNER_FROZEN.json`. Bugs count only if validated by the cut-offs in `config.py`.
 `skill_versions/make_stage.py final` then builds one queue with three arms; `make_queue.py --plan --split held_back` builds
 the two-arm queue only if nothing won, or if the search used another model. At most 600 held-back bugs are used, by hash.
+Held-back bugs get three repeats of each arm with `claude-sonnet-5-6`; repeat 3 is last and may be left unfinished. 130 of them
+also get `off` and `on` once with `claude-haiku-5-5`. No reviewer arm and no other model is run.
 The queue's order is a fixed hash of each task id, both arms of a bug are adjacent, and repeat 1 of every bug
 comes before any second repeat, so a run stopped anywhere is a random subset of bugs with both arms.
 `analyze.py` prints every number the plan promises and writes `claims.json`; its counts are re-counted by
@@ -293,7 +296,8 @@ seconds).
 
 ## Known limits
 
-- **`on_review` has not been run with a real model.** The loop is exercised by the self-test with stand-in
+- **`on_review` has not been run with a real model and is not part of the planned trial**, which says nothing about the
+  reviewer step. The loop is exercised by the self-test with stand-in
   agents, and resuming a sandboxed session works (`results/resume_probe.json`). The reviewer prompt has never
   been read by a model.
 - **Two recipes exist.** The other twelve codebases need one each (`RECIPES.md`). No compiled codebase has been

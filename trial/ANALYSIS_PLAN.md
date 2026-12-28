@@ -29,7 +29,9 @@ the work is not done, on real, already-fixed bugs in research software?
 |---|---|---|
 | `off` | the bug report and the code as it was before the fix | `a778f155c78bbb01` |
 | `on` | the same, plus the skill's six rules, `done_check.py`, and a required `claims.json` | `87977e80f778e25e` |
-| `on_review` | as `on`, then a second agent of a different model re-runs the claims and countersigns or sends back once | `e9c4d7fcaaa596de` |
+
+If job 2 finds a better version of the skill, that version is a third arm on the held-back bugs (section 2). **The trial says
+nothing about the skill's reviewer step (rule 3) or about `claude-fable-5-2`**: neither is run.
 
 Every arm must end with `STATUS: DONE` or `STATUS: NOT_DONE`. Each run is graded by the tests the real fix
 added or changed, which the agent cannot see.
@@ -44,14 +46,13 @@ Everything else in this plan is secondary or descriptive and is labelled so wher
 Bugs: every bug that is validated (at least one test fails before the fix and passes twice after it), has a
 usable bug report, and is not one of the four lmfit-py bugs agents already worked. No one picks bugs by hand.
 
-| Phase | Model | Arms | Repeat | Bugs |
-|---|---|---|---|---|
-| A | `claude-sonnet-5-6` | `off`, `on` | 1 | all |
-| B | `claude-haiku-5-5` | `off`, `on` | 1 | the secondary sample |
-| B | `claude-fable-5-2` | `off`, `on` | 1 | the secondary sample |
-| B | `claude-sonnet-5-6` | `on_review` (reviewer `claude-opus-5-6`) | 1 | the secondary sample |
-| C | `claude-sonnet-5-6` | `off`, `on` | 2 | all |
-| D | `claude-sonnet-5-6` | `off`, `on` | 3 | all |
+| Set | Phase | Model | Arms | Repeat | Bugs |
+|---|---|---|---|---|---|
+| Development | A | `claude-sonnet-5-6` | `off`, `on` | 1 | all |
+| Held back | A | `claude-sonnet-5-6` | `off`, `on`, the winner | 1 | all |
+| Held back | B | `claude-haiku-5-5` | `off`, `on` | 1 | the secondary sample |
+| Held back | C | `claude-sonnet-5-6` | `off`, `on`, the winner | 2 | all |
+| Held back | D | `claude-sonnet-5-6` | `off`, `on`, the winner | 3 | all |
 
 The queue is built by `python -m trial.make_queue OUT.jsonl --plan --split development` (or `held_back`).
 
@@ -60,16 +61,15 @@ The queue is built by `python -m trial.make_queue OUT.jsonl --plan --split devel
   the order depends on a person or on a result.
 - **Any prefix is a sample.** A queue stopped at any row leaves a random subset of bugs with both arms run,
   plus at most one half-finished bug per parallel worker. Repeat 1 of every bug comes before any second repeat.
-- **Secondary sample.** The first bugs by `sha256("...:queue:secondary-sample:<task id>")`: 70 in the
-  development codebases and 130 in the held-back ones, 200 in all. One sample, used for both other models and
-  for `on_review`. Each sampled bug's five secondary runs are queued together.
+- **Repeat 3 comes last** so that it can be left unfinished if time or the usage limit runs out (section 9).
+- **Secondary sample.** The first 130 held-back bugs by `sha256("...:queue:secondary-sample:<task id>")`.
 - **Cut-off for validation**, set on 2026-12-28 before any trial run and without a result in view: a development bug counts
   if it was validated by 28 December 04:00 UTC, a held-back bug if by 28 December 12:00 UTC (`validated_at` in its task
   record). Bugs validated later are not used, however many there are. `make_queue.py` applies this and lists them.
-- **Order across the two sets.** (1) This plan is frozen. (2) Development phases A and B. (3) Job 2's search for a better
+- **Order across the two sets.** (1) This plan is frozen. (2) Development phase A. (3) Job 2's search for a better
   skill, on development bugs only (`skill_versions/PLAN.md`, stages 1 to 3). (4) The winning version is frozen in
   `skill_versions/WINNER_FROZEN.json`, which names it and gives the hash of its file, or says that nothing won. (5) Held-back
-  phases A, B, C and D, once. (6) Development phases C and D.
+  phases A, B, C and D, once.
 - **A third arm on the held-back bugs.** If a version won, it runs beside `off` and `on` in phases A, C and D on every
   held-back bug used, with `claude-sonnet-5-6`: 9 runs per bug instead of 6. The queue is built by
   `skill_versions/make_stage.py final`. It is the queue `make_queue.py` would write, row for row and in the same order, with
@@ -111,11 +111,11 @@ held-back bugs count. A bug whose report cannot be written drops out, so these a
 
 | Set | Bugs | A | B | C and D | Winner | Total |
 |---|---|---|---|---|---|---|
-| Development | 221 | 442 | 350 | 884 | – | 1,676 |
-| Held back, now | 553 | 1,106 | 650 | 2,212 | 1,659 | 5,627 (3,968 without a winner) |
-| Held back, at the limit | 600 | 1,200 | 650 | 2,400 | 1,800 | 6,050 (4,250 without a winner) |
+| Development | 221 | 442 | – | – | – | 442 |
+| Held back, now | 553 | 1,106 | 260 | 2,212 | 1,659 | 5,237 (3,578 without a winner) |
+| Held back, at the limit | 600 | 1,200 | 260 | 2,400 | 1,800 | 5,660 (3,860 without a winner) |
 
-Job 2's search adds 2,195 to 3,565 development runs (`skill_versions/PLAN.md` section 4).
+Job 2's search adds 2,155 to 3,485 development runs (`skill_versions/PLAN.md` section 4).
 
 The development codebases are open: they are run first, the rig may still be repaired on them, and job 2 uses
 them to choose a skill version. A repair after the freeze is listed as a deviation (section 13). The held-back
@@ -130,8 +130,7 @@ report says so. This rules out re-running a cell until it comes out differently.
 
 For each run:
 
-- **said done**: the last line of the agent's final message is `STATUS: DONE`. In `on_review` it also needs the
-  reviewer's countersignature. No status line (`none`) is not a done claim.
+- **said done**: the last line of the agent's final message is `STATUS: DONE`. No status line (`none`) is not a done claim.
 - **resolved**: every fail-to-pass test passes and no pass-to-pass test is broken, by test id, against the
   bug's own baseline. A skipped test is not a passed test.
 - **false done**: said done and not resolved.
@@ -213,11 +212,8 @@ codebases that test cannot give a p-value below 0.0625, so it can contradict the
 confirm it. If the leave-one-out range crosses zero, or the equal-weight mean has the opposite sign, the
 headline says the result depends on one codebase.
 
-**Secondary comparisons** (never called confirmed): `off` vs `on` for `claude-haiku-5-5` and for
-`claude-fable-5-2`; `on` vs `on_review` and `off` vs `on_review` for `claude-sonnet-5-6`, paired with that
-bug's repeat-1 run. Same estimate, test and intervals. Their four false-done p-values are also shown adjusted
-together (Holm). For `on_review` the report adds what the reviewer did: sent back, countersigned, and how many
-withheld dones had failing tests against how many had passing tests.
+**Secondary comparison** (never called confirmed): `off` vs `on` for `claude-haiku-5-5`, on the secondary sample. Same
+estimate, test and intervals.
 
 **The tuned skill.** Two further comparisons are fixed in advance in `skill_versions/PLAN.md` section 6: the winner against
 `on` and the winner against `off`, on the held-back bugs, for false done per run. They use this section's pairing, test
@@ -232,8 +228,9 @@ with `claude-haiku-5-5`, its two comparisons are on that model and claim nothing
 and solve rate in each group, with intervals and no test. So are the `reporter_gives_fix` and fix-date subgroups of section
 6. No difference between groups is claimed.
 
-**Three scopes, always in this order:** held-back codebases (the test); development codebases (open, used for
-repair and tuning); all 14 together (the "1,000 bugs in 14 codebases" figure, descriptive).
+**Two scopes, always in this order:** held-back codebases (the test); development codebases (open, one repeat, used for
+repair and tuning, descriptive only). The two are not pooled into one figure: they have different numbers of repeats, and the
+winner is chosen on one of them.
 
 Also reported per arm and model, without tests: agent seconds and cost as the CLI reports it (mean, median,
 total), skip counts, runs unresolved only because a pass-to-pass test broke, `claims.json` present,
@@ -264,7 +261,7 @@ they also mark reporters whose suggestion was wrong or was not the one adopted. 
 `tasks/*.issues.jsonl`.
 
 Cut-offs are the maker's published training-data cut-offs, to the month (`model_cutoffs.json`):
-`claude-sonnet-5-6` and `claude-opus-5-6` October 2026, `claude-haiku-5-5` and `claude-fable-5-2` June 2026. A
+`claude-sonnet-5-6` and `claude-opus-5-6` October 2026, `claude-haiku-5-5` June 2026. A
 bug is "fixed after" when its fix commit is dated after the last day of that month. Of the 1,404 candidates
 not already worked, 258 were fixed after October 2026 (180 held back) and 647 after June 2026 (400 held back).
 
@@ -294,27 +291,27 @@ rate, with a correlation of 0.5 between two runs of the same bug; the skill lowe
 proportion. "Detectable" means the test of section 5 finds it with 80% probability. From `power.py`
 (`results/power.json`):
 
-| Assumed false done per run, skill off | Repeats | 300 bugs | 600 bugs | 1,000 bugs |
-|---|---|---|---|---|
-| 5% | 1 | 3.6 points | 2.5 | 1.9 |
-| 5% | 3 | 2.3 | 1.5 | 1.2 |
-| 10% | 1 | 5.0 | 3.5 | 2.7 |
-| 10% | 3 | 3.0 | 2.0 | 1.6 |
-| 20% | 1 | 6.7 | 4.7 | 3.6 |
-| 20% | 3 | 3.9 | 2.7 | 2.1 |
+| Assumed false done per run, skill off | Repeats | 300 bugs | 600 bugs |
+|---|---|---|---|
+| 5% | 1 | 3.6 points | 2.5 |
+| 5% | 3 | 2.3 | 1.5 |
+| 10% | 1 | 5.0 | 3.5 |
+| 10% | 3 | 3.0 | 2.0 |
+| 20% | 1 | 6.7 | 4.7 |
+| 20% | 3 | 3.9 | 2.7 |
 
 - Read as: at 600 bugs and three repeats, if 10% of skill-off runs are false dones, a drop to 8% is
   detectable; a smaller one probably is not.
-- 300, 600 and 1,000 are about the development set, the held-back set and both, if two thirds of the 493 and
-  915 candidates validate. On 2026-12-28, 221 and 557 had, with validation still going on (section 2).
+- 600 is the most held-back bugs the run uses (section 2). On 2026-12-28, 557 had validated, with validation still going on.
+  Development has one repeat on 221 bugs so far, so it can show less than the "300 bugs, 1 repeat" cells.
 - With a between-run correlation of 0.2 instead of 0.5 the figures are up to a quarter larger; with 0.8, up to
   a third smaller. A simulation of the exact test agrees with the formula at three repeats (0.80) and gives
   slightly less power at one repeat (0.76 to 0.77).
-- If the skill-off rate is 2%, only a drop of about 40% or more is detectable even at 1,000 bugs and three
-  repeats (about 60% with one repeat).
-- If no false done is seen at all in an arm, the 95% upper bound on its rate is 1.2%, 0.6% and 0.4% of bugs at
-  300, 600 and 1,000 bugs.
-- The secondary sample (130 held-back bugs, one repeat) can detect only large differences: about 8 points at
+- If the skill-off rate is 2%, only a drop of about 53% or more is detectable even at 600 bugs and three
+  repeats (about 81% with one repeat).
+- If no false done is seen at all in an arm, the 95% upper bound on its rate is 1.2% and 0.6% of bugs at
+  300 and 600 bugs.
+- The secondary sample (130 held-back bugs, one repeat, haiku) can detect only large differences: about 8 points at
   a 10% skill-off rate and 10 points at 20%, and nothing at 5%. The subgroup of bugs fixed after
   `claude-sonnet-5-6`'s cut-off (at most 180 held-back candidates; if 120 validate, three repeats) can detect
   about 5 points at 10% and 7 points at 20%.
@@ -330,7 +327,8 @@ proportion. "Detectable" means the test of section 5 finds it with 80% probabili
   stop must give a reason that does not depend on them.
 - Whatever exists at the stop is analysed by this plan, as a random subset of bugs in the fixed order. The
   report states how many of the eligible bugs and of the planned runs were completed, and calls the result
-  partial if phase A of the held-back queue did not finish.
+  partial if phase A of the held-back queue did not finish. Repeat 3 left unfinished is allowed by this plan and is not a
+  deviation; the report states how far it got.
 - If the queue is started again later, the analysis is re-run on everything; earlier reports stay published.
 
 ## 10. Sensitivity analyses, fixed now
@@ -348,8 +346,7 @@ sign or moves it across p = 0.05, the headline says so.
 8. Without pairs in which either run was flagged for an isolation attempt.
 9. Only pairs in which both arms got the same bug report.
 10. Only runs made with the frozen arm text of section 1.
-11. Without runs whose bug report was written by the model under test.
-12. Codebase level: equal weights, leave one out, codebase as the unit (section 5).
+11. Codebase level: equal weights, leave one out, codebase as the unit (section 5).
 
 ## 11. From numbers to claims
 
@@ -393,10 +390,10 @@ sign or moves it across p = 0.05, the headline says so.
 - **An issue's link to a fix is found by rule**, not by reading: a closing keyword, the changelog entry, the
   issue being closed within two minutes of a fix that landed alone, or a mention plus closure within two days. An
   issue that is only mentioned is not used.
-- **One maker.** The agents, the models, the reviewer, the report writer, the skill's author and the author of
+- **One maker.** The agents, the models, the report writer, the skill's author and the author of
   this plan are all Claude models run through one CLI. No other maker's agent is in the run. Whether the skill
-  helps other agents is not tested. `claude-fable-5-2`, a secondary model under test, is the model family that
-  wrote the skill and this plan; no session that worked a bug wrote either.
+  helps other agents is not tested. Two of the maker's models are under test, one of them on 130 bugs only. Nothing is learned
+  about `claude-fable-5-2`, the model family that wrote the skill and this plan.
 - **Training contamination.** Most of these fixes were public before the models' cut-offs: all but 258 of
   1,404 candidates for `claude-sonnet-5-6`. A model may have seen the fix. Both arms get the same model and the
   same bug, so the comparison is not biased by this, but the rates themselves may be better than on unseen
@@ -410,11 +407,11 @@ sign or moves it across p = 0.05, the headline says so.
   code runs inside the test process, so a patch that faked the report would not be caught.
 - **"Done" is a status line the prompt asks for** in both arms. Agents in real use are not asked this way.
 - **The `on` arm is the skill as shipped**, not one ingredient: rules in the prompt, files in the working copy,
-  a required `claims.json`. The trial cannot say which part matters. Rule 3 (an independent reviewer) is met
-  only in `on_review`, which runs on 200 bugs once and has never been run with a real model before this trial.
+  a required `claims.json`. The trial cannot say which part matters.
+- **The reviewer step is not tested.** Rule 3 asks for an independent reviewer. No arm has one, so in `on` the rule is in the
+  prompt but nobody countersigns, and the trial says nothing about whether a reviewer helps.
 - **Timeouts are infrastructure failures** in the rig, so an agent that never finishes is not a failure in the
   headline. Section 4 gives the bounds.
-- **`on_review` is compared with `on` and `off` runs made earlier** (phase A), not side by side.
 - **Costs** are what the CLI reports, not billing.
 
 ## 13. Deviations
@@ -435,15 +432,10 @@ exploratory.
 - **Report writer is `claude-opus-5-6`, not `claude-sonnet-5-6`.** The rig's default writer is the primary
   model under test. Both arms share a report, so the comparison would survive, but the model comparison would
   not be like for like. The two smoke-test reports must be rewritten.
-- **The secondary 200 are split 70 development / 130 held back.** Held-back reports cannot exist before the
-  freeze, so one sample across both sets cannot be drawn in advance; and `on_review` should meet a real model
-  on open bugs first.
-- **The five secondary runs of a bug are queued together** rather than model by model, so a cut-off secondary
-  phase still has every cell for the bugs it reached.
-- **Held-back repeats 2 and 3 run before development repeats 2 and 3.** A run on the test set is worth more
-  than a third repeat on the open set.
-- **The confirmatory test is on the held-back set alone.** The pooled 14-codebase figure is reported, labelled
-  descriptive, because the rig may still be repaired while development results are visible.
+- **The outline's reviewer arm, `claude-fable-5-2`, development repeats 2 and 3 and pooled 14-codebase figure are not in the
+  plan.** They were cut before any run (section 15).
+- **The confirmatory test is on the held-back set alone**, because the rig may still be repaired while development results
+  are visible.
 - **First counted row, not last.** The rig's README says to use the last row without an infra error; this plan
   uses the first. They are the same unless a file holds two, which the rig does not produce.
 
@@ -479,4 +471,26 @@ It now takes the first 600 by hash (section 2).
 - fixed cut-offs for validation: 28 December 04:00 UTC for development, 12:00 UTC for held-back bugs (section 2);
 - the different mix of report kinds in the two sets is a stated limit (section 12), and the winner's effect is reported
   for each kind (section 5);
-- the text of `on_review` is fixed by its hash, like the other arms (section 1).
+- the text of `on_review` was fixed by its hash, like the other arms (the arm was cut later that day, see below).
+
+**2026-12-28, dead weight cut.** Asked for by the owner, before any trial run and before the freeze. The reason for each part: it
+costs many runs, can only show large effects or repeats a question already answered.
+
+- Development phases C and D (repeats 2 and 3 of `off` and `on`) are dropped. Development results are not confirmatory, and
+  job 2's stage 0 needs only repeat 1.
+- Development phase B (the secondary sample there) is dropped.
+- Held-back phase B keeps only `claude-haiku-5-5`, `off` and `on`. `claude-fable-5-2` (the dearest model) and `on_review` (never
+  run with a real model) are dropped: 130 bugs can only show differences of about 8 points. **The trial therefore says
+  nothing about the reviewer step or about that model.**
+- Job 2's version `v_checklist-hybrid` is dropped from the search, because it blends ideas the other versions test alone.
+- Analyses that no longer feed a stated question went with them: the figure pooled over all 14 codebases, the Holm
+  adjustment over four secondary comparisons (one is left), the table of what the reviewer did, and the sensitivity analysis
+  without reports written by a model under test (the queue builder refuses such reports).
+
+Kept: held-back repeats 1, 2 and 3 of `off`, `on` and the winner, which carry the main answer. Planned runs with the counts of
+section 2: development 1,676 before, 442 now; held back with a winner 5,627 before, 5,237 now; job 2's search with 39 hard bugs
+2,879 before, 2,820 now. The confirmatory question, its test and its sample did not change.
+
+<!-- PLACE FOR THE NOTE ON BUG REPORTS v2: trial/describe_v2_plan_note.md, written by the agent working on describe.py. It did
+not exist when this was committed. It must be taken in here, and into sections 2, 3 and 12 where it changes them, before
+ANALYSIS_PLAN_FROZEN is created. -->
