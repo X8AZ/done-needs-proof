@@ -1,5 +1,14 @@
 # pynwb #2220: the documented order of 3-D `waveforms` in `Units.add_unit` is wrong
 
+> **REJECTED on review, 28 December 2026: do not send this.** An open pull request,
+> [#2240](https://github.com/NeurodataWithoutBorders/pynwb/pull/2240), already names this issue and covers part of it,
+> according to `../candidates.jsonl`. The project asks contributors to check that no other pull request is open for the
+> same change. We have not read #2240, so we cannot say which part it leaves out.
+>
+> The patch itself is right. A second agent re-ran the tests below from a fresh clone and got the same outcome for every
+> test, then tried 10 inputs, 9 of them not in this note (`review_inputs.py`). Stored data was the same with and without
+> the patch; only the description text changed. Details are in `result.json` under `review`.
+
 **Check it in two minutes** (needs `uv` and `git`; downloads the pynwb 4.3.0 wheel, compiles nothing):
 
     uv run --no-project --python 3.13 --with pynwb==4.3.0 python check_patch.py
@@ -40,7 +49,8 @@ the second dimension is electrodes and the third is samples, as the NWB schema d
 - **Data written by following the old text stays swapped.** Nothing here finds or repairs it.
 - **The same swapped labels remain in three other fixtures**, left alone to keep the patch small: `test_add_waveforms`
   in `tests/unit/test_misc.py`, and the custom-unit and time-before-peak fixtures in
-  `tests/integration/hdf5/test_misc.py`.
+  `tests/integration/hdf5/test_misc.py`. Found on review: those last two, and the unlabelled `TestUnitsWaveformsOnlyIO`
+  fixture, also have 2 spikes of waveforms for 3 spike times, the mismatch this patch corrects in `TestUnitsIO`.
 - **2-D input looks like a separate problem.** `add_unit` accepts it, but a (5, 7) array is stored as 35 single numbers
   in one dimension, while the schema asks for (waveforms, samples). The patch does not touch this.
 - The report also suggests, as optional, a warning when the electrode count does not match the waveforms. Not done.
@@ -51,12 +61,12 @@ the second dimension is electrodes and the third is samples, as the NWB schema d
   gallery was not run, and `tests/read_dandi` needs the network.
 - One Python version on one platform.
 - The fix was written from two machine summaries of the issue, not the reporter's own words.
-- We did not look for an existing pull request. **Check that before sending.**
+- The author of the patch did not look for an existing pull request. There is one: see the top.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6) wrote the patch, the test and this note. No person or second agent has reviewed it, and nothing
-has been sent to the project.
+An AI (Claude Opus 5.6) wrote the patch, the test and this note. A second agent reviewed it and
+rejected it, no person has reviewed it, and nothing has been sent to the project.
 
 A search of the README, `docs/CONTRIBUTING.rst`, `docs/source/` and `.github/` found nothing about AI-written patches.
 The project asks for a pull request to `dev` with "Fix #2220", a clear description, no other open pull request for the

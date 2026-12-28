@@ -77,8 +77,256 @@
     "2-D waveforms input, see NOTE.md",
     "the same wrong labels in three other test fixtures, see NOTE.md",
     "CHANGELOG.md line, which needs a pull request number",
-    "no check for an existing pull request",
-    "no review by a second agent or a person"
+    "the author did not check for an existing pull request; there is one, see review",
+    "no review by a person"
   ],
-  "sent_upstream": false
+  "sent_upstream": false,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "rejected",
+    "why": "The new wording is correct and in the right place, but ../candidates.jsonl records an open pull request, https://github.com/NeurodataWithoutBorders/pynwb/pull/2240, that names this issue and covers part of it. The project's pull request checklist asks that no other one is open for the same change.",
+    "existing_pull_request": {
+      "link": "https://github.com/NeurodataWithoutBorders/pynwb/pull/2240",
+      "source": "the skip_reason of this issue's row in ../candidates.jsonl, written by another agent. The reviewer did not open the pull request, so which part of the issue it leaves out is not known here.",
+      "how_it_was_missed": "The skip_reason was committed at 00:24:31 UTC, 24 minutes before this fix was committed at 00:48:35. The author did not check for one and NOTE.md said so."
+    },
+    "right_fix_right_place": "Yes. Units.waveforms_desc is the only place in src/pynwb that states the order, and it feeds help(Units.add_unit), help(NWBFile.add_unit) and the description stored in files. The new order agrees with the schema's text for `waveforms` and with what add_unit stores. The gap is the three fixtures left with swapped labels, which a maintainer would probably ask to have in the same change.",
+    "other_users_of_the_old_text": "None found in src, docs or tests of pynwb. None found by searching the Python files of the current wheels of nwbinspector 0.7.2, neuroconv 0.11.0, spikeinterface 0.106.2, hdmf-zarr 0.14.1, nwbwidgets 0.11.3 and dandi 0.86.0.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "check_patch.py": "exit 0 on the 4.3.0 wheel, whose misc.py is byte for byte the one at the commit",
+      "tests_before": "882 passed, 0 failed, 22 skipped (see before_run_note)",
+      "tests_after": "883 passed, 0 failed, 22 skipped",
+      "before_run_note": "The full run without the patch gave 881 passed, 1 failed, 22 skipped. The failure was TestValidateCLI::test_validation_entry_point: the reviewer had not put the environment's bin folder on PATH, so the pynwb-validate command was not found. tests/validation/test_validate.py was run again without the patch and with PATH set (25 passed, 3 skipped) and its outcomes replace those of the first run. The full suite was not run a second time without the patch.",
+      "against_record": "every test id has the same outcome as in outcomes.json, before and after",
+      "new_test_without_the_fix": "1 failed, 27 passed in tests/integration/hdf5/test_misc.py; the failing assertion is the one on the description, as NOTE.md says",
+      "style": "ruff check . and codespell on the two changed files report nothing"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "count": 10,
+      "not_in_the_report": 9,
+      "already_covered_by_the_report": [
+        "two_dimensional"
+      ],
+      "notes": [
+        "Same stored data with and without the patch for every input. The four values that differ are all the wording of the description.",
+        "The 2-D problem NOTE.md describes is real: a (5, 7) array is stored as 35 single numbers.",
+        "Units with different numbers of samples: see the result below; same with and without the patch.",
+        "A file whose waveforms column carries the old wording keeps it when units are appended, without a warning."
+      ],
+      "results": {
+        "nested_lists": {
+          "same_both_ways": {
+            "index_index": [
+              2
+            ],
+            "index": [
+              4,
+              8
+            ],
+            "shape": [
+              8,
+              7
+            ],
+            "one electrode per row": true
+          }
+        },
+        "units_with_different_electrode_counts": {
+          "same_both_ways": {
+            "index_index": [
+              2,
+              5
+            ],
+            "index": [
+              4,
+              8,
+              9,
+              10,
+              11
+            ],
+            "shape": [
+              11,
+              7
+            ],
+            "one electrode per row": true
+          }
+        },
+        "as_many_electrodes_as_samples": {
+          "same_both_ways": {
+            "index_index": [
+              2
+            ],
+            "index": [
+              4,
+              8
+            ],
+            "shape": [
+              8,
+              4
+            ],
+            "one electrode per row": true
+          }
+        },
+        "unit_without_spikes": {
+          "same_both_ways": {
+            "index_index": [
+              1,
+              1
+            ],
+            "index": [
+              4
+            ],
+            "shape": [
+              4,
+              7
+            ],
+            "one electrode per row": true
+          }
+        },
+        "units_with_different_sample_counts": {
+          "same_both_ways": "ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (8,) + inhomogeneous part."
+        },
+        "two_dimensional": {
+          "same_both_ways": {
+            "index_index": [
+              5
+            ],
+            "index": [
+              7,
+              14,
+              21,
+              28,
+              35
+            ],
+            "shape": [
+              35
+            ]
+          }
+        },
+        "whole_file_with_electrodes_column": {
+          "unpatched": {
+            "index_index": [
+              2
+            ],
+            "index": [
+              3,
+              6
+            ],
+            "shape": [
+              6,
+              7
+            ],
+            "one electrode per row": true,
+            "electrodes of the unit": 3,
+            "rows of the first spike": 3,
+            "validation errors": [],
+            "dataframe cell": [
+              2,
+              3
+            ],
+            "description in the file": "old wording"
+          },
+          "this_patch": {
+            "index_index": [
+              2
+            ],
+            "index": [
+              3,
+              6
+            ],
+            "shape": [
+              6,
+              7
+            ],
+            "one electrode per row": true,
+            "electrodes of the unit": 3,
+            "rows of the first spike": 3,
+            "validation errors": [],
+            "dataframe cell": [
+              2,
+              3
+            ],
+            "description in the file": "new wording"
+          }
+        },
+        "append_to_a_file_with_the_old_text": {
+          "unpatched": {
+            "index_index": [
+              1,
+              3
+            ],
+            "index": [
+              4,
+              8,
+              12
+            ],
+            "shape": [
+              12,
+              7
+            ],
+            "one electrode per row": true,
+            "description": "old wording",
+            "validation errors": [],
+            "class text": "old wording"
+          },
+          "this_patch": {
+            "index_index": [
+              1,
+              3
+            ],
+            "index": [
+              4,
+              8,
+              12
+            ],
+            "shape": [
+              12,
+              7
+            ],
+            "one electrode per row": true,
+            "description": "old wording",
+            "validation errors": [],
+            "class text": "new wording"
+          }
+        },
+        "column_declared_by_hand_with_the_old_text": {
+          "same_both_ways": {
+            "index_index": [
+              1
+            ],
+            "index": [
+              4
+            ],
+            "shape": [
+              4,
+              7
+            ],
+            "one electrode per row": true,
+            "description": "old wording",
+            "warnings": []
+          }
+        },
+        "help_text": {
+          "unpatched": {
+            "Units.add_unit": "old wording",
+            "NWBFile.add_unit": "old wording",
+            "double spaces or missing spaces": false
+          },
+          "this_patch": {
+            "Units.add_unit": "new wording",
+            "NWBFile.add_unit": "new wording",
+            "double spaces or missing spaces": false
+          }
+        }
+      }
+    },
+    "corrected_on_review": [
+      "NOTE.md: rejection at the top, the existing pull request, the 2-for-3 spike counts in three other fixtures",
+      "result.json: not_done"
+    ],
+    "private_details": "none found in the folder"
+  }
 }
