@@ -128,5 +128,56 @@
   "limits": [
     "ase, sse and arre are unchanged; with time_reduction=np.nanmean they still average only the exact steps.",
     "One platform, one set of library versions."
-  ]
+  ],
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "why": "The patch is right and in the right place, and was not changed. NOTE.md claimed an existing test for ase and sse that exists only for arre, and left out facts a maintainer needs.",
+    "corrected": [
+      "patch.diff: unchanged.",
+      "NOTE.md said an existing test asks for the per-step results of ase, sse and arre. Only arre has one (test_arre_constant_actual_elementwise); the ase and sse tests use forecasts that are wrong or exact at every step.",
+      "NOTE.md now says that the fix is the one the report asks for and a volunteer proposed, that an average over windows can still be perfect, that mape is not changed, how the patch meets open pull request #3455, and what AGENTS.md says about claimed issues.",
+      "review_inputs.py and claim DARTS-3453-4 added."
+    ],
+    "setup": "fresh shallow clone at the recorded commit, fresh Python 3.13 environment with the recorded package versions",
+    "reproduce": {
+      "without_patch": "exit 1, 5 FAIL lines of 18",
+      "with_patch": "exit 0, 18 ok lines of 18"
+    },
+    "regression_test": {
+      "without_source_change": "3 of 3 cases fail",
+      "with_patch": "3 of 3 pass"
+    },
+    "suite": {
+      "scope": "the same files and command as under suite",
+      "before": {
+        "passed": 3194,
+        "failed": 0,
+        "skipped": 27
+      },
+      "after": {
+        "passed": 3197,
+        "failed": 0,
+        "skipped": 27
+      },
+      "test_ids_whose_outcome_changed": [],
+      "new_test_ids": 3,
+      "compared_with_outcomes_json": "the same outcome for every test id, before and after"
+    },
+    "other_inputs": "re-run both ways: 1187 of 9117 wrong before, 0 after",
+    "style": "ruff 0.7.2 check and format --check report nothing on darts/metrics and darts/tests/metrics",
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "count": 30,
+      "wrong_before": 19,
+      "wrong_after": 0
+    },
+    "other_callers": "No other source file under darts/ calls mase, msse or marre by name. Users reach them through backtest() and gridsearch(). gridsearch() with MARRE could pick a partly exact model over an exact one on a tie; it no longer does. Where every parameter set is only partly exact, a search that used to return a result now raises the existing 'NaN metric score' ValueError, as it already did with RMSSE. backtest() with its default reduction can still give 1 when a wrong window is dropped, also as with RMSSE.",
+    "right_place": "Yes. The per-step fallback is right for the per-step metrics (arre has a test for it), so the fault is in averaging its output. rmsse and wmape already average first.",
+    "older_fault_not_fixed": "The zero test in _safe_divide uses np.isclose with an absolute tolerance, so MSSE gives 1 instead of 6.96 for one series of size about 1e-5; the same before and after the patch.",
+    "upstream": "Read through a page-reading model on 28 December 2026: issue open, labels bug and triage, no maintainer comment, no linked pull request. git ls-remote: master is still the recorded commit. Of the 10 pull request heads numbered above 3453, only #3455 (open, about all-NaN components) changes metrics.py, and it does not touch mase, msse or marre.",
+    "note_checked": "No private detail found in the folder. The stopped wider run cannot be confirmed from the files.",
+    "not_done": "The whole suite; anything with torch, polars or plotly; other platforms or versions; pre-commit."
+  }
 }

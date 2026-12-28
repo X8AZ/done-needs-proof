@@ -72,6 +72,26 @@
         "replace": "test_arre_constant_actual_elementwise\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "DARTS-3453-4",
+      "claim": "On 30 further checks written by a second agent (lists, stored quantiles, partial overlap, dates, float32, infinite and missing values, backtest and gridsearch), 19 are wrong at commit 3654e67cd688 and none with patch.diff applied",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'darts @ https://github.com/unit8co/darts/archive/3654e67cd6886e1593f4e2058312bc544d4deded.zip' --with numpy==2.5.5 --with pandas==3.1.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "19 of 30 wrong",
+        "FAIL 9 gridsearch, marre, chosen K and score: [2.0, 0.0], expected [1, 0]",
+        "after the patch: exit 0",
+        "\n  0 of 30 wrong",
+        "ok   9 gridsearch, marre, chosen K and score: [1.0, 0.0], expected [1, 0]"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    errors = _get_wrapped_metric(mse)(",
+        "replace": "+    errors = _get_wrapped_metric(mae)("
+      },
+      "author": "Claude Opus 5.6 (second agent)"
     }
   ]
 }
