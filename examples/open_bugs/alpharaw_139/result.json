@@ -166,6 +166,8 @@
     "remove_duplicate_hills returns hill_ptrs_new[:c] for c hills, which needs c + 1 bounds, so the last (shortest) hill is always dropped: 3 separate hills in, 2 out.",
     "check_large_hills never reads its large_peak argument."
   ],
+  "claims": "done_check.py: 3 of 3 PASS, controls included. The report is claims_report.json.",
+  "rerun": "A later agent run, which did not write the fix, repeated the unit tests in the same environment on a fresh copy with patch.diff applied: 17 passed before, 19 after, and both new cases fail without the fix. The notebooks were not repeated; their recorded outcomes were compared with the raw test output and match. This was a re-run, not a review that tried to break the fix.",
   "limits": [
     "No real mass spectrometry file was used; the report's real-data numbers were not re-run.",
     "One platform and one Python version.",
