@@ -1,0 +1,20 @@
+icon/R02B04/icon_grid_0010_R02B04_G.nc: 20480 faces, 0 edges, 0 off the pole, c2e8941dc8d0, not run
+scrip/ne30pg2/grid.nc: 21600 faces, 0 edges, 0 off the pole, ef659d27715f, not run
+mpas/QU/480/grid.nc: 1791 faces, 0 edges, 0 off the pole, f50ea06460c1, 4e06bce82e90
+mpas/QU/mesh.QU.1920km.151026.nc: 162 faces, 0 edges, 0 off the pole, 32fd81b4db76, c7258f757a82
+mpas/QU/oQU480.231010.nc: 1791 faces, 0 edges, 0 off the pole, f50ea06460c1, 4e06bce82e90
+esmf/ne30/ne30pg3.grid.nc: 48600 faces, 4 edges, 0 off the pole, 5884389c9359, not run
+ugrid/fesom/fesom.mesh.diag.nc: 5839 faces, 0 edges, 0 off the pole, 0ef92ee00132, 8d0a1f8798eb
+ugrid/outRLL1deg/outRLL1deg.ug: 64800 faces, 4 edges, 0 off the pole, c23461d1559a, not run
+ugrid/geoflow-small/grid.nc: 3840 faces, 2 edges, 0 off the pole, 6fadf0d52e5d, 01df1704cc03
+fesom/soufflet-netcdf/grid.nc: 5700 faces, 0 edges, 0 off the pole, 39bff3ffa4d5, db47a445db1a
+geos-cs/c12/test-c12.native.nc4: 864 faces, 4 edges, 0 off the pole, 39332a325bf1, be5726a0d5ae
+ugrid/outCSne30/outCSne30.ug: 5400 faces, 4 edges, 0 off the pole, 46d1ff8daa4f, 241252ef9e1c
+ugrid/ne120_TCsubset/ne120_TCsubset.ug: 1417 faces, 0 edges, 0 off the pole, 1d9fab52cdf5, 2fd571f0cccf
+mpas/dyamond-30km/gradient_grid_subset.nc: 195 faces, 0 edges, 0 off the pole, 7d7ad583087a, 4c11a5b04493
+scrip/outCSne8/outCSne8.nc: 384 faces, 0 edges, 0 off the pole, 44260a1eef6f, 82cf82e15839
+exodus/outCSne8/outCSne8.g: 384 faces, 4 edges, 0 off the pole, 9d5c58d967f0, c39dee31f356
+ugrid/ov_RLL10deg_CSne4/ov_RLL10deg_CSne4.ug: 856 faces, 4 edges, 0 off the pole, 96b2ead6126c, 68a169041ce1
+ugrid/quad-hexagon/grid.nc: 4 faces, 0 edges, 0 off the pole, 8781753ddf3b, b5b81858b125
+exodus/mixed/mixed.exo: 254 faces, 0 edges, 0 off the pole, 83092d12e431, 1376ea19d9c1
+19 grids, 184361 faces

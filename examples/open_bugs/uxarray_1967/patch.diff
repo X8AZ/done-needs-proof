@@ -1,0 +1,107 @@
+diff --git a/test/grid/geometry/test_geometry.py b/test/grid/geometry/test_geometry.py
+index 9d6a6eb..3678f67 100644
+--- a/test/grid/geometry/test_geometry.py
++++ b/test/grid/geometry/test_geometry.py
+@@ -1,6 +1,7 @@
+ import cartopy.crs as ccrs
+ import numpy as np
+ import pytest
++import shapely
+ from spatialpandas.geometry import MultiPolygonArray
+ import xarray as xr
+ 
+@@ -198,6 +199,29 @@ def test_periodic_elements_geodataframe(gridpath):
+         gdf = uxgrid.to_geodataframe(periodic_elements=periodic_elements)
+ 
+ 
++@pytest.mark.parametrize("lonlat, expected_boxes", [
++    # the example from the issue
++    ([[-135, 87.88], [45, 87.88], [-45, 87.88]], [(-135, 87.88, 45, 90)]),
++    # the same shape at the South pole
++    ([[-135, -87.88], [-45, -87.88], [45, -87.88]], [(-135, -90, 45, -87.88)]),
++    # also crosses the antimeridian, at a node
++    ([[90, 87], [180, 87], [-90, 87]], [(90, 87, 180, 90), (-180, 87, -90, 90)]),
++])
++def test_geodataframe_split_edge_through_pole(lonlat, expected_boxes):
++    """Faces with an edge through a pole reach the pole when split.
++    regression test for issue #1967.
++    """
++    uxgrid = ux.open_grid([lonlat], latlon=True)
++    expected = shapely.union_all([shapely.box(*box) for box in expected_boxes])
++
++    gdf = uxgrid.to_geodataframe(periodic_elements="split", engine="geopandas")
++    result = gdf.geometry[0]
++
++    assert result.is_valid
++    # (tolerance: polygon shells are float32)
++    assert result.symmetric_difference(expected).area < 1e-3
++
++
+ def test_geodataframe_crashes_when_nnode_equals_nface():
+     """Ensure UxDataArray.to_geodataframe() crashes for non-face-centered data, even if n_node==n_face.
+     regression test for issue #1616.
+diff --git a/uxarray/grid/geometry.py b/uxarray/grid/geometry.py
+index 0d0ae85..4090b0f 100644
+--- a/uxarray/grid/geometry.py
++++ b/uxarray/grid/geometry.py
+@@ -402,12 +402,39 @@ def _build_geodataframe_with_antimeridian(
+     return gdf
+ 
+ 
++def _add_pole_to_shell(shell):
++    """Adds the missing pole points to a polygon shell (in degrees) with an edge
++    through a pole; returns any other shell unchanged.
++
++    A great circle edge between longitudes exactly 180 degrees apart passes through
++    a pole, but the straight line between its nodes in the lon-lat plane does not.
++    """
++    lon, lat = shell.T
++    dlon = np.diff(lon)
++    pole_edges = np.flatnonzero(np.abs(dlon) == 180)
++    if len(pole_edges) != 1:
++        return shell
++    i = pole_edges[0]
++    if np.any(np.abs(lat[i : i + 2]) == 90):
++        return shell  # a node is on the pole, so the edge follows a meridian
++
++    # At the pole, the shell turns back by the longitudes that the other edges cover
++    # (+180 or -180). The middle point tells which way.
++    other_dlon = np.delete(dlon, i)
++    covered = np.sum(other_dlon - 360 * np.round(other_dlon / 360))
++    pole_lon = [lon[i], lon[i] - covered / 2, lon[i + 1]]
++    pole_lat = np.copysign(90, lat[i] + lat[i + 1])
++    pole_points = [(x, pole_lat) for x in pole_lon]
++    return np.insert(shell, i + 1, pole_points, axis=0)
++
++
+ def _build_corrected_shapely_polygons(
+     polygon_shells,
+     projected_polygon_shells,
+     antimeridian_face_indices,
+ ):
+     import antimeridian
++    from shapely import Polygon
+     from shapely import polygons as Polygons
+ 
+     if projected_polygon_shells is not None:
+@@ -420,7 +447,10 @@ def _build_corrected_shapely_polygons(
+     polygons = Polygons(shells)
+ 
+     # construct antimeridian polygons
+-    antimeridian_polygons = Polygons(polygon_shells[antimeridian_face_indices])
++    antimeridian_polygons = [
++        Polygon(_add_pole_to_shell(shell))
++        for shell in polygon_shells[antimeridian_face_indices]
++    ]
+ 
+     # correct each antimeridian polygon
+     corrected_polygons = [antimeridian.fix_polygon(P) for P in antimeridian_polygons]
+@@ -534,7 +564,7 @@ def _build_corrected_polygon_shells(polygon_shells):
+     from shapely import Polygon
+ 
+     # list of shapely Polygons representing each Face in our grid
+-    polygons = [Polygon(shell) for shell in polygon_shells]
++    polygons = [Polygon(_add_pole_to_shell(shell)) for shell in polygon_shells]
+ 
+     # List of Polygons (non-split) and MultiPolygons (split across antimeridian)
+     corrected_polygons = [
