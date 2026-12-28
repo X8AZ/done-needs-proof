@@ -1,0 +1,68 @@
+{
+  "claims": [
+    {
+      "id": "COFFEA-1712-1",
+      "claim": "ROOT files: 13 entries at step size 2 (the issue's case) give five valid steps, and no (entries, step size) pair in the 860 tried gives an empty or inverted step",
+      "cmd": "python reproduce.py",
+      "expect_all": [
+        "ok    get_steps, 13 entries, step 2: got [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]], wanted [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]]",
+        "ok    preprocess, root file: got [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]], wanted [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]]",
+        "ok    bad step lists in 860 size pairs, root: got 0, wanted 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/dataset_tools/preprocess.py",
+        "find": "with align_clusters=True are \"\n                        f\"{step_size_safety_factor * 100:.0f}% larger than target \"\n                        f\"step size: {target_step_size}!\"\n                    )\n\n            else:\n                n_steps_target = max(round(num_entries / target_step_size), 1)\n                actual_step_size = math.ceil(num_entries / n_steps_target)\n                out = numpy.array(\n                    [\n                        [\n                            i * actual_step_size,\n                            min((i + 1) * actual_step_size, num_entries),\n                        ]\n                        for i in range(math.ceil(num_entries / actual_step_size))",
+        "replace": "with align_clusters=True are \"\n                        f\"{step_size_safety_factor * 100:.0f}% larger than target \"\n                        f\"step size: {target_step_size}!\"\n                    )\n\n            else:\n                n_steps_target = max(round(num_entries / target_step_size), 1)\n                actual_step_size = math.ceil(num_entries / n_steps_target)\n                out = numpy.array(\n                    [\n                        [\n                            i * actual_step_size,\n                            min((i + 1) * actual_step_size, num_entries),\n                        ]\n                        for i in range(n_steps_target)"
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1712-2",
+      "claim": "Parquet files: the same",
+      "cmd": "python reproduce.py",
+      "expect_all": [
+        "ok    get_parquet_form_uuid_steps, 13 entries, step 2: got [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]], wanted [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]]",
+        "ok    preprocess, parquet file: got [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]], wanted [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]]",
+        "ok    bad step lists in 860 size pairs, parquet: got 0, wanted 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/dataset_tools/preprocess.py",
+        "find": "with use_row_groups=True are \"\n                        f\"{step_size_safety_factor * 100:.0f}% larger than target \"\n                        f\"step size: {target_step_size}!\"\n                    )\n            else:\n                n_steps_target = max(round(num_entries / target_step_size), 1)\n                actual_step_size = math.ceil(num_entries / n_steps_target)\n                out = numpy.array(\n                    [\n                        [\n                            i * actual_step_size,\n                            min((i + 1) * actual_step_size, num_entries),\n                        ]\n                        for i in range(math.ceil(num_entries / actual_step_size))",
+        "replace": "with use_row_groups=True are \"\n                        f\"{step_size_safety_factor * 100:.0f}% larger than target \"\n                        f\"step size: {target_step_size}!\"\n                    )\n            else:\n                n_steps_target = max(round(num_entries / target_step_size), 1)\n                actual_step_size = math.ceil(num_entries / n_steps_target)\n                out = numpy.array(\n                    [\n                        [\n                            i * actual_step_size,\n                            min((i + 1) * actual_step_size, num_entries),\n                        ]\n                        for i in range(n_steps_target)"
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1712-3",
+      "claim": "The new regression test passes, and fails if get_steps is put back as it was",
+      "cmd": "python -m pytest -q tests/test_dataset_tools_parquet.py -k steps_stop_at_num_entries",
+      "expect_tests": {
+        "passed": 2,
+        "deselected": 14
+      },
+      "control": {
+        "file": "src/coffea/dataset_tools/preprocess.py",
+        "find": "with align_clusters=True are \"\n                        f\"{step_size_safety_factor * 100:.0f}% larger than target \"\n                        f\"step size: {target_step_size}!\"\n                    )\n\n            else:\n                n_steps_target = max(round(num_entries / target_step_size), 1)\n                actual_step_size = math.ceil(num_entries / n_steps_target)\n                out = numpy.array(\n                    [\n                        [\n                            i * actual_step_size,\n                            min((i + 1) * actual_step_size, num_entries),\n                        ]\n                        for i in range(math.ceil(num_entries / actual_step_size))",
+        "replace": "with align_clusters=True are \"\n                        f\"{step_size_safety_factor * 100:.0f}% larger than target \"\n                        f\"step size: {target_step_size}!\"\n                    )\n\n            else:\n                n_steps_target = max(round(num_entries / target_step_size), 1)\n                actual_step_size = math.ceil(num_entries / n_steps_target)\n                out = numpy.array(\n                    [\n                        [\n                            i * actual_step_size,\n                            min((i + 1) * actual_step_size, num_entries),\n                        ]\n                        for i in range(n_steps_target)"
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1712-4",
+      "claim": "The new regression test also fails if get_parquet_form_uuid_steps is put back as it was",
+      "cmd": "python -m pytest -q tests/test_dataset_tools_parquet.py -k steps_stop_at_num_entries",
+      "expect_tests": {
+        "passed": 2,
+        "deselected": 14
+      },
+      "control": {
+        "file": "src/coffea/dataset_tools/preprocess.py",
+        "find": "with use_row_groups=True are \"\n                        f\"{step_size_safety_factor * 100:.0f}% larger than target \"\n                        f\"step size: {target_step_size}!\"\n                    )\n            else:\n                n_steps_target = max(round(num_entries / target_step_size), 1)\n                actual_step_size = math.ceil(num_entries / n_steps_target)\n                out = numpy.array(\n                    [\n                        [\n                            i * actual_step_size,\n                            min((i + 1) * actual_step_size, num_entries),\n                        ]\n                        for i in range(math.ceil(num_entries / actual_step_size))",
+        "replace": "with use_row_groups=True are \"\n                        f\"{step_size_safety_factor * 100:.0f}% larger than target \"\n                        f\"step size: {target_step_size}!\"\n                    )\n            else:\n                n_steps_target = max(round(num_entries / target_step_size), 1)\n                actual_step_size = math.ceil(num_entries / n_steps_target)\n                out = numpy.array(\n                    [\n                        [\n                            i * actual_step_size,\n                            min((i + 1) * actual_step_size, num_entries),\n                        ]\n                        for i in range(n_steps_target)"
+      },
+      "author": "claude-opus-5-6"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+diff --git a/src/coffea/dataset_tools/preprocess.py b/src/coffea/dataset_tools/preprocess.py
+index 50a44a0..737ebcd 100644
+--- a/src/coffea/dataset_tools/preprocess.py
++++ b/src/coffea/dataset_tools/preprocess.py
+@@ -184,7 +184,7 @@ def get_steps(
+                             i * actual_step_size,
+                             min((i + 1) * actual_step_size, num_entries),
+                         ]
+-                        for i in range(n_steps_target)
++                        for i in range(math.ceil(num_entries / actual_step_size))
+                     ],
+                     dtype="int64",
+                 )
+@@ -710,7 +710,7 @@ def get_parquet_form_uuid_steps(
+                             i * actual_step_size,
+                             min((i + 1) * actual_step_size, num_entries),
+                         ]
+-                        for i in range(n_steps_target)
++                        for i in range(math.ceil(num_entries / actual_step_size))
+                     ],
+                     dtype="int64",
+                 )
+diff --git a/tests/test_dataset_tools_parquet.py b/tests/test_dataset_tools_parquet.py
+index 8afc80d..0e897a5 100644
+--- a/tests/test_dataset_tools_parquet.py
++++ b/tests/test_dataset_tools_parquet.py
+@@ -5,7 +5,7 @@ import pytest
+ 
+ from coffea.dataset_tools import preprocess
+ from coffea.dataset_tools.filespec import DataGroupSpec
+-from coffea.dataset_tools.preprocess import get_parquet_form_uuid_steps
++from coffea.dataset_tools.preprocess import get_parquet_form_uuid_steps, get_steps
+ from coffea.util import decompress_form
+ 
+ pytest.importorskip("dask_awkward")
+@@ -66,6 +66,21 @@ def test_get_parquet_form_uuid_steps_branches(use_row_groups, expected_steps, wa
+     assert awkward.to_list(out[0]["steps"]) == expected_steps
+ 
+ 
++@pytest.mark.parametrize(
++    "steps_function, file, object_path",
++    [
++        (get_steps, "tests/samples/nano_dy.root", "Events"),
++        (get_parquet_form_uuid_steps, "tests/samples/nano_dy.parquet", None),
++    ],
++)
++def test_steps_stop_at_num_entries(steps_function, file, object_path):
++    # Regression (#1712): 40 entries at step_size=3 target 13 steps, but rounding the step
++    # up to 4 needs only 10; the other 3 used to be emitted as [40, 40], [44, 40], [48, 40].
++    out = steps_function(_normed(file, object_path), step_size=3)
++    assert out[0]["num_entries"] == 40
++    assert awkward.to_list(out[0]["steps"]) == [[i, i + 4] for i in range(0, 40, 4)]
++
++
+ @pytest.mark.parametrize("use_row_groups", [False, True])
+ def test_get_parquet_form_uuid_steps_empty_file(use_row_groups):
+     # Regression (Blocker 1): an empty parquet file with the default step_size=None used to

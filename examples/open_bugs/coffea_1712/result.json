@@ -1,0 +1,117 @@
+{
+ "issue": "scikit-hep/coffea#1712",
+ "title": "preprocess.get_steps and get_parquet_form_uuid_steps emit inverted [start, stop] steps (start > num_entries)",
+ "repo": "https://github.com/scikit-hep/coffea",
+ "commit": "e9946b810274a0b43f36458895103fe236fef41b",
+ "commit_date": "2026-12-24",
+ "licence": "BSD-3-Clause",
+ "ran_at": "2026-12-28 UTC",
+ "written_by": "AI (claude-opus-5-6)",
+ "steps": [
+  "clone at depth 1; no tags at that depth, so the version was set by hand to 2026.12.0 (not a real release number)",
+  "baseline of the near and callers selections run before any project code was read",
+  "tests/ moved out of the working copy; bug reproduced; cause found; fix written",
+  "tests/ put back; regression test written; near and callers run again",
+  "the client selection was run after, then before, with the source change reverted for the 'before' run; an earlier baseline attempt on it, before the fix, ran out of time",
+  "reproduce.py and claims.json run in a second, fresh clone with patch.diff applied; reproduce.py also run there with the patch reverted"
+ ],
+ "cause": "The number of steps is chosen first (round(num_entries / step_size)), then the step size is rounded up to a whole number. The larger steps can reach the end of the file sooner, but the loop still made the first number of steps, so the extra ones started at or after num_entries.",
+ "patch": {
+  "file": "patch.diff",
+  "source_lines": {
+   "added": 2,
+   "removed": 2
+  },
+  "test_lines": {
+   "added": 16,
+   "removed": 1
+  }
+ },
+ "reproduce": {
+  "command": "python reproduce.py",
+  "before": "exit 1, 6 WRONG lines of 6",
+  "after": "exit 0, 6 ok lines of 6"
+ },
+ "regression_test": {
+  "command": "python -m pytest tests/test_dataset_tools_parquet.py -k stop_at_num",
+  "before_fix": "2 failed",
+  "after_fix": "2 passed"
+ },
+ "suites": {
+  "near": {
+   "command": "python -m pytest -v -n0 --timeout 180 -m 'not dask_client' tests/test_dataset_tools*.py",
+   "before": {
+    "passed": 231
+   },
+   "after": {
+    "passed": 233
+   },
+   "test_ids_whose_outcome_changed": {},
+   "test_ids_new": {
+    "tests/test_dataset_tools_parquet.py::test_steps_stop_at_num_entries[get_steps-tests/samples/nano_dy.root-Events]": "passed",
+    "tests/test_dataset_tools_parquet.py::test_steps_stop_at_num_entries[get_parquet_form_uuid_steps-tests/samples/nano_dy.parquet-None]": "passed"
+   },
+   "failed_or_error_ids_before": []
+  },
+  "client": {
+   "command": "python -m pytest -v -n0 --timeout 300 -m dask_client tests/test_dataset_tools_parquet.py tests/test_dataset_tools.py -k 'parquet or test_preprocess'",
+   "before": {
+    "passed": 43
+   },
+   "after": {
+    "passed": 43
+   },
+   "test_ids_whose_outcome_changed": {},
+   "test_ids_new": {},
+   "failed_or_error_ids_before": []
+  },
+  "callers": {
+   "command": "python -m pytest -v -n0 --timeout 180 -m 'not dask_client and not network' tests/test_workitem.py tests/test_checkpointing.py tests/test_preloading.py tests/test_nanoevents_graphed_session.py tests/test_util.py",
+   "before": {
+    "passed": 27
+   },
+   "after": {
+    "passed": 27
+   },
+   "test_ids_whose_outcome_changed": {},
+   "test_ids_new": {},
+   "failed_or_error_ids_before": []
+  }
+ },
+ "totals": {
+  "passed_before": 301,
+  "failed_before": 0,
+  "passed_after": 303,
+  "failed_after": 0
+ },
+ "not_graded": [
+  "the whole suite: one try had reached 8% after 9 minutes and was stopped",
+  "tests/test_local_executors.py: at 38% when a 580-second limit ended the run; no comparison made",
+  "tests/test_nanoevents.py, which also mentions this code, and the 6 dask-client tests in test_dataset_tools.py that '-k' leaves out",
+  "tests marked network in the callers files"
+ ],
+ "claims_check": {
+  "checker": "done_check 0.2",
+  "counts": {
+   "PASS": 4,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  },
+  "tree": "fresh clone with patch.diff, reproduce.py and claims.json committed"
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "awkward": "2.16.0",
+  "uproot": "5.7.9",
+  "dask": "2025.3.1",
+  "distributed": "2025.3.1",
+  "dask-awkward": "2026.2.1",
+  "graphed": "0.0.12",
+  "pydantic": "2.14.4",
+  "numpy": "2.5.5",
+  "pyarrow": "27.0.0",
+  "pytest": "9.2.0"
+ },
+ "sent_upstream": false
+}
