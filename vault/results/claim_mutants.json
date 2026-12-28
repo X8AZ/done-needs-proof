@@ -88,14 +88,14 @@
   "file": "vault/done.py",
   "was": "        found.add(aside, record.n, ",
   "became": "        (lambda *x: None)(aside, record.n, ",
-  "noticed by": "test_4_the_readers_own_keys_say_who_signed"
+  "noticed by": "test_1_no_field_of_a_record_can_write_a_line_of_the_report"
  },
  {
   "n": 14,
   "file": "vault/done.py",
-  "was": "vault.sealer, only=True)",
-  "became": "vault.sealer)",
-  "noticed by": "test_1_nor_a_verdict_nor_an_older_repository_nor_a_name_of_a_file"
+  "was": "vault.sealer, only=True, at",
+  "became": "vault.sealer, at",
+  "noticed by": "test_1_no_field_of_a_record_can_write_a_line_of_the_report"
  },
  {
   "n": 15,
@@ -186,7 +186,7 @@
   "file": "vault/seals.py",
   "was": "if not ots:\n            return Standing(\"waiting\"",
   "became": "if not ots:\n            return Standing(\"sealed\"",
-  "noticed by": "test_4_the_readers_own_keys_say_who_signed"
+  "noticed by": "test_1_no_field_of_a_record_can_write_a_line_of_the_report"
  },
  {
   "n": 28,
@@ -228,7 +228,7 @@
   "file": "vault/__main__.py",
   "was": "        if not a.send:",
   "became": "        if False:",
-  "noticed by": "test_stamping_is_off_shown_first_and_sends_only_what_was_shown"
+  "noticed by": "test_17_what_was_shown_is_what_is_sent"
  },
  {
   "n": 34,
@@ -261,7 +261,7 @@
  {
   "n": 38,
   "file": "vault/done.py",
-  "was": "fits(NAME, b[\"checker\"]) and text_of(b[\"how\"], 300)",
+  "was": "fits(NAME, b[\"checker\"]) and text_of(b[\"how\"], MOST_HOW)",
   "became": "True",
   "noticed by": "test_1_nor_a_verdict_nor_an_older_repository_nor_a_name_of_a_file"
  },
@@ -331,14 +331,14 @@
  {
   "n": 48,
   "file": "vault/done.py",
-  "was": "    if other and not any(same_person(n, checker) for n in signer.names):",
+  "was": "    if other and not same_person(signer.file, checker):",
   "became": "    if False:",
   "noticed by": "test_4_the_readers_own_keys_say_who_signed"
  },
  {
   "n": 49,
   "file": "vault/done.py",
-  "was": "    if any(same_person(n, author) for n in signer.names):",
+  "was": "    if same_person(signer.file, author):",
   "became": "    if False:",
   "noticed by": "test_4_an_author_cannot_pass_a_claim_under_another_name"
  },
@@ -366,14 +366,14 @@
  {
   "n": 53,
   "file": "vault/done.py",
-  "was": "if x and x.kind == \"done\" and x.n not in seen and shaped(x) and mine and text(x.n) == mine:",
+  "was": "if x and x.kind == \"done\" and x.n not in seen and shaped(x) and (like := alike(text(x.n), mine)):",
   "became": "if False:",
   "noticed by": "test_8_a_failed_claim_is_not_washed_by_saying_it_again"
  },
  {
   "n": 54,
   "file": "vault/done.py",
-  "was": "while (n := at.body[\"replaces\"]) and len(seen) < 20:",
+  "was": "while n := at.body[\"replaces\"]:",
   "became": "while (n := 0):",
   "noticed by": "test_8_a_failed_claim_is_not_washed_by_saying_it_again"
  },
@@ -408,8 +408,8 @@
  {
   "n": 59,
   "file": "vault/done.py",
-  "was": " tidy(how, known)[:300]",
-  "became": " tidy(how)[:300]",
+  "was": " tidy(how, known)\n        if verdict",
+  "became": " tidy(how)\n        if verdict",
   "noticed by": "test_12_a_named_secret_goes_nowhere"
  },
  {
@@ -509,5 +509,208 @@
   "was": "in (\"Cc\", \"Cs\", \"Zl\", \"Zp\")",
   "became": "in (\"Cc\", \"Zl\", \"Zp\")",
   "noticed by": "test_13_an_odd_file_gets_an_answer_and_no_crash[\"\\\\ud800\"]"
+ },
+ {
+  "n": 74,
+  "file": "vault/memory.py",
+  "was": "            if not m or not NAME.fullmatch(m[1])",
+  "became": "            if not m:\n                continue\n            if not NAME.fullmatch(m[1])",
+  "noticed by": "test_1_no_line_in_the_list_of_checkers_counts_that_the_list_does_not_show[{name} namespaces=\"done-vault-memory\" {key} x]"
+ },
+ {
+  "n": 75,
+  "file": "vault/memory.py",
+  "was": " or m[3] in out.values() or any(same_person(m[1], x) for x in out)",
+  "became": "",
+  "noticed by": "test_1_no_line_in_the_list_of_checkers_counts_that_the_list_does_not_show[{name} namespaces=\"done-vault-memory\" {key}]"
+ },
+ {
+  "n": 76,
+  "file": "vault/memory.py",
+  "was": "signed_with(record, checkers[name])",
+  "became": "any(signed_with(record, x.split()[-1]) for x in self.trusted.read_text().splitlines() if x.split()[-1:] and x[:1] != '#')",
+  "noticed by": "test_1_a_signature_is_checked_with_the_one_key_that_was_looked_up"
+ },
+ {
+  "n": 77,
+  "file": "vault/base.py",
+  "was": "        with self.lock():\n",
+  "became": "        if True:\n",
+  "noticed by": "test_2_nothing_is_locked_after_the_record_that_says_it_was_all"
+ },
+ {
+  "n": 78,
+  "file": "vault/base.py",
+  "was": "        with self.lock(reading=True):\n",
+  "became": "        if True:\n",
+  "noticed by": "test_nobody_writes_while_somebody_looks"
+ },
+ {
+  "n": 79,
+  "file": "vault/sessions.py",
+  "was": "    @alone\n    def close(",
+  "became": "    def close(",
+  "noticed by": "test_2_nothing_is_locked_after_the_record_that_says_it_was_all"
+ },
+ {
+  "n": 80,
+  "file": "vault/sessions.py",
+  "was": "        if not self.is_open(session):                       #",
+  "became": "        if False:                       #",
+  "noticed by": "test_2_not_even_from_within"
+ },
+ {
+  "n": 81,
+  "file": "vault/chain.py",
+  "was": "proven = [int(p.name) for p in proofs.iterdir()",
+  "became": "proven = []; [int(p.name) for p in proofs.iterdir()",
+  "noticed by": "test_seals_that_are_left_show_that_records_are_gone"
+ },
+ {
+  "n": 82,
+  "file": "app/store.py",
+  "was": "if row[\"kind\"] == \"sealed\" and row[\"body\"] == {\"fingerprint\": fingerprint, \"history\": of}:",
+  "became": "if False:",
+  "noticed by": "test_8_one_record_is_sealed_once_whoever_asks"
+ },
+ {
+  "n": 83,
+  "file": "vault/seals.py",
+  "was": "return [raw for raw in self.load() if history_of(raw) == history.hex()]",
+  "became": "return [self.rows[n - 1] for (_, of), n in self.index.items() if of == history.hex()]",
+  "noticed by": "test_8_a_second_seal_by_an_older_version_is_no_change_for_the_reader[2]"
+ },
+ {
+  "n": 84,
+  "file": "vault/sessions.py",
+  "was": "MOST if most is None else max(most - total, 0)",
+  "became": "MOST",
+  "noticed by": "test_3_only_one_opened_piece_is_held_and_all_together_have_a_limit"
+ },
+ {
+  "n": 85,
+  "file": "vault/age.py",
+  "was": "    if not SECRET.fullmatch(secret):",
+  "became": "    if False:",
+  "noticed by": "test_4_age_never_gets_anything_but_one_key"
+ },
+ {
+  "n": 86,
+  "file": "vault/base.py",
+  "was": "        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):",
+  "became": "        if False:",
+  "noticed by": "test_18_odd_files_in_a_shared_folder_get_an_answer"
+ },
+ {
+  "n": 87,
+  "file": "vault/base.py",
+  "was": "if c in BLANK or c in",
+  "became": "if c in",
+  "noticed by": "test_5_no_text_can_choose_what_stands_at_the_start_of_a_line[80-\\u2800]"
+ },
+ {
+  "n": 88,
+  "file": "vault/base.py",
+  "was": "if always or MAY_BE_THEIRS.search(line)",
+  "became": "if False",
+  "noticed by": "test_5_no_text_can_choose_what_stands_at_the_start_of_a_line[80-\\u2800]"
+ },
+ {
+  "n": 89,
+  "file": "vault/memory.py",
+  "was": "    x, y = looks(a), looks(b)",
+  "became": "    return ''",
+  "noticed by": "test_6_words_that_look_the_same_are_told"
+ },
+ {
+  "n": 90,
+  "file": "vault/done.py",
+  "was": "        lines.sort(key=lambda x: x[0] != FAILED)",
+  "became": "        pass",
+  "noticed by": "test_6_a_failed_one_is_named_first_however_many_there_are"
+ },
+ {
+  "n": 91,
+  "file": "vault/memory.py",
+  "was": "        if (found := self.check()).changed:\n            raise Changed(\"NOT SHOWN",
+  "became": "        if False:\n            raise Changed(\"NOT SHOWN",
+  "noticed by": "test_7_show_looks_before_it_shows"
+ },
+ {
+  "n": 92,
+  "file": "vault/memory.py",
+  "was": "        if not key and (name := ",
+  "became": "        if False and (name := ",
+  "noticed by": "test_13_nobody_objects_in_the_name_of_a_checker"
+ },
+ {
+  "n": 93,
+  "file": "vault/memory.py",
+  "was": "        if now == UNREADABLE:",
+  "became": "        if False:",
+  "noticed by": "test_14_evidence_that_is_there_and_cannot_be_compared_is_not_good[too big]"
+ },
+ {
+  "n": 94,
+  "file": "vault/memory.py",
+  "was": "for t in trusted if t not in fresh or t not in unsaid)",
+  "became": "for t in trusted)",
+  "noticed by": "test_15_a_new_checker_is_named_first_and_none_is_left_out_silently"
+ },
+ {
+  "n": 95,
+  "file": "vault/memory.py",
+  "was": "for t in [*fresh, *(t for t in trusted if t not in fresh)]:",
+  "became": "for t in trusted:",
+  "noticed by": "test_15_a_new_checker_is_named_first_and_none_is_left_out_silently"
+ },
+ {
+  "n": 96,
+  "file": "vault/sessions.py",
+  "was": "source | {\"log\": \"\"})",
+  "became": "source | {\"log\": \"\", \"known\": \"\"})",
+  "noticed by": "test_9_secrets_named_once_stay_named"
+ },
+ {
+  "n": 97,
+  "file": "vault/sessions.py",
+  "was": "values += [value, line] if len(line := one_line(value, 10**6)) >= 4 else [value]",
+  "became": "values += [value]",
+  "noticed by": "test_9_secrets_named_once_stay_named"
+ },
+ {
+  "n": 98,
+  "file": "app/stamp.py",
+  "was": "        if not self.explorer:\n            return",
+  "became": "        if merkle_root in self.known or not self.explorer:\n            return",
+  "noticed by": "test_10_only_an_explorer_says_which_number_a_block_has"
+ },
+ {
+  "n": 99,
+  "file": "vault/done.py",
+  "was": "elif one_line(words[\"text\"], MOST_WORDS) != words[\"text\"]:",
+  "became": "elif False:",
+  "noticed by": "test_1_no_field_of_a_record_can_write_a_line_of_the_report"
+ },
+ {
+  "n": 100,
+  "file": "vault/done.py",
+  "was": "mark = hashlib.sha256(salt.encode())",
+  "became": "mark = hashlib.sha256()",
+  "noticed by": "test_16_the_evidence_of_a_verdict_cannot_be_guessed"
+ },
+ {
+  "n": 101,
+  "file": "vault/seals.py",
+  "was": "        try:\n            return self.waiting()\n",
+  "became": "        try:\n            raise ValueError\n",
+  "noticed by": "test_17_what_was_shown_is_what_is_sent"
+ },
+ {
+  "n": 102,
+  "file": "vault/__main__.py",
+  "was": "    if name not in vault.sessions():\n",
+  "became": "    if True:\n",
+  "noticed by": "test_19_an_id_means_the_session_in_the_vault"
  }
 ]

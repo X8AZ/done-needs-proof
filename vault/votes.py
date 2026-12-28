@@ -35,10 +35,10 @@ from app import history
 from app.review import vendors_named
 from app.verify import day
 from vault import age
-from vault.base import Busy, Changed, VaultError, canonical, now, one_line, read_some, sha, write
+from vault.base import Busy, Changed, VaultError, alone, canonical, now, one_line, read_some, sha, still, write
 from vault.chain import DATE, Chain, Findings, Record, read
-from vault.done import MARK, WHOLE, fits, named, number, once, only, signed_with, text_of, trusted_key
-from vault.memory import NAME, Memory, bare_words, person, public_key, quoted, same_person, ssh_keygen, tidy
+from vault.done import MARK, WHOLE, fits, named, number, once, only, text_of, trusted_key
+from vault.memory import NAME, Memory, bare_words, person, public_key, quoted, same_person, signed_with, ssh_keygen, tidy
 from vault.seals import SealError, Standing
 from vault.sessions import Vault, named_secrets
 
@@ -83,7 +83,7 @@ def good_key(key) -> bool:
 
 
 def judge_key(path: str | Path) -> str:
-    kind, key, _ = public_key(path)
+    kind, key = public_key(path)
     if kind != "ssh-ed25519" or not good_key(key):
         raise VaultError(f"{one_line(path, 300)} is not an ed25519 key, and only those can both sign a vote and lock it. Make one with: ssh-keygen -t ed25519 -f FILE")
     return key
@@ -732,6 +732,11 @@ class Votes:
     def __init__(self, vault: Vault):
         self.vault, self.unsealed, self.said = vault, [], []
 
+    def lock(self, reading: bool = False) -> Busy:
+        """The one lock of the vault: a ballot is sealed in the same history as sessions, claims and memory."""
+        return self.vault.lock(reading)
+
+    @still
     def chain(self, n: int) -> Chain:
         chain = next((c for c in self.vault.ballots() if c.name == f"ballot-{n}"), None)
         if not chain:
@@ -741,6 +746,7 @@ class Votes:
             raise Changed(f"{says}\n{left.text()}") if left.changed else VaultError(says)
         return chain
 
+    @still
     def look(self, n: int, seen=None) -> tuple[Chain, list[Record | None], Ballot | None, Findings]:
         chain = self.chain(n)
         records, found = chain.check(seen)
@@ -751,7 +757,7 @@ class Votes:
     def turn(self, n: int, *keys):
         """One writer at a time: the ballot, as it is ready to be written to. `keys`: of the judges for whom something is done. What their tools remember is held against the
         ballot first, and brought up to date afterwards."""
-        with Busy(self.chain(n).folder / "lock"):
+        with self.lock():                       # held to the end of the step
             chain, ballot = self.ready(n)
             memos = [Memo(key, chain) for key in keys]
             for memo in memos:
@@ -799,11 +805,11 @@ class Votes:
                 raise VaultError(f"{a['name']} and {twin['name']} are too much alike to be the names of two judges")
         body = {"question": question, "thing": thing, "answers": answers, "judges": invited,
                 "deadline": when(deadline) if deadline else "", "open_within": minutes(open_within), "vendors": vendors, "organiser": person(organiser)}
-        with Busy(self.vault.folder / "votes" / "lock"):
+        with self.lock():
             there = self.vault.ballots()
             n = max([int(c.folder.name) for c in there], default=0) + 1
             body["earlier"] = [int(c.folder.name) for c in there if self.same(c, body)][-100:]
-            chain = Chain(self.vault.folder / "votes" / f"{n:06}", f"ballot-{n}", self.vault.sealer)
+            chain = Chain(self.vault.folder / "votes" / f"{n:06}", f"ballot-{n}", self.vault.sealer, at=self.vault.folder / "lock")
             made = chain.append("ballot", body)
         self.unsealed = chain.unsealed
         return made
@@ -816,6 +822,7 @@ class Votes:
             return False
         return bool(old and is_ballot(old)) and (hash_of(old.body["thing"]) == hash_of(body["thing"]) or bare_words(old.body["question"]) == bare_words(body["question"]))
 
+    @alone
     def cast(self, n: int, judge: str, key: str | Path, vote: dict, thing: dict | None = None, nonce: str = "", seen=None, again: bool = True) -> tuple[Record, list[str]]:
         """The judge's own step, with the judge's own key. The answer "abstain" is always there, and is written down as an empty one. `nonce`: for a program that brings its own.
         `seen`: the line of the ballot that the judge has read. `again`: may this be a second one, which cannot count? The vote is never written down here in a form that anybody else can read."""
@@ -918,6 +925,7 @@ class Votes:
             made = chain.append("closed", {"ballot": ballot.record.mark, "why": why, "locks": [x.record.n for x in ballot.locks]})
         return made
 
+    @alone
     def open(self, n: int, keys, judge: str = "", ask: bool = True) -> tuple[list[str], list[str]]:
         """Open the votes locked with these private keys. `judge`: only this one's, also if somebody else has the same key. (whose were opened, what went wrong)"""
         with self.turn(n, *keys) as (chain, ballot):
@@ -962,6 +970,7 @@ class Votes:
 
     # -- reading --
 
+    @still
     def show(self, n: int, seen=None, judge: str = "", thing: dict | None = None, key: str | Path = "") -> tuple[str, Findings]:
         """`judge`, `key`: who asks. Then nothing is shown that is not what this judge's tool remembers."""
         chain, records, ballot, found = self.look(n, seen)
@@ -985,6 +994,7 @@ class Votes:
         worth = weights(chain, records, ballot, found)
         return tell(f"Ballot {n},", ballot, found, worth, None, judge, seen, before), found
 
+    @still
     def list(self) -> tuple[str, Findings]:
         lines, all_found = [], Findings()
         for chain in self.vault.ballots():
@@ -1006,13 +1016,13 @@ class Votes:
                                   "(--stamps FOLDER)")
         return "\n".join([*lines, all_found.text()]), all_found
 
+    @alone
     def give(self, n: int, out: str | Path) -> str:
         """The whole ballot in one file: every record with its proof. Votes that are still locked stay locked in it."""
         out = Path(out)
         chain, _, ballot, found = self.look(n)
         if not found.changed and any(x.void and not x.incident for x in ballot.locks):
-            with Busy(chain.folder / "lock"):
-                self.ready(n)
+            self.ready(n)
             chain, _, ballot, found = self.look(n)
         if found.changed or not ballot:
             raise Changed("nothing was written, because this ballot does not hold:\n" + found.text())

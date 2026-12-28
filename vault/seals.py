@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import binascii
 import json
+import re
 import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,7 +22,7 @@ from typing import Protocol
 from app import history, stamp, verify
 from app.history import Seal, moment, sha
 from app.store import Store
-from vault.base import VaultError, append_line, canonical, read_some, write
+from vault.base import VaultError, canonical, read_some, write
 
 ROWS = 256 << 20        # bytes of a copy of a history, at most
 ASKS = 200              # blocks that an explorer is asked for on behalf of a file from somebody else, at most
@@ -79,6 +80,10 @@ def unbundle(proof: bytes) -> tuple[bytes, dict, bytes]:
         raise ValueError("this is not a proof from the sealed history") from None
 
 
+def history_of(raw: bytes) -> str:
+    return json.loads(raw)["body"].get("history", "")
+
+
 def have_library() -> bool:
     try:
         return bool(stamp.library())
@@ -86,15 +91,11 @@ def have_library() -> bool:
         return False
 
 
-def headers_from(files, explorer: str, most: int = 1000) -> stamp.Headers:
+def headers_from(explorer: str, most: int = 1000) -> stamp.Headers:
     try:
-        out = stamp.Headers("", explorer, most=most)
-        for f in files:
-            one = stamp.Headers(str(f))
-            out.known, out.heights = out.known | one.known, out.heights | one.heights
-        return out
-    except (OSError, ValueError) as exc:
-        raise SealError(f"the Bitcoin block headers cannot be used: {exc}") from None
+        return stamp.Headers("", explorer, most=most)
+    except ValueError as exc:
+        raise SealError(str(exc)) from None
 
 
 # -- the owner's side --------------------------------------------------------------------------------------------------------
@@ -105,14 +106,22 @@ class SealedHistory:
 
     name = "sealed history on this machine"
 
-    def __init__(self, folder: str | Path, explorer: str = "", headers: str = "", kept=(), least_work: float | None = None):
+    def __init__(self, folder: str | Path, explorer: str = "", kept=(), least_work: float | None = None):
         self.folder, self.kept, self.least_work = Path(folder), [Path(k) for k in kept], least_work
         self.file, self.copies, self.blocks = self.folder / "done-check.sqlite3", self.folder / "stamps", self.folder / "headers.txt"
-        self.headers = headers_from([f for f in (self.blocks, headers) if f and (f != self.blocks or self.blocks.exists())], explorer)
+        self.headers = headers_from(explorer)
+        self.headers.known.update(self.looked_up())
         self.mark, self.store, self.rows = None, None, []
         for k in self.kept:
             if not any(k.glob("rows-to-*.json")):       # a slip of the user's, not a change to the history
                 raise SealError(f"there are no stamps in {k}")
+
+    def looked_up(self) -> dict[bytes, bytes]:
+        """The headers of blocks that an explorer gave once. A header shows when its block was made and how much work is in it, and not which number it
+        has, so no number is kept or believed here. A line that is not a header, such as half a one after a power cut, counts as not there."""
+        words = [line.split()[:1] for line in read_some(self.blocks, ROWS).decode("ascii", "replace").splitlines()] if self.blocks.exists() else []
+        headers = [bytes.fromhex(w[0]) for w in words if w and re.fullmatch("[0-9a-f]{160}", w[0])]
+        return {h[36:68]: h for h in headers}
 
     def state(self):
         at = self.file.stat() if self.file.exists() else None
@@ -154,7 +163,7 @@ class SealedHistory:
     def take(self, raw: bytes) -> None:
         row = history.read_row(raw)
         self.rows.append(raw)
-        self.index[row["body"].get("fingerprint"), row["body"].get("history")] = row["seq"]
+        self.index.setdefault((row["body"].get("fingerprint"), row["body"].get("history")), row["seq"])
         # A row was written after the one before it, so it cannot be older, whatever its own date says.
         self.times.append(max(moment(row["ts"]), self.times[-1] if self.times else 0))
 
@@ -168,7 +177,7 @@ class SealedHistory:
             if not self.store or not rows:              # also when the tables were never finished
                 self.folder.mkdir(parents=True, exist_ok=True, mode=0o700)
                 self.store = Store(self.folder)
-            raw = self.store.seal(fingerprint.hex(), history.hex())
+            raw = self.store.seal(fingerprint.hex(), history.hex(), len(rows))
         except (OSError, sqlite3.Error) as exc:
             raise SealError(f"the sealed history in {self.folder} cannot be written: {exc}") from None
         if len(rows) + 1 == json.loads(raw)["seq"]:      # nobody else wrote in the meantime: no need to read it all again
@@ -188,8 +197,8 @@ class SealedHistory:
         return [history.read_row(self.rows[n - 1]) for (_, of), n in rows if of not in mine]
 
     def rows_of(self, history: bytes) -> list[bytes]:
-        self.load()
-        return [self.rows[n - 1] for (_, of), n in self.index.items() if of == history.hex()]
+        """Every one of them, also a second row for one record, as older versions could make it."""
+        return [raw for raw in self.load() if history_of(raw) == history.hex()]
 
     def stamp_of(self, n: int) -> tuple[Seal, bytes] | None:
         return next(((s, p) for s, p in self.stamps if s.first <= n <= s.seq), None)
@@ -234,9 +243,13 @@ class SealedHistory:
             return stamp.Standing("wrong", str(exc))
         s = stamp.standing(way, self.headers, self.least_work)
         if s.kind == "final":                           # keep the block's header, so that the next look needs no explorer
-            old = self.blocks.read_text().splitlines() if self.blocks.exists() else []
-            for header in {f"{self.headers.known[r].hex()} {self.headers.heights.get(r, '')}".strip() for r, _ in stamp.blocks(way) if r in self.headers.known} - set(old):
-                append_line(self.blocks, header.encode())
+            old, roots = self.looked_up(), {r for r, _ in stamp.blocks(way)}
+            new = old | {r: h for r, h in self.headers.known.items() if r in roots}
+            try:
+                if new != old:
+                    write(self.blocks, b"".join(h.hex().encode() + b"\n" for h in new.values()))
+            except OSError:
+                pass                                    # it is only asked again next time
         return s
 
     def newer(self, fingerprint: bytes, proof: bytes) -> bytes | None:
@@ -257,7 +270,12 @@ class SealedHistory:
         return self.folder / "next-stamp.json"
 
     def prepare(self) -> Seal | None:
-        """Everything that would go out for the rows without a stamp. Only written down here: nothing is sent."""
+        """Everything that would go out for the rows without a stamp. Only written down here: nothing is sent. What was shown once stays as it is
+        until it is sent: so whoever sends it sends what they saw, also if somebody else looked in between."""
+        try:
+            return self.waiting()
+        except ValueError:                              # none, or not one for the rows that are here
+            pass
         rows = self.load()
         new = rows[self.stamps[-1][0].seq if self.stamps else 0:]
         if not new:
@@ -267,17 +285,25 @@ class SealedHistory:
         write(self.prepared, seal.written())
         return seal
 
+    def waiting(self) -> Seal:
+        """What was prepared and not sent yet. ValueError if there is none that fits the rows that are here."""
+        rows, after = self.load(), self.stamps[-1][0].seq if self.stamps else 0
+        if not self.prepared.exists():
+            raise ValueError("there is none")
+        seal = Seal.read(read_some(self.prepared, 1 << 20))
+        if seal.first != after + 1 or seal.seq > len(rows) or history.seal(rows[after:seal.seq], seal.ts) != seal:
+            raise ValueError("it does not fit the history")
+        return seal
+
     def send(self, stamper: stamp.Stamper) -> list[str]:
         """Send exactly what `prepare` showed, if something was prepared, and complete older stamps. Returns what happened, in words."""
-        rows, said, fresh = self.load(), [], None
+        self.load()
+        said, fresh = [], None
         if self.file.exists():
             self.store = self.store or Store(self.folder)
         if self.prepared.exists():
             try:
-                seal = Seal.read(self.prepared.read_bytes())
-                after = self.stamps[-1][0].seq if self.stamps else 0
-                if seal.first != after + 1 or seal.seq > len(rows) or history.seal(rows[after:seal.seq], seal.ts) != seal:
-                    raise ValueError("it does not fit the history")
+                seal = self.waiting()
             except ValueError as exc:
                 raise SealError(f"the prepared stamp cannot be used ({exc}). Prepare it again: python3 -m vault stamp") from None
             try:
@@ -311,8 +337,8 @@ class Carried:
 
     name = "sender's sealed history"
 
-    def __init__(self, rows: str | Path = "", explorer: str = "", headers: str = "", kept=(), least_work: float | None = None):
-        self.headers, self.least_work, self.rows = headers_from([headers] if headers else [], explorer, ASKS), least_work, {}
+    def __init__(self, rows: str | Path = "", explorer: str = "", kept=(), least_work: float | None = None):
+        self.headers, self.least_work, self.rows = headers_from(explorer, ASKS), least_work, {}
         try:
             self.kept = [s for folder in kept for s in verify.load_stamps(Path(folder))] if kept else None
             for raw in read_some(rows, ROWS).splitlines() if rows else []:
@@ -334,7 +360,7 @@ class Carried:
 
     def sealed(self, history: bytes) -> list[str] | None:
         bodies = [json.loads(raw)["body"] for raw in self.rows.values()]
-        return [b["fingerprint"] for b in bodies if b.get("history") == history.hex()] if bodies else None
+        return [str(b.get("fingerprint")) for b in bodies if b.get("history") == history.hex()] if bodies else None
 
     def check(self, fingerprint: bytes, proof: bytes) -> Standing:
         try:

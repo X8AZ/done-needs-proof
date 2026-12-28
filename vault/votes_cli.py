@@ -86,7 +86,7 @@ def run(vault: Vault, a, say) -> int:
         say(text)
         return code
     thing = thing_of(a.thing, a.commit) if hasattr(a, "commit") and (a.thing or a.commit) else None
-    look = {"explorer": a.explorer, "headers": a.headers, "kept": a.stamps} if hasattr(a, "explorer") else {}
+    look = {"explorer": a.explorer, "kept": a.stamps} if hasattr(a, "explorer") else {}
     seen = pin(a.seen) if getattr(a, "seen", "") else None
     if a.vote == "check":
         text, found = check_file(a.file, Carried(**look), a.judge, thing, seen)
@@ -194,7 +194,7 @@ def judge_server(vault: Vault, n: int, judge: str, key: str | Path, file: str = 
             try:
                 return plain(f(*args, **kwargs))
             except (VaultError, OSError) as exc:
-                raise ToolError(plain(exc)) from None
+                raise ToolError(plain(exc, always=True)) from None
         safe.__name__, safe.__doc__, safe.__annotations__, safe.__wrapped__ = f.__name__, f.__doc__, f.__annotations__, f
         app.add_tool(safe, structured_output=False)
         return safe

@@ -148,7 +148,8 @@ def test_a_row_of_the_app_as_evidence_has_to_fit_the_claim(vault, claims, tmp_pa
             claims.judge(1, "passed", "bob", tmp_path / "bob", "the app ran it", row)
     app_row(COMMIT, "success")
     claims.judge(1, "passed", "bob", tmp_path / "bob", "the app ran it", row)
-    assert f"SHA-256 {sha(row.read_bytes()).hex()}" in claims.verify(1)[0]
+    salt = (vault.folder / "done/evidence/000002").read_bytes()
+    assert f'evidence "row.json", SHA-256 with a salt that the checker\'s side has: {sha(salt + row.read_bytes()).hex()}' in claims.verify(1)[0]
 
 
 # -- the outside stamp: off, shown first, and then exactly what was shown ----------------------------------------------------------------------

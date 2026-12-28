@@ -181,9 +181,14 @@ class Store:
             return self._end(db, job, "verdict", salt, evidence=history.salted(salt, "evidence", evidence),
                              logs=[history.salted(salt, "log", bytes.fromhex(f)) for f in logs], **body)
 
-    def seal(self, fingerprint: str, of: str) -> bytes:
-        """A row for a record that is kept elsewhere, as in vault/: its fingerprint and that of the chain it belongs to. The row as stored."""
+    def seal(self, fingerprint: str, of: str, after: int = 0) -> bytes:
+        """A row for a record that is kept elsewhere, as in vault/: its fingerprint and that of the chain it belongs to. The row as stored. Asked
+        twice, by two programs or after a stop, it gives the row that is there: one record never has two. `after`: the caller knows the rows up to this one, and it is in none of them."""
         with self.db() as db:
+            for old in db.execute("select row from history where book = 'shared' and seq > ? and instr(row, ?) order by seq", (after, fingerprint.encode())):
+                row = history.read_row(old["row"])
+                if row["kind"] == "sealed" and row["body"] == {"fingerprint": fingerprint, "history": of}:
+                    return old["row"]
             return history.canonical(self._add(db, "shared", "sealed", {"fingerprint": fingerprint, "history": of})[0])
 
     def not_posted(self, verdict: dict) -> None:

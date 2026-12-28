@@ -122,7 +122,13 @@
   "seconds to check and load": 1.92,
   "index tokens": 2379,
   "how the tokens were counted": "input tokens reported by claude-haiku-5-5 for the index with a one-line question (25,354), minus the same question alone (22,975)",
-  "measured again": "the seconds, with the sealed history in place of the first stand-in"
+  "measured again": "the seconds, with the sealed history in place of the first stand-in",
+  "after the second repairs (long lines are broken with a mark)": {
+   "index bytes": 5937,
+   "lessons shown": 31,
+   "seconds to check and load": 1.03,
+   "index tokens": "not counted again"
+  }
  },
  "in the README": [
   "93 of 105",
@@ -146,8 +152,8 @@
   "166,863",
   "2,379",
   "5,850 bytes",
-  "32 of the 100",
-  "1.9 seconds",
+  "31 of the 100",
+  "Checking and loading those 100 lessons took 1.0 seconds",
   "5 ms for each record",
   "0.2 seconds",
   "0.9 seconds"

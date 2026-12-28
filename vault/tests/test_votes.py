@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 from unittest import mock
@@ -1186,6 +1187,73 @@ def test_nobody_is_called_a_cheat_for_a_record_that_came_while_somebody_looked(f
     with mock.patch.object(Chain, "raws", raws):
         assert not chain.check()[1].changed
     assert added
+
+
+def test_votes_and_sessions_wait_for_each_other(vault, keys, log):
+    """There is one lock for a vault. Whoever holds it for one part keeps every step of the others out, readers too."""
+    v = Votes(vault)
+    v.new("Is it ready to go out?", {"commit": "ab" * 20}, ["ready", "not ready"], [("ann", keys / "ann.pub")], "olga")
+    other = Vault(vault.folder)
+    steps = [lambda: Votes(other).cast(1, "ann", keys / "ann", vote("ann")), lambda: Votes(other).show(1), lambda: Votes(other).list(), other.left_over,
+             lambda: Votes(other).new("Another question then?", {"commit": "cd" * 20}, ["ready", "not ready"], [("ann", keys / "ann.pub")], "olga"),
+             lambda: other.ballots()[0].append("note", {})]                                              # the last one spoils the ballot: it is about the lock alone
+    for step in steps:
+        done = threading.Event()
+        t = threading.Thread(target=lambda: (step(), done.set()))
+        with vault.lock():
+            t.start()
+            assert not done.wait(0.7), "it did not wait"
+        t.join(30)
+        assert done.is_set()
+    with Votes(vault).turn(2):                                                  # and the other way round
+        t = threading.Thread(target=lambda: other.start(log))
+        t.start()
+        t.join(0.7)
+        assert t.is_alive() and not vault.sessions()
+    t.join(30)
+    assert len(vault.sessions()) == 1
+
+
+def test_votes_sessions_and_readers_at_once_see_no_loss(vault, keys, log):
+    names, stop, bad = ("ann", "bob", "carol", "dave"), threading.Event(), []
+
+    def voting():
+        try:
+            for i in range(3):
+                v = Votes(Vault(vault.folder))
+                v.new(f"Is it ready to go out, number {i}?", {"commit": f"{i:040x}"}, ["ready", "not ready"], [(n, keys / f"{n}.pub") for n in names], "olga")
+                for n in names:
+                    v.cast(i + 1, n, keys / n, vote(n))
+                v.close(i + 1)
+                v.open(i + 1, [keys / n for n in names])
+        except Exception as exc:
+            bad.append(repr(exc))
+
+    def locking():
+        try:
+            s = vault.start(log)
+            while not stop.is_set():
+                with log.open("a") as f:
+                    f.write(line("one more step"))
+                Vault(vault.folder).add(s)
+        except Exception as exc:
+            bad.append(repr(exc))
+
+    def looking():
+        looks = 0
+        while not stop.is_set() or not looks:
+            looks += 1
+            v = Votes(Vault(vault.folder))
+            bad.extend(said(f) for f in (v.vault.left_over(), v.list()[1], *(v.show(int(c.folder.name))[1] for c in v.vault.ballots()), *map(v.vault.verify, v.vault.sessions())) if f.changed)
+    threads = [threading.Thread(target=f) for f in (locking, looking)]
+    writer = threading.Thread(target=voting)
+    for t in [writer, *threads]:
+        t.start()
+    writer.join(90)
+    stop.set()
+    for t in threads:
+        t.join(30)
+    assert not bad and not writer.is_alive() and len(vault.ballots()) == 3
 
 
 def test_a_judge_who_floods_a_ballot_is_named(fresh, keys):

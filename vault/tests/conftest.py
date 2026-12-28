@@ -19,6 +19,7 @@ def nothing_outside(tmp_path_factory, monkeypatch):
     """No network, and nothing written to the home folder of whoever runs the tests."""
     monkeypatch.setenv("NETWORK_ATTEMPTS", str(ATTEMPTS))
     monkeypatch.setenv("PYTHONPATH", str(GUARD), prepend=os.pathsep)            # for every program a test starts
+    monkeypatch.setenv("COLUMNS", "100000")         # so that a test can look for a whole sentence; the tests of the line breaks set their own
     monkeypatch.setenv("DONE_VAULT_STATE", str(tmp_path_factory.mktemp("state")))
     yield
     used = ATTEMPTS.read_text() if ATTEMPTS.exists() else ""

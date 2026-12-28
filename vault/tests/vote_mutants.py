@@ -118,7 +118,7 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     (VOTES, 'if who := [called[x.judge] for x in counted if not x.record.body["compared"]]:', "if who := []:"),
     # what a reader believes
     (VOTES, "own = next((t for t in mine if t.key == j[\"key\"]), None)", "own = next((t for t in mine if same_person(t.file, name)), None)"),
-    (VOTES, "if own and not other and same_person(own.file, name):", "if own and any(same_person(n, name) for n in own.names):"),
+    (VOTES, "if own and not other and same_person(own.file, name):", "if own and not other:"),
     (VOTES, "        if own and not other:\n", "        if own:\n"),
     (VOTES, "count = [x for x in opened if x.judge not in strange]", "count = opened"),
     (VOTES, "        if strange:\n", "        if False:\n"),
@@ -127,8 +127,8 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     (VOTES, "chain = self.chain(n)\n        records, found = chain.check(seen)", "chain = self.chain(n)\n        records, found = chain.check()"),
     (VOTES, 'only(x, {"record", "proof"})["record"]', 'x["record"]'),
     (VOTES, 'only(json.loads(read_some(path, MOST), object_pairs_hook=once), {"v", "ballot"})', "json.loads(read_some(path, MOST), object_pairs_hook=once)"),
-    ("vault/base.py", '\\u2029" + BLANK else', '\\u2029" else'),
-    ("vault/chain.py", "if extra := [n for n in there if n > len(raws)]:", "if extra := [int(p.name) for p in proofs.iterdir() if int(p.name) > len(raws)]:"),
+    ("vault/base.py", 'if c in BLANK or c in', 'if c in'),
+    ("vault/chain.py", "        if not found.gone and max(proven, default=0) > len(raws):", "        if not found.gone and max(proven := [int(p.name) for p in proofs.iterdir()], default=0) > len(raws):"),
     # what the tool refuses to write
     (VOTES, "        if problems := self.chain(n).seal():", "        if problems := []:"),
     (VOTES, "        if found.changed or not ballot:\n            raise Changed(\"nothing was written, because something", "        if False:\n            raise Changed(\"nothing was written, because something"),
@@ -148,7 +148,11 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     (VOTES, 'if kind != "ssh-ed25519" or not good_key(key):', "if False:"),
     (VOTES, '"reasons": tidy(vote["reasons"], known)}', '"reasons": one_line(vote["reasons"], 5000)}'),
     ("vault/sessions.py", 'Chain(self.folder / "memory", "memory", self.sealer), *self.ballots()]\n            return', 'Chain(self.folder / "memory", "memory", self.sealer)]\n            return'),
-    ("vault/sessions.py", '\n                  *self.ballots()]', "]"),
+    ("vault/sessions.py", 'at=lock), *self.ballots()]', "at=lock)]"),
+    ("vault/sessions.py", 'self.sealer, at=self.folder / "lock") for f in sorted(', "self.sealer) for f in sorted("),
+    (VOTES, 'f"ballot-{n}", self.vault.sealer, at=self.vault.folder / "lock")', 'f"ballot-{n}", self.vault.sealer)'),
+    (VOTES, "        with self.lock():                       # held", "        if True:                                # held"),
+    (VOTES, "    @still\n    def show(", "    def show("),
     # what a judge's tool remembers
     (VOTES, '(where == self.where or x["ballot"] == first)', '(x["ballot"] == first)'),
     (VOTES, '(where == self.where or x["ballot"] == first)', "(where == self.where)"),

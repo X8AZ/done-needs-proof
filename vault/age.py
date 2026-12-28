@@ -93,8 +93,14 @@ def lock(data: bytes, *publics: str) -> bytes:
     return locked
 
 
+SECRET = re.compile(r"AGE-SECRET-KEY-PQ-1[0-9A-Z]{40,200}")
+
+
 def unlock(locked: bytes, secret: str) -> bytes:
-    """AgeError if the key is another one, or a single byte of the file has changed."""
+    """AgeError if the key is another one, or a single byte of the file has changed. Only one key of our own kind is ever given to age: another line
+    could make it start a program (AGE-PLUGIN-...), and a long text would not fit into the pipe."""
+    if not SECRET.fullmatch(secret):
+        raise AgeError("this is not one post-quantum age key (AGE-SECRET-KEY-PQ-1...)")
     read, write = os.pipe()                             # the key goes through this pipe, the file through standard input
     try:
         with os.fdopen(write, "wb") as w:               # an age key is about 80 bytes: it fits in the pipe's own buffer
@@ -110,7 +116,9 @@ def unlock(locked: bytes, secret: str) -> bytes:
 
 def read_secret(path: str | os.PathLike) -> str:
     """The one secret key in an age identity file."""
-    found = re.findall(r"^AGE-SECRET-KEY-PQ-1[0-9A-Z]+$", Path(path).read_text(), re.M)
+    with open(path, "rb") as f:                             # a pipe is welcome here: a recovery key may come out of another program
+        text = f.read(1 << 16).decode("utf-8", "replace")
+    found = [line for line in text.splitlines() if SECRET.fullmatch(line)]
     if len(found) != 1:
         raise AgeError(f"{path} does not hold one post-quantum age key")
     return found[0]
