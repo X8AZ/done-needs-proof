@@ -80,7 +80,8 @@
    "wisdem==4.2.1",
    "xarray==2026.4.0",
    "zarr==3.1.5"
-  ]
+  ],
+  "telemetry": "While RESKit code ran, something in the environment tried to reach analytics.dvc.org (usage statistics of DVC, by the host name). The network rules here refused every attempt. To stop it elsewhere, set DVC_NO_ANALYTICS=1 (not tried)."
  },
  "environment_yml": "Lists what importing RESKit needs. It is the list this environment was first made from; a second, fresh install from it was not made.",
  "limits": [
