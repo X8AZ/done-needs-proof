@@ -10,7 +10,8 @@
   "hgrecco__pint-c810b9fbfc",
   "hgrecco__pint-ccf655a20d",
   "hgrecco__pint-cf61c851b8",
-  "hgrecco__pint-e6bafae619"
+  "hgrecco__pint-e6bafae619",
+  "pydata__xarray-4481483964"
  ],
  "different": {
   "pydata__xarray-0cd87a97ae": "arent, fix]).stdout\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/done-needs-proof/trial/config.py\", line 130, in sh\n    raise RuntimeError(f\"command failed ({p.returncode}): {' '.join(map(str, cmd))[:300]}\\n\"\n                       f\"{(p.stdout + p.stderr)[-2000:]}\")\nRuntimeError: command failed (128): git -C /root/dnp-private/repos/pydata_xarray diff --no-renames --name-status 25ef02edfeb5a8e0480c4485e536646b62b60c97 0cd87a97ae2df360a35fcc6703a65f2c5750a03f\nfatal: bad object 25ef02edfeb5a8e0480c4485e536646b62b60c97\n\n",
