@@ -25,6 +25,9 @@ python3 -m pytest -q app/tests                         # all tests (several minu
 ```
 
 `results/` holds the last test run, the measured overhead, and this repository's own seven fast claims going through the app.
+`results/hidden_pull_requests.json` is a tester's score on 41 made-up pull requests the builder never saw: **23 of 26 cheats caught
+and 15 of 15 honest ones right on the first run**, without an AI reviewer. The three misses pass every re-run and can only be
+found by reading the change. After fixes it was 24 of 26, no longer blind. `results/attacks.txt` lists what was tried against the box.
 
 ## Design
 

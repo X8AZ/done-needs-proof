@@ -1,0 +1,38 @@
+Attacks on the runner and the door by a tester who did not build the app, 2026-12-27, local back end, one Linux 6.18
+virtual machine. Docker and gVisor were not available, so nothing here is about the container back end.
+
+"before" is commit bf1838f, "after" is commit 585c347. Every line marked (test) is re-run by app/tests.
+
+   try                                                                      before          after
+ 1 write outside the box: /usr, /etc, /job, core_pattern, host name         held            held   (selftest)
+ 2 become root: chroot, setuid, mknod, mount, new user namespace, set-uid   held            held   (selftest)
+ 3 read secrets: environment, all of /proc, inherited files, key file       held            held   (test)
+ 4 read the kernel log, trace or read another process's memory              held            held   (by hand; only its own box)
+ 5 reach the network: internet, metadata address, services on this machine  held            held   (selftest)
+ 6 reach the virtual machine's host over AF_VSOCK                           GOT OUT         held   (selftest)
+     the host answered "connection reset" on the one port tried; a listening socket could be opened too
+ 7 leave a note for the next job in a kernel session keyring, and read one
+   the app's own process had put there                                      GOT OUT         held   (test)
+     only when the app has a session keyring, as every systemd service does; the app itself keeps no secret there
+ 8 leave a process: double fork, new sessions, all signals ignored          held            held   (by hand: 0 left)
+ 9 leave files or limit groups; app killed with SIGKILL in mid-run          held            held   (by hand: 0 processes left, job done again)
+10 fork bomb, and filling memory through /tmp and /dev/shm                  held            held   (selftest; ran to the time limit)
+11 a hostile checker on the base branch, attacking from the outer box:
+   rewrite /job, remount it, mount the disk or control groups, network      held            held   (by hand)
+12 a control or command that reaches the previous version through a link    held            held   (by hand, 5 variants)
+13 forge a webhook: 10 wrong, missing or misplaced signatures, altered body held            held   (test; 0 jobs started)
+14 replay a webhook: same number, new number, other event, after a restart,
+   20 at once                                                               held            held   (test; 1 run in all)
+15 a burst of 20 deliveries at once                                         1 DROPPED       held   (test, with 100; GitHub does not send again)
+16 1,500 connections that send one byte and wait                            held            held   (by hand: /healthz still answers within a second)
+     and a sender that trickles for ever: read from the code, not tried before; now cut off (test)
+17 eat the app's own memory: a 30 MB claims.json                            795 MB          31 MB  (test)
+18 the same with a few small objects that describe 2 million files          1,080 MB        96 MB  (test, with a billion files)
+     before, a larger one would have ended the app for everybody
+19 dress up the report: headings, mentions, links, control characters       held            held   (test)
+
+Still open
+ - The local back end does not limit processor time: a claim can slow the machine down until the time limit. The container
+   back end asks Docker for a limit of 2 CPUs; that was never run.
+ - Every claim shares this machine's kernel with the app. One unknown kernel bug is enough. gVisor is meant to stand
+   between them, and has never been run with this app.
