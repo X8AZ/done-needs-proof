@@ -5,8 +5,9 @@
 > reviews. A second one would cost the maintainers time and add almost nothing.
 >
 > The patch itself works. A second agent re-ran the tests below from a fresh clone and got the same outcome for every
-> test, then tried 20 inputs, 19 of them not in this note (`review_inputs.py`), and found no wrong result. The one thing #2218 misses: a left
-> topology that has residues but no atoms still raises `IndexError` there. Details are in `result.json` under `review`.
+> test, then tried 20 inputs, 19 of them not in this note (`review_inputs.py`), and found no wrong result. The one thing
+> #2218 misses: a left topology that has residues but no atoms still raises `IndexError` there. Details are in
+> `result.json` under `review`.
 
 **Check it in two minutes** (needs `uv` and `git`; downloads the mdtraj 1.11.2 wheel, compiles nothing):
 
