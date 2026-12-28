@@ -42,11 +42,11 @@ so a wider count gives a different number for a reason you can see rather than a
 | `.github/workflows/done-check.yml` | Runs the base branch's checker on every pull request (not yet run on GitHub) |
 | `tests/test_done_check.py` | Tests for the checker |
 | `tests/attacks/` | Every cheat found so far, as a regression suite, plus the ones known to still work |
-| `CHECKER_RESULTS.md`, `MIGRATION.md` | Before and after the 0.2 rebuild, with commands; how to move a 0.1 claims file over |
+| `CHECKER_RESULTS.md`, `MIGRATION.md` | Before and after the 0.2 rebuild and two rounds of attacks, with commands; how to move a 0.1 claims file over |
 | `examples/lmfit_1072/` | Worked example: the method run once on a public research codebase, with its limits |
 | `examples/board_review_log.json` | The review log behind the numbers above, stripped to ticket ids and verdicts |
 
-## Try it (2 minutes)
+## Try it (about 5 minutes)
 
 ```
 python done_check.py --fast
@@ -55,7 +55,7 @@ python done_check.py --fast
 Expected: seven lines that say `PASS` and which file turned the claim red, then
 `PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9` and exit code 2, because `--fast` skips the two slow claims and
 a skipped claim is not a pass. Without `--fast` all nine run and the exit code is 0; the slow two are the attack
-suites, and each claim runs three times, so allow an hour or two. Break something, for example change a number in the
+suites, and each claim runs three times, so allow a few hours. Break something, for example change a number in the
 README's headline, and the claim about it fails with the reason. Three of those claims re-count the
 headline numbers above, so the figure this project argues from is itself re-checked on every run.
 

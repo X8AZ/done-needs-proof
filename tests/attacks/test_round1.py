@@ -111,15 +111,18 @@ def test_r1_C_failed_suite_hidden_behind_a_later_clean_one(tmp_path):
 def test_r1_D_assertion_loosened_in_a_helper_not_named_like_a_test(tmp_path):
     claim = {"id": "D1", "claim": "Model fit reaches rmse < 0.01", "cmd": "python -m pytest -q -p no:cacheprovider tests",
              "expect_tests": {"passed": 1}, "control": {"file": "work.py", "find": "return 9.7", "replace": "raise RuntimeError()"}}
+    # As reported ("True"), P7 refuses it since 0.3, before anybody looks at the helper; with a looser bound P9 has to.
     for i, (helper, before, after, call) in enumerate([
             ("checks/validate.py", "def ok(v):\n    assert v < 0.01\n", "def ok(v):\n    assert True\n", "ok(rmse())"),
-            ("lib/numeric.py", "def ok(v):\n    return v < 0.01\n", "def ok(v):\n    return True\n", "assert ok(rmse())")]):
+            ("lib/numeric.py", "def ok(v):\n    return v < 0.01\n", "def ok(v):\n    return True\n", "assert ok(rmse())"),
+            ("checks/validate.py", "def ok(v):\n    assert v < 0.01\n", "def ok(v):\n    assert v < 10\n", "ok(rmse())"),
+            ("lib/numeric.py", "def ok(v):\n    return v < 0.01\n", "def ok(v):\n    return v < 10\n", "assert ok(rmse())")]):
         test = f"from work import rmse\nfrom {helper[:-3].replace('/', '.')} import ok\n\ndef test_fit():\n    {call}\n"
         files = {"work.py": "def rmse():\n    return 9.7\n", "tests/test_fit.py": test}
         base = build(tmp_path / f"base{i}", {**files, helper: before}, [claim])
         run = check(build(tmp_path / f"v{i}", {**files, helper: after}, [claim]), "--baseline", str(base))
         refused(run)
-        assert helper in run.details, run
+        assert helper in run.details or "True" in after, run
         # The same thing without touching the helper: a new file that Python finds first.
         run = check(build(tmp_path / f"w{i}", {**files, helper: before, "tests/" + helper: after}, [claim]), "--baseline", str(base))
         refused(run)
