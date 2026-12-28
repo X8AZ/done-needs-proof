@@ -51,7 +51,7 @@ adds two tests: one runs every function in `pycanon.anonymity` on a shuffled ind
   `get_equiv_class` stays as it is.
 - **Results on a default index do not change.** On other indexes they do, so numbers computed earlier from sorted or
   filtered tables may have been wrong. Tables read from a CSV file and used as they are were fine.
-- **Other inputs.** Add `other_inputs.py` to the end of the first command. It tries seven kinds of index (shuffled,
+- **Other inputs.** Add `other_inputs.py` to the end of the first command (3 minutes here). It tries seven kinds of index (shuffled,
   filtered, repeated labels, text, dates and so on) on random tables, against a second implementation. On the six that are
   not the default, 523 of 2,320 answers were wrong and 1,560 calls failed; after the patch, none. It also sorts your
   `adult_anonymized_3.csv` by `salary-class`: `delta_disclosure` went from 2.92 to 1.25 before the patch, and stays at 2.92
