@@ -1,0 +1,123 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/BoothGroup/Vayesta",
+ "licence": "Apache-2.0",
+ "commit": "75bcb19b350eba908e3945f965927ee0e4fca4da",
+ "commit_date": "2026-11-29",
+ "issue": {
+  "id": "BoothGroup/Vayesta#226",
+  "title": "rirpa.compress_low_rank is wrong for non-symmetric low-rank factors (every xc-kernel case)",
+  "opened": "2026-10-17",
+  "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; it says the issue contains a suggested fix, but does not say what it is"
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "The tests folder was moved out of the working copy before any code was read; the baseline ran in a separate copy.",
+  "The compress_low_rank fix was written before any test was read and did not change afterwards. The one-word fix in energy_NI.py was found and made after the tests were back, by comparing energies with dense matrices; no existing test had pointed to it."
+ ],
+ "cause": [
+  "compress_low_rank keeps eigenvectors of ri_l @ ri_r.T with eigenvalue above tol and applies the same rotation to both sides. That preserves ri_l.T @ ri_r only if the eigenvectors are orthogonal and nothing dropped matters. For different sides, eigenvalues can be negative or complex, or zero for parts that count.",
+  "NITrRootMP.eval_contrib (energy_NI.py) contracts the inverse of 1+Q with its indices swapped. Harmless when Q is symmetric, wrong otherwise: negative CDERIs, a low-rank kernel, or correctly compressed factors."
+ ],
+ "patch": {
+  "diff": "patch.diff",
+  "code": "vayesta/rpa/rirpa/RIRPA.py: +9 -7; vayesta/rpa/rirpa/energy_NI.py: +1 -1",
+  "test": "new file vayesta/tests/rpa/test_rirpa_compression.py: 7 cases, 43 lines; vayesta/tests/rpa/test_rirpa_solids.py: the graphene reference energies corrected, +1 -1",
+  "each_half_alone": "New tests failing, of 7: no fix 7; only RIRPA.py 3; only energy_NI.py 7; both 0."
+ },
+ "existing_test_reference_changed": {
+  "test": "GrapheneRIRPATest (3 energy tests)",
+  "old_e_corr": -0.17724246753903117,
+  "new_e_corr": -0.17721173209,
+  "why": "dense matrices built from the same integrals give -0.17721173209 with PySCF 2.14.0 and 2.15.1; unpatched kernel_energy gives -0.17724246754 with 2.14.0 and -0.17722164120 with 2.15.1; patched it gives -0.17721173209 with both"
+ },
+ "suite": {
+  "command": "OMP_NUM_THREADS=2 python -m pytest -p no:cacheprovider -q -rfE FILES --junitxml=FILE",
+  "files_pyscf_2.15.1": "vayesta/tests/rpa vayesta/tests/edmet vayesta/tests/misc vayesta/tests/core/bath vayesta/tests/core/test_eris.py vayesta/tests/test_*.py vayesta/tests/ewf/{test_rpa_correction,test_screening,test_rpa_bath,test_bosonic_bath}.py",
+  "files_pyscf_2.14.0": "vayesta/tests/rpa",
+  "counts": [
+   "PySCF 2.15.1, rpa and wider files",
+   "  before: 151 passed, 3 failed, 2 skipped",
+   "  after: 161 passed, 0 failed, 2 skipped",
+   "  ids whose outcome changed: 3",
+   "    vayesta.tests.rpa.test_rirpa_solids.GrapheneRIRPATest::test_energy_rhf_generic: failed -> passed",
+   "    vayesta.tests.rpa.test_rirpa_solids.GrapheneRIRPATest::test_energy_rhf_opt: failed -> passed",
+   "    vayesta.tests.rpa.test_rirpa_solids.GrapheneRIRPATest::test_energy_uhf: failed -> passed",
+   "  ids that disappeared: 0",
+   "  new ids: 7, of which passed: 7",
+   "PySCF 2.14.0 (the project's lock file), rpa",
+   "  before: 34 passed, 0 failed, 0 skipped",
+   "  after: 41 passed, 0 failed, 0 skipped",
+   "  ids whose outcome changed: 0",
+   "    none",
+   "  ids that disappeared: 0",
+   "  new ids: 7, of which passed: 7",
+   "PySCF 2.14.0, test_rirpa_solids.py with its old graphene reference",
+   "  before: 8 passed, 0 failed, 0 skipped",
+   "  after: 5 passed, 3 failed, 0 skipped",
+   "  ids whose outcome changed: 3",
+   "    vayesta.tests.rpa.test_rirpa_solids.GrapheneRIRPATest::test_energy_rhf_generic: passed -> failed",
+   "    vayesta.tests.rpa.test_rirpa_solids.GrapheneRIRPATest::test_energy_rhf_opt: passed -> failed",
+   "    vayesta.tests.rpa.test_rirpa_solids.GrapheneRIRPATest::test_energy_uhf: passed -> failed",
+   "  ids that disappeared: 0",
+   "  new ids: 0, of which passed: 0"
+  ],
+  "scope": "Not the whole suite: core (except bath and test_eris.py), dmet, latt, solver, testsets and the rest of ewf were not run. A run of everything but rpa and ewf was started and stopped as too slow for the shared machine. pytest settings leave out tests marked veryslow."
+ },
+ "environment": {
+  "python": "3.12.3, Linux x86_64",
+  "build": "Vayesta's C library compiled from the commit with gcc 13.3.0 against Ubuntu's OpenBLAS 0.3.26; run from source through PYTHONPATH",
+  "pyscf_2.15.1": [
+   "cffi==2.1.1",
+   "clarabel==0.11.1",
+   "cloudpickle==3.1.3",
+   "cvxpy==1.8.1",
+   "ebcc==1.6.2",
+   "h5py==3.16.0",
+   "highspy==1.16.1",
+   "iniconfig==2.3.1",
+   "jinja2==3.1.6",
+   "joblib==1.6.0",
+   "markupsafe==3.0.4",
+   "numpy==2.6.0",
+   "osqp==1.1.3",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pygments==2.21.1",
+   "pyscf==2.15.1",
+   "pytest==9.2.0",
+   "scipy==1.18.1",
+   "scs==3.4.0",
+   "setuptools==84.2.1",
+   "threadpoolctl==3.8.0"
+  ],
+  "pyscf_2.14.0": [
+   "cffi==2.1.1",
+   "clarabel==0.11.1",
+   "cloudpickle==3.1.3",
+   "cvxpy==1.8.1",
+   "h5py==3.16.0",
+   "highspy==1.16.1",
+   "iniconfig==2.3.1",
+   "jinja2==3.1.6",
+   "joblib==1.6.0",
+   "markupsafe==3.0.4",
+   "numpy==2.4.6",
+   "osqp==1.1.3",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pygments==2.21.1",
+   "pyscf==2.14.0",
+   "pytest==9.2.0",
+   "scipy==1.18.1",
+   "scs==3.4.0",
+   "setuptools==84.2.1",
+   "threadpoolctl==3.8.0"
+  ]
+ },
+ "timing": "compress_low_rank, one thread, busy machine: 200 x 4000 factors 0.13 s before, 0.28 s after; 800 x 8000 4.5 s before, 5.6 s after",
+ "nothing_sent_upstream": true
+}

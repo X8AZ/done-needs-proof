@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "id": "VAYESTA-226-1",
+      "claim": "At commit 75bcb19 compress_low_rank changes the product it should preserve, and through ssRIRPA with compress above 0 gives a wrong moment or a TypeError even for plain dRPA; with patch.diff applied every case equals the dense result",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pyscf==2.15.1 --with numpy==2.4.6 --with scipy==1.18.1 --with h5py==3.16.0 --with cvxpy==1.8.1 --with threadpoolctl==3.8.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "before: the report's random L, R: WRONG, largest difference 9.7 (rank kept 5 of 5, complex128)",
+        "before: L = 1, R = diag(1, -1): WRONG, largest difference 1 (rank kept 1 of 2",
+        "before: HF, plain dRPA, compress=1, moments 0 to 2: WRONG",
+        "before: HF, plain dRPA, compress=1, trace of the root (energy): UFuncTypeError",
+        "before: HF, low-rank kernel, compress=1, moments 0 to 2: UFuncTypeError",
+        "after the patch: exit 0",
+        "after: the report's random L, R: ok (rank kept 5 of 5, float64)",
+        "after: HF, plain dRPA, compress=1, moments 0 to 2: ok",
+        "after: HF, plain dRPA, compress=1, trace of the root (energy): ok",
+        "after: HF, plain dRPA, compress=4, moments 0 to 2: ok",
+        "after: HF, plain dRPA, compress=4, trace of the root (energy): ok",
+        "after: HF, negative CDERIs, compress=1, moments 0 to 2: ok",
+        "after: HF, negative CDERIs, compress=1, trace of the root (energy): ok",
+        "after: HF, negative CDERIs, compress=4, moments 0 to 2: ok",
+        "after: HF, negative CDERIs, compress=4, trace of the root (energy): ok",
+        "after: HF, low-rank kernel, compress=1, moments 0 to 2: ok",
+        "after: HF, low-rank kernel, compress=1, trace of the root (energy): ok",
+        "after: HF, low-rank kernel, compress=4, moments 0 to 2: ok",
+        "after: HF, low-rank kernel, compress=4, trace of the root (energy): ok"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    want = s > tol",
+        "replace": "+    want = s > 1.0"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "VAYESTA-226-2",
+      "claim": "Independently of compression, kernel_energy at commit 75bcb19 is wrong for the project's own graphene test system: with PySCF 2.14.0 it gives -0.17724247, the number stored in the test, where dense matrices from the same integrals give -0.17721173; with patch.diff applied it gives -0.17721173",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pyscf==2.14.0 --with numpy==2.4.6 --with scipy==1.18.1 --with h5py==3.16.0 --with cvxpy==1.8.1 --with threadpoolctl==3.8.0 python check_patch.py graphene.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "before: PySCF 2.14.0, 20 positive and 1 negative vectors",
+        "before: dense matrices: -0.17721173",
+        "before: kernel_energy:  -0.17724247",
+        "after the patch: exit 0",
+        "after: dense matrices: -0.17721173",
+        "after: kernel_energy:  -0.17721173"
+      ],
+      "timeout": 2400,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        lhs = dot(val_aux.T, self.S_L * F[None])",
+        "replace": "+        lhs = dot(val_aux, self.S_L * F[None])"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "VAYESTA-226-3",
+      "claim": "In the recorded test runs no test went from passed to failed once the graphene reference energy is corrected; with the old reference and PySCF 2.14.0 the three graphene energy tests do (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 151 passed, 3 failed, 2 skipped",
+        "after: 161 passed, 0 failed, 2 skipped",
+        "before: 34 passed, 0 failed, 0 skipped\n  after: 41 passed, 0 failed, 0 skipped\n  ids whose outcome changed: 0",
+        "after: 5 passed, 3 failed, 0 skipped"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"vayesta.tests.ewf.test_rpa_correction.Test_RPA_Corrections_Ethanol_RHF::test_cumulant_correction\": [\"passed\", \"passed\"]",
+        "replace": "\"vayesta.tests.ewf.test_rpa_correction.Test_RPA_Corrections_Ethanol_RHF::test_cumulant_correction\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+diff --git a/vayesta/rpa/rirpa/RIRPA.py b/vayesta/rpa/rirpa/RIRPA.py
+index de55704..476c92e 100644
+--- a/vayesta/rpa/rirpa/RIRPA.py
++++ b/vayesta/rpa/rirpa/RIRPA.py
+@@ -777,16 +777,18 @@ def construct_inverse_RI(D, ri):
+ def compress_low_rank(ri_l, ri_r, tol=1e-12, log=None, name=None):
+     naux_init = ri_l.shape[0]
+ 
+-    inner_prod = dot(ri_l, ri_r.T)
++    # The two sides generally differ, so use the singular values of the product ri_l.T @ ri_r, rather than the eigenvalues
++    # of ri_l @ ri_r.T, which can be negative, complex, or zero for non-negligible contributions.
++    q_l, r_l = np.linalg.qr(ri_l.T)
++    q_r, r_r = np.linalg.qr(ri_r.T)
++    u, s, vh = np.linalg.svd(dot(r_l, r_r.T))
+ 
+-    e, c = np.linalg.eig(inner_prod)
+-
+-    want = e > tol
++    want = s > tol
+     nwant = sum(want)
+-    rot = c[:, want]
++    s_sqrt = s[want] ** 0.5
+ 
+-    ri_l = dot(rot.T, ri_l)
+-    ri_r = dot(rot.T, ri_r)
++    ri_l = dot(q_l, u[:, want] * s_sqrt).T
++    ri_r = dot(q_r, vh[want].T * s_sqrt).T
+     if nwant < naux_init and log is not None:
+         if name is None:
+             log.info(
+diff --git a/vayesta/rpa/rirpa/energy_NI.py b/vayesta/rpa/rirpa/energy_NI.py
+index 5961870..1412ad6 100644
+--- a/vayesta/rpa/rirpa/energy_NI.py
++++ b/vayesta/rpa/rirpa/energy_NI.py
+@@ -97,7 +97,7 @@ class NITrRootMP(NumericalIntegratorClenCurInfinite):
+         Q = self.get_Q(freq)
+         F = self.get_F(freq)
+         val_aux = np.linalg.inv(np.eye(self.n_aux) + Q) - np.eye(self.n_aux)
+-        lhs = dot(val_aux, self.S_L * F[None])
++        lhs = dot(val_aux.T, self.S_L * F[None])
+         res = np.tensordot(lhs, self.S_R * F[None], ((0, 1), (0, 1)))
+         res = (freq**2) * res / np.pi
+         return np.array([res])
+diff --git a/vayesta/tests/rpa/test_rirpa_compression.py b/vayesta/tests/rpa/test_rirpa_compression.py
+new file mode 100644
+index 0000000..139a481
+--- /dev/null
++++ b/vayesta/tests/rpa/test_rirpa_compression.py
+@@ -0,0 +1,43 @@
++import pytest
++import numpy as np
++
++from vayesta.rpa import ssRIRPA
++from vayesta.rpa.rirpa.RIRPA import compress_low_rank
++from vayesta.tests import testsystems
++from vayesta.tests.common import assert_allclose
++
++
++@pytest.mark.fast
++@pytest.mark.parametrize("kind", ["symmetric", "negative", "nonsymmetric", "zero-eigenvalues"])
++def test_compress_low_rank(kind):
++    """The compressed factors are real, have the rank of the product, and leave the product unchanged."""
++    rng = np.random.default_rng(1)
++    rank, naux, nov = 4, 6, 30
++    ri_l, ri_r = rng.standard_normal((2, rank, nov))
++    if kind == "symmetric":
++        ri_r = ri_l
++    elif kind == "negative":
++        ri_r = -ri_l
++    elif kind == "zero-eigenvalues":
++        # ri_l @ ri_r.T = 0, although ri_l.T @ ri_r is not
++        ri_l[:, nov // 2 :] = 0
++        ri_r[:, : nov // 2] = 0
++    # Add linearly dependent rows
++    mix = np.vstack((np.eye(rank), rng.standard_normal((naux - rank, rank))))
++    ri_l, ri_r = mix @ ri_l, mix @ ri_r
++
++    ri_l_comp, ri_r_comp = compress_low_rank(ri_l, ri_r)
++
++    assert np.isrealobj(ri_l_comp) and np.isrealobj(ri_r_comp)
++    assert ri_l_comp.shape == ri_r_comp.shape == (rank, nov)
++    assert_allclose(ri_l_comp.T @ ri_r_comp, ri_l.T @ ri_r, atol=1e-10)
++
++
++@pytest.mark.fast
++@pytest.mark.parametrize("compress", [1, 4, 6])
++def test_compressed_rirpa(compress):
++    """The compression levels do not change the moments or the correlation energy."""
++    mf = testsystems.water_631g_df.rhf()
++    ref, rpa = ssRIRPA(mf), ssRIRPA(mf, compress=compress)
++    assert_allclose(rpa.kernel_moms(2)[0], ref.kernel_moms(2)[0])
++    assert_allclose(rpa.kernel_energy()[0], ref.kernel_energy()[0])
+diff --git a/vayesta/tests/rpa/test_rirpa_solids.py b/vayesta/tests/rpa/test_rirpa_solids.py
+index deca1dd..ad8dfe9 100644
+--- a/vayesta/tests/rpa/test_rirpa_solids.py
++++ b/vayesta/tests/rpa/test_rirpa_solids.py
+@@ -56,4 +56,4 @@ class GrapheneRIRPATest(DiamondRIRPATest):
+     @classmethod
+     def setUpClass(cls):
+         cls.sys = testsystems.graphene_sto3g_s211
+-        cls.known_results = dict(e_tot=-150.15057360171875, e_corr=-0.17724246753903117)
++        cls.known_results = dict(e_tot=-150.15054285842, e_corr=-0.17721173209)
