@@ -1,0 +1,43 @@
+{
+  "claims": [
+    {
+      "id": "PINGOUIN-589-1",
+      "claim": "In released pingouin 0.7.0, rm_corr returns numbers when x or y never varies within a subject; with patch.diff applied it returns NaN there, and the two cases where the correlation is defined keep their values",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with pingouin==0.7.0 --with statsmodels==0.15.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report: r = 0.944911, p = 0.015392, dof = 3, expected r = nan, warnings: SingularMatrixWarning",
+        "after the patch: exit 0",
+        "ok   the report: r = nan, p = nan, dof = 2, expected r = nan, warnings: none",
+        "ok   the report, x and y swapped: r = nan, p = nan, dof = 2, expected r = nan, warnings: none",
+        "ok   16 rows, y flat within subjects: r = nan, p = nan, dof = 11, expected r = nan, warnings: none",
+        "ok   16 rows, flat except in one subject: r = -0.028937, p = 0.925237, dof = 11, expected r = -0.028937, warnings: none",
+        "ok   16 rows, both vary: r = -0.031054, p = 0.919783, dof = 11, expected r = -0.031054, warnings: none"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    if dof > 0 and (grp.nunique() < 2).all().any():",
+        "replace": "+    if dof > 0 and (grp.nunique() < 1).all().any():"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PINGOUIN-589-2",
+      "claim": "In the recorded runs of pingouin's whole suite and docstring examples no test id changed outcome or disappeared (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 285 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 285 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_correlation::test_rmcorr\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_correlation::test_rmcorr\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+diff --git a/docs/changelog.rst b/docs/changelog.rst
+index 15fd69f..b7ad4db 100644
+--- a/docs/changelog.rst
++++ b/docs/changelog.rst
+@@ -12,6 +12,7 @@ Unreleased
+ - :py:func:`pingouin.friedman` now raises a ``ValueError`` for an invalid ``method``, instead of an ``UnboundLocalError``.
+ - :py:func:`pingouin.ttest`: the achieved power of a paired test is computed from Cohen's :math:`d_z` instead of :math:`d_{avg}`, so it matches the one-sample test on the differences (e.g. 0.963 instead of 0.073 for docstring example 3). The ``cohen_d`` column still reports :math:`d_{avg}`. A constant difference, one-sample or paired, now gives a CI collapsed to that difference, power 1 in its direction (0 against it) and an infinite BF10, instead of NaN.
+ - :py:func:`pingouin.bayesfactor_ttest` returns ``inf`` for an infinite T-value, instead of NaN.
++- :py:func:`pingouin.rm_corr` returns NaN when ``x`` or ``y`` does not vary within any subject, instead of a meaningless correlation and p-value.
+ 
+ **New features**
+ 
+diff --git a/src/pingouin/correlation.py b/src/pingouin/correlation.py
+index a01ba25..abc2a94 100644
+--- a/src/pingouin/correlation.py
++++ b/src/pingouin/correlation.py
+@@ -1225,6 +1225,9 @@ def rm_corr(data=None, x=None, y=None, subject=None):
+ 
+     Missing values are automatically removed from the dataframe (listwise deletion).
+ 
++    If ``x`` or ``y`` does not vary within any subject, the correlation is not defined and all outputs
++    except the degrees of freedom are NaN.
++
+     Examples
+     --------
+     >>> import pingouin as pg
+@@ -1244,6 +1247,15 @@ def rm_corr(data=None, x=None, y=None, subject=None):
+ 
+     data = _check_rm_corr_data(data, x, y, subject)
+ 
++    # Without any within-subject variation in x or y, the correlation is not defined (issue #589)
++    grp = data.groupby(subject, observed=True)[[x, y]]
++    dof = data.shape[0] - grp.ngroups - 1
++    if dof > 0 and (grp.nunique() < 2).all().any():
++        return pd.DataFrame(
++            {"r": np.nan, "dof": dof, "pval": np.nan, "CI95": np.nan, "power": np.nan},
++            index=["rm_corr"],
++        )
++
+     # Using PINGOUIN
+     with _no_rounding():  # For max precision
+         aov = ancova(dv=y, covar=x, between=subject, data=data)
+diff --git a/tests/test_correlation.py b/tests/test_correlation.py
+index 340bbc9..88a9136 100644
+--- a/tests/test_correlation.py
++++ b/tests/test_correlation.py
+@@ -318,6 +318,12 @@ def test_rmcorr():
+         rm_corr(data=df, x="pH", y="PacO2", subject="wrong")
+     with pytest.raises(ValueError, match="pH must be numeric"):
+         rm_corr(data=df.assign(pH=df["pH"].astype(str)), x="pH", y="PacO2", subject="Subject")
++    # Issue #589: not defined when one variable does not vary within any subject
++    df = pd.DataFrame({"s": [1, 1, 2, 2, 3, 3], "x": [5, 5, 6, 6, 7, 7], "y": [1, 2, 1, 2, 1, 2]})
++    for x, y in [("x", "y"), ("y", "x")]:
++        stats = rm_corr(data=df, x=x, y=y, subject="s")
++        assert stats[["r", "pval", "CI95", "power"]].isna().all(axis=None)
++        assert stats.at["rm_corr", "dof"] == 2
+ 
+ 
+ def test_distance_corr():
