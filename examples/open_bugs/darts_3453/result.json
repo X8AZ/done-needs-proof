@@ -138,7 +138,7 @@
       "patch.diff: unchanged.",
       "NOTE.md said an existing test asks for the per-step results of ase, sse and arre. Only arre has one (test_arre_constant_actual_elementwise); the ase and sse tests use forecasts that are wrong or exact at every step.",
       "NOTE.md now says that the fix is the one the report asks for and a volunteer proposed, that an average over windows can still be perfect, that mape is not changed, how the patch meets open pull request #3455, and what AGENTS.md says about claimed issues.",
-      "review_inputs.py and claim DARTS-3453-4 added."
+      "review_inputs.py and claim DARTS-3453-4 added; all 4 claims pass the checker on the committed files."
     ],
     "setup": "fresh shallow clone at the recorded commit, fresh Python 3.13 environment with the recorded package versions",
     "reproduce": {

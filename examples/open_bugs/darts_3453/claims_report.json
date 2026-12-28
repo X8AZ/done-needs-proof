@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T09:00:08+00:00",
+  "ran_at": "2026-12-28T09:13:13+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/darts_3453/claims.json",
-    "sha256": "c121c631de11c19b323b8bf00ed8dd572f38d6577e1cedeb4f21a13813d936ae"
+    "sha256": "75818d5bf717260363cf8bf448d04d00b2f5d8c3ea4b7ddc8dcc62740a28407b"
   },
   "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -56,7 +56,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 3.3
+      "seconds": 3.7
     },
     {
       "id": "DARTS-3453-2",
@@ -93,7 +93,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 11.0
+      "seconds": 17.8
     },
     {
       "id": "DARTS-3453-3",
@@ -125,7 +125,38 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.1
+      "seconds": 0.2
+    },
+    {
+      "id": "DARTS-3453-4",
+      "claim": "On 30 further checks written by a second agent (lists, stored quantiles, partial overlap, dates, float32, infinite and missing values, backtest and gridsearch), 19 are wrong at commit 3654e67cd688 and none with patch.diff applied",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'darts @ https://github.com/unit8co/darts/archive/3654e67cd6886e1593f4e2058312bc544d4deded.zip' --with numpy==2.5.5 --with pandas==3.1.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "19 of 30 wrong",
+        "FAIL 9 gridsearch, marre, chosen K and score: [2.0, 0.0], expected [1, 0]",
+        "after the patch: exit 0",
+        "0 of 30 wrong",
+        "ok   9 gridsearch, marre, chosen K and score: [1.0, 0.0], expected [1, 0]"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    errors = _get_wrapped_metric(mse)(",
+        "replace": "+    errors = _get_wrapped_metric(mae)("
+      },
+      "author": "Claude Opus 5.6 (second agent)",
+      "exit": 0,
+      "stdout_tail": "  ok   10 backtest, default mean, msse: [1.0], expected 1\n  ok   10 backtest, per window, rmsse: [1.0, nan], expected [1, nan]\n  ok   10 backtest, default mean, rmsse: [1.0], expected 1\n  0 of 30 wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    errors = _get_wrapped_metric(mse)(' replaced by '+    errors = _get_wrapped_metric(mae)(' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 15.5
     }
   ]
 }
