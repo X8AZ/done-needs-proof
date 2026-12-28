@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "id": "PYNLME-7-1",
+      "claim": "With the report's data, FO and FOCE accept OptimFun 'fminunc' and 'not-a-solver' and ignore TolFun=0.01 before patch.diff; after it both names are refused and TolFun=0.01 stops the fit earlier",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pynlme==0.5.1 --with numpy==2.6.0 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL FOCE OptimFun=not-a-solver: accepted, results identical to fminsearch: True",
+        "FAIL FO TolFun=0.01: log-likelihood 0.000000 below the default fit",
+        "after the patch: exit 0",
+        "ok   FO OptimFun=fminunc: refused",
+        "ok   FOCE OptimFun=not-a-solver: refused",
+        "ok   FO TolFun=0.01: log-likelihood 0.036",
+        "ok   FOCE TolFun=0.01: log-likelihood 0.0004"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    if optim_fun.lower() != \"fminsearch\":",
+        "replace": "+    if optim_fun.lower() != optim_fun.lower():"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYNLME-7-2",
+      "claim": "On the report's data, FO and FOCE fits that set no TolFun are byte-for-byte the same before and after patch.diff, for all four error models",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pynlme==0.5.1 --with numpy==2.6.0 --with scipy==1.18.1 python defaults_unchanged.py",
+      "expect_all": [
+        "default fits identical before and after: 8 of 8",
+        "before: fits where every TolFun was ignored: 8 of 8"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        parsed.setdefault(\"tol_fun\", 1e-13)",
+        "replace": "+        parsed.setdefault(\"tol_fun\", 1e-04)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYNLME-7-3",
+      "claim": "In the recorded test runs no existing test id changed outcome or disappeared after the patch (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "fast suite, before: 429 passed, 0 failed, 88 skipped",
+        "fast suite, after: 431 passed, 0 failed, 88 skipped",
+        "without kernels, before: 136 passed, 0 failed, 219 skipped",
+        "without kernels, after: 138 passed, 0 failed, 219 skipped",
+        "slow MATLAB references, before: 66 passed, 0 failed, 1 skipped",
+        "slow MATLAB references, after: 66 passed, 0 failed, 1 skipped",
+        "fast suite, ids whose outcome changed: 0",
+        "fast suite, ids that disappeared: 0",
+        "without kernels, ids whose outcome changed: 0",
+        "without kernels, ids that disappeared: 0",
+        "slow MATLAB references, ids whose outcome changed: 0",
+        "slow MATLAB references, ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_nlmefit_api::test_statset_options\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_nlmefit_api::test_statset_options\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

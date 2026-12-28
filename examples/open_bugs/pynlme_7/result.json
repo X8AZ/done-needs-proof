@@ -1,0 +1,272 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/willov/pynlme",
+  "licence": "MIT",
+  "commit": "ac498dcc56183af4d57fe5f2869fb5b2a755e19a",
+  "commit_date": "2026-11-06T13:03:03+01:00",
+  "issue": {
+    "id": "willov/pynlme#7",
+    "title": "FO/FOCE silently accepts unsupported `OptimFun` and ignores `TolFun`",
+    "opened": "2026-12-07",
+    "source_read": "only the row in ../candidates_2.jsonl, a page-reading model's summary, not the issue itself"
+  },
+  "is_it_intended": "No. docs/api_reference.md says \"fminunc\" raises, lists TolFun for FO/FOCE, and says 'Nothing is silently ignored.'",
+  "contamination_controls": [
+    "No pull request, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read and put back after the source fix was written; the source fix was not changed afterwards.",
+    "Before the fix was written, the baseline run printed skip reasons and the ids of its five slowest tests. After the fix but before the first graded run, the tests were searched for OptimFun and TolFun."
+  ],
+  "cause": "The OptimFun check sat inside the branch for MATLAB's LME/RELME iteration. fit_first_order took tol_fun but gave L-BFGS-B a fixed ftol of 1e-13.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "src/pynlme: nlmefit.py +8 -5, first_order.py +6 -3, data_types.py +2 -1 (comment)",
+    "docs": "docs/api_reference.md +2 -2, CHANGELOG.md +7",
+    "test": "tests/test_nlmefit_api.py +13, 1 test, 2 ids"
+  },
+  "environment": {
+    "python": "3.12.3, Linux x86_64",
+    "install": "pynlme run from the source tree with the compiled kernels from the 0.5.1 wheel on PyPI, not rebuilt. The Rust source at the commit equals the one in the 0.5.1 sdist, except for the version number.",
+    "packages": [
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "fonttools==4.69.1",
+      "iniconfig==2.3.1",
+      "kiwisolver==1.5.1",
+      "matplotlib==3.11.2",
+      "numpy==2.6.0",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "polars==2.2.0",
+      "polars-runtime-32==2.2.0",
+      "psutil==7.2.2",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "scipy==1.18.1",
+      "tzdata==2026.6"
+    ]
+  },
+  "suite": {
+    "settings": "one process, OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src",
+    "fast suite": "python -m pytest tests (what CI runs, but without the sund package)",
+    "without kernels": "PYNLME_KERNELS=0 python -m pytest tests/test_nlmefit_api.py tests/test_data_types.py tests/test_kernels.py tests/validation/test_matlab_references.py tests/validation/test_nlmefit_references.py",
+    "slow MATLAB references": "python -m pytest tests/validation/test_matlab_references.py --runslow",
+    "order": "The fast-suite baseline ran before the fix was written. The other two baselines ran afterwards, in a separate unpatched copy.",
+    "counts": {
+      "fast suite": {
+        "before": {
+          "passed": 429,
+          "failed": 0,
+          "skipped": 88
+        },
+        "after": {
+          "passed": 431,
+          "failed": 0,
+          "skipped": 88
+        },
+        "changed": [],
+        "new": [
+          "tests.test_nlmefit_api::test_first_order_does_not_ignore_optimfun_and_tolfun[FOCE]",
+          "tests.test_nlmefit_api::test_first_order_does_not_ignore_optimfun_and_tolfun[FO]"
+        ]
+      },
+      "without kernels": {
+        "before": {
+          "passed": 136,
+          "failed": 0,
+          "skipped": 219
+        },
+        "after": {
+          "passed": 138,
+          "failed": 0,
+          "skipped": 219
+        },
+        "changed": [],
+        "new": [
+          "tests.test_nlmefit_api::test_first_order_does_not_ignore_optimfun_and_tolfun[FOCE]",
+          "tests.test_nlmefit_api::test_first_order_does_not_ignore_optimfun_and_tolfun[FO]"
+        ]
+      },
+      "slow MATLAB references": {
+        "before": {
+          "passed": 66,
+          "failed": 0,
+          "skipped": 1
+        },
+        "after": {
+          "passed": 66,
+          "failed": 0,
+          "skipped": 1
+        },
+        "changed": [],
+        "new": []
+      }
+    },
+    "new_test_on_unpatched_code": "both ids fail",
+    "not_run": "sund tests (no sund wheel could be installed here), comparisons with a live MATLAB or R, the other --runslow tests"
+  },
+  "project_data_probe": {
+    "what": "FO/FOCE fits of the test suite's orange and theoph data; the log-likelihood lost against the default fit at each explicit TolFun, after the patch. Run once, with project_data_probe.py.",
+    "rows": [
+      {
+        "data": "orange",
+        "fit": "FO constant",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": 0.00029,
+          "1e-6": 0.00322,
+          "1e-4": 0.0413
+        }
+      },
+      {
+        "data": "orange",
+        "fit": "FO proportional",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": -3.52e-05,
+          "1e-6": 0.00635,
+          "1e-4": 0.148
+        }
+      },
+      {
+        "data": "orange",
+        "fit": "FO combined",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": -0.000211,
+          "1e-6": 0.000318,
+          "1e-4": 0.188
+        }
+      },
+      {
+        "data": "orange",
+        "fit": "FO exponential",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": 2.83e-10,
+          "1e-6": 2.83e-10,
+          "1e-4": 2.83e-10
+        }
+      },
+      {
+        "data": "orange",
+        "fit": "FOCE constant",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": 1.74e-09,
+          "1e-6": 0.00323,
+          "1e-4": 0.0413
+        }
+      },
+      {
+        "data": "orange",
+        "fit": "FOCE proportional",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": 0.000797,
+          "1e-6": 0.00282,
+          "1e-4": 0.168
+        }
+      },
+      {
+        "data": "orange",
+        "fit": "FOCE combined",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": 0.000442,
+          "1e-6": 0.00745,
+          "1e-4": 0.0232
+        }
+      },
+      {
+        "data": "orange",
+        "fit": "FOCE exponential",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": 1.06e-05,
+          "1e-6": 1.3e-05,
+          "1e-4": 0.0091
+        }
+      },
+      {
+        "data": "theoph",
+        "fit": "FO constant",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": 5.03e-09,
+          "1e-6": 1.2e-07,
+          "1e-4": 0.00569
+        }
+      },
+      {
+        "data": "theoph",
+        "fit": "FO proportional",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": -7.91e-05,
+          "1e-6": 3.34e-05,
+          "1e-4": -0.000129
+        }
+      },
+      {
+        "data": "theoph",
+        "fit": "FO combined",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": -7.47e-05,
+          "1e-6": -4.04e-05,
+          "1e-4": -8.01e-05
+        }
+      },
+      {
+        "data": "theoph",
+        "fit": "FOCE constant",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": 5.51e-07,
+          "1e-6": 0.000263,
+          "1e-4": 0.00114
+        }
+      },
+      {
+        "data": "theoph",
+        "fit": "FOCE proportional",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": -9.53e-05,
+          "1e-6": -0.000169,
+          "1e-4": -4.21e-05
+        }
+      },
+      {
+        "data": "theoph",
+        "fit": "FOCE combined",
+        "default_identical": true,
+        "tolfun_ignored_before": true,
+        "logl_lost_after": {
+          "1e-8": 3.23e-05,
+          "1e-6": 2.47e-05,
+          "1e-4": 1.23e-05
+        }
+      }
+    ]
+  },
+  "sent_upstream": false
+}

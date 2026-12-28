@@ -1,0 +1,137 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 6b64b95..096f129 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -21,6 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `sund_model`: an integrator failure gives non-finite predictions only for that
+   subject with `split_components=True`, not for its whole batch.
+ 
++### Fixed
++
++- `nlmefit` raises for any `OptimFun` other than `"fminsearch"`, also with FO/FOCE and
++  `compat="r"`, which ignored it. FO/FOCE always use L-BFGS-B.
++- `TolFun` takes effect with FO/FOCE, as L-BFGS-B's `ftol`; it was ignored. The default
++  is the value used before (1e-13), so fits without `TolFun` do not change.
++
+ ## [0.5.1] - 2026-10-12
+ 
+ ### Fixed
+diff --git a/docs/api_reference.md b/docs/api_reference.md
+index 9ac1203..7c0beec 100644
+--- a/docs/api_reference.md
++++ b/docs/api_reference.md
+@@ -53,9 +53,9 @@ both.
+ | `REParamsSelect`, `REConstDesign`, `REGroupDesign` | `re_params_select`, ... | all parameters | |
+ | `RefineBeta0` | `refine_beta0` | `"on"` | Pooled fit of `beta0` first |
+ | `Vectorization` | `vectorization` | `"SinglePhi"` | `"SinglePhi"`, `"SingleGroup"`, `"Full"` |
+-| `Options` | | | dict with `MaxIter` (200), `TolFun` and `TolX` (LME/RELME: 1e-4 as MATLAB; FO/FOCE: 1e-6), `Display` (`"off"`, `"final"`, `"iter"`) |
++| `Options` | | | dict with `MaxIter` (200), `TolFun` and `TolX` (LME/RELME: 1e-4 as MATLAB; FO/FOCE: `TolFun` 1e-13, the relative change of the objective at which L-BFGS-B stops, and `TolX` 1e-6, for the reweighting of the proportional and combined error models), `Display` (`"off"`, `"final"`, `"iter"`) |
+ | `CovParameterization` | | | `"logm"` (default) or `"chol"`, as MATLAB (LME/RELME) |
+-| `OptimFun` | | | `"fminsearch"` (MATLAB's default); `"fminunc"` raises |
++| `OptimFun` | | | `"fminsearch"` (MATLAB's default); anything else raises. FO/FOCE always use L-BFGS-B |
+ | `DataFormat` | `data_format` | from `y` | `"stacked"` or `"grouped"` |
+ | | `compat` | `"matlab"` | `"matlab"` or `"r"` reporting conventions (below) |
+ 
+diff --git a/src/pynlme/data_types.py b/src/pynlme/data_types.py
+index 2772309..f005907 100644
+--- a/src/pynlme/data_types.py
++++ b/src/pynlme/data_types.py
+@@ -78,7 +78,8 @@ class NLMEOptions:
+     refine_beta0: bool = True
+ 
+     # Convergence. LME/RELME use the reference's defaults instead (MATLAB's
+-    # statset 1e-4 for compat="matlab", nlmeControl's for compat="r").
++    # statset 1e-4 for compat="matlab", nlmeControl's for compat="r"), and
++    # FO/FOCE tol_fun=1e-13.
+     max_iter: int = 200
+     tol_fun: float = 1e-6
+     tol_x: float = 1e-6
+diff --git a/src/pynlme/first_order.py b/src/pynlme/first_order.py
+index 1a3573f..01c0372 100644
+--- a/src/pynlme/first_order.py
++++ b/src/pynlme/first_order.py
+@@ -226,7 +226,7 @@ def fit_first_order(
+     refine: bool = True,
+     max_iter: int = 200,
+     tol_x: float = 1e-6,
+-    tol_fun: float = 1e-6,
++    tol_fun: float = 1e-13,
+     verbose: int = 0,
+     error_model: str = "constant",
+     error_param0=None,
+@@ -237,6 +237,9 @@ def fit_first_order(
+     fixed observation weights 1/g(f), refresh the weights from the fit
+     (at b = 0 for FO, at the conditional modes for FOCE), and repeat until
+     they settle.
++
++    ``tol_fun`` is L-BFGS-B's ``ftol`` (relative change of the objective);
++    ``tol_x`` ends the reweighting.
+     """
+     from .lindstrom_bates import LinearizedLME, initial_factor, update_weights
+ 
+@@ -295,7 +298,7 @@ def fit_first_order(
+             jac=gradient,
+             method="L-BFGS-B",
+             bounds=bounds,
+-            options={"maxiter": max_iter, "ftol": 1e-13, "gtol": 1e-7},
++            options={"maxiter": max_iter, "ftol": tol_fun, "gtol": 1e-7},
+         )
+         converged = bool(result.success)
+         if not converged and "ABNORMAL" in str(result.message):
+@@ -307,7 +310,7 @@ def fit_first_order(
+                 jac=gradient,
+                 method="L-BFGS-B",
+                 bounds=bounds,
+-                options={"maxiter": max_iter, "ftol": 1e-13, "gtol": 1e-7},
++                options={"maxiter": max_iter, "ftol": tol_fun, "gtol": 1e-7},
+             )
+             converged = retry.fun > result.fun - 1e-6 * (1 + abs(result.fun))
+             if retry.fun < result.fun:
+diff --git a/src/pynlme/nlmefit.py b/src/pynlme/nlmefit.py
+index c1708bf..e4399ca 100644
+--- a/src/pynlme/nlmefit.py
++++ b/src/pynlme/nlmefit.py
+@@ -314,11 +314,14 @@ def nlmefit(
+     if matlab_iteration:
+         parsed.setdefault("tol_x", 1e-4)
+         parsed.setdefault("tol_fun", 1e-4)
+-        if str(parsed.get("optim_fun", "fminsearch")).lower() != "fminsearch":
+-            raise NotImplementedError(
+-                "OptimFun 'fminunc' is not implemented; nlmefit's default is "
+-                "'fminsearch'"
+-            )
++    elif approx in ("FO", "FOCE"):
++        parsed.setdefault("tol_fun", 1e-13)
++    optim_fun = str(parsed.get("optim_fun", "fminsearch"))
++    if optim_fun.lower() != "fminsearch":
++        raise NotImplementedError(
++            f"OptimFun '{optim_fun}' is not implemented; nlmefit's default is "
++            "'fminsearch' (FO/FOCE always use L-BFGS-B)"
++        )
+     if compat == "r":
+         parsed.setdefault("refine_beta0", False)  # nlme has no pre-fit
+     if nlme_iteration:
+diff --git a/tests/test_nlmefit_api.py b/tests/test_nlmefit_api.py
+index 9b47edf..4e380fa 100644
+--- a/tests/test_nlmefit_api.py
++++ b/tests/test_nlmefit_api.py
+@@ -113,6 +113,19 @@ def test_unimplemented_options_raise(option):
+         nlmefit(c.X, c.y, c.group, None, c.modelfun, c.beta0, **kwargs, **option)
+ 
+ 
++@pytest.mark.parametrize("approx", ["FO", "FOCE"])
++def test_first_order_does_not_ignore_optimfun_and_tolfun(approx):
++    c = orange()
++    args = (c.X, c.y, c.group, None, c.modelfun, c.beta0)
++    kwargs = {**c.kwargs, "ApproximationType": approx}
++    for name in ("fminunc", "not-a-solver"):
++        with pytest.raises(NotImplementedError, match=name):
++            nlmefit(*args, **kwargs, OptimFun=name)
++    default = nlmefit(*args, **kwargs, OptimFun="fminsearch")[2]
++    loose = nlmefit(*args, **kwargs, Options={"TolFun": 1e-2})[2]
++    assert loose.logl < default.logl - 1e-6  # stopped earlier
++
++
+ def test_unknown_option_raises():
+     c = orange()
+     with pytest.raises(TypeError):
