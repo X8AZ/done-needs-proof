@@ -367,10 +367,10 @@ pieces of 8 KB. Every piece carries about 1.7 KB of lock, so many tiny pieces co
 each MB. The author looked at the most frequent ones and nearly all were false alarms, such as links and file names. Nobody knows how many
 real secrets were in those logs, so nothing can be said about misses there.
 
-**Tokens.** The index of a memory with 100 made-up lessons is 5,850 bytes, 2,379 tokens, and shows 32 of the 100; the rest are found
-with `--about WORD`. The middle one of the 23 logs had filled 166,863 tokens of its model's context by its own count. So loading the memory costs
+**Tokens.** The index of a memory with 100 made-up lessons is 5,937 bytes and shows 31 of the 100; the rest are found with `--about WORD`. Before long lines were broken with
+a mark it was 5,850 bytes, 2,379 tokens, and showed 32; the tokens were not counted again. The middle one of the 23 logs had filled 166,863 tokens of its model's context by its own count. So loading the memory costs
 about a seventieth of rereading one such session. This says nothing about whether the lessons are as useful as the session. That was not
-measured. Checking and loading those 100 lessons took 1.9 seconds.
+measured. Checking and loading those 100 lessons took 1.0 seconds.
 
 **The sealed history.** Sealing takes about 5 ms for each record. One "done" with its session takes 0.2 seconds in a vault with 1,000 sealed records
 and 0.9 seconds with 10,000, because the whole history is checked first. This was on a busy machine.
@@ -383,8 +383,8 @@ second ones yet. Two rounds found about 20 each, so expect that a third would fi
 
 To leave less to attack, some things were taken out: names and comments inside key files, `--headers FILE`, block numbers kept in the vault, and text that is longer than what is shown.
 
-**The tests of the claims.** 73 checks in the code were switched off, one at a time (`results/claim_mutants.json`). The tests missed
-6 when there were 35 of these, and 6 again after the repairs, when there were 73. Tests for those were written, and now each of the 73 turns a test red.
+**The tests of the claims.** 102 checks in the code were switched off, one at a time (`results/claim_mutants.json`). The tests missed
+6 when there were 35 of these, 6 again after the first repairs, when there were 73, and 3 after the second. Tests for those were written, and now each of the 102 turns a test red.
 The author of the code chose them, so this is no proof that nothing else is missing.
 
 Not measured: any effect on an agent's work; other machines; logs from other tools than Claude Code. The connector was tried with the official

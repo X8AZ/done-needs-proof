@@ -154,13 +154,17 @@ def test_8_one_record_is_sealed_once_whoever_asks(vault, three, tmp_path):
     assert a.seal(b"n" * 32, b"h" * 32) == b.seal(b"n" * 32, b"h" * 32) and len(store.rows("shared")) == len(first) + 1
 
 
-def test_8_a_second_seal_by_an_older_version_is_no_change_for_the_reader(vault, three, tmp_path):
+@pytest.mark.parametrize("named", [1, 2])
+def test_8_a_second_seal_by_an_older_version_is_no_change_for_the_reader(vault, three, tmp_path, named):
     chain, db = vault.chain(three), sqlite3.connect(vault.folder / "history/done-check.sqlite3")
     r = chain.records()[0]
     last = db.execute("select row from history where book = 'shared' order by seq desc limit 1").fetchone()[0]
     raw = history.make_row(last, "shared", "sealed", {"fingerprint": r.mark, "history": chain.history().hex()})
     db.execute("insert into history values ('shared', ?, ?)", (history.read_row(raw)["seq"], raw))
     db.commit(), db.close()
+    if named == 2:                                          # the older version wrote down the proof that was made last
+        chain.proof_file(1).write_bytes(seals.bundle(raw))
+        Vault(vault.folder).chain(three).append("a later record", {})          # so that the second row does not stand at the end
     Vault(vault.folder).share(three, tmp_path / "gift")
     found = Shared(tmp_path / "gift", tmp_path / "gift/key.txt").verify()
     assert not found.changed and Vault(vault.folder).verify(three).code == 0
@@ -173,6 +177,29 @@ def test_the_lock_is_one_and_can_be_taken_again_by_who_has_it(vault, claims, mem
         assert subprocess.run(["flock", "-n", str(vault.folder / "lock"), "true"]).returncode == 1
         claims.seal("Sealed while the lock is held here", COMMIT, "ann")
     assert subprocess.run(["flock", "-n", str(vault.folder / "lock"), "true"]).returncode == 0
+
+
+def test_nobody_writes_while_somebody_looks(vault, claims, memory, three, monkeypatch):
+    seen, load = [], SealedHistory.load
+
+    def loading(self):
+        seen.append(subprocess.run(["flock", "-n", str(vault.folder / "lock"), "true"]).returncode)
+        return load(self)
+    claims.seal(W, COMMIT, "ann")
+    n = memory.save("The build needs a clean cache.", "https://example.org/x", "my-agent").n
+    monkeypatch.setattr(SealedHistory, "load", loading)
+    for look in (lambda: vault.verify(three), lambda: vault.read(three), vault.left_over, lambda: claims.verify(1), claims.list, memory.verify, memory.load, lambda: memory.show(str(n))):
+        seen.clear()
+        look()
+        assert seen and set(seen) == {1}
+
+
+def test_seals_that_are_left_show_that_records_are_gone(vault, three, tmp_path):
+    vault.share(three, tmp_path / "gift")
+    f = tmp_path / "gift/records.jsonl"
+    f.write_bytes(b"".join(f.read_bytes().splitlines(True)[:2]))
+    (tmp_path / "gift/history.jsonl").unlink()              # nothing else is left that could tell
+    assert "there are seals up to record 4, and records up to 2" in Shared(tmp_path / "gift").verify().text()
 
 
 def test_looking_makes_no_vault_where_there_is_none(tmp_path):
