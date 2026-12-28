@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T09:38:56+00:00",
+  "ran_at": "2026-12-28T09:50:15+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/gradunwarp_28/claims.json",
-    "sha256": "74b4c49123c1e55bfeb18fe2715cace09c4634b094e0dba1931d25a2bb4f0b3c"
+    "sha256": "5a527b243b69cdab369fdf72bff0f403a4f13c6b7aefac2e0a464506047772ee"
   },
-  "tree": "git commit 7a85e96a7a90, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 8d4e0867c4f6, plus 2 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -54,7 +54,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 37.5
+      "seconds": 23.4
     },
     {
       "id": "GRADUNWARP-28-2",
@@ -83,7 +83,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 143.4
+      "seconds": 89.1
     },
     {
       "id": "GRADUNWARP-28-3",
@@ -115,7 +115,40 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 119.1
+      "seconds": 120.2
+    },
+    {
+      "id": "GRADUNWARP-28-4",
+      "claim": "On 14 inputs tried by a second agent, 8 of them judged by the volumes in gradunwarp's own fullWarp_abs.nii.gz, 12 were wrong before the patch (the other 2 are controls) and none after",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pytest --with \"gradunwarp @ git+https://github.com/Washington-University/gradunwarp@da4ceba7c16c8db2b53846bd455b53b24f840447\" python check_patch.py review_inputs",
+      "expect_all": [
+        "before the patch: exit 1",
+        "12 of 14 inputs wrong",
+        "WRONG default grid (factor 0.95 to 1.08): largest error 9.8 %",
+        "WRONG sagittal slices (factor 0.96 to 1.05): largest error 7.0 %",
+        "after the patch: exit 0",
+        "0 of 14 inputs wrong",
+        "ok    default grid (factor 0.95 to 1.08): largest error 0.0 %",
+        "ok    tilted about two axes, unequal voxels (factor 0.93 to 1.05): largest error 0.1 %"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    dFydy, dFydx, dFydz = np.gradient(F.y, d1, d0, d2)",
+        "replace": "+    dFydx, dFydy, dFydz = np.gradient(F.y, d0, d1, d2)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok    above the cap of 10: largest error 0.0 %\n  ok    control: only z stretched: largest error 0.0 %\n  ok    control: no displacement: largest error 0.0 %\n  0 of 14 inputs wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    dFydy, dFydx, dFydz = np.gradient(F.y, d1, d0, d2)' replaced by '+    dFydx, dFydy, dFydz = np.gradient(F.y, d0, d1, d2)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 42.3
     }
   ]
 }
