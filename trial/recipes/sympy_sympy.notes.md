@@ -72,3 +72,13 @@ Seconds per candidate at `--jobs 1`, environment builds included, machine load 2
 The picks were not random and include two of the slowest files (test_integrals.py, and test_manual.py with its slow
 tests), so the mean is probably high. One test process sampled had used 62 CPU seconds in 191 s of wall time, so
 an idle machine should be about three times faster; that was not measured.
+
+## Second machine (2026-12-27)
+
+- The 8 validated bugs above were validated again from scratch: identical test-id hashes and environment keys in all 8.
+  Seconds per bug at `--jobs 3` on 4 otherwise idle CPUs: 20.6 to 218.3.
+- `e54e0df288` now validates (F2P 1, P2P 10). It needed `PYGLET_HEADLESS=1` (in the recipe) and the system packages
+  `libegl1 libegl-mesa0 libglu1-mesa libgl1-mesa-dri`. Install these on any machine that grades it. Records made before
+  this change carry the older `recipe_version`; only pyglet reads the variable.
+- Of the four "run these first": `fe0229206b`, `6599adc727` and `64f6d2cb04` validate, so 2025 is covered.
+  `22799dc7ab` is `no_fail_to_pass`: its 4 tests, run under the "ci" Hypothesis profile, pass on the parent too.
