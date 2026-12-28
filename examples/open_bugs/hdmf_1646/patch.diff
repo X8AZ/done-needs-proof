@@ -1,0 +1,100 @@
+diff --git a/src/hdmf/build/objectmapper.py b/src/hdmf/build/objectmapper.py
+index dc3bfdc..f4202fd 100644
+--- a/src/hdmf/build/objectmapper.py
++++ b/src/hdmf/build/objectmapper.py
+@@ -387,6 +387,39 @@ class ObjectMapper(metaclass=ExtenderMeta):
+             for item in value:
+                 cls.__check_for_complex_numbers(item)
+ 
++    @classmethod
++    def __get_elem_types(cls, value):
++        """
++        Get the set of types of all elements of a list or tuple, including the elements of nested lists and tuples.
++        """
++        if isinstance(value, (list, tuple)):
++            return {t for elem in value for t in cls.__get_elem_types(elem)}
++        dtype = getattr(value, 'dtype', None)
++        return {dtype.type if isinstance(dtype, np.dtype) else type(value)}
++
++    @classmethod
++    def __promote_numeric_dtype(cls, value, first_dtype):
++        """
++        Get a dtype for a list or tuple that fits all of its numbers, given the dtype of the first element.
++
++        If the first element is not a number or all numbers have the same type, then first_dtype is returned.
++        """
++        numeric_types = (int, float, np.bool_, np.number)  # bool is a subclass of int
++        if not (isinstance(first_dtype, type) and issubclass(first_dtype, numeric_types)):
++            return first_dtype
++        elem_types = cls.__get_elem_types(value)
++        if any(issubclass(t, (str, bytes)) for t in elem_types):
++            raise ValueError("Cannot infer dtype of list or tuple that contains both numbers and strings.")
++        # numpy maps subclasses of int and float that it does not know, e.g., IntEnum, to object. Ignore those.
++        dtypes = {np.dtype(t) for t in elem_types if issubclass(t, numeric_types)} - {np.dtype(object)}
++        if len(dtypes) < 2:
++            return first_dtype
++        ret_dtype = np.result_type(*dtypes)
++        if ret_dtype.kind == 'f' and all(dt.kind != 'f' for dt in dtypes):
++            # no integer dtype fits both int64 and uint64. do not convert integers to float, which can round them
++            return first_dtype
++        return ret_dtype.type
++
+     @classmethod
+     def __check_edgecases(cls, spec, value):  # noqa: C901
+         """
+@@ -435,7 +468,8 @@ class ObjectMapper(metaclass=ExtenderMeta):
+                 if len(value) == 0:
+                     msg = "Cannot infer dtype of empty list or tuple. Please use numpy array with specified dtype."
+                     raise ValueError(msg)
+-                return value, cls.__check_edgecases(spec, value[0])[1]  # infer dtype from first element
++                ret_dtype = cls.__check_edgecases(spec, value[0])[1]  # infer dtype from first element
++                return value, cls.__promote_numeric_dtype(value, ret_dtype)
+             ret_dtype = type(value)
+             if spec.dtype == 'numeric':
+                 cls.__check_convert_numeric(ret_dtype)
+diff --git a/tests/unit/build_tests/test_convert_dtype.py b/tests/unit/build_tests/test_convert_dtype.py
+index aa28f12..bd83def 100644
+--- a/tests/unit/build_tests/test_convert_dtype.py
++++ b/tests/unit/build_tests/test_convert_dtype.py
+@@ -507,6 +507,41 @@ class TestConvertDtype(TestCase):
+         with self.assertRaisesWith(ValueError, msg):
+             ObjectMapper.convert_dtype(spec, value)
+ 
++    def test_no_spec_mixed_list(self):
++        """Test that the dtype of a list of mixed types does not depend only on the first element (see #1646)."""
++        # the same inference is used when the spec has no dtype and when its dtype is 'numeric'
++        for spec_type in (None, 'numeric'):
++            spec = DatasetSpec('an example dataset', spec_type, name='data')
++            for value, exp_dtype in (
++                ([1, 2.7], np.float64),
++                ((1, 2.7), np.float64),
++                ([[1, 2], [3, 4.5]], np.float64),
++                ([np.array([1, 2]), np.array([1.5, 2.5])], np.float64),
++                ([np.float32(1), 1.1], np.float64),
++                ([np.int8(1), np.int64(300)], np.int64),
++                ([1, 2.7, None], np.float64),
++                # no integer dtype fits both types, so the first is kept
++                ([np.int64(2**60 + 1), np.uint64(5)], np.int64),
++                # all numbers have the same type
++                ([1, 2], int),
++                ([np.float32(1), np.float32(2)], np.float32),
++            ):
++                with self.subTest(spec_type=spec_type, value=value):
++                    ret, ret_dtype = ObjectMapper.convert_dtype(spec, value)
++                    self.assertIs(ret, value)
++                    self.assertIs(ret_dtype, exp_dtype)
++
++            msg = "Cannot infer dtype of list or tuple that contains both numbers and strings."
++            with self.assertRaisesWith(ValueError, msg):
++                ObjectMapper.convert_dtype(spec, [1, "2"])
++
++        # bool is not a 'numeric' dtype
++        spec = DatasetSpec('an example dataset', None, name='data')
++        self.assertIs(ObjectMapper.convert_dtype(spec, [True, 1.5])[1], np.float64)
++        self.assertIs(ObjectMapper.convert_dtype(spec, [True, False])[1], bool)
++        with self.assertRaisesWith(ValueError, msg):
++            ObjectMapper.convert_dtype(spec, [True, "yes", False, "no"])
++
+     @unittest.skipIf(not NUMPY_2, "StringDType requires numpy 2.0+")
+     def test_no_spec_stringdtype(self):
+         """Test that the dtype of a numpy variable-length string array is inferred as utf8."""

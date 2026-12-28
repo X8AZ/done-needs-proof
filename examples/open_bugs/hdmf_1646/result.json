@@ -1,0 +1,56 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/hdmf-dev/hdmf",
+  "licence": "BSD-3-Clause",
+  "commit": "e987dd84bcb9e63c222957a5e69346e7c12084bb",
+  "commit_date": "2026-12-16T15:34:38-08:00",
+  "issue": {
+    "id": "hdmf-dev/hdmf#1646",
+    "opened": "2026-12-24",
+    "source_read": "the row in ../candidates.jsonl and two answers of a page-reading model asked for the opening post only; not the reporter's own words. It gave the reporter's table of inputs and stored values, the expected behaviour and the line the reporter points to. The issue was open on 2026-12-28 according to that model."
+  },
+  "contamination_controls": [
+    "No pull request page was opened and no search for a fix was made. The page-reading model was told to leave out later comments and linked pull requests.",
+    "The report names the line that causes the bug, so finding the cause was not independent of the report.",
+    "The project's tests/ folder was moved out of the working copy before any source was read. The baseline ran on a separate, unpatched copy that held the tests. They were put back in the working copy after the fix was written; the fix was not changed afterwards."
+  ],
+  "cause": "ObjectMapper.__check_edgecases (src/hdmf/build/objectmapper.py) infers the dtype of a list or tuple from its first element when the spec has no dtype or dtype 'numeric'. The backend creates the dataset with that dtype and casts the other elements to it.",
+  "patch": {
+    "diff": "patch.diff",
+    "source": "src/hdmf/build/objectmapper.py: 35 lines added, 1 removed",
+    "test": "tests/unit/build_tests/test_convert_dtype.py: 35 lines added (one test)"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "hdmf": "editable install of the commit, version set to 6.3.0 by hand because a depth-1 clone has no tags",
+    "packages": ["attrs==26.1.0", "codespell==2.4.3", "coverage==7.18.1", "donfig==0.8.1.post1", "google-crc32c==1.9.1", "h5py==3.16.0", "hdmf-zarr==0.14.1", "iniconfig==2.3.1", "jsonschema==4.26.0", "jsonschema-specifications==2025.9.1", "msgspec==0.23.0", "numcodecs==0.18.0", "numpy==2.5.5", "packaging==26.4", "pandas==3.1.2", "platformdirs==4.16.0", "pluggy==1.7.0", "pygments==2.21.1", "pynwb==4.3.0", "pytest==9.2.0", "pytest-cov==7.1.0", "python-dateutil==4.0.0", "pyyaml==6.0.5", "referencing==0.37.0", "rpds-py==2026.12.2", "ruamel-yaml==0.19.1", "ruff==0.17.8", "scipy==1.18.1", "threadpoolctl==3.8.0", "tqdm==4.70.2", "typing-extensions==4.16.0", "tzdata==2026.6", "zarr==3.5.0"]
+  },
+  "suite": {
+    "command": "python -m pytest -p no:cacheprovider tests -q -rf --junitxml=FILE",
+    "scope": "the whole tests folder, one process; the example gallery (test_gallery.py) was not run",
+    "baseline": {"passed": 1975, "failed": 0, "skipped": 82, "xfailed": 1, "seconds": 36},
+    "after": {"passed": 1976, "failed": 0, "skipped": 82, "xfailed": 1, "seconds": 27},
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": ["tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec_mixed_list"],
+    "regressions": 0,
+    "skipped_because": "66 need LinkML (term sets), 6 the ROS3 driver, 1 pyarrow, the rest are version-specific or marked unsupported by the project"
+  },
+  "new_test_without_the_fix": "fails: the new test file on the unpatched source gives 39 passed and test_no_spec_mixed_list failed",
+  "downstream": {
+    "what": "PyNWB's tests/unit and tests/integration at commit ad05f8c5342f, with the pynwb 4.3.0 wheel, run on the patched hdmf",
+    "result": "846 passed, 0 failed, 14 skipped",
+    "compared_with": "the unpatched-hdmf 6.3.0 baseline recorded in ../pynwb_2220/outcomes.json for the same two folders (source checkout of pynwb, another environment)",
+    "outcomes": "pynwb_outcomes.json: the same 860 test ids; 7 outcomes differ, all in tests of Zarr reading, because hdmf-zarr was installed here and not in that baseline (6 skipped became passed, 1 passed became skipped)"
+  },
+  "style": "ruff check src tests: all checks passed. codespell on the two changed files: nothing reported.",
+  "other_inputs": "other_inputs.txt: 19 more lists on HDF5 and Zarr and two timings, before and after, one run each on a busy machine",
+  "not_done": [
+    "None mixed with bool, strings before numbers, a warning on conversion: see NOTE.md",
+    "CHANGELOG.md line, which needs a pull request number",
+    "no check for an existing pull request",
+    "no review by a person or a second agent"
+  ],
+  "sent_upstream": false
+}

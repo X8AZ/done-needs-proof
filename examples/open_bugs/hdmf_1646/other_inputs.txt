@@ -1,0 +1,82 @@
+== without the patch
+HDF5IO [1, nan] -> ValueError: cannot convert float NaN to integer
+HDF5IO [True, 2] -> [True, True] (bool)
+HDF5IO [3, True] -> [3, 1] (int64)
+HDF5IO [np.float32(1.0), 1.1] -> [1.0, 1.100000023841858] (float32)
+HDF5IO [np.float32(1.5), 2] -> [1.5, 2.0] (float32)
+HDF5IO [np.int8(1), np.int64(300)] -> OverflowError: Python integer 300 out of bounds for int8
+HDF5IO [np.uint8(1), -1] -> OverflowError: Python integer -1 out of bounds for uint8
+HDF5IO [[1, 2], [3, 4.5]] -> [[1, 2], [3, 4]] (int64)
+HDF5IO [array([1, 2]), array([1.5, 2.5])] -> [[1, 2], [1, 2]] (int64)
+HDF5IO [1, None] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+HDF5IO [1.5, None] -> [1.5, nan] (float64)
+HDF5IO [1, 2.7, None] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+HDF5IO [True, None] -> [True, False] (bool)
+HDF5IO [1, '2'] -> [1, 2] (int64)
+HDF5IO ['a', 1] -> TypeError: Can't implicitly convert non-string objects to strings
+HDF5IO [9007199254740993, 2.5] -> [9007199254740993, 2] (int64)
+HDF5IO [np.int64(1152921504606846977), np.uint64(5)] -> [1152921504606846977, 5] (int64)
+HDF5IO [np.int64(1), np.uint64(9223372036854775808)] -> OverflowError: Python int too large to convert to C long
+HDF5IO ['a', b'b'] -> ['a', 'b'] (object)
+ZarrIO [1, nan] -> ValueError: cannot convert float NaN to integer
+ZarrIO [True, 2] -> [True, True] (bool)
+ZarrIO [3, True] -> [3, 1] (int64)
+ZarrIO [np.float32(1.0), 1.1] -> [1.0, 1.100000023841858] (float32)
+ZarrIO [np.float32(1.5), 2] -> [1.5, 2.0] (float32)
+ZarrIO [np.int8(1), np.int64(300)] -> OverflowError: Python integer 300 out of bounds for int8
+ZarrIO [np.uint8(1), -1] -> OverflowError: Python integer -1 out of bounds for uint8
+ZarrIO [[1, 2], [3, 4.5]] -> [[1, 2], [3, 4]] (int64)
+ZarrIO [array([1, 2]), array([1.5, 2.5])] -> [[1, 2], [1, 2]] (int64)
+ZarrIO [1, None] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+ZarrIO [1.5, None] -> [1.5, nan] (float64)
+ZarrIO [1, 2.7, None] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+ZarrIO [True, None] -> [True, False] (bool)
+ZarrIO [1, '2'] -> [1, 2] (int64)
+ZarrIO ['a', 1] -> ['a', '1'] (object)
+ZarrIO [9007199254740993, 2.5] -> [9007199254740993, 2] (int64)
+ZarrIO [np.int64(1152921504606846977), np.uint64(5)] -> [1152921504606846977, 5] (int64)
+ZarrIO [np.int64(1), np.uint64(9223372036854775808)] -> OverflowError: Python int too large to convert to C long
+ZarrIO ['a', b'b'] -> ['a', 'b'] (object)
+time to infer the type of 1,000,000 floats: 0.15 s
+time to infer the type of 1,000,000 strings: 0.15 s
+== with the patch
+HDF5IO [1, nan] -> [1.0, nan] (float64)
+HDF5IO [True, 2] -> [1, 2] (int64)
+HDF5IO [3, True] -> [3, 1] (int64)
+HDF5IO [np.float32(1.0), 1.1] -> [1.0, 1.1] (float64)
+HDF5IO [np.float32(1.5), 2] -> [1.5, 2.0] (float64)
+HDF5IO [np.int8(1), np.int64(300)] -> [1, 300] (int64)
+HDF5IO [np.uint8(1), -1] -> [1, -1] (int64)
+HDF5IO [[1, 2], [3, 4.5]] -> [[1.0, 2.0], [3.0, 4.5]] (float64)
+HDF5IO [array([1, 2]), array([1.5, 2.5])] -> [[1.0, 2.0], [1.5, 2.5]] (float64)
+HDF5IO [1, None] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+HDF5IO [1.5, None] -> [1.5, nan] (float64)
+HDF5IO [1, 2.7, None] -> [1.0, 2.7, nan] (float64)
+HDF5IO [True, None] -> [True, False] (bool)
+HDF5IO [1, '2'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings.
+HDF5IO ['a', 1] -> TypeError: Can't implicitly convert non-string objects to strings
+HDF5IO [9007199254740993, 2.5] -> [9007199254740992.0, 2.5] (float64)
+HDF5IO [np.int64(1152921504606846977), np.uint64(5)] -> [1152921504606846977, 5] (int64)
+HDF5IO [np.int64(1), np.uint64(9223372036854775808)] -> OverflowError: Python int too large to convert to C long
+HDF5IO ['a', b'b'] -> ['a', 'b'] (object)
+ZarrIO [1, nan] -> [1.0, nan] (float64)
+ZarrIO [True, 2] -> [1, 2] (int64)
+ZarrIO [3, True] -> [3, 1] (int64)
+ZarrIO [np.float32(1.0), 1.1] -> [1.0, 1.1] (float64)
+ZarrIO [np.float32(1.5), 2] -> [1.5, 2.0] (float64)
+ZarrIO [np.int8(1), np.int64(300)] -> [1, 300] (int64)
+ZarrIO [np.uint8(1), -1] -> [1, -1] (int64)
+ZarrIO [[1, 2], [3, 4.5]] -> [[1.0, 2.0], [3.0, 4.5]] (float64)
+ZarrIO [array([1, 2]), array([1.5, 2.5])] -> [[1.0, 2.0], [1.5, 2.5]] (float64)
+ZarrIO [1, None] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+ZarrIO [1.5, None] -> [1.5, nan] (float64)
+ZarrIO [1, 2.7, None] -> [1.0, 2.7, nan] (float64)
+ZarrIO [True, None] -> [True, False] (bool)
+ZarrIO [1, '2'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings.
+ZarrIO ['a', 1] -> ['a', '1'] (object)
+ZarrIO [9007199254740993, 2.5] -> [9007199254740992.0, 2.5] (float64)
+ZarrIO [np.int64(1152921504606846977), np.uint64(5)] -> [1152921504606846977, 5] (int64)
+ZarrIO [np.int64(1), np.uint64(9223372036854775808)] -> OverflowError: Python int too large to convert to C long
+ZarrIO ['a', b'b'] -> ['a', 'b'] (object)
+time to infer the type of 1,000,000 floats: 0.34 s
+time to infer the type of 1,000,000 strings: 0.12 s
