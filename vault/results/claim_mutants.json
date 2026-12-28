@@ -2,9 +2,9 @@
  {
   "n": 1,
   "file": "vault/done.py",
-  "was": "or print_of(words) != b[\"words\"]",
-  "became": "",
-  "noticed by": "test_the_tour_works_and_says_that_its_stamp_is_practice"
+  "was": "or print_of(words) != claim.body[\"words\"]:\n        found.changed",
+  "became": "or False:\n        found.changed",
+  "noticed by": "test_3_list_and_the_checkers_step_look_as_closely_as_verify[words]"
  },
  {
   "n": 2,
@@ -23,8 +23,8 @@
  {
   "n": 4,
   "file": "vault/done.py",
-  "was": "                fits_time(found, r, read(there[k - 1]))\n",
-  "became": "",
+  "was": "                    fits_time(found, r, records_then[-1])\n",
+  "became": "                    pass\n",
   "noticed by": "test_a_claim_dated_before_the_log_it_covers"
  },
  {
@@ -32,216 +32,482 @@
   "file": "vault/done.py",
   "was": "(theirs.chain, theirs.n, theirs.mark) != (s[\"id\"], s[\"record\"], s[\"fingerprint\"])",
   "became": "False",
-  "noticed by": "test_a_changed_claim_file_is_caught_by_the_reader[session]"
+  "noticed by": "test_5_another_session_with_as_many_pieces"
  },
  {
   "n": 6,
   "file": "vault/done.py",
-  "was": "b.get(\"about\") == claim.mark and all(b.get(k) == claim.body[k] for k in REPEATED)",
+  "was": "b[\"about\"] == claim.mark and all(b[k] == claim.body[k] for k in REPEATED)",
   "became": "True",
-  "noticed by": "test_a_verdict_signed_by_a_real_checker_that_names_one_claim_and_means_another"
+  "noticed by": "test_3_list_and_the_checkers_step_look_as_closely_as_verify[verdict]"
  },
  {
   "n": 7,
   "file": "vault/done.py",
   "was": "\"\" if self.checkers.signed_by(r, name) else",
   "became": "\"\" if True else",
-  "noticed by": "test_no_verdict_a_failed_one_and_a_passed_one_are_told_apart"
+  "noticed by": "test_11_verdicts_that_do_not_count_are_still_named"
  },
  {
   "n": 8,
   "file": "vault/done.py",
-  "was": "fits, name = signed_with(v, str(key)), print_of_key(str(key))",
-  "became": "fits, name = True, print_of_key(str(key))",
-  "noticed by": "test_a_reader_is_not_fooled_by_a_verdict_under_a_trusted_checkers_name"
+  "was": "if signed_with(v, t.key)), None)",
+  "became": "if True), None)",
+  "noticed by": "test_4_the_readers_own_keys_say_who_signed"
  },
  {
   "n": 9,
   "file": "vault/done.py",
-  "was": "\"\" if key in good else",
-  "became": "\"\" if True else",
-  "noticed by": "test_from_done_to_a_date_that_others_can_check"
+  "was": "if any(v.record.body[\"verdict\"] == \"failed\" for v in last.values())",
+  "became": "if False",
+  "noticed by": "test_4_the_readers_own_keys_say_who_signed"
  },
  {
   "n": 10,
-  "file": "vault/done.py",
-  "was": "if any(r.body[\"verdict\"] == \"failed\" for r in last.values())",
-  "became": "if False",
-  "noticed by": "test_no_verdict_a_failed_one_and_a_passed_one_are_told_apart"
- },
- {
-  "n": 11,
   "file": "vault/done.py",
   "was": "if same_person(checker, claim.body[\"author\"]):",
   "became": "if False:",
   "noticed by": "test_who_may_give_a_verdict"
  },
  {
+  "n": 11,
+  "file": "vault/done.py",
+  "was": "                said += fits_app_row(Path(evidence).read_bytes(), claim, verdict)\n",
+  "became": "                pass\n",
+  "noticed by": "test_21_a_row_about_another_repository[o/shop-mallory/shop-False]"
+ },
+ {
   "n": 12,
   "file": "vault/done.py",
-  "was": "            fits_app_row(data, claim, verdict)\n",
-  "became": "",
-  "noticed by": "test_a_row_of_the_app_as_evidence_has_to_fit_the_claim"
+  "was": "history.sha(raws[s[\"record\"] - 1]).hex() != s[\"fingerprint\"]",
+  "became": "False",
+  "noticed by": "test_5_another_session_with_as_many_pieces"
  },
  {
   "n": 13,
   "file": "vault/done.py",
-  "was": "history.sha(raws[s[\"record\"] - 1]).hex() != s[\"fingerprint\"]",
-  "became": "False",
-  "noticed by": "test_a_shared_session_that_is_not_the_claims_own"
+  "was": "        found.add(aside, record.n, ",
+  "became": "        (lambda *x: None)(aside, record.n, ",
+  "noticed by": "test_4_the_readers_own_keys_say_who_signed"
  },
  {
   "n": 14,
   "file": "vault/done.py",
-  "was": "found.changed += [(n, name + what) for n, what in aside.changed]",
-  "became": "pass",
-  "noticed by": "test_a_breakage_with_the_whole_history_built_anew[edited after sealing]"
+  "was": "vault.sealer, only=True)",
+  "became": "vault.sealer)",
+  "noticed by": "test_1_nor_a_verdict_nor_an_older_repository_nor_a_name_of_a_file"
  },
  {
   "n": 15,
-  "file": "vault/done.py",
-  "was": "vault.sealer, only=True)",
-  "became": "vault.sealer)",
-  "noticed by": "test_a_breakage_linked_up_and_sealed_again[edited after sealing]"
+  "file": "vault/chain.py",
+  "was": "if len(missing) > wrong:",
+  "became": "if False:",
+  "noticed by": "test_6_a_claim_sealed_under_the_name_of_another_history"
  },
  {
   "n": 16,
   "file": "vault/chain.py",
-  "was": "if len(missing) > wrong:",
+  "was": "if s.kind == \"wrong\":",
   "became": "if False:",
-  "noticed by": "test_a_breakage_linked_up_and_sealed_again[edited after sealing]"
+  "noticed by": "test_13_a_hostile_file_costs_little"
  },
  {
   "n": 17,
-  "file": "vault/chain.py",
-  "was": "if s.kind == \"wrong\":",
-  "became": "if False:",
-  "noticed by": "test_a_breakage_with_the_whole_history_built_anew[edited after sealing]"
- },
- {
-  "n": 18,
   "file": "vault/chain.py",
   "was": "if s.row and own > s.row + SLACK or s.block and own > s.block + DRIFT:",
   "became": "if False:",
   "noticed by": "test_a_date_is_only_worth_what_supports_it"
  },
  {
-  "n": 19,
+  "n": 18,
   "file": "vault/chain.py",
   "was": "elif s.row and own < s.row - SLACK:",
   "became": "elif False:",
   "noticed by": "test_a_date_is_only_worth_what_supports_it"
  },
  {
-  "n": 20,
+  "n": 19,
   "file": "vault/chain.py",
   "was": "elif s.block and own < s.block - LATE:",
   "became": "elif False:",
   "noticed by": "test_a_date_is_only_worth_what_supports_it"
  },
  {
-  "n": 21,
+  "n": 20,
   "file": "vault/chain.py",
   "was": "and set_back(last.ts, r.ts)",
   "became": "and False",
   "noticed by": "test_a_date_is_only_worth_what_supports_it"
  },
  {
-  "n": 22,
+  "n": 21,
   "file": "vault/chain.py",
-  "was": "found.changed.append((n, str(exc)))",
-  "became": "pass",
-  "noticed by": "test_a_breakage_with_the_whole_history_built_anew[edited after sealing]"
+  "was": "                    found.changed.append((n, str(exc)))",
+  "became": "                    pass",
+  "noticed by": "test_2_a_damaged_history_is_a_change_wherever_someone_looks"
  },
  {
-  "n": 23,
+  "n": 22,
   "file": "vault/seals.py",
   "was": "            if found.changed:\n                raise SealError(f\"the sealed history was",
   "became": "            if False:\n                raise SealError(f\"the sealed history was",
-  "noticed by": "test_a_breakage_with_the_whole_history_built_anew[edited after sealing]"
+  "noticed by": "test_2_a_damaged_history_is_a_change_wherever_someone_looks"
  },
  {
-  "n": 24,
+  "n": 23,
   "file": "vault/seals.py",
   "was": "if rows[n - 1] != raw or row[\"body\"][\"fingerprint\"] != fingerprint.hex():",
   "became": "if False:",
   "noticed by": "test_a_careful_forger_is_caught_by_the_seal"
  },
  {
-  "n": 25,
+  "n": 24,
   "file": "vault/seals.py",
   "was": "if row[\"body\"][\"fingerprint\"] != fingerprint.hex():\n            return Standing(\"wrong\", f\"its proof",
   "became": "if False:\n            return Standing(\"wrong\", f\"its proof",
   "noticed by": "test_a_changed_claim_file_is_caught_by_the_reader[stamp]"
  },
  {
-  "n": 26,
+  "n": 25,
   "file": "vault/seals.py",
   "was": "if self.rows and self.rows.get(n, raw if n > max(self.rows) else b\"\") != raw:",
   "became": "if False:",
   "noticed by": "test_a_rewritten_history_is_caught_with_an_older_copy"
  },
  {
-  "n": 27,
+  "n": 26,
   "file": "vault/seals.py",
   "was": "            if found.changed:\n                return Standing(\"wrong\", \"; \"",
   "became": "            if False:\n                return Standing(\"wrong\", \"; \"",
   "noticed by": "test_a_breakage_with_the_whole_history_built_anew[edited after sealing]"
  },
  {
-  "n": 28,
+  "n": 27,
   "file": "vault/seals.py",
   "was": "if not ots:\n            return Standing(\"waiting\"",
   "became": "if not ots:\n            return Standing(\"sealed\"",
-  "noticed by": "test_from_done_to_a_date_that_others_can_check"
+  "noticed by": "test_4_the_readers_own_keys_say_who_signed"
  },
  {
-  "n": 29,
+  "n": 28,
   "file": "vault/seals.py",
   "was": "if s.kind != \"final\" or found.bare:",
   "became": "if False:",
   "noticed by": "test_from_done_to_a_date_that_others_can_check"
  },
  {
-  "n": 30,
+  "n": 29,
   "file": "vault/seals.py",
-  "was": "s.time if s.kind == \"final\" else 0)",
-  "became": "1.0)",
-  "noticed by": "test_from_done_to_a_date_that_others_can_check"
+  "was": "self.times[n - 1], s.time if s.kind == \"final\" else 0",
+  "became": "self.times[n - 1], 1.0",
+  "noticed by": "test_9_kept_stamps_that_end_before_the_claim"
  },
  {
-  "n": 31,
+  "n": 30,
   "file": "vault/seals.py",
   "was": "self.times[-1] if self.times else 0",
   "became": "0",
   "noticed by": "test_a_date_is_only_worth_what_supports_it"
  },
  {
-  "n": 32,
+  "n": 31,
   "file": "vault/seals.py",
   "was": "or history.seal(rows[after:seal.seq], seal.ts) != seal",
   "became": "",
   "noticed by": "test_a_prepared_stamp_that_no_longer_fits_is_not_sent"
  },
  {
-  "n": 33,
+  "n": 32,
   "file": "vault/__main__.py",
   "was": "if not stamper:",
   "became": "if False:",
   "noticed by": "test_stamping_is_off_shown_first_and_sends_only_what_was_shown"
  },
  {
-  "n": 34,
+  "n": 33,
   "file": "vault/__main__.py",
   "was": "        if not a.send:",
   "became": "        if False:",
   "noticed by": "test_stamping_is_off_shown_first_and_sends_only_what_was_shown"
  },
  {
-  "n": 35,
+  "n": 34,
   "file": "vault/connector.py",
   "was": "    return app\n",
   "became": "    vault.sealer.prepare(); __import__('urllib.request').request.urlopen('http://127.0.0.1:9')\n    return app\n",
-  "noticed by": "test_the_connector_can_neither_stamp_nor_spend_nor_judge"
+  "noticed by": "test_10_the_connector_says_it_too"
+ },
+ {
+  "n": 35,
+  "file": "vault/done.py",
+  "was": "fits(COMMIT, b[\"commit\"]) and fits(NAME, b[\"author\"])",
+  "became": "True",
+  "noticed by": "test_1_no_field_of_a_record_can_write_a_line_of_the_report"
+ },
+ {
+  "n": 36,
+  "file": "vault/done.py",
+  "was": "and fits(SESSION, s[\"id\"]) and fits(MARK, s[\"fingerprint\"])",
+  "became": "",
+  "noticed by": "test_1_no_field_of_a_record_can_write_a_line_of_the_report"
+ },
+ {
+  "n": 37,
+  "file": "vault/done.py",
+  "was": "text_of(b[\"repository\"], 300)",
+  "became": "True",
+  "noticed by": "test_1_no_field_of_a_record_can_write_a_line_of_the_report"
+ },
+ {
+  "n": 38,
+  "file": "vault/done.py",
+  "was": "fits(NAME, b[\"checker\"]) and text_of(b[\"how\"], 300)",
+  "became": "True",
+  "noticed by": "test_1_nor_a_verdict_nor_an_older_repository_nor_a_name_of_a_file"
+ },
+ {
+  "n": 39,
+  "file": "vault/done.py",
+  "was": "if fits(PLAIN_ADDRESS, repository) else quoted(repository, 300)",
+  "became": "",
+  "noticed by": "test_1_no_field_of_a_record_can_write_a_line_of_the_report"
+ },
+ {
+  "n": 40,
+  "file": "vault/chain.py",
+  "was": "one_line(x, 700)",
+  "became": "x",
+  "noticed by": "test_1_nor_a_verdict_nor_an_older_repository_nor_a_name_of_a_file"
+ },
+ {
+  "n": 41,
+  "file": "vault/__main__.py",
+  "was": "builtins.print(*map(plain, text), **options)",
+  "became": "builtins.print(*text, **options)",
+  "noticed by": "test_reading_a_log_on_a_terminal_cannot_steer_it"
+ },
+ {
+  "n": 42,
+  "file": "vault/chain.py",
+  "was": "            if not damaged:\n                found.changed.append((len(raws) + 1, str(exc)))",
+  "became": "            pass",
+  "noticed by": "test_2_a_damaged_history_is_a_change_wherever_someone_looks"
+ },
+ {
+  "n": 43,
+  "file": "vault/done.py",
+  "was": "        if not lines and not found.changed:",
+  "became": "        if False:",
+  "noticed by": "test_2_an_empty_list_is_no_good_sign"
+ },
+ {
+  "n": 44,
+  "file": "vault/done.py",
+  "was": "found.add(Findings(own.changed, own.open, [], own.dates), r.n, \"\")",
+  "became": "pass",
+  "noticed by": "test_3_list_and_the_checkers_step_look_as_closely_as_verify[words]"
+ },
+ {
+  "n": 45,
+  "file": "vault/done.py",
+  "was": "        if not claim or words and print_of(words)",
+  "became": "        if False and print_of(words)",
+  "noticed by": "test_3_list_and_the_checkers_step_look_as_closely_as_verify[words]"
+ },
+ {
+  "n": 46,
+  "file": "vault/done.py",
+  "was": "        if not words:\n            raise VaultError(f\"nothing was signed",
+  "became": "        if False:\n            raise VaultError(f\"nothing was signed",
+  "noticed by": "test_3_list_and_the_checkers_step_look_as_closely_as_verify[words]"
+ },
+ {
+  "n": 47,
+  "file": "vault/done.py",
+  "was": "sorted(verdicts, key=lambda v: v.record.n)",
+  "became": "verdicts",
+  "noticed by": "test_4_the_readers_own_keys_say_who_signed"
+ },
+ {
+  "n": 48,
+  "file": "vault/done.py",
+  "was": "    if other and not any(same_person(n, checker) for n in signer.names):",
+  "became": "    if False:",
+  "noticed by": "test_4_the_readers_own_keys_say_who_signed"
+ },
+ {
+  "n": 49,
+  "file": "vault/done.py",
+  "was": "    if any(same_person(n, author) for n in signer.names):",
+  "became": "    if False:",
+  "noticed by": "test_4_an_author_cannot_pass_a_claim_under_another_name"
+ },
+ {
+  "n": 50,
+  "file": "vault/done.py",
+  "was": "raws, own = shared.chain.raws(), shared.verify()",
+  "became": "raws, own = shared.chain.raws(), Findings()",
+  "noticed by": "test_5_the_whole_shared_session_is_looked_at"
+ },
+ {
+  "n": 51,
+  "file": "vault/chain.py",
+  "was": "if of and s.of and s.of != of.hex():",
+  "became": "if False:",
+  "noticed by": "test_6_a_claim_sealed_under_the_name_of_another_history"
+ },
+ {
+  "n": 52,
+  "file": "vault/done.py",
+  "was": "if repository and not (len(repository) <= 300 and REPOSITORY.fullmatch(repository)):",
+  "became": "if False:",
+  "noticed by": "test_7_a_repository_is_a_name_or_an_address[o/shop. Verdict: PASSED]"
+ },
+ {
+  "n": 53,
+  "file": "vault/done.py",
+  "was": "if x and x.kind == \"done\" and x.n not in seen and shaped(x) and mine and text(x.n) == mine:",
+  "became": "if False:",
+  "noticed by": "test_8_a_failed_claim_is_not_washed_by_saying_it_again"
+ },
+ {
+  "n": 54,
+  "file": "vault/done.py",
+  "was": "while (n := at.body[\"replaces\"]) and len(seen) < 20:",
+  "became": "while (n := 0):",
+  "noticed by": "test_8_a_failed_claim_is_not_washed_by_saying_it_again"
+ },
+ {
+  "n": 55,
+  "file": "vault/seals.py",
+  "was": "if self.kept and n > self.reach else \"\"",
+  "became": "if False else \"\"",
+  "noticed by": "test_9_kept_stamps_that_end_before_the_claim"
+ },
+ {
+  "n": 56,
+  "file": "vault/__main__.py",
+  "was": "        print(f\"NOT YET SEALED: {p}\")",
+  "became": "        pass",
+  "noticed by": "test_10_what_has_no_seal_yet_is_said_at_once"
+ },
+ {
+  "n": 57,
+  "file": "vault/__main__.py",
+  "was": "    return 3 if problems else 0",
+  "became": "    return 0",
+  "noticed by": "test_10_what_has_no_seal_yet_is_said_at_once"
+ },
+ {
+  "n": 58,
+  "file": "vault/done.py",
+  "was": "tidy(claim, known), one_line",
+  "became": "tidy(claim), one_line",
+  "noticed by": "test_12_a_named_secret_goes_nowhere"
+ },
+ {
+  "n": 59,
+  "file": "vault/done.py",
+  "was": " tidy(how, known)[:300]",
+  "became": " tidy(how)[:300]",
+  "noticed by": "test_12_a_named_secret_goes_nowhere"
+ },
+ {
+  "n": 60,
+  "file": "vault/done.py",
+  "was": "or re.search(r\"(?<!//git)(?<!^git)@\", repository)",
+  "became": "",
+  "noticed by": "test_12_an_address_with_something_before_the_at[https://blue-lamp@git.example.org/shop.git]"
+ },
+ {
+  "n": 61,
+  "file": "app/stamp.py",
+  "was": "if steps > MOST_STEPS or ends > MOST_ENDS or named > MOST_BLOCKS:",
+  "became": "if False:",
+  "noticed by": "test_13_a_hostile_file_costs_little"
+ },
+ {
+  "n": 62,
+  "file": "vault/done.py",
+  "was": "if commit and not WHOLE.fullmatch(commit):",
+  "became": "if False:",
+  "noticed by": "test_14_a_new_claim_names_its_commit_in_full"
+ },
+ {
+  "n": 63,
+  "file": "vault/done.py",
+  "was": "(a SHORT id: another commit can be made that fits it)",
+  "became": "",
+  "noticed by": "test_14_a_new_claim_names_its_commit_in_full"
+ },
+ {
+  "n": 64,
+  "file": "vault/sessions.py",
+  "was": "        if rows:\n            found.changed.append((0,",
+  "became": "        if False:\n            found.changed.append((0,",
+  "noticed by": "test_6_a_claim_sealed_under_the_name_of_another_history"
+ },
+ {
+  "n": 65,
+  "file": "vault/done.py",
+  "was": "\", who is not its author.\"",
+  "became": "\".\"",
+  "noticed by": "test_16_who_replaced_a_claim_is_told"
+ },
+ {
+  "n": 66,
+  "file": "vault/done.py",
+  "was": "new = [p for p in pieces if p > before]",
+  "became": "new = pieces[-1:]",
+  "noticed by": "test_18_a_claim_covers_what_was_locked_since_the_last_one"
+ },
+ {
+  "n": 67,
+  "file": "vault/done.py",
+  "was": "if (pieces := claim.body[\"session\"][\"pieces\"]) and pieces[1] != there:",
+  "became": "if False:",
+  "noticed by": "test_17_the_pieces_are_compared_with_the_sessions_record[pieces1-1]"
+ },
+ {
+  "n": 68,
+  "file": "vault/done.py",
+  "was": "if not isinstance(thing, dict) or set(thing) != names:",
+  "became": "if False:",
+  "noticed by": "test_19_nothing_can_be_added_to_a_claim_file"
+ },
+ {
+  "n": 69,
+  "file": "vault/done.py",
+  "was": "if len(out := dict(pairs)) != len(pairs):",
+  "became": "if len(out := dict(pairs)) < 0:",
+  "noticed by": "test_19_nothing_can_be_added_to_a_claim_file"
+ },
+ {
+  "n": 70,
+  "file": "vault/seals.py",
+  "was": "set(p) != {\"row\", \"stamp\"} or ",
+  "became": "",
+  "noticed by": "test_19_nothing_can_be_added_to_a_claim_file"
+ },
+ {
+  "n": 71,
+  "file": "vault/done.py",
+  "was": "    if len(set(numbers)) != len(numbers):",
+  "became": "    if False:",
+  "noticed by": "test_19_nothing_can_be_added_to_a_claim_file"
+ },
+ {
+  "n": 72,
+  "file": "vault/done.py",
+  "was": "if mine and mine != repo.lower() and",
+  "became": "if False and",
+  "noticed by": "test_21_a_row_about_another_repository[o/shop-mallory/shop-False]"
+ },
+ {
+  "n": 73,
+  "file": "vault/done.py",
+  "was": "in (\"Cc\", \"Cs\", \"Zl\", \"Zp\")",
+  "became": "in (\"Cc\", \"Zl\", \"Zp\")",
+  "noticed by": "test_13_an_odd_file_gets_an_answer_and_no_crash[\"\\\\ud800\"]"
  }
 ]

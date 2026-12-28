@@ -18,10 +18,11 @@ from app import stamp
 from app.history import sha
 from app.store import Store
 from vault.base import VaultError, canonical
+from vault.chain import Findings
 from vault.done import REPEATED, Claims, check_file
 from vault.memory import Memory, ssh_keygen
 from vault.seals import Carried
-from vault.sessions import Vault
+from vault.sessions import Shared, Vault
 from vault.tests.conftest import line
 from vault.tests.test_done import COMMIT, a_session, claims, looking, older_claim, ROOT, stamped      # noqa: F401 (claims is a fixture)
 from vault.tests.test_sessions import cli
@@ -78,7 +79,8 @@ def test_1_no_field_of_a_record_can_write_a_line_of_the_report(vault, claims, tm
         own, theirs = claims.verify(n)
         for out in (text, own):
             assert not any(x.startswith((FORGED.strip(), "Verdict: PASSED")) for x in only_plain(out)), (field, end)
-        assert found.code == theirs.code == 1 or field == "text" or field == "repository" and 'Repository: "x' in text, (field, end)      # in quotes
+        quoted = field in ("text", "repository") and end in ENDS[-2:]     # free text, which hides nothing once it stands in quotes
+        assert (found.code, theirs.code) == ((3, 0) if quoted else (1, 1)), (field, end)
         only_plain(found.text()), only_plain(theirs.text())
     lines = only_plain(cli(vault, "claim", "list", ok=1))
     assert not any(x.startswith((FORGED.strip(), "Verdict: PASSED")) for x in lines)
@@ -94,6 +96,8 @@ def test_1_nor_a_verdict_nor_an_older_repository_nor_a_name_of_a_file(vault, cla
         text, found = claims.verify(1)
         lines = only_plain(text + "\n" + found.text())
         assert found.code == 1 and FORGED.strip() not in lines and f"record {n} is not a verdict as this tool writes it" in found.text()
+    noted = Findings([(1, f"x\n{FORGED}\x1b[8m")], [f"x\r{FORGED}"], [f"x\u2028{FORGED}"], ["x" * 10_000 + FORGED]).text()     # whoever wrote it in there
+    assert FORGED.strip() not in only_plain(noted) and len(noted) < 5000
     odd = tmp_path / f"none\n{FORGED}\x1b[8m.json"
     assert FORGED.strip() not in only_plain(cli(vault, "claim", "check", odd, ok=2))
     odd.write_text("{}")
@@ -221,6 +225,21 @@ def test_5_the_whole_shared_session_is_looked_at(vault, claims, calendar, tmp_pa
     assert look().code == 3 and "has no seal" in look().text()
 
 
+def test_5_another_session_with_as_many_pieces(vault, claims, tmp_path):
+    a, b = [a_session(vault, tmp_path, x, f"one {x}")[0] for x in "ab"]
+    claims.seal("The work is done now", COMMIT, "ann", a)
+    f = by_hand(vault, 1, tmp_path / "c.json", a, 1)
+    assert check_file(tmp_path / "c.json", Carried())[1].code == 3
+    by_hand(vault, 1, tmp_path / "x.json", b, 1)                                # the other session's record beside the claim
+    assert "is not the one this claim was made with" in check_file(tmp_path / "x.json", Carried())[1].text()
+    vault.share(b, tmp_path / "other"), vault.share(a, tmp_path / "shared")
+    assert "the shared session is not the one this claim was made with" in check_file(tmp_path / "c.json", Carried(), session=tmp_path / "other")[1].text()
+    r = json.loads(f["session"]["record"])                                      # the same session's name on a record made anew, which is whole in itself
+    (tmp_path / "shared/records.jsonl").write_bytes(canonical({**r, "salt": "00" * 32}) + b"\n"), shutil.rmtree(tmp_path / "shared/proofs")
+    assert Shared(tmp_path / "shared").verify().code == 3
+    assert "the shared session is not the one this claim was made with" in check_file(tmp_path / "c.json", Carried(), session=tmp_path / "shared")[1].text()
+
+
 def test_6_a_claim_sealed_under_the_name_of_another_history(vault, claims, tmp_path):
     claims.seal("An honest first claim", "", "ann")
     older_claim(claims, "All 12 tests pass")
@@ -346,7 +365,7 @@ def test_12_a_named_secret_goes_nowhere(vault, claims, tmp_path):
                                      "blue-lamp@git.example.org:o/shop.git", "https://git.example.org/shop.git?key=blue-lamp", "git@git.example.org:blue-lamp@x/shop.git",
                                      "https://git.example.org/shop.git#blue-lamp", "https://blue-lamp%40git.example.org/shop.git"])
 def test_12_an_address_with_something_before_the_at(vault, claims, address):
-    with pytest.raises(VaultError, match="nothing was sealed"):
+    with pytest.raises(VaultError, match="may have a secret in it" if "@" in address or "?" in address else "nothing was sealed"):
         claims.seal("The shop builds again", COMMIT, "ann", repository=address)
     for honest in ("git@git.example.org:o/shop.git", "ssh://git@git.example.org/o/shop.git", "https://git.example.org:8443/o/shop.git", "o/shop", "shop"):
         claims.seal("The shop builds again", COMMIT, "ann", repository=honest)
@@ -556,7 +575,7 @@ def test_hostile_keys_beside_a_verdict_are_neither_run_nor_shown(vault, claims, 
     claims.chain.add(claims.checkers.sign(claims.chain.draft("verdict", {**good, "verdict": "passed"}), tmp_path / "eve"))
     raw = base64.b64decode(key_of(tmp_path / "eve"))[15:]
     kinds = (b"../../x", b"ssh-ed25519\n* ssh-ed25519", b"cert-authority", b"", b"$(touch OWNED)", b"\x1b[8m", b"\xff")
-    for key in [base64.b64encode(struct.pack(">I", len(k)) + k + raw).decode() for k in kinds] + ["\x1b[8m", "\n* ssh-ed25519 " + key_of(tmp_path / "eve")]:
+    for key in [base64.b64encode(struct.pack(">I", len(k)) + k + raw).decode() for k in kinds] + ["\x1b[8m", "\ud800", "\n* ssh-ed25519 " + key_of(tmp_path / "eve")]:
         by_hand(vault, 1, tmp_path / "c.json", verdicts=[(2, key), (3, key)])
         text, found = check_file(tmp_path / "c.json", Carried(), [tmp_path / "bob.pub"])
         only_plain(text + found.text())
