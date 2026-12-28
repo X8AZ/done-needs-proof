@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T20:24:35+00:00",
+  "ran_at": "2026-12-28T20:50:39+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/pynlme_7/claims.json",
-    "sha256": "56c02dc6881301f510655551b35743a3192bd5d7cc74a7e7d7e99ffbdfb8fae5"
+    "sha256": "8b6418c74c2c5e9895120610b55e3237563414f8712d47d00523bce6ee9b2a05"
   },
   "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 23.0
+      "seconds": 12.9
     },
     {
       "id": "PYNLME-7-2",
@@ -79,7 +79,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 259.7
+      "seconds": 164.4
     },
     {
       "id": "PYNLME-7-3",
@@ -116,6 +116,35 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "PYNLME-7-4",
+      "claim": "Of 15 inputs the report does not mention, 4 behave as they should before patch.diff and all 15 after it",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pynlme==0.5.1 --with numpy==2.6.0 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "4 of 15 inputs as they should be",
+        "after the patch: exit 0",
+        "15 of 15 inputs as they should be"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    if optim_fun.lower() != \"fminsearch\":",
+        "replace": "+    if optim_fun.lower() != optim_fun.lower():"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   TolFun=1e-4 stops earlier: 94.02457697290808\n  ok   full covariance, TolFun=1e-2 changes the fit: (94.5213124943381, 94.88405567787196)\n  ok   TolFun=None is an error, as it already is for LME: TypeError\n  15 of 15 inputs as they should be",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    if optim_fun.lower() != \"fminsearch\":' replaced by '+    if optim_fun.lower() != optim_fun.lower():' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 47.7
     }
   ]
 }
