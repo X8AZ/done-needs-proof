@@ -64,7 +64,7 @@
       "claim": "With patch.diff, np.greater(x, 1) and np.allclose are right with the default array_op_method and answer on raw values with 'raw', where 8 of 48 plain results differ from NumPy on the real values",
       "cmd": "uv run --quiet --no-project --python 3.13 --with numpy==2.6.0 python check_patch.py --review",
       "expect_all": [
-        "raw: 40 plain results as NumPy gives, 8 not:",
+        "raw: 40 plain results as NumPy gives, 8 not: isin modf divmod frexp unique_i meshgrid histogram broadcast_arrays",
         "int: 48 plain results as NumPy gives, 0 not:",
         "repr: np.greater(x, 1) is ndarray bool array([ True, False, False, False])",
         "raw: np.greater(x, 1) is ndarray bool array([ True, False, False,  True])",
