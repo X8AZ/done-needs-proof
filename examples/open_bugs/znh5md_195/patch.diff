@@ -1,0 +1,63 @@
+diff --git a/tests/test_extend.py b/tests/test_extend.py
+index e7b130d..7e010c3 100644
+--- a/tests/test_extend.py
++++ b/tests/test_extend.py
+@@ -1,4 +1,6 @@
+ import h5py
++import numpy as np
++import numpy.testing as npt
+ import rdkit2ase
+ 
+ import znh5md
+@@ -40,6 +42,28 @@ def test_extend_different_size(tmp_path):
+         assert f["particles/atoms/position/value"].shape == (2, 4, 3)
+ 
+ 
++def test_extend_store_time(tmp_path):
++    water = rdkit2ase.smiles2atoms("O")
++    labeled = water.copy()
++    labeled.info["val"] = 1
++
++    io = znh5md.IO(tmp_path / "test.h5", store="time", timestep=0.5)
++    io.extend([water] * 3)
++    io.extend([labeled] * 2)
++    io.extend([labeled] * 4)
++
++    with h5py.File(io.filename, "r") as f:
++        for path in [
++            "particles/atoms/species",
++            "particles/atoms/position",
++            "particles/atoms/box/edges",
++            "observables/atoms/val",
++        ]:
++            assert len(f[path]["value"]) == 9
++            npt.assert_array_equal(f[path]["step"][:], np.arange(1, 10))
++            npt.assert_array_equal(f[path]["time"][:], np.arange(1, 10) * 0.5)
++
++
+ def test_extend_misssing(tmp_path):
+     water = rdkit2ase.smiles2atoms("O")
+     ammonia = rdkit2ase.smiles2atoms("N")
+diff --git a/znh5md/interface/write.py b/znh5md/interface/write.py
+index 5f41659..fad5773 100644
+--- a/znh5md/interface/write.py
++++ b/znh5md/interface/write.py
+@@ -142,12 +142,14 @@ def extend_group(
+         fill_dataset(grp["value"], data, shift, entry.fillvalue)
+ 
+     if store == "time":
++        # ref_length does not include the frames that were just added
++        n_frames = len(grp["value"])
+         step_ds = grp["step"]
+-        step_ds.resize((ref_length,))
+-        step_ds[:] = np.arange(1, ref_length + 1)
++        step_ds.resize((n_frames,))
++        step_ds[:] = np.arange(1, n_frames + 1)
+         time_ds = grp["time"]
+-        time_ds.resize((ref_length,))
+-        time_ds[:] = np.arange(1, ref_length + 1) * timestep
++        time_ds.resize((n_frames,))
++        time_ds[:] = np.arange(1, n_frames + 1) * timestep
+ 
+ 
+ def extend(self: "IO", data: list[ase.Atoms]) -> None:

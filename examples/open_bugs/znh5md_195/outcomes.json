@@ -1,0 +1,2070 @@
+{
+"tests/format/test_info_array_calc.py::test_arrays[dict-value5-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_arrays[dict_dict-value8-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_arrays[dict_str-value6-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_arrays[float-3.14-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_arrays[list_array-value7-assert_allclose_list]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_arrays[list_float-value3-assert_allclose]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_arrays[list_str-value4-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_arrays[ndarray-value2-assert_allclose]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_arrays[str-Hello World-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_calc[dict-value5-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_calc[dict_dict-value8-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_calc[dict_str-value6-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_calc[float-3.14-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_calc[list_array-value7-assert_allclose_list]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_calc[list_float-value3-assert_allclose]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_calc[list_str-value4-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_calc[ndarray-value2-assert_allclose]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_calc[str-Hello World-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_info[dict-value5-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_info[dict_dict-value8-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_info[dict_str-value6-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_info[float-3.14-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_info[list_array-value7-assert_allclose_list]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_info[list_float-value3-assert_allclose]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_info[list_str-value4-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_info[ndarray-value2-assert_allclose]": [
+"passed",
+"passed"
+],
+"tests/format/test_info_array_calc.py::test_info[str-Hello World-assert_equal]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[frames_with_residuenames]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[s22]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[s22_all_properties]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[s22_energy]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[s22_energy_forces]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[s22_illegal_calc_results]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[s22_info_arrays_calc_missing_inbetween]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[s22_mixed_pbc_cell]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_getitem[s22_no_ascii]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[False-frames_with_residuenames]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[False-s22]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[False-s22_all_properties]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[False-s22_energy]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[False-s22_energy_forces]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[False-s22_illegal_calc_results]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[False-s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[False-s22_mixed_pbc_cell]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[False-s22_no_ascii]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[True-frames_with_residuenames]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[True-s22]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[True-s22_all_properties]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[True-s22_energy]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[True-s22_energy_forces]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[True-s22_illegal_calc_results]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[True-s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[True-s22_mixed_pbc_cell]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_frames_iter[True-s22_no_ascii]": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_len": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_serialisation_s22": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_serialisation_s22_energy": [
+"passed",
+"passed"
+],
+"tests/serialization/test_serialisation.py::test_serialisation_s22_energy_forces": [
+"passed",
+"passed"
+],
+"tests/test_append_new_keys.py::test_append_new_calc": [
+"passed",
+"passed"
+],
+"tests/test_append_new_keys.py::test_append_new_keys_arrays": [
+"passed",
+"passed"
+],
+"tests/test_append_new_keys.py::test_append_new_keys_info": [
+"passed",
+"passed"
+],
+"tests/test_append_new_keys.py::test_append_new_keys_info_non_ascii": [
+"passed",
+"passed"
+],
+"tests/test_arrays_str.py::test_pdb_repeat": [
+"passed",
+"passed"
+],
+"tests/test_ase_plugin.py::test_append": [
+"passed",
+"passed"
+],
+"tests/test_ase_plugin.py::test_read_multiple": [
+"passed",
+"passed"
+],
+"tests/test_ase_plugin.py::test_read_one": [
+"passed",
+"passed"
+],
+"tests/test_ase_plugin.py::test_write_multiple": [
+"passed",
+"passed"
+],
+"tests/test_ase_plugin.py::test_write_one": [
+"passed",
+"passed"
+],
+"tests/test_cli.py::test_convert": [
+"passed",
+"passed"
+],
+"tests/test_cli.py::test_export": [
+"passed",
+"passed"
+],
+"tests/test_cli.py::test_version": [
+"passed",
+"passed"
+],
+"tests/test_connectivity.py::test_connectivity": [
+"passed",
+"passed"
+],
+"tests/test_data_types.py::test_dict_data": [
+"passed",
+"passed"
+],
+"tests/test_data_types.py::test_int_info_data": [
+"passed",
+"passed"
+],
+"tests/test_data_types.py::test_list_data": [
+"passed",
+"passed"
+],
+"tests/test_data_types.py::test_multiple_molecules_with_diff_length_dicts": [
+"passed",
+"passed"
+],
+"tests/test_data_types.py::test_smiles": [
+"passed",
+"passed"
+],
+"tests/test_data_types.py::test_very_long_text_data": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets[s22]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets[s22_all_properties]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets[s22_energy]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets[s22_illegal_calc_results]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets[s22_mixed_pbc_cell]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets[s22_nested_calc]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets[water]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets_extxyz[s22]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets_extxyz[s22_all_properties]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets_extxyz[s22_energy]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets_extxyz[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets_extxyz[s22_mixed_pbc_cell]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets_extxyz[water]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_datasets_h5py[s22_info_arrays_calc-linear]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_pbc": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_save_load_save_load": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_slicing": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_time_step[0.5]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_time_step[1.0]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_two_datasets[linear]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_two_datasets_file_factory[linear]": [
+"passed",
+"passed"
+],
+"tests/test_datasets.py::test_two_datasets_file_handle[linear]": [
+"passed",
+"passed"
+],
+"tests/test_empty.py::test_empty": [
+"passed",
+"passed"
+],
+"tests/test_empty.py::test_empty_array": [
+"passed",
+"passed"
+],
+"tests/test_empty.py::test_empty_calc": [
+"passed",
+"passed"
+],
+"tests/test_empty.py::test_empty_info": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_array_dict": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_array_dict_missing": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_array_int": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_array_int_missing": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_array_str": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_array_str_missing": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_int_missing_first": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_array_int": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_array_int_missing": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_array_str": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_array_str_missing": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_dict": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_dict_missing": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_int": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_int_missing": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_str": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_entry_list_str_missing": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_list_list_ndarray": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_list_list_str_missing": [
+"passed",
+"passed"
+],
+"tests/test_entry.py::test_list_list_str_special": [
+"passed",
+"passed"
+],
+"tests/test_extend.py::test_extend_different_size": [
+"passed",
+"passed"
+],
+"tests/test_extend.py::test_extend_misssing": [
+"passed",
+"passed"
+],
+"tests/test_extend.py::test_extend_same_size": [
+"passed",
+"passed"
+],
+"tests/test_extend.py::test_extend_store_time": [
+null,
+"passed"
+],
+"tests/test_h5md_path.py::test_get_h5md_path": [
+"passed",
+"passed"
+],
+"tests/test_high_dim_data.py::test_high_dim_data_arrays": [
+"passed",
+"passed"
+],
+"tests/test_high_dim_data.py::test_high_dim_data_info": [
+"passed",
+"passed"
+],
+"tests/test_inconsistent_data.py::test_keys_missing": [
+"passed",
+"passed"
+],
+"tests/test_inconsistent_data.py::test_velocity[after]": [
+"passed",
+"passed"
+],
+"tests/test_inconsistent_data.py::test_velocity[before]": [
+"passed",
+"passed"
+],
+"tests/test_inconsistent_data.py::test_velocity[middle]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_IO_append": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_IO_extend": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_IO_len": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_arrays[stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_ase_info_key_value_error_info[stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_author_creater": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_chunk_size[4]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_chunk_size[None]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_chunk_size[chunk_size2]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_chunk_size[chunk_size3]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_chunk_size[chunk_size4]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_convert_extxzy[False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_convert_extxzy[True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_extend_empty": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_extend_single": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_index_error": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_read": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_arrays[stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info[stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[born_effective_charges-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[charges-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dielectric_tensor-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dipole-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[dummy-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energies-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[energy-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[forces-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[free_energy-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmom-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[magmoms-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[polarization-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stress-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-born_effective_charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-charges]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-dielectric_tensor]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-dipole]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-dummy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-energies]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-forces]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-free_energy]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-magmom]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-magmoms]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-polarization]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-stress]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_not_use_ase_calc_write_info_arrays[stresses-stresses]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_np_int_getitem": [
+"skipped",
+"skipped"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[born_effective_charges-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[born_effective_charges-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[charges-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[charges-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[dielectric_tensor-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[dielectric_tensor-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[dipole-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[dipole-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[energies-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[energies-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[energy-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[energy-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[forces-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[forces-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[free_energy-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[free_energy-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[magmom-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[magmom-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[magmoms-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[magmoms-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[polarization-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[polarization-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[stress-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[stress-True]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[stresses-False]": [
+"passed",
+"passed"
+],
+"tests/test_io.py::test_use_ase_calc_write_info_arrays[stresses-True]": [
+"passed",
+"passed"
+],
+"tests/test_mask.py::test_masked[int]": [
+"passed",
+"passed"
+],
+"tests/test_mask.py::test_masked[iter]": [
+"passed",
+"passed"
+],
+"tests/test_mask.py::test_masked[list]": [
+"passed",
+"passed"
+],
+"tests/test_mask.py::test_masked[slice]": [
+"passed",
+"passed"
+],
+"tests/test_mask.py::test_masked_slice[int]": [
+"passed",
+"passed"
+],
+"tests/test_mask.py::test_masked_slice[iter]": [
+"passed",
+"passed"
+],
+"tests/test_mask.py::test_masked_slice[list]": [
+"passed",
+"passed"
+],
+"tests/test_mask.py::test_masked_slice[slice]": [
+"passed",
+"passed"
+],
+"tests/test_mask.py::test_masked_variable_shape": [
+"passed",
+"passed"
+],
+"tests/test_mda.py::test_mda_read": [
+"passed",
+"passed"
+],
+"tests/test_mda.py::test_mda_read_convert": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays[inp0-expected0-0]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays[inp1-expected1-nan]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays[inp2-expected2-0]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays[inp3-expected3-nan]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays[inp4-expected4-nan]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays[inp5-expected5-0]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays_concept[inp0-shape0]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays_concept[inp1-shape1]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays_concept[inp2-shape2]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays_concept[inp3-shape3]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays_concept[inp4-shape4]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_concatenate_varying_shape_arrays_concept[inp5-shape5]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[0.0-inp0]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[0.0-inp1]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[0.0-inp2]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[0.0-inp3]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[0.0-inp4]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[0.0-inp5]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[nan-inp0]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[nan-inp1]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[nan-inp2]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[nan-inp3]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[nan-inp4]": [
+"passed",
+"passed"
+],
+"tests/test_misc.py::test_decompose_varying_shape_arrays[nan-inp5]": [
+"passed",
+"passed"
+],
+"tests/test_non_ascii.py::test_info_non_ascii": [
+"passed",
+"passed"
+],
+"tests/test_pbc_group.py::test_pbc_group_water[False]": [
+"passed",
+"passed"
+],
+"tests/test_pbc_group.py::test_pbc_group_water[True]": [
+"passed",
+"passed"
+],
+"tests/test_read_write.py::test_append_false": [
+"passed",
+"passed"
+],
+"tests/test_read_write.py::test_iread": [
+"passed",
+"passed"
+],
+"tests/test_read_write.py::test_read_write": [
+"passed",
+"passed"
+],
+"tests/test_read_write.py::test_write_H": [
+"passed",
+"passed"
+],
+"tests/test_read_write.py::test_write_single": [
+"passed",
+"passed"
+],
+"tests/test_recreate_h5py_file.py::test_append_wrong_error": [
+"passed",
+"passed"
+],
+"tests/test_recreate_h5py_file.py::test_extend_wrong_error": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_arrays_list_array": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-frames_with_residuenames]": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-s22]": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-s22_all_properties]": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-s22_energy]": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-s22_energy_forces]": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-s22_illegal_calc_results]": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-s22_info_arrays_calc_missing_inbetween]": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-s22_mixed_pbc_cell]": [
+"passed",
+"passed"
+],
+"tests/test_ref_io.py::test_frames_iter[False-s22_no_ascii]": [
+"passed",
+"passed"
+],
+"tests/test_reference.py::test_DataWriter_pyh5md[linear]": [
+"passed",
+"passed"
+],
+"tests/test_reference.py::test_pyh5md_ASEH5MD[linear]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_read_arrays[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_read_box[s22_mixed_pbc_cell]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_read_empty": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_read_forces[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_read_info[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_read_position[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_read_potential_energy[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_write_arrays[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_write_box[s22_mixed_pbc_cell]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_write_forces[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_write_info[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_write_position[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_restricted_read_write.py::test_restricted_write_potential_energy[s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_single_obs_key.py::test_single_entry_arrays": [
+"passed",
+"passed"
+],
+"tests/test_single_obs_key.py::test_single_entry_calc": [
+"passed",
+"passed"
+],
+"tests/test_single_obs_key.py::test_single_entry_info": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-frames_with_residuenames]": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-s22]": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-s22_all_properties]": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-s22_energy]": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-s22_energy_forces]": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-s22_illegal_calc_results]": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-s22_info_arrays_calc]": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-s22_info_arrays_calc_missing_inbetween]": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-s22_mixed_pbc_cell]": [
+"passed",
+"passed"
+],
+"tests/test_slice_access.py::test_frames_iter[False-s22_no_ascii]": [
+"passed",
+"passed"
+],
+"tests/test_string_arrays.py::test_info_non_ascii": [
+"passed",
+"passed"
+],
+"tests/test_timestep.py::test_no_warn_correct": [
+"passed",
+"passed"
+],
+"tests/test_variable_shape_off.py::test_variable_shape_off": [
+"passed",
+"passed"
+],
+"tests/test_znh5md.py::test_creator": [
+"passed",
+"passed"
+]
+}
