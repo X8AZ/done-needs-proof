@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T07:03:24+00:00",
+  "ran_at": "2026-12-28T07:04:50+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -9,15 +9,15 @@
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/matchms_1084/claims.json",
     "sha256": "749762fe98c7f7d0d77d23758278aeec1576cfc48f6699a01beed8bd3dfde25c"
   },
-  "tree": "git commit 8880dd2faf37, plus 9 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 488e24852e3f, plus 3 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 3,
   "counts": {
-    "PASS": 2,
+    "PASS": 3,
     "FAIL": 0,
-    "UNVERIFIED": 1
+    "UNVERIFIED": 0
   },
   "skipped_ids": [],
   "results": [
@@ -55,7 +55,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 26.1
+      "seconds": 31.9
     },
     {
       "id": "MATCHMS-1084-2",
@@ -112,9 +112,9 @@
         "status": "ran",
         "exit": 1
       },
-      "verdict": "UNVERIFIED",
-      "detail": "passes here, but review_inputs.py is not committed (untracked or git-ignored), so nobody else can re-run this",
-      "seconds": 29.7
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 32.5
     }
   ]
 }
