@@ -4,12 +4,14 @@ It works by shape and by context: known token formats, names such as `password` 
 blocks, and long random-looking strings. That is guessing. It removes some harmless text and it misses some secrets; the
 README gives the measured rates. Personal data (names, addresses, card numbers) is NOT looked for.
 
-`Cleaner` is fed the log piece by piece. A value found once is also removed wherever else it stands from then on.
+`Cleaner` is fed the log piece by piece. A value found once is also removed wherever else it stands from then on, unless it is a
+short plain word, a bare number or a UUID: those would take half the log with them. `Cleaner.left` says where such a value was left.
 """
 
 from __future__ import annotations
 
 import base64
+import html
 import json
 import re
 from collections import Counter
@@ -19,7 +21,8 @@ from urllib.parse import quote
 
 @dataclass(frozen=True)
 class Removed:
-    """One removal, described without a single character of the secret, so that this list is safe to keep."""
+    """One removal, described without a single character of the secret. The length and the place are still hints, so sessions.py
+    keeps this list locked."""
     line: int           # in the session log, counted from 1
     kind: str
     length: int
@@ -179,6 +182,7 @@ COMMANDS = [(kind, needle, re.compile(p)) for kind, needle, p in [
     ("password in a command", "send", r"""\bsend\s+(?:--\s+)?\\*["'](?=[^"'\\\s]*\d)(?=[^"'\\\s]*[A-Za-z])([^"'\\\s]{6,60})\\+[rn]"""),
     ("password at a prompt", ":", r"""(?im)^[^\n:]{0,60}\b(?:password|passphrase|passcode)\b[^\n:]{0,60}:[ \t]+(?=\S*[\d!#$%&*?])(?=\S*[a-z])(\S{5,60})[ \t]*$"""),
     ("password in a command", "/", r"""\b(?:sqlplus|expdp|impdp|rman|sqlldr)\b[^\n]*?\s["']?\w+/([^\s"'@/]{3,60})@"""),
+    ("password in a command", "/user", r"""(?i)\bnet\s+use\b[^\n]{0,200}?\s/user:\S+\s+([^\s"'/\\]{4,})"""),
     ("password in a mail login", "334 ", r"""(?m)^[^\n]{0,12}334 UGFzc3dvcmQ6[^\n]*\n[^\w\n]{0,12}(?:C: )?([A-Za-z0-9+/=]{4,})"""),
     ("password typed as a name", "nvalid user", r"""\b[Ii]nvalid user (?=\S*[A-Z!#$%&*?])(?=\S*\d)([^\s\\]{8,64}) from\b"""),
     ("wallet private key", "0x", r"""\b(?:accounts?|mnemonic|deployer|signer|wallet|key)\w*\\*["']?\s*[:=]\s*\[?\s*\\*["']?(0x[0-9a-fA-F]{64})\b"""),
@@ -190,6 +194,28 @@ SEED = re.compile(r"(?i)\b(?:seed|mnemonic|recovery|backup|wallet)\b[^\n]{0,60}?
 HEX_KEY = re.compile(r"(?i)\b(?:private|secret|wallet|signing|encryption|aes|hmac)\b[^\n]{0,40}?\b((?:0x)?[0-9a-f]{32,128})\b")
 LONG = re.compile(r"[A-Za-z0-9_+/=~-]{20,}")
 BASE64 = re.compile(r"[A-Za-z0-9+/_-]{16,}={0,2}")
+
+NETRC = re.compile(r"""(?i)\bmachine\s+\S+\s+(?:(?:login|account)\s+\S+\s+){0,2}password\s+([^\s"'\\]{3,})""")
+XML = re.compile(r"""<(?P<name>[\w:.-]{3,60})(?:\s[^<>]{0,300})?>\s{0,20}(?P<bare>[^<>\n]{3,1000}?)\s{0,20}</(?P=name)>""")
+PLIST = re.compile(r"""<key>\s{0,9}(?P<name>[^<\n]{3,60}?)\s{0,9}</key>\s{0,40}<string>(?P<bare>[^<]{3,1000})</string>""")
+HTML_FIELD = re.compile(r"""(?i)<input\b(?=[^<>]{0,1000}\btype\s{0,3}=\s{0,3}\\*["']?password\b)[^<>]{0,1000}?\bvalue\s{0,3}=\s{0,3}\\*["']?([^\s"'<>\\]{3,200})""")
+YAML_BLOCK = re.compile(r"""(?m)^(?P<indent>[ \t]{0,40})(?:- )?["']?(?P<name>[\w.-]{3,60})["']?:[ \t]{0,9}[|>][-+\d]{0,3}[ \t]{0,9}\n(?P<block>(?:(?P=indent)[ \t]{1,20}[^\n]*(?:\n|\Z)){1,200})""")
+COOKIE_FILE = re.compile(r"""(?m)^[^\s\t]{3,200}\t(?:TRUE|FALSE)\t[^\t\n]{1,200}\t(?:TRUE|FALSE)\t\d{1,20}\t[^\t\n]{1,200}\t([^\s]{6,4000})""")
+COOKIE_ROW = re.compile(r"""(?i)\b[\w.-]{0,30}(?:session\w{0,10}|sid|jwt|csrf\w{0,10}|auth\w{0,10})\s?\|\s?([\w%.+/=-]{16,4000})(?=\s?\||\s|$)""")
+LINK = re.compile(r"""(?i)://[^\s"'<>]{1,300}?/(?:reset|verify|confirm|activate|invit\w{0,8}|magic\w{0,6}|password\w{0,8}|one-time|signin|login)[\w/-]{0,60}?/([\w.~-]{20,400})(?=[\s"'<>?#),;]|$)""")
+OTP_LABEL = r"(?:authenticator|totp|2fa|mfa|two[- ]factor|one[- ]time password)"
+OTP_KEY = re.compile(rf"""(?i:\b{OTP_LABEL}\b)[^\n]{{0,80}}?(?<![\w])((?:[A-Z2-7]{{4}}[ -]){{3,15}}[A-Z2-7]{{2,4}}|(?:[a-z2-7]{{4}} ){{3,15}}[a-z2-7]{{4}}|[A-Z2-7]{{16,64}})(?!\w)""")
+BYTES = re.compile(r"\[\s{0,9}(?:\d{1,3}\s{0,9},\s{0,9}){63}\d{1,3}\s{0,9}\]")                    # 64 bytes as numbers: how some wallets keep a key
+MAKER = re.compile(r"""openssl\s+rand\b|/dev/u?random\b|\btoken_(?:hex|urlsafe)\b|\bwg\s+gen(?:key|psk)\b|\b(?:pwgen|makepasswd|apg|xkcdpass)\b|\bgenerate-?password\b""")
+MADE = re.compile(r"(?m)^[ \t]{0,20}([A-Za-z0-9+/_=!@#$%^&*.-]{16,512})[ \t]{0,20}$")
+# Passwords after a label in a script or a language where the words in between do not end at a word border.
+FOREIGN_LABEL = re.compile(r"""(?i)(?:密码|密碼|口令|パスワード|暗証番号|비밀번호|패스워드|पासवर्ड|كلمة\s(?:المرور|السر)|סיסמ[הא]|رمز\sعبور|κωδικός|รหัสผ่าน|mật\skhẩu|şifre|parola|jelszó|heslo|salasana|kata\ssandi)
+    [^\n\x21-\x7e]{0,30}[:=]?[^\n\x21-\x7e]{0,6}["'`]?([\x21-\x7e]{5,60})""", re.X)
+HEX_RUN = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{24,}(?:\r?\n[0-9a-f]{2,})*(?![0-9A-Za-z])")
+HEX_DUMP = re.compile(r"(?m)(?:^[0-9a-f]{6,8}:? {1,2}(?:[0-9a-f]{2,4} {1,2}){1,16} {0,60}\|?[^\n]{0,20}(?:\n|\Z)){1,20000}")
+WRAPPED = re.compile(r"(?m)^[ \t]{0,20}(?:[A-Za-z0-9+/]{60,76}\r?\n[ \t]{0,20})+[A-Za-z0-9+/]{1,76}={0,2}[ \t]*$")
+INVISIBLE = re.compile("\x1b\\[[0-9;?]{0,20}[A-Za-z]|[\0\u200b-\u200f\u2060\ufeff\u00ad]")     # colours of a terminal, and signs nobody sees
+WIDE = str.maketrans("：＝", ":=")
 
 # -- private keys: whole blocks, and blocks with one end missing ------------------------------------------------------------------
 
@@ -253,15 +279,34 @@ def worth(v: str, strong: bool, quoted: bool, after: str = "", name: str = "") -
 
 def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, str]]:
     """Every likely secret in the text as (from, to, kind), in order, not overlapping. `key` is the name the text stood under;
-    `ids` says that this name is a known harmless one, such as a message id."""
+    `ids` says that this name usually holds an id, so a string there is not taken for a secret only because it looks random."""
+    if text.isascii() and "\x1b" not in text and "\0" not in text:
+        return look(text, key, ids)
+    text = text.translate(WIDE)
+    if not INVISIBLE.search(text):
+        return look(text, key, ids)
+    where, seen, at = [], [], 0                                 # look at what a reader sees, then go back to the places in the text itself
+    for m in [*INVISIBLE.finditer(text), None]:
+        stop = m.start() if m else len(text)
+        seen.append(text[at:stop])
+        where += range(at, stop)
+        at = m.end() if m else stop
+    return merge([(where[a], where[b - 1] + 1, kind) for a, b, kind in look("".join(seen), key, ids)])
+
+
+ID_LIKE = re.compile(r"[\w./+~-]*={0,2}|\d{4}-\d\d-\d\dT[\d:.]+Z?")
+
+
+def look(text: str, key: str, ids: bool) -> list[tuple[int, int, str]]:
     hits: list[tuple[int, int, str]] = []
 
     def add(a: int, b: int, kind: str) -> None:
         while b > a and text[b - 1] in ".,;:!?)" and kind not in ("private key", "cookies"):
             b -= 1
-        if b > a:
+        if b > a and not ("[removed: " in text[a:b] and not re.search(r"\w", LABEL.sub("", text[a:b]))):    # not what was removed before
             hits.append((a, b, kind))
 
+    known_formats_only = ids and ID_LIKE.fullmatch(text)
     strength = secret_name(key) if key and not ids else ""
     if strength and 3 < len(text) < 5000 and "\n" not in text and worth(text, strength == "strong", True, name=key) \
             and (" " not in text or strength == "strong" and text.count(" ") < 6):
@@ -274,7 +319,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
                 g = 1 if pattern.groups else 0
                 if m[g] and not dull(m[g]) and (kind != "service token" or tokenish(m[g]) or changes(m[g]) >= 0.3 and re.search(r"[a-z][A-Z]", m[g])):
                     add(*m.span(g), kind)
-    if ids:
+    if known_formats_only:
         return merge(hits)
 
     def named(pattern, kind: str) -> None:
@@ -334,9 +379,12 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
     for m in BARE_PAIR.finditer(text):
         if typed_password(m[1].rstrip(".,;:?)")) and re.search(r"[!#$%&*?@^]", m[1]) and not re.search(r"\*\*|\^", m[1]):
             add(*m.span(1), "password in a sentence")
+    done = 0
     for m in CSV_HEAD.finditer(text) if re.search(r"[,;\t]", text) else ():
-        for a, b in csv_column(text, *m.span()):
-            add(a, b, "column of secrets in a table")
+        if m.start() >= done:
+            cells, done = csv_column(text, *m.span())
+            for a, b in cells:
+                add(a, b, "column of secrets in a table")
     for m in WORDS.finditer(text):
         add(*m.span(1), "password in a sentence")
     for m in TYPED.finditer(text):
@@ -394,40 +442,136 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
             add(*m.span(1), "wallet words")
     for m in HEX_KEY.finditer(text):
         add(*m.span(1), "value next to a secret name")
+    if "assw" in lower and "machine" in lower:
+        for m in NETRC.finditer(text):
+            if not dull(m[1]):
+                add(*m.span(1), "value next to a secret name")
+    if "</" in text:
+        for pattern in (XML, PLIST):
+            for m in pattern.finditer(text):
+                strong = secret_name(m["name"])
+                if strong and "{" not in m["bare"] and worth(m["bare"], strong == "strong", True):
+                    add(*m.span("bare"), "value next to a secret name")
+    if "<input" in lower:
+        for m in HTML_FIELD.finditer(text):
+            if not dull(m[1]):
+                add(*m.span(1), "value next to a secret name")
+    for m in YAML_BLOCK.finditer(text) if re.search(r":[ \t]{0,9}[|>]", text) else ():
+        strong = secret_name(m["name"])
+        for x in re.finditer(r"[^\s][^\n]*", m["block"]) if strong else ():
+            if worth(x[0].rstrip(), strong == "strong", True):
+                add(m.start("block") + x.start(), m.start("block") + len(x[0].rstrip()) + x.start(), "value next to a secret name")
+    if "\t" in text:
+        for m in COOKIE_FILE.finditer(text):
+            add(*m.span(1), "cookies")
+    for m in COOKIE_ROW.finditer(text) if "|" in text else ():
+        if tokenish(m[1]):
+            add(*m.span(1), "cookies")
+    for m in LINK.finditer(text) if "://" in text else ():
+        if tokenish(m[1]) or random_or_hex(m[1]):
+            add(*m.span(1), "token in an address")
+    for m in OTP_KEY.finditer(text) if re.search(OTP_LABEL, lower) else ():
+        if re.search(r"[2-7]", m[1]) and len(set(m[1])) > 7:
+            add(*m.span(1), "authenticator key")
+    for m in BYTES.finditer(text) if text.count(",") > 62 else ():
+        if key_bytes([int(x) for x in re.findall(r"\d+", m[0])]):
+            add(*m.span(), "private key")
+    for m in MAKER.finditer(text):
+        for x in list(MADE.finditer(text, m.end(), m.end() + 1500))[:3]:
+            if made(x[1]):
+                add(*x.span(1), "freshly made key or password")
+    for m in FOREIGN_LABEL.finditer(text) if not text.isascii() else ():
+        if re.search(r"\d", m[1]) and re.search(r"[A-Za-z]", m[1]) and not dull(m[1]):
+            add(*m.span(1), "password in a sentence")
+    for m in HEX_RUN.finditer(text):
+        if len(h := re.sub(r"\s", "", m[0])) % 2 == 0 and tells(bytes.fromhex(h)):
+            add(*m.span(), "secret in hex")
+    for m in HEX_DUMP.finditer(text) if re.search(r"(?m)^[0-9a-f]{6,8}[: ]", text) else ():
+        if tells(undump(m[0])):
+            add(m.start(), m.start() + len(m[0].rstrip()), "secret in hex")
+    for m in WRAPPED.finditer(text):
+        if inside(re.sub(r"\s", "", m[0])) == "secret":
+            add(m.start(), m.end(), "secret in base64")
     public = [m.span() for m in PUBLIC_BLOCK.finditer(text)] if "-----BEGIN" in text else []
     for m in LONG.finditer(text):
         name = re.match(r"[A-Za-z_]\w*=(?=\w)", m[0])                                # NAME=value: only the value
         start = m.start() + (name.end() if name and not random_looking(name[0][:-1], 12) else 0)
         v = text[start:m.end()]
-        if not 20 <= len(v) <= 400 or any(a <= m.start() < b for a, b in public) or SUMS.search(text[max(0, start - 20):start]) \
+        if len(v) < 20 or any(a <= m.start() < b for a, b in public) or SUMS.search(text[max(0, start - 20):start]) \
                 or re.match(r"(?i)sha\d{1,3}-", v) or PUBLIC.search(v):
             continue
         if hidden := inside(v):
             if hidden == "secret":
                 add(start, m.end(), "secret in base64")
-        elif random_looking(v.strip("=-_/")):
+        elif len(v) <= 400 and not ids and random_looking(v.strip("=-_/")):
             add(start, m.end(), "random-looking text")
     return merge(hits)
 
 
-def csv_column(text: str, a: int, b: int):
-    """Where the values stand in the rows under a heading such as `id,login,password`."""
-    head = text[a:b]
+def key_bytes(numbers: list[int]) -> bool:
+    return len(numbers) == 64 and max(numbers) < 256 and min(numbers) >= 0 and len(set(numbers)) > 44 \
+        and numbers not in (sorted(numbers), sorted(numbers, reverse=True))
+
+
+def made(v: str) -> bool:
+    """One word on a line of its own, after a command that makes keys."""
+    return (random_or_hex(v) or random_looking(v, 16)) and not dull(v)
+
+
+def tells(data: bytes) -> bool:
+    """Is this readable text with a secret in it?"""
+    try:
+        text = data.decode("utf-8")
+    except ValueError:
+        return False
+    return 6 < len(text) < 500_000 and all(c.isprintable() or c in "\n\t\r" for c in text) and bool(find(text))
+
+
+def undump(text: str) -> bytes:
+    """The bytes behind the lines of xxd or hexdump -C."""
+    out = b""
+    for line in text.splitlines():
+        cells = re.match(r"[0-9a-f]{6,8}:? {1,2}((?:[0-9a-f]{2,4} {1,2}){1,16})", line)
+        h = "".join(cells[1].split())[:32] if cells else ""
+        out += bytes.fromhex(h[:len(h) // 2 * 2])
+    return out
+
+
+def open_table(text: str) -> str:
+    """The heading line, if the text ends inside a table with a column of secrets: more rows may follow."""
+    for m in reversed(list(CSV_HEAD.finditer(text))) if re.search(r"[,;\t]", text) else ():
+        sep, names = heading(m[0])
+        rows = text[m.end() + 1:].split("\n")
+        if text[m.end():m.end() + 1] == "\n" and names and all(len(r.split(sep)) == len(names) for r in rows[:-1]) and not rows[-1]:
+            return m[0] + "\n"
+    return ""
+
+
+def heading(head: str) -> tuple[str, list[str]]:
+    """(what separates the columns, their names), with no names if none of them is about secrets."""
     sep = max(",;\t", key=head.count)
     names = [n.strip().strip('"').lower() for n in head.split(sep)]
-    which = [i for i, n in enumerate(names) if re.fullmatch(r"(?:[\w -]*[_ -])?(?:password|passwd|pwd|pass|secret|token|api_?key)", n)]
-    if len(names) < 2 or not which:
-        return
-    at = b + 1
-    for row in text[b + 1:b + 200_000].split("\n"):
+    return sep, names if len(names) > 1 and any(COLUMN.fullmatch(n) for n in names) else []
+
+
+COLUMN = re.compile(r"(?:[\w -]*[_ -])?(?:password|passwd|pwd|pass|secret|token|api_?key)")
+
+
+def csv_column(text: str, a: int, b: int) -> tuple[list[tuple[int, int]], int]:
+    """Where the values stand in the rows under a heading such as `id,login,password`, and where the table ends."""
+    sep, names = heading(text[a:b])
+    out, at = [], b + 1
+    which = [i for i, n in enumerate(names) if COLUMN.fullmatch(n)]
+    for row in text[b + 1:b + 200_000].split("\n") if which else ():
         cells = row.split(sep)
         if len(cells) != len(names):
-            return
+            break
         for i in which:
             start = at + sum(len(c) + 1 for c in cells[:i])
             if len(cells[i].strip()) > 3 and not dull(cells[i].strip()):
-                yield start, start + len(cells[i].rstrip())
+                out.append((start, start + len(cells[i].rstrip())))
         at += len(row) + 1
+    return out, at
 
 
 def random_or_hex(v: str) -> bool:
@@ -441,21 +585,35 @@ def typed_password(v: str) -> bool:
 
 
 def strength_label(key: str) -> str:
-    return re.sub(r"[^\w.-]", "", key)[:40] or "a secret name"
+    """The word that gave it away, such as "password", in our own spelling. Never the name itself: a name can be a secret as well."""
+    m = re.search(STRONG, key, re.I | re.X) or re.search(MEDIUM, key, re.I | re.X)
+    return re.sub(r"[^a-z]+", " ", m[0].lower()).strip() if m else "a secret name"
+
+
+# A private key as bytes: what stands between the BEGIN and END lines, or an OpenSSH key. A certificate or a public key begins otherwise.
+KEY_DATA = re.compile(rb"\x30(?:\x82..|\x81.|.)\x02\x01[\x00\x01][\x02\x04\x30]|openssh-key-v1\x00", re.S)
 
 
 def inside(v: str) -> str:
     """"text" if v is base64 for ordinary text, "secret" if that text has a secret in it, "" if it is not such base64."""
     if not BASE64.fullmatch(v):
         return ""
+    plain = v.rstrip("=").replace("-", "+").replace("_", "/")
+    if len(plain) % 4 == 1:
+        plain = plain[:-1]                                      # cut off somewhere
+    data = base64.b64decode(plain + "=" * (-len(plain) % 4))
+    if KEY_DATA.match(data):
+        return "secret"
     try:
-        text = base64.b64decode(v.rstrip("=").replace("-", "+").replace("_", "/") + "=" * (-len(v.rstrip("=")) % 4)).decode("utf-8")
-    except ValueError:
-        return ""
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        if exc.start < len(data) - 3:
+            return ""
+        text = data[:exc.start].decode("utf-8")
     if not text or sum(c.isprintable() or c in "\n\t\r" for c in text) < len(text):
         return ""
     login = re.fullmatch(r"[\w.@+-]{2,64}:(?!//)\S*[\d!#$%&*.-]\S*\s?", text) and not re.search(r"\d:\d", text)
-    return "secret" if login or len(text) < 4000 and find(text) else "text"
+    return "secret" if login or len(text) < 500_000 and find(text) else "text"
 
 
 def merge(hits: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
@@ -471,10 +629,13 @@ def merge(hits: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
 
 # -- the log -----------------------------------------------------------------------------------------------------------------
 
-# In a Claude Code log these hold ids and the like. Only the unmistakable token formats are looked for in them.
+# In a Claude Code log these hold ids and the like, so text in them is not removed only because it looks random.
 ID_KEYS = {"uuid", "parentUuid", "sessionId", "requestId", "id", "tool_use_id", "signature", "leafUuid", "promptId", "messageId", "agentId",
            "sourceToolAssistantUUID", "version", "gitBranch", "cwd", "timestamp", "type", "slug", "model", "role", "userType", "toolUseID", "parentToolUseID"}
 
+
+# What says which field a `value` or a typed `text` belongs to.
+NAMING = ("name", "Name", "key", "Key", "field", "label", "selector", "element", "placeholder")
 
 UUID = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
 
@@ -483,30 +644,53 @@ def spreads(v: str) -> bool:
     """Whether to remove this value everywhere else as well. A password that is an ordinary word would take half the log with it."""
     if UUID.fullmatch(v):
         return False                                # far more often the id of something than a key
-    return len(v) >= 7 and any(c.isdigit() for c in v) and any(not c.isdigit() for c in v) or len(v) >= 12 and changes(v) > 0.3 and not v.islower()
+    return len(v) >= 7 and any(c.isdigit() for c in v) and any(not c.isdigit() for c in v) or len(v) >= 12 and changes(v) > 0.3 and not v.islower() \
+        or len(v) >= 16                                 # hardly any single word is that long
+
+
+def forms(v: str) -> set[str]:
+    """The ways one value is written in a log."""
+    return {v, quote(v, safe=""), html.escape(v), json.dumps(v)[1:-1], json.dumps(v, ensure_ascii=False)[1:-1]}
+
+
+LABEL = re.compile(r"\[removed: [^\]\n]{1,80} #\d+\]")
+CONTEXT = 4000                                          # characters of earlier text that are looked at again together with the new text
 
 
 class Cleaner:
-    """Feed it the log in order, in whole lines. `form` is "jsonl" or "text"."""
+    """Feed it the log in order, in whole lines. `form` is "jsonl" or "text". `known`: values that always go, whatever they look like."""
 
     def __init__(self, form: str, known: tuple[str, ...] = ()):
         if form not in ("jsonl", "text"):
             raise ValueError("the form of a log is jsonl or text")
         self.form, self.line, self.in_key = form, 0, False
+        self.before = ""                            # plain text: the end of what was fed before, for a name whose value comes in the next piece
+        self.maker = 0                              # JSON lines: how many more lines may hold what a key-making command printed
         self.numbers: dict[str, int] = {}           # every value found so far
+        self.origin: dict[str, str] = {}            # another way to write a value -> the value
         self.everywhere: dict[str, str] = {}        # what to look for in all later text: value -> its kind
-        self.pattern = None
+        self.left: dict[int, list[int]] = {}        # after feed(): the number of a value that was left somewhere -> on which log lines
+        self.pattern = self.quiet = None
         for v in known:
-            self.learn(v, "a value you named")
+            self.spread(v, "a value you named")
+
+    def spread(self, value: str, kind: str) -> None:
+        for form in forms(value):
+            self.everywhere.setdefault(form, kind)
+            self.origin.setdefault(form, value)
+        self.pattern = re.compile("|".join(re.escape(v) for v in sorted(self.everywhere, key=len, reverse=True)))
 
     def learn(self, value: str, kind: str) -> int:
-        number = self.numbers.setdefault(value, len(self.numbers) + 1)
-        if spreads(value) and value not in self.everywhere:
-            for form in {value, quote(value, safe=""), json.dumps(value)[1:-1]}:
-                self.everywhere[form] = kind
-                self.numbers.setdefault(form, number)
-            self.pattern = None
-        return number
+        value = self.origin.get(value, value)
+        if value not in self.numbers:
+            self.numbers[value] = len(self.numbers) + 1
+            if value not in self.everywhere:
+                if spreads(value):
+                    self.spread(value, kind)
+                else:
+                    words = sorted((v for v in self.numbers if v not in self.everywhere), key=len, reverse=True)
+                    self.quiet = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(v) for v in words) + r")(?!\w)")
+        return self.numbers[value]
 
     def feed(self, lines: list[str]) -> tuple[list[str], list[Removed]]:
         """The lines without the secrets, and what was removed. Values found late in these lines are removed from the early
@@ -515,16 +699,19 @@ class Cleaner:
             drafts = self.text(lines)
         else:
             drafts = [self.json_line(line) for line in lines]
-        out, removed = [], []
+        out, removed, self.left = [], [], {}
         for n, (draft, found) in enumerate(drafts, self.line + 1):
-            out.append(self.sweep(draft, found))
-            removed += [Removed(n, kind, len(value), self.numbers[value]) for value, kind in found]
+            out.append(self.sweep(draft, found, n))
+            removed += [Removed(n, kind, len(value), self.learn(value, kind)) for value, kind in found]
         self.line += len(lines)
         return out, removed
 
     # A draft is a line whose own secrets are already out: a str, or the parsed JSON value.
 
     def cut(self, text: str, hits, found: list) -> str:
+        if self.pattern:                            # a known value goes as a whole, also where only a part of it was recognised
+            again = [(*m.span(), self.everywhere[m[0]]) for m in self.pattern.finditer(text)]
+            hits = merge([*hits, *again]) if again else hits
         parts, at = [], 0
         for a, b, kind in hits:
             value = text[a:b]
@@ -534,11 +721,15 @@ class Cleaner:
         return "".join(parts) + text[at:] if parts else text
 
     def text(self, lines: list[str]):
-        """Plain text is looked at as a whole, because names and values can stand on different lines."""
-        found_at, text, starts = [], "".join(lines), [0]
+        """Plain text is looked at as a whole, together with the end of the text before it, because names and values can stand on
+        different lines."""
+        text, starts = "".join(lines), [0]
         for line in lines:
             starts.append(starts[-1] + len(line))
-        hits, open_now = find(text), False
+        both, back = self.before + text, len(self.before)
+        hits, open_now = [(max(a - back, 0), b - back, kind) for a, b, kind in find(both) if b > back], False
+        table = open_table(both)
+        self.before = table if table else both[-CONTEXT:]
         if self.in_key:                             # the last piece ended inside a private key
             end, stop, open_now = KEY_END.search(text), 0, False
             for line in lines:
@@ -567,6 +758,7 @@ class Cleaner:
 
     def json_line(self, line: str):
         found: list = []
+        self.maker = 4 if '"command"' in line and MAKER.search(line) else max(self.maker - 1, 0)
         try:
             thing = json.loads(line, object_pairs_hook=no_twins)
             if not isinstance(thing, (dict, list)):
@@ -577,35 +769,49 @@ class Cleaner:
 
     def walk(self, thing, key: str, found: list):
         if isinstance(thing, str):
-            if len(thing) > 2000 and key in ("data", "signature") and re.fullmatch(r"[A-Za-z0-9+/=_-]+", thing):
+            if len(thing) > 2000 and key in ("data", "signature") and re.fullmatch(r"[A-Za-z0-9+/=_-]+", thing) and inside(thing) != "secret":
                 return thing                        # an image or the like
-            return self.cut(thing, find(thing, key, key in ID_KEYS), found)
+            hits = find(thing, key, key in ID_KEYS)
+            if self.maker and key not in ID_KEYS and thing.strip().count("\n") < 3 and all(MADE.fullmatch(x) and made(x.strip()) for x in thing.strip().split("\n")):
+                hits = merge([*hits, *((*m.span(1), "freshly made key or password") for m in MADE.finditer(thing))])
+            return self.cut(thing, hits, found)
         if isinstance(thing, list):
+            if len(thing) == 64 and all(type(v) is int for v in thing) and key_bytes(thing):
+                return self.cut(text := json.dumps(thing), [(0, len(text), "private key")], found)
             return [self.walk(v, key, found) for v in thing]
         if isinstance(thing, dict):
-            name = next((thing[k] for k in ("name", "Name", "key", "Key") if isinstance(thing.get(k), str)), "")
-            return {self.cut(k, find(k), found) if len(k) > 15 else k:
-                    self.walk(v, name if k in ("value", "Value") and secret_name(name) else k, found) for k, v in thing.items()}
+            names = [thing[k] for k in NAMING if isinstance(thing.get(k), str)]
+            name = next((n for n in names if secret_name(n)), "")
+            return {self.cut(k, find(k), found) if len(k) > 15 else k: self.walk(v, name if name and self.named_by(k, v) else k, found)
+                    for k, v in thing.items()}
         if type(thing) is int and secret_name(key) == "strong" and thing > 999:
             return self.cut(str(thing), [(0, len(str(thing)), f"value of {strength_label(key)}")], found)
         return thing
 
-    def sweep(self, draft, found: list) -> str:
-        """Take out every value known by now."""
-        if self.pattern is None and self.everywhere:
-            self.pattern = re.compile("|".join(re.escape(v) for v in sorted(self.everywhere, key=len, reverse=True)))
+    @staticmethod
+    def named_by(k: str, v) -> bool:
+        """{"name": "DB_PASSWORD", "value": ...}, or what was typed into a password field."""
+        return k in ("value", "Value") or k == "text" and isinstance(v, str) and " " not in v
 
+    def sweep(self, draft, found: list, line: int) -> str:
+        """Take out every value known by now, and note where one was left that is not taken out everywhere."""
         def again(m):
             found.append((m[0], self.everywhere[m[0]]))
-            return f"[removed: {self.everywhere[m[0]]} #{self.numbers[m[0]]}]"
+            return f"[removed: {self.everywhere[m[0]]} #{self.learn(m[0], '')}]"
 
-        def deep(thing):
+        def deep(thing, key=""):
             if isinstance(thing, str):
-                return self.pattern.sub(again, thing) if self.pattern else thing
+                thing = self.pattern.sub(again, thing) if self.pattern else thing
+                for m in self.quiet.finditer(LABEL.sub("", thing)) if self.quiet and key not in ID_KEYS else ():
+                    if line not in (lines := self.left.setdefault(self.learn(m[0], ""), [])):
+                        lines.append(line)
+                return thing
             if isinstance(thing, list):
-                return [deep(v) for v in thing]
+                return [deep(v, key) for v in thing]
             if isinstance(thing, dict):
-                return {deep(k): deep(v) for k, v in thing.items()}
+                return {deep(k): deep(v, k) for k, v in thing.items()}
+            if type(thing) in (int, float) and str(thing) in self.everywhere:
+                return deep(str(thing))
             return thing
         if isinstance(draft, str):
             return deep(draft)
@@ -627,8 +833,8 @@ def no_twins(pairs):
     return dict(pairs)
 
 
-def summary(removed: list[Removed] | list[dict]) -> str:
-    """What was removed, in words, without any of it."""
+def summary(removed: list[Removed] | list[dict], left: dict[int, list[int]] | None = None) -> str:
+    """What was removed, in words, without any of it, and what was recognised but left standing."""
     rows = [r if isinstance(r, dict) else r.as_dict() for r in removed]
     if not rows:
         return "No likely secrets were found."
@@ -636,6 +842,13 @@ def summary(removed: list[Removed] | list[dict]) -> str:
     values = len({r["number"] for r in rows})
     lines = [f"Removed {len(rows)} time{'s' * (len(rows) != 1)}, {values} different value{'s' * (values != 1)}:"]
     for kind, n in kinds.most_common():
-        where = sorted({r["line"] for r in rows if r["kind"] == kind})
-        lines.append(f"  {n:>4}  {kind}  (log line {', '.join(map(str, where[:8]))}{' and more' if len(where) > 8 else ''})")
+        lines.append(f"  {n:>4}  {kind}  (log line {places(r['line'] for r in rows if r['kind'] == kind)})")
+    for number, where in sorted((left or {}).items()):
+        lines.append(f"WARNING: value #{number} was removed next to its name, but it is a plain word, a number or an id, so it was LEFT on log line "
+                     f"{places(where)}. If it is a secret, put it in a file and use --known FILE.")
     return "\n".join(lines)
+
+
+def places(lines) -> str:
+    where = sorted(set(lines))
+    return ", ".join(map(str, where[:8])) + (" and more" if len(where) > 8 else "")

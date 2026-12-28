@@ -151,3 +151,98 @@ def test_long_input_does_not_take_forever():
         find(text)
         assert time.process_time() - t < 6, (text[:10], time.process_time() - t)
     assert time.process_time() - start < 40
+
+
+# -- found by independent attackers ------------------------------------------------------------------------------------------------------
+
+E = "".join(f"SETTING_{i}=value number {i}\n" for i in range(40)) + "DB_PASSWORD=blue-Lamp-42\n"
+B64, DER = base64.b64encode(E.encode()).decode(), base64.b64encode(b"\x30\x82\x04\xa4\x02\x01\x00\x02\x82\x01\x01" + rnd.randbytes(1200)).decode()
+P, HEX, C32 = "blue-Lamp-42", r(64, "0123456789abcdef")[:-3] + "a07", r(32, string.ascii_lowercase + string.digits)
+NUMBERS = json.dumps([rnd.randrange(256) for _ in range(64)])
+DUMP = "\n".join(f"{o:08x}: {(d := E.encode()[-40:][o:o + 16]).hex(' ', 2)}  {d.decode().replace(chr(10), '.')}" for o in range(0, 40, 16))
+FORMS = {
+    "long base64 of settings": (B64, B64[600:700]), "wrapped base64 of settings": ("\n".join(B64[i:i + 76] for i in range(0, len(B64), 76)), B64[-40:-4]),
+    "base64 of a private key": (f"data:\n  id_ed25519: {base64.b64encode(BLOCK.encode()).decode()}\n", base64.b64encode(BLOCK.encode()).decode()[200:260]),
+    "a key as bare DER": (f"client-key-data: {DER}", DER[300:360]), "hex": (E[-60:].encode().hex(), P.encode().hex()), "xxd": (DUMP, "Lamp"),
+    "netrc over lines": ("machine api.example.org\n  login ann\n  password tulipgarden\n", "tulipgarden"),
+    "xml": (f"<password>{P}</password>", P), "plist": (f"<key>password</key>\n<string>{P}</string>", P),
+    "html": (f'<input type="password" name="p" value="{P}">', P), "yaml block": (f"db:\n  password: >-\n    {P}\n", P),
+    "coloured": (f"\x1b[1mDB_PASSWORD\x1b[0m=\x1b[32m{P}\x1b[0m", P), "nobody sees it": (G[:12] + "\u200b" + G[12:], G[12:]),
+    "utf-16": (G.encode("utf-16le").decode(), "\0".join(G[10:30])), "cookie file": (f".example.org\tTRUE\t/\tTRUE\t1799999999\tsessionid\t{C32}", C32),
+    "cookie row": (f"sessionid|{C32}|.example.org", C32), "made by openssl": ("$ openssl rand -hex 32\n" + HEX, HEX),
+    "authenticator": ("type this into your authenticator: JBSWY3DPEHPK3PXPQK2LM7NA", "JBSWY3DPEHPK3PXPQK2LM7NA"),
+    "authenticator, grouped": ("Your TOTP setup key: JBSW Y3DP EHPK 3PXP QK2L M7NA", "Y3DP EHPK"), "wallet as numbers": (NUMBERS, NUMBERS[20:80]),
+    "reset link": (f"https://app.example.org/reset/{HEX[:40]}", HEX[:40]), "net use": (f"net use \\\\srv\\x /user:ann {P}", P),
+    **{f"label {i}": (f"{label}{P}", P) for i, label in enumerate(["\u5bc6\u7801\u662f ", "\u5bc6\u7801\uff1a", "\u30d1\u30b9\u30ef\u30fc\u30c9: ", "password\uff1a", "\ube44\ubc00\ubc88\ud638: ",
+       "\u092a\u093e\u0938\u0935\u0930\u094d\u0921: ", "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631: "])},
+}
+
+
+@pytest.mark.parametrize("name", FORMS)
+def test_forms_that_attackers_got_through(name):
+    text, secret = FORMS[name]
+    assert secret in text and secret not in clean(text)[0]
+    line = json.dumps({"type": "user", "message": {"content": [{"type": "tool_result", "content": text}]}})
+    assert secret not in json.loads(clean(line, "jsonl")[0])["message"]["content"][0]["content"]
+
+
+def test_look_alikes_of_those_forms_are_kept():
+    picture = base64.b64encode(b"\x89PNG\r\n" + rnd.randbytes(900)).decode()
+    certificate = base64.b64encode(b"\x30\x82\x04\xa4\x30\x82\x03\x8c" + rnd.randbytes(900)).decode()
+    for text in (base64.b64encode(b"plain words, nothing else here. " * 60).decode(), picture, certificate, "plain words in hex".encode().hex(),
+                 "<name>blue-Lamp-42</name>", "description: |\n  blue lamp 42 is the name\n", '<input type="text" value="blue-Lamp-42">', json.dumps(list(range(64))),
+                 "https://github.com/a/b/commit/" + HEX[:40], "a\tb\tc\nd\te\tf\n", "the authenticator app shows THESE CAPITAL WORDS HERE", "\u5bc6\u7801\u662f\u4ec0\u4e48"):
+        assert clean(text)[0] == text
+
+
+def test_text_under_the_name_of_an_id_is_searched_too():
+    for key in ("id", "type", "version", "model", "role", "cwd", "slug", "signature", "text"):
+        line = json.dumps({"message": {"content": [{"type": "tool_use", "name": "x", "input": {key: "DB_PASSWORD=" + P}}]}})
+        assert P not in clean(line, "jsonl")[0], key
+    typed = json.dumps({"type": "tool_use", "name": "fill", "input": {"selector": "#password", "text": "tulip-garden-seven"}})
+    assert "tulip" not in clean(typed, "jsonl")[0]
+
+
+def test_a_label_never_holds_a_part_of_a_secret():
+    secret = "secret" + "_" + r(40)
+    line = json.dumps({"toolUseResult": {"owners": {secret: "workspace production"}, "my-password-" + P: "quiet harbour"}})
+    out, removed = clean(line, "jsonl")
+    for text in (out, summary(removed), str(removed)):
+        assert not any(secret[i:i + 8] in text for i in range(7, len(secret) - 8))
+    assert "Lamp" not in str(removed) and "value of password" in str(removed)
+
+
+def test_a_plain_word_left_elsewhere_is_reported():
+    cleaner = Cleaner("text")
+    out, removed = cleaner.feed(["DB_PASSWORD=sunflower\n", "logged in using sunflower fine\n", "sunflowers grow\n"])
+    assert "sunflower fine" in out[1] and cleaner.left == {1: [2]}
+    assert "WARNING: value #1" in summary(removed, cleaner.left) and "LEFT on log line 2." in summary(removed, cleaner.left)
+    long = "correcthorse" + "batterystaple"                                        # nobody's ordinary word: it goes everywhere
+    assert long not in clean(f"DB_PASSWORD={long}\nlogged in using {long} fine\n")[0]
+    line = json.dumps({"sessionId": "sunflower", "text": "PASSWORD=sunflower and then sunflower"}) + "\n"
+    cleaner = Cleaner("jsonl")
+    cleaner.feed([line])
+    assert cleaner.left == {1: [1]}
+
+
+def test_a_known_value_goes_whole_even_if_only_a_part_looks_like_a_secret():
+    known = "sunflower://ann:Tango" + "-77-x@y"
+    assert clean(f"open {known} now", known=(known,))[0] == "open [removed: a value you named #1] now"
+
+
+def test_searching_what_was_cleaned_finds_nothing_new():
+    text = "\n".join([BLOCK, *(c for c, _ in CASES), *(c for c, _ in FORMS.values())])
+    once = clean(text)[0]
+    again = clean(once)
+    assert [x for x in again[1] if x.kind == "private key"] == [] and len(again[1]) < 4, again[1]
+
+
+def test_new_patterns_do_not_take_forever():
+    import time
+    for text in ("a" * 200_000 + "Z", ("ab" * 30 + "\n") * 5000 + "Z", ("aB3+" * 19 + "\n") * 4000 + "!", "00000000: " + "4142 " * 40_000, "<password>" * 20_000,
+                 "<password " * 20_000, "password: |\n" * 10_000, "password: |\n" + "  a\n" * 50_000, "<input type=password " * 10_000, "https://a/reset/" * 10_000,
+                 "totp " + "ABCD " * 40_000, "[" + "1," * 100_000, "machine x password" * 10_000, "id,password\n" * 10_000, "openssl rand\n" * 10_000,
+                 "\u5bc6\u7801" * 50_000, "\x1b[0m" * 50_000, "a\tTRUE\t" * 20_000):
+        t = time.process_time()
+        find(text)
+        assert time.process_time() - t < 6, (text[:20], time.process_time() - t)
