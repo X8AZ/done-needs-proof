@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T17:18:32+00:00",
+  "ran_at": "2026-12-28T17:23:52+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/obspy_3850/claims.json",
-    "sha256": "149d8bed12a5ab3de6e95c7fa637ad45e10b2b86eac51032e064fbf3f47ce5d3"
+    "sha256": "5b1c3c201d9105c3fe0b6501c82161f263e577c09b3fe408f10eb02ca94d4eb3"
   },
-  "tree": "git commit b71bf4135ffc, plus 5 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit bdcd74303903, plus 10 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
     "PASS": 2,
-    "FAIL": 0,
+    "FAIL": 1,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 11.4
+      "seconds": 11.0
     },
     {
       "id": "OBSPY-3850-2",
@@ -82,6 +82,33 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "OBSPY-3850-3",
+      "claim": "Reviewer's extra inputs: with the patch year ends and the first and last allowed days are dated correctly, October 1, 1977 is still refused, WTH and two-argument get_utc calls are unchanged, and Event tapes, which use the PSE reader, move by a day too",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with obspy==1.5.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1977-01-01T12:00:00.000000Z",
+        "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1976-12-31T12:00:00.000000Z",
+        "4 PSE S15 on its first allowed day, 212.5 of 1971: 10 traces S15 1971-07-31T12:00:00.000000Z",
+        "5 PSE S15 the day before, 211.5 of 1971: 0 traces",
+        "8 Event tape, day 100.5 of 1973: 10 traces S14 1973-04-10T12:00:00.000000Z",
+        "10 WTN day 274.5 of 1977 (October 1): 0 traces",
+        "11 WTN last millisecond of September 30, 1977: 18 traces S12,S15 1977-09-30T23:59:59.753000Z"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                start_time = get_utc(year, frame.msec_of_year, first_day=1)",
+        "replace": "+                start_time = get_utc(year, frame.msec_of_year, first_day=0)"
+      },
+      "author": "Claude Opus 5.6 (reviewer)",
+      "exit": 0,
+      "stdout_tail": "14 PSE S14 two records, December 31, 1973 and January 1, 1974: ['1973-01-01', '1973-01-05', '1973-12-31']\n15 S17 WTN day 61.5 of 1976 accepted: True\n15 S17 WTN day 272.5 of 1977 accepted: True\n15 S17 WTN day 273.5 of 1977 accepted: False",
+      "stderr_tail": "",
+      "verdict": "FAIL",
+      "detail": "missing evidence line '5 PSE S15 the day before, 211.5 of 1971: 0 traces' (it appears only inside a longer line; evidence must be a whole line); missing evidence line '10 WTN day 274.5 of 1977 (October 1): 0 traces' (it appears only inside a longer line; evidence must be a whole line)",
+      "seconds": 3.1
     }
   ]
 }
