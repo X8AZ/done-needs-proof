@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T16:08:32+00:00",
+  "ran_at": "2026-12-28T16:38:25+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/znh5md_195/claims.json",
-    "sha256": "e18021e601bf2ab5ac27e1ac1ae8f8f7f1c708d70162ca158361ff72eec9f824"
+    "sha256": "1ac1d07f95c468772d11b7922ec6d8dd34c308336ed755800612ff440bf68ca9"
   },
-  "tree": "git commit 61a6bec6fafa, plus 5 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 74b6f17dac83, plus 7 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 3.2
+      "seconds": 9.3
     },
     {
       "id": "ZNH5MD-195-2",
@@ -81,7 +81,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.1
+      "seconds": 0.2
     },
     {
       "id": "ZNH5MD-195-3",
@@ -115,7 +115,43 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 8.0
+      "seconds": 18.4
+    },
+    {
+      "id": "ZNH5MD-195-4",
+      "claim": "Second reviewer's inputs: step and time are right after the patch in every file that could be written; with a value missing from the last batch MDAnalysis goes from 2 of 5 frames to an IndexError; pbc_group=False fails on the second batch before and after",
+      "cmd": "uv run --quiet --no-project --python 3.11 --with znh5md==0.4.8 --with ase==3.25.0 --with h5py==3.14.0 --with numpy==1.26.4 --with mdanalysis==2.9.0 python check_patch.py --review",
+      "expect_all": [
+        "energy forces velocities: 7 groups ok, 0 WRONG",
+        "1 then 1000 frames, MDAnalysis: 1 frames, last time 0.5",
+        "1 then 1000 frames, MDAnalysis: 1001 frames, last time 500.5",
+        "two particle groups in turn: 8 groups ok, 0 WRONG",
+        "file_factory: 4 groups ok, 0 WRONG",
+        "empty batches in between: 4 groups ok, 0 WRONG",
+        "value missing in the last of 2 batches, MDAnalysis: 2 frames, last time 1.0",
+        "value missing in the last of 2 batches: 5 groups ok, 0 WRONG",
+        "value missing in the last of 2 batches, MDAnalysis: IndexError",
+        "pbc_group off: ValueError: Unable to synchronously create group (name already exists)",
+        "after the patch: exit 0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        n_frames = len(grp[\"value\"])",
+        "replace": "+        n_frames = ref_length"
+      },
+      "author": "Claude Opus 5.6 (second agent)",
+      "exit": 0,
+      "stdout_tail": "  value missing in the last 2 of 3 batches: 5 groups ok, 0 WRONG\n  value missing in the last 2 of 3 batches, MDAnalysis: IndexError\n  own numbering, first batch: 4 groups ok, 0 WRONG\n  own numbering 0, 10, 20 then a batch of 2: step [1, 2, 3, 4, 5]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        n_frames = len(grp[\"value\"])' replaced by '+        n_frames = ref_length' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 24.0
     }
   ]
 }

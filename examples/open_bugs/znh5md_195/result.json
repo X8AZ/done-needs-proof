@@ -147,5 +147,92 @@
  "regression_test_without_fix": "tests/test_extend.py on the unpatched copy: 1 failed (step has 5 entries, 9 expected), 3 passed. No file left; run once.",
  "other_inputs": "other_inputs.py, run by check_patch.py --more. Still wrong after the patch, on purpose: a file started with store=\"time\" and extended with store=\"linear\" (5 values, 2 steps); linear then time still raises TypeError.",
  "style": "ruff 0.12.2 (check and format) and codespell 2.4.1 report nothing on the changed files.",
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "why": "The patch is right and in the right place and was not changed. NOTE.md did not say that the report itself suggests this fix, nor that a file whose last batch lacks a value now makes MDAnalysis raise IndexError where it used to stop early without a word.",
+  "corrected": [
+   "NOTE.md: those two points, the second set of inputs, that MDAnalysis refuses files with velocities, and who has reviewed it.",
+   "check_patch.py takes --review. review_inputs.py and claim ZNH5MD-195-4 were added.",
+   "patch.diff, reproduce.py, other_inputs.py and outcomes.json: unchanged."
+  ],
+  "already_fixed_upstream": "No. Read on 2026-12-28 through a page-reading model: the issue is open, with no comments and no linked branch or pull request; the 3 open pull requests are #159 (benchmarks), #190 (pre-commit) and #191 (draft, reads the timestep back). Their diffs were fetched with git and none touches write.py. main is still at the recorded commit. Only the first of 5 pages of all pull requests was read; the rest are older.",
+  "re_run": {
+   "where": "a fresh clone at the recorded commit and a fresh Python 3.11 environment from the project's uv.lock",
+   "reproduce.py": "exit 1 without the patch, exit 0 with it",
+   "tests_before": {
+    "passed": 515,
+    "failed": 0,
+    "skipped": 1,
+    "deselected": 40
+   },
+   "tests_after": {
+    "passed": 516,
+    "failed": 0,
+    "skipped": 1,
+    "deselected": 40
+   },
+   "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+   "new_test_without_the_fix": "1 failed (5 steps, 9 expected), 3 passed",
+   "suite_with_store_time_as_the_default": "the default in znh5md/interface/io.py was changed to \"time\" in both copies: 515 passed and 1 skipped before, 516 passed and 1 skipped after. So no existing test notices the bug, and none breaks with the fix. No file left; run once.",
+   "style": "ruff 0.12.2 (check and format) and codespell 2.4.1 report nothing on the two changed files"
+  },
+  "extra_inputs": {
+   "count": 13,
+   "script": "review_inputs.py, run by check_patch.py --review",
+   "reading": "value/step/time lengths of the wrong groups are listed. The energy, forces and velocities RuntimeError in MDAnalysis is about the unit Angstrom/fs and also comes with a single batch.",
+   "before": [
+    "energy forces velocities: 0 groups ok, 7 WRONG; atoms/potential_energy 6/5/5; atoms/box/edges 6/5/5; atoms/box/pbc 6/5/5; atoms/force 6/5/5; atoms/position 6/5/5; atoms/species 6/5/5; atoms/velocity 6/5/5",
+    "energy forces velocities, MDAnalysis: RuntimeError",
+    "chunk size 2 and gzip: 0 groups ok, 4 WRONG; atoms/box/edges 12/5/5; atoms/box/pbc 12/5/5; atoms/position 12/5/5; atoms/species 12/5/5",
+    "pbc_group off: ValueError: Unable to synchronously create group (name already exists)",
+    "include position only: 0 groups ok, 2 WRONG; atoms/position 5/2/2; atoms/species 5/2/2",
+    "vector per frame: 0 groups ok, 5 WRONG; atoms/dip 5/2/2; atoms/box/edges 5/2/2; atoms/box/pbc 5/2/2; atoms/position 5/2/2; atoms/species 5/2/2",
+    "whole number timestep: 0 groups ok, 4 WRONG; atoms/box/edges 5/2/2; atoms/box/pbc 5/2/2; atoms/position 5/2/2; atoms/species 5/2/2",
+    "1 then 1000 frames: 0 groups ok, 4 WRONG; atoms/box/edges 1001/1/1; atoms/box/pbc 1001/1/1; atoms/position 1001/1/1; atoms/species 1001/1/1",
+    "1 then 1000 frames, MDAnalysis: 1 frames, last time 0.5",
+    "two particle groups in turn: 0 groups ok, 8 WRONG; a/box/edges 5/2/2; a/box/pbc 5/2/2; a/position 5/2/2; a/species 5/2/2; b/box/edges 5/4/4; b/box/pbc 5/4/4; b/position 5/4/4; b/species 5/4/4",
+    "file_factory: 0 groups ok, 4 WRONG; atoms/box/edges 5/2/2; atoms/box/pbc 5/2/2; atoms/position 5/2/2; atoms/species 5/2/2",
+    "empty batches in between: 0 groups ok, 4 WRONG; atoms/box/edges 5/2/2; atoms/box/pbc 5/2/2; atoms/position 5/2/2; atoms/species 5/2/2",
+    "empty batches in between, ZnH5MD reads 5 frames, last x 2.0",
+    "value missing in the last of 2 batches: 1 groups ok, 4 WRONG; atoms/box/edges 5/2/2; atoms/box/pbc 5/2/2; atoms/position 5/2/2; atoms/species 5/2/2",
+    "value missing in the last of 2 batches, MDAnalysis: 2 frames, last time 1.0",
+    "value missing in the last 2 of 3 batches: 1 groups ok, 4 WRONG; atoms/box/edges 8/5/5; atoms/box/pbc 8/5/5; atoms/position 8/5/5; atoms/species 8/5/5",
+    "value missing in the last 2 of 3 batches, MDAnalysis: IndexError",
+    "own numbering, first batch: 4 groups ok, 0 WRONG",
+    "own numbering 0, 10, 20 then a batch of 2: step [1, 2, 3]"
+   ],
+   "after": [
+    "energy forces velocities: 7 groups ok, 0 WRONG",
+    "energy forces velocities, MDAnalysis: RuntimeError",
+    "chunk size 2 and gzip: 4 groups ok, 0 WRONG",
+    "pbc_group off: ValueError: Unable to synchronously create group (name already exists)",
+    "include position only: 2 groups ok, 0 WRONG",
+    "vector per frame: 5 groups ok, 0 WRONG",
+    "whole number timestep: 4 groups ok, 0 WRONG",
+    "1 then 1000 frames: 4 groups ok, 0 WRONG",
+    "1 then 1000 frames, MDAnalysis: 1001 frames, last time 500.5",
+    "two particle groups in turn: 8 groups ok, 0 WRONG",
+    "file_factory: 4 groups ok, 0 WRONG",
+    "empty batches in between: 4 groups ok, 0 WRONG",
+    "empty batches in between, ZnH5MD reads 5 frames, last x 2.0",
+    "value missing in the last of 2 batches: 5 groups ok, 0 WRONG",
+    "value missing in the last of 2 batches, MDAnalysis: IndexError",
+    "value missing in the last 2 of 3 batches: 5 groups ok, 0 WRONG",
+    "value missing in the last 2 of 3 batches, MDAnalysis: IndexError",
+    "own numbering, first batch: 4 groups ok, 0 WRONG",
+    "own numbering 0, 10, 20 then a batch of 2: step [1, 2, 3, 4, 5]"
+   ]
+  },
+  "index_error": "MDAnalysis 2.9.0 copies every observable at the current frame (_copy_to_data in coordinates/H5MD.py). ZnH5MD leaves a value short when the last batch lacks it, so the frames that the short step used to hide now reach the missing entries. Filling such values when they are missing would be a separate change.",
+  "callers": "extend_group is called only by extend in the same file, which IO.extend, IO.append, znh5md.write and the ASE plugin all go through. Nothing in the package on main reads step or time back.",
+  "right_fix_in_right_place": "Yes. create_group already sizes step and time from the length of value; the patch makes extend_group do the same.",
+  "not_done": [
+   "The 40 benchmark tests were not run.",
+   "One platform and one Python version."
+  ],
+  "private_details": "none found in the folder"
+ }
 }
