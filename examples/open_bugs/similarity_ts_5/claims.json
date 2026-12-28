@@ -52,8 +52,8 @@
       ],
       "control": {
         "file": "examples_before_after.json",
-        "find": "\"figures\": 31",
-        "replace": "\"figures\": 30"
+        "find": "\"cc_plot.py\": [\n   {\n    \"exit\": 0",
+        "replace": "\"cc_plot.py\": [\n   {\n    \"exit\": 1"
       },
       "author": "Claude Opus 5.6"
     }
