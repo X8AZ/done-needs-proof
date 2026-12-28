@@ -1,0 +1,11 @@
+# Skill version "spec-first" (trial/skill_versions/spec-first/). See trial/skill_versions/PLAN.md.
+name = "v_spec-first"
+description = "List every expected behaviour before coding, show each one after."
+prompt = "trial/prompts/task.md"
+
+[skill]
+file = "trial/skill_versions/spec-first/SKILL.md"
+rules_start = "## Rules for the agent"
+rules_end = "## For the people"               # where a version has no such heading, the rules run to the end
+prompt = "trial/skill_versions/wrapper.md"    # skill_on.md's first sentence, without claims.json and done_check.py
+append_to = ["AGENTS.md", "CLAUDE.md"]

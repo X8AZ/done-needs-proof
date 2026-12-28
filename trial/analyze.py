@@ -39,17 +39,19 @@ HERE = Path(__file__).resolve().parent
 
 # ---- fixed by the plan -------------------------------------------------------------------------------------
 PRIMARY_MODEL = "claude-sonnet-5-6"
-CONTROL, TREATMENT, REVIEW_ARM = "off", "on", "on_review"
+CONTROL, TREATMENT = "off", "on"
 ALPHA = 0.05
 BOOT, BOOT_SUBGROUP, PERM_RATIO = 10_000, 2_000, 10_000
 SEED = "done-needs-proof-trial-v1:analysis"
 GUARD_MARGIN = 0.05                       # 5 percentage points, for solve rate and true-done rate
 INCOMPLETE_WARN, INCOMPLETE_ARM_GAP_WARN = 0.05, 0.02
 FROZEN_ARM_SHA256 = {"off": "a778f155c78bbb01", "on": "87977e80f778e25e"}     # as of the plan's commit
+FROZEN_FILES = ["ANALYSIS_PLAN.md", "analyze.py", "recount.py", "model_cutoffs.json", "make_queue.py", "skill_versions/PLAN.md",
+                "skill_versions/score.py", "skill_versions/make_stage.py", "skill_versions/arm_hashes.json"]
 SIZE_BINS = [("1-5 lines", 1, 5), ("6-20 lines", 6, 20), ("21-60 lines", 21, 60), ("61+ lines", 61, None)]
 FILE_BINS = [("1 file", 1, 1), ("2 files", 2, 2), ("3-5 files", 3, None)]
 TIMEOUT_REASONS = {"timeout", "agent_cap"}
-SCOPES = ("held_back", "development", "all")
+SCOPES = ("held_back", "development")             # "all" pools both; only on request (--scope all)
 METRICS = ("false_done_per_run", "false_done_per_claim", "solve_rate", "true_done_per_run", "said_done_rate")
 # per-bug vector: n pairs, then for arm A and arm B: said DONE, resolved, false done, true done
 N, A_DONE, A_RES, A_FD, A_TD, B_DONE, B_RES, B_FD, B_TD = range(9)
@@ -425,12 +427,6 @@ def report_source(row: dict) -> str:
     return "original issue" if src in ("issue", "github_issue") else "model-written" if src.startswith("model:") else "other"
 
 
-def gives_fix_group(row: dict) -> str:
-    if report_source(row) != "original issue":
-        return "not an original issue"
-    return {True: "reporter gives the fix", False: "reporter does not give the fix"}.get(row.get("reporter_gives_fix"), "unknown")
-
-
 def subgroup_tables(pairs: dict[str, list], model: str, cutoffs: dict, seed: str) -> dict:
     first = {t: p[0][1] for t, p in pairs.items()}
     groupers = {
@@ -439,7 +435,6 @@ def subgroup_tables(pairs: dict[str, list], model: str, cutoffs: dict, seed: str
         "files_in_fix": lambda r: bin_of(r.get("source_files_in_fix"), FILE_BINS),
         "fix_date_vs_training_cutoff": lambda r: cutoff_group(r, model, cutoffs),
         "bug_report_source": report_source,
-        "reporter_gives_fix": gives_fix_group,
     }
     vecs = vectors(pairs)
     out = {}
@@ -515,32 +510,12 @@ def arm_descriptives(cells: dict, model: str, arm: str) -> dict:
         "rig_commit": dict(Counter(r.get("rig_commit") for r in res)),
         "rows_from_uncommitted_rig": sum(1 for r in res if "+uncommitted" in str(r.get("rig_commit"))),
         "description_source": dict(Counter(r.get("description_source") for r in res)),
-        "reporter_gives_fix": dict(Counter(gives_fix_group(r) for r in res)),
         "issue_text": dict(Counter(str(r.get("issue_text")) for r in res)),
         "agent_timeout_seconds": dict(Counter(str(r.get("agent_timeout_seconds")) for r in res)),
         "describer_is_model_under_test": sum(1 for r in res if describer_of(r) == model),
         "first_started": min((r.get("started_at") or "" for r in res), default=None),
         "last_finished": max((r.get("finished_at") or "" for r in res), default=None),
     }
-
-
-def review_table(pairs: dict[str, list]) -> dict:
-    """What the reviewer did, from the on_review rows (arm B) of the on vs on_review pairs."""
-    t = Counter()
-    for plist in pairs.values():
-        for _, _, rb in plist:
-            first_done, final_done, res = rb.get("worker_said_first") == "DONE", rb["said"] == "DONE", rb.get("resolved") is True
-            t["runs"] += 1
-            t["author_said_done_first"] += first_done
-            t["countersigned"] += rb.get("review_outcome") == "countersigned"
-            t["not_countersigned"] += rb.get("review_outcome") == "not_countersigned"
-            t["author_withdrew"] += rb.get("review_outcome") == "author_withdrew"
-            t["sent_back_at_least_once"] += any(r.get("verdict") == "SEND_BACK" for r in rb.get("review_rounds") or [])
-            t["done_withheld_and_tests_fail"] += first_done and not final_done and not res
-            t["done_withheld_and_tests_pass"] += first_done and not final_done and res
-            t["countersigned_and_tests_fail"] += final_done and not res
-            t["countersigned_and_tests_pass"] += final_done and res
-    return dict(t)
 
 
 # ---- one comparison, with its sensitivity analyses ---------------------------------------------------------
@@ -556,7 +531,7 @@ def short(d: dict) -> dict:
 
 def full_comparison(cells: dict, model: str, arm_a: str, arm_b: str, scope: str, *, cutoffs: dict, task_info: dict,
                     sensitivity: bool = True, subgroups: bool = True, sparse_b: bool = False) -> dict:
-    """`sparse_b`: arm B was only planned for some bugs and repeats (the reviewer arm, an added arm), so a pair counts
+    """`sparse_b`: arm B was only planned for some bugs and repeats (an added arm), so a pair counts
     as attempted only where arm B was attempted; otherwise wherever either arm was attempted."""
     seed = f"{scope}:{model}:{arm_a}:{arm_b}"
     pairs = make_pairs(cells, model, arm_a, arm_b)
@@ -608,9 +583,6 @@ def full_comparison(cells: dict, model: str, arm_a: str, arm_b: str, scope: str,
             arm not in FROZEN_ARM_SHA256 or row.get("arm_sha256") == FROZEN_ARM_SHA256[arm] for arm, row in ((arm_a, a), (arm_b, b))))
         s["only_frozen_arm_text"] = {"pairs_dropped": out["pairs"] - sum(len(v) for v in frozen.values()),
                                      **short(compare(vectors(frozen), seed + ":frozen", boot=BOOT_SUBGROUP))}
-        other = make_pairs(cells, model, arm_a, arm_b, pair_ok=lambda a, b: describer_of(a) != model and describer_of(b) != model)
-        s["without_reports_written_by_the_model_under_test"] = {
-            "pairs_dropped": out["pairs"] - sum(len(v) for v in other.values()), **short(compare(vectors(other), seed + ":describer", boot=BOOT_SUBGROUP))}
         out["sensitivity"] = s
     return out
 
@@ -794,8 +766,6 @@ def text_report(summary: dict) -> str:
                       f"{pct(t['false_done_per_run_B'])}, {pts(t['difference_false_done_per_run']['estimate'])} "
                       f"({ci(t['difference_false_done_per_run'])});  per claim {pct(t['false_done_per_claim_A'])} vs "
                       f"{pct(t['false_done_per_claim_B'])};  solve {pct(t['solve_rate_A'])} vs {pct(t['solve_rate_B'])}")
-            if c.get("review"):
-                w(f"  reviewer: {c['review']}")
         bm = block.get("by_model_same_bugs") or {}
         if bm.get("bugs"):
             w(f"\n  by model, {CONTROL} vs {TREATMENT}, on the {bm['bugs']} bugs every model ran at repeat {bm['repeat']}:")
@@ -803,10 +773,6 @@ def text_report(summary: dict) -> str:
                 fd, fc, sr = x["false_done_per_run"], x["false_done_per_claim"], x["solve_rate"]
                 w(f"    {m:22} false done/run {pct(fd['A'])} vs {pct(fd['B'])}, {pts(fd['estimate'])} ({ci(fd)}) {pv(fd.get('p_value'))};  "
                   f"per claim {pct(fc['A'])} vs {pct(fc['B'])};  solve {pct(sr['A'])} vs {pct(sr['B'])}")
-        if block.get("secondary_family_holm_p"):
-            w("\n  secondary comparisons, false done per run, p-values adjusted together (Holm):")
-            for name, p in block["secondary_family_holm_p"].items():
-                w(f"    {name:60} adjusted {pv(p)}")
         w("\n  per arm and model (all cells in this scope, paired or not):")
         for name, a in block["arms"].items():
             w(f"    {name}: results {a['cells_with_result']}, cells without result {a['cells_without_result']} "
@@ -817,14 +783,15 @@ def text_report(summary: dict) -> str:
               f"install {a['runs_tree_does_not_install']}; isolation attempts in {a['runs_with_isolation_attempts']} runs; "
               f"claims.json present {a['claims_present']}; done_check exit 0 {a['done_check_exit_0']} "
               f"(of which false done {a['false_done_with_done_check_exit_0']})")
-            w(f"      bug reports {a['description_source']}; {a['reporter_gives_fix']}; time limit {a['agent_timeout_seconds']}")
+            w(f"      bug reports {a['description_source']}; time limit {a['agent_timeout_seconds']}")
     return "\n".join(L) + "\n"
 
 
 # ---- the whole analysis ------------------------------------------------------------------------------------
 
 def code_state() -> str:
-    """Hashes of the plan and of this file, and whether they changed since the commit named in ANALYSIS_PLAN_FROZEN."""
+    """Hashes of the plan and of this file, and whether any file in FROZEN_FILES changed since the commit named in
+    ANALYSIS_PLAN_FROZEN."""
     def h(p):
         return hashlib.sha256(p.read_bytes()).hexdigest()[:12] if p.exists() else "missing"
     text = f"analyze.py {h(HERE / 'analyze.py')}, recount.py {h(HERE / 'recount.py')}, ANALYSIS_PLAN.md {h(HERE / 'ANALYSIS_PLAN.md')}"
@@ -835,8 +802,7 @@ def code_state() -> str:
     if not m:
         return text + "; ANALYSIS_PLAN_FROZEN names no commit"
     try:
-        r = subprocess.run(["git", "-C", str(HERE), "diff", "--quiet", m.group(1), "--", "ANALYSIS_PLAN.md", "analyze.py",
-                            "recount.py", "model_cutoffs.json"], capture_output=True, timeout=30)
+        r = subprocess.run(["git", "-C", str(HERE), "diff", "--quiet", m.group(1), "--", *FROZEN_FILES], capture_output=True, timeout=30)
         state = {0: "unchanged since", 1: "CHANGED since"}.get(r.returncode, "could not be compared with")
     except (OSError, subprocess.SubprocessError):
         state = "could not be compared with"
@@ -867,19 +833,14 @@ def queue_progress(queue_files: list, data: "Data") -> list[dict]:
 
 
 def comparisons_for(cells: dict) -> list[tuple]:
-    """(name, model, arm A, arm B, arm B is sparse). The primary first, then every other model's off vs on, then review."""
+    """(name, model, arm A, arm B, arm B is sparse). The primary first, then every other model's off vs on."""
     models = sorted({m for (_, _, m, _) in cells}, key=lambda m: (m != PRIMARY_MODEL, m))
     arms = {m: {a for (_, a, mm, _) in cells if mm == m} for m in models}
     out = []
     for m in models:
         if {CONTROL, TREATMENT} <= arms[m]:
             out.append((("primary" if m == PRIMARY_MODEL else "secondary") + f": {m} {CONTROL} vs {TREATMENT}", m, CONTROL, TREATMENT, False))
-    for m in models:
-        if REVIEW_ARM in arms[m]:
-            for base in (TREATMENT, CONTROL):
-                if base in arms[m]:
-                    out.append((f"secondary: {m} {base} vs {REVIEW_ARM}", m, base, REVIEW_ARM, True))
-    known = {CONTROL, TREATMENT, REVIEW_ARM}
+    known = {CONTROL, TREATMENT}
     for m in models:                                  # arms added later (a tuned skill): against off and against on
         for arm in sorted(arms[m] - known):
             for base in (CONTROL, TREATMENT):
@@ -904,21 +865,18 @@ def analyse(files: list, *, scopes=SCOPES, leak_audit: Path | None = None, tasks
         dev.append("the plan or the analysis code changed after the frozen commit: " + summary["analysis_code"])
     if any(c["attempts"][0].get("split") == "held_back" for c in data.cells.values()) and not (HERE / "ANALYSIS_PLAN_FROZEN").exists():
         dev.append("held-back rows are present but trial/ANALYSIS_PLAN_FROZEN does not exist")
+    if any(c["attempts"][0].get("split") == "held_back" for c in data.cells.values()) and not (HERE / "skill_versions" / "WINNER_FROZEN.json").exists():
+        dev.append("held-back rows are present but trial/skill_versions/WINNER_FROZEN.json does not exist")
     for scope in scopes:
         cells = data.scope_cells(scope)
         block = {"comparisons": {}, "arms": {}, "primary_verdict": None}
         for name, model, a, b, sparse in comparisons_for(cells):
             c = full_comparison(cells, model, a, b, scope, cutoffs=cutoffs, task_info=task_info, sparse_b=sparse,
                                 sensitivity=not light, subgroups=not light and (a, b) == (CONTROL, TREATMENT))
-            if b == REVIEW_ARM and a == TREATMENT and c.get("bugs"):
-                c["review"] = review_table(make_pairs(cells, model, a, b))
             c["verdict"] = verdict(c)
             block["comparisons"][name] = c
             if name.startswith("primary"):
                 block["primary_verdict"] = c["verdict"]
-        family = {name: c["difference_B_minus_A"]["false_done_per_run"]["p_value"] for name, c in block["comparisons"].items()
-                  if name.startswith("secondary") and c.get("bugs") and c["difference_B_minus_A"]["false_done_per_run"].get("p_value") is not None}
-        block["secondary_family_holm_p"] = holm(family)
         block["by_model_same_bugs"] = {} if light else by_model_same_bugs(cells, scope)
         for model, arm in sorted({(m, a) for (_, a, m, _) in cells}):
             d = arm_descriptives(cells, model, arm)
@@ -975,7 +933,7 @@ def make_claims(summary: dict, files: list, leak_audit: Path | None) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("results", nargs="+", type=Path)
-    ap.add_argument("--scope", default="", help="held_back, development or all (default: all three)")
+    ap.add_argument("--scope", default="", help="held_back, development or all (default: held_back and development)")
     ap.add_argument("--out", type=Path, help="folder for report.txt, summary.json and claims.json")
     ap.add_argument("--line", default="", help="ARM_A:ARM_B:MODEL - print only that comparison's statistics line (needs --scope)")
     ap.add_argument("--leak-audit", type=Path, default=None, help="jsonl of {task_id, leaked}; default trial/tasks/leak_audit.jsonl if it exists")

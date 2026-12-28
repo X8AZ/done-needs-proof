@@ -1,0 +1,16 @@
+{
+ "sympy/sympy": "m1",
+ "pydata/xarray": "m2",
+ "scikit-image/scikit-image": "m3",
+ "networkx/networkx": "m3",
+ "astropy/astropy": "m4",
+ "hgrecco/pint": "m5",
+ "pymc-devs/pymc": "m5",
+ "arviz-devs/arviz": "m5",
+ "sunpy/sunpy": "m5",
+ "lmfit/lmfit-py": "m5",
+ "MDAnalysis/mdanalysis": "m0",
+ "Unidata/MetPy": "m0",
+ "mwaskom/seaborn": "m0",
+ "lmfit/uncertainties": "m0"
+}

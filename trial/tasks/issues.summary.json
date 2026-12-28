@@ -1,0 +1,203 @@
+{
+ "written": "2026-12-28T01:02:22Z",
+ "total": {
+  "candidates": 1408,
+  "with_original_report": 397,
+  "text_as_first_opened": 306,
+  "reporter_gives_fix": 61,
+  "report_shared_with_another_bug": 63,
+  "issue_linked_but_no_text": 195,
+  "only_mentions": 125,
+  "no_issue_linked": 691,
+  "share": 0.282
+ },
+ "codebases": {
+  "arviz-devs/arviz": {
+   "candidates": 9,
+   "with_original_report": 4,
+   "share": 0.444,
+   "text_as_first_opened": 3,
+   "reporter_gives_fix": 0,
+   "report_shared_with_another_bug": 0,
+   "issue_linked_but_no_text": 2,
+   "only_mentions": 0,
+   "no_issue_linked": 3
+  },
+  "astropy/astropy": {
+   "candidates": 256,
+   "with_original_report": 66,
+   "share": 0.258,
+   "text_as_first_opened": 54,
+   "reporter_gives_fix": 7,
+   "report_shared_with_another_bug": 14,
+   "issue_linked_but_no_text": 19,
+   "only_mentions": 28,
+   "no_issue_linked": 143
+  },
+  "hgrecco/pint": {
+   "candidates": 72,
+   "with_original_report": 5,
+   "share": 0.069,
+   "text_as_first_opened": 5,
+   "reporter_gives_fix": 1,
+   "report_shared_with_another_bug": 0,
+   "issue_linked_but_no_text": 21,
+   "only_mentions": 12,
+   "no_issue_linked": 34
+  },
+  "lmfit/lmfit-py": {
+   "candidates": 12,
+   "with_original_report": 2,
+   "share": 0.167,
+   "text_as_first_opened": 1,
+   "reporter_gives_fix": 2,
+   "report_shared_with_another_bug": 0,
+   "issue_linked_but_no_text": 2,
+   "only_mentions": 3,
+   "no_issue_linked": 5
+  },
+  "lmfit/uncertainties": {
+   "candidates": 6,
+   "with_original_report": 5,
+   "share": 0.833,
+   "text_as_first_opened": 5,
+   "reporter_gives_fix": 0,
+   "report_shared_with_another_bug": 0,
+   "issue_linked_but_no_text": 0,
+   "only_mentions": 0,
+   "no_issue_linked": 1
+  },
+  "MDAnalysis/mdanalysis": {
+   "candidates": 56,
+   "with_original_report": 28,
+   "share": 0.5,
+   "text_as_first_opened": 25,
+   "reporter_gives_fix": 3,
+   "report_shared_with_another_bug": 4,
+   "issue_linked_but_no_text": 20,
+   "only_mentions": 2,
+   "no_issue_linked": 6
+  },
+  "mwaskom/seaborn": {
+   "candidates": 3,
+   "with_original_report": 1,
+   "share": 0.333,
+   "text_as_first_opened": 1,
+   "reporter_gives_fix": 0,
+   "report_shared_with_another_bug": 0,
+   "issue_linked_but_no_text": 0,
+   "only_mentions": 0,
+   "no_issue_linked": 2
+  },
+  "networkx/networkx": {
+   "candidates": 140,
+   "with_original_report": 24,
+   "share": 0.171,
+   "text_as_first_opened": 19,
+   "reporter_gives_fix": 10,
+   "report_shared_with_another_bug": 0,
+   "issue_linked_but_no_text": 9,
+   "only_mentions": 13,
+   "no_issue_linked": 94
+  },
+  "pydata/xarray": {
+   "candidates": 272,
+   "with_original_report": 115,
+   "share": 0.423,
+   "text_as_first_opened": 84,
+   "reporter_gives_fix": 15,
+   "report_shared_with_another_bug": 8,
+   "issue_linked_but_no_text": 58,
+   "only_mentions": 10,
+   "no_issue_linked": 89
+  },
+  "pymc-devs/pymc": {
+   "candidates": 41,
+   "with_original_report": 4,
+   "share": 0.098,
+   "text_as_first_opened": 3,
+   "reporter_gives_fix": 0,
+   "report_shared_with_another_bug": 0,
+   "issue_linked_but_no_text": 9,
+   "only_mentions": 1,
+   "no_issue_linked": 27
+  },
+  "scikit-image/scikit-image": {
+   "candidates": 29,
+   "with_original_report": 12,
+   "share": 0.414,
+   "text_as_first_opened": 8,
+   "reporter_gives_fix": 0,
+   "report_shared_with_another_bug": 0,
+   "issue_linked_but_no_text": 7,
+   "only_mentions": 0,
+   "no_issue_linked": 10
+  },
+  "sunpy/sunpy": {
+   "candidates": 73,
+   "with_original_report": 12,
+   "share": 0.164,
+   "text_as_first_opened": 9,
+   "reporter_gives_fix": 4,
+   "report_shared_with_another_bug": 2,
+   "issue_linked_but_no_text": 1,
+   "only_mentions": 6,
+   "no_issue_linked": 54
+  },
+  "sympy/sympy": {
+   "candidates": 434,
+   "with_original_report": 115,
+   "share": 0.265,
+   "text_as_first_opened": 85,
+   "reporter_gives_fix": 18,
+   "report_shared_with_another_bug": 35,
+   "issue_linked_but_no_text": 47,
+   "only_mentions": 50,
+   "no_issue_linked": 222
+  },
+  "Unidata/MetPy": {
+   "candidates": 5,
+   "with_original_report": 4,
+   "share": 0.8,
+   "text_as_first_opened": 4,
+   "reporter_gives_fix": 1,
+   "report_shared_with_another_bug": 0,
+   "issue_linked_but_no_text": 0,
+   "only_mentions": 0,
+   "no_issue_linked": 1
+  }
+ },
+ "issues_linked_without_text_by_reason": {
+  "every hour it can have been opened in was scanned, and the archive has no event for it": 130,
+  "opening time not found: its bracket still has unscanned hours (budget)": 90,
+  "opening time cannot be bracketed (number out of sequence, or older than any number seen)": 2
+ },
+ "archive": {
+  "hours_the_archive_lacks_by_month": {
+   "2021-08": 1
+  },
+  "hours_ok": 8337,
+  "hours_missing": 1,
+  "hours_error_attempts": 1,
+  "gigabytes": 310.4,
+  "stream_minutes_summed_over_workers": 334.7,
+  "by_phase": {
+   "fix": {
+    "hours": 1225,
+    "gigabytes": 53.8
+   },
+   "opened": {
+    "hours": 255,
+    "gigabytes": 22.2
+   },
+   "locate": {
+    "hours": 2376,
+    "gigabytes": 143.1
+   },
+   "sparse": {
+    "hours": 4580,
+    "gigabytes": 91.3
+   }
+  }
+ }
+}

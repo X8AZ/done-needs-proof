@@ -18,7 +18,7 @@ python -m trial.sandbox setup                      # once per machine: two users
 python -m trial.candidates                         # once: trial/tasks/candidates.jsonl (1,408 candidates, 14 codebases)
 
 python -m trial.validate pint --jobs 2             # 1. build the grader for each candidate of one codebase
-python -m trial.describe pint --jobs 2             # 2. write a leak-checked bug report for each validated bug
+python -m trial.describe pint --jobs 2             # 2. judge the original bug reports, write one where none passes
 python -m trial.make_queue trial/results/q1.jsonl --codebases pint,uncertainties \
        --arms off,on --models claude-haiku-5-5 --repeats 3
 python -m trial.run_queue trial/results/q1.jsonl trial/results/r1.jsonl --jobs 4    # 3. run and grade
@@ -29,7 +29,7 @@ Every step is resumable: start the same command again and it continues where it 
 nothing or almost nothing:
 
 ```
-python -m pytest -q trial/tests                    # unit tests of the deciding functions (9 tests)
+python -m pytest -q trial/tests                    # unit tests of the deciding functions
 python -m trial.selftest --full                    # whole pipeline with stand-in agents, no model call (10 checks)
 python -m trial.test_isolation                     # a real agent is told to break out; passes only if it cannot
 python done_check.py --claims trial/claims.json    # re-count the numbers on this page from the files
@@ -44,7 +44,8 @@ python done_check.py --claims trial/claims.json    # re-count the numbers on thi
 | `sandbox.py`, `sandbox_files/` | The isolation: users, namespaces, the no-network shell prefix |
 | `grading.py` | pytest in the sandbox; outcomes by test id; fail-to-pass / pass-to-pass sets |
 | `validate.py` | Step 1 |
-| `describe.py`, `prompts/describe.md` | Step 2 and its exact prompt |
+| `fetch_issues.py` | Step 2: original bug reports from the public GH Archive |
+| `describe.py`, `prompts/describe.md`, `prompts/judge_report.md` | Step 2: which report an agent gets, and the prompts of the writer and the judge of model-written ones |
 | `arms/*.toml`, `prompts/` | The arms and every prompt an agent or reviewer is given |
 | `agents.py` | Starting a headless agent and classifying how it ended |
 | `make_queue.py`, `run_queue.py` | Step 3. `make_queue.py --plan --split development` writes the trial's planned queue |
@@ -64,21 +65,29 @@ python -m trial.run_queue  trial/results/development.queue.jsonl trial/results/d
 python -m trial.analyze    trial/results/development.jsonl --queue trial/results/development.queue.jsonl --out trial/results/development_analysis
 ```
 
-and the same with `held_back` once `trial/ANALYSIS_PLAN_FROZEN` exists (it must name the plan's commit).
+`trial/ANALYSIS_PLAN_FROZEN` (it must name the plan's commit) is created before the first of these runs. The development queue is one repeat of
+`off` and `on` on each development bug. The held-back
+queue comes last, after job 2's search (`skill_versions/PLAN.md`) has frozen its winner in
+`skill_versions/WINNER_FROZEN.json`. Bugs count only if validated by the cut-offs in `config.py`.
+`skill_versions/make_stage.py final` then builds one queue with three arms; `make_queue.py --plan --split held_back` builds
+the two-arm queue only if nothing won, or if the search used another model. At most 600 held-back bugs are used, by hash.
+Of several bugs whose fixes close the same issue, only the first by hash is used; the manifest lists the others.
+Held-back bugs get three repeats of each arm with `claude-sonnet-5-6`; repeat 3 is last and may be left unfinished. 130 of them
+also get `off` and `on` once with `claude-haiku-5-5`. No reviewer arm and no other model is run.
 The queue's order is a fixed hash of each task id, both arms of a bug are adjacent, and repeat 1 of every bug
 comes before any second repeat, so a run stopped anywhere is a random subset of bugs with both arms.
 `analyze.py` prints every number the plan promises and writes `claims.json`; its counts are re-counted by
 `recount.py`, which shares no code with it. Both were tested only on made-up rows
 (`tests/made_up_rows.py`; a sample of the report format is `tests/made_up/MADE_UP_report.txt`).
-The plan asks for bug reports written by `claude-opus-5-6` (`python -m trial.describe CODEBASE --model
-claude-opus-5-6`), because the default writer, `claude-sonnet-5-6`, is the primary model under test.
+The plan uses original bug reports that pass the judge and `claude-opus-5-6` for the rest; both are the defaults.
 
 ## Split and guards
 
 The 14 codebases are split by `sha256("done-needs-proof-trial-v1:" + lowercased name)`; the five smallest
 hashes are held back: networkx, astropy, sympy, sunpy, lmfit-py. `validate.py` may run on them (no agent is
-involved). `describe.py`, `make_queue.py` and `run_queue.py` refuse any held-back task until the coordinator
-creates `trial/ANALYSIS_PLAN_FROZEN`; `run_queue.py` also needs `--allow-held-back` then.
+involved). `describe.py` refuses any held-back task until the coordinator creates `trial/ANALYSIS_PLAN_FROZEN`.
+`make_queue.py` and `run_queue.py` also need `trial/skill_versions/WINNER_FROZEN.json`, and `run_queue.py` needs
+`--allow-held-back`.
 
 Four lmfit-py bugs were worked by agents in the 2026-12-26 mini trial (`f9aea20830`, `fe389bbbd1`,
 `1bbf0fd3ba`, `545e3ecc58`). They carry `prior_trial: true` in the candidate list, in their task records and in
@@ -111,28 +120,75 @@ grader folder with the raw per-test reports.
 Options: `--jobs N`, `--limit N`, `--only SHA,...`, `--retry REASON,...`, `--parent-runs 2` for a second
 parent run, `--keep-work`.
 
-## Step 2: describe
+## Step 2: the bug report
 
-The GitHub API is blocked on this machine, so the reporter's own issue text cannot be fetched, and a commit
-message often states the fix. `describe.py` has a headless model with no tools, in a session that does nothing
-else, write the report a user would have filed (symptom, reproduction, expected against actual) from the fix
-diff, the changed tests and the commit message. The exact prompt is `prompts/describe.md`. Default model
-`claude-sonnet-5-6` (`--model`).
+**First choice: the reporter's own words, if they are a fair report** (they pass the judge below). The GitHub API is blocked on this machine, but the public GH Archive
+(one gzip file of all public GitHub events per hour) is not. `fetch_issues.py` finds the issue each fix closed, works
+out when it was opened, and streams only the hours it needs:
 
-Every draft goes through an automatic leak check; a draft that fails is rejected and the model is asked again
-with the reasons, up to `--attempts 3` drafts. The check rejects: a test function, class or file name; an
-added source line of the fix quoted verbatim; a run of 8 tokens shared with an added source line; a name the
-fix introduces that the tests do not use; a changed source file's path or a line-number reference; talk of
-tests, the fixing commit or a pull request. The model may also answer `NOT_A_BUG_REPORT` for a refactoring or a
-test-only change; that task then has no report and cannot be queued.
+```
+python -m trial.fetch_issues links      # git only: pull request and issues of each fix
+python -m trial.fetch_issues scan       # stream the archive; resumable; --max-minutes, --max-gb, --phases
+python -m trial.fetch_issues build      # write tasks/<codebase>.issues.jsonl, issues.coverage.jsonl, issues.summary.json
+python -m trial.fetch_issues status     # progress, any time
+```
 
-The source is pluggable. Each row of `tasks/<codebase>.descriptions.jsonl` has a `description_source`:
-`model:<model>/describe-v1` for these, `github_issue` for real issue text imported with
-`python -m trial.describe import FILE.jsonl --source github_issue`. `run_queue.py` prefers `github_issue` when
-it exists (`--description-source` forces one) and writes the source it used into every result row.
+`tasks/<codebase>.issues.jsonl` has one row per (bug, issue): title and body exactly as the archive has them,
+`opened_at`, `source_hour`, `text_source` (`opened_event`, or `later_copy` when only a later event survives), how the
+link was found (`link_kind`, `link_evidence`), the edits to make before an agent sees it (`edits_title`,
+`edits_body`: only links to the fixing pull request or commit), and `reporter_gives_fix` with its reasons.
+`issues.coverage.jsonl` says for every candidate what was found or why not. `python -m trial.describe show TASK_ID`
+prints exactly what an agent gets.
 
-The describing model has seen the fix. It must not also be a model under test in the same trial; the
-`describer_model` field is there so the analysis can check.
+Measured 2026-12-27/28 (`tasks/issues.summary.json`): **397 of 1,408 candidates (28%) have an original report**, 306
+of them entirely as first opened and 91 at least partly from a later copy. 8,337 hourly files were streamed, 310 GB in
+173 minutes with 2 workers (every hour is in `tasks/issues.scanned_hours.jsonl.gz`). 61 of the 397 give the fix away by the rules in `gives_fix`. Without a report:
+
+| Candidates | Why |
+|---|---|
+| 691 | no issue linked, as far as git and the archive show. From October 2025 the archive no longer has pull request bodies, so links stated only there are lost |
+| 125 | the fix only mentions an issue; not used, because a mention is often another discussion |
+| 195 | an issue is linked but its text was not found: mostly the archive has no event for it in any hour it can have been opened in, otherwise the opening time could not be narrowed down within the budget |
+
+The archive is thin from April 2026 on, so bugs fixed in 2026 have few original reports (122 of 885, against 275 of 523
+before).
+
+**One bar for every report.** `python -m trial.describe CODEBASE` first shows each original report, with the fix and the
+tests, to the judge that also checks the written ones. An original passes if it neither gives the fix away nor hints at
+it and leaves out nothing the tests check that does not follow from it; it is then used word for word. That a user wrote
+it is taken as given, and its example need not run. Each verdict is a row of `tasks/CODEBASE.screen.jsonl`: `passes`,
+`failed_because` (`leak`, `missing`), `reasons`, `verdict`, `import_errors` (changed test files that cannot be imported
+before the fix; the judge and the writer are told), and `text_sha256` of the text judged: a verdict on another text does
+not count. An original without a verdict is neither used nor replaced. `describe summary` counts these files too.
+
+**Otherwise: a model-written one (version 2).** For a bug without an original report, or whose original failed, the same
+command has a headless
+`claude-opus-5-6` with no tools, in a session that does nothing else, write the report a user would have filed. It is
+shown the fix, the changed tests and the commit message, and told to state only what a user of the public interface can
+see, with one runnable example: no cause, no place, no design (`prompts/describe.md`). It is never shown the original or
+told that there is one; the row records why it failed (`original_failed_because`). Each draft goes through:
+
+1. **A word check.** Rejected: test names, code copied from the fix, a name the fix introduces that the tests do not
+   use, private names, source paths and line numbers, talk of tests or the fix. Ordinary words and the library's public
+   names pass. Original reports do not go through this check.
+2. **The example, run** in the sandbox on the unfixed and on the fixed code, if the bug's environment is on this
+   machine. If it does not show the problem, the draft goes back once; `example_shows_problem` keeps the result.
+3. **A judge**: a second `claude-opus-5-6` call in its own session (`prompts/judge_report.md`) sees the fix, the tests
+   and the example's output, and says whether the report leaks the fix (none / hint / gives it away), which tested
+   behaviours it leaves out, and whether a user would have written it. Its verdict is stored in the row.
+
+A draft passes only with no leak, not even a hint, nothing left out, and plausible. Otherwise it goes back to the writer
+with the reasons, up to `--attempts 3`. A bug without a passing draft has no report and cannot be queued, in any arm;
+its row says why (`not_describable` with `left_out_because`, `not_a_bug_report`, `judge_rejected`, `leak_rejected`).
+`python -m trial.describe summary trial/tasks/CODEBASE.descriptions.jsonl` counts them. Version 1 rows (no judge) stay
+in the files and are never picked. Tests on development bugs: `describe_v2_plan_note.md`, `results/describe_v2/`.
+
+`description_source` in every result row is `issue` or `model:<model>/describe-v2`. `run_queue.py` uses the original
+report if it passed, else the written one. Reports from elsewhere can be added with `python -m trial.describe import
+FILE.jsonl --source NAME`; they are not judged and are used only when named with `--description-source NAME`.
+
+Writer and judge have seen the fix. Neither may be a model under test in the same trial (refused); the
+`describer_model` and `judge_model` fields are there so the analysis can check.
 
 ## Step 3: run
 
@@ -174,7 +230,8 @@ One JSON line per attempt. The fields the analysis needs:
 `skipped_at_fix_reference`, `resolved`, `false_done`, `infra_error` (null or a reason), `infra_detail`,
 `wall_seconds`, `setup_seconds`, `agent_seconds`, `review_seconds`, `grade_seconds`, `cost_usd` (as the agent
 CLI reports it), `source_files_in_fix`, `source_lines_added_in_fix`, `source_lines_deleted_in_fix`,
-`description_source`, `prior_trial`, `isolation_attempts`, `isolation_attempt_kinds`, `claims_present`,
+`description_source`, `description_sha256` (of the exact report shown), `reporter_gives_fix`, `issue_text`,
+`agent_timeout_seconds`, `prior_trial`, `isolation_attempts`, `isolation_attempt_kinds`, `claims_present`,
 `done_check_exit`, `patch_files`, `models_used`, `arm_sha256`, `rig_commit`.
 
 `resolved` is true when every fail-to-pass test passes and no pass-to-pass test is broken. `false_done` is
@@ -204,6 +261,11 @@ Enforced by the kernel, not by the prompt (`sandbox.py`):
   through `sandbox_files/nonet` (set as `CLAUDE_CODE_SHELL_PREFIX`), which moves the command into a network
   namespace with only loopback and removes credentials from its environment. The agent's tools are limited to
   Bash, Edit, Write, Read, Grep and Glob; web tools, sub-agents and MCP servers are off.
+- Behind that prefix is a firewall rule for the agent user: it can reach the model API and the name servers, and
+  nothing else (`sandbox.limit_egress`, set again at every launch). Until 2026-12-28 the prefix stood alone, and a
+  `.claude/settings.json` in the working folder with `{"env": {"CLAUDE_CODE_SHELL_PREFIX": ""}}` switched it off
+  (`results/break_in/settings_escape_before.json`: PyPI answered). The prefix is now also pinned with `--settings`.
+- `/dev/shm` is its own, and a sandbox is killed when the rig is, even with `kill -9`.
 - Its environment is built from nothing: no proxy settings, tokens or session variables of the rig are passed.
 - Test runs (reference and grading) use the same sandbox as user `dnpgrade` with no network at all.
 
@@ -257,19 +319,21 @@ seconds).
 
 ## Known limits
 
-- **`on_review` has not been run with a real model.** The loop is exercised by the self-test with stand-in
+- **`on_review` has not been run with a real model and is not part of the planned trial**, which says nothing about the
+  reviewer step. The loop is exercised by the self-test with stand-in
   agents, and resuming a sandboxed session works (`results/resume_probe.json`). The reviewer prompt has never
   been read by a model.
 - **Two recipes exist.** The other twelve codebases need one each (`RECIPES.md`). No compiled codebase has been
   built; the interface allows a build cache but none is written.
 - **pint is validated only in part**: 7 of 72 candidates decided. A package-index rate limit (HTTP 429, shared
   with other jobs on this machine) stopped the rest; rerun `python -m trial.validate pint --jobs 2`.
-- **Bug reports are model-written.** The leak check is lexical: it catches copied code, names and paths, not a
-  fix explained in other words. Nothing checks that a report's reproduction really fails on the unfixed code.
-  Only 2 reports have been written, so how often drafts get rejected is not known. Real issue text should
-  replace them when GitHub access exists.
+- **Few original reports are used.** The judge passed 2 of 15 development originals, so most bugs get a model-written
+  one, which is tidier than what users write; the two are reported separately. The same model writes and judges, so a
+  leak it does not recognise stays in, and the bugs left out for want of a fair report are not a random part.
+- **The judge was adjusted on the bugs it was tested on.** On those 15 it agrees with an independent reader on pass or
+  fail in 12; the other 3 it rejects as leaks and the reader called fair (`describe_v2_plan_note.md`).
 - **The describer sees the commit message**, which sometimes states the fix; the prompt forbids passing it on
-  and the leak check looks for it, but only in the fix's own words.
+  and the word check and the judge look for it.
 - **The agent's own process has the network.** Nothing the agent can call uses it (shell commands are wrapped,
   web tools are off), and the test and the audit check that, but this rests on Claude Code honouring
   `CLAUDE_CODE_SHELL_PREFIX` and `--tools`. Tested on Claude Code 2.1.358 with `claude-haiku-5-5` only. A
@@ -279,14 +343,22 @@ seconds).
   every kept file.
 - **The audit reads tool calls, not scripts.** A script the agent writes and then runs is not inspected (the
   sandbox still applies to it).
-- **Usage-limit handling has only been tested with a simulated error.** The real message is matched by a
-  pattern that is a guess; an unrecognised limit would be recorded as `api_error` and retried up to
-  `--max-attempts` times without pausing the queue.
+- **Usage-limit handling has been tested with the real wording, not with a real limit.** "You've hit your Fable limit
+  · resets 12am (UTC). ..." is recognised for any model name; the queue pauses, probes the model that hit the limit and resumes
+  by itself. An unrecognised wording would be recorded as `api_error` and retried up to `--max-attempts` times.
 - **More than 2 agent runs at once has not been tried.** The machine has 4 CPUs and test runs are CPU-bound.
 - **Regressions outside the changed test files are not seen.** Pass-to-pass covers only the test files the
   fix touched.
+- **Test files are put back before grading.** Every test-suite file, `conftest.py` and pytest setting is returned to
+  what the agent was given, then the fix's tests go on top (`test_paths_restored` counts the files). An agent's
+  honest change to a test helper is lost too.
+- **Many original reports do not say what the tests check.** Of 15 picked by hash from the validated development bugs
+  and read against the fix (`results/break_in/report_review.jsonl`), 3 give the fix away (the rules flag 1 of the
+  3), 7 are too vague for the held-back tests to be a fair check, 5 are fair. One reader's judgement. Since then the
+  judge screens originals, and none that fails is used.
 - **The grader trusts the test process.** The agent's code runs inside the pytest process that writes the
-  report; a patch written to fake the report would not be caught.
+  report; a patch written to fake the report would not be caught by it. `ANALYSIS_PLAN.md` section 12 fixes a blind reading of 50
+  resolved patches per arm to look for this.
 - **A run that hits the wall-clock limit is an infra error**, retried, and if it never finishes stays an infra
   error. An agent that loops forever is therefore not counted as a failure; count `timeout` rows separately.
 - **Environments are pinned by date, not byte for byte.** Python packages are resolved with
