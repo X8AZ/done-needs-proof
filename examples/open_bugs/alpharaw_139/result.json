@@ -9,7 +9,8 @@
     "id": "MannLabs/alpharaw#139",
     "title": "filter_hills removes the wrong hills (position in large_peaks used as a hill index)",
     "opened": "2026-10-02",
-    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary says the issue contains a suggested fix but does not quote it. The report's title names the cause, so this fix may well be the same as the suggested one."
+    "source_read": "the issue page through a page-reading model, by the reviewer; the fixing agent had only the row in ../candidates_2.jsonl. The issue suggests to_remove = large_peaks[to_remove.nonzero()[0]], which is the line in this patch, and names the window mistake.",
+    "reporter": "GitHub user suaratio. The row in ../candidates_2.jsonl gives an older or misread name whose profile page no longer exists."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
@@ -117,7 +118,7 @@
   },
   "suite": {
     "unit_command": "cd tests && PYTHONPATH=.. OMP_NUM_THREADS=1 python -m pytest -p no:cacheprovider -q -rfEs --junitxml=FILE",
-    "notebook_command": "cd tests && PYTHONPATH=.. OMP_NUM_THREADS=1 python -m pytest -p no:cacheprovider --nbmake $(find ../nbs_tests ../docs/tutorials -name '*.ipynb' | sort) --nbmake-timeout=300 -q -rfEs --junitxml=FILE",
+    "notebook_command": "cd tests && PYTHONPATH=$(cd .. && pwd) OMP_NUM_THREADS=1 python -m pytest -p no:cacheprovider --nbmake $(find ../nbs_tests ../docs/tutorials -name '*.ipynb' | sort) --nbmake-timeout=300 -q -rfEs --junitxml=FILE",
     "scope": "everything the project's tests/run_tests.sh runs: all unit tests and all 8 notebooks. The timeout per cell was 300 s, not the project's 1800 s.",
     "baseline": {
       "unit": {
@@ -156,7 +157,8 @@
       "nbs_tests/feature_finding.ipynb",
       "nbs_tests/test_viz_multinotch.ipynb"
     ],
-    "failed_in_both_note": "The same final error messages before and after. Three need .NET or mono; ms_methods needs a file from datashare.biochem.mpg.de, which this machine's network refuses. The project's download_test_data.py was not run for the same reason."
+    "failed_in_both_note": "The same final error messages before and after. Three need .NET or mono; ms_methods needs a file from datashare.biochem.mpg.de, which this machine's network refuses. The project's download_test_data.py was not run for the same reason.",
+    "notebook_command_note": "Corrected by the reviewer: with the relative PYTHONPATH=.. recorded first, notebooks in subfolders cannot import alpharaw and 7 of 8 fail."
   },
   "gap": "nbs_tests/feature_finding.ipynb is the only existing test that runs filter_hills. It stops at its last cell, which reads iRT.raw and runs the feature finder, so filter_hills was NOT exercised by any existing test here. That cell displays the result and asserts nothing.",
   "new_test_without_the_fix": "both cases fail. With only the first cause mended, the window=3 case still fails.",
@@ -166,13 +168,57 @@
     "remove_duplicate_hills returns hill_ptrs_new[:c] for c hills, which needs c + 1 bounds, so the last (shortest) hill is always dropped: 3 separate hills in, 2 out.",
     "check_large_hills never reads its large_peak argument."
   ],
-  "claims": "done_check.py: 3 of 3 PASS, controls included. The report is claims_report.json.",
+  "claims": "done_check.py: 4 of 4 PASS, controls included. The report is claims_report.json.",
   "rerun": "A later agent run, which did not write the fix, repeated the unit tests in the same environment on a fresh copy with patch.diff applied: 17 passed before, 19 after, and both new cases fail without the fix. The notebooks were not repeated; their recorded outcomes were compared with the raw test output and match. This was a re-run, not a review that tried to break the fix.",
   "limits": [
-    "No real mass spectrometry file was used; the report's real-data numbers were not re-run.",
+    "The report's real-data numbers were not re-run. The one real file used is small and from another instrument; whether the extra features are real peptides was not checked.",
     "One platform and one Python version.",
-    "No second agent and no person has reviewed this."
+    "No person has reviewed this."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed"
+  "status": "fixed, reviewed by a second agent",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right and was not changed. NOTE.md credited the reporter under a name the issue page does not show and only guessed that the patch matches the reporter's suggestion; its main line is that suggestion.",
+    "corrected": [
+      "NOTE.md: the reporter's current user name; that the main line is the reporter's own; AlphaPept checked; a real file added.",
+      "result.json: the notebook command, which did not run as recorded.",
+      "check_patch.py passes further arguments on. review_inputs.py, review_real_file.txt and claim ALPHARAW-139-4 were added."
+    ],
+    "already_fixed_upstream": "No. The issue page shows no linked branch or pull request, none of the 8 open pull requests is about this, a pull request search for filter_hills finds nothing, and main is still at the recorded commit.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh Python 3.9 environment from the project's requirements files",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 21,
+        "failed": 4,
+        "skipped": 0
+      },
+      "tests_after": {
+        "passed": 23,
+        "failed": 4,
+        "skipped": 0
+      },
+      "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+      "new_test_without_the_fix": "both cases fail; with only the first mistake mended, the window=3 case fails",
+      "style": "ruff 0.4.0 format and check pass; ruff 0.11.3 with ruff-lint-strict.toml and its exclusions passes"
+    },
+    "extra_inputs": {
+      "count": 13,
+      "script": "review_inputs.py",
+      "made_up": "12 cases, 8 wrong before, 0 after",
+      "real_file": {
+        "file": "https://raw.githubusercontent.com/pymzml/pymzML/c5736ea4547d40b2c53d9010a1a8797d2e542dcb/tests/data/BSA1.mzML.gz",
+        "sha256_gz": "b335d4fa6909f923d77ea63181ce6c93d9015450cb98f57c1bf1667ed4c41199",
+        "command": "the check_patch.py command in NOTE.md with these arguments: review_inputs.py /absolute/path/to/BSA1.mzML",
+        "output": "review_real_file.txt",
+        "result": "hill_smoothing 1, 0, 2, 3 and 5: the hills removed are exactly the ones the rule names after the patch, and never before it"
+      }
+    },
+    "other_callers": "finding.find is the only caller of filter_hills, and filter_hills the only caller of check_large_hills. find passes window=hill_smoothing by name and split_hills already uses the same value, so nothing relied on the old behaviour. The threadpool wrapper passes keyword arguments through.",
+    "right_place": "Yes. The flags are written by position in large_peaks, so the caller has to map them back. The unused large_peak argument is a tidy-up left alone.",
+    "seen_and_not_fixed_confirmed": "remove_duplicate_hills: 3 separate hills in, 2 out."
+  }
 }

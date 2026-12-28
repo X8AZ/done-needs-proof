@@ -60,6 +60,27 @@
         "replace": "+        window,"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "ALPHARAW-139-4",
+      "claim": "Of the reviewer's 12 extra cases 8 are wrong before patch.diff and none after",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with 'alpharaw @ git+https://github.com/MannLabs/alpharaw@46e5f4c7f576ebcdd8fdf040c4a6b80793d58649' --with numpy==1.26.4 --with numba==0.59.1 --with pandas==2.2.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL 4 flat hills first, in the middle and last: kept [1, 4, 5, 6], expected [1, 2, 4, 5]",
+        "FAIL 9 window=8, four high points at the start: kept [1], expected [0, 1]",
+        "after the patch: exit 0",
+        "ok   4 flat hills first, in the middle and last: kept [1, 2, 4, 5], expected [1, 2, 4, 5]",
+        "ok   9 window=8, four high points at the start: kept [0, 1], expected [0, 1]",
+        "ok   12 the same 2,000 hills on one thread"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    to_remove = large_peaks[to_remove.nonzero()[0]]",
+        "replace": "+    to_remove = to_remove.nonzero()[0]"
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
     }
   ]
 }

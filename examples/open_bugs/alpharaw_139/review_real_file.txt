@@ -1,0 +1,38 @@
+before the patch: exit 1
+  ok   1 no large hill at all: kept [0, 1, 2], expected [0, 1, 2]
+  ok   2 every hill large and peak-shaped: kept [0, 1], expected [0, 1]
+  ok   3 every hill large and flat: nothing left: kept [], expected []
+  FAIL 4 flat hills first, in the middle and last: kept [1, 4, 5, 6], expected [1, 2, 4, 5]
+  FAIL 5 length 39 is not checked, length 40 is: kept [1, 2, 3], expected [0, 1, 2]
+  FAIL 6 hill_check_large=20: kept [1, 2, 3], expected [0, 1, 3]
+  FAIL 7 int32 bounds, float32 intensities: kept [1, 2, 3], expected [0, 2, 3]
+  FAIL 8 window=0: kept [0, 2], expected [0, 1]
+  FAIL 9 window=8, four high points at the start: kept [1], expected [0, 1]
+  ok   10 window wider than the hill: all smoothed flat: kept [0, 1], expected [0, 1]
+  FAIL 11 2,000 hills, every third one flat: kept 1334 hills, expected 1334
+  FAIL 12 the same 2,000 hills on one thread
+  real file: 564 MS1 spectra of 1684, 355236 peaks
+  real file, hill_smoothing=1: 22191 hills, 1164 large, 668 should go, 668 went, 177 in common; 2250 features
+  real file, hill_smoothing=0: 49841 hills, 112 large, 47 should go, 47 went, 0 in common; 5405 features
+  real file, hill_smoothing=2: 18821 hills, 1506 large, 843 should go, 841 went, 314 in common; 1852 features
+  real file, hill_smoothing=3: 18142 hills, 1449 large, 829 should go, 821 went, 390 in common; 1764 features
+  real file, hill_smoothing=5: 17831 hills, 1364 large, 855 should go, 772 went, 494 in common; 1702 features
+after the patch: exit 0
+  ok   1 no large hill at all: kept [0, 1, 2], expected [0, 1, 2]
+  ok   2 every hill large and peak-shaped: kept [0, 1], expected [0, 1]
+  ok   3 every hill large and flat: nothing left: kept [], expected []
+  ok   4 flat hills first, in the middle and last: kept [1, 2, 4, 5], expected [1, 2, 4, 5]
+  ok   5 length 39 is not checked, length 40 is: kept [0, 1, 2], expected [0, 1, 2]
+  ok   6 hill_check_large=20: kept [0, 1, 3], expected [0, 1, 3]
+  ok   7 int32 bounds, float32 intensities: kept [0, 2, 3], expected [0, 2, 3]
+  ok   8 window=0: kept [0, 1], expected [0, 1]
+  ok   9 window=8, four high points at the start: kept [0, 1], expected [0, 1]
+  ok   10 window wider than the hill: all smoothed flat: kept [0, 1], expected [0, 1]
+  ok   11 2,000 hills, every third one flat: kept 1334 hills, expected 1334
+  ok   12 the same 2,000 hills on one thread
+  real file: 564 MS1 spectra of 1684, 355236 peaks
+  real file, hill_smoothing=1: 22191 hills, 1164 large, 668 should go, 668 went, 668 in common; 2322 features
+  real file, hill_smoothing=0: 49841 hills, 112 large, 47 should go, 47 went, 47 in common; 5411 features
+  real file, hill_smoothing=2: 18821 hills, 1506 large, 843 should go, 843 went, 843 in common; 1910 features
+  real file, hill_smoothing=3: 18142 hills, 1449 large, 829 should go, 829 went, 829 in common; 1817 features
+  real file, hill_smoothing=5: 17831 hills, 1364 large, 855 should go, 855 went, 855 in common; 1733 features

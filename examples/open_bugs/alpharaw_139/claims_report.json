@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T15:18:19+00:00",
+  "ran_at": "2026-12-28T16:00:20+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,17 +7,17 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/alpharaw_139/claims.json",
-    "sha256": "b09c3ee9d1e0171314f62077e04196144f4d42429dc95a87c5e08f7b263b1f7e"
+    "sha256": "5394c56970be97448caf81528b818950bf1ec80a84f11ee7725c38b1dc2186cf"
   },
-  "tree": "git commit 3328ee298e31, plus 6 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 1b962c1c68f6, plus 15 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
     "PASS": 3,
     "FAIL": 0,
-    "UNVERIFIED": 0
+    "UNVERIFIED": 1
   },
   "skipped_ids": [],
   "results": [
@@ -50,7 +50,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 19.0
+      "seconds": 24.9
     },
     {
       "id": "ALPHARAW-139-2",
@@ -113,7 +113,39 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 201.2
+      "seconds": 268.2
+    },
+    {
+      "id": "ALPHARAW-139-4",
+      "claim": "Of the reviewer's 12 extra cases 8 are wrong before patch.diff and none after",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with 'alpharaw @ git+https://github.com/MannLabs/alpharaw@46e5f4c7f576ebcdd8fdf040c4a6b80793d58649' --with numpy==1.26.4 --with numba==0.59.1 --with pandas==2.2.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL 4 flat hills first, in the middle and last: kept [1, 4, 5, 6], expected [1, 2, 4, 5]",
+        "FAIL 9 window=8, four high points at the start: kept [1], expected [0, 1]",
+        "after the patch: exit 0",
+        "ok   4 flat hills first, in the middle and last: kept [1, 2, 4, 5], expected [1, 2, 4, 5]",
+        "ok   9 window=8, four high points at the start: kept [0, 1], expected [0, 1]",
+        "ok   12 the same 2,000 hills on one thread"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    to_remove = large_peaks[to_remove.nonzero()[0]]",
+        "replace": "+    to_remove = to_remove.nonzero()[0]"
+      },
+      "author": "Claude Opus 5.6 (reviewer)",
+      "exit": 0,
+      "stdout_tail": "  ok   9 window=8, four high points at the start: kept [0, 1], expected [0, 1]\n  ok   10 window wider than the hill: all smoothed flat: kept [0, 1], expected [0, 1]\n  ok   11 2,000 hills, every third one flat: kept 1334 hills, expected 1334\n  ok   12 the same 2,000 hills on one thread",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    to_remove = large_peaks[to_remove.nonzero()[0]]' replaced by '+    to_remove = to_remove.nonzero()[0]' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "UNVERIFIED",
+      "detail": "passes here, but review_inputs.py is not committed (untracked or git-ignored), so nobody else can re-run this",
+      "seconds": 30.2
     }
   ]
 }

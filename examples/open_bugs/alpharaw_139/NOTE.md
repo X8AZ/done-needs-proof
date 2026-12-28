@@ -28,7 +28,8 @@ it stopped before that cell. Please let your CI run it. The cell displays the re
 
 ## Cause and fix
 
-Two mistakes in `filter_hills`, both named in the report:
+**The reporter, GitHub user suaratio, found both mistakes and wrote the main line of this fix in the issue.** The patch uses
+that line, passes `window` by name and adds a test. Two mistakes in `filter_hills`:
 
 1. `check_large_hills` writes its flags by position in `large_peaks`. `filter_hills` used those positions as hill
    numbers. The fix looks the hill numbers up: `large_peaks[to_remove.nonzero()[0]]`.
@@ -42,11 +43,17 @@ That is three added lines (one a comment) and two removed in `alpharaw/feature/h
 used to drop. Anyone who sets `hill_smoothing` to something other than 1 will see that setting reach this step for the
 first time.
 
+**On a real file** (the 564 MS1 spectra of pymzML's public test file `BSA1.mzML`, default settings), 668 hills should go.
+Before the patch 668 went, but only 177 of them were the right ones. After it, exactly the right 668 went. Features found:
+2,250 before, 2,322 after.
+`review_real_file.txt` has this and four other smoothing settings. Whether the extra features are real peptides was not checked.
+
 A wider check: add `other_inputs.py` to the end of the command above.
 
 - 300 random sets of hills against a separately written version of the rule: 227 wrong before, none after.
 - The whole feature finder on made-up spectra, built so that the bug hits a peptide's second isotope peak. Before, it
   loses that peak and finds no feature. After, it finds the 2+ feature with all three isotope peaks.
+- `review_inputs.py`, 12 more cases by a second agent: 8 wrong before, none after.
 
 ## Seen on the way, not fixed here
 
@@ -55,14 +62,14 @@ which is the shortest, is always lost: three separate hills in, two out.
 
 ## What this does not show
 
-- No real mass spectrometry file was used. The report's real-data numbers (32,272 features before, 32,284 after) were not
-  re-run.
+- The report's real-data numbers (32,272 features before, 32,284 after) were not re-run. The one real file used here is a
+  small one from another instrument, an LTQ Orbitrap XL.
 - One Python version on one platform.
-- The report says AlphaPept has the same code. That was not checked.
-- The issue was read only through a page-reading model's summary. The summary says the issue suggests a fix but does not
-  quote it. The report's title names the cause, so this patch may well match that suggestion. If so, credit the reporter,
-  Hayoung-hiro.
-- No second agent and no person has reviewed this.
+- AlphaPept's `feature_finding.py` has the same two mistakes on its `master` branch, as the report says. This patch does not
+  touch it.
+- The issue was read through a page-reading model, not directly.
+- No person has reviewed this. A second AI agent, which did not write the patch, re-ran the example and all the tests in a
+  new copy and tried to break it. Its findings are under "review" in `result.json`.
 
 ## Who wrote it, and the project's rules
 
@@ -71,6 +78,6 @@ An AI (Claude Opus 5.6) wrote the patch, the test and this note. Nothing has bee
 The project says nothing about AI-written patches. The README welcomes pull requests from a new branch, asks for the
 pre-commit checks to pass, and points to a contributor licence agreement, `misc/CLA.md`. **Whoever sends this should read
 that agreement first**: it asks contributors to state that they are the sole author, and to identify anything written by
-someone else. An AI-written patch that may match the reporter's suggestion needs an open word on both.
+someone else. This patch is AI-written and its main line is the reporter's, so both need saying, and suaratio needs credit.
 
 On 28 December 2026 the issue was open and no pull request for it was found. **Check again before sending.**

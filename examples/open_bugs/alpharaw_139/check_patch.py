@@ -1,6 +1,6 @@
 """Run reproduce.py twice: on alpharaw as installed, then on a copy with patch.diff applied.
 
-A script named as an argument is run instead, e.g. other_inputs.py.
+A script named as an argument is run instead, e.g. other_inputs.py. Arguments after it are passed on to it.
 
 Needs git and an environment with alpharaw at the commit the patch was made on (nothing is compiled).
 The command is in NOTE.md and claims.json.
@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for label in ("before", "after"):
         if label == "after":
             subprocess.run(["git", "apply", "--include=alpharaw/*", str(HERE / "patch.diff")], cwd=tmp, env=env, check=True)
-        run = subprocess.run([sys.executable, str(HERE / SCRIPT)], env=env, capture_output=True, text=True)
+        run = subprocess.run([sys.executable, str(HERE / SCRIPT), *sys.argv[2:]], env=env, capture_output=True, text=True)
         if f"alpharaw from {tmp}" not in run.stdout:
             sys.exit("the copy was not the one tested\n" + run.stdout + run.stderr)
         codes.append(run.returncode)
