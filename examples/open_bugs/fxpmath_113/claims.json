@@ -58,6 +58,43 @@
         "replace": "test_issue_113_v0_5_0\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "FXPMATH-113-4",
+      "claim": "With patch.diff, np.greater(x, 1) and np.allclose are right with the default array_op_method and answer on raw values with 'raw', where 8 of 48 plain results differ from NumPy on the real values",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with numpy==2.6.0 python check_patch.py --review",
+      "expect_all": [
+        "raw: 40 plain results as NumPy gives, 8 not:",
+        "int: 48 plain results as NumPy gives, 0 not:",
+        "repr: np.greater(x, 1) is ndarray bool array([ True, False, False, False])",
+        "raw: np.greater(x, 1) is ndarray bool array([ True, False, False,  True])",
+        "repr: np.allclose(x, its values) is bool  True",
+        "raw: np.allclose(x, its values) is bool  False"
+      ],
+      "timeout": 300,
+      "control": {
+        "file": "patch.diff",
+        "find": "(tuple, bool)",
+        "replace": "(bool, bool)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "FXPMATH-113-5",
+      "claim": "In the recorded runs with Python 3.9 and NumPy 1.26.4 no test id changed outcome or disappeared (a recount of the record)",
+      "cmd": "python compare.py outcomes_numpy126.json",
+      "expect_all": [
+        "before: 218 passed, 0 failed, 0 skipped, 0 error",
+        "after: 219 passed, 0 failed, 0 skipped, 0 error",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes_numpy126.json",
+        "find": "test_issue_113_v0_5_0\": [\nnull,\n\"passed\"",
+        "replace": "test_issue_113_v0_5_0\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

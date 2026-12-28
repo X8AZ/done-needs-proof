@@ -1,6 +1,7 @@
 """Fetch fxpmath at the commit the patch was made on, run reproduce.py on it, apply patch.diff, run it again.
 
 --more runs other_inputs.py instead and compares every result before and after.
+--review runs review_inputs.py on the patched source only.
 Needs git, github.com and numpy. The package itself is used from the fetched source.
 """
 
@@ -14,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 COMMIT = "ac21f999a4867133924d5ed59ed371650a685d8f"
 more = "--more" in sys.argv
+review = "--review" in sys.argv
 
 
 def kind(line):
@@ -30,6 +32,10 @@ with tempfile.TemporaryDirectory() as tmp:
     git("init", "-q")
     git("fetch", "-q", "--depth", "1", "https://github.com/francof2a/fxpmath", COMMIT)
     git("checkout", "-q", "FETCH_HEAD")
+
+    if review:
+        git("apply", str(HERE / "patch.diff"))
+        sys.exit(subprocess.run([sys.executable, str(HERE / "review_inputs.py")], env=env).returncode)
 
     codes, outputs = [], []
     for label in ("before", "after"):

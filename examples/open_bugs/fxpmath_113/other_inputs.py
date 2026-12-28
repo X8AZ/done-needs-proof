@@ -130,11 +130,17 @@ F = dict(
     argmax_out=lambda x: np.argmax(x, out=Fxp(0, True, 8, 0)),
     add_c=lambda x: np.add(x, 0.3),
 )
-for k in ["int", "frac", "ext", "cplx", "scalar", "2d", "raw", "array", "out", "like"]:
-    for n, f in F.items():
-        x = mk(k)
-        try:
-            r = show(f(x))
-        except Exception as e:
-            r = f"!{type(e).__name__} {str(e)[:70]}"
-        print(f"{k:7}{n:16}{r}")
+KINDS = ["int", "frac", "ext", "cplx", "scalar", "2d", "raw", "array", "out", "like"]
+
+
+def run(f, x):
+    try:
+        return show(f(x))
+    except Exception as e:
+        return f"!{type(e).__name__} {str(e)[:70]}"
+
+
+if __name__ == "__main__":
+    for k in KINDS:
+        for n, f in F.items():
+            print(f"{k:7}{n:16}{run(f, mk(k))}")

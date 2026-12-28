@@ -10,7 +10,7 @@
   "id": "francof2a/fxpmath#113",
   "title": "NumPy dispatch: unregistered functions return wrong types or fail depending on return kind",
   "opened": "2026-10-16",
-  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary with the report's script; the issue page was not opened. The summary says the report suggests a fix but does not describe it."
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary with the report's script; the issue page was not opened. The summary says the report suggests a fix but does not describe it. On review the page was read through a page-reading model: it lists expected behaviour and has no separate suggested fix."
  },
  "scope": "The six wrong or failing return kinds are fixed. The report's last item (a * 0.3 and np.add(a, 0.3) size the constant differently) is NOT changed.",
  "contamination_controls": [
@@ -54,8 +54,23 @@
   },
   "regressions": []
  },
- "oldest_supported": "With the patch only, Python 3.9 and numpy 1.26.4: tests/test_issues.py and tests/test_numpy_functions.py, 110 passed. No baseline was run there and the output was not kept.",
+ "oldest_supported": "Python 3.9 and numpy 1.26.4, whole default suite, run by the reviewer: 218 passed before, 219 after, no id changed outcome (outcomes_numpy126.json).",
  "style_checks": "flake8 with the CI's fatal rules (E9,F63,F7,F82) on fxpmath and tests: 0 findings.",
- "other_inputs": "python check_patch.py --more: 870 calls, 517 unchanged, 241 from an error to a plain result, 112 from an Fxp to a plain index or count.",
- "review": null
+ "other_inputs": "python check_patch.py --more: 870 calls, 517 unchanged, 241 from an error to a plain result, 112 from an Fxp to a plain index or count. Eight of the plain results with array_op_method 'raw' are computed on raw values, so differ from NumPy on the real values.",
+ "review": {
+  "date_utc": "2026-12-28",
+  "by": "a second agent (Claude Opus 5.6) that did not write the patch",
+  "verdict": "corrected",
+  "existing_fix": "None found: the issue page shows no linked branch or pull request and no comments, and none of the 24 pull requests listed covers it (page-reading model). The newest commit on develop is still the one patched.",
+  "rerun": "Fresh clone and environment: reproduce.py exit 1 before, 0 after; suite 218 passed before, 219 after, every test id equal to outcomes.json.",
+  "extra_inputs": 45,
+  "extra_inputs_what": "45 call forms not in other_inputs.py, each on a 2-D Fxp of 16 and of 100 bits (axis, keepdims, where=, a=, ndarray out=, Fxp as second argument, ufunc.outer, gradient, svd, unique_counts, indexing with the results). Also 8 functions on four operands not in other_inputs.py (64-bit unsigned, empty, a subclass, extended with zeros), and comparisons with array_op_method 'raw'. Only the raw checks are re-runnable here (review_inputs.py); the rest were run once and the script was not kept.",
+  "findings": [
+   "With array_op_method 'raw', np.greater, np.allclose and similar raised before and now answer on raw values. It is the setting's documented meaning and what array_output_type 'array' already did, so the code was left; the note said these results are what NumPy returns and was corrected.",
+   "The note said the issue suggests a fix; the page has none, so the line was removed.",
+   "np.argmax(a=x) (RecursionError) and an ndarray out= (TypeError) fail before and after; neither is caused by the patch."
+  ],
+  "other_callers": "No code in fxpmath, its tests, docs, examples or benchmarks was found that uses an Fxp returned by the 13 named functions; the Fxp methods (x.argmax and others) already returned plain results.",
+  "right_place": "Yes: the one function where unimplemented numpy calls are wrapped, with the rule the project used for tuples in #108. The list of 13 names is a maintenance cost; the result type alone cannot tell an index from an integer value."
+ }
 }

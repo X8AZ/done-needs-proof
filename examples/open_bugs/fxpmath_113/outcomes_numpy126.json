@@ -1,0 +1,878 @@
+{
+"tests/test_aliveness.py::test_aliveness": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_base_representations": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_config_fxp_output_options_accept_fxp": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_init_by_raw": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_instances": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_kwargs": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_like": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_misc_values": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_overflow_flags_exact_at_word_boundary[55]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_overflow_flags_exact_at_word_boundary[60]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_overflow_flags_exact_at_word_boundary[63]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_resize": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_rounding": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturate": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[False-16]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[False-53]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[False-54]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[False-55]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[False-60]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[False-63]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[False-64]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[True-16]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[True-53]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[True-54]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[True-55]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[True-60]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[True-63]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_exact_at_word_boundary[True-64]": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_saturation_special_values_and_input_kinds": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_scaling": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_set_val_complex_wrap_path_without_complexwarning": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_signed": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_strvals": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_temp": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_wrap": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_wrap_complex_componentwise_without_complexwarning": [
+"passed",
+"passed"
+],
+"tests/test_bugs.py::test_bugs_0_2_1": [
+"passed",
+"passed"
+],
+"tests/test_bugs.py::test_bugs_0_2_2": [
+"passed",
+"passed"
+],
+"tests/test_bugs.py::test_bugs_0_3_0": [
+"passed",
+"passed"
+],
+"tests/test_bugs.py::test_bugs_0_3_2": [
+"passed",
+"passed"
+],
+"tests/test_bugs.py::test_bugs_0_3_3": [
+"passed",
+"passed"
+],
+"tests/test_bugs.py::test_bugs_0_3_4": [
+"passed",
+"passed"
+],
+"tests/test_complex_numbers.py::test_complex_bitwise_diverse_scalar_array_mixed": [
+"passed",
+"passed"
+],
+"tests/test_complex_numbers.py::test_complex_creation": [
+"passed",
+"passed"
+],
+"tests/test_complex_numbers.py::test_complex_repr": [
+"passed",
+"passed"
+],
+"tests/test_complex_numbers.py::test_math_operations": [
+"passed",
+"passed"
+],
+"tests/test_extended_precision.py::test_astype_decimal": [
+"passed",
+"passed"
+],
+"tests/test_extended_precision.py::test_creation": [
+"passed",
+"passed"
+],
+"tests/test_extended_precision.py::test_math_operators": [
+"passed",
+"passed"
+],
+"tests/test_extended_precision.py::test_numpy_ufunc": [
+"passed",
+"passed"
+],
+"tests/test_extended_precision.py::test_operations_with_combinations": [
+"passed",
+"passed"
+],
+"tests/test_extended_precision.py::test_operations_with_constants_with_combinations": [
+"passed",
+"passed"
+],
+"tests/test_functions.py::test_boundary_precision_scaling_in_raw_functions": [
+"passed",
+"passed"
+],
+"tests/test_functions.py::test_from_bin": [
+"passed",
+"passed"
+],
+"tests/test_functions.py::test_functions_out_ellipsis_add": [
+"passed",
+"passed"
+],
+"tests/test_functions.py::test_functions_out_ellipsis_dot": [
+"passed",
+"passed"
+],
+"tests/test_functions.py::test_functions_out_ellipsis_sum": [
+"passed",
+"passed"
+],
+"tests/test_functions.py::test_functions_out_ellipsis_with_out_like": [
+"passed",
+"passed"
+],
+"tests/test_functions.py::test_functions_out_invalid_type_raises_typeerror": [
+"passed",
+"passed"
+],
+"tests/test_functions.py::test_fxp_sum": [
+"passed",
+"passed"
+],
+"tests/test_installation.py::test_import_preserves_numpy_experimental_array_function_env_one": [
+"passed",
+"passed"
+],
+"tests/test_installation.py::test_import_preserves_numpy_experimental_array_function_env_unset": [
+"passed",
+"passed"
+],
+"tests/test_installation.py::test_import_preserves_numpy_experimental_array_function_env_zero": [
+"passed",
+"passed"
+],
+"tests/test_installation.py::test_install_from_source_in_isolated_venv": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_102_v0_4_9": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_109_equal_index_semantics": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_109_v0_4_10": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_10_v0_3_6": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_110_v0_4_10": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_113_v0_5_0": [
+null,
+"passed"
+],
+"tests/test_issues.py::test_issue_115_v0_5_0": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_11_v0_3_6": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_14_v0_3_7": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_15_v0_3_7": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_17_v0_3_7": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_19_v0_3_7": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_20_v0_3_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_21_v0_3_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_26_v0_4_0": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_31_v0_4_0": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_41_v0_4_2": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_42_v0_4_2": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_44_v0_4_3": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_48_v0_4_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_49_v0_4_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_53_v0_4_5": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_55_v0_4_5": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_56_v0_4_5": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_58_v0_4_5": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_60_v0_4_6": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_62_v0_4_7": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_66_v0_4_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_67_v0_4_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_73_v0_4_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_73_v0_4_8_emulated_32bit_n_word_max_path": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_73_v0_4_8_emulated_64bit_boundary_path": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_76_v0_4_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_77_v0_4_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_80_v0_4_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_85_v0_4_8": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_91_v0_4_9": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_94_v0_4_9": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_95_v0_4_9": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_97_v0_4_9": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_98_v0_4_9": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_9_v0_3_6": [
+"passed",
+"passed"
+],
+"tests/test_issues.py::test_issue_reshape_shape_kw_and_newshape_alias_v0_4_9": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_clip_unsupported_kwarg_raises_typeerror_for_both_methods[raw]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_clip_unsupported_kwarg_raises_typeerror_for_both_methods[repr]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_ndarray_methods": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_array_protocol_array_copy_dtype_behavior": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_array_protocol_legacy_array_args_backward_compatibility": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_covers_all_registered_targets": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[add]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[clip]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[conjugate]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[cumprod]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[cumsum]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[divide]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[dot]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[floor_divide]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[max]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[min]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[multiply]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[nonzero]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[power]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[prod]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[remainder]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[reshape]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[sort]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[subtract]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[sum]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[trace]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_smoke[transpose]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_add]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_clip]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_conjugate]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_cumprod]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_cumsum]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_divide]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_dot]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_floor_divide]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_max]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_min]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_multiply]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_nonzero]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_power]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_prod]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_remainder]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_reshape]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_sort]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_subtract]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_sum]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_trace]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_dispatch_matrix_unsupported_kwarg_raises_typeerror[unsupported_kw_transpose]": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_divide_mixed_input_regression": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_invalid_kwarg_raises_typeerror_mean_fallback": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_invalid_kwarg_raises_typeerror_sum_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_nonzero_returns_index_tuple_with_array_op_out": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_ellipsis_add_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_ellipsis_dot_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_ellipsis_prod_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_ellipsis_sum_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_ellipsis_sum_scalar_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_ellipsis_sum_zerod_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_fxp_reuse_dot_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_invalid_type_raises_typeerror_add_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_invalid_type_raises_typeerror_sum_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_numpy_out_like_sum_dispatch_raises_typeerror": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_outputs_formats": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_reduce_func": [
+"passed",
+"passed"
+],
+"tests/test_numpy_functions.py::test_ufunc": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_abs": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_add_raw_intermediate_overflow": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_and": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_arrays": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_bitwise_large_word_scalar_and_arrays": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_floordiv_raw_intermediate_overflow_with_high_frac_out": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_invert": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_mod_raw_intermediate_overflow": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_op_input_size_best_for_constant_ops_when_configured": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_op_input_size_default_same_for_constant_ops": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_operations_with_combinations": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_operations_with_constants_with_combinations": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_or": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_pow": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_pow_forces_best_input_size_for_non_fxp_exponent": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_scaled": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_shift_bitwise": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_sub_raw_intermediate_overflow": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_truediv_raw_intermediate_overflow": [
+"passed",
+"passed"
+],
+"tests/test_operators.py::test_xor": [
+"passed",
+"passed"
+],
+"tests/test_rounding.py::test_rounding_aliases": [
+"passed",
+"passed"
+],
+"tests/test_rounding.py::test_rounding_nearest_posinf_comprehensive": [
+"passed",
+"passed"
+],
+"tests/test_rounding.py::test_rounding_object_array_multi_element_passthrough": [
+"passed",
+"passed"
+],
+"tests/test_rounding.py::test_rounding_object_path_large_integer_passthrough": [
+"passed",
+"passed"
+],
+"tests/test_rounding.py::test_rounding_remaining_modes_comprehensive": [
+"passed",
+"passed"
+],
+"tests/test_rounding.py::test_rounding_warns_object_dtype_when_n_word_below_max": [
+"passed",
+"passed"
+],
+"tests/test_shape_size_ops.py::test_functions_reshape_accepts_shape_and_newshape_alias": [
+"passed",
+"passed"
+],
+"tests/test_shape_size_ops.py::test_reshape_inplace_mutates_and_returns_self": [
+"passed",
+"passed"
+],
+"tests/test_shape_size_ops.py::test_reshape_preserves_core_config_and_dtype_fields": [
+"passed",
+"passed"
+],
+"tests/test_shape_size_ops.py::test_reshape_returns_new_object_and_preserves_source_shape": [
+"passed",
+"passed"
+],
+"tests/test_shape_size_ops.py::test_shape_setter_raises_for_invalid_size": [
+"passed",
+"passed"
+],
+"tests/test_shape_size_ops.py::test_shape_setter_warns_and_reshapes_inplace": [
+"passed",
+"passed"
+],
+"tests/test_shape_size_ops.py::test_size_shape_ndim_stay_consistent_across_ops": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_add_binary_prefix": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_base_repr": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_binary_repr": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_bits_len": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_complex_repr": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_int_array_keeps_exact_ints_in_mixed_ranges": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_str2num": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_strbin2complex": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_strbin2float": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_strbin2int": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_strhex2float": [
+"passed",
+"passed"
+],
+"tests/test_utils.py::test_strhex2int": [
+"passed",
+"passed"
+]
+}

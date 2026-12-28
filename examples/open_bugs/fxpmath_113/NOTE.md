@@ -25,7 +25,8 @@ outcome. The extra one is the new test, which fails without the fix. `python com
 scalar, 2-D and four array settings), 870 in all.
 
 - 517 give the same result or the same error as before.
-- 241 raised an error and now return what NumPy returns.
+- 241 raised an error and now return a plain result. It is what NumPy gives on the same values, except eight calls with
+  `array_op_method = 'raw'` (see below) and `np.may_share_memory`, where a copy is compared.
 - 112 returned an `Fxp` and now return a plain index or count. They come from the 13 functions named in the patch.
 
 ## Cause and fix
@@ -43,25 +44,30 @@ one test.
 - `array_op_out` and `array_op_out_like` no longer apply to these results. An explicit `out=` still does, so
   `np.any(x, out=some_fxp)` still raises `OverflowError`.
 - **Tuples that hold values come back as plain arrays, not `Fxp`**: `np.modf`, `np.divmod`, `np.meshgrid`,
-  `np.unique(x, return_index=True)`. They raised `TypeError` before. With `array_op_method = 'raw'` they hold raw values.
+  `np.unique(x, return_index=True)`. They raised `TypeError` before. The issue asks for plain tuples of
+  indices, booleans and shapes and does not say what a tuple of values should be, so you may want `Fxp` here.
+- **With `array_op_method = 'raw'`, comparisons that raised now answer on raw values.** For `x` = [1.25, -0.5, 0, 0.5] with
+  2 fractional bits, `np.greater(x, 1)` is `True` for 0.5 and `np.allclose(x, [1.25, -0.5, 0, 0.5])` is `False`. This
+  follows the documented meaning of the setting, and `array_output_type = 'array'` already did it, but it is an answer
+  where there was an error. The default setting (`'repr'`) is right. `check_patch.py --review` shows both.
 - **Constants are left alone.** Making `np.add(a, 0.3)` follow `op_input_size` would change numbers people get today
   ([1.55, -0.2] would become [1.5, -0.25] with the default setting). That is your decision.
-- An index or count function that is not on the list still returns an `Fxp`, for example `np.bincount`.
+- An index or count function that is not on the list still returns an `Fxp`, for example `np.bincount` and
+  `np.linalg.matrix_rank`.
 - Still failing, before and after: `np.concatenate([x, x])`, `np.stack` and `np.lexsort` (`RecursionError`), and
   `np.array_repr` and `np.result_type` (`ValueError`).
 
 ## What this does not show
 
-- The full suite ran on one platform with Python 3.14 and NumPy 2.6.0. With Python 3.9 and NumPy 1.26.4 only
-  `test_issues.py` and `test_numpy_functions.py` were run, with the patch: 110 passed. That output was not kept.
+- The full suite ran on Linux only: Python 3.14 with NumPy 2.6.0 (above), and Python 3.9 with NumPy 1.26.4, the oldest
+  supported, also 218 passed before and 219 after (`python compare.py outcomes_numpy126.json`).
 - The benchmarks were not run.
-- The issue was read through a page-reading model, not word for word. It suggests a fix that was not seen here, so this one
-  may differ from it.
+- The issue was read through a page-reading model, not word for word.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6) wrote the patch, the test and this note. No person has reviewed them, and nothing has been sent to
-the project.
+An AI (Claude Opus 5.6) wrote the patch, the test and this note. A second AI agent re-ran the tests and tried to break the
+patch; it corrected this note, not the code. No person has reviewed them, and nothing has been sent to the project.
 
 `CONTRIBUTING.md` has no rule on AI-written patches. It asks for a test in `tests/test_issues.py` named after the issue
 and version, and a changelog entry; both are in the patch. It also asks for a version bump. **Not done**: `develop` is at
