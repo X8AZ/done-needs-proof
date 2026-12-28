@@ -140,4 +140,6 @@ be done. They say nothing about how the vote ended.
 At most 20 judges, 20 answers, and 4,000 characters of reasons. All judges need access to the same vault folder: handing in a vote from another machine is not built.
 
 `votes.py` holds the rules, the envelopes and the report, `votes_cli.py` the commands and the connector, `votes_tour.py` the walk-through. Tests:
-`python3 -m pytest vault/tests/test_votes.py`. MUTANTS_LINE The author of the code chose them, and nobody else has attacked it yet.
+`python3 -m pytest vault/tests/test_votes.py`. 67 checks in the code were
+switched off, one at a time (`python3 -m vault.tests.vote_mutants`, results in `results/vote_mutants.json`), and a test noticed each of them. Four were noticed only after a
+test was added or the counting was mended. The author of the code chose them, and nobody else has attacked it yet.

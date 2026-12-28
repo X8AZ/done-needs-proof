@@ -686,3 +686,11 @@ def test_the_steps_by_hand_work_as_they_are_written(tmp_path):
     assert p.stderr == "", p.stderr
     assert "ann: has locked a vote" in p.stdout and p.stdout.count("carol: LOCKED A VOTE AND HAS NOT OPENED IT") == 2
     assert "exactly the thing that was judged" in p.stdout and "RESULT   No sign of a change" in p.stdout
+
+
+def test_every_check_that_was_switched_off_was_noticed():
+    from vault.tests.vote_mutants import MUTANTS, RESULTS, mutants
+    done = json.loads(RESULTS.read_text())
+    assert [(x["n"], x["file"], x["was"], x["became"]) for x in done] == [(n, *m) for n, m in enumerate(MUTANTS, 1)] and all(x["noticed by"] for x in done)
+    assert f"{len(done)} checks in the code were" in (ROOT / "vault/VOTES.md").read_text()
+    assert all((mutants.ROOT / file).read_text().count(old) == 1 for file, old, _ in MUTANTS)

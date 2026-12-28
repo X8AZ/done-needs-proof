@@ -23,6 +23,7 @@ import subprocess
 import tempfile
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 
 from app import history
@@ -259,12 +260,18 @@ def study(records: list[Record | None], found: Findings) -> Ballot | None:
 
 # -- signs to look at --------------------------------------------------------------------------------------------------------------------------
 
+@lru_cache(MOST_RECORDS)
+def runs(text: str) -> tuple[list[str], set[tuple]]:
+    """The words of a text, and each three that follow each other."""
+    words = re.findall(r"\w+", text.casefold())
+    return words, {tuple(words[i:i + 3]) for i in range(len(words) - 2)}
+
+
 def near(a: str, b: str) -> bool:
     """Are most runs of three words in the shorter text also in the other? Rough on purpose: a hint for a person, not a verdict."""
-    x, y = re.findall(r"\w+", a.casefold()), re.findall(r"\w+", b.casefold())
+    (x, p), (y, q) = runs(a), runs(b)
     if x == y:
         return bool(x) or a == b
-    p, q = ({tuple(w[i:i + 3]) for i in range(len(w) - 2)} for w in (x, y))
     return min(len(p), len(q)) >= 5 and len(p & q) >= 0.6 * min(len(p), len(q))
 
 
