@@ -3,11 +3,30 @@
 Recipe: `trial/recipes/pydata_xarray.py`. The numbers re-count from `trial/tasks/pydata_xarray.tasks.jsonl`,
 `.rejected.jsonl` and `.testids.jsonl.gz`.
 
-**Status.** Proving stopped at 7 decided candidates of the 12 planned (272 in all), because xarray was handed to
-an extra cloud machine (branch `claude/trial-m2`). The recipe needed no change after its first run. Full
-validation has not been run here.
+**Status.** Full validation finished on 2026-12-28 at 03:21 UTC on machine m2: 272 of 272 candidates decided, 226
+validated, 46 rejected. The recipe was repaired twice on the way (last section).
 
-## Proof so far: 6 validated of 7 decided
+| Rejected because | Bugs | |
+|---|---|---|
+| `no_fail_to_pass` | 44 | nothing fails before the fix and passes after it |
+| `fix_run_collected_nothing` | 1 | 71cfb13ac7: its only test file skips itself |
+| `fix_run_incomplete` | 1 | f25637d9cf: the test process crashed (segmentation fault) in two separate tries |
+
+- Seconds per validated bug: median 93, longest 1375 (3 or 4 jobs at once, beside other work).
+- 1 flaky id in all, in 15ed8e5256.
+- 27 environments, 15 GB on disk together with this machine's other codebase.
+
+## Bug reports, final prompts
+
+99 of the 226 bugs have an original report; 18 of those pass the judge and 81 fail (40 missing, 28 leak and missing,
+13 leak). 161 reports were written. 47 bugs are left out: 29 the writer declined, 16 the judge says no wording could be
+fair, 1 judge_rejected (516ec07ef2), 1 not_a_bug_report. So 179 bugs have a report.
+
+74 version 2 rows made with the prompts before the final ones are marked `superseded` (old status in `status_before`).
+Without that, `describe.pick` returned the older report of a bug the final prompts had left out; it did so for
+e75bcf95b8 and 94302f80bd.
+
+## First proof on the first machine: 6 validated of 7 decided
 
 | Task | Fix date | Source files | F2P | P2P | Flaky | Skipped | Seconds | Environment |
 |---|---|---|---|---|---|---|---|---|
@@ -50,3 +69,17 @@ support this"), not missing packages. Missing optional packages that do cause sk
 tasks, and that file went into the extra machines' starting point (cb4edb9). It is rebuilt here from the saved
 grader records with `validate.write_testids`; no test was re-run for it. Any other codebase whose run was cut
 off can have the same gap.
+
+## Recipe repairs of 2026-12-28 (machine m2)
+
+Both repair the environment or the choice of test files, touch no file frozen with the plan, and were made before any
+trial run. Each is a rule that applies to every bug it fits.
+
+1. **Shared base tests (`test_targets`).** A fix that changes only `xarray/tests/backends/base.py` had no test file to
+   run (`no_test_targets`): its classes are run through the backend test files. The recipe now runs the test files in
+   that folder that import one of its `...Base` classes. It fits three bugs: ddbd474109, 59f86bf77c, 116c7e6a0c.
+   The test files of every bug validated before the change are the same as before.
+2. **Package date (`exclude_newer`).** From late September 2025 xarray requires `numba>=0.62`, whose final release is
+   later than the start of its 30-day window (2025-09-09), so nothing could be installed (`env_build_failed`). Commits
+   of that window with that requirement now use 2025-09-28T19:08:48Z, the earliest fix date among them. It fits five
+   bugs: 20d3773471, c131fbf1bb, a440558158, cbe04e61ab, c703ce4ef3. No other bug's date moved.

@@ -28,8 +28,10 @@ ENV_STEP_DAYS = 30       # used by exclude_newer below
 TEST_TIMEOUT = 3600      # one changed test file with a cold compile cache can take most of an hour
 # pymc's CI pins numba's code generation target (since 2026-07-21) because AVX-512 code generation crashes
 # LLVM's loop vectorizer; this machine has AVX-512. Set for every commit so results do not depend on the CPU.
-# PYTENSOR_FLAGS is left alone: each pytensor version runs in its own default mode.
-ENV = {"NUMBA_CPU_NAME": "generic", "NUMBA_CPU_FEATURES": ""}
+# PYTENSOR_FLAGS sets only the BLAS to link (needs `apt-get install libopenblas-dev`): installed from PyPI,
+# pytensor finds none by itself and warns, and pymc's tests turn warnings into errors. The mode is left alone:
+# each pytensor version runs in its own default mode.
+ENV = {"NUMBA_CPU_NAME": "generic", "NUMBA_CPU_FEATURES": "", "PYTENSOR_FLAGS": "blas__ldflags=-lopenblas"}
 # pyproject's addopts is only "--color=yes", so the default PYTEST_ARGS (clear addopts) is right.
 # xfail_strict = true stays in force from [tool.pytest.ini_options].
 
@@ -109,6 +111,7 @@ def requirements(ctx) -> list[str]:
     reqs = [_git_pin(ctx, r) for r in _runtime(ctx)]
     data = tomllib.loads(ctx.show("pyproject.toml") or "")
     reqs += data.get("build-system", {}).get("requires", [])
+    reqs.append("matplotlib")                    # conda's arviz package brings it in pymc's CI; PyPI's arviz 1.x does not
     reqs += ["pytest", "betterproto>=2.0.0b1"]   # mcbackend pins a beta of betterproto; uv only considers
                                                  # pre-releases of a package asked for by name with such a specifier
     if _flavour(ctx) == "test":
