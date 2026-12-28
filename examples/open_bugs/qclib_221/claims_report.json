@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T12:06:33+00:00",
+  "ran_at": "2026-12-28T12:19:39+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/qclib_221/claims.json",
-    "sha256": "040b3d6294750cd9a8f680efbc460ba74cd866a2c4c09bb6c9dba45d8eda4053"
+    "sha256": "786d9b296f80f1573d654d47d3eef3b67274a05a846a125f54371e9f1014a382"
   },
-  "tree": "git commit 4ddc1f77ece3, plus 4 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit fa991a285053, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
-    "PASS": 2,
+    "PASS": 3,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -53,7 +53,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 11.0
+      "seconds": 9.7
     },
     {
       "id": "QCLIB-221-2",
@@ -83,6 +83,38 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "QCLIB-221-3",
+      "claim": "19 further inputs with no controls, chosen by a second agent: with patch.diff applied 16 valid ones give the expected matrix (OpenQASM 2 up to global phase) and three matrices outside SU(2) raise ValueError; without it only the determinant -1 case is right",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'qclib @ https://github.com/qclib/qclib/archive/a0969be42048b408bc48c4306c4d72fd971aae6c.zip' --with numpy==2.5.5 --with qiskit==2.6.3 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL matrix given as a list: TypeError: 'numpy.ndarray' object is not callable",
+        "after the patch: exit 0",
+        "ok   power(3): the expected matrix",
+        "ok   control(2): the expected matrix",
+        "ok   qpy round trip: the expected matrix",
+        "ok   not unitary, determinant 1: shear: ValueError: Input matrix is not unitary."
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            self.definition.unitary(self.unitary, self.target_qubit)",
+        "replace": "+            self.definition.unitary(self.unitary.T, self.target_qubit)"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)",
+      "exit": 0,
+      "stdout_tail": "  note Mcg with 1 controls to qpy: saved\n  note Mcg with 3 controls to qpy: saved\n  note Ldmcsu with 1 controls to qpy: saved\n  note Ldmcsu with 3 controls to qpy: saved",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            self.definition.unitary(self.unitary, self.target_qubit)' replaced by '+            self.definition.unitary(self.unitary.T, self.target_qubit)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 6.9
     }
   ]
 }
