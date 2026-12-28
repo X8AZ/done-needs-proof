@@ -214,5 +214,109 @@
     "A span column already stored in a data set stays as it is until recompute=True.",
     "One platform and one Python version; the project's CI also runs 3.10."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right and in the right place and was not changed. NOTE.md did not say that two open pull requests carry a strict expected-failure test that this patch turns into a failure, nor that a draft rewrite already returns the exact span.",
+    "corrected": [
+      "NOTE.md: added pull requests 198, 200 and 179, the change of column type, the whole-number diameters that lost a whole unit, and the only reader of the span; replaced 'no second check has been done yet'."
+    ],
+    "already_fixed_upstream": {
+      "answer": "No fix for this issue was found.",
+      "read_with": "summaries of the issue page, the pull request list, and pull requests 179, 198, 200 and 201 by a page-reading model; searches of the pull requests for '196' and 'span'; every remote branch and the heads of those four pull requests fetched with git",
+      "issue": "open, no comments, no linked pull request",
+      "198_and_200": "tests only; both mark test_span_preserves_noninteger_diameter xfail(strict=True) for this issue. master still has the int() call on both.",
+      "200_with_this_patch": "unit_tests/test_shape_feature_contracts.py and test_point_feature_contracts.py: 42 passed, 1 failed (that test, XPASS(strict)). The rest of its unit_tests was not run.",
+      "179": "open draft by a maintainer, newest commit 2025-11-15, does not name this issue. It deletes bento/tools/_shape_features.py and _lp.py, so tl.span is gone; the new bento.span returns float(distance_matrix(...).max()). Not counted as a fix already sent, because it is a redesign that removes the function and never mentions the bug. It was read, not run. Whoever decides on sending should know of it."
+    },
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": "29 passed, 0 failed, 0 skipped",
+      "tests_after": "30 passed, 0 failed, 0 skipped",
+      "against_record": "every test id has the outcome in outcomes.json, in both runs",
+      "new_test_without_the_fix": "1 failed (test_span_noninteger, 2 is not 2.828...), 2 passed",
+      "effect_on_lp.py": "the same numbers as effect_on_lp.txt, 11 of 2008 pairs included"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "count": 16,
+      "reading": "No wrong result with the patch. A cell so small that span / 2 is below 1 makes RipleyStats raise ValueError with and without it. One more check, on a million random spans, found that RipleyStats uses the same number of radii either way.",
+      "results": {
+        "3 x 4 rectangle turned 30 degrees": {
+          "unpatched": "[5] int64",
+          "this_patch": "[5.0] float64"
+        },
+        "3 x 4 rectangle turned by 0, 1, ... 89 degrees": {
+          "unpatched": "2 of 90 give 4, the others 5",
+          "this_patch": "0 of 90 give 4, the others 5"
+        },
+        "circle of radius 10.3": {
+          "unpatched": "[20] int64",
+          "this_patch": "[20.600000000000005] float64"
+        },
+        "square with a hole": {
+          "unpatched": "[7] int64",
+          "this_patch": "[7.0710678118654755] float64"
+        },
+        "L shape": {
+          "unpatched": "[6] int64",
+          "this_patch": "[6.363961030678928] float64"
+        },
+        "2 x 2 square at coordinates of ten million": {
+          "unpatched": "[2] int64",
+          "this_patch": "[2.8284271247461903] float64"
+        },
+        "square with a z coordinate": {
+          "unpatched": "[2] int64",
+          "this_patch": "[2.8284271247461903] float64"
+        },
+        "polygon and multipolygon in one table": {
+          "unpatched": "[2.0, nan] float64",
+          "this_patch": "[2.8284271247461903, nan] float64"
+        },
+        "empty polygon next to a square": {
+          "unpatched": "[2.0, nan] float64",
+          "this_patch": "[2.8284271247461903, nan] float64"
+        },
+        "2000 x 1500 rectangle, exact 2500": {
+          "unpatched": "[2500] int64",
+          "this_patch": "[2500.0] float64"
+        },
+        "old whole-number column, then recompute": {
+          "unpatched": "kept [2], recomputed [2]",
+          "this_patch": "kept [2], recomputed [2.8284271247461903]"
+        },
+        "analyze_shapes, written to zarr and read back": {
+          "unpatched": "[2, 5]",
+          "this_patch": "[2.8284271247461903, 5.0]"
+        },
+        "RipleyStats, square cell of side 0.5": {
+          "unpatched": "ValueError: max() arg is an empty sequence",
+          "this_patch": "ValueError: max() arg is an empty sequence"
+        },
+        "RipleyStats, square cell of side 2": {
+          "unpatched": "span 2.0000, l_max -0.2355, l_max_gradient 0.0000, l_min_gradient 0.0000, l_monotony nan, l_half_radius -0.0743",
+          "this_patch": "span 2.8284, l_max -0.2355, l_max_gradient 0.0000, l_min_gradient 0.0000, l_monotony nan, l_half_radius -0.1244"
+        },
+        "RipleyStats, square cell of side 20": {
+          "unpatched": "span 28.0000, l_max -0.0207, l_max_gradient -0.1720, l_min_gradient -0.4900, l_monotony -0.9868, l_half_radius -1.2294",
+          "this_patch": "span 28.2843, l_max -0.0316, l_max_gradient -0.1796, l_min_gradient -0.4960, l_monotony -0.9868, l_half_radius -1.2441"
+        },
+        "RipleyStats, square cell of side 400": {
+          "unpatched": "span 565.0000, l_max 1.9690, l_max_gradient 1.1639, l_min_gradient -1.0018, l_monotony -0.9862, l_half_radius -24.9920",
+          "this_patch": "span 565.6854, l_max 1.9275, l_max_gradient 1.1627, l_min_gradient -1.0030, l_monotony -0.9864, l_half_radius -24.8829"
+        },
+        "a million random spans, RipleyStats uses as many radii with the span cut as with it exact": {
+          "unpatched": "True",
+          "this_patch": "True"
+        }
+      }
+    },
+    "other_callers": "RipleyStats is the only reader of the span column in the package (feeding tl.lp). It does not need a whole number: it calls int() itself where it needs a count, and its comment defines the span as the exact maximum distance.",
+    "right_place": "Yes: the int() call is the cause, not a symptom. Rounding in RipleyStats to keep old labels would be a separate choice for the maintainers.",
+    "disk": "A first clone with all branches (0.7 GB) was deleted before the environment (1.3 GB) was made; with a shallow clone (0.2 GB) the peak was about 1.5 GB by du. Both deleted."
+  }
 }
