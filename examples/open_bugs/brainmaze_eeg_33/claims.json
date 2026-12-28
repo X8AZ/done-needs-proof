@@ -37,7 +37,7 @@
         "one sample below the threshold: 0 of 1107 wrong",
         "one sample above the threshold: 0 of 1107 wrong",
         "calls that changed the caller's array: 0 of 1107",
-        "would drop: 228)"
+        "(exact cases the shorter fix, 1 - NaN fraction < threshold, would drop: 228)"
       ],
       "timeout": 600,
       "control": {
