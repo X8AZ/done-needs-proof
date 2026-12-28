@@ -12,8 +12,13 @@ gene passes scanpy's filter, so both fields of `names` hold only NaN.
 | h5ad | `TypeError: Can't implicitly convert non-string objects to strings` | written; read back all NaN |
 | zarr | `AttributeError: 'float' object has no attribute 'encode'` | written; read back all NaN |
 
-**What it does not fix.** A field that mixes NaN and strings still fails, with the same errors. That is what scanpy's
-filter gives when only some genes of a group pass, so many users will still meet the error. See "For the maintainers".
+**What it does not fix.** A field that mixes NaN and strings still fails, with the same errors, and one such field stops
+the whole write. scanpy's filter gives one for every group in which some genes pass and some do not. So for scanpy users
+the patch helps only when no group is mixed, as in the report, where nothing passed. A filter that keeps a few genes
+still gives a result that cannot be written.
+
+**Ask in the issue before sending this.** Our screening of the issue found that the maintainers have not settled what
+should happen, and nobody who worked on the patch has read that discussion.
 
 **The project's own tests** (`tests/` and the doctests in `src/anndata`, without four slow parts named under "What this
 does not show"):
@@ -45,11 +50,17 @@ in both places that prepare record arrays, one for h5ad and one for zarr (`src/a
 - **NaN mixed with strings.** The record array format has no way to mark a missing string. Writing `""` or `"nan"` would
   lose the difference from a real string, and marking it properly would change the format. The patch leaves this alone.
 - **Two choices in the patch.** Object fields of ordinary floats, such as `[1.5, nan]`, are now written too, not just
-  all-NaN ones. Fields of only `None`, only `pd.NA` or only integers still fail as before.
+  all-NaN ones. `np.longdouble` objects are rounded to 64 bits without a warning. Fields of only `None`, only `pd.NA` or
+  only integers, and fields that mix NaN with `None`, integers or booleans, still fail as before.
+- **The type now depends on the values.** The same field is read back as `float64` if nothing passed the filter, and
+  would be strings otherwise. `anndata.concat(..., uns_merge="same")` does not treat a `float64` NaN field and an
+  object NaN field as the same, so it drops the entry if one object was saved and reloaded and the other was not.
 - **Not touched, seen on the way.** An all-NaN object array on its own, or as a column of a data frame, also fails to
-  write to h5ad. A record array with an object field and no rows fails for zarr.
+  write to h5ad; zarr accepts it but stores the text `"nan"`. A record array with an object field and no rows fails for
+  zarr.
 
-`other_inputs.py` shows the record array cases above. Run it with the same command, adding `other_inputs.py` at the end.
+`other_inputs.py` and `review_inputs.py` (26 more inputs, chosen by the reviewer) show the record array cases above. Run
+either with the same command, adding its name at the end.
 
 ## What this does not show
 
@@ -60,7 +71,8 @@ in both places that prepare record arrays, one for h5ad and one for zarr (`src/a
 - Skipped tests are not passes. Nearly all need `cupy` or `jax`, which were not installed.
 - The report was read as saved text from a public archive, not on the issue page. Later comments and the related issues
   it lists were not read, so any preference the maintainers have stated there is not taken into account.
-- No person has reviewed the patch.
+- No person has reviewed the patch. A second AI agent, which did not write it, re-ran the example and the tests in a new
+  copy and tried to break it. Its findings are under "review" in `result.json`.
 
 ## Who wrote it, and the project's rules
 

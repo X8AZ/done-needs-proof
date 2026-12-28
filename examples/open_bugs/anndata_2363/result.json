@@ -183,5 +183,47 @@
   "scanpy_reader": "sc.get.rank_genes_groups_df ran on the data read back from both formats; names are NaN.",
   "other_inputs": "other_inputs.py; claim ANNDATA-2363-3 checks its main lines",
   "style": "ruff 0.17.6 (the project's pinned version) check and format report nothing on src and tests; ty reports the same diagnostics before and after on the three files touched",
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch does what it says and was not changed. NOTE.md understated the limits: one mixed field in any group still stops the whole write, so for scanpy users the patch helps only when no group is mixed; and it did not pass on our own screening note that the maintainers have not settled what should happen.",
+    "corrected": [
+      "NOTE.md: those two points, now near the top, plus: the field type depends on the values, concat's uns_merge='same' treats object and float64 NaN fields as different, np.longdouble is rounded, NaN with None, integers or booleans still fails, and zarr stores a lone all-NaN object array as the text 'nan'.",
+      "review_inputs.py and claim ANNDATA-2363-4 were added."
+    ],
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one test process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 4222,
+        "failed": 4,
+        "skipped": 811,
+        "xfailed": 14
+      },
+      "tests_after": {
+        "passed": 4224,
+        "failed": 4,
+        "skipped": 811,
+        "xfailed": 14
+      },
+      "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+      "new_test_without_the_fix": "2 failed (h5ad, zarr)",
+      "older_reader": "anndata 0.12.9 on Python 3.12 read an h5ad and a zarr file written with the patch",
+      "style": "ruff 0.17.6 check and format --check report nothing on src and tests"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "count": 26,
+      "formats": "h5ad, zarr v2, zarr v3",
+      "writes_that_work": "5 of 78 before, 40 of 78 after; every write that worked before gives the same result after",
+      "still_fail": "mixed fields, None, NaT, Decimal, integers or booleans with NaN, and fields with a title; also object strings in 2-D and 0-d arrays for zarr, empty strings and bytes for zarr. All failed before too.",
+      "no_file_left": "With the patch, scanpy's rank_genes_groups_df, rank_genes_groups and heatmap plots gave the same outcome for data in memory and read back; the matrix and stacked violin plots stop with the same ValueError for both. Writing h5ad, then zarr, then h5ad keeps float64. concat with uns_merge='same' keeps an entry for two object or two float64 NaN fields and drops it for one of each."
+    },
+    "other_callers": "_to_hdf5_vlen_strings and _to_fixed_length_strings are each called once in the repository, by the h5ad and zarr record array writers. Nothing else uses them.",
+    "right_place": "Yes for the case reported: these two functions make the wrong assumption. It does not settle how a record array should hold missing strings, which is the wider problem and needs a decision by the maintainers. Changing scanpy's filter to return something writable is another way.",
+    "is_it_worth_sending": "Only after asking in the issue. Correct and small, but narrow.",
+    "not_done": "The issue page, its comments and any pull request were not opened, as the shared instructions for these fixes ask. The four slow test parts left out of the record, the ty check and other platforms were not re-run."
+  }
 }

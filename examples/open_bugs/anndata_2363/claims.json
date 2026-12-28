@@ -59,6 +59,25 @@
         "replace": "+    return infer_dtype(values.ravel(), skipna=False) == \"never\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "ANNDATA-2363-4",
+      "claim": "Of the reviewer's 26 inputs in three formats, 5 of 78 writes work before the patch and 40 after; scanpy's filter result is written when it keeps no gene, and still fails when one group keeps some genes and the other none",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'anndata @ git+https://github.com/scverse/anndata@6a610ff24394ced8cb18bdc06afe27bab75afc89' --with numpy==2.5.5 --with pandas==3.1.2 --with h5py==3.16.0 --with zarr==3.5.0 --with scanpy==1.13.1 python -W ignore check_patch.py review_inputs.py",
+      "expect_all": [
+        "after the patch: exit 0",
+        "5 of 78 writes worked (26 inputs)",
+        "40 of 78 writes worked (26 inputs)",
+        "scanpy, genes kept in groups A and B: 5 and 0 of 20 | h5ad | TypeError: Can't implicitly convert non-string objects to strings",
+        "scanpy, genes kept in groups A and B: 0 and 0 of 20 | h5ad | 20 rows ['<f8', '<f8']"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return infer_dtype(values.ravel(), skipna=False) == \"floating\"",
+        "replace": "+    return infer_dtype(values.ravel(), skipna=False) == \"never\""
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
     }
   ]
 }
