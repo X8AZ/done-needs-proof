@@ -1,0 +1,116 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 02051af..183b257 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ - Corrected wrong order of mz_power and intensity_power in `CosineBlink` [#1060](https://github.com/matchms/matchms/pull/1060).
++- `retention_time` of spectra from mzML and mzXML files is now in seconds if the scan time was read in minutes [#1081](https://github.com/matchms/matchms/issues/1081).
+ 
+ ## [1.0.0] - 2026-11-19
+ 
+diff --git a/matchms/filtering/metadata_processing/add_retention.py b/matchms/filtering/metadata_processing/add_retention.py
+index 4357bf0..ab82dda 100644
+--- a/matchms/filtering/metadata_processing/add_retention.py
++++ b/matchms/filtering/metadata_processing/add_retention.py
+@@ -22,6 +22,7 @@ _retention_index_keys = ["retention_index", "retentionindex", "ri"]
+ def _add_retention_time(metadata) -> dict:
+     """Add retention time information to the ``retention_time`` key as float.
+ 
++    Times that were read from mzML or mzXML in minutes are converted to seconds.
+     Negative values and values that cannot be converted to float result in no
+     update for ``retention_time``.
+ 
+@@ -95,6 +96,14 @@ def _safe_store_value(metadata: dict, value: Any, target_key: str) -> dict:
+     return metadata
+ 
+ 
++def _minutes_to_seconds(value: Any) -> Any:
++    """Convert a time to seconds if it was read from mzML or mzXML in minutes.
++
++    Pyteomics keeps the unit of such a time in the attribute ``unit_info``.
++    """
++    return value * 60 if getattr(value, "unit_info", None) == "minute" else value
++
++
+ def _safe_convert_to_float(retention_time: Any) -> float | None:
+     """Safely convert value to float. Return None on failure."""
+     if isinstance(retention_time, list):
+@@ -115,7 +124,7 @@ def _safe_convert_to_float(retention_time: Any) -> float | None:
+             return float(value) * conversion[unit]
+ 
+     try:
+-        retention_time = float(retention_time)
++        retention_time = float(_minutes_to_seconds(retention_time))
+         return retention_time if retention_time >= 0 else None
+     except (ValueError, TypeError):
+         logger.warning("%s can't be converted to float.", str(retention_time))
+diff --git a/matchms/spectra_collection.py b/matchms/spectra_collection.py
+index 500d6ae..dae31c8 100644
+--- a/matchms/spectra_collection.py
++++ b/matchms/spectra_collection.py
+@@ -8,6 +8,7 @@ import numpy.typing as npt
+ import pandas as pd
+ from scipy.sparse import csr_array, vstack
+ from matchms.exporting import save_as_json, save_as_mgf, save_as_msp, save_as_parquet
++from matchms.filtering.metadata_processing.add_retention import _minutes_to_seconds
+ from matchms.metadata_collection import (
+     MetadataCollection,
+     harmonize_metadata_collection_columns,
+@@ -186,6 +187,11 @@ class SpectraCollection(Sequence[Spectrum]):
+ 
+     def _construct_metadata(self, spectra):
+         records = [spectrum.metadata for spectrum in spectra]
++        for record in records:
++            # A metadata column cannot keep the unit of a value.
++            for key in ("retention_time", "scan_start_time"):
++                if key in record:
++                    record[key] = _minutes_to_seconds(record[key])
+         metadata = pd.DataFrame.from_records(records)
+ 
+         if len(metadata) == 0:
+diff --git a/tests/filtering/test_add_retention.py b/tests/filtering/test_add_retention.py
+index c4b416a..3f62543 100644
+--- a/tests/filtering/test_add_retention.py
++++ b/tests/filtering/test_add_retention.py
+@@ -1,7 +1,9 @@
++import os
+ import pandas as pd
+ import pytest
+ from matchms import SpectraCollection
+ from matchms.filtering import add_retention_index, add_retention_time
++from matchms.importing import load_spectra
+ from tests.run_spectrum_and_collection import run_filter_as_spectrum_or_collection
+ from ..builder_spectrum import SpectrumBuilder
+ 
+@@ -45,6 +47,29 @@ def test_add_retention_time(metadata, expected, as_collection):
+         assert isinstance(actual, (float, int))  # make less strict (SpectraCollection may convert to int)
+ 
+ 
++@pytest.mark.parametrize("as_collection", [False, True], ids=["spectrum", "collection"])
++@pytest.mark.parametrize("metadata_harmonization", [True, False])
++@pytest.mark.parametrize(
++    "filename, expected",
++    [
++        ["tiny.pwiz.1.1.mzML", 5.9905 * 60],  # stored in minutes
++        ["testdata.mzml", 0.616304],  # stored in seconds
++        ["testdata.mzXML", 349.208],  # stored as "PT349.208S"
++    ],
++)
++def test_add_retention_time_imported_unit(filename, expected, metadata_harmonization, as_collection):
++    """Test that times stored in minutes and in seconds both result in seconds."""
++    file = os.path.join(os.path.dirname(__file__), "..", "testdata", filename)
++    spectrum_in = next(iter(load_spectra(file, metadata_harmonization=metadata_harmonization)))
++
++    spectrum = run_filter_as_spectrum_or_collection(
++        add_retention_time,
++        spectrum_in,
++        as_collection,
++    )
++    assert spectrum.get("retention_time") == pytest.approx(expected)
++
++
+ @pytest.mark.parametrize("as_collection", [False, True], ids=["spectrum", "collection"])
+ @pytest.mark.parametrize(
+     "metadata, expected",

@@ -1,0 +1,198 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/matchms/matchms",
+  "licence": "Apache-2.0",
+  "commit": "025630587d917434cd641d1fd2cebf4adb36e368",
+  "commit_date": "2026-12-14T11:20:21+00:00",
+  "issue": {
+    "id": "matchms/matchms#1081",
+    "title": "load_from_mzml reads retention times in minutes as if they were seconds",
+    "opened": "2026-12-23",
+    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened. The row says the reporter offered a pull request."
+  },
+  "is_it_intended": "No documentation says so. add_retention_time already converts text such as '4.8 min' to seconds, save_as_mzml writes retention_time as seconds by default, and save_as_mgf writes it as RTINSECONDS.",
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read. integration-tests/ stayed in place but was not opened.",
+    "The baseline ran in a separate, unpatched copy of the clone in the same environment.",
+    "NOT fully blind: the final patch is the second version. The first was written with the tests hidden and failed one of the project's tests. The second was written after that test, and the other tests of these modules, had been read."
+  ],
+  "attempts": [
+    {
+      "file": "first_version.diff",
+      "tests_hidden": true,
+      "idea": "convert minutes to seconds in the loader, so scan_start_time itself becomes 359.43",
+      "outcome": "rejected: tests/importing/test_load_from_mzml.py::test_load_from_mzml_2 fails, because it expects scan_start_time 5.9905 for a file in minutes. In the four nearest test files: 1 failed, 74 passed. The wider suite was not run on it."
+    },
+    {
+      "file": "patch.diff",
+      "tests_hidden": false,
+      "idea": "leave the loaded value as stored; convert where retention_time is made and where a collection drops the unit",
+      "outcome": "graded below"
+    }
+  ],
+  "cause": "pyteomics returns the time as a float that carries its unit in unit_info ('minute' for most mzML files and for every mzXML duration). _safe_convert_to_float called float() on it and dropped the unit. SpectraCollection puts the value in a float64 column, which also drops the unit, before the filter sees it.",
+  "patch": {
+    "diff": "patch.diff",
+    "numstat": [
+      "1\t0\tCHANGELOG.md",
+      "10\t1\tmatchms/filtering/metadata_processing/add_retention.py",
+      "6\t0\tmatchms/spectra_collection.py",
+      "25\t0\ttests/filtering/test_add_retention.py"
+    ]
+  },
+  "environment": {
+    "python": "Python 3.13.18, Linux x86_64",
+    "install": "the versions in the project's uv.lock (group dev), wheels only; matchms itself from the clone through PYTHONPATH",
+    "packages": [
+      "certifi==2026.7.22",
+      "cffi==2.1.1",
+      "cfgv==3.5.0",
+      "charset-normalizer==3.5.1",
+      "cloudpickle==3.1.2",
+      "contourpy==1.4.0",
+      "coverage==7.16.1",
+      "cryptography==50.0.1",
+      "cycler==0.12.1",
+      "decorator==5.3.1",
+      "deprecated==1.3.1",
+      "distlib==0.4.3",
+      "docutils==0.22.4",
+      "filelock==4.3.0",
+      "fonttools==4.65.0",
+      "greenlet==3.5.6",
+      "id==1.6.1",
+      "identify==2.6.19",
+      "idna==3.20",
+      "iniconfig==2.3.0",
+      "jaraco-classes==3.4.0",
+      "jaraco-context==6.1.2",
+      "jaraco-functools==4.6.0",
+      "jeepney==0.9.0",
+      "joblib==1.6.0",
+      "keyring==25.7.0",
+      "kiwisolver==1.5.1",
+      "llvmlite==0.49.0",
+      "lxml==6.2.1",
+      "markdown-it-py==4.2.0",
+      "matplotlib==3.11.2",
+      "mdurl==0.1.2",
+      "more-itertools==11.1.0",
+      "ms-entropy==1.4.2",
+      "narwhals==2.26.0",
+      "networkx==3.7",
+      "nh3==0.3.7",
+      "nodeenv==1.10.0",
+      "numba==0.67.0",
+      "numpy==2.4.6",
+      "packaging==26.3",
+      "pandas==3.1.2",
+      "pickydict==0.5.0",
+      "pillow==13.0.0",
+      "platformdirs==4.11.12",
+      "pluggy==1.6.0",
+      "pre-commit==4.7.0",
+      "psims==1.4.0",
+      "pubchempy==1.0.5",
+      "py-cpuinfo2==10.1.1",
+      "pyarrow==26.0.0",
+      "pycparser==3.0",
+      "pygments==2.21.0",
+      "pynndescent==0.6.0",
+      "pyparsing==3.3.3",
+      "pyteomics==5.0.2",
+      "pytest==9.1.1",
+      "pytest-benchmark==5.3.0",
+      "pytest-cov==7.1.0",
+      "python-dateutil==2.9.0.post0",
+      "python-discovery==1.6.1",
+      "pyyaml==6.0.4",
+      "rdkit==2026.3.5",
+      "readme-renderer==43.0",
+      "requests==2.34.2",
+      "requests-toolbelt==1.0.0",
+      "rfc3986==2.0.0",
+      "rich==15.0.0",
+      "ruff==0.17.5",
+      "scikit-learn==1.9.1",
+      "scipy==1.18.1",
+      "secretstorage==3.5.0",
+      "six==1.17.0",
+      "sqlalchemy==2.0.54",
+      "testfixtures==12.5.0",
+      "threadpoolctl==3.7.0",
+      "tqdm==4.70.1",
+      "twine==7.0.0",
+      "typing-extensions==4.16.0",
+      "urllib3==2.8.0",
+      "virtualenv==21.10.0",
+      "wrapt==2.4.1",
+      "yapf==0.43.0"
+    ]
+  },
+  "suite": {
+    "command": "MPLBACKEND=Agg OMP_NUM_THREADS=1 PYTHONPATH=<clone>:<folder of the plugin> unshare -n python -m pytest -p no:cacheprovider -p no_retry_wait -v -rfEs --junitxml=<file> (one process)",
+    "plugin": "no_retry_wait replaces the name 'time' in matchms.filtering.metadata_processing.derive_annotation_from_compound_name with an object whose sleep() returns at once. Same in both runs.",
+    "why_no_network": "PubChem is not reachable from this machine and the lookup retries for a long time. unshare -n makes those tests fail at once, the same way in both runs.",
+    "scope": "the whole suite (tests and integration-tests), one run before (330 s) and one after (335 s)",
+    "baseline": {
+      "passed": 4069,
+      "failed": 5,
+      "skipped": 2
+    },
+    "after": {
+      "passed": 4081,
+      "failed": 5,
+      "skipped": 2
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzXML-349.208-False-collection]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzXML-349.208-False-spectrum]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzXML-349.208-True-collection]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzXML-349.208-True-spectrum]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzml-0.616304-False-collection]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzml-0.616304-False-spectrum]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzml-0.616304-True-collection]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzml-0.616304-True-spectrum]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[tiny.pwiz.1.1.mzML-359.43-False-collection]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[tiny.pwiz.1.1.mzML-359.43-False-spectrum]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[tiny.pwiz.1.1.mzML-359.43-True-collection]",
+      "tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[tiny.pwiz.1.1.mzML-359.43-True-spectrum]"
+    ],
+    "regressions": 0,
+    "failed_in_both": [
+      "tests/filtering/test_derive_annotation_from_compound_name.py::test_get_compound_name_annotation[glucose-expected_output2]",
+      "tests/filtering/test_derive_annotation_from_compound_name.py::test_pubchem_name_search[glucose-expected_output0]",
+      "tests/filtering/test_derive_annotation_from_compound_name.py::test_repair_smiles_from_compound_name[PC(18:0/20:4)-wrong_smiles-809.593-InChI=1S/C46H84NO8P/c1-6-8-10-12-14-16-18-20-22-23-25-26-28-30-32-34-36-38-45(48)52-42-44(43-54-56(50,51)53-41-40-47(3,4)5)55-46(49)39-37-35-33-31-29-27-24-21-19-17-15-13-11-9-7-2/h14,16,20,22,25-26,30,32,44H,6-13,15,17-19,21,23-24,27-29,31,33-43H2,1-5H3/b16-14-,22-20-,26-25-,32-30-/t44-/m1/s1]",
+      "tests/filtering/test_derive_annotation_from_compound_name.py::test_repair_smiles_from_compound_name[glucose-input_smile_1-180.0633881-InChI=1S/C6H12O6/c7-1-2-3(8)4(9)5(10)6(11)12-2/h2-11H,1H2/t2-,3-,4+,5-,6?/m1/s1]",
+      "tests/importing/test_load_from_usi.py::test_api_call"
+    ],
+    "failed_in_both_note": "All five need the network (PubChem four, the USI service one).",
+    "skipped_in_both": "tests/test_fingerprints.py and tests/similarity/test_fingerprint_similarity.py, whole files: the optional package chemap is not installed. Each is counted as one skip.",
+    "id_note": "Some test ids contain the absolute path of the clone; it is written as <clone> in outcomes.json."
+  },
+  "new_test_without_the_fix": "tests/filtering/test_add_retention.py on the unpatched source: 8 failed, 59 passed. The 8 are the ids for the mzML file in minutes and the mzXML file; the 4 ids for the mzML file in seconds pass.",
+  "other_checks": [
+    "ruff at the locked version and 0.14.13 (.pre-commit-config.yaml), check and format --check: nothing to report on the three changed Python files",
+    "`matchms spectra convert` to mgf on the project's own test files: tiny.pwiz.1.1.mzML wrote SCAN_START_TIME 5.9905 before and 359.43 after; testdata.mzXML wrote RETENTION_TIME 5.8201 before and 349.208 after (run by hand, output not kept)"
+  ],
+  "behaviour_changes": [
+    "retention_time from mzML in minutes and from every mzXML file with a duration time is 60 times larger than before.",
+    "In a SpectraCollection, scan_start_time from a file in minutes is in seconds; on a Spectrum it stays as stored."
+  ],
+  "left_alone": [
+    "Spectrum objects loaded from mzML in minutes and saved as JSON, MGF or MSP before add_retention_time still lose the unit; the filter then gives 5.9905 after reloading (checked by hand for the three formats).",
+    "parse_mzml_mzxml_metadata in parsing_utils.py, which nothing in matchms calls."
+  ],
+  "limits": [
+    "One platform, one Python version.",
+    "The speed of building a large collection was not measured.",
+    "The documentation was not built.",
+    "No person and no second agent has reviewed this."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not reviewed"
+}

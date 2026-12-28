@@ -1,0 +1,64 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 02051af..c4890ce 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ - Corrected wrong order of mz_power and intensity_power in `CosineBlink` [#1060](https://github.com/matchms/matchms/pull/1060).
++- `load_from_mzml` and `load_from_mzxml` now give the scan time in seconds. Times in minutes were passed on without conversion [#1081](https://github.com/matchms/matchms/issues/1081).
+ 
+ ## [1.0.0] - 2026-11-19
+ 
+diff --git a/matchms/importing/load_from_mzml.py b/matchms/importing/load_from_mzml.py
+index 730f5e8..0b33956 100644
+--- a/matchms/importing/load_from_mzml.py
++++ b/matchms/importing/load_from_mzml.py
+@@ -2,6 +2,7 @@ import logging
+ from collections.abc import Generator
+ from pathlib import Path
+ import numpy as np
++from pyteomics.auxiliary import unitfloat
+ from pyteomics.mzml import read
+ from matchms.importing.parsing_utils import sort_by_mz
+ from matchms.spectrum import Spectrum
+@@ -9,6 +10,9 @@ from matchms.spectrum import Spectrum
+ 
+ logger = logging.getLogger("matchms")
+ 
++_SCAN_TIME_KEYS = ("scan start time", "retentionTime")
++"""Names of the time of a scan in mzML and in mzXML."""
++
+ 
+ def load_from_mzml(
+     filename: str | Path, ms_level: int = 2, metadata_harmonization: bool = True
+@@ -18,6 +22,7 @@ def load_from_mzml(
+     This function will create :class:`~matchms.spectrum.Spectrum` objects for every spectrum of the
+     desired ms_level found in a given MzML file. For more extensive parsing options consider
+     using pyteomics or pymzml packages.
++    A scan start time that the file gives in minutes is converted to seconds.
+ 
+     Example:
+ 
+@@ -107,5 +112,8 @@ def _parse_metadata(metadata_dict: dict):
+     for key, value in _parse_key_value(None, metadata_dict):
+         if key in flattend_dict:
+             raise ValueError(f"The key:{key} is duplicated")
++        if key in _SCAN_TIME_KEYS and getattr(value, "unit_info", None) == "minute":
++            # The unit is lost in later steps, and matchms uses seconds.
++            value = unitfloat(value * 60, "second")
+         flattend_dict[key] = value
+     return flattend_dict
+diff --git a/matchms/importing/load_from_mzxml.py b/matchms/importing/load_from_mzxml.py
+index 1855162..386a6cf 100644
+--- a/matchms/importing/load_from_mzxml.py
++++ b/matchms/importing/load_from_mzxml.py
+@@ -14,7 +14,7 @@ def load_from_mzxml(
+ 
+     This function will create :class:`~matchms.spectrum.Spectrum` objects for every spectrum of the
+     desired ms_level found in a given MzXML file. For more extensive parsing options consider
+-    using the pyteomics package.
++    using the pyteomics package. The retention time is given in seconds.
+ 
+     Example:
+ 

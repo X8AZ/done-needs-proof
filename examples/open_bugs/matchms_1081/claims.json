@@ -1,0 +1,47 @@
+{
+  "claims": [
+    {
+      "id": "MATCHMS-1081-1",
+      "claim": "At commit 025630587d91 a scan stored in minutes in mzML, or stored in mzXML, gets a retention_time 60 times too small; with patch.diff applied the same scan gives 359.43 s from mzML in minutes, mzML in seconds and mzXML, as a spectrum, in a collection and on the command line",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'matchms @ git+https://github.com/matchms/matchms@025630587d917434cd641d1fd2cebf4adb36e368' --with numpy==2.4.6 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL mzML in minutes, single spectrum: 5.9905, expected 359.43",
+        "FAIL mzXML, collection: 5.9905, expected 359.43",
+        "FAIL matchms filter run on the file in minutes, written to mgf: 5.9905, expected 359.43",
+        "after the patch: exit 0",
+        "ok   mzML in minutes, single spectrum: 359.43, expected 359.43",
+        "ok   mzML in minutes, collection: 359.43, expected 359.43",
+        "ok   mzML in seconds, single spectrum: 359.43, expected 359.43",
+        "ok   mzML in seconds, collection: 359.43, expected 359.43",
+        "ok   mzXML, single spectrum: 359.43, expected 359.43",
+        "ok   mzXML, collection: 359.43, expected 359.43",
+        "ok   matchms filter run on the file in minutes, written to mgf: 359.43, expected 359.43"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return value * 60 if",
+        "replace": "+    return value * 1 if"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MATCHMS-1081-2",
+      "claim": "In the recorded runs of the project's whole test suite (no network) no test id changed outcome or disappeared; the twelve new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 4069 passed, 5 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "after: 4081 passed, 5 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/importing/test_load_from_mzml.py::test_load_from_mzml_2\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/importing/test_load_from_mzml.py::test_load_from_mzml_2\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
