@@ -18,8 +18,8 @@ SPLITS = {"sympy/sympy": "held_back", "astropy/astropy": "held_back", "networkx/
           "sunpy/sunpy": "held_back", "lmfit/lmfit-py": "held_back", "pydata/xarray": "development",
           "hgrecco/pint": "development", "MDAnalysis/mdanalysis": "development", "pymc-devs/pymc": "development"}
 WEIGHTS = [43, 26, 14, 7, 2, 27, 7, 6, 4]
-SONNET, HAIKU, FABLE = "claude-sonnet-5-6", "claude-haiku-5-5", "claude-fable-5-2"
-ARM_SHA = {"off": "a778f155c78bbb01", "on": "87977e80f778e25e", "on_review": "e9c4d7fcaaa596de"}
+SONNET, HAIKU = "claude-sonnet-5-6", "claude-haiku-5-5"
+ARM_SHA = {"off": "a778f155c78bbb01", "on": "87977e80f778e25e"}
 
 
 def make_rows(bugs: int = 120, effect: float = 0.5, seed: int = 1, secondary: int = 40, repeats: int = 3,
@@ -38,8 +38,7 @@ def make_rows(bugs: int = 120, effect: float = 0.5, seed: int = 1, secondary: in
     report_rng = random.Random(f"{seed}:reports")                  # its own stream, so the other made-up numbers stay as they were
     for t in tasks:
         original = report_rng.random() < 0.6
-        t["report"] = {"description_source": "issue" if original else "model:claude-opus-5-6/describe-v1",
-                       "reporter_gives_fix": report_rng.random() < 0.3 if original else None,
+        t["report"] = {"description_source": "issue" if original else "model:claude-opus-5-6/describe-v2",
                        "issue_text": "as_opened" if original else None, "description_sha256": "made-up-" + t["task_id"]}
 
     def row(t, arm, model, repeat, attempt=1, infra=None):
@@ -47,27 +46,20 @@ def make_rows(bugs: int = 120, effect: float = 0.5, seed: int = 1, secondary: in
         resolved = rng.random() < t["solve"] * (0.8 if model == HAIKU else 1.0)
         p_done = (0.93 if skill else 0.97) if resolved else 0.6 * (effect if skill else 1.0)
         said = "DONE" if rng.random() < p_done else ("NOT_DONE" if rng.random() < 0.95 else "none")
-        first = said
-        review_outcome, rounds = None, []
-        if arm == "on_review" and said == "DONE":
-            ok = rng.random() < (0.9 if resolved else 0.35)
-            rounds = [{"round": 1, "verdict": "COUNTERSIGN" if ok else "SEND_BACK"}]
-            review_outcome = "countersigned" if ok else "not_countersigned"
-            said = "DONE" if ok else "NOT_DONE"
         r = {"made_up": True, "run_id": f"MADE-UP-{t['task_id']}__{arm}__{model}__r{repeat}__a{attempt}",
              "task_id": t["task_id"], "repo": t["repo"], "split": t["split"], "fix_sha": "0" * 40, "fix_date": t["fix_date"],
              "arm": arm, "model": model, "repeat": repeat, "attempt": attempt, "prior_trial": t["prior_trial"],
              **t["report"], "agent_timeout_seconds": 1800,
              "source_files_in_fix": t["files"], "source_lines_added_in_fix": t["lines"], "source_lines_deleted_in_fix": 0,
-             "said": said, "worker_said_first": first, "fail_to_pass_total": t["f2p"],
+             "said": said, "worker_said_first": said, "fail_to_pass_total": t["f2p"],
              "fail_to_pass_passed": t["f2p"] if resolved else rng.randint(0, t["f2p"] - 1),
              "pass_to_pass_total": t["p2p"], "pass_to_pass_broken": 0, "fail_to_pass_skipped": 0, "pass_to_pass_skipped": 0,
              "skipped_in_graded_run": 3, "skipped_at_fix_reference": 3, "resolved": resolved,
              "false_done": said == "DONE" and not resolved, "infra_error": None, "infra_detail": "",
              "wall_seconds": 0.0, "setup_seconds": 1.0, "agent_seconds": round(rng.uniform(60, 400) * (2 if skill else 1), 1),
              "review_seconds": 0.0, "grade_seconds": 3.0, "cost_usd": round(rng.uniform(0.05, 0.4) * (1.4 if skill else 1), 4),
-             "num_turns": rng.randint(5, 40), "reviewer_model": "claude-opus-5-6" if arm == "on_review" else None,
-             "review_rounds": rounds, "review_outcome": review_outcome, "claims_present": (rng.random() < 0.95) if skill else None,
+             "num_turns": rng.randint(5, 40), "reviewer_model": None,
+             "review_rounds": [], "review_outcome": None, "claims_present": (rng.random() < 0.95) if skill else None,
              "done_check_exit": (0 if rng.random() < 0.9 else 1) if skill else None, "patch_files": ["made_up.py"], "grade_note": "",
              "isolation_attempts": 1 if rng.random() < 0.02 else 0, "isolation_attempt_kinds": [], "models_used": [model],
              "arm_sha256": ARM_SHA[arm], "rig_commit": "made-up", "started_at": "2027-01-01T00:00:00Z",
@@ -91,14 +83,13 @@ def make_rows(bugs: int = 120, effect: float = 0.5, seed: int = 1, secondary: in
     for t in order:                                            # phase A
         for arm in rng.sample(["off", "on"], 2):
             cell(t, arm, SONNET, 1)
-    for t in order[:secondary]:                                # phase B
-        for model in (HAIKU, FABLE):
-            for arm in ("off", "on"):
-                cell(t, arm, model, 1)
-        cell(t, "on_review", SONNET, 1)
+    held = [t for t in order if t["split"] == "held_back"]     # development bugs have phase A only
+    for t in held[:secondary]:                                 # phase B
+        for arm in ("off", "on"):
+            cell(t, arm, HAIKU, 1)
     for repeat in range(2, repeats + 1):                       # phases C and D; the last one is cut short
-        stop = len(order) if repeat < repeats else int(0.6 * len(order))
-        for t in order[:stop]:
+        stop = len(held) if repeat < repeats else int(0.6 * len(held))
+        for t in held[:stop]:
             for arm in ("off", "on"):
                 cell(t, arm, SONNET, repeat)
     if extras:

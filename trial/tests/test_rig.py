@@ -136,7 +136,15 @@ def _issue(n, title="crash", body="it crashes", **kw):
             "edits_title": [], "edits_body": [], **kw}
 
 
-MODEL_ROW = {"task_id": "hgrecco__pint-aaaaaaaaaa", "description_source": "model:claude-opus-5-6/describe-v1", "status": "ok",
+def _pass_screen(tmp_path, task_id="hgrecco__pint-aaaaaaaaaa", passes=True):
+    """The screening row that lets the original report be used (or says why not)."""
+    import json
+    o = describe.original_report(task_id, "hgrecco/pint")
+    (tmp_path / "hgrecco_pint.screen.jsonl").write_text(json.dumps(
+        {"task_id": task_id, "status": "ok", "passes": passes, "failed_because": [] if passes else ["leak"], "text_sha256": describe.text_sha256(o)}) + "\n")
+
+
+MODEL_ROW = {"task_id": "hgrecco__pint-aaaaaaaaaa", "description_source": "model:claude-opus-5-6/describe-v2", "status": "ok",
              "title": "m", "body": "model text"}
 
 
@@ -150,13 +158,15 @@ def test_no_report_file_is_no_report_not_a_crash(tmp_path, monkeypatch):
 def test_the_original_report_comes_first_and_word_for_word(tmp_path, monkeypatch):
     body = "Traceback:\r\n  boom\n\nFixed by #12 maybe"
     _write_issue(tmp_path, monkeypatch, [_issue(9, "second", "b2", reporter_gives_fix=True), _issue(7, "first", body)], [MODEL_ROW])
+    _pass_screen(tmp_path)
     d = describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint")
     assert (d["description_source"], d["title"], d["issues"], d["reporter_gives_fix"]) == ("issue", "first", [7, 9], True)
     assert d["body"] == body + describe.RELATED + "second\n\nb2"
-    assert describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint", "model:claude-opus-5-6/describe-v1")["body"] == "model text"
+    assert describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint", "model:claude-opus-5-6/describe-v2")["body"] == "model text"
     assert describe.pick("hgrecco__pint-bbbbbbbbbb", "hgrecco/pint") is None
     edited = _issue(7, "first", body, edits_body=[{"find": "#12", "replace": "[link removed]", "why": "points to the fix"}])
     _write_issue(tmp_path, monkeypatch, [edited])
+    _pass_screen(tmp_path)
     d2 = describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint")
     assert d2["body"] == body.replace("#12", "[link removed]") and d2["edits"] == 1
     assert describe.text_sha256(d) != describe.text_sha256(d2)
@@ -183,5 +193,28 @@ def test_reporter_gives_fix_wording():
     from trial import fetch_issues as f
     assert f.gives_fix("## Suggested fix\nuse abs()", [])
     assert f.gives_fix("Changing `a` to `b` in core fixes it", [])
-    assert f.gives_fix("boom", ["name introduced by the fix (and not needed by the tests) in report: _safe"])
-    assert not f.gives_fix("Calling f(1) raises TypeError, I expected 2. Please fix.", ["line-number reference"])
+    assert not f.gives_fix("Calling f(1) raises TypeError, I expected 2. Please fix.", [])
+    assert not f.gives_fix("### Describe the solution you'd like\nMore speed", [])
+    assert f.code_matches("maybe call _safe_exponent there", DIFFS) == ["name introduced by the fix: _safe_exponent"]
+    assert f.code_matches("use `digits = _safe_exponent(value) if value else 0`", DIFFS)[0].startswith("added source line")
+    assert f.code_matches("the code is digits = int(math.log10(value)) and fails", DIFFS) == []       # the unfixed code
+
+
+def test_which_issue_a_fix_answers():
+    """Made-up events: stated links win, timing alone counts only for a fix that landed alone, later issues never do."""
+    from collections import defaultdict
+    from trial import fetch_issues as f
+    s = object.__new__(f.Store)
+    s.ids, s.by_num, s.closed, s.prs, s.landed_alone = set(), defaultdict(list), defaultdict(list), {"a/b": {10, 11}}, {"alone"}
+
+    def ev(i, n, created, closed=None, action="closed", body="b", pr=False):
+        s.add({"id": i, "repo": "a/b", "number": n, "type": "PullRequestEvent" if pr else "IssuesEvent", "action": action, "at": closed or created,
+               "created_at": created, "closed_at": closed, "is_pr": pr, "title": "t", "body": body, "hour": "h"})
+    ev(1, 5, "2025-01-01T00:00:00Z", "2025-02-01T12:00:30Z")
+    ev(2, 6, "2025-02-01T12:00:10Z", "2025-02-01T12:00:40Z")                 # opened after the fix landed
+    ev(3, 10, "2025-01-20T00:00:00Z", "2025-02-01T12:00:00Z", body="Fixes #7, see #8", pr=True)
+    fix = {"task_id": "alone", "repo": "a/b", "landed_at": "2025-02-01T12:00:00Z", "landed_sha": "x", "pulls": [], "closes": {}, "mentions": {}}
+    assert {n: v["kind"] for n, v in s.linked(fix)[0].items()} == {5: "closed_with_fix"}
+    assert s.linked({**fix, "task_id": "crowded"})[0] == {}
+    found, mentions = s.linked({**fix, "pulls": [10]})
+    assert {n: v["kind"] for n, v in found.items()} == {7: "closes"} and set(mentions) == {8}

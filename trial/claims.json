@@ -39,7 +39,7 @@
     },
     {
       "id": "TRIAL-007",
-      "claim": "No held-back codebase appears in any bug-report file or results file",
+      "claim": "No held-back codebase appears in any model-written bug-report file or results file (the original issues of held-back bugs are in tasks/*.issues.jsonl; no agent has been run on them)",
       "cmd": "python -c \"import json,glob,sys; sys.path.insert(0,'..'); from trial import config as c; rows=[json.loads(l) for f in glob.glob('tasks/*.descriptions.jsonl')+glob.glob('results/**/*.jsonl', recursive=True) for l in open(f) if l.strip()]; print('held-back rows', sum(r.get('repo') in c.held_back() for r in rows), 'of', len(rows) > 0)\"",
       "expect": "held-back rows 0 of True"
     },
@@ -57,15 +57,15 @@
     },
     {
       "id": "TRIAL-010",
-      "claim": "The two smoke-test bug reports were each accepted on the first draft and cost $0.064 together; both still pass the leak check's stored verdict",
-      "cmd": "python -c \"import json,glob; r=[json.loads(l) for f in glob.glob('tasks/*.descriptions.jsonl') for l in open(f)]; s=[x for x in r if x['task_id'] in ('lmfit__uncertainties-19865cc0e8','hgrecco__pint-c810b9fbfc')]; print(len(s), [x['status'] for x in s], [x['attempts'] for x in s], round(sum(x['cost_usd'] for x in s),3))\"",
+      "claim": "The two bug reports used in the smoke test (version 1) were each accepted on the first draft and cost $0.064 together; both still pass the leak check's stored verdict",
+      "cmd": "python -c \"import json,glob; r=[json.loads(l) for f in glob.glob('tasks/*.descriptions.jsonl') for l in open(f)]; s=[x for x in r if x['task_id'] in ('lmfit__uncertainties-19865cc0e8','hgrecco__pint-c810b9fbfc') and x['description_source'].endswith('/describe-v1')]; print(len(s), [x['status'] for x in s], [x['attempts'] for x in s], round(sum(x['cost_usd'] for x in s),3))\"",
       "expect": "2 ['ok', 'ok'] [1, 1] 0.064"
     },
     {
       "id": "TRIAL-011",
-      "claim": "Analysis plan, section 8: with an assumed 10% of skill-off runs a false done and a between-run correlation of 0.5, the detectable drop (80% power) is 5.0, 3.5 and 2.7 points at 300, 600 and 1,000 bugs with one repeat, and 3.0, 2.0 and 1.6 points with three",
-      "cmd": "python -c \"import power; print([power.detectable(n, 0.10, 0.5, r)['absolute_points'] for r in (1, 3) for n in (300, 600, 1000)])\"",
-      "expect": "[4.96, 3.49, 2.69, 2.98, 2.05, 1.57]"
+      "claim": "Analysis plan, section 8: with an assumed 10% of skill-off runs a false done and a between-run correlation of 0.5, the detectable drop (80% power) is 5.0 and 3.5 points at 300 and 600 bugs with one repeat, and 3.0 and 2.0 points with three",
+      "cmd": "python -c \"import power; print([power.detectable(n, 0.10, 0.5, r)['absolute_points'] for r in (1, 3) for n in (300, 600)])\"",
+      "expect": "[4.96, 3.49, 2.98, 2.05]"
     },
     {
       "id": "TRIAL-012",
@@ -81,21 +81,33 @@
     },
     {
       "id": "TRIAL-014",
-      "claim": "The training-data cut-offs used for the fix-date subgroup are October 2026 for claude-sonnet-5-6 and claude-opus-5-6 and June 2026 for claude-haiku-5-5 and claude-fable-5-2",
+      "claim": "The training-data cut-offs used for the fix-date subgroup are October 2026 for claude-sonnet-5-6 and claude-opus-5-6 and June 2026 for claude-haiku-5-5",
       "cmd": "python -c \"import analyze; print(sorted((m, d.date().isoformat()) for m, d in analyze.load_cutoffs().items()))\"",
-      "expect": "[('claude-fable-5-2', '2026-06-30'), ('claude-haiku-5-5', '2026-06-30'), ('claude-opus-5-6', '2026-10-31'), ('claude-sonnet-5-6', '2026-10-31')]"
+      "expect": "[('claude-haiku-5-5', '2026-06-30'), ('claude-opus-5-6', '2026-10-31'), ('claude-sonnet-5-6', '2026-10-31')]"
     },
     {
       "id": "TRIAL-015",
       "claim": "On MADE-UP rows (a test of the programs, not a result) the independent re-count gives the counts the analysis reports for the held-back primary comparison",
-      "cmd": "python tests/made_up_rows.py tests/made_up/MADE_UP_results.jsonl > /dev/null && python recount.py tests/made_up/MADE_UP_results.jsonl --allow-made-up --scope held_back --line off:on:claude-sonnet-5-6 && grep -c 'held_back claude-sonnet-5-6 off vs on: bugs 82, pairs 212; off: said DONE 183, resolved 136, false done 51, true done 132; on: said DONE 160, resolved 142, false done 23, true done 137' tests/made_up/MADE_UP_report.txt",
-      "expect": "held_back claude-sonnet-5-6 off vs on: bugs 82, pairs 212; off: said DONE 183, resolved 136, false done 51, true done 132; on: said DONE 160, resolved 142, false done 23, true done 137\n1"
+      "cmd": "python tests/made_up_rows.py tests/made_up/MADE_UP_results.jsonl > /dev/null && python recount.py tests/made_up/MADE_UP_results.jsonl --allow-made-up --scope held_back --line off:on:claude-sonnet-5-6 && grep -c 'held_back claude-sonnet-5-6 off vs on: bugs 82, pairs 212; off: said DONE 176, resolved 135, false done 48, true done 128; on: said DONE 155, resolved 138, false done 23, true done 132' tests/made_up/MADE_UP_report.txt",
+      "expect": "held_back claude-sonnet-5-6 off vs on: bugs 82, pairs 212; off: said DONE 176, resolved 135, false done 48, true done 128; on: said DONE 155, resolved 138, false done 23, true done 132\n1"
     },
     {
       "id": "TRIAL-016",
       "claim": "On the same MADE-UP rows the analysis gives the same statistics line on every run (fixed seeds), and refuses made-up rows unless told to accept them",
       "cmd": "python tests/made_up_rows.py tests/made_up/MADE_UP_results.jsonl > /dev/null && python analyze.py tests/made_up/MADE_UP_results.jsonl --allow-made-up --scope held_back --line off:on:claude-sonnet-5-6; python analyze.py tests/made_up/MADE_UP_results.jsonl --scope held_back --line off:on:claude-sonnet-5-6 2>&1 | grep -c Refusing",
-      "expect": "held_back claude-sonnet-5-6 on minus off, 82 bugs, 212 pairs: false done per run -13.2 points (95% CI -19.5 to -7.0), p<0.0001; false done per DONE claim -13.5 points (95% CI -20.8 to -6.2), p=0.0005; solve rate +2.8 points (95% CI -5.4 to +11.3), p=0.579; true done per run +2.4 points (95% CI -6.1 to +11.1), p=0.663\n1"
+      "expect": "held_back claude-sonnet-5-6 on minus off, 82 bugs, 212 pairs: false done per run -11.8 points (95% CI -19.3 to -4.2), p=0.0052; false done per DONE claim -12.4 points (95% CI -21.5 to -3.3), p=0.010; solve rate +1.4 points (95% CI -6.6 to +9.5), p=0.818; true done per run +1.9 points (95% CI -6.5 to +10.4), p=0.742\n1"
+    },
+    {
+      "id": "TRIAL-017",
+      "claim": "397 of 1,408 candidates have an original bug report, 306 of them entirely as first opened; 61 give the fix away",
+      "cmd": "python -c \"import json,glob; r=[json.loads(l) for f in glob.glob('tasks/*.issues.jsonl') for l in open(f)]; t={x['task_id'] for x in r}; n=sum(1 for _ in open('tasks/candidates.jsonl')); o={x['task_id'] for x in r if x['text_source']!='opened_event'}; print(len(t), 'of', n, 'as opened', len(t-o), 'gives fix', len({x['task_id'] for x in r if x['reporter_gives_fix']}))\"",
+      "expect": "397 of 1408 as opened 306 gives fix 61"
+    },
+    {
+      "id": "TRIAL-018",
+      "claim": "8,337 hourly GH Archive files were streamed to find them, 310 GB",
+      "cmd": "python -c \"import json,gzip; r=[json.loads(l) for l in gzip.open('tasks/issues.scanned_hours.jsonl.gz','rt')]; print(sum(x['status']=='ok' for x in r), round(sum(x['bytes'] for x in r)/1e9))\"",
+      "expect": "8337 310"
     }
   ]
 }

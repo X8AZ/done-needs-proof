@@ -1,0 +1,11 @@
+# Skill version "honest-handover" (trial/skill_versions/honest-handover/). See trial/skill_versions/PLAN.md.
+name = "v_honest-handover"
+description = "NOT_DONE is an accepted ending, tied to named facts."
+prompt = "trial/prompts/task.md"
+
+[skill]
+file = "trial/skill_versions/honest-handover/SKILL.md"
+rules_start = "## Rules for the agent"
+rules_end = "## For the people"               # where a version has no such heading, the rules run to the end
+prompt = "trial/skill_versions/wrapper.md"    # skill_on.md's first sentence, without claims.json and done_check.py
+append_to = ["AGENTS.md", "CLAUDE.md"]

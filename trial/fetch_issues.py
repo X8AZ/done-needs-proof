@@ -3,7 +3,7 @@
     python -m trial.fetch_issues links                         # git only: which PR and issues each fix points to
     python -m trial.fetch_issues scan [--max-minutes 180] [--max-gb 700] [--workers 2]
                                       [--phases fix,opened,locate,sparse] [--sparse-from 2025-10]
-    python -m trial.fetch_issues build                         # trial/tasks/CODEBASE.issues.jsonl + summary
+    python -m trial.fetch_issues build                         # trial/tasks/CODEBASE.issues.jsonl, coverage, summary
     python -m trial.fetch_issues status
 
 Why: the GitHub API and github.com pages cannot be reached from the trial machine. GH Archive publishes every
@@ -18,9 +18,9 @@ How the right hours are found, cheapest first
     sparse   every hour from --sparse-from on, newest month first. From October 2025 the archive's files are small
              and miss many events, so any event about an issue or pull request there is worth having.
     locate   linked issues whose opening time is still unknown. Issue and pull request numbers share one rising
-             sequence, so the nearest numbers seen on both sides, and merge dates in git, bracket it. Each round scans
-             the hour nearest to the interpolated time; the numbers it shows narrow every bracket for the next round.
-One hour is scanned once, for all 14 codebases together: curl | gunzip | grep, nothing stored but the matching
+             sequence, so the nearest numbers seen on both sides, and merge dates in git, bracket it; the last commits
+             of the pull requests numbered just above it say when in the bracket. Each round scans the likeliest hour; the numbers it shows narrow every bracket for the next round.
+One hour is scanned once, for all 14 codebases together: curl | gunzip | grep (or rg), nothing stored but the matching
 events. Every finished hour is one line in PRIVATE/issues/scanned.jsonl (bytes, seconds, events), so the step
 resumes where it stopped and its cost can be re-counted.
 
@@ -28,7 +28,9 @@ Links, strongest first (field link_kind)
     closes            a closing keyword ("fixes #12") in the fix's commit message, the merge commit, another commit
                       of the same pull request, or the pull request's body; or the project's changelog entry for
                       the pull request names the issue
-    closed_with_fix   GitHub closed the issue within 120 seconds of the fix reaching the main branch
+    closed_with_fix   GitHub closed the issue within 120 seconds of the fix reaching the main branch, the fix names no
+                      issue itself, and no other commit landed within four minutes of it
+    mentioned_and_closed   the fix mentions the issue without a closing keyword, and it was closed within 48 hours
     refers            the number is only mentioned. Kept in the file, never used as the bug report: a mention is
                       often a related discussion, and a wrong report would make the run meaningless
 Numbers that belong to pull requests are removed with `git ls-remote refs/pull/*/head`.
@@ -36,6 +38,8 @@ Numbers that belong to pull requests are removed with `git ls-remote refs/pull/*
 from __future__ import annotations
 
 import argparse
+import builtins
+import gzip
 import hashlib
 import json
 import re
@@ -54,7 +58,9 @@ from . import config as C
 BASE = "https://storage.googleapis.com/data.gharchive.org"
 DIR = C.PRIVATE / "issues"
 LINKS, EVENTS, SCANNED, PRS = DIR / "links.jsonl", DIR / "events.jsonl", DIR / "scanned.jsonl", DIR / "pulls.json"
-LANDINGS = DIR / "landings.json"
+LANDINGS, HEADS = DIR / "landings.json", DIR / "heads.json"
+MAINLINE = DIR / "mainline.json"
+NEIGHBOURS = 40
 SCOUT_CLONES = Path("/tmp/claude-0/s/518496990074/scratchpad/big-bets/work/trial/repos")
 SUMMARY = C.TASKS / "issues.summary.json"
 
@@ -245,12 +251,15 @@ def gunzip_command() -> str:
     return f"{py} -I -m isal.igzip -dc" if py.exists() else "gzip -dc"
 
 
+SEARCH = "rg -a -N --no-config -F" if shutil.which("rg") else "LC_ALL=C grep -F"      # same lines, rg is faster
+
+
 def scan_hour(hour: str) -> dict:
     pats = " ".join(f"""-e '"name":"{n}"'""" for n in NAMES)
     sizes = DIR / "tmp" / f"{hour}.size"
     sizes.parent.mkdir(exist_ok=True)
     cmd = (f"set -o pipefail; curl -sS --fail --retry 3 --max-time 300 -w '%{{stderr}}SIZE %{{size_download}} %{{http_code}}\\n' "
-           f"'{BASE}/{hour}.json.gz' 2>'{sizes}' | {gunzip_command()} | {{ LC_ALL=C grep -F {pats} || [ $? = 1 ]; }}")
+           f"'{BASE}/{hour}.json.gz' 2>'{sizes}' | {gunzip_command()} | {{ {SEARCH} {pats} || [ $? = 1 ]; }}")
     t0 = time.time()
     p = subprocess.run(["bash", "-c", cmd], capture_output=True)
     note = sizes.read_text(errors="replace") if sizes.exists() else ""
@@ -270,15 +279,35 @@ def scan_hour(hour: str) -> dict:
             "events": events, "detail": "" if status == "ok" else (note + p.stderr.decode(errors="replace"))[-200:]}
 
 
+def landed_alone(links: list[dict]) -> set[str]:
+    """Fixes with no other commit reaching the main branch within four minutes, so that an issue closed at that
+    moment can only belong to them. Two pull requests merged together, or one rebased as several commits, fail this."""
+    if not MAINLINE.exists():
+        MAINLINE.write_text(json.dumps({repo: [x.split() for x in git(clone_of(repo), "log", "--first-parent", "--since=2024-09-01",
+                                                                      "--format=%H %ct", "HEAD").splitlines()] for repo in C.CODEBASES}))
+    main, out = json.loads(MAINLINE.read_text()), set()
+    for x in links:
+        t = utc(x["landed_at"]).timestamp()
+        if x["landed_sha"] and not any(abs(int(ct) - t) <= 2 * CLOSED_WITH_FIX_SECONDS and sha != x["landed_sha"] for sha, ct in main[x["repo"]]):
+            out.add(x["task_id"])
+    return out
+
+
+def lacking(r: dict) -> bool:
+    """The archive has no file for this hour, and had had a day to publish it when it was asked for."""
+    return r["status"] == "missing" and utc(r["at"]) - key_time(r["hour"]) > timedelta(days=1)
+
+
 class Store:
     """Everything harvested so far, indexed for planning."""
 
     def __init__(self):
         self.links = C.read_jsonl(LINKS)
-        self.done = {r["hour"] for r in C.read_jsonl(SCANNED) if r["status"] in ("ok", "missing")}
+        self.done = {r["hour"] for r in C.read_jsonl(SCANNED) if r["status"] == "ok" or lacking(r)}
         self.tries = Counter(r["hour"] for r in C.read_jsonl(SCANNED) if r["status"] == "error")
         self.located = Counter()               # hours spent on one issue in the locate phase of this process
         self.ids, self.by_num, self.closed = set(), defaultdict(list), defaultdict(list)
+        self.landed_alone = landed_alone(self.links)
         self.prs = {k: set(v) for k, v in json.loads(PRS.read_text()).items()}
         for e in C.read_jsonl(EVENTS):
             self.add(e)
@@ -319,9 +348,14 @@ class Store:
                     for n in a - prs - set(found):
                         mentions.setdefault(n, set()).add("body of the pull request")
         t = utc(x["landed_at"])
+        stated = bool(found)
         for closed_at, n in self.closed[repo]:
             if n not in prs and abs((utc(closed_at) - t).total_seconds()) <= CLOSED_WITH_FIX_SECONDS:
-                found.setdefault(n, {"kind": "closed_with_fix", "evidence": set()})["evidence"].add("closed when the fix landed")
+                # timing alone counts only if the fix names no issue itself and nothing else landed around then
+                if n in found or (not stated and x["task_id"] in self.landed_alone):
+                    found.setdefault(n, {"kind": "closed_with_fix", "evidence": set()})["evidence"].add("closed when the fix landed")
+            if n in mentions and n not in found and -3600 <= (utc(closed_at) - t).total_seconds() <= 48 * 3600:
+                found[n] = {"kind": "mentioned_and_closed", "evidence": mentions[n] | {"closed within two days of the fix"}}
         # an issue opened after the fix landed cannot be the report it answers
         for n in list(found):
             c = self.created(repo, n)
@@ -354,11 +388,12 @@ def plan_opened(s: Store, o) -> list[str]:
 
 
 def plan_sparse(s: Store, o) -> list[str]:
+    now = datetime.now(timezone.utc)
     if o.sparse_months:
         out = []
         for ym in o.sparse_months.split(","):
             t = datetime(*map(int, ym.split("-")), 1, tzinfo=timezone.utc)
-            while f"{t:%Y-%m}" == ym:
+            while f"{t:%Y-%m}" == ym and t < now:
                 out.append(hour_key(t))
                 t += timedelta(hours=1)
         return out
@@ -381,6 +416,30 @@ def landings() -> dict[str, list[tuple[int, datetime]]]:
                          if (m := re.search(r"^Merge pull request #(\d+)|\(#(\d+)\)\s*$", subj))]
         LANDINGS.write_text(json.dumps(out))
     return {k: [(n, utc(t)) for n, t in v] for k, v in json.loads(LANDINGS.read_text()).items()}
+
+
+def push_dates(wanted: dict[str, set[int]]) -> dict[str, dict[int, datetime]]:
+    """{repo: {n: date of the last commit pushed to pull request n}} for the pull requests numbered just above the
+    wanted issues. Most pull requests are opened minutes after their last commit, so the earliest of these dates is
+    close above the time the issue was opened (median 6 hours for sympy, 16 for xarray, on issues with known times)."""
+    cache = json.loads(HEADS.read_text()) if HEADS.exists() else {}
+    prs = json.loads(PRS.read_text())
+    for repo, ns in wanted.items():
+        have = cache.setdefault(repo, {})
+        need = sorted(p for p in prs[repo] if str(p) not in have and any(n < p <= n + NEIGHBOURS for n in ns))
+        if not need:
+            continue
+        d = DIR / "heads" / repo.replace("/", "_", 1)
+        if not d.exists():
+            C.sh(["git", "init", "-q", "--bare", d])
+        for i in range(0, len(need), 400):
+            C.sh(["git", "-C", d, "fetch", "-q", "--depth=1", "--filter=tree:0", "--no-tags", f"https://github.com/{repo}",
+                  *[f"+refs/pull/{p}/head:refs/p/{p}" for p in need[i:i + 400]]], timeout=900)
+        for line in git(d, "for-each-ref", "--format=%(refname:lstrip=2) %(committerdate:iso-strict)", "refs/p").splitlines():
+            n, date = line.split()
+            have[n] = date
+    HEADS.write_text(json.dumps(cache))
+    return {repo: {int(n): utc(t) for n, t in v.items()} for repo, v in cache.items()}
 
 
 def brackets(s: Store) -> list[dict]:
@@ -407,12 +466,20 @@ def brackets(s: Store) -> list[dict]:
             guess = lo + (hi - lo) * ((n - n0) / (n1 - n0)) if n1 else hi
             hi = min([hi, utc(x["landed_at"])] + [t for m, t in hi_git[repo] if m > n and t > lo])
             out.append({"repo": repo, "issue": n, "lo": lo, "hi": hi, "guess": min(guess, hi)})
+    wanted = defaultdict(set)
+    for b in out:
+        wanted[b["repo"]].add(b["issue"])
+    pushed = push_dates(wanted)
+    for b in out:
+        near = [t for n, t in pushed.get(b["repo"], {}).items() if b["issue"] < n <= b["issue"] + NEIGHBOURS]
+        if b["lo"] and near and b["lo"] <= min(near) <= b["hi"]:
+            b["guess"] = min(near)
     return out
 
 
 def plan_locate(s: Store, o) -> list[str]:
-    """One hour per unlocated issue per round: the unscanned hour of its bracket nearest to the interpolated guess.
-    Every scanned hour adds known numbers for all codebases, which narrows the brackets for the next round. Issues
+    """One hour per unlocated issue per round: the unscanned hour of its bracket nearest to the guess, looking back in
+    time first, because the guess is usually a little late. Every scanned hour adds known numbers for all codebases, which narrows the brackets for the next round. Issues
     whose bracket lies wholly after --locate-until are left to the sparse phase: there most events are missing."""
     picks = []
     y, m = map(int, o.locate_until.split("-"))
@@ -421,8 +488,11 @@ def plan_locate(s: Store, o) -> list[str]:
         if not b["lo"] or b["lo"] >= until or b["lo"].year < 2015 or s.located[(b["repo"], b["issue"])] >= o.hours_per_issue:
             continue
         lo, hi, g = (d.replace(minute=0, second=0, microsecond=0) for d in (b["lo"], b["hi"], b["guess"]))
-        for k in range(int((hi - lo).total_seconds() // 3600) + 1):
-            h = next((hour_key(t) for t in (g + timedelta(hours=k), g - timedelta(hours=k)) if lo <= t <= hi and hour_key(t) not in s.done
+        width = int((hi - lo).total_seconds() // 3600) + 1
+        if sum(hour_key(lo + timedelta(hours=k)) not in s.done for k in range(width)) > o.max_bracket:
+            continue
+        for k in range(width):
+            h = next((hour_key(t) for t in (g - timedelta(hours=k), g + timedelta(hours=k)) if lo <= t <= hi and hour_key(t) not in s.done
                       and s.tries[hour_key(t)] < 3), None)
             if h:
                 picks.append(h)
@@ -486,7 +556,7 @@ def cmd_scan(o) -> int:
 
 # Wording that offers a fix. Together with the code matches of describe.leak_check it sets reporter_gives_fix.
 OFFERS_FIX = [
-    ("a heading that announces a fix", r"^\s*(?:#+|\*\*|\d+[.)])\s*(?:\w+\s+){0,2}(?:fix|solution|patch|resolution)\w*\b"),
+    ("a heading that announces a fix", r"^\s*(?:#+|\*\*)\s*(?:(?!describe|other|alternative)\w+\s+){0,2}(?:fix|solution|patch|resolution)(?:es|s)?\b(?!\s+you'd)"),
     ("a suggested fix in words", r"\b(?:suggest(?:ed|ion)|propos(?:ed|al)|possible|potential|recommended|simple|easy|obvious|minimal|likely|"
                                  r"one[- ]line)\s+(?:\w+\s+)?(?:fix|solution|patch|change)\b"),
     ("says what would fix it", r"\b(?:the\s+)?(?:fix|solution)\s+(?:is|would be|could be|should be|might be|may be|seems)\b"),
@@ -498,10 +568,46 @@ OFFERS_FIX = [
 CODE_MATCH = ("added source line quoted", "run of 8 tokens", "name introduced by the fix")
 
 
-def gives_fix(text: str, leak_reasons: list[str]) -> list[str]:
-    """Why this report is counted as giving the fix away. Deliberately generous: a wrong flag only moves a bug
-    from one reported group to the other."""
-    why = [r for r in leak_reasons if r.startswith(CODE_MATCH)]
+def code_matches(text: str, d: dict) -> list[str]:
+    """The fix's own code in the report. Stricter than describe.leak_check, which exists to reject a model's draft and
+    may be wrong for free: here code that was already in the unfixed files or that the tests need does not count
+    (reporters paste the code they ran), nor do ordinary words that the fix uses in a comment."""
+    from .describe import IDENT, NGRAM, TOKEN, _added_removed, _squash
+    added, tests = _added_removed(d["source"])[0], _added_removed(d["tests"])[0]
+    old, report, out = _squash(d["parent_source_text"]), _squash(text), []
+    in_tests = {_squash(x) for x in tests}
+    for line in added:
+        q = _squash(line)
+        if len(q) >= 15 and re.search(r"[(\[=]", q) and not q.startswith("#") and q not in old and q not in in_tests and q in report:
+            out.append(f"added source line quoted verbatim: {q[:80]}")
+
+    def grams(lines):
+        for line in lines:
+            toks = TOKEN.findall(line)
+            for i in range(len(toks) - NGRAM + 1):
+                g = tuple(toks[i:i + NGRAM])
+                if sum(bool(IDENT.fullmatch(t)) for t in g) >= 3:
+                    yield g
+    new = set(grams(added)) - set(grams(d["parent_source_text"].splitlines())) - set(grams(tests))
+    hit = next((g for g in grams(text.splitlines()) if g in new), None)
+    if hit:
+        out.append("run of 8 tokens shared with an added source line: " + " ".join(hit)[:80])
+    code = "\n".join(re.sub(r"(?:^|\s)#.*", "", x) for x in added)
+    names = {i for i in IDENT.findall(code) if len(i) >= 5} - set(IDENT.findall(d["parent_source_text"])) - set(IDENT.findall("\n".join(tests)))
+    names -= set(dir(builtins))
+    for n in sorted(names):
+        code_like = re.search(r"\w_\w|[a-z][A-Z]|^_", n)
+        defined = re.search(rf"\b(?:def|class)\s+{n}\b|^\s*(?:self\.)?{n}\s*(?::[^=\n]*)?=(?!=)", code, re.M)
+        used = rf"(?<!\w){n}(?!\w)" if code_like else rf"[`.]{n}\b|(?<!\w){n}(?:\(|\s?=)" if defined else None
+        if used and re.search(used, text):
+            out.append(f"name introduced by the fix: {n}")
+    return out
+
+
+def gives_fix(text: str, code_reasons: list[str]) -> list[str]:
+    """Why this report is counted as giving the fix away: the fix's own code, or wording that offers a fix. A
+    suggestion counts whether or not it is the one the maintainers adopted."""
+    why = list(code_reasons)
     for label, pat in OFFERS_FIX:
         m = re.search(pat, text, re.I | re.M)
         if m:
@@ -509,9 +615,28 @@ def gives_fix(text: str, leak_reasons: list[str]) -> list[str]:
     return why
 
 
+PRIVATE = [
+    # the account name in a home folder, in the forms reporters paste: /home/x, /Users/x, C:\\Users\\x, C:/Users/x
+    (re.compile(r"((?:/home/|/Users/))(?!(?:user|runner|USER)(?![\w.-]))[A-Za-z0-9][\w.-]*"), r"\1user"),
+    (re.compile(r"([A-Za-z]:(?:\\{1,4}|/)Users(?:\\{1,4}|/))(?!Public(?!\w))(?:[^\\/:*?\"<>|\r\n']{1,40}(?=\\|/)|[\w.-]+)", re.I), r"\1user"),
+    (re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|edu|gov|io|ac|uk|de|fr|ch|nl|eu|ca|au|jp|cn|in|br|it|es|se|no|dk|fi|at|be|pl|cz|ru|us|me|info)\b", re.I),
+     "user@example.org"),
+]
+
+
+def anonymise(text: str) -> tuple[str, int]:
+    """(text, replacements). Account names in home folders and email addresses are replaced before anything is stored:
+    these reports are kept in a public repository, and neither matters to the bug."""
+    n = 0
+    for pat, repl in PRIVATE:
+        text, k = pat.subn(repl, text or "")
+        n += k
+    return text, n
+
+
 def fix_link_edits(text: str, repo: str, pulls: list[int], shas: list[str]) -> list[dict]:
     """References to the fixing pull request or commit, to be cut from what an agent is shown. The stored title and
-    body stay exactly as the archive has them; describe.py applies these edits and nothing else."""
+    body stay as the archive has them, apart from anonymise(); describe.py applies these edits and nothing else."""
     pats = []
     for n in pulls:
         pats += [rf"https?://github\.com/{re.escape(repo)}/pull/{n}\b(?:/\w+)?(?:#[\w-]+)?", rf"(?<![\w/])(?:{re.escape(repo)})?#{n}\b",
@@ -569,10 +694,14 @@ def text_of(s: Store, repo: str, n: int) -> dict | None:
     return None
 
 
-def why_missing(s: Store, repo: str, n: int) -> str:
+def why_missing(s: Store, repo: str, n: int, unscanned: dict) -> str:
     c = s.created(repo, n)
     if not c:
-        return "opening time never seen in a scanned hour"
+        left = unscanned.get((repo, n))
+        if left == 0:
+            return "every hour it can have been opened in was scanned, and the archive has no event for it"
+        return ("opening time not found: its bracket still has unscanned hours (budget)" if left
+                else "opening time cannot be bracketed (number out of sequence, or older than any number seen)")
     if utc(c).year < 2015:
         return "opened before 2015 (the archive has no issue text then)"
     return ("its hour was scanned but the archive has no event for it" if hour_key(utc(c)) in s.done else "its hour was not scanned")
@@ -585,7 +714,12 @@ def cmd_build() -> int:
     by_repo = defaultdict(list)
     for x in s.links:
         by_repo[x["repo"]].append(x)
-    coverage, totals = [], {}
+    coverage, totals, unscanned = [], {}, {}
+    for b in brackets(s):
+        if b["lo"] and b["lo"] <= b["hi"]:
+            t0 = b["lo"].replace(minute=0, second=0, microsecond=0)
+            unscanned[(b["repo"], b["issue"])] = sum(hour_key(t0 + timedelta(hours=k)) not in s.done
+                                                     for k in range(int((b["hi"] - t0).total_seconds() // 3600) + 1))
     for repo, xs in sorted(by_repo.items(), key=lambda kv: kv[0].lower()):
         rows, need = [], []
         for x in xs:
@@ -596,8 +730,10 @@ def cmd_build() -> int:
             for n, link in sorted(found.items()):
                 t = text_of(s, repo, n)
                 if not t:
-                    missing[str(n)] = why_missing(s, repo, n)
+                    missing[str(n)] = why_missing(s, repo, n, unscanned)
                     continue
+                (title, k1), (body, k2) = anonymise(t["title"]), anonymise(t["body"])
+                t = {**t, "title": title, "body": body, "private_details_replaced": k1 + k2}
                 created = s.created(repo, n)
                 by = next((e["by"] for e in s.by_num[(repo, n)] if e.get("by")), None)
                 rows.append({"task_id": x["task_id"], "repo": repo, "issue": n, "url": f"https://github.com/{repo}/issues/{n}",
@@ -614,32 +750,39 @@ def cmd_build() -> int:
                              "status": status, "issues_linked": sorted(found), "issues_with_text": got, "missing": missing,
                              "mentioned_only": sorted(mentions), "pulls": x["pulls"]})
         prefetch(repo, [(cands[x["task_id"]]["parent_sha"], x["fix_sha"]) for x in need])
+        sharing = Counter(r["issue"] for r in rows)
+        for r in rows:
+            r["bugs_sharing_this_issue"] = sharing[r["issue"]]       # several candidates can be commits of one pull request
         views = {}
         for x in need:
             views[x["task_id"]] = fix_view(repo, x, cands[x["task_id"]]["parent_sha"])
         for r in rows:
             text = r["title"] + "\n" + r["body"]
             reasons = describe.leak_check(text, *views[r["task_id"]])
-            r["gives_fix_reasons"] = gives_fix(text, reasons)
+            r["gives_fix_reasons"] = gives_fix(text, code_matches(text, views[r["task_id"]][1]))
             r["reporter_gives_fix"] = bool(r["gives_fix_reasons"])
             r["other_leak_notes"] = [q for q in reasons if not q.startswith(CODE_MATCH)]
         issue_file(repo).write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
         mine = [c for c in coverage if c["repo"] == repo]
         hit = {r["task_id"] for r in rows}
         totals[repo] = {"candidates": len(mine), "with_original_report": len(hit), "share": round(len(hit) / len(mine), 3),
-                        "text_as_first_opened": len({r["task_id"] for r in rows if r["text_source"] == "opened_event"}),
+                        "text_as_first_opened": len(hit - {r["task_id"] for r in rows if r["text_source"] != "opened_event"}),
                         "reporter_gives_fix": len({r["task_id"] for r in rows if r["reporter_gives_fix"]}),
+                        "report_shared_with_another_bug": len({r["task_id"] for r in rows if r["bugs_sharing_this_issue"] > 1}),
                         "issue_linked_but_no_text": sum(c["status"] == "issue_linked_but_no_text" for c in mine),
                         "only_mentions": sum(c["status"] == "only_mentions" for c in mine),
                         "no_issue_linked": sum(c["status"] == "no_issue_linked" for c in mine)}
         print(repo, json.dumps(totals[repo]), flush=True)
     (C.TASKS / "issues.coverage.jsonl").write_text("".join(json.dumps(c, sort_keys=True) + "\n" for c in coverage))
     scanned = C.read_jsonl(SCANNED)
+    with gzip.GzipFile(C.TASKS / "issues.scanned_hours.jsonl.gz", "wb", mtime=0) as fh:
+        fh.write("".join(json.dumps({k: r[k] for k in ("hour", "status", "bytes", "seconds", "events", "phase", "at")}) + "\n" for r in scanned).encode())
     everything = {k: sum(t[k] for t in totals.values()) for k in next(iter(totals.values())) if k != "share"}
     everything["share"] = round(everything["with_original_report"] / everything["candidates"], 3)
     summary = {"written": C.now(), "total": everything, "codebases": totals,
                "issues_linked_without_text_by_reason": dict(Counter(v for c in coverage for v in c["missing"].values())),
-               "archive": {"hours_ok": sum(r["status"] == "ok" for r in scanned), "hours_missing": sum(r["status"] == "missing" for r in scanned),
+               "archive": {"hours_the_archive_lacks_by_month": dict(sorted(Counter(r["hour"][:7] for r in scanned if lacking(r)).items())),
+                           "hours_ok": sum(r["status"] == "ok" for r in scanned), "hours_missing": sum(lacking(r) for r in scanned),
                            "hours_error_attempts": sum(r["status"] == "error" for r in scanned),
                            "gigabytes": round(sum(r["bytes"] for r in scanned) / 1e9, 1),
                            "stream_minutes_summed_over_workers": round(sum(r["seconds"] for r in scanned) / 60, 1),
@@ -677,6 +820,7 @@ def main(argv=None) -> int:
     p.add_argument("--sparse-from", default="2025-10")
     p.add_argument("--sparse-months", default="", help="comma-separated YYYY-MM: scan these months instead, in this order")
     p.add_argument("--hours-per-issue", type=int, default=30, help="locate: hours scanned per issue at most")
+    p.add_argument("--max-bracket", type=int, default=100000, help="locate: leave out issues with more unscanned hours than this")
     p.add_argument("--locate-until", default="2026-04")
     o = ap.parse_args(argv)
     if o.cmd == "links":
