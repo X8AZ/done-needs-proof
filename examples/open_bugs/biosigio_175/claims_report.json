@@ -1,0 +1,98 @@
+{
+  "ran_at": "2026-12-28T18:59:16+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/biosigio_175/claims.json",
+    "sha256": "d864cef908ba5f2ce736e277a5251e34a582042061f2347e145dcc342d82fc15"
+  },
+  "tree": "git commit aec039a999ad, plus 1 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "BIOSIGIO-175-1",
+      "claim": "At commit 547f6f03cf3a EDF/BDF export writes a file that pyedflib cannot open when a channel's stored label is the format's own annotations label; with patch.diff the export is refused with a ValueError naming the channel, the same label in the other format and two near misses still export, and eight files with other labels are unchanged",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'biosigio @ git+https://github.com/neuromechanist/biosigio@547f6f03cf3af91194a2e0a30316ab99a6acfc29' --with numpy==2.5.5 --with pyedflib==0.1.42 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report, 'BDF Annotations' in BDF: written, but cannot be read: the file is not EDF(+) or BDF(+) compliant the transducer is incorrect",
+        "FAIL report, mirror case, 'EDF Annotations' in EDF: written, but cannot be read: the file is not EDF(+) or BDF(+) compliant the transducer is incorrect",
+        "after the patch: exit 0",
+        "ok   report, 'BDF Annotations' in BDF: refused: Channel 'BDF Annotations' would be written with the label 'BDF Annotations', which BDF+ reserves for its annotations signal, and the file could not be opened. Rename the channel before exporting.",
+        "ok   report, 'BDF Annotations' in EDF: reads back as ['BDF Annotations', 'Cz']",
+        "ok   report, mirror case, 'EDF Annotations' in EDF: refused: Channel 'EDF Annotations' would be written with the label 'EDF Annotations', which EDF+ reserves for its annotations signal, and the file could not be opened. Rename the channel before exporting.",
+        "ok   report, mirror case, 'EDF Annotations' in BDF: reads back as ['EDF Annotations', 'Cz']",
+        "ok   cut to 16 characters, 'EDF Annotations extra' in EDF: refused: Channel 'EDF Annotations extra' would be written with the label 'EDF Annotations', which EDF+ reserves for its annotations signal, and the file could not be opened. Rename the channel before exporting.",
+        "ok   leading space, dropped by the writer, ' BDF Annotations' in BDF: refused: Channel ' BDF Annotations' would be written with the label 'BDF Annotations', which BDF+ reserves for its annotations signal, and the file could not be opened. Rename the channel before exporting.",
+        "ok   near miss, 'EDF Annotation' in EDF: reads back as ['EDF Annotation', 'Cz']",
+        "ok   near miss, 'BDF annotations' in BDF: reads back as ['BDF annotations', 'Cz']",
+        "EDF: Fz, Cz",
+        "EDF: Mini sensor 10: ACC.X 10, Mini sensor 10: ACC.Y 10",
+        "EDF: EDF Annotations A, EDF Annotations B",
+        "EDF: BDF Annotations A, BDF Annotations B",
+        "BDF: Fz, Cz",
+        "BDF: Mini sensor 10: ACC.X 10, Mini sensor 10: ACC.Y 10",
+        "BDF: EDF Annotations A, EDF Annotations B",
+        "BDF: BDF Annotations A, BDF Annotations B"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            if label.strip() == reserved:",
+        "replace": "+            if ch_name == reserved:"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  BDF: Fz, Cz\n  BDF: Mini sensor 10: ACC.X 10, Mini sensor 10: ACC.Y 10\n  BDF: EDF Annotations A, EDF Annotations B\n  BDF: BDF Annotations A, BDF Annotations B",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            if label.strip() == reserved:' replaced by '+            if ch_name == reserved:' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 18.7
+    },
+    {
+      "id": "BIOSIGIO-175-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 4 new ids are the cases of the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1477 passed, 0 failed, 45 skipped, 3 xfailed, 0 xpassed",
+        "after: 1481 passed, 0 failed, 45 skipped, 3 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"biosigio/tests/test_repeated_labels.py::test_edf_export_keeps_labels_distinct_after_truncation\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"biosigio/tests/test_repeated_labels.py::test_edf_export_keeps_labels_distinct_after_truncation\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 1481 passed, 0 failed, 45 skipped, 3 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[bdf-edf-exact] (passed) biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[bdf-edf-truncated] (passed) biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[edf-bdf-exact] (passed) biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[edf-bdf-truncated] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"biosigio/tests/test_repeated_labels.py::test_edf_export_keeps_labels_distinct_after_truncation\": [\\n\"passed\",\\n\"passed\"' replaced by '\"biosigio/tests/test_repeated_labels.py::test_edf_export_keeps_labels_distinct_after_truncation\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
