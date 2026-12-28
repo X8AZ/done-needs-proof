@@ -1,0 +1,114 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/pyscf/pyscf",
+ "licence": "Apache-2.0",
+ "commit": "d01fdccd6cf0fc89179529f289c68f5b05ac7f3e",
+ "commit_date": "2026-12-26T23:59:57+08:00",
+ "issue": {
+  "id": "pyscf/pyscf#3756",
+  "title": "[BUG REPORT] FFTDF Gamma-point ERIs fail with \"buffer is too small for requested array\" when the memory-based block size is smaller than nao",
+  "opened": "2026-12-25",
+  "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary names the function and the condition, so the cause was largely given."
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "Every test folder was moved out of the working copy before any code was read, and put back after the fix was written. The fix did not change after that; the regression test was written then.",
+  "The baseline ran in a separate copy. Names of test files and of the slowest tests were seen before the fix, in its output."
+ ],
+ "cause": "_contract_compact derives blksize (orbital pairs per buffer) from the free memory with no lower limit, but lib.prange_tril always yields at least one whole row of the lower triangle, up to nao pairs.",
+ "patch": {
+  "diff": "patch.diff",
+  "code": "pyscf/pbc/df/fft_ao2mo.py: 2 lines added (one is a comment), 0 removed",
+  "test": "pyscf/pbc/df/test/test_fft.py: 1 test, 13 lines added. Without the fix it fails with the reported TypeError."
+ },
+ "reports_script_at_the_commit": {
+  "what": "the snippet in candidates.jsonl, unchanged, full mesh",
+  "before": [
+   "blksize 27: ok",
+   "blksize 26: ok",
+   "blksize 25: TypeError: buffer is too small for requested array"
+  ],
+  "after": [
+   "blksize 27: ok",
+   "blksize 26: ok",
+   "blksize 25: ok"
+  ]
+ },
+ "environment": {
+  "python": "3.13.18, Linux x86_64",
+  "build": "PySCF's own C libraries compiled from the commit with gcc 13.3.0, because np_helper/npdot.c, which this function uses, differs from the 2.15.1 wheel; libcint, libxc, xcfun, OpenBLAS, the compiler runtimes and libsolvent.so taken from the wheel",
+  "packages": [
+   "h5py==3.16.0",
+   "iniconfig==2.3.1",
+   "numpy==2.5.5",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "pygments==2.21.1",
+   "pytest==9.2.0",
+   "pytest-timeout==2.4.0",
+   "scipy==1.18.1",
+   "setuptools==84.2.1"
+  ]
+ },
+ "suite": {
+  "command": "OMP_NUM_THREADS=1 python -m pytest -p no:cacheprovider -q -rfE --timeout=900 --junitxml=FILE pyscf/pbc/df/test pyscf/pbc/mp/test pyscf/pbc/ci/test pyscf/pbc/cc/test/test_rccsd.py pyscf/pbc/scf/test/test_hf.py pyscf/pbc/scf/test/test_newton.py pyscf/pbc/tdscf/test/test_rhf.py",
+  "scope": "The files named in the command. The project's pytest.ini deselects 46 tests in them as high cost. The whole suite was not run. A small plugin that logs calls to _contract_compact was loaded in both runs.",
+  "baseline": {
+   "passed": 352,
+   "failed": 0,
+   "skipped": 3,
+   "seconds": 642
+  },
+  "after": {
+   "passed": 353,
+   "failed": 0,
+   "skipped": 3,
+   "seconds": 405
+  },
+  "ids_whose_outcome_changed": 0,
+  "ids_that_disappeared": 0,
+  "new_ids": [
+   "pyscf/pbc/df/test/test_fft.py::KnownValues::test_get_eri_gamma_low_memory"
+  ],
+  "regressions": 0,
+  "skipped_in_both": [
+   "pyscf/pbc/df/test/test_incore.py::KnownValues::test_fill_g",
+   "pyscf/pbc/df/test/test_incore.py::KnownValues::test_fill_k",
+   "pyscf/pbc/df/test/test_incore.py::KnownValues::test_fill_kk"
+  ],
+  "existing_tests_that_reach_the_function": [
+   "pyscf/pbc/ci/test/test_cisd.py::KnownValues::test_cisd",
+   "pyscf/pbc/df/test/test_aft.py::KnownValues::test_aft_get_ao_eri",
+   "pyscf/pbc/df/test/test_band.py::KnownValues::test_fft_band",
+   "pyscf/pbc/df/test/test_df.py::KnownValues::test_cell_with_cart",
+   "pyscf/pbc/df/test/test_df.py::KnownValues::test_gdf_kpts_vs_fftdf",
+   "pyscf/pbc/df/test/test_fft.py::KnownValues::test_get_ao_eri",
+   "pyscf/pbc/df/test/test_fft.py::KnownValues::test_get_eri_gamma",
+   "pyscf/pbc/df/test/test_fft.py::KnownValues::test_get_jk_with_casscf",
+   "pyscf/pbc/df/test/test_mdf.py::KnownValues::test_cell_with_cart",
+   "pyscf/pbc/scf/test/test_hf.py::KnownValues::test_analyze",
+   "pyscf/pbc/scf/test/test_hf.py::KnownValues::test_rhf_0d",
+   "pyscf/pbc/scf/test/test_hf.py::KnownValues::test_rhf_2d_fft",
+   "pyscf/pbc/scf/test/test_hf.py::KnownValues::test_rhf_exx_None",
+   "pyscf/pbc/scf/test/test_hf.py::KnownValues::test_scanner",
+   "pyscf/pbc/scf/test/test_hf.py::KnownValues::test_uhf_exx_ewald",
+   "pyscf/pbc/scf/test/test_newton.py::KnowValues::test_nr_rhf",
+   "pyscf/pbc/scf/test/test_newton.py::KnowValues::test_nr_rks_gga",
+   "pyscf/pbc/scf/test/test_newton.py::KnowValues::test_nr_rks_lda",
+   "pyscf/pbc/scf/test/test_newton.py::KnowValues::test_nr_rohf",
+   "pyscf/pbc/scf/test/test_newton.py::KnowValues::test_nr_uhf",
+   "pyscf/pbc/scf/test/test_newton.py::KnowValues::test_nr_uks_gga",
+   "pyscf/pbc/scf/test/test_newton.py::KnowValues::test_nr_uks_lda",
+   "pyscf/pbc/scf/test/test_newton.py::KnowValues::test_nr_uks_rsh"
+  ],
+  "earlier_runs_not_counted": "test_fft.py alone first: 20 passed. A first start of the wider baseline named two files that do not exist and ran nothing."
+ },
+ "not_fixed": "_contract_plain stops at 'assert blksize > 0' when max_memory is about zero or negative (seen for 1e-9, -1 and -100 MB); at 0.1 MB it gives the right integrals.",
+ "limits": [
+  "One platform and one Python version.",
+  "Peak memory was not measured; the patch lets it exceed max_memory in the cases that used to crash.",
+  "No second agent and no person has reviewed this."
+ ],
+ "nothing_sent_upstream": true
+}

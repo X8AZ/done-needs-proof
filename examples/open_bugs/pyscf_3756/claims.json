@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "id": "PYSCF-3756-1",
+      "claim": "In PySCF 2.15.1, FFTDF Gamma-point integrals raise TypeError when the memory allows fewer orbital pairs than nao, so one crystal works in a cubic cell and crashes in an equivalent skewed cell with the same memory; with patch.diff applied every case gives the integrals computed with ample memory",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with pyscf==2.15.1 --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "the installed file is the one at commit d01fdccd6cf0: True",
+        "before the patch: exit 1",
+        "before: nao 26, memory for 26 pairs: same integrals as with ample memory",
+        "before: nao 26, memory for 25 pairs: TypeError: buffer is too small for requested array",
+        "before: cubic cell, mesh [63, 63, 63], get_eri with 70 MB to spare: same integrals as with ample memory",
+        "before: skewed cell, mesh [63, 63, 185], get_eri with 70 MB to spare: TypeError: buffer is too small for requested array",
+        "after the patch: exit 0",
+        "after: nao 26, memory for 25 pairs: same integrals as with ample memory",
+        "after: nao 26, no memory left: same integrals as with ample memory",
+        "after: skewed cell, mesh [63, 63, 185], get_eri with 70 MB to spare: same integrals as with ample memory"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    blksize = max(blksize, nmoi, nmok)",
+        "replace": "+    blksize = max(blksize, 1)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYSCF-3756-2",
+      "claim": "In the recorded runs of the project's tests no test id changed outcome or disappeared, and the one new id is the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 352 passed, 0 failed, 3 skipped, 0 xfailed, 0 xpassed",
+        "after: 353 passed, 0 failed, 3 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: pyscf.pbc.df.test.test_fft.KnownValues::test_get_eri_gamma_low_memory (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"pyscf.pbc.df.test.test_fft.KnownValues::test_get_eri_gamma\": [\"passed\", \"passed\"]",
+        "replace": "\"pyscf.pbc.df.test.test_fft.KnownValues::test_get_eri_gamma\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

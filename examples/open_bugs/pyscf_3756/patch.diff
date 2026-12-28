@@ -1,0 +1,37 @@
+diff --git a/pyscf/pbc/df/fft_ao2mo.py b/pyscf/pbc/df/fft_ao2mo.py
+index ecda028..b114849 100644
+--- a/pyscf/pbc/df/fft_ao2mo.py
++++ b/pyscf/pbc/df/fft_ao2mo.py
+@@ -172,6 +172,8 @@ def _contract_compact(mydf, mos, coulG, max_memory):
+     eri = numpy.empty((nmoi*(nmoi+1)//2,nmok*(nmok+1)//2))
+     blksize = int(min(max(nmoi*(nmoi+1)//2, nmok*(nmok+1)//2),
+                       (max_memory*1e6/8 - eri.size)/2/ngrids+1))
++    # The buffer must hold at least the longest row of the lower triangle
++    blksize = max(blksize, nmoi, nmok)
+     buf = numpy.empty((blksize,ngrids))
+     for p0, p1 in lib.prange_tril(0, nmoi, blksize):
+         mo_pairs_G = tools.fft(fill_orbital_pair(moiT, p0, p1, buf), mydf.mesh)
+diff --git a/pyscf/pbc/df/test/test_fft.py b/pyscf/pbc/df/test/test_fft.py
+index 3b09d1b..caed6be 100644
+--- a/pyscf/pbc/df/test/test_fft.py
++++ b/pyscf/pbc/df/test/test_fft.py
+@@ -735,6 +735,19 @@ class KnownValues(unittest.TestCase):
+         self.assertTrue(np.allclose(eri1111, ref, atol=1e-9, rtol=1e-9))
+         self.assertAlmostEqual(lib.fp(eri1111), (1.2410388899583582-5.2370501878355006e-06j), 8)
+ 
++    def test_get_eri_gamma_low_memory(self):
++        # issue 3756: memory for fewer orbital pairs than one row (nao pairs)
++        df = fft.FFTDF(cell1)
++        ref = df.get_eri(compact=True)
++        ao = df._numint.eval_ao(cell1, cell1.gen_uniform_grids(df.mesh))[0]
++        ao = numpy.asarray(ao.T, order='C')
++        nao, ngrids = ao.shape
++        coulG = tools.get_coulG(cell1, mesh=df.mesh)
++        for npairs in (1, nao-1):
++            max_memory = (ref.size + 2*ngrids*(npairs-.5)) * 8e-6
++            eri = fft_ao2mo._contract_compact(df, (ao,ao), coulG, max_memory)
++            self.assertAlmostEqual(abs(eri - ref).max(), 0, 12)
++
+     def test_get_eri_0011(self):
+         odf = aft.AFTDF(cell1)
+         df = fft.FFTDF(cell1)
