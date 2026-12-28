@@ -37,7 +37,7 @@ DULL = set("""none null nil true false undefined yes no on off str string bytes 
     await new import const let var os sys env config settings request response input prompt getpass sensitive bearer basic
     append store_true store_false""".split())
 PLACEHOLDER = re.compile(r"""^[$%]|^\W*$|^(.)\1+$|^[<\[{(].*[>\]})]$|^\{\{|[xX*•.]{4,}|(?i:^(?:<|\[)?(?:your|my|some|insert|enter|the)[-_ ])|
-    (?i:example$|placeholder|redacted|\bremoved\b|changeme|change-me|replace[-_ ]?me|not[-_ ]?a[-_ ]?real)""", re.X)
+    (?i:example$|placeholder|redacted|\bremoved\b|changeme|change-me|replace[-_ ]?me|not[-_ ]?a[-_ ]?real|dummy|generate[-_ ]with)""", re.X)
 CODE = re.compile(r"^[A-Za-z_]\w*(?:(?:\.|->|::)[A-Za-z_]\w*)+$|^(?:os|process|self|this|config|settings|env|secrets|vars|args)\b[.\[(]")
 IDS = re.compile(r"^(?:toolu|srvtoolu|msg|req|session|cse|file|trig|env|event|chatcmpl|resp|run|thread|asst|call)[_-]")
 SUMS = re.compile(r"(?:(?:sha(?:1|224|256|384|512)|md5|h1|blake2b|blake3)[-:=]|\betag\\*[\"']?: ?(?:W/)?\\*[\"']?|public[-_ ]?key\W{1,6})$", re.I)
@@ -46,7 +46,7 @@ PROMPT = re.compile(r"^[\w.-]+@[\w.-]+:\S*[$#%>]$")
 
 
 def dull(v: str) -> bool:
-    return v.lower().strip("\"'`,;:.!?") in DULL or bool(PLACEHOLDER.search(v) or CODE.match(v) or PUBLIC.search(v) or PROMPT.match(v))
+    return v.lower().strip("\"'`,;:.!?") in DULL or bool(PLACEHOLDER.search(v) or CODE.match(v) and sum(c.isdigit() for c in v) < 8 or PUBLIC.search(v) or PROMPT.match(v))
 
 
 def classes(v: str) -> str:
@@ -123,13 +123,13 @@ MEDIUM = r"""(?:token(?!iz)|api[-_ ]?key|(?:access|account|private|public_secret
     storage|project|client|server|root|shared|hmac|aes|jwt|crypto|cipher|consumer|subscription|instrumentation|routing|integration|ssh)[-_ ]?key|credentials?
     |(?<![a-z])creds?(?![a-z])|(?<![a-z])auth(?![a-z])|(?<![a-z])sig(?:nature)?(?![a-z])|session[-_]?(?:id|key)|(?<![a-z])sid(?![a-z])|cookie|bearer|webhook
     |(?<![a-z])salt(?![a-z])|pepper|(?<![a-z])otp(?![a-z])|(?<![a-z])seed(?![a-z])|connection[-_ ]?string|(?<![a-z])dsn(?![a-z])|private)"""
-HARMLESS_TAIL = re.compile(r"""^s?[-_ .]?(?:count|type|limit|budget|name|file|filename|path|dir|length|len|size|usage|expir\w*|ttl|age|url|uri|endpoint|field|label|id|ids
+HARMLESS_TAIL = re.compile(r"""^s?(?:[-_ .](?:min|max|default|reset|minimum|maximum))?[-_ .]?(?:count|type|limit|budget|name|file|filename|path|dir|length|len|size|usage|expir\w*|ttl|age|url|uri|endpoint|field|label|id|ids
     |version|policy|method|mode|provider|required|enabled|manager|store|class|arn|ref|env|var|fp|fingerprint|hint|rotation|created|updated|at|scope|scopes|index|per)s?$""",
     re.X | re.I)
 QUOTE = r"""\\*["'`]"""
 ASSIGN = re.compile(rf"""(?ix)
     (?P<name>(?P<strong>{STRONG})|{MEDIUM})(?P<tail>[\w.-]{{0,40}}?)
-    (?:{QUOTE})?\]?[ \t]{{0,3}}(?::\s?[A-Za-z_][\w\[\], |]{{0,30}}?\s?=(?!=)|=>|:=|={{1,3}}|::?|<-)[ \t]{{0,3}}
+    (?:{QUOTE})?\]?[ \t]{{0,40}}(?::\s?[A-Za-z_][\w\[\], |]{{0,30}}?\s?=(?!=)|=>|:=|={{1,3}}|::?|<-)[ \t]{{0,20}}
     (?:[A-Za-z]{{1,2}}(?=["']))?
     (?:(?P<q>{QUOTE})(?P<quoted>[^\n]{{3,400}}?)(?P=q)|(?P<bare>[^\s"'`,;<>(){{}}\[\]\\|]{{4,}}))""")
 ENV_LINE = re.compile(r"""(?m)(?:^|(?<=[\s"'`]))(?P<name>[A-Z][A-Z0-9_]{2,60})=(?!["'`\s])(?P<bare>[^\s\\]{4,}?)(?=["'`]?(?:\\|\s|$))""")
@@ -138,7 +138,7 @@ FLAG = re.compile(rf"""(?ix)(?<![\w-])--?(?P<name>(?:[a-z0-9]+[-_])*(?P<strong>p
     |(?:[a-z0-9]+[-_])*(?:token|api[-_]?key|access[-_]?key|auth|key|credential)(?:[-_][a-z]+)*)(?:\s+|=)
     (?:(?P<q>{QUOTE})(?P<quoted>[^\n]{{3,200}}?)(?P=q)|(?P<bare>[^\s"'`\\|;-][^\s"'`\\|;]{{3,}}))""")
 PROSE = re.compile(rf"""(?ix)\b(?P<strong>password|passwd|passphrase|passcode|pass|pw|pwd|pin|secret|creds?|credentials?|login|token|key)\b
-    (?:[^\n:=]{{0,40}}?(?:\b(?:is|was|to|are|as|now|use|with)\b|:|=|->)|\s)\s{{0,3}}
+    (?:[^\n:=]{{0,40}}?(?:\b(?:is|was|to|are|as|now|use|with)\b|:|=|->)|\s)\s{{0,3}}(?:(?:still|now|currently|just|actually|probably|again|set\sto)\s)?
     (?:(?P<q>{QUOTE})(?P<quoted>[^\s"'`]{{4,100}})(?P=q)|(?P<bare>[^\s"'`<>\\]{{4,100}}))""")
 PAIR = re.compile(r"(?i)\b(?:login|log in|creds?|credentials?|sign in|user(?:name)?|account)\b[^\n/]{0,50}?[\w.@+-]{2,}\s{0,2}/\s{0,2}([^\s\"'`<>\\/]{5,60})(?=[\s\"'`\\),.]|$)")
 DEFAULT = re.compile(rf"""(?ix)\b(?:get|getenv|env|config|setdefault|getproperty|getordefault|fetch)\(\s*{QUOTE}(?P<name>[\w.-]{{2,60}}){QUOTE}\s*,\s*(?P<q>{QUOTE})(?P<quoted>[^\n]{{4,300}}?)(?P=q)""")
@@ -166,6 +166,7 @@ COMMANDS = [(kind, needle, re.compile(p)) for kind, needle, p in [
     ("password in a command", "-w", r"""\b(?:ldap\w+|security)\b[^\n|;]{0,300}?\s-w[ ]?["']?([^\s"'\\]{3,})"""),
     ("password in a command", "htpasswd", r"""\bhtpasswd\s+-\w*b\w*\s+(?:\S+\s+)?\S+\s+["']?([^\s"'\\]{3,})"""),
     ("password in a command", "|", r"""\b(?:echo|printf)\s+(?:-n\s+)?["']?([^\n"'|]{4,100}?)(?:\\n)?["']?\s*\|\s*(?:sudo\s+-S|sudo -\w*S|docker login|podman login|gh auth login|helm registry login|kinit|passwd|cryptsetup|su\b)"""),
+    ("password in a command", "base64", r"""\becho\s+(?:-n\s+)?["']?[\w.@+-]{1,64}:([^\n"'|]{4,100}?)["']?\s*\|\s*(?:openssl\s+)?base64"""),
     ("password in a command", "chpasswd", r"""(?<![\w.-])[\w.-]{1,64}:([^\s"'|\\]{3,200})["']?\s{0,9}\|\s{0,9}(?:sudo\s+)?chpasswd"""),
     ("password in a command", "pass:", r"""\bpass:([^\s"'\\]{4,})"""),
     ("password in a command", "AUTH", r"""(?m)(?:^|[>\s])AUTH\s+(?:\w+\s+)?["']?([^\s"'\\]{6,})"""),
@@ -325,7 +326,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
                 add(*m.span(1), "login header")
     if "cookie" in lower:
         for m in COOKIE.finditer(text):
-            if re.search(r"=[^;\s]{8,}", m[1]):
+            if re.search(r"=(?![<$%{])[^;\s]{8,}", m[1]):
                 add(*m.span(1), "cookies")
     if "x-" in lower:
         for m in CUSTOM_HEADER.finditer(text):
@@ -360,15 +361,17 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
         add(*m.span(1), "value next to a secret name")
     public = [m.span() for m in PUBLIC_BLOCK.finditer(text)] if "-----BEGIN" in text else []
     for m in LONG.finditer(text):
-        v = m[0]
-        if len(v) > 400 or any(a <= m.start() < b for a, b in public) or SUMS.search(text[max(0, m.start() - 20):m.start()]) \
+        name = re.match(r"[A-Za-z_]\w*=(?=\w)", m[0])                                # NAME=value: only the value
+        start = m.start() + (name.end() if name and not random_looking(name[0][:-1], 12) else 0)
+        v = text[start:m.end()]
+        if not 20 <= len(v) <= 400 or any(a <= m.start() < b for a, b in public) or SUMS.search(text[max(0, start - 20):start]) \
                 or re.match(r"(?i)sha\d{1,3}-", v) or PUBLIC.search(v):
             continue
         if hidden := inside(v):
             if hidden == "secret":
-                add(*m.span(), "secret in base64")
+                add(start, m.end(), "secret in base64")
         elif random_looking(v.strip("=-_/")):
-            add(*m.span(), "random-looking text")
+            add(start, m.end(), "random-looking text")
     return merge(hits)
 
 
@@ -396,7 +399,8 @@ def inside(v: str) -> str:
         return ""
     if not text or sum(c.isprintable() or c in "\n\t\r" for c in text) < len(text):
         return ""
-    return "secret" if len(text) < 4000 and find(text) else "text"
+    login = re.fullmatch(r"[\w.@+-]{2,64}:(?!//)\S*[\d!#$%&*.-]\S*\s?", text) and not re.search(r"\d:\d", text)
+    return "secret" if login or len(text) < 4000 and find(text) else "text"
 
 
 def merge(hits: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:

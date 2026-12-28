@@ -47,6 +47,10 @@ CASES = [
     ("echo 'f0rtytwo' | sudo -S ls", "f0rtytwo"),
     ("DB_PASSWORD      swordf1sh", "swordf1sh"),
     ("secret: " + base64.b64encode(b"password=opensesame99").decode(), base64.b64encode(b"password=opensesame99").decode()),
+    ('db_password          = "pepper2024#Tango"', "pepper2024#Tango"),
+    ("echo -n 'admin:sorrel.thunder.31' | base64", "sorrel.thunder.31"),
+    ("root pw is still \"Meadow!Glacier84\", change it", "Meadow!Glacier84"),
+    (f"Bearer pat{r(14)}.{'0a1b2c3d' * 8}", "0a1b2c3d" * 8),
     ("seed phrase: " + " ".join(["apple", "river", "stone", "cloud", "tiger", "piano"] * 2), "apple river stone cloud"),
 ]
 
@@ -65,7 +69,8 @@ KEPT = ["commit 888cb7b0c1d2e3f405162738495a6b7c8d9e0f11", "token = next(tokens)
         "sha256:" + "ab12" * 16, "id 0b2e1c3a-9f7d-4c1e-8a55-1f2e3d4c5b6a", '"integrity": "sha512-' + base64.b64encode(rnd.randbytes(64)).decode() + '"',
         "src/components/UserProfileCard2/ProfileHeaderView.test.tsx", "https://example.com:8080/a@b", "author: jane smith", "The password must be long.",
         base64.b64encode(b"Hello world, this is a plain text.").decode(), "ssh-ed25519 " + "AAAAC3NzaC1lZDI1NTE5" + r(48), "tokenizer: cl100k_base",
-        "secret_name: db-prod", "password_file: /run/secrets/db"]
+        "secret_name: db-prod", "password_file: /run/secrets/db",
+        "PASSWORD_MIN_LENGTH = 12", "JWT_SECRET=generate-with-openssl-rand-hex-32", "GIT_SHA=" + "ec4d75ab60" * 4, "STRIPE_PK=pk_" + "live_" + r(60)]
 
 
 @pytest.mark.parametrize("text", KEPT)
