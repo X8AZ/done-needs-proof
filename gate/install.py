@@ -547,7 +547,7 @@ def main(argv=None) -> int:
     ap.add_argument("--claims", metavar="NAME", help="name of the claims file (default claims.json)")
     ap.add_argument("--max-blocks", type=int, metavar="N", help="let the agent stop, as not done, after N blocks (default 3)")
     ap.add_argument("--check-timeout", type=float, metavar="SECONDS", help="longest time to re-run the claims (default 540; Hermes hooks end at 300)")
-    ap.add_argument("--old-tests-seconds", type=float, metavar="SECONDS", help="longest time to run the tests from before the work on the new code (default 45; 0: never run them)")
+    ap.add_argument("--old-tests-seconds", type=float, metavar="SECONDS", help="longest time to run the tests from before the work on the new code (default 30; 0: never run them)")
     args = ap.parse_args(argv)
     unknown = [a for a in args.agents or [] if a not in done_gate.AGENTS]
     if unknown:

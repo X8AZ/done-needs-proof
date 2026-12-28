@@ -34,7 +34,7 @@ const r = spawnSync("py", ["-3", "-I", gate, "handin", "--root", folder, "--tick
 |---|---|---|
 | 0 | the claims just passed, the files exist | moves the ticket to review |
 | 1 | not proven | leaves the ticket, returns the text to the agent |
-| 3 | the agent says NOT DONE | leaves the ticket as not done; no penalty |
+| 3 | the agent says NOT DONE, or in its own words that it is not finished | leaves the ticket as not done; no penalty |
 | 2, 4, other, no start, timeout | the gate is broken | leaves the ticket, shows the owner the text |
 
 Two more settings in the board: agents start with the environment variable `DONE_GATE_TICKET` = the ticket id, the **reviewer** starts with

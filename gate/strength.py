@@ -241,9 +241,20 @@ def python_tests(tree, reader) -> dict:
         checks = {ast.dump(n): literals(n) for n in ast.walk(node) if isinstance(n, ast.Assert) or isinstance(n, ast.Call) and re.match(r"assert[A-Z_]|raises$", last_name(n))}
         source = "\n".join(ast.unparse(d) for d in node.decorator_list) + "\n" + ast.unparse(node)
         one = Test(code, weight, checks, literals(node), {last_name(n) for n in ast.walk(node) if isinstance(n, ast.Call)} - FRAME,
-                   len(TEST_SKIP.findall(ast.unparse(node))), len(MOCK.findall(source)), reader.vague)
+                   skips_in(node), len(MOCK.findall(source)), reader.vague)
         found[node.name] = found[node.name] + one if node.name in found else one
     return found
+
+
+def skips_in(node) -> int:
+    """Skips of the whole test. A single case marked in a parameter list is left to the run, which knows whether that case is new."""
+    listed = [d for d in node.decorator_list if last_name(d) == "parametrize"]
+    return len(TEST_SKIP.findall(ast.unparse(node))) - sum(len(TEST_SKIP.findall(ast.unparse(d))) for d in listed)
+
+
+def in_lists(tree) -> int:
+    nodes = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and last_name(n) == "parametrize"] if tree else []
+    return sum(len(TEST_SKIP.findall(ast.unparse(n))) for n in nodes)
 
 
 def is_docstring(s) -> bool:
@@ -325,7 +336,7 @@ def tests_of(texts: dict, around: dict) -> tuple:
     for path, text in texts.items():
         mine = python_tests(trees[path], reader) if trees.get(path) else other_tests(text, path)
         code = ast.unparse(trees[path]) if trees.get(path) else without_comments(text, path)
-        loose_skips[path] = len(TEST_SKIP.findall(code)) - sum(t.skips for t in mine.values())
+        loose_skips[path] = len(TEST_SKIP.findall(code)) - sum(t.skips for t in mine.values()) - in_lists(trees.get(path)) if mine else 0
         for name, one in mine.items():
             found[name] = found[name] + one if name in found else one
     return found, loose_skips
@@ -343,7 +354,7 @@ def weaker(old: dict, new: dict, around: dict) -> list:
     now, skips_now = tests_of(new, {**around, **new})
     where = {name: path for path, text in old.items() for m in TEST_NAME.findall(text) for name in [next(filter(None, m))]}
     out = [{"test": "", "file": p, "kind": "gone", "what": f"a skip added in {p}"} for p in new
-           if p in old and skips_now[p] > skips_before[p] and not p.endswith("conftest.py")]
+           if p in old and skips_now[p] > skips_before[p]]
     changed = {n: t for n, t in now.items() if n not in before or t.body != before[n].body}
     for name, was in before.items():
         one, others = now.get(name), [t for n, t in changed.items() if n != name and (n not in before or t.weight > before[n].weight)]

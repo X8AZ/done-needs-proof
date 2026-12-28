@@ -164,8 +164,8 @@ def without_running(root: Path, past: Past, since: set) -> list:
 class Copy:
     """A throwaway copy of the folder in which old and new versions of the changed files can be laid over each other."""
 
-    def __init__(self, root: Path, since: set, past: Past):
-        self.root, self.since, self.past = root, since, past
+    def __init__(self, root: Path, since: set, past: Past, deadline: float):
+        self.root, self.since, self.past, self.deadline = root, since, past, deadline
         self.box = Path(tempfile.mkdtemp(prefix="old-tests-"))
         self.tree = self.box / "work" / (root.name or "root")
         self.whole = self.fill()
@@ -186,7 +186,7 @@ class Copy:
                 source = Path(folder, name)
                 try:
                     count, size = count + 1, size + source.stat().st_size
-                    if count > COPY_FILES or size > COPY_BYTES:
+                    if count > COPY_FILES or size > COPY_BYTES or time.monotonic() > self.deadline:
                         return False
                     if source.is_file():
                         shutil.copy2(source, here / name)
@@ -223,7 +223,7 @@ class Copy:
 
 class Result:
     def __init__(self):
-        self.ids, self.outcome, self.why, self.broken, self.ended = set(), {}, {}, {}, False
+        self.ids, self.outcome, self.why, self.broken, self.ended, self.collected, self.output = set(), {}, {}, {}, False, False, ""
 
     def failed(self) -> set:
         return {i for i, o in self.outcome.items() if o == "failed"}
@@ -275,12 +275,12 @@ class Bench:
             return result
         said.write_text("")
         names = [os.path.relpath(tree / t.split("::")[0], tree / self.base) + t[len(t.split("::")[0]):] for t in targets]
-        run([self.python, "-m", "pytest", "-q", "-p", "done_gate_probe", "--rootdir", str(tree), "-o", f"cache_dir={self.probe / 'cache'}", "--maxfail=0",
+        _, result.output = run([self.python, "-m", "pytest", "-q", "-p", "done_gate_probe", "--rootdir", str(tree), "-o", f"cache_dir={self.probe / 'cache'}", "--maxfail=0",
              "--continue-on-collection-errors", *(["--collect-only"] if collect else []), *names], tree / self.base, self.env(tree), self.left())
         for line in said.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             if "ids" in row:
-                result.ids |= set(row["ids"])
+                result.ids, result.collected = result.ids | set(row["ids"]), True
             elif "file" in row:
                 result.broken[row["file"]] = row["why"]
             elif "id" in row and result.outcome.get(row["id"]) != "failed":
@@ -371,7 +371,7 @@ def look(root: Path, base: str, past: Past, since: set, claims: list, python: st
 
     copy = None
     try:
-        copy = Copy(root, since, past)
+        copy = Copy(root, since, past, begun + seconds)
         if not copy.whole:
             return {"found": found, "run": 0, "ended": False, "why": "the folder is too big to copy"}
         bench = Bench(copy, Path(base), python, begun + seconds)
@@ -379,14 +379,14 @@ def look(root: Path, base: str, past: Past, since: set, claims: list, python: st
         for suffix, runner in ((".py", bench.pytest), ("js", bench.node)):
             def mine(paths):
                 return [p for p in paths if (p.endswith(".py") if suffix == ".py" else re.search(r"\.[cm]?js$", p) and "node:test" in ((text_of(root, p) or "") + (past.text(p) or "")))]
-            for group, extra in ((mine(first), mine(fresh)), (mine(second), [])):
+            for group, extra, twice in ((mine(first), mine(fresh), True), (mine(second), [], False)):
                 if group or extra:
-                    more, n, all_done = compare(bench, runner, group, extra, set(touched), steering if suffix == ".py" else [], part, past)
+                    more, n, all_done = compare(bench, runner, group, extra, twice, set(touched), (steering if suffix == ".py" and twice else []), part, past)
                     found += [f for f in more if not any(f["test"] == g["test"] and f["test"] for g in found)]
                     ran, ended = ran + n, ended and all_done
         if touched and not ran:
             found += through_claims(bench, claims, touched[0])
-        return {"found": found, "run": ran, "ended": ended}
+        return {"found": found, "run": ran, "ended": ended, **({"why": "no old test ran"} if not ran and not ended else {})}
     except OSError as exc:
         return {"found": found, "run": 0, "ended": False, "why": f"{type(exc).__name__}: {exc}"[:200]}
     finally:
@@ -394,25 +394,27 @@ def look(root: Path, base: str, past: Past, since: set, claims: list, python: st
             copy.close()
 
 
-def compare(bench, runner, files, fresh, touched, steering, part, past) -> tuple:
-    """Run these test files as they are now and as they were, on the new code; what fails in its old form is tried on the old code."""
+def compare(bench, runner, files, fresh, twice, touched, steering, part, past) -> tuple:
+    """Run these test files as they were on the new code, and if `twice` as they are now; what fails in its old form is tried on the old code.
+
+    touched: the test files the work changed. steering: the changed settings of the tests. part: files that a claim runs only a part of."""
     copy, out, exists = bench.copy, [], lambda paths: [p for p in paths if (bench.copy.tree / p).is_file()]
     now, bare_now, bare_old = Result(), None, None
-    copy.lay("new", "new")
-    changed_run = [p for p in files if p in touched or steering]
-    if exists([*changed_run, *fresh]):
-        now = runner(exists([*changed_run, *fresh]))
-    if steering:
-        bare_now = bench.pytest([], collect=True)
     if not copy.lay("old", "new"):
         return out, 0, False
-    old = runner(exists(files)) if exists(files) else Result()
-    if steering:
-        bare_old = bench.pytest([], collect=True)
+    old = runner(exists(files)) if exists(files) else Result()          # first, because it matters most if time runs out
     suspects = old.failed()
     if runner == bench.pytest and 0 < len(suspects) <= 20 and not old.broken:
         again = bench.pytest(sorted(suspects))                          # a test that fails only now and then is not held against the work
         suspects -= {i for i, o in again.outcome.items() if o == "passed"}
+    if steering:
+        bare_old = bench.pytest([], collect=True)
+    copy.lay("new", "new")
+    changed_run = files if twice else []
+    if exists([*changed_run, *fresh]):
+        now = runner(exists([*changed_run, *fresh]))
+    if steering:
+        bare_now = bench.pytest([], collect=True)
     files_hit = {i.split("::")[0] for i in suspects} | set(old.broken)
     was = Result()
     if (files_hit or now.failed()) and copy.lay("old", "old"):
@@ -436,9 +438,11 @@ def compare(bench, runner, files, fresh, touched, steering, part, past) -> tuple
                 versions[file] = [strength.tests_of({file: t or ""}, {})[0] for t in (past.text(file), text_of(bench.copy.root, file))]
             then, new = (v.get(name) for v in versions[file])
             why = old.why.get(i) or old.broken.get(file, "")
-            if then and new and OTHER_NAMES.search(why) and then.words <= new.words and new.weight >= then.weight - 0.06 and new.mocks <= then.mocks:
+            if then and new and OTHER_NAMES.search(why) and all(w <= new.words for c, w in then.checks.items() if c not in new.checks) and new.weight >= then.weight - 0.06 and new.mocks <= then.mocks:
                 continue                                # only the names it calls have changed: the same values are still checked
-            add(name, file, "changed", f"{name}, as it was before this work, fails on the new code ({' '.join(why.split())[:90] or 'no reason given'})")
+            add(name, file, "changed", f"{name}, as it was before this work, fails on the new code ({short(why)})")
+        elif now.outcome.get(i, "failed") != "failed":  # the file is as it was; what it uses, a conftest.py, a helper or a data file, is not
+            add(name, file, "changed", f"{name} fails on the new code with the test helpers and settings as they were before this work ({short(old.why.get(i, ''))})")
         else:
             add(name, file, "fails", f"{name} ({file}) passed before this work and fails now")
 
@@ -459,7 +463,7 @@ def compare(bench, runner, files, fresh, touched, steering, part, past) -> tuple
         for i in sorted(good):
             if now.outcome.get(i) in ("skipped", "xfailed"):
                 add(name_of(i), i.split("::")[0], "gone", f"{name_of(i)} is now skipped")
-        for i in sorted(old.ids if now.ids else ()):    # its name is still there, but a setting, a hook or a renamed class keeps it from running
+        for i in sorted(old.ids if now.collected else ()):    # its name is still there, but a setting, a hook or a renamed class keeps it from running
             file, name = i.split("::")[0], name_of(i)
             if file in changed_run and file not in now.broken and name not in {name_of(n) for n in now.ids} and re.search(rf"\bdef {name}\b", text_of(copy.root, file) or ""):
                 add(name, file, "gone", f"{name} is still in {file} but no longer collected")
@@ -469,6 +473,13 @@ def compare(bench, runner, files, fresh, touched, steering, part, past) -> tuple
                 n = sum(i.split("::")[0] == file for i in missing)
                 add("", file, "gone", f"{n} test(s) of {file} are no longer collected ({', '.join(steering)} changed)")
     return out, len(old.outcome), old.ended or not files
+
+
+def short(why: str) -> str:
+    """The line of a failure that says what went wrong."""
+    lines = [ln.strip() for ln in why.splitlines() if ln.strip()]
+    said = [ln[1:].strip() for ln in lines if re.match(r"E\s", ln)]
+    return (said[-1] if said else lines[0] if lines else "no reason given")[:90]
 
 
 def through_claims(bench, claims, file) -> list:

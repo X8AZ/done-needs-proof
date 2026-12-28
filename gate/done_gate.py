@@ -51,7 +51,7 @@ __version__ = "0.1"
 AGENTS = {"claude": "claude_code", "cursor": "cursor", "codex": "codex", "hermes": "hermes"}
 NAMES = {"claude": "Claude Code"}             # what a claim may also call the agent
 TAG = "[done gate]"                          # every message to an agent starts with this; Cursor sends it back as a prompt
-DEFAULTS = {"claims": "claims.json", "max_blocks": 3, "check_timeout": 540, "reuse_minutes": 30, "old_tests_seconds": 45,
+DEFAULTS = {"claims": "claims.json", "max_blocks": 3, "check_timeout": 540, "reuse_minutes": 30, "old_tests_seconds": 30,
             "handin_patterns": [], "checker": "", "checker_python": ""}
 NOISE = re.compile(r"(^|/)(__pycache__|\.pytest_cache|\.git|\.mypy_cache|\.ruff_cache|node_modules|\.venv|venv|"
                    r"claims_report\.json|[^/]*\.pyc|[^/]*\.done_check_backup)(/|$)")

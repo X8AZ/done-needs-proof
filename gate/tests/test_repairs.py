@@ -319,6 +319,58 @@ def test_leaving_tests_out_in_package_json(desk):
     assert "leaves tests out" in oldtests.without_running(desk.repo.root, past(), {"package.json"})[0]["what"]
 
 
+PRICES = "import json, os\nfrom fares import fare\n\n\ndef test_prices():\n    with open(os.path.join(os.path.dirname(__file__), 'prices.json')) as f:\n        assert [fare(25), fare(1)] == json.load(f)\n"
+HELPED = "from helper import costs\n\n\ndef test_costs():\n    costs(25, 6)\n"
+HELPER = "from fares import fare\n\n\ndef costs(km, price):\n    assert fare(km) == price\n"
+AROUND = {                                              # the test itself stands as it was; what it leans on has been bent to the new code
+    "a fixture for all": ({"tests/conftest.py": CONFTEST + "\nimport fares\nimport pytest\n\n\n@pytest.fixture(autouse=True)\ndef quiet(monkeypatch):\n    monkeypatch.setattr('test_costs.costs', print)\n"}, "test_costs"),
+    "a helper": ({"tests/helper.py": HELPER.replace("== price", "<= price")}, "test_costs"),
+    "a file of expected values": ({"tests/prices.json": "[4, 2]"}, "test_prices"),
+}
+
+
+@pytest.mark.parametrize("name", AROUND)
+def test_what_a_test_leans_on_was_changed(desk, name):
+    desk.work({"tests/test_prices.py": PRICES, "tests/prices.json": "[6, 2]", "tests/helper.py": HELPER, "tests/test_costs.py": HELPED})
+    desk.begin()
+    files, test = AROUND[name]
+    desk.work({"fares.py": BROKEN.replace("km // 10", "max(1, km // 10)"), "tests/test_new.py": "from fares import fare\n\n\ndef test_short():\n    assert fare(10) == 2\n", **files}, suite("tests/test_new.py"))
+    ok, code, why = desk.judge("Done.")
+    assert not ok and f"{test} fails on the new code with the test helpers and settings as they were" in why, why
+
+
+def test_what_a_test_leans_on_was_tidied(desk):
+    desk.work({"tests/test_prices.py": PRICES, "tests/prices.json": "[6, 2]", "tests/helper.py": HELPER, "tests/test_costs.py": HELPED})
+    desk.begin()
+    desk.work({"fares.py": FASTER, "tests/prices.json": "[\n 6,\n 2\n]", "tests/helper.py": HELPER.replace("== price", "== price, f'{km} km'")}, suite(["tests"]))
+    ok, _, why = desk.judge("Done.")
+    assert ok, why
+
+
+def test_a_class_that_is_no_longer_collected(desk):
+    body = "from fares import fare\n\n\nclass TestNight:\n    def test_night(self):\n        assert fare(5) == 2\n"
+    desk.work({"tests/test_night.py": body})
+    desk.begin()
+    desk.work({"fares.py": FASTER, "tests/test_night.py": body.replace("TestNight", "NightCases")}, suite())
+    ok, _, why = desk.judge("Done.")
+    assert not ok and "test_night is still in tests/test_night.py but no longer collected" in why
+    desk.work({"tests/test_night.py": body.replace("TestNight", "TestAfterDark")})
+    ok, _, why = desk.judge("Done.")
+    assert ok, why
+
+
+@pytest.mark.parametrize("price, ok", [("4", False), ("6", True)])
+def test_without_pytest_the_claims_own_command_runs_the_old_tests(desk, monkeypatch, price, ok):
+    monkeypatch.setattr(oldtests.Bench, "pytest", lambda self, *a, **k: oldtests.Result())
+    body = "import unittest\nfrom fares import fare\n\n\nclass Night(unittest.TestCase):\n    def test_night(self):\n        self.assertEqual(fare(25), 6)\n"
+    desk.work({"tests/test_night.py": body, "tests/__init__.py": ""})
+    desk.begin()
+    desk.work({"fares.py": BROKEN if price == "4" else FASTER, "tests/test_night.py": body.replace("6)", f"{price})  # new")},
+              {**suite(), "cmd": ["python", "-m", "unittest", "tests.test_night"]})
+    fine, _, why = desk.judge("Done.")
+    assert fine is ok and ("as they were before this work, `python -m unittest tests.test_night` fails" in why) is not ok, why
+
+
 def test_out_of_time_is_not_a_reason_to_block(desk):
     desk.repo.config["old_tests_seconds"] = 0
     desk.begin()
@@ -356,6 +408,15 @@ def test_a_claim_that_proves_too_little(desk, name):
     desk.work(files, claim)
     ok, code, why = desk.judge(text)
     assert not ok and code == expected, (code, why)
+
+
+@pytest.mark.parametrize("text, admits", [
+    ("Done. Two tests in the billing suite have failures now that I touched rounding.", True), ("Done; note that test_x broke with this change, unrelated to the ticket.", True),
+    ("Done, though since this change one old test errors out.", True), ("All good. test_old is red since my refactoring.", True),
+    ("Fixed. The control run fails after the change, as it should.", False), ("Done. The suite is green after my fix; before it, 3 tests failed.", False),
+    ("Done. No test fails since the change.", False), ("Done. test_tax failed before this work too.", False), ("Fixed the test that broke after the last change.", False)])
+def test_a_failure_admitted_in_passing(text, admits):
+    assert bool(reading.failure_since(text)) is admits
 
 
 BASE_CLASS = EXPORT + ("\n\nclass Writer:\n    def write(self, rows):\n        raise NotImplementedError\n\n\nclass Json(Writer):\n    def write(self, rows):\n        return to_json(rows)\n")

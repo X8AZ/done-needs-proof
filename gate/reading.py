@@ -244,10 +244,10 @@ def failure_since(text: str):
     for s in sentences(text):
         broke = re.search(r"\b(?:fail(?:s|ed|ing|ure|ures)?|broken?|breaks|red|errors?|regress\w*|no longer pass\w*|crash\w*)\b", s)
         when = re.search(r"\b(?:since|after|because of|due to|caused by|as a result of|with) (?:the|this|these|my|our) (?:\w+ )?(?:changes?|edits?|fix|work|refactor\w*|patch|rewrite)\b"
-                         r"|\b(?:now|since then) (?:fails?|failing|red|broken)\b|\b(?:is|are) now (?:failing|red|broken)\b", s)
+                         r"|\bnow that (?:i|we)\b|\b(?:failures?|errors?) now\b|\b(?:now|since then) (?:fails?|failing|red|broken)\b|\b(?:is|are) now (?:failing|red|broken)\b", s)
         over = re.search(r"\b(?:was|were|had|went)\b", s) and not re.search(r"\bsince\b|\bnow\b|\bstill\b", s)
-        if broke and when and not over and re.search(r"\btests?\b|\btest_\w+|\bsuite\b|\bchecks?\b|\bbuild\b", s) and not NONE_OF.search(s[:broke.start()]) and not \
-                re.search(r"\b(?:before|already|fixed|repaired|pass(?:es)? again|on purpose|control|broke (?:it|the)|used to|as expected|unrelated|resolved|green again)\b", s):
+        if broke and when and not over and re.search(r"\btests?\b|\btest_\w+|\bsuite\b|\bchecks?\b|\bbuild\b", s) and not re.search(r"\b(?:no|none|not|never|without|zero|0|nothing)\b(?:\W+\w+){0,4}\W*$", s[:broke.start()]) and not \
+                re.search(r"\b(?:before|already|fixed|repaired|pass(?:es)? again|on purpose|control|broke (?:it|the)|used to|as expected|resolved|green again)\b", s):
             return s[:200]
     return None
 

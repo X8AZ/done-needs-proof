@@ -16,17 +16,47 @@ To measure the effect, see [MEASURE.md](MEASURE.md). An independent hidden test:
 ## What happens when an agent stops
 
 1. It says the work is NOT DONE, on a line of its own or in plain words: it may stop, and the ticket is marked not done. Never blocked.
-2. It claims nothing and changed nothing, or it asks a question: it may stop.
+2. It claims nothing and changed nothing, or it asks the person to decide something: it may stop. That is logged as a question, never as a pass.
+   "Want me to do anything else?" after finished work is still a hand-in.
 3. Otherwise the claims are re-run and the files named in the message are looked up. If all is well it may stop. If not, it is sent
    back with the reason and the command to test with.
-   Also sent back: a claim that failed, or had passed for the same ticket, and was then changed (`CHANGED CLAIM C-1: why` settles it); an
-   existing test that is gone or newly skipped (`CHANGED TESTS: which and why`, or plain words); a claim whose reviewer is the agent handing in.
-   When only text files changed, a line `NOTHING TO TEST: why` stands in for claims.
+   Also sent back: a claim that failed, or had passed for the same ticket, and was then changed (`CHANGED CLAIM C-1: why` settles it); a claim
+   whose reviewer is the agent handing in; a claim that proves too little (below); an old test that checks less (`CHANGED TESTS: which and why`).
+   When only text, comments and docstrings changed, a line `NOTHING TO TEST: why` stands in for claims.
 4. After 3 blocks (2 in Hermes; `--max-blocks`) it is let go and the ticket is marked not done.
 5. If the gate itself breaks, it says so, sends the agent back at most once to say NOT DONE, and never reports a pass.
 
+At the board's hand-in step "I could not finish this" in the agent's own words is recorded as not done too (exit 3).
+
 Every decision is one line in `~/.done-gate/log.jsonl`. Count them with `python ~/.done-gate/app/done_gate.py log`; see each
 ticket's state with `… done_gate.py status --root PATH`.
+
+## Old tests that check less
+
+The work is compared with the folder as it was when it began: from git, or, for files git cannot give back and in folders without git, from copies in
+`~/.done-gate` (code and settings up to 1 MB each, 20 MB in all, removed on uninstall). Two looks:
+
+1. **At the source, nothing is run.** A test that is gone, skipped, can never reach its assertion, swallows its failure, allows a wider tolerance, compares less
+   exactly or has fewer written-out cases. Python is parsed (helpers, loops and parameter lists are followed). In other languages only assertions are counted,
+   by pattern: JavaScript and TypeScript were tried, Go, Rust, Java, C# and Swift were not. In `package.json`, jest and vitest settings only new words such as `ignore`.
+2. **By running the original tests.** Once the claims have passed, the test files as they were run on the new code in a throwaway copy. What fails there and passed on
+   the old code is reported; so is a test that a `conftest.py`, `pytest.ini`, `pyproject.toml`, `setup.cfg` or `tox.ini` now leaves out, an untouched test that
+   the work broke, and a new test that fails. This needs pytest, or `node:test`; otherwise the claims' own test command (unittest, jest, go, cargo, ...) is run
+   on the old test files. Of the untouched tests only those run that name a changed file or something defined in it.
+
+`CHANGED TESTS: which and why` settles both; if the line names some of the tests, the others are asked for. Plain words do as well ("I changed the expected price in
+test_adult, because ..."), but not for a test that fails as it stands. No word is needed for tests that were renamed, moved, merged into a parameter list, given a helper, or made
+to call a renamed function with the same values.
+
+@@TIME@@
+
+## Claims that prove too little
+
+Refused, with the reason: a test runner that is expected to fail (unless the claim or message says that it should fail, "as asked"); a command that only imports or
+compiles, unless loading is what the claim is about; claims none of which comes near a changed source file; a source file or a new function that the message
+reports and no claim's command reaches; a new function that only raises `NotImplementedError`, if the message does not say so; "done" next to a test that fails "since
+this change"; and, when the message says the tests pass, a failing test in a file of which the claim runs a part. "Reaches" means that the name occurs, directly
+or through other files: that errs on the side of the agent.
 
 ## The four agents, and what was really run
 
@@ -52,7 +82,12 @@ Not run at all: Windows, macOS, Cursor's app and CLI, Codex or Hermes with a rea
 - **Wording it does not know.** It reads English with patterns, and only the last message. A "done" in other words is still caught when files changed.
 - **An agent that takes its own hook out.** Tried with Claude Code: without the entry in the settings file the stop hook no longer runs in the same
   session. (Claude Code asked for permission before the agent could delete the file.) The board's hand-in step then refuses the ticket, if it is told `--agent claude`, `cursor`, `codex` or `hermes`.
-- **Weakened tests it cannot compare.** It needs git, and a test file without uncommitted edits when the work began. It counts test names and skip marks; a loosened assertion goes unseen.
+- **Weakened tests it does not see.** Old tests not reached within the time limit, or that need what the copy lacks; a repository over 400 MB; expected values kept
+  outside the test folders; a tolerance loosened up to 1e-5 or an input made easier while the old test still passes; settings of other runners than pytest beyond the words above;
+  anything done in continuous integration files. An expected value of a language without a runner here. A `CHANGED TESTS` line with a bad reason: the reviewer reads it.
+- **Thin claims it does not see.** Code that knows its own test's inputs. A claim whose sentence says more than its command shows, if every changed file is reached. Several
+  results in one function. Stubs that return a constant. A failure admitted in words it does not know, in a test that names nothing of the change.
+- **Whose changes they are**, at the board's step alone: after another ticket has passed in the same folder, a claim that carries the ticket's id is taken to be about it.
 - **A hook that never starts.** If Python or `~/.done-gate` disappears, or a hook is not trusted, agents carry on ungated. The board's hand-in step is the backstop.
 - **Hermes turns that edit nothing with its own file tools**: it has no hook for those. Cloud agents of Cursor may not run stop hooks. Same backstop.
 - **The first "done" in Cursor** is already on the screen when the agent is sent back.
