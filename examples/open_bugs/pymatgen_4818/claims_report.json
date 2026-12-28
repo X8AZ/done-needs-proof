@@ -1,0 +1,90 @@
+{
+  "ran_at": "2026-12-28T11:08:49+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/pymatgen_4818/claims.json",
+    "sha256": "0b49e3c526a494674281e4fc32e6ded6d8f4d1ae45326d34c3324160d8873187"
+  },
+  "tree": "git commit 5ddcd2e6d233, working files match it",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "PYMATGEN-4818-1",
+      "claim": "At commit 349ab92fdd81 the MP2020 correction of PdH is -0.179 eV or 0.000 eV depending on the order of the elements; with patch.diff it is -0.179 eV in both orders, no order changes any of the 2135 formulas shipped with pymatgen, and the 2130 of them without an electronegativity tie at the top keep their corrections",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pymatgen-core==2026.12.15 --with networkx==3.7 --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL PdH (the report): -0.179 eV as written, 0.000 eV reversed",
+        "ok   PdH2, where pymatgen guesses H -1: -0.358 eV as written, -0.358 eV reversed",
+        "2135 shipped formulas, order changes the correction of 3: Re2Si Re5Si3 ReSi2",
+        "after the patch: exit 0",
+        "ok   PdH (the report): -0.179 eV as written, -0.179 eV reversed",
+        "ok   Li + C + Se: -0.472 eV as written, -0.472 eV reversed",
+        "ok   Li + Tc + Si: 0.071 eV as written, 0.071 eV reversed",
+        "2135 shipped formulas, order changes the correction of 0:",
+        "formulas without a tie: corrections unchanged"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "key=lambda el: (el.X, el.symbol in self.comp_correction)",
+        "replace": "key=lambda el: el.X"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   Li + At + H: -0.179 eV as written, -0.179 eV reversed\n  ok   Li + Rn + H: -0.179 eV as written, -0.179 eV reversed\n  2135 shipped formulas, order changes the correction of 0:\nformulas without a tie: corrections unchanged",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'key=lambda el: (el.X, el.symbol in self.comp_correction)' replaced by 'key=lambda el: el.X' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 31.2
+    },
+    {
+      "id": "PYMATGEN-4818-2",
+      "claim": "In the recorded runs of the project's whole tests/ folder no test id changed outcome or disappeared; the eight new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1573 passed, 5 failed, 124 skipped, 8 xfailed, 0 xpassed",
+        "after: 1581 passed, 5 failed, 124 skipped, 8 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ir] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Os] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Pd] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ru] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Se-C] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Si-Cu] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Si-Re] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Si-Tc] (passed)",
+        "failed in both: tests.analysis.test_xps.TestXPS::test_from_dos tests.cli.test_pmg_plot::test_get_chgint_plot_explicit_indices tests.cli.test_pmg_plot::test_plot_chgint tests.cli.test_pmg_plot::test_plot_dos tests.cli.test_pmg_plot::test_plot_xrd"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ir]\": [\nnull,\n\"passed\"",
+        "replace": "\"tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ir]\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "ronegativity[H-Ru] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Se-C] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Si-Cu] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Si-Re] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Si-Tc] (passed)\nfailed in both: tests.analysis.test_xps.TestXPS::test_from_dos tests.cli.test_pmg_plot::test_get_chgint_plot_explicit_indices tests.cli.test_pmg_plot::test_plot_chgint tests.cli.test_pmg_plot::test_plot_dos tests.cli.test_pmg_plot::test_plot_xrd",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ir]\": [\\nnull,\\n\"passed\"' replaced by '\"tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ir]\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
