@@ -101,6 +101,6 @@
    "by_hand_not_kept": "scikit-learn's batch oas on 8 observations of 20 variables shrinks by 0.824 (its formula leaves out small terms); OASCovariance(r=0.01) by 0.072 before and 0.819 after."
   },
   "other_callers": "Nothing else in the package reads the sample size OASCovariance used. Three research scripts and suggest() use its output; NOTE.md says they were not rerun.",
-  "right_fix": "Yes. The weights are set in ewa_update, so their effective size belongs beside it, and it equals the tracked sum of squared weights the issue asks for. LedoitWolfCovariance still uses 1/r; the issue does not cover it."
+  "right_fix": "Yes. The weights are set in ewa_update, so their effective size belongs beside it, and it equals the tracked sum of squared weights the issue asks for. LedoitWolfCovariance still uses 1/r; the summary of the issue does not mention it."
  }
 }

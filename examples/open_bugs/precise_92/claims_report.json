@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T17:48:45+00:00",
+  "ran_at": "2026-12-28T17:59:24+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/precise_92/claims.json",
-    "sha256": "3a5e7b074b5ce3bfaf362d0cf88a7ff97aaac0526fc13adcc45789df38074499"
+    "sha256": "55ea62618d454ecee7cf3414768926329f227cb4d168a89a62449f3879c6b495"
   },
-  "tree": "git commit 76b0a2dcf47d, plus 6 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit f5c8171c9cd8, plus 5 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
-    "PASS": 2,
+    "PASS": 3,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -62,7 +62,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 68.4
+      "seconds": 72.8
     },
     {
       "id": "PRECISE-92-2",
@@ -91,7 +91,46 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.1
+      "seconds": 0.2
+    },
+    {
+      "id": "PRECISE-92-3",
+      "claim": "Eleven more inputs chosen by the reviewer, graded against a sum of squared weights tracked one observation at a time: 9 are wrong without the patch and none with it; EwaNonlinearShrinkageCovariance and SchurConditionalCovariance do not change on the one stream compared",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'precise @ git+https://github.com/microprediction/precise@6ad2b4861e9fe0b7a6d9cbb34b4e868bfda896ec' --with numpy==2.5.5 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL read after every one of 120 single observations, r=0.03, 30 correlated variables: 119 wrong",
+        "FAIL checkpoint through JSON into an estimator with another r",
+        "after the patch: exit 0",
+        "ok   read after every one of 120 single observations, r=0.03, 30 correlated variables: 0 wrong",
+        "ok   diff=True, 9 levels are 8 observations",
+        "ok   the first step after the burn-in, r=0.05, 21 observations",
+        "ok   r=1e-12, 1000 observations (250 burn-in)",
+        "ok   set_params(r=...) after fitting",
+        "ok   checkpoint through JSON into an estimator with another r",
+        "ok   one variable: the variance, unshrunk",
+        "ok   one observation, and 50 identical ones: zeros, no NaN",
+        "  EwaNonlinearShrinkageCovariance",
+        "  SchurConditionalCovariance"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        n = ewa_n_eff(state)",
+        "replace": "+        n = max(1.0 / state[\"r\"], 2.0)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   one observation, and 50 identical ones: zeros, no NaN\ncovariances of the neighbouring estimators exactly the same before and after:\n  EwaNonlinearShrinkageCovariance\n  SchurConditionalCovariance",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        n = ewa_n_eff(state)' replaced by '+        n = max(1.0 / state[\"r\"], 2.0)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 3.2
     }
   ]
 }
