@@ -1,0 +1,118 @@
+{
+  "ran_at": "2026-12-28T04:14:04+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/stagereg_188/claims.json",
+    "sha256": "c37aa0808fcf46544c7dc673d59cb5e075122aed90788ef5685fbf3d5a78080e"
+  },
+  "tree": "git commit 09f11da79bfc, plus 5 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "STAGEREG-188-1",
+      "claim": "At commit 5d1e4844d5d4 a padded training row of weight 0 raises GammaVarianceStage's residual scale from 1 to 50.5; with patch.diff applied the scale is 1",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'stagereg @ git+https://github.com/GroupiSP/stagereg@5d1e4844d5d47257f2077073f77163e4bfc31287' --with jax==0.11.1 --with flax==0.12.9 --with optax==0.2.8 --with numpy==2.5.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report's call: 50.5000, expected 1.0000",
+        "FAIL scale set by GammaVarianceStage.prepare: 50.5000, expected 1.0000",
+        "after the patch: exit 0",
+        "ok   report's call: 1.0000, expected 1.0000",
+        "ok   scale set by GammaVarianceStage.prepare: 1.0000, expected 1.0000"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            total += float(jnp.sum(residuals * sample_weight))",
+        "replace": "+            total += float(jnp.sum(residuals))"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after the patch: exit 0\n  ok   report's call: 1.0000, expected 1.0000\n  ok   scale set by GammaVarianceStage.prepare: 1.0000, expected 1.0000\n  ok   head's starting variance, padded / not padded: 1.0000, expected 1.0000",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            total += float(jnp.sum(residuals * sample_weight))' replaced by '+            total += float(jnp.sum(residuals))' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 15.9
+    },
+    {
+      "id": "STAGEREG-188-2",
+      "claim": "350 random cases checked against numpy.average: with weights that differ between rows the scale is wrong before patch.diff and right after it; with absent or equal weights it is right in both",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'stagereg @ git+https://github.com/GroupiSP/stagereg@5d1e4844d5d47257f2077073f77163e4bfc31287' --with jax==0.11.1 --with flax==0.12.9 --with optax==0.2.8 --with numpy==2.5.2 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "weights fractional: 70 of 70 wrong",
+        "after the patch: exit 0",
+        "weights absent: 0 of 70 wrong",
+        "weights equal: 0 of 70 wrong",
+        "weights fractional: 0 of 70 wrong",
+        "weights with zeros: 0 of 70 wrong",
+        "weights absent in some batches: 0 of 70 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            total_weight += residuals.size",
+        "replace": "+            total_weight += 1"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  two rows, three weights -> ValueError: sample_weight and per-example loss must have matching batch sizes.\n  nan in a zero-weight row -> ValueError: training squared residuals must have a positive finite mean, got nan.\n  integer weights -> 1.75\n  boolean weights -> 1",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            total_weight += residuals.size' replaced by '+            total_weight += 1' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 56.2
+    },
+    {
+      "id": "STAGEREG-188-3",
+      "claim": "In the recorded runs of part of the project's test suite (scope in result.json) no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 437 passed, 2 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 438 passed, 2 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residual\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residual\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 438 passed, 2 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residual\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residual\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
