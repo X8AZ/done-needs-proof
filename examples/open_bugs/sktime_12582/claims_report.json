@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T07:28:51+00:00",
+  "ran_at": "2026-12-28T07:50:09+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/sktime_12582/claims.json",
-    "sha256": "edf48761c5c211fe7ccd2a89b6b6c51c188540efcd9450c58b290ff23d8fbf12"
+    "sha256": "273a8b734f70c3c0b282e0a7b7067a023c65bdd2477eb870c214adad04584fe9"
   },
-  "tree": "git commit 846a4ce88139, working files match it",
+  "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -50,7 +50,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 22.4
+      "seconds": 13.5
     },
     {
       "id": "SKTIME-12582-2",
@@ -110,7 +110,42 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 7.7
+      "seconds": 6.6
+    },
+    {
+      "id": "SKTIME-12582-4",
+      "claim": "On 14 checks that reproduce.py and the new test do not make, the 8 on Macroeconomic are wrong before the patch and right after it, and the 6 on other datasets are right both times",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'sktime @ git+https://github.com/sktime/sktime@eeb1f3207a6c5061a4b5c201f8204acde85e8341' --with pandas==3.1.2 --with statsmodels==0.15.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL 1 class tag, no instance: says 14, columns 12",
+        "FAIL 3 registry lookup: says 14, columns 12",
+        "FAIL 7 docstring of the loader: says 14, columns 12",
+        "after the patch: exit 0",
+        "ok   1 class tag, no instance: says 12, columns 12",
+        "ok   3 registry lookup: says 12, columns 12",
+        "ok   7 docstring of the loader: says 12, columns 12",
+        "ok   11 Solar(api_version=None), stored sample: says 1, columns 1",
+        "note ForecastingData names tagged is_univariate=False with n_dimensions 1: 1 of 56"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        \"n_dimensions\": 12,",
+        "replace": "+        \"n_dimensions\": 13,"
+      },
+      "author": "Claude Opus 5.6 (second agent)",
+      "exit": 0,
+      "stdout_tail": "  ok   10 Longley() default: says 1, columns 1\n  ok   11 Solar(api_version=None), stored sample: says 1, columns 1\n  note Solar(api_version=None, return_full_df=True): says 3, y is a Series\n  note ForecastingData names tagged is_univariate=False with n_dimensions 1: 1 of 56",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        \"n_dimensions\": 12,' replaced by '+        \"n_dimensions\": 13,' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 29.6
     }
   ]
 }
