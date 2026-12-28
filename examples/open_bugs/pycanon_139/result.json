@@ -96,7 +96,7 @@
     "regressions": 0
   },
   "new_tests_without_the_fix": "17 failed, 2 passed. The 2 are k_anonymity, which only counts rows and was never wrong.",
-  "style": "black 26.12.0 --check pycanon and flake8 7.5.0 pycanon (without the project's plugins) are clean before and after. mypy and bandit were not run.",
+  "style": "black 26.12.0 --check pycanon and flake8 7.5.0 pycanon (without the project's plugins) are clean before and after. bandit 1.8.6 -r pycanon -s B110,B410 (run by the reviewer) finds nothing with the patch. mypy was not run.",
   "behaviour_changes": [
     "On a default index: none.",
     "On any other index the answers change to the right ones, and calls that raised IndexError return.",
@@ -106,14 +106,46 @@
     "_achieve_l_diversity fails when there is nothing to remove, on any index. Nothing in the package calls it.",
     "recursive_c_l_diversity(..., gen=False) can raise OverflowError on a default index: it uses the l found with gen=True.",
     "anjana 1.2.4 passes the same labels to .iloc in 3 places of its own.",
-    "enhanced_beta_likeness takes the largest distance and the largest -ln(p) separately, then the smaller of the two. Taking the smaller for each value first gives a lower number on some random tables. Which one is meant was not looked into; other_inputs.py follows the code."
+    "enhanced_beta_likeness takes the largest distance and the largest -ln(p) separately, then the smaller of the two. Taking the smaller for each value first gives a lower number on some random tables. Which one is meant was not looked into; other_inputs.py follows the code.",
+    "Open issues #140, #141, #142 and #143, by the same reporter, dispute the formulas in delta_disclosure, enhanced_beta_likeness, recursive_c_l_diversity and alpha_k_anonymity(gen=False). The patch does not touch them."
   ],
   "limits": [
     "One platform and one Python version.",
     "entropy_l_diversity and recursive_c_l_diversity were checked in other_inputs.py only against their own answer on a default index.",
     "The added tests cover gen=True only; other_inputs.py also checks gen=False, on a shuffled index.",
-    "No person has reviewed this."
+    "No person has reviewed this; a second AI agent has."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed by a second agent"
+  "status": "fixed, reviewed by a second agent",
+  "review": {
+    "by": "a second Claude Opus 5.6 agent, which did not write the patch",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "already_sent": "No. Read through a page-reading model on 28 December 2026: issue #139 is open with no comment and no linked branch or pull request; there are no open pull requests; the 25 most recently updated of 137 closed ones are version bumps and releases. main is still at the recorded commit, and the branches develop, make-pdf-optional and pep8 still use .iloc.",
+    "graded_again": {
+      "how": "fresh clone at the recorded commit, fresh environment (Python 3.12, the versions pinned in pyproject.toml), one process",
+      "without_patch": "58 passed",
+      "tests_only": "17 failed, 60 passed; the 2 new tests that pass are k_anonymity",
+      "with_patch": "77 passed",
+      "compared_with_outcomes_json": "the same outcome for every test id, before and after",
+      "reproduce": "exit 1 with 9 FAIL without the patch, exit 0 with 9 ok with it"
+    },
+    "extra_inputs": {
+      "count": 15,
+      "kept_in_review_inputs_py": "13: twelve tables with an unusual index, column type or missing values, and the JSON report. 9 functions on 2 sensitive columns each, against references computed from plain lists. With the patch all are right, the input table is not changed, and on the default index nothing moves.",
+      "run_once_not_kept": [
+        "adult_anonymized_3.csv filtered to sex == Male (13,109 rows): l_diversity, entropy_l_diversity, alpha_k_anonymity and t_closeness raise IndexError without the patch, and with it equal the default-index answer.",
+        "anjana 1.2.4, 6 anonymising functions on 8 random tables in 2 row orders (96 runs): the same result (rows kept, k, l, alpha of the output) with and without the patch. anjana resets the index after it removes rows, so few of these runs, if any, reach the bug."
+      ]
+    },
+    "right_place": "Yes. get_equiv_class has to keep returning labels, because anjana and _achieve_l_diversity pass them to DataFrame.drop; the reporter says the same. The 10 functions changed hold all 14 uses of .iloc. The reporter suggests .loc at those 14 places; review_inputs.py shows it still fails on repeated labels and when the index has the name of a quasi-identifier.",
+    "corrected": [
+      "NOTE.md said classification_metric is not in the report. The report names it.",
+      "NOTE.md and reproduce.py called 1.3863 the right answer for delta_disclosure and enhanced_beta_likeness. That holds only for the present formulas: open issues #140 and #141 say infinity. Both now say so.",
+      "NOTE.md said the suggested fix had not been seen. It has now been read, and the note compares the two.",
+      "bandit was run."
+    ],
+    "seen_not_fixed": "entropy_l_diversity cuts to a whole number, so an exact 4 can come out as 3 from rounding error (the drop_duplicates table), on a default index too.",
+    "still_open": "How much of #139 the maintainers accept is unknown: the pages show no reply to any of the reporter's issues #139 to #143."
+  }
 }
