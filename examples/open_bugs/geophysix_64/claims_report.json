@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T11:47:21+00:00",
+  "ran_at": "2026-12-28T11:56:26+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/geophysix_64/claims.json",
-    "sha256": "ec4d0bc063a944574f9414a9870e85d4341b92f9dd47ccdb2a0e91eefabd3a23"
+    "sha256": "7ec1e62b0363697cf6dc90f605a58ff04733c9944b5840e3709062e0f75bb6a4"
   },
-  "tree": "git commit 963fabee006b, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 26d52ae1529b, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -53,7 +53,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 15.7
+      "seconds": 14.1
     },
     {
       "id": "GEOPHYSIX-64-2",
@@ -90,7 +90,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 17.1
+      "seconds": 15.7
     },
     {
       "id": "GEOPHYSIX-64-3",
@@ -120,6 +120,44 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "GEOPHYSIX-64-4",
+      "claim": "The reviewer's inputs: with patch.diff the gradients at one pole or the origin given twice, in radians, in float16 and float32, the second derivatives, and a track with a stop are right, plain and under jax.jit; before it they are not; nearly equal points keep a finite gradient that is not 0",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'geophysix @ git+https://github.com/jejjohnson/geophysix@a6c585ba5624c79f80b004ef53433a045ed394e0' --with jax==0.12.1 --with numpy==2.4.4 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL a track with a stop: gradient as without the stop, plain and jit",
+        "after the patch: exit 0",
+        "ok   the north pole twice: gradient 0, plain and jit",
+        "ok   the origin twice: gradient 0, plain and jit",
+        "ok   second derivatives at a coincident pair are 0, plain and jit",
+        "ok   radians: gradient 0, plain and jit",
+        "ok   a track with a stop: gradient as without the stop, plain and jit",
+        "ok   float16 under jit: dtype kept, azimuth and gradient 0",
+        "ok   float32 under jit: dtype kept, azimuth and gradient 0",
+        "ok   20,000 pairs up to 1e-09 degrees apart, jit: gradients finite and not 0",
+        "note latitudes 0.0 and -0.0: 180.0",
+        "note latitudes 0.0 and -0.0: 0.0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    apart = ((lon1 != lon2) | (lat1 != lat2)) & ((east != 0.0) | (north != 0.0))",
+        "replace": "+    apart = (east != 0.0) | (north != 0.0)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  note latitudes 0.0 and -0.0: 0.0\n  note latitudes 0.0 and -5e-324: 0.0\n  note not run: No module named 'array_api_strict'\n  note not run: No module named 'torch'",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    apart = ((lon1 != lon2) | (lat1 != lat2)) & ((east != 0.0) | (north != 0.0))' replaced by '+    apart = (east != 0.0) | (north != 0.0)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 31.6
     }
   ]
 }
