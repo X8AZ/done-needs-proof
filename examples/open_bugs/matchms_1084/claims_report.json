@@ -1,0 +1,89 @@
+{
+  "ran_at": "2026-12-28T06:39:24+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/matchms_1084/claims.json",
+    "sha256": "6b5bec5719a691c96523f65f2e397d43dedfd962f005d9255c536f2053b95f7c"
+  },
+  "tree": "git commit 724a8d1e4d82, plus 4 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "MATCHMS-1084-1",
+      "claim": "At commit 025630587d91 reduce_to_number_of_peaks(n_max=0) removes every peak of a SpectraCollection, while a single Spectrum raises ValueError; with patch.diff applied both raise the same error, and valid values give the same peak counts as before",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'matchms @ git+https://github.com/matchms/matchms@025630587d917434cd641d1fd2cebf4adb36e368' --with numpy==2.4.6 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL {'n_max': 0}: collection [0, 0], single spectrum ValueError: n_max must be an integer >= 1.",
+        "FAIL peaks in the caller's own collection after n_max=0, clone=False: [0, 0]",
+        "FAIL SpectraProcessor.process_collection with n_max=0: [0, 0]",
+        "after the patch: exit 0",
+        "ok   {'n_max': 0}: collection ValueError: n_max must be an integer >= 1., single spectrum ValueError: n_max must be an integer >= 1.",
+        "ok   {'n_required': -1}: collection ValueError: n_required must be an integer >= 0., single spectrum ValueError: n_required must be an integer >= 0.",
+        "ok   {'n_max': 2}: collection [2, 2], single spectrum [2, 2]",
+        "ok   {}: collection [3, 3], single spectrum [3, 3]",
+        "ok   peaks in the caller's own collection after n_max=0, clone=False: [3, 3]",
+        "ok   SpectraProcessor.process_collection with n_max=0: ValueError: n_max must be an integer >= 1."
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    if n_max < 1:",
+        "replace": "+    if n_max < 0:"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   SpectraProcessor.process_collection with n_max=0: ValueError: n_max must be an integer >= 1.\n  note {'n_max': '2'}: collection TypeError: '<' not supported between instances of 'str' and 'int', single spectrum TypeError: '<' not supported between instances of 'str' and 'int'\n  note {'n_max': 0, 'n_required': 9}: collection ValueError: n_max must be an integer >= 1., single spectrum ValueError: n_max must be an integer >= 1.\n  note {'ratio_desired': 0}: collection [0, 0], single spectrum [3, 3]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    if n_max < 1:' replaced by '+    if n_max < 0:' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 36.5
+    },
+    {
+      "id": "MATCHMS-1084-2",
+      "claim": "In the recorded runs of the project's whole test suite (no network) no test id changed outcome or disappeared; the four new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 4069 passed, 5 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "after: 4073 passed, 5 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_n_max_4[collection]\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_n_max_4[collection]\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 4073 passed, 5 failed, 2 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_invalid_parameters[n_max-collection] (passed) tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_invalid_parameters[n_max-spectrum] (passed) tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_invalid_parameters[n_required-collection] (passed) tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_invalid_parameters[n_required-spectrum] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_n_max_4[collection]\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_n_max_4[collection]\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.3
+    }
+  ]
+}
