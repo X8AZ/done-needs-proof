@@ -1,0 +1,90 @@
+{
+  "ran_at": "2026-12-28T17:37:22+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/randomcov_31/claims.json",
+    "sha256": "3aa6f7af9367be793b181c494fc02b341a994d963ba9de9e567641f45f14e4ef"
+  },
+  "tree": "git commit 544ef808d9b0, plus 5 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "RANDOMCOV-31-1",
+      "claim": "At commit e6dafcbf3f9d kernel_corr with the Matern kernel returns 20 NaN for the report's example (length_scale 1e-309); with patch.diff it returns the identity, down to the smallest positive float, and the finite Matern and rbf matrices tried do not change by a bit",
+      "cmd": "uv run --quiet --no-project --python 3.11 --with 'randomcov @ git+https://github.com/microprediction/randomcov@e6dafcbf3f9d208d8af5afa6befe8dceddaa9447' --with numpy==2.4.6 --with scipy==1.17.1 --with scikit-learn==1.9.1 --with statsmodels==0.15.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report, matern, length_scale 1e-309: 20 NaN, not the identity, warnings: invalid value, overflow",
+        "after the patch: exit 0",
+        "ok   report, matern, length_scale 1e-309: 0 NaN, identity, warnings: overflow",
+        "ok   matern, length_scale 5e-324: 0 NaN, identity, warnings: overflow",
+        "ok   matern, length_scale 1e-309, n=200, d=3: 0 NaN, identity, warnings: overflow",
+        "matrices bit for bit the same before and after:",
+        "  matern, drawn length scale",
+        "  matern, length scales 1e-4 to 1e-2",
+        "  matern, length scales 1e-2 to 1e300",
+        "  rbf"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        s = np.minimum(np.sqrt(3) * r, 1000.0)",
+        "replace": "+        s = np.sqrt(3) * r"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  matern, drawn length scale\n  matern, length scales 1e-4 to 1e-2\n  matern, length scales 1e-2 to 1e300\n  rbf",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        s = np.minimum(np.sqrt(3) * r, 1000.0)' replaced by '+        s = np.sqrt(3) * r' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 11.9
+    },
+    {
+      "id": "RANDOMCOV-31-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the two new ids are the two cases of the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 121 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 123 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/test_generators.py::test_kernel_tiny_length_scale_gives_identity[matern] (passed) tests/test_generators.py::test_kernel_tiny_length_scale_gives_identity[rbf] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/corrgens/test_block_equicorr_psd.py::test_defaults_are_psd_and_unchanged_by_the_guard\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/corrgens/test_block_equicorr_psd.py::test_defaults_are_psd_and_unchanged_by_the_guard\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 123 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/test_generators.py::test_kernel_tiny_length_scale_gives_identity[matern] (passed) tests/test_generators.py::test_kernel_tiny_length_scale_gives_identity[rbf] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests/corrgens/test_block_equicorr_psd.py::test_defaults_are_psd_and_unchanged_by_the_guard\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests/corrgens/test_block_equicorr_psd.py::test_defaults_are_psd_and_unchanged_by_the_guard\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
