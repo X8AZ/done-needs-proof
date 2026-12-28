@@ -1,0 +1,35 @@
+diff --git a/qclib/gates/ldmcsu.py b/qclib/gates/ldmcsu.py
+index 927a834..0281628 100644
+--- a/qclib/gates/ldmcsu.py
++++ b/qclib/gates/ldmcsu.py
+@@ -272,7 +272,7 @@ class LdMcSpecialUnitary(Gate):
+ 
+             self._apply_ctrl_state()
+         else:
+-            self.unitary(self.unitary, self.target_qubit)
++            self.definition.unitary(self.unitary, self.target_qubit)
+ 
+     def _apply_abc(self, a_gate: UnitaryGate, b_gate: UnitaryGate, c_gate: UnitaryGate):
+         """
+diff --git a/test/gates/test_ldmcsu.py b/test/gates/test_ldmcsu.py
+index 4eacb5f..853172b 100644
+--- a/test/gates/test_ldmcsu.py
++++ b/test/gates/test_ldmcsu.py
+@@ -92,6 +92,17 @@ class TestLcMcSpecialUnitary(TestCase):
+ 
+         self.assertTrue(np.allclose(ldmcsu_op, qiskit_op))
+ 
++    def test_lcmcsu_op_without_controls(self):
++        """
++        Test LdMcSpecialUnitary with zero controls
++        """
++        su_2 = _generate_su_2()
++
++        ldmcsu_circ = LdMcSpecialUnitary(su_2, 0).definition
++        ldmcsu_op = Operator(ldmcsu_circ).data
++
++        self.assertTrue(np.allclose(ldmcsu_op, su_2))
++
+     def test_lcmcsu_cnot_count(self):
+         """
+         Test LdMcSpecialUnitary cx count

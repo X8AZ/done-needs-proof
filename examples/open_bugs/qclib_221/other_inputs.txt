@@ -1,0 +1,14 @@
+before
+LdMcSpecialUnitary: 0 of 104 right, 104 raised, 0 gave the identity
+LdMcSpecialUnitary, ctrl_state='': 0 of 104 right, 104 raised, 0 gave the identity
+LdMcSpecialUnitary, inverse(): 0 of 104 right, 104 raised, 0 gave the identity
+LdMcSpecialUnitary, control(1): 0 of 104 right, 104 raised, 0 gave the identity
+Mcg: 104 of 104 right, 0 raised, 1 gave the identity
+Ldmcsu: 1 of 104 right, 0 raised, 104 gave the identity
+after
+LdMcSpecialUnitary: 104 of 104 right, 0 raised, 1 gave the identity
+LdMcSpecialUnitary, ctrl_state='': 104 of 104 right, 0 raised, 1 gave the identity
+LdMcSpecialUnitary, inverse(): 104 of 104 right, 0 raised, 1 gave the identity
+LdMcSpecialUnitary, control(1): 104 of 104 right, 0 raised, 1 gave the identity
+Mcg: 104 of 104 right, 0 raised, 1 gave the identity
+Ldmcsu: 1 of 104 right, 0 raised, 104 gave the identity

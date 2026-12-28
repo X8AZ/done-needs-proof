@@ -1,0 +1,103 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-28",
+  "repo": "https://github.com/qclib/qclib",
+  "licence": "Apache-2.0",
+  "commit": "a0969be42048b408bc48c4306c4d72fd971aae6c",
+  "commit_date": "2026-12-01T13:08:25-03:00",
+  "issue": {
+    "id": "qclib/qclib#221",
+    "title": "LdMcSpecialUnitary._define() raises TypeError when num_controls == 0",
+    "opened": "2026-12-08",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened"
+  },
+  "reproduced_first": "yes: the report's snippet, on the commit above, raised TypeError: 'numpy.ndarray' object is not callable at qclib/gates/ldmcsu.py line 275",
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "test/ was moved out of the working copy before any code was read; only file names were listed. Test files were read after the code fix was written, to add the regression test.",
+    "The baseline ran in a separate copy of the same commit. Both graded runs used that copy and the same environment; only patch.diff differs."
+  ],
+  "cause": "With no controls, _define calls self.unitary(...). self.unitary is the gate's matrix, a numpy array; the call was meant for the circuit, self.definition.",
+  "fix": "Call self.definition.unitary(self.unitary, self.target_qubit), as qclib/gates/mcg.py does for zero controls.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "qclib/gates/ldmcsu.py: 1 line changed",
+    "test": "test/gates/test_ldmcsu.py: 11 lines added, one new test"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "uv pip install --only-binary :all: -r requirements.txt 'qiskit<3' scipy keras pytest setuptools; qclib imported from the clone",
+    "packages": [
+      "absl-py==2.5.1",
+      "deprecation==2.1.0",
+      "dill==0.4.1",
+      "graphviz==0.21",
+      "h5py==3.16.0",
+      "imageio==2.39.0",
+      "iniconfig==2.3.1",
+      "keras==3.16.0",
+      "lazy-loader==0.6",
+      "markdown-it-py==4.4.0",
+      "mdurl==0.1.2",
+      "ml-dtypes==0.7.0",
+      "mpmath==1.3.0",
+      "namex==0.1.0",
+      "networkx==3.7",
+      "numpy==2.5.5",
+      "optree==0.20.0",
+      "packaging==26.4",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "psutil==7.2.2",
+      "pygments==2.21.1",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "qiskit==2.6.3",
+      "qiskit-aer==0.18.4",
+      "rich==15.0.0",
+      "rustworkx==0.18.1",
+      "scikit-image==0.26.0",
+      "scipy==1.18.1",
+      "setuptools==84.2.1",
+      "stevedore==5.10.0",
+      "sympy==1.14.0",
+      "tensorly==0.10.0",
+      "tifffile==2026.12.12",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6"
+    ]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -p no:cacheprovider -q -rfEsx --junitxml=FILE test",
+    "scope": "the whole test/ folder, one process. The project's CI runs python -m unittest on Python 3.12; that command was not run.",
+    "baseline": {
+      "passed": 182,
+      "failed": 0,
+      "skipped": 19
+    },
+    "after": {
+      "passed": 183,
+      "failed": 0,
+      "skipped": 19
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "test.gates.test_ldmcsu.TestLcMcSpecialUnitary::test_lcmcsu_op_without_controls (passed)"
+    ],
+    "regressions": 0,
+    "subtests": "pytest also reported 48 subtests passed in both runs; they are not counted by id",
+    "skipped_in_both_runs": "19 tests in test/test_synq.py: SynQ is not installed"
+  },
+  "new_test_without_the_fix": "fails with TypeError: 'numpy.ndarray' object is not callable; the other 9 tests in the file pass",
+  "other_checks": {
+    "other_inputs": "other_inputs.py, output in other_inputs.txt: 104 matrices with no controls, before and after",
+    "qiskit_1_0_2": "check_patch.py with Python 3.12, qiskit 1.0.2 and numpy<2: same result (before exit 1, after exit 0). qclib asks for qiskit>=1.0.0,<3."
+  },
+  "limits": [
+    "Ldmcsu, the other class in the same file, silently gives the identity for zero controls. Not touched.",
+    "The project's tests draw random matrices without a seed, so two runs do not use the same inputs.",
+    "One platform; the full suite ran with one set of versions."
+  ],
+  "review": "none yet: no second agent and no person has checked this"
+}
