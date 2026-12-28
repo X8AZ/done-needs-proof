@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T11:32:11+00:00",
+  "ran_at": "2026-12-28T11:39:03+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/mbi_250/claims.json",
-    "sha256": "fc95b69bb383ea725c4530b465b12713d4308059d3f42116d5b91d5e63cdc23a"
+    "sha256": "b8e90bc1435a0b1e0bacdc3445fbc2d46dade1249d7e162748076629a9b271fd"
   },
-  "tree": "git commit 68e4c6a38017, working files match it",
+  "tree": "git commit 18e5c0803ed1, working files match it",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 3,
   "counts": {
-    "PASS": 2,
-    "FAIL": 1,
+    "PASS": 3,
+    "FAIL": 0,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -61,7 +61,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 129.7
+      "seconds": 126.4
     },
     {
       "id": "MBI-250-2",
@@ -100,9 +100,9 @@
         "  80 cliques, default rounds: spent 2.0688x in 88 noisy queries, last sigma 5.43; finished",
         "  a workload without c and d: spent 1.5625x in 11 noisy queries, last sigma 5.29; finished",
         "after the patch: exit 0",
-        "  10 cliques, 9 rounds, epsilon 0.5: no noisy query; ValueError: Measuring 10 initial cliques",
+        "  10 cliques, 9 rounds, epsilon 0.5: no noisy query; ValueError: Measuring 10 initial cliques with rounds=9 would use the whole privacy budget. Increase rounds or pass fewer initial_cliques.",
         "  11 cliques, 10 rounds: spent 1.0000x in 13 noisy queries, last sigma 42.6; finished",
-        "  80 cliques, default rounds: no noisy query; ValueError: Measuring 80 initial cliques",
+        "  80 cliques, default rounds: no noisy query; ValueError: Measuring 80 initial cliques with rounds=64 would use the whole privacy budget. Increase rounds or pass fewer initial_cliques.",
         "  a workload without c and d: spent 1.0000x in 9 noisy queries, last sigma 9.25; finished",
         "  cliques as a generator: no noisy query; TypeError: object of type 'generator' has no len()",
         "raising rounds instead of the patch: exit 0",
@@ -119,9 +119,14 @@
       "exit": 0,
       "stdout_tail": "  epsilon 10: spent 1.0000x in 9 noisy queries, last sigma 1.21; finished\n  epsilon 0.01: spent 1.0000x in 9 noisy queries, last sigma 632; finished\n  a very small max_model_size: spent 1.0000x in 9 noisy queries, last sigma 9.25; finished\n  delta 0: no noisy query; ZeroDivisionError: float division by zero",
       "stderr_tail": "",
-      "verdict": "FAIL",
-      "detail": "missing evidence line '  10 cliques, 9 rounds, epsilon 0.5: no noisy query; ValueError: Measuring 10 initial cliques' (it appears only inside a longer line; evidence must be a whole line); missing evidence line '  80 cliques, default rounds: no noisy query; ValueError: Measuring 80 initial cliques' (it appears only inside a longer line; evidence must be a whole line)",
-      "seconds": 126.4
+      "control_run": {
+        "broke": "'+        rho_used = len(initial_cliques) * 0.5 / sigma**2' replaced by '+        rho_used = 4 * 0.5 / sigma**2' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 278.3
     }
   ]
 }
