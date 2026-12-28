@@ -1,0 +1,89 @@
+{
+  "ran_at": "2026-12-28T07:14:50+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/harpy_302/claims.json",
+    "sha256": "10693fe1b6a2dd426354be36eeb7966225ffd04cc0151021d72d31770ca8415c"
+  },
+  "tree": "git commit d8df2df04b20, plus 2 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "HARPY-302-1",
+      "claim": "At commit 5759046d8ede, bin_counts raises TypeError for 8-bit labels, the issue's example included; with patch.diff applied it makes the table, and wider labels give the same ids and types as before",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'harpy-analysis @ git+https://github.com/saeyslab/harpy@5759046d8edecf1813c06a9512380940ca1f8e02' --with numpy==2.5.5 --with anndata==0.13.5 --with spatialdata==0.9.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the issue's example, 6 squares, uint8 labels: TypeError: ... Dtype found to be uint8",
+        "FAIL int8 labels: TypeError: ... Dtype found to be int8",
+        "4 of 13 cases fail",
+        "after the patch: exit 0",
+        "ok   the issue's example, 6 squares, uint8 labels: ids [1, 2] as uint16",
+        "ok   int8 labels: ids [1, 2] as int16",
+        "ok   uint64 labels, then uint8 appended: ids [1, 2, 1, 2] as uint64",
+        "ok   int64 labels, then uint8 appended: ids [1, 2, 1, 2] as int64",
+        "0 of 13 cases fail"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "astype(np.uint16 if",
+        "replace": "astype(np.uint8 if"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   int64 labels, then uint8 appended: ids [1, 2, 1, 2] as int64\n  ok   int64 labels, then int8 appended: ids [1, 2, 1, 2] as int64\n  ok   uint8 labels, then uint64 appended: ids [1, 2, 1, 2] as uint64\n  0 of 13 cases fail",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'astype(np.uint16 if' replaced by 'astype(np.uint8 if' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 100.3
+    },
+    {
+      "id": "HARPY-302-2",
+      "claim": "In the recorded runs of nine test files no test id changed outcome or disappeared; the two new ids are the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 229 passed, 0 failed, 31 error, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 231 passed, 0 failed, 31 error, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 2 src.harpy._tests.test_table.test_allocation::test_bin_counts_accepts_8_bit_labels[int8-int64] (passed) src.harpy._tests.test_table.test_allocation::test_bin_counts_accepts_8_bit_labels[uint8-uint64] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"src.harpy._tests.test_table.test_allocation::test_bin_counts_assigns_points_to_the_pixel_that_contains_them\": [\"passed\", \"passed\"]",
+        "replace": "\"src.harpy._tests.test_table.test_allocation::test_bin_counts_assigns_points_to_the_pixel_that_contains_them\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 231 passed, 0 failed, 31 error, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: 2 src.harpy._tests.test_table.test_allocation::test_bin_counts_accepts_8_bit_labels[int8-int64] (passed) src.harpy._tests.test_table.test_allocation::test_bin_counts_accepts_8_bit_labels[uint8-uint64] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"src.harpy._tests.test_table.test_allocation::test_bin_counts_assigns_points_to_the_pixel_that_contains_them\": [\"passed\", \"passed\"]' replaced by '\"src.harpy._tests.test_table.test_allocation::test_bin_counts_assigns_points_to_the_pixel_that_contains_them\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
