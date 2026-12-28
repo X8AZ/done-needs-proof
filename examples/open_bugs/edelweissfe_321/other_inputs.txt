@@ -1,0 +1,24 @@
+before the patch: exit 0
+  MPa, perfect plasticity: 600 increments (232 plastic): 273 wrong stress or kappa, 235 wrong tangent, 0 cutback requests
+  MPa, linear hardening: 600 increments (232 plastic): 256 wrong stress or kappa, 220 wrong tangent, 17 cutback requests
+  MPa, nonlinear hardening: 600 increments (219 plastic): 243 wrong stress or kappa, 212 wrong tangent, 9 cutback requests
+  MPa, large steps: 600 increments (583 plastic): 6 wrong stress or kappa, 5 wrong tangent, 591 cutback requests
+  MPa, small elastic steps: 600 increments (0 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests
+  MPa, elastic steps up to 1e-05: 2000 increments: 0 cutback requests
+  MPa, elastic steps up to 0.0001: 2000 increments: 0 cutback requests
+  kPa, elastic steps up to 1e-05: 2000 increments: 0 cutback requests
+  kPa, elastic steps up to 0.0001: 2000 increments: 0 cutback requests
+  Pa, elastic steps up to 1e-05: 2000 increments: 0 cutback requests
+  Pa, elastic steps up to 0.0001: 2000 increments: 0 cutback requests
+after the patch: exit 0
+  MPa, perfect plasticity: 600 increments (232 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests
+  MPa, linear hardening: 600 increments (232 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests
+  MPa, nonlinear hardening: 600 increments (219 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests
+  MPa, large steps: 600 increments (583 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests
+  MPa, small elastic steps: 600 increments (0 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests
+  MPa, elastic steps up to 1e-05: 2000 increments: 0 cutback requests
+  MPa, elastic steps up to 0.0001: 2000 increments: 0 cutback requests
+  kPa, elastic steps up to 1e-05: 2000 increments: 0 cutback requests
+  kPa, elastic steps up to 0.0001: 2000 increments: 0 cutback requests
+  Pa, elastic steps up to 1e-05: 2000 increments: 0 cutback requests
+  Pa, elastic steps up to 0.0001: 2000 increments: 0 cutback requests

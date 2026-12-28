@@ -1,0 +1,112 @@
+diff --git a/edelweissfe/materials/base/basehypoelasticmaterial.py b/edelweissfe/materials/base/basehypoelasticmaterial.py
+index d342eee..20110a4 100644
+--- a/edelweissfe/materials/base/basehypoelasticmaterial.py
++++ b/edelweissfe/materials/base/basehypoelasticmaterial.py
+@@ -68,11 +68,16 @@ class BaseHypoElasticMaterial(ABC):
+     def assignCurrentStateVars(self, currentStateVars: np.ndarray):
+         """Assign new current state vars.
+ 
++        A material with state vars has to call this method of the base class, since :meth:`computePlaneStress` resets
++        them in every iteration.
++
+         Parameters
+         ----------
+         currentStateVars
+             Array containing the material state vars."""
+ 
++        self._currentStateVars = currentStateVars
++
+     def computePlaneStress(
+         self,
+         stress: np.ndarray,
+@@ -97,10 +102,14 @@ class BaseHypoElasticMaterial(ABC):
+             Current time step size."""
+ 
+         dStress_dStrain3D = np.zeros([6, 6])
++        stateVars = self._currentStateVars if self.getNumberOfRequiredStateVars() > 0 else np.zeros(0)
++        stateVarsOld = stateVars.copy()
+         dStrain[2] = -dStrain[0] - dStrain[1]
+         counter = 1
+         while True:
+-            stress3D = np.zeros([6])
++            # every iteration starts from the state at time step t
++            stress3D = stress.copy()
++            stateVars[:] = stateVarsOld
+             self.computeStress(stress3D, dStress_dStrain3D, dStrain, time, dTime)
+             residual = abs(stress3D[2])  # make S33 the residual
+             if residual < 1e-11 or (counter > 7 and residual < 1e-8):
+@@ -112,7 +121,7 @@ class BaseHypoElasticMaterial(ABC):
+             counter += 1
+             if counter > 13:
+                 raise CutbackRequest("Plane Stress Newton failed.", 0.5)
+-        stress[:] += stress3D
++        stress[:] = stress3D
+         C = dStress_dStrain3D
+         dStress_dStrain[:] = np.array(
+             [
+diff --git a/edelweissfe/materials/vonmises/vonmises.py b/edelweissfe/materials/vonmises/vonmises.py
+index 94208d0..c5652fd 100644
+--- a/edelweissfe/materials/vonmises/vonmises.py
++++ b/edelweissfe/materials/vonmises/vonmises.py
+@@ -167,6 +167,7 @@ class VonMisesMaterial(BaseHypoElasticMaterial):
+         currentStateVars
+             Array containing the material state vars."""
+ 
++        super().assignCurrentStateVars(currentStateVars)
+         self.kappaOld = currentStateVars
+ 
+     def computeStress(
+diff --git a/testfiles/edelweiss-only/VonMisesPlaneStress/U.ref b/testfiles/edelweiss-only/VonMisesPlaneStress/U.ref
+new file mode 100644
+index 0000000..10c0b9f
+--- /dev/null
++++ b/testfiles/edelweiss-only/VonMisesPlaneStress/U.ref
+@@ -0,0 +1,18 @@
++0.000000000000000000e+00
++0.000000000000000000e+00
++0.000000000000000000e+00
++-2.234597156398082998e-02
++0.000000000000000000e+00
++-4.469194312796167384e-02
++4.999999999999997502e-02
++1.246724573783503742e-17
++4.999999999999996114e-02
++-2.234597156398084039e-02
++5.000000000000000971e-02
++-4.469194312796170160e-02
++9.999999999999997780e-02
++2.713303180790618365e-17
++9.999999999999997780e-02
++-2.234597156398085427e-02
++9.999999999999997780e-02
++-4.469194312796172935e-02
+diff --git a/testfiles/edelweiss-only/VonMisesPlaneStress/test.inp b/testfiles/edelweiss-only/VonMisesPlaneStress/test.inp
+new file mode 100644
+index 0000000..a3235d1
+--- /dev/null
++++ b/testfiles/edelweiss-only/VonMisesPlaneStress/test.inp
+@@ -0,0 +1,24 @@
++** uniaxial tension in plane stress, elastic in the first two increments: beyond them, the lateral contraction is
++** -0.3 * stress / 210000 - 0.5 * kappa, with stress = 550 + 1000 * kappa
++*material, name=VonMises, id=myMaterial, provider=edelweiss
++210000, 0.3, 550, 1000, 0, 0
++
++*section, name=section1, material=myMaterial, type=plane, thickness=1
++all
++
++*job, name=cps4job, domain=2d
++*solver, solver=NIST, name=theSolver
++
++*modelGenerator, generator=planeRectQuad, name=gen
++l=10
++h=10
++nX=2
++nY=2
++elType=CPS4
++elProvider=edelweiss
++
++*step, solver=theSolver
++maxInc=1e-1, minInc=1e-8, maxNumInc=100, maxIter=25, stepLength=1
++>>dirichlet, name=left, nSet=gen_left, field=displacement, 1=0
++>>dirichlet, name=bottom, nSet=gen_leftBottom, field=displacement, 2=0
++>>dirichlet, name=right, nSet=gen_right, field=displacement, 1=0.1
