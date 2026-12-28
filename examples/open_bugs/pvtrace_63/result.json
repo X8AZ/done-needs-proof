@@ -1,0 +1,166 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/danieljfarrell/pvtrace",
+  "licence": "BSD-3-Clause",
+  "commit": "788d5fffb13ec479a533e29fa4f0e04b7f293f77",
+  "commit_date": "2026-07-07T22:15:55+02:00",
+  "issue": {
+    "id": "danieljfarrell/pvtrace#63",
+    "title": "Distribution: CDF ignores the x spacing, so sampling is wrong on non-uniform grids",
+    "opened": "2026-10-30",
+    "source_read": "only the row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue body suggests a fix; that part was not in the row and was not looked up."
+  },
+  "is_it_intended": "No. The docstring says y holds 'vertex values at the bin edges', and calling the object interpolates y in straight lines between the points, so the probability of an interval is its area. The code added the mean heights without the widths.",
+  "contamination_controls": [
+    "No pull request, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read and put back after the source fix was written; the regression test was written then. The source fix was not changed afterwards.",
+    "The baseline ran in a separate, unpatched copy in the same environment. The commands that ran the baseline did print test names and skip reasons before the fix was written."
+  ],
+  "cause": "With hist=False, Distribution.__init__ built the cumulative sum from (y[i] + y[i+1]) / 2 without multiplying by x[i+1] - x[i]. Equal widths cancel when the sum is divided by its last value, so evenly spaced data was right.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "pvtrace/material/distribution.py: 1 line changed",
+    "test": "tests/test_distibution.py: 8 lines added, 1 test id"
+  },
+  "environment": {
+    "python": "3.12.3, Linux x86_64",
+    "install": "the project's requirements plus its 'studio' and 'engine' extras, wheels only; pvtrace run from the source tree",
+    "packages": [
+      "annotated-doc==0.0.7",
+      "annotated-types==0.9.0",
+      "anyio==4.16.0",
+      "anytree==2.13.0",
+      "asttokens==3.0.2",
+      "attrs==26.1.0",
+      "certifi==2026.11.20",
+      "charset-normalizer==3.5.3",
+      "click==8.5.1",
+      "colorlog==6.12.0",
+      "cython==3.3.2",
+      "embreex==4.4.0.post1",
+      "executing==2.3.0",
+      "fastapi==0.169.1",
+      "h11==0.16.0",
+      "httpcore==1.0.9",
+      "httpx==0.29.0",
+      "idna==3.22",
+      "iniconfig==2.3.1",
+      "ipython==9.19.1",
+      "ipython-pygments-lexers==1.2.0",
+      "jedi==0.20.2",
+      "jsonschema==4.26.0",
+      "jsonschema-specifications==2025.9.1",
+      "lxml==6.2.1",
+      "manifold3d==4.0.0",
+      "mapbox-earcut==2.1.0",
+      "markdown-it-py==4.4.0",
+      "matplotlib-inline==0.2.2",
+      "mdurl==0.1.2",
+      "meshcat==0.3.2",
+      "networkx==3.7",
+      "numpy==2.5.5",
+      "opentelemetry-api==1.46.2",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "parso==0.8.8",
+      "pexpect==4.9.0",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "prompt-toolkit==3.0.53",
+      "psutil==7.2.2",
+      "ptyprocess==0.7.0",
+      "pure-eval==0.2.4",
+      "pycollada==0.9.3",
+      "pydantic==2.14.4",
+      "pydantic-core==2.50.5",
+      "pygments==2.21.1",
+      "pyngrok==9.1.5",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "pyyaml==6.0.5",
+      "pyzmq==27.3.0",
+      "referencing==0.37.0",
+      "rich==15.0.0",
+      "rpds-py==2026.12.2",
+      "rtree==1.4.1",
+      "ruamel-yaml==0.19.1",
+      "scipy==1.18.1",
+      "setuptools==84.2.1",
+      "shapely==2.2.0",
+      "shellingham==1.5.4",
+      "stack-data==0.6.3",
+      "starlette==1.11.2",
+      "svg-path==7.1",
+      "termplotlib==0.3.9",
+      "tornado==6.6.2",
+      "traitlets==5.16.1",
+      "trimesh==5.2.6",
+      "typer==0.30.1",
+      "typing-extensions==4.16.0",
+      "typing-inspection==0.4.5",
+      "tzdata==2026.6",
+      "u-msgpack-python==2.9.0",
+      "uvicorn==0.58.0",
+      "vhacdx==0.1.1",
+      "wcwidth==0.9.6",
+      "websockets==17.4",
+      "xxhash==4.1.0"
+    ]
+  },
+  "suite": {
+    "command": "MPLBACKEND=Agg python -m pytest tests -p no:cacheprovider -q -rs (one process)",
+    "scope": "the whole tests/ folder, once before and once after in each of two set-ups",
+    "without_engine": {
+      "what": "as the project's CI runs it: 11 engine tests skip",
+      "baseline": {
+        "passed": 102,
+        "failed": 0,
+        "skipped": 15
+      },
+      "after": {
+        "passed": 103,
+        "failed": 0,
+        "skipped": 15
+      }
+    },
+    "with_engine": {
+      "what": "after python -m pvtrace.engine.build; one build, the same binary in both trees (the patch does not touch the kernel source)",
+      "baseline": {
+        "passed": 113,
+        "failed": 0,
+        "skipped": 4
+      },
+      "after": {
+        "passed": 114,
+        "failed": 0,
+        "skipped": 4
+      }
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/test_distibution.py::TestDistribution::test_non_uniform_grid"
+    ],
+    "regressions": 0,
+    "skipped": "With the engine built, 4 skip: three in test_3D_flux_comparison.py and one in test_cli.py, by the project's own skip marks. A skipped test is not a pass."
+  },
+  "new_test_without_the_fix": "test_non_uniform_grid fails on the unpatched tree; the 2 other tests in the file pass.",
+  "other_inputs": "other_inputs.py (claim PVTRACE-63-2), run by check_patch.py",
+  "whole_simulation": {
+    "script": "both_engines.py",
+    "output": "both_engines.txt",
+    "note": "Needs the compiled engine, so it is not in claims.json. The engine takes its emission table from Distribution._cdf (pvtrace/engine/compiler.py) and is fixed by the same line."
+  },
+  "behaviour_changes": [
+    "Simulations with an uneven emission spectrum, or an uneven spectrum on a light source, will give different results. Evenly spaced spectra agree with the exact answer to about 1e-15 before and after, though the last digit of a seeded draw may differ."
+  ],
+  "limits": [
+    "One platform, one Python version.",
+    "Inside one interval values are still drawn evenly, not along the straight line between its two heights, as before. This matters only where the spectrum changes a lot within one step.",
+    "hist=True is unchanged: it takes y as the weight of each point, whatever the spacing.",
+    "No person has reviewed it."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed"
+}

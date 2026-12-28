@@ -1,0 +1,6 @@
+before the patch
+Python tracer: 3000 rays left, mean 542.3 nm (expected 600), 68.4% below 520 nm (expected 10%)
+compiled engine: 3000 rays left, mean 544.8 nm (expected 600), 66.0% below 520 nm (expected 10%)
+after the patch
+Python tracer: 3000 rays left, mean 598.0 nm (expected 600), 10.0% below 520 nm (expected 10%)
+compiled engine: 3000 rays left, mean 599.8 nm (expected 600), 10.0% below 520 nm (expected 10%)

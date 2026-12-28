@@ -1,0 +1,32 @@
+diff --git a/pvtrace/material/distribution.py b/pvtrace/material/distribution.py
+index 235ef22..ef128b6 100644
+--- a/pvtrace/material/distribution.py
++++ b/pvtrace/material/distribution.py
+@@ -51,7 +51,7 @@ class Distribution(object):
+                 self._cdf = cdf
+                 self._edges = np.insert(x, x.size, 2 * x[-1] - x[-2])
+             else:
+-                cdf = np.cumsum((y[:-1] + y[1:]) * 0.5)
++                cdf = np.cumsum((y[:-1] + y[1:]) * 0.5 * np.diff(x))
+                 cdf = cdf / np.max(cdf)
+                 cdf = np.hstack([0.0, cdf])
+                 self._cdf = cdf
+diff --git a/tests/test_distibution.py b/tests/test_distibution.py
+index 1f2591d..38e3b0c 100644
+--- a/tests/test_distibution.py
++++ b/tests/test_distibution.py
+@@ -20,6 +20,14 @@ class TestDistribution:
+         y_at_xmax = dist.lookup(xmax)
+         assert np.isclose(y_at_xmin, 0.0)
+ 
++    def test_non_uniform_grid(self):
++        """ A flat distribution on an uneven grid should be sampled evenly.
++        """
++        x = np.array([0.0, 1.0, 5.0])
++        dist = Distribution(x, np.ones(3))
++        assert np.isclose(dist.lookup(1.0), 0.2)
++        assert np.isclose(dist.sample(0.6), 3.0)
++
+     def test_step_sample(self):
+         """ Sampling a step function should only return two value.
+         """
