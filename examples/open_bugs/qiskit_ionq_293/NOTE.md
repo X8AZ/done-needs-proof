@@ -34,11 +34,24 @@ gates and their angles stay the same.
 
 - **`CX` has the same fault, and this patch does not fix it.** `CX` to native is off by π/4 before and after. The
   registered rule through `MS` is off by +π/4 and the one through `ZZ` by -π/4. So circuits with two-qubit gates can
-  still come out with a wrong global phase: `CZ` is off by π/4 and `RZZ(0.3)` by π/2 with the patch. The issue is about
-  `U`, so the patch stops there. The same one-argument change should work for both rules; we have not tried it.
+  still come out with a wrong global phase: `CZ` is off by π/4 and `RZZ(0.3)` by π/2 with the patch. `CH`, `CU`, `CP`
+  and `SWAP` also stay off. The issue is about `U`, so the patch stops there, but it also asks to check controlled
+  decompositions, and those go through `CX`. The reviewer tried the same one-argument change in a scratch copy, with
+  `global_phase=-np.pi / 4` for the `MS` rule and `+np.pi / 4` for the `ZZ` rule: every gate listed here came out right
+  and the 523 tests passed. It is not in `patch.diff`. **We suggest asking the maintainers whether they want it in the
+  same pull request.**
   `python other_inputs.py` prints these numbers, and `other_inputs.txt` has them for both versions.
 - **Job metadata changes.** The `global_phase` value in the `qiskit_header` of a submitted job is now the real one, so
-  it is often not 0 for native circuits.
+  it is often not 0 for native circuits. The gates sent are the same, and the OpenQASM 3 text used for mid-circuit
+  measurement has no `gphase` line before or after.
+
+## Second check
+
+A second agent repeated both runs above in a fresh clone and environment and got the same outcome for every test id.
+It tried 12 more kinds of input (`review_inputs.py`, output in `review_inputs.txt`): other named gates, chains of `U`,
+three-qubit circuits, shared parameters, large angles, the round trip back to standard gates, a compiled block under a
+control, IonQ's own optimizer at levels 1 to 3, and submitted jobs. All one-qubit cases are wrong before and right
+after. The `CX`-based ones stay wrong, as said above.
 
 ## What this does not show
 
@@ -49,7 +62,7 @@ gates and their angles stay the same.
 - One Python version, one qiskit version, one platform.
 - The issue was read through a summary by a page-reading model, not word for word. On 28 December 2026 that summary
   showed no comments and no linked pull request. **Check again before sending.**
-- No second agent and no person has reviewed this.
+- The reviewer was another agent of the same model. No person has reviewed this.
 
 ## Who wrote it, and the project's rules
 

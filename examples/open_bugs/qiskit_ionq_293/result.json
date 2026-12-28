@@ -109,5 +109,43 @@
     "Nothing was run on IonQ's service."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed by a second agent"
+  "status": "fixed, reviewed by a second agent, not by a person",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "corrected": [
+      "NOTE.md: the CX change has now been tried, more CX-based gates that stay wrong, what a submitted job contains, the second check.",
+      "review_inputs.py, review_inputs.txt and claim QISKIT-IONQ-293-3 added.",
+      "patch.diff, reproduce.py, other_inputs.py and outcomes.json are unchanged."
+    ],
+    "already_fixed_upstream": "No. Read through a page-reading model: issue open, no comments, no linked pull request or branch; none of the 6 open pull requests, the 25 newest or the 7 found by a search for 'phase' is about this, by title. The recorded commit was still the head of the default branch.",
+    "re_run": {
+      "where": "fresh clone at the recorded commit, fresh Python 3.13 environment, one test process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 519,
+        "failed": 0,
+        "skipped": 0
+      },
+      "tests_after": {
+        "passed": 523,
+        "failed": 0,
+        "skipped": 0
+      },
+      "against_record": "same test ids and outcomes as outcomes.json in both runs",
+      "new_test_without_the_fix": "4 failed, 47 other tests in that folder passed",
+      "other_inputs.py": "same numbers as other_inputs.txt, before and after"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "output": "review_inputs.txt",
+      "tried": 12,
+      "note": "kinds of input; 1 to 9 wrong before and right after, 10 and 11 describe the submitted job, 12 (ch, cu, cp, swap) stays wrong"
+    },
+    "cx_change_tried": "Scratch copy, not kept: global_phase=-pi/4 on the MS rule and +pi/4 on the ZZ rule. All of other_inputs.py and case 12 came out with phase error 0; 523 tests passed.",
+    "other_callers": "The rule is used by the transpiler and by the BasisTranslator pass in ionq_primitives.py. circuit.global_phase is read in two places in helpers.py, both for the qiskit_header metadata. Nothing found relies on it being 0 for native circuits. The optimizer passes in rewrite_rules.py do not read it.",
+    "right_place": "Yes. The registered rule was wrong as a matrix equality and is corrected where it is registered. It is the narrow half of the problem: the CX rules need the same change.",
+    "open_for_the_coordinator": "../policies.jsonl still lists this project as 'silent'; its CONTRIBUTING.md defers to Qiskit's guidelines, which have an AI policy. Outside this folder, so not changed here."
+  }
 }

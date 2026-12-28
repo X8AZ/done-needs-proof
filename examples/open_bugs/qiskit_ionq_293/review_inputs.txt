@@ -1,0 +1,36 @@
+before the patch: exit 1
+  1 sx sxdg t tdg sdg y z id, levels 0 to 3: largest phase error 0.7500
+  2 50 chains of 2 to 6 U gates, levels 0 to 3: largest phase error 0.9812
+  3 20 random 3-qubit circuits of one-qubit gates: largest phase error 0.9575
+  4 U(2a, a-1, -a/3), bound after transpiling: largest phase error 0.9775
+  5 a circuit that already has a global phase: largest phase error 0.5588
+  6 U(1e4, -2e4, 3e4): largest phase error 0.9506
+  7 native and back to rz, sx, x: largest phase error 0.1680
+  8 compiled block under a control equals the controlled original: False
+  9 30 pairs of U, compiled, then TrappedIonOptimizerPlugin level 1: largest phase error 0.9741
+  9 30 pairs of U, compiled, then TrappedIonOptimizerPlugin level 2: largest phase error 0.9317
+  9 30 pairs of U, compiled, then TrappedIonOptimizerPlugin level 3: largest phase error 0.9832
+  10 submitted job: gates {'gateset': 'native', 'qubits': 1, 'circuit': [{'gate': 'gpi2', 'target': 0, 'phase': 0.3806337926810785}, {'gate': 'gpi', 'target': 0, 'phase': 0.0}, {'gate': 'gpi2', 'target': 0, 'phase': 0.5795774715459476}]}, header global_phase 0.0000
+  11 mid-circuit measurement, sent as OpenQASM 3: circuit global_phase 0.0000, gphase in the text: False
+  12 ch(): largest phase error 0.2500
+  12 cu(0.3, 0.4, 0.5, 0.6): largest phase error 0.8329
+  12 cp(0.4,): largest phase error 0.0318
+  12 swap(): largest phase error 0.7500
+after the patch: exit 0
+  1 sx sxdg t tdg sdg y z id, levels 0 to 3: largest phase error 0.0000
+  2 50 chains of 2 to 6 U gates, levels 0 to 3: largest phase error 0.0000
+  3 20 random 3-qubit circuits of one-qubit gates: largest phase error 0.0000
+  4 U(2a, a-1, -a/3), bound after transpiling: largest phase error 0.0000
+  5 a circuit that already has a global phase: largest phase error 0.0000
+  6 U(1e4, -2e4, 3e4): largest phase error 0.0000
+  7 native and back to rz, sx, x: largest phase error 0.0000
+  8 compiled block under a control equals the controlled original: True
+  9 30 pairs of U, compiled, then TrappedIonOptimizerPlugin level 1: largest phase error 0.0000
+  9 30 pairs of U, compiled, then TrappedIonOptimizerPlugin level 2: largest phase error 0.0000
+  9 30 pairs of U, compiled, then TrappedIonOptimizerPlugin level 3: largest phase error 0.0000
+  10 submitted job: gates {'gateset': 'native', 'qubits': 1, 'circuit': [{'gate': 'gpi2', 'target': 0, 'phase': 0.3806337926810785}, {'gate': 'gpi', 'target': 0, 'phase': 0.0}, {'gate': 'gpi2', 'target': 0, 'phase': 0.5795774715459476}]}, header global_phase 5.3374
+  11 mid-circuit measurement, sent as OpenQASM 3: circuit global_phase 4.3916, gphase in the text: False
+  12 ch(): largest phase error 0.2500
+  12 cu(0.3, 0.4, 0.5, 0.6): largest phase error 0.5000
+  12 cp(0.4,): largest phase error 0.5000
+  12 swap(): largest phase error 0.7500

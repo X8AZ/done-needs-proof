@@ -38,6 +38,26 @@
         "replace": "test_u_gate_transpilation_keeps_global_phase[angles0]\": [\nnull,\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "QISKIT-IONQ-293-3",
+      "claim": "The reviewer's one-qubit inputs (cases 1 to 9) have a wrong phase before the patch and the right one after; the OpenQASM 3 text of a job has no gphase line either way; gates that go through CX stay wrong",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with \"qiskit==2.6.3\" --with \"qiskit-ionq @ git+https://github.com/qiskit-community/qiskit-ionq@03572a838de8eb2fbd21fb979d427b6ee7699aff\" python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "after the patch: exit 0",
+        "8 compiled block under a control equals the controlled original: True",
+        "TrappedIonOptimizerPlugin level 3: largest phase error 0.0000",
+        "gphase in the text: False",
+        "12 ch(): largest phase error 0.2500"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "global_phase=(phi + lam - np.pi) / 2",
+        "replace": "global_phase=(phi + lam + np.pi) / 2"
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
     }
   ]
 }
