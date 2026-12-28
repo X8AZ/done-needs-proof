@@ -1,0 +1,56 @@
+diff --git a/newsfragments/856.bugfix.md b/newsfragments/856.bugfix.md
+new file mode 100644
+index 0000000..afb4c5b
+--- /dev/null
++++ b/newsfragments/856.bugfix.md
+@@ -0,0 +1 @@
++Accept repeated registration of a coordinate whose missing values are unchanged.
+diff --git a/openghg_inversions/models/coords.py b/openghg_inversions/models/coords.py
+index eb2c799..9af8aad 100644
+--- a/openghg_inversions/models/coords.py
++++ b/openghg_inversions/models/coords.py
+@@ -155,7 +155,7 @@ def _coord_length(coord: Any) -> int:
+ 
+ 
+ def _coords_equal(left: Any, right: Any) -> bool:
+-    """Compare coordinate values while tolerating pandas and NumPy types."""
++    """Compare coordinate values, treating missing values at the same positions as equal."""
+     if isinstance(left, pd.Index) or isinstance(right, pd.Index):
+         try:
+             return pd.Index(left).equals(pd.Index(right))
+@@ -163,7 +163,11 @@ def _coords_equal(left: Any, right: Any) -> bool:
+             return False
+ 
+     try:
+-        return np.array_equal(np.asarray(left), np.asarray(right))
++        left, right = np.asarray(left), np.asarray(right)
++        if left.shape != right.shape:
++            return False
++        present = ~np.asarray(pd.isnull(left) & pd.isnull(right))
++        return np.array_equal(left[present], right[present])
+     except Exception:
+         return False
+ 
+diff --git a/tests/models/test_coords.py b/tests/models/test_coords.py
+index b059767..6e63395 100644
+--- a/tests/models/test_coords.py
++++ b/tests/models/test_coords.py
+@@ -103,6 +103,18 @@ def test_coord_registry_repeated_registration_and_conflict() -> None:
+         registry.add({"nx": np.array([0, 2, 3])})
+ 
+ 
++def test_coord_registry_accepts_unchanged_missing_values() -> None:
++    """Missing auxiliary values agree only when they occupy the same positions."""
++    coords = xr.Coordinates({"state": ["west", "east"], "quality_score": ("state", [0.9, np.nan])})
++    registry = CoordRegistry()
++    registry.add(coords, model_dims=("state",))
++    registry.add(coords, model_dims=("state",))
++
++    moved = coords.assign({"quality_score": ("state", [np.nan, 0.9])})
++    with pytest.raises(ValueError, match="values differ"):
++        registry.add(moved, model_dims=("state",))
++
++
+ def test_add_coords_requires_registered_model() -> None:
+     """Coordinate registration is an enforced model invariant."""
+     coords = {"nmeasure": xr.DataArray([1, 2], dims=("nmeasure",))}
