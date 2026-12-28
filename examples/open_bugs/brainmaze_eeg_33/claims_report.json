@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T16:47:33+00:00",
+  "ran_at": "2026-12-28T16:55:33+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/brainmaze_eeg_33/claims.json",
-    "sha256": "81596970a909d06f026be33fd47a888e664af0c8f88d81d3cc84b0f7bd6b992e"
+    "sha256": "b4427653baa897cf87889ef43d6af6c3b3a361b330399b28949c1b369410534f"
   },
   "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -55,7 +55,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 7.9
+      "seconds": 5.1
     },
     {
       "id": "BRAINMAZE-33-2",
@@ -88,7 +88,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 11.4
+      "seconds": 5.4
     },
     {
       "id": "BRAINMAZE-33-3",
@@ -117,7 +117,41 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.2
+      "seconds": 0.1
+    },
+    {
+      "id": "BRAINMAZE-33-4",
+      "claim": "The reviewing agent's inputs (1D, read-only, float32, views, empty arrays, recording lengths, 2000 random arrays against exact fractions) are all right with patch.diff applied and not without it; the line proposed in the issue would still drop a channel with 1 of 10 samples valid at the default threshold 0.1",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'brainmaze-eeg @ git+https://github.com/bnelair/brainmaze-eeg@abe58a9a875c182730b8e217117f26277a0bfd55' --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3.1.2 --with scikit-learn==1.10.0 --with brainmaze-utils==3.0.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "after the patch: exit 0",
+        "FAIL recording lengths, 1 to 99 percent, at/below/above: wrong of 396: 316, expected 0",
+        "ok   recording lengths, 1 to 99 percent, at/below/above: wrong of 396: 0, expected 0",
+        "ok   random arrays against exact fractions, result and input: wrong of 2000: 0, expected 0",
+        "ok   view of every second sample: NaNs in (view, recording) afterwards: (9, 18), expected (9, 18)",
+        "ok   read-only input, below: dropped: True, expected True",
+        "note the line proposed in the issue, (1 - NaN fraction) < threshold, drops 1 of 10 valid at 0.1: True",
+        "note the same line, recording lengths, channels exactly at the threshold it drops: 80 of 396"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    data_rate = (~np.isnan(x)).sum(axis=1) / x.shape[1]",
+        "replace": "+    data_rate = 1 - np.isnan(x).sum(axis=1) / x.shape[1]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  note the same line, recording lengths, channels exactly at the threshold it drops: 80 of 396\n  note whole-number (int) array, nothing to drop: ValueError\n  note threshold np.float32(0.8), 8 of 10 valid: dropped: True\n  note threshold 0.1 + 0.2, 3 of 10 valid: dropped: True",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    data_rate = (~np.isnan(x)).sum(axis=1) / x.shape[1]' replaced by '+    data_rate = 1 - np.isnan(x).sum(axis=1) / x.shape[1]' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 8.0
     }
   ]
 }
