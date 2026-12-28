@@ -113,5 +113,81 @@
   "pyarrow": "27.0.0",
   "pytest": "9.2.0"
  },
- "sent_upstream": false
+ "sent_upstream": false,
+ "review": {
+  "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+  "ran_at": "2026-12-28 UTC",
+  "verdict": "corrected",
+  "corrected": [
+   "patch.diff, reproduce.py and claims.json: unchanged.",
+   "NOTE.md gave [40, 40] as an empty step that passes validation. With whole-number step sizes a 40-entry file only gets it at step size 3, together with [44, 40] and [48, 40], and that list is rejected. Replaced by a real case: 9 entries at step size 2, [9, 9].",
+   "NOTE.md said ruff was run in its newest version. Run again at the pinned 0.17.6: both changed files pass; sentence updated.",
+   "NOTE.md did not say that the claims fail under done_check --committed, because of the editable install. Added.",
+   "NOTE.md now says that the patched steps match FileMeta.chunks."
+  ],
+  "setup": "fresh clone at the recorded commit, fresh Python 3.12 environment; the package versions checked match those recorded",
+  "reproduce": {
+   "without_patch": "exit 1, 6 WRONG lines of 6",
+   "with_patch": "exit 0, 6 ok lines of 6"
+  },
+  "regression_test": {
+   "without_source_change": "2 failed",
+   "with_patch": "2 passed"
+  },
+  "suites": {
+   "record": "review_outcomes.json",
+   "commands": "as in suites above",
+   "near": {
+    "before": {
+     "passed": 231,
+     "other": 0
+    },
+    "after": {
+     "passed": 233,
+     "other": 0
+    }
+   },
+   "client": {
+    "before": {
+     "passed": 43,
+     "other": 0
+    },
+    "after": {
+     "passed": 43,
+     "other": 0
+    }
+   },
+   "callers": {
+    "before": {
+     "passed": 27,
+     "other": 0
+    },
+    "after": {
+     "passed": 27,
+     "other": 0
+    }
+   },
+   "ids_whose_outcome_changed": [],
+   "ids_new": [
+    "tests/test_dataset_tools_parquet.py::test_steps_stop_at_num_entries[get_steps-tests/samples/nano_dy.root-Events]",
+    "tests/test_dataset_tools_parquet.py::test_steps_stop_at_num_entries[get_parquet_form_uuid_steps-tests/samples/nano_dy.parquet-None]"
+   ]
+  },
+  "other_inputs": {
+   "file": "review_inputs.py",
+   "record": "review_runs.txt",
+   "tried": 15,
+   "wrong_before": 11,
+   "wrong_after": 0,
+   "how": "cases 1 to 7 and 15 replace the file reader with a stub that reports the number of entries; 8 to 14 use real ROOT files"
+  },
+  "claims_check": {
+   "plain": "4 PASS",
+   "with --committed": "4 FAIL ('cannot fail: still passes'), because the control edits a copy that the editable install does not load"
+  },
+  "callers": "get_steps is used by preprocess and preprocess_legacy, get_parquet_form_uuid_steps by preprocess, both in the same file. Nothing found in src, docs or binder relies on the number of steps; the test that checks steps for 40 entries at step size 7 is unaffected. In 300 random size pairs the new steps equal the old ones minus those starting at or after the last entry.",
+  "right_fix_in_right_place": "Yes. The step lists are made in these two functions, and the result now matches the rule FileMeta.chunks already follows. Spreading entries evenly to keep the planned number of steps would also work but would change steps that are valid today. The two functions hold the same few lines twice; a shared helper would be tidier but is not needed for the fix.",
+  "not_checked": "the issue page and the open pull requests (the latest look on record is the one in candidates.jsonl, 28 December), the whole test suite, and the first agent's timing of it. The default branch was still at the recorded commit.",
+  "private_details": "none found in the folder"
+ }
 }

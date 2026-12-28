@@ -1,6 +1,8 @@
 # coffea #1712: preprocessing writes steps that start after the last entry
 
-An AI (Claude) wrote this patch, its test and this note. No person has reviewed it yet, and nothing has been sent.
+An AI (Claude) wrote this patch, its test and this note. A second AI agent re-ran these checks in a fresh clone and tried 15
+more cases (`review_inputs.py`: 11 wrong before the patch, none after). No person has reviewed it yet, and nothing has
+been sent.
 
 ## Check it in two minutes
 
@@ -36,8 +38,11 @@ Before the patch, 23 of those 860 pairs gave a bad list of steps; after it, none
 
 ## Worth knowing
 
-- **Empty steps go too.** The old code could also write `[40, 40]`, which passes validation and gives an empty chunk.
-  Those are no longer written, so a few filesets will have fewer steps than before.
+- **It now matches the processor.** `FileMeta.chunks` in `processor/executor.py` rounds the same way but stops at the last
+  entry. The two gave the same steps for all 405 size pairs compared; before the patch, 53 differed.
+- **Empty steps go too.** For 9 entries at step size 2 the old code ended with `[9, 9]`, which passes validation and gives
+  an empty chunk. Of the 23 bad lists above, 4 were like this and 19 were rejected. Files like those 4 will now have one
+  step fewer.
 - **It needs many small steps.** By the arithmetic, it can only happen when a file has more steps than each step has
   entries. Large step sizes will rarely meet it.
 - **Saved filesets are not repaired.** Steps already stored in a file stay as they are until they are recalculated.
@@ -53,8 +58,9 @@ Before the patch, 23 of those 860 pairs gave a bad list of steps; after it, none
 ## What the project asks of a patch
 
 `CONTRIBUTING.md` asks for a pull request that describes the problem and names the issue, with `pre-commit run
---all-files` and `pytest` run first. Only ruff was run here, in its newest version rather than the project's pinned
-one; it passes on both changed files. No policy on AI-written patches was found in the repository.
+--all-files` and `pytest` run first. Of the pre-commit hooks only ruff was run, at the project's pinned version
+(0.17.6); it passes on both changed files. No policy on AI-written patches was found in the repository.
 
 `claims.json` holds four claims for this project's `done_check.py`. To run them, copy it and `reproduce.py` into the
-root of the patched checkout and commit there; all four passed that way.
+root of the patched checkout and commit there; all four passed that way. Do not add `--committed`: that grades a copy, while
+the editable install still loads the original folder, so all four then fail.

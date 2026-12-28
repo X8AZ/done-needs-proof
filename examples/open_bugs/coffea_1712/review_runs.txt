@@ -1,0 +1,38 @@
+# without the source change
+WRONG 1 same as the processor's own chunking 405 pairs vs FileMeta.chunks, differ: 53 [(41, 2), (41, 4), (41, 5), (47, 5)]
+ok    2 huge files 150 random sizes up to 1e12, bad: 0 []
+WRONG 3 kept steps are the old valid ones 300 random pairs, kept steps differ from old valid ones: 29
+WRONG 4 float step 2.5, 21 entries [[0, 3], [3, 6], [6, 9], [9, 12], [12, 15], [15, 18], [18, 21], [21, 21]]
+WRONG 5 numpy int step, 13 entries [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13], [15, 13]]
+ok    6 step_size None 
+ok    7 step 0 and negative as before 0: ZeroDivisionError; -2: [[0, 13]] (old formula the same)
+WRONG 15 bad lists that validation lets through, 860 pairs bad lists rejected by ROOTFileSpec: 19; accepted: [(9, 2, [9, 9]), (16, 3, [16, 16]), (25, 4, [25, 25]), (36, 5, [36, 36])]
+WRONG 8 the issue's snippet ValidationError: 1 validation error for ROOTFileSpec
+  Value error, steps: stop of step 5 (13) is less than the corresponding start (15) [type=value_error, input_value={'object_
+WRONG 9 preprocess_legacy, 4 files, dask {'13.root': [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13], [15, 13]], '40.root': [[0, 2], [2, 4], [4, 6], [6, 8], [8, 10], [10, 12], [12, 14], [14, 16], 
+WRONG 10 preprocess_legacy, 4 files, graphed {'13.root': [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13], [15, 13]], '40.root': [[0, 2], [2, 4], [4, 6], [6, 8], [8, 10], [10, 12], [12, 14], [14, 16], 
+WRONG 11 end to end, entries counted once ValidationError: 9 validation errors for DataGroupSpec
+d.files.function-after[promote_and_check_files(), PreprocessedFiles].`13.root`.function-after[validate_st
+WRONG 12 selected entries and last chunk, 40 at 3 ValidationError: 9 validation errors for DataGroupSpec
+d.files.function-after[promote_and_check_files(), PreprocessedFiles].`40.root`.function-after[validate_st
+ok    13 align_clusters path untouched [[0, 13]]
+WRONG 14 saved bad steps kept unless recalculated kept [15, 13]; recalculated [15, 13]
+exit 1
+
+# with patch.diff
+ok    1 same as the processor's own chunking 405 pairs vs FileMeta.chunks, differ: 0 []
+ok    2 huge files 150 random sizes up to 1e12, bad: 0 []
+ok    3 kept steps are the old valid ones 300 random pairs, kept steps differ from old valid ones: 0
+ok    4 float step 2.5, 21 entries [[0, 3], [3, 6], [6, 9], [9, 12], [12, 15], [15, 18], [18, 21]]
+ok    5 numpy int step, 13 entries [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]]
+ok    6 step_size None 
+ok    7 step 0 and negative as before 0: ZeroDivisionError; -2: [[0, 13]] (old formula the same)
+ok    15 bad lists that validation lets through, 860 pairs bad lists rejected by ROOTFileSpec: 0; accepted: []
+ok    8 the issue's snippet [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]]
+ok    9 preprocess_legacy, 4 files, dask {'13.root': [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]], '40.root': [[0, 2], [2, 4], [4, 6], [6, 8], [8, 10], [10, 12], [12, 14], [14, 16], [16, 18], 
+ok    10 preprocess_legacy, 4 files, graphed {'13.root': [[0, 3], [3, 6], [6, 9], [9, 12], [12, 13]], '40.root': [[0, 2], [2, 4], [4, 6], [6, 8], [8, 10], [10, 12], [12, 14], [14, 16], [16, 18], 
+ok    11 end to end, entries counted once (53, np.int64(858))
+ok    12 selected entries and last chunk, 40 at 3 selected 40, last chunk [[36, 40]]
+ok    13 align_clusters path untouched [[0, 13]]
+ok    14 saved bad steps kept unless recalculated kept [15, 13]; recalculated [12, 13]
+exit 0
