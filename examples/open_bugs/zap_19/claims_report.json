@@ -1,0 +1,92 @@
+{
+  "ran_at": "2026-12-28T10:12:59+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/zap_19/claims.json",
+    "sha256": "0ff5885aa3cd03c5e76421b2ba1fe439cd294b84ca529fb702c9b2b2aa86b7a6"
+  },
+  "tree": "git commit 82022e20698f, plus 2 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "ZAP-19-1",
+      "claim": "At commit ce7f52673f4b an AO cube starting after the notch filter region loses 130 valid slices and one starting inside it keeps 53 slices of the region; with patch.diff both are right, and the four cubes that were right give the same output bytes",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'zap @ git+https://github.com/musevlt/zap@ce7f52673f4b104fc5adb4037d12fd72057bf601' --with numpy==2.5.5 --with astropy==8.0.3 --with scipy==1.18.1 --with scikit-learn==1.10.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL starts after the region, 7000 A (the report): blank 130 slices (644 to 773), expected 0 slices",
+        "FAIL starts inside the region, 5900 A (the report): blank 0 slices, expected 53 slices (0 to 52)",
+        "FAIL random cubes in the three AO modes: 130 of 300 wrong",
+        "after the patch: exit 0",
+        "ok   starts after the region, 7000 A (the report): blank 0 slices, expected 0 slices",
+        "ok   starts inside the region, 5900 A (the report): blank 53 slices (0 to 52), expected 53 slices (0 to 52)",
+        "ok   random cubes in the three AO modes: 0 of 300 wrong",
+        "output byte for byte the same before and after:",
+        "covers the region, 4750 A",
+        "ends inside the region, 5000 A",
+        "ends before the region, 3000 A",
+        "no AO, 7000 A"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                lmin = max(lmin, 0)",
+        "replace": "+                lmin = lmin"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  covers the region, 4750 A\n  ends inside the region, 5000 A\n  ends before the region, 3000 A\n  no AO, 7000 A",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+                lmin = max(lmin, 0)' replaced by '+                lmin = lmin' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 83.4
+    },
+    {
+      "id": "ZAP-19-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the three new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 2 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 5 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/test_zap.py::test_notch_region_in_cube_section[5750-expected0] (passed) tests/test_zap.py::test_notch_region_in_cube_section[5900-expected1] (passed) tests/test_zap.py::test_notch_region_in_cube_section[6050-expected2] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/test_zap.py::test_process\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/test_zap.py::test_process\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 5 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/test_zap.py::test_notch_region_in_cube_section[5750-expected0] (passed) tests/test_zap.py::test_notch_region_in_cube_section[5900-expected1] (passed) tests/test_zap.py::test_notch_region_in_cube_section[6050-expected2] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests/test_zap.py::test_process\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests/test_zap.py::test_process\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
