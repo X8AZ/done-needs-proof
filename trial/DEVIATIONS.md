@@ -26,3 +26,7 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 - **What:** the 14 bugs of machine 0 that had no finished run now go to machine 3 (`results/stage0/m3b.queue.jsonl`), under the
   same conditions as in section 3. Machine 0 keeps the 3 bugs it had begun.
 - **Why:** machine 0 also does other work and is seldom quiet enough for the time limit to be fair.
+
+## 5. Two bugs came back to machine 0 (28 December 2026, about 19:50 UTC)
+- **What:** for MDAnalysis__mdanalysis-4a525ee3b1 and MDAnalysis__mdanalysis-9cbc8ead7f machine 5 did not find the same tests as the published record,
+  so by the rule in section 3 it did not run them. Machine 0, which validated them, runs both arms.
