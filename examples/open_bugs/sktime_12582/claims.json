@@ -72,7 +72,7 @@
         "ok   3 registry lookup: says 12, columns 12",
         "ok   7 docstring of the loader: says 12, columns 12",
         "ok   11 Solar(api_version=None), stored sample: says 1, columns 1",
-        "tagged is_univariate=False with n_dimensions 1: 1 of 56"
+        "note ForecastingData names tagged is_univariate=False with n_dimensions 1: 1 of 56"
       ],
       "timeout": 900,
       "control": {
