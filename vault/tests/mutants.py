@@ -86,7 +86,7 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     ("vault/seals.py", 'set(p) != {"row", "stamp"} or ', ""),
     ("vault/done.py", "    if len(set(numbers)) != len(numbers):", "    if False:"),
     ("vault/done.py", "if mine and mine != repo.lower() and", "if False and"),
-    ("vault/done.py", "        json.dumps(f, ensure_ascii=False).encode() ", "        pass "),
+    ("vault/done.py", 'in ("Cc", "Cs", "Zl", "Zp")', 'in ("Cc", "Zl", "Zp")'),
 ]
 
 

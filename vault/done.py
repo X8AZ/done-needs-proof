@@ -389,7 +389,7 @@ def covered(records: list[Record | None], session: str) -> tuple[int, int]:
 def fits_words(found: Findings, claim: Record, words: dict) -> None:
     if not words:
         found.open.append(f"the words of claim {claim.n} are not here, only their fingerprint")
-    elif not fits(MARK, words["salt"]) or print_of(words) != claim.body["words"]:
+    elif not fits(MARK, words["salt"]) or not text_of(words["text"], 5000) or print_of(words) != claim.body["words"]:
         found.changed.append((claim.n, f"the words of claim {claim.n} are not the ones that were sealed"))
 
 
@@ -508,7 +508,6 @@ def check_file(path: str | Path, sealer, trusted=(), session: str | Path = "") -
     found, mine = Findings(), [trusted_key(k) for k in trusted]
     try:
         f = only(json.loads(read_some(path, MOST), object_pairs_hook=once), {"v", "claim", "words", "session", "verdicts", "replaced by"})
-        json.dumps(f, ensure_ascii=False).encode()              # half a character, which JSON can hold, is a ValueError
         packed = {"record", "proof"}
         if type(f["v"]) is not int or f["v"] != 1 or not all(isinstance(f[k], list) and len(f[k]) <= MOST_RECORDS for k in ("verdicts", "replaced by")):
             raise ValueError

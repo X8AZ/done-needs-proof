@@ -360,8 +360,9 @@ and 0.9 seconds with 10,000, because the whole history is checked first. This wa
 example, whole lines of a report could be forged, and a damaged sealed history hid deletions. For each finding there is now a test that was red
 before it was mended (`tests/test_attacks.py`). The repairs were made by the side that wrote the code, and nobody else has attacked them yet.
 
-**The tests of the claims.** MUTANTS_N checks in the code were switched off, one at a time (`results/claim_mutants.json`). MUTANTS_TEXT The author of
-the code chose them, so this is no proof that nothing else is missing.
+**The tests of the claims.** 73 checks in the code were switched off, one at a time (`results/claim_mutants.json`). The tests missed
+6 when there were 35 of these, and 6 again after the repairs, when there were 73. Tests for those were written, and now each of the 73 turns a test red.
+The author of the code chose them, so this is no proof that nothing else is missing.
 
 Not measured: any effect on an agent's work; other machines; logs from other tools than Claude Code. The connector was tried with the official
 Python client and once with a real Claude Haiku session.
