@@ -21,7 +21,10 @@ from typing import Protocol
 from app import history, stamp, verify
 from app.history import Seal, moment, sha
 from app.store import Store
-from vault.base import VaultError, append_line, canonical, write
+from vault.base import VaultError, append_line, canonical, read_some, write
+
+ROWS = 256 << 20        # bytes of a copy of a history, at most
+ASKS = 200              # blocks that an explorer is asked for on behalf of a file from somebody else, at most
 
 
 class SealError(VaultError):
@@ -34,6 +37,9 @@ class Standing:
     says: str           # by what, in words
     row: float = 0      # when it was sealed, by the clock of the machine that sealed it; 0: not known
     block: float = 0    # when it was in a Bitcoin block that somebody looked at; 0: in none
+    of: str = ""        # the history that the proof was made for, in hex; "" if this sealer cannot say
+    open: str = ""      # what is not protected although it is sealed
+    date: str = ""      # a false date in the proof itself
 
 
 class Sealer(Protocol):
@@ -45,7 +51,7 @@ class Sealer(Protocol):
 
     def sealed(self, history: bytes) -> list[str] | None:
         """The fingerprints (as hex) of everything sealed in this history, or None if this sealer cannot tell. With None, records
-        cut off at the end are noticed only by someone who has seen them."""
+        cut off at the end are noticed only by someone who has seen them. SealError if what the sealer keeps was changed: never None then."""
 
     def check(self, fingerprint: bytes, proof: bytes) -> Standing:
         """What the proof is worth today. SealError if what the sealer itself keeps was changed: then no proof is worth anything."""
@@ -65,7 +71,8 @@ def unbundle(proof: bytes) -> tuple[bytes, dict, bytes]:
         p = json.loads(proof)
         raw = p["row"].encode()
         row = history.read_row(raw)
-        if row["kind"] != "sealed" or not all(len(bytes.fromhex(row["body"][k])) == 32 for k in ("fingerprint", "history")):
+        if set(p) != {"row", "stamp"} or row["kind"] != "sealed" or set(row["body"]) != {"fingerprint", "history"} \
+                or not all(len(bytes.fromhex(mark)) == 32 for mark in row["body"].values()):
             raise ValueError
         return raw, row, base64.b64decode(p["stamp"], validate=True)
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError, binascii.Error):
@@ -79,11 +86,12 @@ def have_library() -> bool:
         return False
 
 
-def headers_from(files, explorer: str) -> stamp.Headers:
+def headers_from(files, explorer: str, most: int = 1000) -> stamp.Headers:
     try:
-        out = stamp.Headers("", explorer)
+        out = stamp.Headers("", explorer, most=most)
         for f in files:
-            out.known |= stamp.Headers(str(f)).known
+            one = stamp.Headers(str(f))
+            out.known, out.heights = out.known | one.known, out.heights | one.heights
         return out
     except (OSError, ValueError) as exc:
         raise SealError(f"the Bitcoin block headers cannot be used: {exc}") from None
@@ -110,13 +118,26 @@ class SealedHistory:
         at = self.file.stat() if self.file.exists() else None
         return (at.st_ino, at.st_size, at.st_mtime_ns) if at else (0, 0, 0)
 
+    def begun(self) -> bool:
+        """Is there a history in the file? Not if the machine stopped while its tables were made, one after the other. If it stopped in the middle of
+        a row, SQLite undoes that when the file is opened like this, and nobody can read it before."""
+        if not self.file.exists():
+            return False
+        db = sqlite3.connect(self.file, timeout=30)
+        try:
+            tables = {name for name, in db.execute("select name from sqlite_master")}
+            return {"history", "stamps"} <= tables or "history" in tables and bool(db.execute("select 1 from history limit 1").fetchone())
+        finally:
+            db.close()
+
     def load(self) -> list[bytes]:
         """All rows, after every link was checked and every stamp was laid beside the rows it covers. SealError if something does not fit."""
         if (state := self.state()) != self.mark:
             self.mark, self.rows, self.index, self.times, self.worth = None, [], {}, [], {}
             folders = [self.copies] * any(self.copies.glob("rows-to-*.json")) + self.kept
             try:
-                books, stamps = verify.load(self.folder, folders) if self.file.exists() else ({}, [s for f in folders for s in verify.load_stamps(f)])
+                self.reach = max((seal.seq for k in self.kept for _, seal, _ in verify.load_stamps(k)), default=0)
+                books, stamps = verify.load(self.folder, folders) if self.begun() else ({}, [s for f in folders for s in verify.load_stamps(f)])
                 if stamps and not have_library():
                     stamps = [(where, seal, b"") for where, seal, _ in stamps]          # whether they fit the rows can still be seen
                 found = verify.check_history(books, stamps, self.headers, least_work=self.least_work)
@@ -144,7 +165,7 @@ class SealedHistory:
         if n := self.index.get((fingerprint.hex(), history.hex())):         # sealed already, and only the proof was lost: the old row still counts
             return bundle(rows[n - 1])
         try:
-            if not self.store or not self.file.exists():
+            if not self.store or not rows:              # also when the tables were never finished
                 self.folder.mkdir(parents=True, exist_ok=True, mode=0o700)
                 self.store = Store(self.folder)
             raw = self.store.seal(fingerprint.hex(), history.hex())
@@ -156,11 +177,15 @@ class SealedHistory:
         return bundle(raw)
 
     def sealed(self, history: bytes) -> list[str] | None:
-        try:
-            self.load()
-        except SealError:
-            return None                                 # check() says what is wrong
+        self.load()
         return [mark for mark, of in self.index if of == history.hex()]
+
+    def strangers(self, known) -> list[dict]:
+        """The rows of all histories but those that `known()` names. It is asked after the rows were read: a record is written before it is sealed,
+        so a session that starts at this moment is in both or in neither."""
+        self.load()
+        rows, mine = list(self.index.items()), known()
+        return [history.read_row(self.rows[n - 1]) for (_, of), n in rows if of not in mine]
 
     def rows_of(self, history: bytes) -> list[bytes]:
         self.load()
@@ -181,18 +206,26 @@ class SealedHistory:
             return Standing("wrong", f"the sealed history ends at row {len(rows)} and the proof names row {n}")
         if rows[n - 1] != raw or row["body"]["fingerprint"] != fingerprint.hex():
             return Standing("wrong", f"row {n} of the sealed history is about something else")
-        found = self.stamp_of(n)
+        found, of = self.stamp_of(n), row["body"]["history"]
+        beyond = f"the kept stamps end before it (at row {self.reach} of the history), so they do not show that it is the first one with its number" \
+            if self.kept and n > self.reach else ""
         if not found:
-            return Standing("sealed", f"row {n} of the {self.name}; no outside stamp", self.times[n - 1])
+            return Standing("sealed", f"row {n} of the {self.name}; no outside stamp", self.times[n - 1], of=of, open=beyond)
         if found[0] not in self.worth:
             self.worth[found[0]] = self.look(*found)
-        s = self.worth[found[0]]
+        s, date = self.worth[found[0]], ""
+        if s.kind == "wrong":
+            beyond = "; ".join([*[beyond] * bool(beyond), f"its outside stamp proves nothing: {s.says}"])
+        elif s.kind == "final" and s.time < moment(found[0].ts) - verify.DRIFT:
+            date = f"its outside stamp is dated {found[0].ts}, but was in a block on {verify.day(s.time)} already: that date is false"
         words = {"final": s.says, "pending": f"its outside stamp is {s.says}, which proves nothing yet",
                  "unchecked": f"its outside stamp is not looked at yet (name a block explorer with --explorer): {s.says}"}
         return Standing("sealed", f"row {n} of the {self.name}; {words.get(s.kind, 'its outside stamp proves nothing: ' + s.says)}",
-                        self.times[n - 1], s.time if s.kind == "final" else 0)
+                        self.times[n - 1], s.time if s.kind == "final" else 0, of, beyond, date)
 
     def look(self, seal: Seal, proof: bytes) -> stamp.Standing:
+        if not proof and have_library():
+            return stamp.Standing("wrong", "nothing is left of it")
         if not proof:
             return stamp.Standing("unread", f"the library that reads it is missing: {stamp.WHERE}")
         try:
@@ -201,8 +234,8 @@ class SealedHistory:
             return stamp.Standing("wrong", str(exc))
         s = stamp.standing(way, self.headers, self.least_work)
         if s.kind == "final":                           # keep the block's header, so that the next look needs no explorer
-            old = self.blocks.read_text().split() if self.blocks.exists() else []
-            for header in {self.headers.known[r].hex() for r, _ in stamp.blocks(way) if r in self.headers.known} - set(old):
+            old = self.blocks.read_text().splitlines() if self.blocks.exists() else []
+            for header in {f"{self.headers.known[r].hex()} {self.headers.heights.get(r, '')}".strip() for r, _ in stamp.blocks(way) if r in self.headers.known} - set(old):
                 append_line(self.blocks, header.encode())
         return s
 
@@ -279,13 +312,19 @@ class Carried:
     name = "sender's sealed history"
 
     def __init__(self, rows: str | Path = "", explorer: str = "", headers: str = "", kept=(), least_work: float | None = None):
-        self.headers, self.least_work, self.rows = headers_from([headers] if headers else [], explorer), least_work, {}
+        self.headers, self.least_work, self.rows = headers_from([headers] if headers else [], explorer, ASKS), least_work, {}
         try:
             self.kept = [s for folder in kept for s in verify.load_stamps(Path(folder))] if kept else None
-            for raw in Path(rows).read_bytes().splitlines() if rows else []:
+            for raw in read_some(rows, ROWS).splitlines() if rows else []:
                 self.rows[history.read_row(raw)["seq"]] = raw
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, VaultError) as exc:
             raise SealError(f"the copy of the history or of the stamps cannot be used: {exc}") from None
+
+    def beside(self, rows: str | Path) -> "Carried":
+        """The same reader, with the rows that came with something else."""
+        other = Carried(rows)
+        other.headers, other.least_work, other.kept = self.headers, self.least_work, self.kept
+        return other
 
     def seal(self, fingerprint: bytes, history: bytes) -> bytes:
         raise SealError("only the owner of a vault can seal")
@@ -302,13 +341,13 @@ class Carried:
             raw, row, ots = unbundle(proof)
         except ValueError as exc:
             return Standing("wrong", str(exc))
-        n, when = row["seq"], moment(row["ts"])
+        n, when, of = row["seq"], moment(row["ts"]), row["body"]["history"]
         if row["body"]["fingerprint"] != fingerprint.hex():
             return Standing("wrong", f"its proof, row {n} of the history, is about something else")
         if self.rows and self.rows.get(n, raw if n > max(self.rows) else b"") != raw:
             return Standing("wrong", f"row {n} is not in the copy of the history as it stands in the proof")
         if not ots:
-            return Standing("waiting", "there is no outside stamp, so the sender could have made it at any time and dated it as they liked", when)
+            return Standing("waiting", "there is no outside stamp, so the sender could have made it at any time and dated it as they liked", when, of=of)
         try:
             found, _ = verify.check_row(raw, ots, self.headers, kept=self.kept, least_work=self.least_work)
             if found.changed:
@@ -317,7 +356,7 @@ class Carried:
         except ValueError as exc:
             return Standing("wrong", str(exc))
         except stamp.StampError as exc:
-            return Standing("waiting", str(exc), when)
+            return Standing("waiting", str(exc), when, of=of)
         if s.kind != "final" or found.bare:
-            return Standing("waiting", "; ".join([*found.faulty, *found.open, *found.bare]), when)
-        return Standing("sealed", f"row {n} of the {self.name}; {s.says}", when, s.time)
+            return Standing("waiting", "; ".join([*found.faulty, *found.open, *found.bare]), when, of=of)
+        return Standing("sealed", f"row {n} of the {self.name}; {s.says}", when, s.time, of, date="; ".join(found.faulty))

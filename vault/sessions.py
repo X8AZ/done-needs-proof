@@ -29,10 +29,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from vault import age
-from vault.base import Busy, VaultError, append_line, canonical, sha, sync_folder, write
+from vault.base import Busy, Changed, VaultError, append_line, canonical, one_line, read_some, sha, sync_folder, write
 from vault.chain import Chain, Findings, Record
 from vault.redact import Cleaner, forms, places, spreads, summary
-from vault.seals import Carried, SealedHistory, Sealer
+from vault.seals import Carried, SealedHistory, SealError, Sealer
 from vault.storage import LocalFolder, Storage
 
 NAMED = "a value you named"
@@ -131,6 +131,23 @@ def known_values(path: str | Path) -> tuple[tuple[str, ...], list[str]]:
         if not good:
             problems.append(f"NOT USED: line {n} of {path} is shorter than 4 characters; it would match half the log")
     return tuple(dict.fromkeys(out)), problems
+
+
+def named_secrets(folder: Path) -> tuple[tuple[str, ...], list[str]]:
+    """(every value that the owner named for any session of this vault, what could not be read). What is written into a claim, a verdict or a
+    lesson is read by more people than the log is, so all of them go, whichever session they were named for."""
+    values, gone, files = [], [], set()
+    for f in sorted(Path(folder).glob("sessions/*/source.json")):
+        try:
+            files.add(str(json.loads(f.read_bytes()).get("known") or ""))
+        except (OSError, ValueError, AttributeError):
+            gone.append(f"{f} is damaged, so secrets that were named for that session were not looked for here.")
+    for known in sorted(files - {""}):
+        try:
+            values += known_values(known)[0]
+        except VaultError:
+            gone.append(f"The file with your known secrets ({one_line(known, 300)}) is gone, so they were not looked for here.")
+    return tuple(dict.fromkeys(values)), gone
 
 
 class Vault:
@@ -285,6 +302,29 @@ class Vault:
         found = [p for p in folder.iterdir() if (p / "source.json").exists()] if folder.is_dir() else []
         return [p.name for p in sorted(found, key=lambda p: ((p / "source.json").stat().st_mtime_ns, p.name))]
 
+    def left_over(self) -> Findings:
+        """Is anything missed as a whole? A session that is taken out of the vault takes its records with it, but its rows stay in the sealed
+        history. This says how many rows belong to nothing that is here. It cannot say what they were."""
+        found, ask = Findings(), getattr(self.sealer, "strangers", None)
+
+        def here() -> set[str]:
+            chains = [*map(self.chain, self.sessions()), Chain(self.folder / "memory", "memory", self.sealer)]
+            return {sha(b"done").hex(), *(sha(raw).hex() for c in chains for raw in c.raws()[:1])}
+        try:
+            rows = ask(here) if ask else []
+        except SealError as exc:
+            found.changed.append((0, str(exc)))
+            return found
+        if rows:
+            found.changed.append((0, f"{len(rows)} sealed record{'s belong' if len(rows) > 1 else ' belongs'} to nothing that is here (sealed {rows[0]['ts']} to "
+                                  f"{rows[-1]['ts']}). A session or the memory was taken out as a whole, or something was sealed under a false name"))
+        return found
+
+    def seal_waiting(self) -> list[str]:
+        """Hand over every record that has no seal yet. Returns what went wrong."""
+        chains = [*map(self.chain, self.sessions()), Chain(self.folder / "done", "done", self.sealer, only=True), Chain(self.folder / "memory", "memory", self.sealer)]
+        return [f"{one_line(c.name, 40)}: {problem}" for c in chains for problem in c.seal()]
+
     def is_open(self, session: str) -> bool:
         return not any(r.kind in ("closed", "key destroyed") for r in self.chain(session).records())
 
@@ -333,6 +373,7 @@ class Vault:
             return ["This machine's notes about the session are missing or damaged, so it cannot say what was removed or missed."]
         out = [f"WARNING: value #{x['number']} ({x['kind']}) was recognised or named too late: it stands readable in piece {', '.join(map(str, x['pieces']))}. "
                "If this session may be shared, destroy it (python3 -m vault destroy) and lock the log again from the start." for x in notes["late"]]
+        out = [one_line(x, 1000) for x in out]
         left: dict[str, list[int]] = {}
         for p in notes["pieces"].values():
             for number, lines in p["left"].items():
@@ -442,8 +483,9 @@ class Vault:
                                 "(python3 -m vault destroy) and lock the log again from the start.")
 
     def close(self, session: str, known: str | Path = "") -> Added:
-        out = self.add(session, True, known)
-        self.chain(session).append("closed", {"pieces": len(self.pieces(session))})
+        out, chain = self.add(session, True, known), self.chain(session)
+        chain.append("closed", {"pieces": len(self.pieces(session))})
+        out.warnings += [f"NOT YET SEALED: {p}" for p in chain.unsealed]
         return out
 
     def head(self, session: str) -> Record | None:
@@ -454,7 +496,7 @@ class Vault:
         pieces = self.notes(session)["pieces"]
         if len(pieces) < len(self.pieces(session)):
             raise VaultError("this machine's notes about the session are missing or damaged, so it is not known what was removed")
-        return [r for _, p in sorted(pieces.items()) for r in p["removed"]]
+        return [{**r, "kind": one_line(r["kind"], 100)} for _, p in sorted(pieces.items()) for r in p["removed"]]
 
     def open_piece(self, session: str, n: int, secret: str) -> bytes:
         return unpack(age.unlock(self.storage.get(self.address(session, n)), secret))[1]
@@ -469,7 +511,7 @@ class Vault:
         """The whole cleaned session. Only after it was found unchanged."""
         found = self.verify(session, identity)
         if found.changed:
-            raise VaultError(found.text())
+            raise Changed(found.text())
         secret = self.open_key(session, identity)
         return b"".join(self.open_piece(session, r.body["n"], secret) for r in self.pieces(session))
 
@@ -537,14 +579,15 @@ class Vault:
                 gone.unlink(missing_ok=True)
                 sync_folder(gone.parent)
             self.set_source(session, source | {"log": "", "known": ""})
-            self.chain(session).append("key destroyed", {})
+            (chain := self.chain(session)).append("key destroyed", {})
             self.secrets.pop(session, None), self.cleaners.pop(session, None)
         return (f"The key of session {session} is destroyed. This vault can no longer open it, and neither can the owner key or the recovery key.\n"
                 "What this does NOT reach:\n"
                 f"  - the unlocked log itself, if it is still there: {log}{' (it IS there)' if Path(log).exists() else ' (it is not there now)'}\n"
                 "  - backups of the vault's keys folder; delete this session's key file from them too\n"
                 "  - copies you shared, and whatever a disk keeps of deleted files\n"
-                "What stays to be seen here: how many pieces there were, their sizes and the times. The path of the log was wiped.")
+                "What stays to be seen here: how many pieces there were, their sizes and the times. The path of the log was wiped."
+                + "".join(f"\nNOT YET SEALED: {p}" for p in chain.unsealed))
 
     def log_line(self, session: str) -> str:
         """The line for a commit message that the app's sealed history understands: a salted fingerprint of the whole cleaned log so far."""
@@ -633,13 +676,17 @@ def check(chain: Chain, get, secret: str = "", seen=None, text: bytes | None = N
     if closed and closed.body.get("pieces") != len(pieces):
         found.changed.append((closed.n, f"the session was closed with {closed.body.get('pieces')} pieces, and there are {len(pieces)}"))
     if records and not closed:
-        found.open.append("the session was never closed, so pieces after the last one here could have been left out")
+        found.open.append(NEVER_CLOSED)
     if last and last.kind == "key destroyed":
-        found.notes.append("the owner destroyed the key of this session")
+        found.notes.append(DESTROYED)
     found.notes.append(f"{len(pieces)} pieces: " + ("the locked and the unlocked form were checked" if secret else "only the locked form was checked, because no key was used"))
     if text is not None and secret and len(opened) == len(pieces):
         compare(found, opened, text)
     return found
+
+
+NEVER_CLOSED = "the session was never closed, so pieces after the last one here could have been left out"
+DESTROYED = "the owner destroyed the key of this session"
 
 
 def compare(found: Findings, opened: dict[int, bytes], text: bytes) -> None:
@@ -675,26 +722,32 @@ class Shared:
         if not records.is_file():
             raise VaultError(f"{folder} is not a shared session")
         try:
-            name = json.loads(records.read_bytes().split(b"\n")[0])["chain"]
-        except (ValueError, KeyError, TypeError):
-            raise VaultError("record 1 was changed: it is no longer readable") from None
+            name = json.loads(read_some(records, 256 << 20).split(b"\n")[0])["chain"]
+            if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9]{1,64}", name):
+                raise ValueError
+        except (ValueError, KeyError, TypeError, RecursionError):
+            raise Changed("record 1 was changed: it is no longer readable") from None
         self.chain = Chain(self.folder, name, sealer or Carried(came_with(folder)))
         self.secret = ""
         if key:
             self.secret = age.read_secret(key)
             if (locked := self.folder / "key.age").exists():
-                self.secret = age.unlock(locked.read_bytes(), self.secret).decode().strip()
+                self.secret = age.unlock(read_some(locked, 1 << 20), self.secret).decode().strip()
 
     def get(self, n: int) -> bytes:
-        return (self.folder / "pieces" / f"{int(n):06}.age").read_bytes()
+        if not (f := self.folder / "pieces" / f"{int(n):06}.age").is_file():
+            raise VaultError(f"piece {n} is missing")
+        return read_some(f, MOST)
 
     def verify(self, seen=None, text: bytes | None = None) -> Findings:
         return check(self.chain, self.get, self.secret, seen, text)
 
     def read(self) -> bytes:
         found = self.verify()
-        if found.changed or not self.secret:
-            raise VaultError(found.text() if found.changed else "a key is needed to read this")
+        if found.changed:
+            raise Changed(found.text())
+        if not self.secret:
+            raise VaultError("a key is needed to read this")
         return b"".join(unpack(age.unlock(self.get(r.body["n"]), self.secret))[1] for r in self.chain.records() if r.kind == "piece")
 
 

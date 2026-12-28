@@ -43,8 +43,8 @@ def test_a_working_day(vault, log, tmp_path):
     with log.open("a") as f:
         f.write(line("tests pass"))
     _, out = talk(vault,
-                  ("seal_done", {"claim": "All tests pass: pytest -q", "commit": "abcdef1"}),
-                  ("seal_done", {"claim": "All tests pass but one: pytest -q", "commit": "abcdef2", "replaces": 1}),
+                  ("seal_done", {"claim": "All tests pass: pytest -q", "commit": "abcdef1" + "0" * 33}),
+                  ("seal_done", {"claim": "All tests pass but one: pytest -q", "commit": "abcdef2" + "0" * 33, "replaces": 1}),
                   ("save_lesson", {"lesson": "The tests need a clean cache.", "evidence": "claim 1"}),
                   ("load_memory", {}),
                   ("verify_record", {"kind": "done", "id": "1"}),

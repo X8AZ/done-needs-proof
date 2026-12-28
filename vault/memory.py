@@ -23,11 +23,11 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from vault.base import Busy, VaultError, canonical, now, one_line, sha, write
+from vault.base import Busy, Changed, VaultError, canonical, now, one_line, read_some, sha, write
 from vault.chain import Chain, Findings, Record, pin
-from vault.redact import Cleaner, find
+from vault.redact import Cleaner, find, forms
 from vault.seals import Sealer
-from vault.sessions import salted
+from vault.sessions import named_secrets, salted
 
 NAMESPACE = "done-vault-memory"         # a signature made for something else does not count here
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._@+-]{0,59}")
@@ -43,6 +43,14 @@ def person(name: str) -> str:
     if not NAME.fullmatch(name):
         raise VaultError("a name is made of plain letters, digits, spaces and . _ @ + -")
     return name
+
+
+def public_key(path: str | Path) -> list[str]:
+    """An SSH public key file, as [kind, key, comment]."""
+    words = read_some(path, 1 << 16).decode("utf-8", "replace").split("\n")[0].split(None, 2)
+    if len(words) < 2 or not re.fullmatch(r"(?:sk-)?(?:ssh-|ecdsa-)[\w@.-]+", words[0]):
+        raise VaultError(f"{path} is not an SSH public key (a file that ends in .pub)")
+    return [*words, ""][:3]
 
 
 def same_person(a: str, b: str) -> bool:
@@ -93,6 +101,7 @@ class Memory:
         self.trusted = self.folder / "checkers"             # in the "allowed signers" form of ssh-keygen
         self.signatures: dict[tuple, bool] = {}             # checked once in the life of this object
         self.unreadable = 0
+        self.unread: list[str] = []                         # files with known secrets that could not be read for the last thing written here
 
     # -- what this machine remembers, outside the vault, so that an older copy of the whole vault is noticed --
 
@@ -144,11 +153,9 @@ class Memory:
 
     def trust(self, name: str, key_file: str | Path) -> str:
         """Only the owner does this. There is deliberately no way to do it through the connector."""
-        name, words = person(name), Path(key_file).read_text().split()
+        name, words = person(name), public_key(key_file)
         if " " in name:
             raise VaultError("a checker's name must be one word, for example bob or bob@example.org")
-        if len(words) < 2 or not re.fullmatch(r"(?:sk-)?(?:ssh-|ecdsa-)[\w@.-]+", words[0]):
-            raise VaultError(f"{key_file} is not an SSH public key (a file that ends in .pub)")
         for other, key in self.checkers().items():
             if same_person(other, name) or key == words[1]:
                 raise VaultError(f"that name or key is trusted already, as {other}")
@@ -208,13 +215,18 @@ class Memory:
         with Busy(self.folder / "memory" / "lock"):
             found = self.held()
             if found.changed:
-                raise VaultError("nothing was saved, because the memory was changed:\n" + found.text())
+                raise Changed("nothing was saved, because the memory was changed:\n" + found.text())
             made = self.chain.add(make())
             self.remember()
             return made
 
+    def known(self) -> tuple[str, ...]:
+        values, self.unread = named_secrets(self.folder)
+        return values
+
     def save(self, lesson: str, evidence: str, author: str, builds_on=(), replaces: str = "") -> Record:
-        author, lesson, link = person(author), tidy(lesson), link_of(evidence)
+        known = self.known()
+        author, lesson, link = person(author), tidy(lesson, known), link_of(evidence, known)
         if not 8 <= len(lesson) <= MOST_LESSON or size(lesson) > MOST_LESSON * MOST_BYTES:
             raise VaultError(f"a lesson is one short statement: 8 to {MOST_LESSON} characters and at most {MOST_LESSON * MOST_BYTES:.0f} bytes, this is "
                              f"{len(lesson)} and {size(lesson)}")
@@ -231,7 +243,7 @@ class Memory:
     def judge(self, block: str, verdict: str, checker: str, key: str | Path, how: str, cancels: str = "", keeps: str = "") -> Record:
         """The checker's own step, with the checker's own key. If the lesson is meant to replace another one, a checker who passes it
         has to say what happens to that one: `cancels` ends it for good, `keeps` does not."""
-        (r, lesson), checker, how = self.look(block), person(checker), tidy(how)
+        (r, lesson), checker, how = self.look(block), person(checker), tidy(how, self.known())
         if verdict not in ("passed", "failed"):
             raise VaultError("a verdict is passed or failed")
         if same_person(checker, lesson.author):
@@ -260,7 +272,7 @@ class Memory:
 
     def cancel(self, block: str, reason: str, by: str, key: str | Path = "") -> Record:
         """With a trusted checker's key: for good. Without: the lesson stops loading until a checker passes it again."""
-        body = {"about": self.find(block).mark, "reason": tidy(reason)[:MOST_LINK], "by": person(by)}
+        body = {"about": self.find(block).mark, "reason": tidy(reason, self.known())[:MOST_LINK], "by": person(by)}
         if not body["reason"]:
             raise VaultError("say why")
         made = self.add(lambda: self.sign(self.chain.draft("cancel", body), key) if key else self.chain.draft("cancel", body))
@@ -344,7 +356,7 @@ class Memory:
                         about.cancelled = about.cancelled or f"by {one_line(b['by'], 60)}: {one_line(b['reason'], 100)}"
                     else:
                         about.object(f"by {one_line(b['by'], 60)}: {one_line(b['reason'], 100)}")
-            except (KeyError, TypeError, AttributeError):
+            except (KeyError, TypeError, AttributeError, ValueError):
                 self.unreadable += 1                        # a block that says nothing readable changes nothing
         for lesson in lessons.values():                     # what a lesson builds on always stands before it, so one round is enough
             self.settle(lesson, lessons)
@@ -380,6 +392,17 @@ class Memory:
             found.changed += [c for c in self.chain.check(pin(seen))[1].changed if c not in found.changed]
         if not found.changed:
             self.remember()
+        return found
+
+    def verify(self, seen: str = "") -> Findings:
+        """The same, with what only a look at each block shows."""
+        found = self.check(seen)
+        if not found.changed:
+            self.state()
+            if self.unreadable:
+                found.notes.append(f"{self.unreadable} blocks were not written by this tool and are ignored")
+            if not self.chain.raws():
+                found.open.append("there are no blocks here")
         return found
 
     def remarks(self, lesson: Lesson, lessons: dict[str, Lesson]) -> list[str]:
@@ -502,14 +525,21 @@ def clip(text: str, limit: int) -> str:
     return text if len(data) <= limit else data[:limit - 4].decode("utf-8", "ignore") + "\n..."
 
 
-def tidy(text: str) -> str:
-    """One line without likely secrets: memory is read by every later session."""
-    return one_line(Cleaner("text").feed([one_line(text, 5000)])[0][0] if str(text).strip() else "", 5000)
+def tidy(text: str, known: tuple[str, ...] = ()) -> str:
+    """One line without likely secrets, and without the values that the owner named: memory is read by every later session, and a claim by others."""
+    line = one_line(text, 5000)
+    return one_line(Cleaner("text", known).feed([line])[0][0], 5000) if line else ""
 
 
-def link_of(evidence: str) -> str:
+def holds(text: str, known: tuple[str, ...]) -> bool:
+    return any(form in text for value in known for form in forms(value))
+
+
+def link_of(evidence: str, known: tuple[str, ...] = ()) -> str:
     """The link as it is written down. It is never changed to take a secret out, because a changed link leads nowhere: it is refused."""
     link = one_line(full_path(evidence), 5000)
+    if holds(link, known):
+        raise VaultError("nothing was saved: the link to the evidence holds a value that you named as a secret. Give a link without one")
     if hits := find(link, "", True):
         raise VaultError(f"nothing was saved: the link to the evidence looks as if it had a secret in it ({hits[0][2]}). Give a link without one")
     return link

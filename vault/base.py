@@ -19,6 +19,10 @@ class VaultError(Exception):
     """Something the user can read and act on."""
 
 
+class Changed(VaultError):
+    """The same, when the reason is that something is not what was sealed: exit code 1."""
+
+
 def now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -44,6 +48,15 @@ def write(path: Path, data: bytes, mode: int = 0o600) -> None:
         os.replace(part, path)
     finally:
         part.unlink(missing_ok=True)
+
+
+def read_some(path: str | Path, most: int) -> bytes:
+    """A file that somebody else may have made: never read further than an honest one goes, and never wait for a pipe in a folder."""
+    with open(path, "rb") as f:
+        data = f.read(most + 1)
+    if len(data) > most:
+        raise VaultError(f"{one_line(path, 300)} is longer than {most:,} bytes: this tool does not write such a file, and it was not read")
+    return data
 
 
 def sync_folder(folder: Path) -> None:
@@ -78,6 +91,11 @@ class Busy:
 
     def __exit__(self, *_):
         self.file.close()
+
+
+def plain(text) -> str:
+    """The last step before a terminal: lines stay lines, and nothing is left in them that a terminal would obey or hide."""
+    return "\n".join("".join(c for c in line if unicodedata.category(c) not in ("Cc", "Cf", "Cs", "Zl", "Zp")) for line in str(text).split("\n"))
 
 
 def one_line(text: str, most: int) -> str:

@@ -21,11 +21,13 @@
     python3 -m vault claim verdict N --verdict passed|failed --checker NAME --key KEY --how WORDS [--evidence FILE]
     python3 -m vault claim give N FILE             one claim with its proofs in one file, for somebody else
     python3 -m vault claim check FILE [--explorer URL] [--stamps FOLDER] [--checker KEY.pub] [--session FOLDER]     what that person runs
+    python3 -m vault seal                          hand over to the sealed history whatever has no seal yet
     python3 -m vault stamp [--send]                show what an outside stamp would send; --send sends exactly that (off unless switched on)
     python3 -m vault memory save | show | check | cancel | load | verify | trust | checkers | distrust | accept-older     (each has --help)
     python3 -m vault connector --author NAME       the MCP server
 
-verify and claim verify also take --explorer URL (asked for Bitcoin blocks by number, nothing else), --headers FILE and --stamps FOLDER.
+list, verify, claim list, claim verify and memory verify also take --explorer URL (asked for Bitcoin blocks by number, nothing else), --headers
+FILE and --stamps FOLDER.
 The vault is ~/.done-vault, or --vault FOLDER before the command, or DONE_VAULT.
 Exit code: 0 good; 1 something was changed; 2 it could not be done; 3 no sign of a change, but not all of it is protected.
 """
@@ -33,6 +35,7 @@ Exit code: 0 good; 1 something was changed; 2 it could not be done; 3 no sign of
 from __future__ import annotations
 
 import argparse
+import builtins
 import os
 import sys
 import time
@@ -43,13 +46,18 @@ from app.history import sha
 from app.settings import Settings
 from app.stamp import StampError
 from vault import storage
-from vault.base import VaultError
+from vault.base import Changed, VaultError, one_line, plain
 from vault.chain import pin
 from vault.done import Claims, check_file
 from vault.memory import LIMIT, Memory, quoted
 from vault.redact import Cleaner, summary
 from vault.seals import Carried, SealedHistory
 from vault.sessions import Shared, Vault, came_with, encode, known_values, lines_of
+
+
+def print(*text, **options) -> None:
+    """All that this program shows goes through here, so that nothing in it can hide or colour a line, whichever file it came from."""
+    builtins.print(*map(plain, text), **options)
 
 
 def parser() -> argparse.ArgumentParser:
@@ -72,10 +80,11 @@ def parser() -> argparse.ArgumentParser:
     cmd("watch", "log", every={"type": float, "default": 60}, known=known, form=form)
     cmd("add", "log", known=known, form=form)
     cmd("close", "session", known=known)
-    cmd("list"), cmd("removed", "session")
+    cmd("removed", "session")
     look = {"explorer": {"default": "", "help": "an Esplora block explorer, for example https://blockstream.info/api"},
             "headers": {"default": "", "help": "a file with Bitcoin block headers, 160 hex digits each"},
             "stamps": {"action": "append", "default": [], "help": "a folder with a copy of the stamps that was kept somewhere else"}}
+    cmd("list", **look)
     for name in ("verify", "read"):
         cmd(name, "session", key=text, history={"default": "", "help": "your own older copy of the sender's history.jsonl"}, **look,
             seen={"default": "", "help": "a record you saw before: NUMBER:FINGERPRINT"}, text={"default": "", "help": "a readable copy to compare with"})
@@ -86,10 +95,10 @@ def parser() -> argparse.ArgumentParser:
     cmd("log-line", "session")
     cmd("prices").add_argument("session", nargs="?")
     cmd("tour")
-    cmd("stamp", send=flag)
+    cmd("seal"), cmd("stamp", send=flag)
     cmd("done", "claim", author=needed, commit=text, repository=text, session=text, replaces={"type": int, "default": 0})
     claim, number = sub.add_parser("claim").add_subparsers(dest="claim", required=True), {"type": int}
-    cmd("list", under=claim)
+    cmd("list", under=claim, **look)
     cmd("verify", under=claim, **look).add_argument("n", **number)
     cmd("verdict", under=claim, verdict={"required": True, "choices": ["passed", "failed"]}, checker=needed, key=needed, how=needed,
         evidence={"default": "", "help": "a file that shows it; a verdict row of the app is compared with the claim"}).add_argument("n", **number)
@@ -106,7 +115,7 @@ def parser() -> argparse.ArgumentParser:
         keeps={"default": "", "help": "this lesson was meant to replace that block, which is right: do not cancel it"})
     cmd("cancel", "block", under=mem, reason=needed, by=needed, key=text)
     cmd("load", under=mem, limit={"type": int, "default": LIMIT}, about=text, unchecked=flag, seen=text)
-    cmd("verify", under=mem, seen=text)
+    cmd("verify", under=mem, seen=text, **look)
     cmd("trust", "name", "key", under=mem), cmd("checkers", under=mem), cmd("distrust", "name", under=mem)
     cmd("accept-older", under=mem, yes=flag)
     return ap
@@ -151,8 +160,24 @@ def watch(vault: Vault, a) -> int:
     return 0
 
 
+def without_seal(problems: list[str]) -> int:
+    """Said at once, because a record without a seal can be taken out again and nothing would miss it."""
+    for p in problems:
+        print(f"NOT YET SEALED: {p}")
+    if problems:
+        print("Until it has a seal, it could be changed or taken out and nothing would show it. Try again: python3 -m vault seal")
+    return 3 if problems else 0
+
+
 def memory(vault: Vault, a) -> int:
     m = Memory(vault.folder, vault.sealer)
+    code = ask_memory(vault, m, a)
+    for text in m.unread:
+        print(text)
+    return without_seal(m.chain.unsealed) or code
+
+
+def ask_memory(vault: Vault, m: Memory, a) -> int:
     if a.memory == "trust":
         print(m.trust(a.name, a.key))
     elif a.memory == "save":
@@ -178,7 +203,8 @@ def memory(vault: Vault, a) -> int:
         print(m.load(a.limit, a.about, a.unchecked, a.seen))
         return 1 if m.check(a.seen).changed else 0
     else:
-        found = m.check(a.seen)
+        found = m.verify(a.seen)
+        found.add(vault.left_over(), 0, "")
         print(found.text())
         return found.code
     return 0
@@ -187,8 +213,10 @@ def memory(vault: Vault, a) -> int:
 def claim(vault: Vault, a) -> int:
     claims = Claims(vault)
     if a.claim == "verdict":
-        r = claims.judge(a.n, a.verdict, a.checker, a.key, a.how, a.evidence)
-        print(f"Record {r.n}: {a.checker} says {a.verdict}.\n{claims.verify(a.n)[0]}")
+        r, said = claims.judge(a.n, a.verdict, a.checker, a.key, a.how, a.evidence)
+        text, found = claims.verify(a.n)
+        print("\n".join([f"Record {r.n}: {a.checker} says {a.verdict}.", *said, text, found.text()]))
+        return without_seal(claims.chain.unsealed) or found.code
     elif a.claim == "give":
         print(claims.give(a.n, a.file))
     else:
@@ -238,7 +266,7 @@ def run(a) -> int:
             text, found = check_file(a.file, Carried(**look), a.checker, a.session)
             print(f"{text}\n{found.text()}")
             return found.code
-        if a.what == "claim" or not Path(a.session).is_dir():
+        if a.what in ("claim", "list", "memory") or not Path(a.session).is_dir():
             vault.sealer = SealedHistory(vault.folder / "history", **look)
     if a.what == "scan":
         return scan(vault, a)
@@ -247,7 +275,11 @@ def run(a) -> int:
     elif a.what in ("verify", "read"):
         shared = Shared(a.session, a.key, Carried(a.history or came_with(a.session), **look)) if Path(a.session).is_dir() else None
         if a.what == "read":
-            sys.stdout.buffer.write(shared.read() if shared else vault.read(a.session, a.key or None))
+            data = shared.read() if shared else vault.read(a.session, a.key or None)
+            if sys.stdout.isatty():                     # a log can hold what a terminal obeys; a file or another program gets every byte
+                print(data.decode("utf-8", "replace").replace("\t", "    "))
+            else:
+                sys.stdout.buffer.write(data)
             return 0
         seen, text = pin(a.seen) if a.seen else None, Path(a.text).read_bytes() if a.text else None
         found = shared.verify(seen, text) if shared else vault.verify(a.session, a.key or None, seen=seen, text=text)
@@ -275,13 +307,20 @@ def run(a) -> int:
             session = a.log if a.log in vault.sessions() else next((s for s in vault.sessions() if vault.source(s)["log"] == log and vault.is_open(s)), "")
             session = session or vault.start(log, a.form)
             print(f"Session {session}\n{vault.add(session, known=a.known).text()}")
+        elif a.what == "seal":
+            if code := without_seal(vault.seal_waiting()):
+                return code
+            print("Everything in this vault has a seal.")
         elif a.what == "close":
             print("\n".join([vault.close(a.session, a.known).text(), *vault.doubts(a.session), "Closed."]))
         elif a.what == "list":
             for s in vault.sessions():
                 pieces = vault.pieces(s)
                 state = "KEY DESTROYED" if not vault.key_file(s).exists() else "open" if vault.is_open(s) else "closed"
-                print(f"{s}  {state}, {len(pieces)} pieces, {sum(r.body['size'] for r in pieces):,} bytes locked, {vault.source(s)['log'] or 'path wiped'}")
+                print(f"{s}  {state}, {len(pieces)} pieces, {sum(r.body['size'] for r in pieces):,} bytes locked, {one_line(vault.source(s)['log'], 500) or 'path wiped'}")
+            if (found := vault.left_over()).changed:
+                print(found.text())
+                return found.code
         elif a.what == "removed":
             print("\n".join([summary(vault.removed(a.session)), *vault.doubts(a.session),
                              f"This is what the tool noticed. To search the locked session once more: python3 -m vault scan {a.session}"]))
@@ -301,18 +340,22 @@ def run(a) -> int:
         elif a.what == "done":
             claims = Claims(vault)
             r, warnings = claims.seal(a.claim, a.commit, a.author, a.session, a.replaces, a.repository)
-            print("\n".join([f"Claim {r.n}, fingerprint {r.mark}", *([] if claims.chain.proof(r.n) else ["Written down, but NOT YET SEALED"]), *warnings,
+            print("\n".join([f"Claim {r.n}, fingerprint {r.mark}", *warnings,
                              f"Who has checked it, and since when it is shown to exist: python3 -m vault claim verify {r.n}"]))
+            return without_seal(claims.chain.unsealed)
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     a = parser().parse_args(argv)
+    for out in (sys.stdout, sys.stderr):
+        if hasattr(out, "reconfigure"):
+            out.reconfigure(errors="backslashreplace")          # a character that this terminal cannot show is no reason to stop
     try:
         return run(a)
     except (VaultError, OSError) as exc:
         print(f"{'' if isinstance(exc, VaultError) else 'could not do it: '}{exc}", file=sys.stderr)
-        return 2
+        return 1 if isinstance(exc, Changed) else 2
 
 
 if __name__ == "__main__":

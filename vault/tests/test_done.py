@@ -49,6 +49,14 @@ def a_session(vault, tmp_path, name, *texts):
     return s, log
 
 
+def older_claim(claims, text, **body):
+    """A claim as the version before took it, or as somebody with a shell and this tool's own code can still make it."""
+    words = {"salt": os.urandom(32).hex(), "text": text}
+    claims.words_file(len(claims.chain.raws()) + 1).parent.mkdir(parents=True, exist_ok=True)
+    claims.words_file(len(claims.chain.raws()) + 1).write_bytes(canonical(words))
+    return claims.chain.append("done", {"words": print_of(words), "session": {}, "repository": "", "commit": "", "author": "ann", "replaces": 0, **body})
+
+
 def stamped(vault, calendar, at=None):
     """Prepare, send, put into a block, complete."""
     stamper = stamp.OpenTimestamps([calendar.url])
@@ -123,7 +131,7 @@ def test_who_may_give_a_verdict(vault, claims, tmp_path):
 
 
 def test_a_row_of_the_app_as_evidence_has_to_fit_the_claim(vault, claims, tmp_path):
-    claims.seal("The work is done now", COMMIT[:12], "ann")
+    older_claim(claims, "The work is done now", commit=COMMIT[:12])             # sealed by the version that took a short id
     store = Store(tmp_path / "app")
     row = tmp_path / "row.json"
 

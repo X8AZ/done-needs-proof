@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-from vault.base import VaultError
+from vault.base import VaultError, plain
 from vault.done import Claims
 from vault.memory import LIMIT, Memory, person
 from vault.sessions import Vault
@@ -38,9 +38,9 @@ def server(vault: Vault, author: str, limit: int = LIMIT):
     def tool(f):
         def safe(*args, **kwargs):
             try:
-                return f(*args, **kwargs)
+                return plain(f(*args, **kwargs))
             except VaultError as exc:
-                raise ToolError(str(exc)) from None
+                raise ToolError(plain(exc)) from None
         safe.__name__, safe.__doc__, safe.__annotations__, safe.__wrapped__ = f.__name__, f.__doc__, f.__annotations__, f
         app.add_tool(safe, structured_output=False)
         return safe
@@ -48,7 +48,8 @@ def server(vault: Vault, author: str, limit: int = LIMIT):
     @tool
     def seal_done(claim: str, commit: str = "", session: str = "", replaces: int = 0, repository: str = "") -> str:
         """Seal the statement that work is done, BEFORE anyone checks it. claim: what is done and the command that shows it.
-        commit: the git commit id. repository: its name, for example owner/name. session: the id of the locked session; may be left out if exactly one is running.
+        commit: the git commit id in full, 40 or 64 characters. repository: its name, for example owner/name, or its address, without spaces.
+        session: the id of the locked session; may be left out if exactly one is running.
         replaces: the number of an earlier claim that this one corrects."""
         if not session:
             running = [s for s in vault.sessions() if vault.is_open(s)]
@@ -66,7 +67,8 @@ def server(vault: Vault, author: str, limit: int = LIMIT):
         number of a lesson that it corrects; that one stops loading as a fact at once."""
         r = memory.save(lesson, evidence, author, builds_on, replaces)
         said = f"Saved as block {r.n}, NOT CHECKED, by {author}. It loads as a fact only after a trusted checker who is not {author} has passed it."
-        return "\n".join([said, *memory.remarks(memory.look(str(r.n))[1], memory.state())])
+        said += "".join(f"\nNOT YET SEALED: {p}" for p in memory.chain.unsealed)
+        return "\n".join([said, *memory.unread, *memory.remarks(memory.look(str(r.n))[1], memory.state())])
 
     @tool
     def load_memory(about: str = "", include_unchecked: bool = False, seen: str = "") -> str:

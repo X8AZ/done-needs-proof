@@ -404,7 +404,25 @@ def test_the_history_takes_fingerprints_only_and_notices_edits(tmp_path):
     db.close()
     with pytest.raises(SealError, match="does not follow from the row before"):
         h.check(sha(b"b"), b)
-    assert h.sealed(sha(b"h")) is None
+    with pytest.raises(SealError, match="was changed or damaged"):               # never a silent "cannot tell"
+        h.sealed(sha(b"h"))
+
+
+def test_a_history_cut_off_by_a_power_cut_goes_on(tmp_path):
+    """Killed while the tables were made, or in the middle of a row: that is no change, and the next record gets its seal."""
+    for made in ("", "create table seen (mark text primary key)", "create table history (book text, seq int, row blob, primary key (book, seq)) without rowid"):
+        shutil.rmtree(tmp_path / "h", ignore_errors=True), (tmp_path / "h").mkdir()
+        db = sqlite3.connect(tmp_path / "h/done-check.sqlite3")
+        db.execute(made or "select 1")
+        db.commit(), db.close()
+        h = SealedHistory(tmp_path / "h")
+        assert h.sealed(sha(b"h")) == [] and h.check(sha(b"a"), h.seal(sha(b"a"), sha(b"h"))).kind == "sealed"
+    for i in range(300):
+        h.seal(sha(b"%d" % i), sha(b"h"))
+    subprocess.run([sys.executable, "-c", "import os, sqlite3, sys; db = sqlite3.connect(sys.argv[1], isolation_level=None); db.execute('pragma cache_size=2'); "
+                    "db.execute('begin immediate'); db.execute('update history set row = zeroblob(400)'); os.kill(os.getpid(), 9)", str(h.file)])
+    assert Path(f"{h.file}-journal").exists()                                   # SQLite was cut off with half of it written
+    assert SealedHistory(tmp_path / "h").load() == h.rows
 
 
 def test_planned_storage_is_off(three, vault):

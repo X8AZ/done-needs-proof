@@ -6,16 +6,19 @@ A folder holds `records.jsonl` and `proofs/NNNNNN`. Sessions, "done" claims and 
 from __future__ import annotations
 
 import json
+import re
 import secrets
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from app.history import moment
-from app.verify import DRIFT, LATE, day
-from vault.base import FIRST, VaultError, append_line, canonical, now, sha, write
+from app.verify import DRIFT, LATE, day, spans
+from vault.base import FIRST, Changed, VaultError, append_line, canonical, now, one_line, read_some, sha, write
 from vault.seals import Sealer, SealError, Standing
 
 SLACK = 600             # seconds between a record and its seal, or by which a clock may be set back, that nobody is told about
+MOST, MOST_PROOF = 256 << 20, 4 << 20       # bytes of one file of records, and of one proof
+DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
 PARTS = {"v", "chain", "n", "ts", "kind", "body", "salt", "prev"}
 
 
@@ -44,8 +47,10 @@ def read(raw: bytes) -> Record:
         r = json.loads(raw)
         if canonical(r) != raw or not PARTS <= set(r) <= PARTS | {"sig"} or r["v"] != 1 or type(r["n"]) is not int \
                 or not isinstance(r["body"], dict) or not all(isinstance(r[k], str) for k in ("chain", "ts", "kind", "salt", "prev")) \
-                or not isinstance(r.get("sig", ""), str) or len(bytes.fromhex(r["salt"])) != 32:
+                or not isinstance(r.get("sig", ""), str) or len(bytes.fromhex(r["salt"])) != 32 \
+                or not DATE.fullmatch(r["ts"]):
             raise ValueError
+        json.dumps(r, ensure_ascii=False).encode()              # half a character, which JSON can hold, is a ValueError here and not a crash later
     except (ValueError, KeyError, TypeError, RecursionError):
         raise VaultError("not a record written by this tool") from None
     return Record(raw, r["n"], r["ts"], r["kind"], r["body"], r["prev"], r["chain"], r.get("sig", ""))
@@ -65,11 +70,18 @@ class Findings:
     def code(self) -> int:
         return 1 if self.changed else 3 if self.open or self.dates else 0
 
+    def add(self, other: "Findings", n: int, name: str) -> None:
+        """What was found about something else that this one rests on, under its name, and nothing twice."""
+        self.changed += [(n, name + what) for _, what in other.changed if name + what not in [x for _, x in self.changed]]
+        for mine, theirs in ((self.open, other.open), (self.dates, other.dates), (self.notes, other.notes)):
+            mine += [name + what for what in theirs if name + what not in mine]
+
     def text(self) -> str:
-        lines = [f"CHANGED  {what}" for _, what in sorted(self.changed)[:20]]
-        if len(self.changed) > 20:
-            lines.append(f"CHANGED  ... and {len(self.changed) - 20} more")
-        lines += [f"{word:<8} {x}" for word, found in (("DATE", self.dates), ("NOT YET", self.open), ("note", self.notes)) for x in found[:20]]
+        """Each finding on a line of its own. Some of the words in it come from files that anybody may have written, so this is where they are
+        made harmless, whoever put them in."""
+        lines = []
+        for word, found in (("CHANGED", [what for _, what in sorted(self.changed)]), ("DATE", self.dates), ("NOT YET", self.open), ("note", self.notes)):
+            lines += [f"{word:<8} {one_line(x, 700)}" for x in found[:20]] + [f"{word:<8} ... and {len(found) - 20} more"] * (len(found) > 20)
         return "\n".join([*lines, {0: "RESULT   The same as what was sealed.", 1: "RESULT   NOT the same as what was sealed.",
                                    3: "RESULT   No sign of a change, but not all of it is protected (see NOT YET and DATE)."}[self.code]])
 
@@ -81,11 +93,17 @@ def set_back(earlier: str, later: str) -> bool:
         return False                                    # said by weigh()
 
 
-def weigh(found: Findings, r: Record, s: Standing) -> bool:
-    """Write down what the seal says about a record, and whether the record's own date fits. False if it is the seal of something else."""
+def weigh(found: Findings, r: Record, s: Standing, of: bytes = b"") -> bool:
+    """Write down what the seal says about a record, and whether the record's own date fits. False if it is the seal of something else.
+    `of`: the history that the record belongs to. A seal made under another name would never be missed there, so it does not count."""
     if s.kind == "wrong":
         found.changed.append((r.n, f"record {r.n} is not the one that was sealed: {s.says}"))
         return False
+    if of and s.of and s.of != of.hex():
+        found.changed.append((r.n, f"record {r.n} was sealed under the name of another history, where nobody would miss it. This tool does not do that"))
+        return False
+    if s.date:
+        found.dates.append(f"record {r.n}: {s.date}")
     if s.kind != "sealed":
         found.open.append(f"record {r.n}: {s.says}")
     try:
@@ -121,10 +139,11 @@ class Chain:
     def __init__(self, folder: Path, name: str, sealer: Sealer, only: bool = False):
         self.folder, self.name, self.sealer, self.only = Path(folder), name, sealer, only
         self.file = self.folder / "records.jsonl"
+        self.unsealed: list[str] = []               # what went wrong with the seal of the last record that was added
 
     def raws(self) -> list[bytes]:
         """A last line that was never finished (the machine stopped while writing) does not count and is written over."""
-        data = self.file.read_bytes() if self.file.exists() else b""
+        data = read_some(self.file, MOST) if self.file.exists() else b""
         return data.split(b"\n")[:-1]
 
     def records(self) -> list[Record]:
@@ -133,7 +152,7 @@ class Chain:
             try:
                 out.append(read(raw))
             except VaultError:
-                raise VaultError(f"record {i} of {self.name} was changed or is damaged") from None
+                raise Changed(f"record {i} of {one_line(self.name, 40)} was changed or is damaged") from None
         return out
 
     def history(self) -> bytes:
@@ -153,7 +172,7 @@ class Chain:
         if self.file.exists() and self.file.stat().st_size != sum(len(r) + 1 for r in raws):
             write(self.file, b"".join(r + b"\n" for r in raws))
         append_line(self.file, record.raw)
-        self.seal()
+        self.unsealed = self.seal()
         return record
 
     def append(self, kind: str, body: dict) -> Record:
@@ -164,7 +183,7 @@ class Chain:
 
     def proof(self, n: int) -> bytes:
         f = self.proof_file(n)
-        return f.read_bytes() if f.is_file() else b""
+        return read_some(f, MOST_PROOF) if f.is_file() else b""
 
     def seal(self) -> list[str]:
         """Hand over what has no proof yet, and fetch better proofs. Returns what went wrong: the records are kept either way."""
@@ -183,7 +202,7 @@ class Chain:
         return problems
 
     def missing(self) -> set[str]:
-        """Fingerprints that were sealed in this history and belong to no record here."""
+        """Fingerprints that were sealed in this history and belong to no record here. SealError if the sealer's own books were changed."""
         of = self.history()
         return set(self.sealer.sealed(of) or ()) - {sha(raw).hex() for raw in self.raws()} if of else set()
 
@@ -192,6 +211,7 @@ class Chain:
         here. `given_up`: missing ones that the owner has accepted as gone."""
         found, out, before, wrong, broken = Findings(), [], FIRST, 0, False
         raws, blocks, damaged, sealed = self.raws(), [], False, 0
+        of, unprotected = self.history(), {}
         for n, raw in enumerate(raws, 1):
             try:
                 r = read(raw)
@@ -209,20 +229,36 @@ class Chain:
             if (last := next((x for x in reversed(out) if x), None)) and r.ts < last.ts and set_back(last.ts, r.ts):
                 found.dates.append(f"record {n} is dated {r.ts}, before the one above it ({last.ts}): it was dated back, or a clock was wrong")
             before = r.mark
-            proof = self.proof(n)
+            try:
+                proof = self.proof(n)
+            except (VaultError, OSError) as exc:
+                found.changed.append((n, f"the seal of record {n} cannot be read: {exc}"))
+                out.append(r)
+                continue
             if not proof:
-                found.open.append(f"record {n} has no seal")
+                found.open.append(f"record {n} has no seal, so nothing would show that it was changed or taken out")
             elif not damaged:
                 try:
                     s = self.sealer.check(r.fingerprint, proof)
-                    wrong += not weigh(found, r, s)
+                    fits = weigh(found, r, s, of)
+                    wrong += s.kind == "wrong"
+                    if n == 1 and not fits and not self.only:
+                        of = b""                        # the history is named after this very record: said once is enough
+                    if s.open and fits:
+                        unprotected.setdefault(s.open, []).append(n)
                     sealed += s.kind == "sealed"
                     blocks += [s.block] if s.block else []
                 except SealError as exc:                # said once, and no seal is worth anything then
                     damaged = True
                     found.changed.append((n, str(exc)))
             out.append(r)
-        missing = self.missing() - given_up
+        found.open += [f"record{'s' * (len(ns) > 1)} {spans(ns)}: {why}" for why, ns in unprotected.items()]
+        try:
+            missing = self.missing() - given_up
+        except SealError as exc:                        # what is missing cannot be told then, and that is no reason to say nothing
+            missing = set()
+            if not damaged:
+                found.changed.append((len(raws) + 1, str(exc)))
         if len(missing) > wrong:                        # a changed record is missing in its old form too, and is named above
             found.gone = len(missing) - wrong
             which = "some records are gone" if broken else "the last records are gone"
