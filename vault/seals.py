@@ -1,7 +1,7 @@
 """The small agreement between this folder and whatever keeps the sealed history.
 
-A `Sealer` is handed a 32-byte fingerprint, never the thing itself, and gives back a proof. What is inside the proof is the
-sealer's own business. The history being built in app/ (numbered rows, outside stamps) can be put behind these three calls;
+A `Sealer` is handed 32-byte fingerprints, never the thing itself, and gives back a proof. What is inside the proof is the
+sealer's own business. The history being built in app/ (numbered rows, outside stamps) can be put behind these four calls;
 that is not done here. `Journal` is a stand-in for trying things out: a numbered list in a file on this machine.
 """
 
@@ -28,8 +28,13 @@ class Standing:
 class Sealer(Protocol):
     name: str
 
-    def seal(self, fingerprint: bytes) -> bytes:
-        """A proof for these 32 bytes. SealError if it cannot be made now; it is tried again later."""
+    def seal(self, fingerprint: bytes, history: bytes) -> bytes:
+        """A proof for these 32 bytes. `history` is the fingerprint of the first record of the history it belongs to, so that a missing
+        record can be noticed later. SealError if it cannot be made now; it is tried again later."""
+
+    def sealed(self, history: bytes) -> list[str] | None:
+        """The fingerprints (as hex) of everything sealed in this history, or None if this sealer does not keep them apart. With None, records
+        cut off at the end are noticed only by someone who has seen them."""
 
     def check(self, fingerprint: bytes, proof: bytes) -> Standing:
         """What the proof is worth today."""
@@ -65,13 +70,16 @@ class Journal:
             self.known, self.stamp = rows, stamp
         return self.known
 
-    def seal(self, fingerprint: bytes) -> bytes:
-        if type(fingerprint) is not bytes or len(fingerprint) != 32:
-            raise TypeError("only a 32-byte fingerprint is ever handed to a sealer")
+    def seal(self, fingerprint: bytes, history: bytes) -> bytes:
+        if any(type(x) is not bytes or len(x) != 32 for x in (fingerprint, history)):
+            raise TypeError("only 32-byte fingerprints are ever handed to a sealer")
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with Busy(self.path.with_suffix(".lock")):
-            rows = self.rows()
-            raw = canonical({"n": len(rows) + 1, "ts": now(), "fingerprint": fingerprint.hex(), "prev": sha(rows[-1]).hex() if rows else FIRST})
+            rows, new = self.rows(), {"fingerprint": fingerprint.hex(), "history": history.hex()}
+            for n, raw in enumerate(rows, 1):           # sealed already, and only the proof was lost: the old line still counts
+                if new["fingerprint"].encode() in raw and new.items() <= json.loads(raw).items():
+                    return canonical({"journal line": n, "is": sha(raw).hex()})
+            raw = canonical({**new, "n": len(rows) + 1, "ts": now(), "prev": sha(rows[-1]).hex() if rows else FIRST})
             append_line(self.path, raw)
         return canonical({"journal line": len(rows) + 1, "is": sha(raw).hex()})
 
@@ -96,3 +104,9 @@ class Journal:
 
     def newer(self, fingerprint: bytes, proof: bytes) -> bytes | None:
         return None
+
+    def sealed(self, history: bytes) -> list[str] | None:
+        try:
+            return [json.loads(raw)["fingerprint"] for raw in self.rows() if b'"history":"%s"' % history.hex().encode() in raw]
+        except SealError:
+            return None                                 # check() says what is wrong with the journal

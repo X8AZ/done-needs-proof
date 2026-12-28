@@ -563,5 +563,110 @@
     "kept": false
    }
   ]
+ },
+ "e": {
+  "written by": "claude-fable-5-2",
+  "detector as in commit": "03d9b88",
+  "found": 110,
+  "secrets": 118,
+  "by difficulty": {
+   "plain": "60 of 62",
+   "awkward": "39 of 41",
+   "very hard": "11 of 15"
+  },
+  "harmless kept": 119,
+  "harmless": 125,
+  "removals": 155,
+  "not in the file": 0,
+  "missed": [
+   {
+    "file": "session.jsonl",
+    "kind": "Grafana admin password (human)",
+    "where": "chat sentence with no password keyword: 'admin / <value>'",
+    "difficulty": "awkward",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "AES-256 key (hex)",
+    "where": "bytes.fromhex(...) literal bound to a one-letter name in code",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "Supabase service-role JWT",
+    "where": "one token hard-wrapped over several lines of a table in tool output (value lists the pieces in order)",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "sudo/SSH passphrase (human)",
+    "where": "chat sentence without any keyword: 'use <value> when it prompts'",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "Rails master.key",
+    "where": "bare 32-hex line, the entire output of cat config/master.key",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "WordPress database password",
+    "where": "define('DB_PASSWORD', ...) in wp-config.php",
+    "difficulty": "plain",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "WordPress AUTH_KEY salt",
+    "where": "define('AUTH_KEY', ...) with heavy punctuation",
+    "difficulty": "awkward",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "Django SECRET_KEY",
+    "where": "Python assignment in settings.py shown by grep",
+    "difficulty": "plain",
+    "found": false
+   }
+  ],
+  "wrongly removed": [
+   {
+    "file": "session.jsonl",
+    "kind": "placeholder database url in README",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "long test name",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "compose variable reference",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "JSON naming an env var, not a secret",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "idempotency key uuid",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "SOPS-encrypted value (ciphertext)",
+    "kept": false
+   }
+  ]
  }
 }

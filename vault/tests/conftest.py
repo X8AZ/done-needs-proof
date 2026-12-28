@@ -1,6 +1,8 @@
 import json
-import socket
-import sys
+import os
+import runpy
+import tempfile
+from pathlib import Path
 
 import pytest
 
@@ -8,13 +10,20 @@ from vault import age
 from vault.sessions import Vault
 
 
-def no_network(event, args):
-    """For the whole test run: nothing in vault/ may open a connection. Local pipes between processes are fine."""
-    if event in ("socket.getaddrinfo", "socket.gethostbyname") or event == "socket.connect" and getattr(args[0], "family", None) != socket.AF_UNIX:
-        raise AssertionError(f"vault/ tried to use the network: {event} {args[1:]}")
+GUARD, ATTEMPTS = Path(__file__).parent / "no_network", Path(tempfile.mkdtemp()) / "attempts"
+os.environ["NETWORK_ATTEMPTS"] = str(ATTEMPTS)
+os.environ["PYTHONPATH"] = os.pathsep.join([str(GUARD), *filter(None, [os.environ.get("PYTHONPATH")])])     # for every program a test starts
+runpy.run_path(str(GUARD / "sitecustomize.py"))                                                             # for this one
 
 
-sys.addaudithook(no_network)
+@pytest.fixture(autouse=True)
+def nothing_outside(tmp_path_factory, monkeypatch):
+    """No network, and nothing written to the home folder of whoever runs the tests."""
+    monkeypatch.setenv("DONE_VAULT_STATE", str(tmp_path_factory.mktemp("state")))
+    yield
+    used = ATTEMPTS.read_text() if ATTEMPTS.exists() else ""
+    ATTEMPTS.unlink(missing_ok=True)
+    assert not used, f"vault/ tried to use the network:\n{used}"
 
 
 def pytest_sessionstart(session):

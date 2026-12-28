@@ -2,6 +2,7 @@
 
     python3 -m vault init --recovery FILE          make a vault; FILE gets the recovery key and must be kept somewhere else
     python3 -m vault scan LOG [--reveal]           show what would be removed from a log; locks nothing
+    python3 -m vault scan ID [--reveal]            search a locked session once more: what is still in it? Do this before you share it
     python3 -m vault watch LOG [--every SECONDS]   lock a log piece by piece while the session runs (stop with Ctrl-C)
     python3 -m vault add LOG-OR-ID                 lock what is new, once
     python3 -m vault close ID                      lock the rest and say that this was all
@@ -15,7 +16,7 @@
     python3 -m vault log-line ID                   the Session-Log line for a commit message
     python3 -m vault prices [ID]                   what outside storage would cost (none of it is built)
     python3 -m vault done CLAIM --author NAME [--commit ID] [--session ID]
-    python3 -m vault memory save | check | cancel | load | verify | trust       (each has --help)
+    python3 -m vault memory save | show | check | cancel | load | verify | trust | checkers | distrust | accept-older     (each has --help)
     python3 -m vault connector --author NAME       the MCP server
 
 The vault is ~/.done-vault, or --vault FOLDER before the command, or DONE_VAULT.
@@ -34,18 +35,10 @@ from vault import storage
 from vault.base import VaultError
 from vault.chain import pin
 from vault.done import Claims
-from vault.memory import LIMIT, Memory
+from vault.memory import LIMIT, Memory, quoted
 from vault.redact import Cleaner, summary
 from vault.seals import Journal
-from vault.sessions import Shared, Vault, encode, lines_of
-
-
-def values(path: str) -> tuple[str, ...]:
-    """Secrets the owner names: one on each line, or NAME=value as in a .env file. Read, used, not kept."""
-    if not path:
-        return ()
-    rows = [line.strip() for line in Path(path).read_text().splitlines()]
-    return tuple(v for r in rows if r and r[0] != "#" and len(v := r.partition("=")[2].strip("\"'") if r.partition("=")[0].isidentifier() and "=" in r else r) >= 4)
+from vault.sessions import Shared, Vault, encode, known_values, lines_of
 
 
 def parser() -> argparse.ArgumentParser:
@@ -62,7 +55,7 @@ def parser() -> argparse.ArgumentParser:
         return p
     needed, text, flag, many = {"required": True}, {"default": ""}, {"action": "store_true"}, {"action": "append", "default": []}
     cmd("init", recovery=needed)
-    known = {"default": "", "help": "a file with secrets of yours that must go, one on each line or NAME=value"}
+    known = {"default": "", "help": "a file with secrets of yours that must go, one on each line or NAME=value; remembered for the session; 'none' ends that"}
     form = {"choices": ["jsonl", "text"], "default": ""}
     cmd("scan", "log", reveal=flag, known=known, form=form)
     cmd("watch", "log", every={"type": float, "default": 60}, known=known, form=form)
@@ -82,19 +75,29 @@ def parser() -> argparse.ArgumentParser:
     cmd("connector", author=needed, limit={"type": int, "default": LIMIT})
     mem = sub.add_parser("memory").add_subparsers(dest="memory", required=True)
     cmd("save", "lesson", under=mem, evidence=needed, author=needed, builds_on=many, replaces=text)
-    cmd("check", "block", under=mem, verdict={"required": True, "choices": ["passed", "failed"]}, checker=needed, key=needed, how=needed)
+    cmd("show", "block", under=mem)
+    cmd("check", "block", under=mem, verdict={"required": True, "choices": ["passed", "failed"]}, checker=needed, key=needed, how=needed,
+        cancels={"default": "", "help": "this lesson corrects that block, which is wrong: cancel it for good"},
+        keeps={"default": "", "help": "this lesson was meant to replace that block, which is right: do not cancel it"})
     cmd("cancel", "block", under=mem, reason=needed, by=needed, key=text)
     cmd("load", under=mem, limit={"type": int, "default": LIMIT}, about=text, unchecked=flag, seen=text)
     cmd("verify", under=mem, seen=text)
-    cmd("trust", "name", "key", under=mem)
+    cmd("trust", "name", "key", under=mem), cmd("checkers", under=mem), cmd("distrust", "name", under=mem)
+    cmd("accept-older", under=mem, yes=flag)
     return ap
 
 
-def scan(a) -> int:
-    lines = lines_of(Path(a.log).read_bytes())
-    cleaner = Cleaner(a.form or ("jsonl" if a.log.endswith(".jsonl") else "text"), values(a.known))
-    _, removed = cleaner.feed(lines)
-    print(summary(removed))
+def scan(vault: Vault, a) -> int:
+    locked = a.log in vault.sessions()
+    if locked:
+        cleaner, removed, remarks = vault.look_again(a.log)
+        print("\n".join(["Searched the locked session itself. What is named here is STILL IN IT:" if removed else "Searched the locked session itself.",
+                         summary(removed, cleaner.left).replace("Removed ", "Found ", 1), *vault.doubts(a.log), *remarks]))
+    else:
+        known, problems = known_values(a.known) if a.known else ((), [])
+        cleaner = Cleaner(a.form or ("jsonl" if a.log.endswith(".jsonl") else "text"), known)
+        _, removed = cleaner.feed(lines_of(Path(a.log).read_bytes()))
+        print("\n".join([summary(removed, cleaner.left), *problems]))
     if a.reveal:
         shown = {r.number: r for r in removed}
         firsts = {}
@@ -103,7 +106,7 @@ def scan(a) -> int:
         for number in sorted(shown):
             print(f"#{number}  {shown[number].kind}, line {shown[number].line}: {encode(firsts[number]).decode('utf-8', 'replace')!r}")
     else:
-        print("Nothing was locked. Add --reveal to see the values themselves, on this screen only.")
+        print(("" if locked else "Nothing was locked. ") + "Add --reveal to see the values themselves, on this screen only.")
     return 0
 
 
@@ -113,12 +116,12 @@ def watch(vault: Vault, a) -> int:
     print(f"Session {session}. New lines are locked every {a.every:g} seconds. Stop with Ctrl-C.", flush=True)
     try:
         while True:
-            added = vault.add(session, known=values(a.known))
+            added = vault.add(session, known=a.known)
             if added.pieces:
                 print(added.text(), flush=True)
             time.sleep(max(a.every, 0.2))
     except KeyboardInterrupt:
-        print(vault.add(session, known=values(a.known)).text())
+        print(vault.add(session, known=a.known).text())
         print(f"Stopped. The session is still open: go on with the same command, or end it with: python3 -m vault close {session}")
     return 0
 
@@ -129,10 +132,20 @@ def memory(vault: Vault, a) -> int:
         print(m.trust(a.name, a.key))
     elif a.memory == "save":
         r = m.save(a.lesson, a.evidence, a.author, a.builds_on, a.replaces)
-        print(f"Block {r.n}, NOT CHECKED: {r.body['lesson']}")
+        print("\n".join([f"Block {r.n}, NOT CHECKED: {quoted(r.body['lesson'], 600)}", *m.remarks(m.look(str(r.n))[1], m.state())]))
+    elif a.memory == "show":
+        print(m.show(a.block))
     elif a.memory == "check":
-        r = m.judge(a.block, a.verdict, a.checker, a.key, a.how)
-        print(f"Block {r.n}: {a.checker} says {a.verdict}: {r.body['lesson']}")
+        r = m.judge(a.block, a.verdict, a.checker, a.key, a.how, a.cancels, a.keeps)
+        print(f"Block {r.n}: {a.checker} says {a.verdict}. The lesson now:\n{m.show(a.block)}")
+    elif a.memory == "checkers":
+        print("\n".join(f"{name}, trusted since {since}, key {m.checkers()[name]}" for name, since in m.since().items()) or "Nobody is trusted to check.")
+    elif a.memory == "distrust":
+        print(m.distrust(a.name))
+    elif a.memory == "accept-older":
+        if not a.yes:
+            raise VaultError("only for an older copy that you put back yourself. Cancellations written after it are lost. If that is what you want, add --yes")
+        print(m.accept_older())
     elif a.memory == "cancel":
         r = m.cancel(a.block, a.reason, a.by, a.key)
         print(f"Block {r.n}. " + ("Cancelled for good." if a.key else "The lesson no longer loads, until a checker passes it again."))
@@ -149,7 +162,7 @@ def memory(vault: Vault, a) -> int:
 def run(a) -> int:
     vault = Vault(a.vault)
     if a.what == "scan":
-        return scan(a)
+        return scan(vault, a)
     if a.what == "init":
         print(vault.init(a.recovery))
     elif a.what in ("verify", "read"):
@@ -178,16 +191,17 @@ def run(a) -> int:
             log = str(Path(a.log).expanduser().absolute())
             session = a.log if a.log in vault.sessions() else next((s for s in vault.sessions() if vault.source(s)["log"] == log and vault.is_open(s)), "")
             session = session or vault.start(log, a.form)
-            print(f"Session {session}\n{vault.add(session, known=values(a.known)).text()}")
+            print(f"Session {session}\n{vault.add(session, known=a.known).text()}")
         elif a.what == "close":
-            print(vault.close(a.session, values(a.known)).text() + "\nClosed.")
+            print("\n".join([vault.close(a.session, a.known).text(), *vault.doubts(a.session), "Closed."]))
         elif a.what == "list":
             for s in vault.sessions():
                 pieces = vault.pieces(s)
-                state = "open" if vault.is_open(s) else "closed" if vault.key_file(s).exists() else "KEY DESTROYED"
-                print(f"{s}  {state}, {len(pieces)} pieces, {sum(r.body['size'] for r in pieces):,} bytes locked, {vault.source(s)['log']}")
+                state = "KEY DESTROYED" if not vault.key_file(s).exists() else "open" if vault.is_open(s) else "closed"
+                print(f"{s}  {state}, {len(pieces)} pieces, {sum(r.body['size'] for r in pieces):,} bytes locked, {vault.source(s)['log'] or 'path wiped'}")
         elif a.what == "removed":
-            print(summary(vault.removed(a.session)))
+            print("\n".join([summary(vault.removed(a.session)), *vault.doubts(a.session),
+                             f"This is what the tool noticed. To search the locked session once more: python3 -m vault scan {a.session}"]))
         elif a.what == "share":
             to = Path(a.to).read_text().strip() if a.to and not a.to.startswith("age1") else a.to
             print(vault.share(a.session, a.folder, to))

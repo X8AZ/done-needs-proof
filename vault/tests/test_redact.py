@@ -172,6 +172,8 @@ FORMS = {
     "cookie row": (f"sessionid|{C32}|.example.org", C32), "made by openssl": ("$ openssl rand -hex 32\n" + HEX, HEX),
     "authenticator": ("type this into your authenticator: JBSWY3DPEHPK3PXPQK2LM7NA", "JBSWY3DPEHPK3PXPQK2LM7NA"),
     "authenticator, grouped": ("Your TOTP setup key: JBSW Y3DP EHPK 3PXP QK2L M7NA", "Y3DP EHPK"), "wallet as numbers": (NUMBERS, NUMBERS[20:80]),
+    "php": ("define( 'DB_PASSWORD', 'i3@Om%k^1ZQ!FyxG' );", "i3@Om%k^1ZQ!FyxG"), "starts with a dollar": ("SECRET_KEY = '$7%**4tn5x8$xd2j$u+l9m4+2c1!@$5*fcw3br9^c'", "4tn5x8$xd2j"),
+    "a key file shown": ("me@x:~$ cat config/master.key; echo\n" + HEX[:32], HEX[:32]),
     "reset link": (f"https://app.example.org/reset/{HEX[:40]}", HEX[:40]), "net use": (f"net use \\\\srv\\x /user:ann {P}", P),
     **{f"label {i}": (f"{label}{P}", P) for i, label in enumerate(["\u5bc6\u7801\u662f ", "\u5bc6\u7801\uff1a", "\u30d1\u30b9\u30ef\u30fc\u30c9: ", "password\uff1a", "\ube44\ubc00\ubc88\ud638: ",
        "\u092a\u093e\u0938\u0935\u0930\u094d\u0921: ", "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631: "])},
@@ -191,7 +193,9 @@ def test_look_alikes_of_those_forms_are_kept():
     certificate = base64.b64encode(b"\x30\x82\x04\xa4\x30\x82\x03\x8c" + rnd.randbytes(900)).decode()
     for text in (base64.b64encode(b"plain words, nothing else here. " * 60).decode(), picture, certificate, "plain words in hex".encode().hex(),
                  "<name>blue-Lamp-42</name>", "description: |\n  blue lamp 42 is the name\n", '<input type="text" value="blue-Lamp-42">', json.dumps(list(range(64))),
-                 "https://github.com/a/b/commit/" + HEX[:40], "a\tb\tc\nd\te\tf\n", "the authenticator app shows THESE CAPITAL WORDS HERE", "\u5bc6\u7801\u662f\u4ec0\u4e48"):
+                 "https://github.com/a/b/commit/" + HEX[:40], "a\tb\tc\nd\te\tf\n", "cat deploy_key.pub\n\n$ git rev-parse HEAD\n" + HEX[:40],
+                 '"secret_key_env": "STRIPE_SECRET_KEY" and ${STRIPE_SECRET_KEY:?missing}', "test_api_key::test_expired_token_is_rejected_with_401 FAILED", "PASSWORD=${X}", "password = $1",
+                 "the authenticator app shows THESE CAPITAL WORDS HERE", "\u5bc6\u7801\u662f\u4ec0\u4e48"):
         assert clean(text)[0] == text
 
 

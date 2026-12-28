@@ -174,6 +174,7 @@ def logs(files: list[str], piece: int = PIECE) -> dict:
 
 def memory(out: str, n: int = 100) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
+        os.environ["DONE_VAULT_STATE"] = f"{tmp}/state"     # not in the user's own home folder
         vault, key = Vault(Path(tmp) / "v"), Path(tmp) / "bob"
         vault.init(Path(tmp) / "recovery.key")
         subprocess.run([ssh_keygen(), "-q", "-t", "ed25519", "-N", "", "-f", str(key)], check=True)

@@ -1,12 +1,14 @@
 import json
 import lzma
 import os
+import re
 import shutil
 import signal
 import subprocess
 import sys
 import time
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 
@@ -121,11 +123,12 @@ def test_watch_survives_a_kill(vault, log):
     args = [sys.executable, "-u", "-m", "vault", "--vault", str(vault.folder), "watch", str(log), "--every", "0.2"]
 
     def run(sign, text):
-        p = subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE, text=True)
+        p = subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE, text=True,
+                             preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL))       # a run in the background ignores Ctrl-C
         with log.open("a") as f:
             f.write(line(text))
         deadline = time.time() + 40
-        while time.time() < deadline and not (vault.sessions() and log.stat().st_size == max([x["to"] for x in vault.places(vault.sessions()[0]).values()] or [0])):
+        while time.time() < deadline and not (vault.sessions() and log.stat().st_size == max([x["to"] for x in vault.notes(vault.sessions()[0])["pieces"].values()] or [0])):
             time.sleep(0.1)
         p.send_signal(sign)
         return p.communicate(timeout=40)[0]
@@ -188,6 +191,9 @@ def test_cut_off_tail(vault, three):
     assert "the last records are gone" in said(vault.verify(three))
     for n in (3, 4):
         (folder / "proofs" / f"{n:06}").unlink()
+    found = vault.verify(three)                                                  # the journal knows that there were more
+    assert found.code == 1 and "the last records are gone: 2 more were sealed" in said(found) and "piece 3" in said(found)
+    vault.sealer.sealed = lambda history: None                                   # a sealer that cannot tell
     found = vault.verify(three)
     assert found.code == 3 and "never closed" in found.text()                    # all that can be said without an earlier look
     assert "was seen before and is gone" in said(vault.verify(three, seen=(seen.n, seen.mark)))
@@ -201,7 +207,8 @@ def test_a_rewritten_journal_is_caught_with_an_older_copy(vault, three, tmp_path
     (out / "journal.jsonl").unlink()
     forged = Journal(out / "journal.jsonl")
     for n, raw in enumerate((out / "records.jsonl").read_bytes().splitlines(), 1):
-        (out / "proofs" / f"{n:06}").write_bytes(forged.seal(sha(raw)))
+        first = first if n > 1 else sha(raw)
+        (out / "proofs" / f"{n:06}").write_bytes(forged.seal(sha(raw), first))
     assert Shared(out, out / "key.txt").verify().code == 0                       # the sender's own journal shows nothing against the sender
     assert Shared(out, out / "key.txt", Journal(tmp_path / "mine.jsonl")).verify().code == 1
 
@@ -343,10 +350,10 @@ class Slow:
     def __init__(self):
         self.mood, self.given = "down", []
 
-    def seal(self, fingerprint):
+    def seal(self, fingerprint, history):
         if self.mood == "down":
             raise SealError("nobody answers")
-        self.given.append(fingerprint)
+        self.given += [fingerprint, history]
         return b"promise"
 
     def check(self, fingerprint, proof):
@@ -354,6 +361,9 @@ class Slow:
 
     def newer(self, fingerprint, proof):
         return b"final" if self.mood == "final" else None
+
+    def sealed(self, history):
+        return None
 
 
 def test_a_sealer_that_fails_or_takes_its_time(vault, log):
@@ -373,9 +383,11 @@ def test_a_sealer_that_fails_or_takes_its_time(vault, log):
 
 def test_the_journal_takes_fingerprints_only_and_notices_edits(tmp_path):
     j = Journal(tmp_path / "j")
-    with pytest.raises(TypeError):
-        j.seal(b"the text itself")
-    a, b = j.seal(sha(b"a")), j.seal(sha(b"b"))
+    for bad in ((b"the text itself", sha(b"h")), (sha(b"a"), b"the name of it")):
+        with pytest.raises(TypeError):
+            j.seal(*bad)
+    a, b = j.seal(sha(b"a"), sha(b"h")), j.seal(sha(b"b"), sha(b"h"))
+    assert j.seal(sha(b"a"), sha(b"h")) == a and len(j.rows()) == 2 and j.sealed(sha(b"h")) == [sha(b"a").hex(), sha(b"b").hex()]
     assert j.check(sha(b"a"), a).kind == "sealed" and j.check(sha(b"b"), a).kind == "wrong"
     for bad in (b"", b"[]", b"{}", b'{"is":"x","journal line":99}', b'{"is":"x","journal line":0}', b'{"is":"x","journal line":true}'):
         assert j.check(sha(b"a"), bad).kind == "wrong"
@@ -445,3 +457,265 @@ def test_command_line(vault, log, tmp_path):
     cli(vault, "verify", "nosuch", ok=2)
     os.remove(vault.folder / "owner.pub")
     assert "there is no vault" in cli(vault, "list", ok=2)
+
+
+# -- found by independent attackers: each of these failed before it was fixed ------------------------------------------------------------
+
+def everything(vault):
+    return b"".join(p.read_bytes() for p in vault.folder.rglob("*") if p.is_file())
+
+
+@pytest.fixture
+def many(vault, tmp_path):
+    out = []
+    for i in range(8):
+        f = tmp_path / f"many{i}.txt"
+        f.write_text(f"private text {i}\n")
+        out.append(vault.start(f))
+        vault.add(out[-1])
+    return out
+
+
+def test_a_key_destroyed_while_recover_runs_stays_destroyed(vault, many, tmp_path, monkeypatch):
+    """`recover` stops half way through its work; `destroy`, started now, has to wait for it."""
+    told, lock, calls = [], age.lock, []
+
+    def slow(*a):
+        calls.append(a)
+        if len(calls) == 4:
+            told.append(subprocess.Popen([sys.executable, "-m", "vault", "--vault", str(vault.folder), "destroy", many[-1], "--yes"], cwd=ROOT,
+                                         stdout=subprocess.PIPE, text=True))
+            time.sleep(1.5)
+        return lock(*a)
+    monkeypatch.setattr(age, "lock", slow)
+    vault.recover(vault.folder / "owner.key", tmp_path / "usb/r2.key")
+    assert "is destroyed" in told[0].communicate(timeout=60)[0]
+    assert not vault.key_file(many[-1]).exists() and "KEY DESTROYED" in cli(vault, "list")
+    with pytest.raises(VaultError, match="gone"):
+        vault.read(many[-1])
+    assert all(vault.read(s) for s in many[:-1])
+
+
+def test_a_session_started_while_recover_runs_gets_the_new_keys(vault, many, tmp_path, monkeypatch):
+    lock, told = age.lock, []
+    (tmp_path / "new.txt").write_text("started in the middle\n")
+
+    def slow(*a):
+        if not told:
+            told.append(subprocess.Popen([sys.executable, "-m", "vault", "--vault", str(vault.folder), "add", str(tmp_path / "new.txt")], cwd=ROOT, stdout=subprocess.PIPE))
+            time.sleep(1.5)
+        return lock(*a)
+    monkeypatch.setattr(age, "lock", slow)
+    vault.recover(vault.folder / "owner.key", tmp_path / "usb/r2.key")
+    told[0].communicate(timeout=60)
+    assert vault.read(vault.sessions()[-1]) == b"started in the middle\n"
+    assert "all 9" in vault.drill(tmp_path / "usb/r2.key")
+
+
+class Killed(BaseException):
+    pass
+
+
+def test_recover_cut_off_at_any_step_leaves_a_vault_that_one_command_recovers(vault, many, tmp_path, monkeypatch):
+    """Stop it at every single write and rename, the way kill -9 does: nothing is tidied up afterwards."""
+    clean, before = tmp_path / "clean", vault.read(many[0])
+    shutil.copytree(vault.folder, clean)
+    for step in range(1, 100):
+        shutil.rmtree(vault.folder)
+        shutil.copytree(clean, vault.folder)
+        new, count = tmp_path / f"usb/n{step}.key", [0]
+        with monkeypatch.context() as m:
+            real = {"replace": os.replace, "rename": os.rename}
+
+            def stop(name):
+                def f(*a, **k):
+                    count[0] += 1
+                    if count[0] == step:
+                        raise Killed
+                    return real[name](*a, **k)
+                return f
+            m.setattr(os, "replace", stop("replace"))
+            m.setattr(os, "rename", stop("rename"))
+            m.setattr(shutil, "rmtree", lambda *a, **k: (_ for _ in ()).throw(Killed))
+            m.setattr(Path, "unlink", lambda *a, **k: None)
+            try:
+                vault.recover(vault.folder / "owner.key", new)
+            except Killed:
+                pass
+        fresh, gone = Vault(vault.folder), many[step % 8]
+        if step % 2:                                    # destroy one now: no leftover of any kind may still open it
+            secret = age.unlock(Path(clean / "keys" / f"{gone}.age").read_bytes(), age.read_secret(clean / "owner.key"))
+            fresh.destroy(gone)
+            keys = [age.read_secret(k) for k in {*tmp_path.glob("usb/*.key"), *vault.folder.rglob("*owner.key*")}]
+            for f in [f for f in vault.folder.rglob("*") if f.is_file() and gone in f.name and f.read_bytes().startswith(b"age-encryption")]:
+                for k in keys:
+                    with pytest.raises(VaultError):
+                        assert age.unlock(f.read_bytes(), k) != secret
+            left = [s for s in many if s != gone]
+        else:
+            left = many
+        fresh.recover(vault.folder / "owner.key", tmp_path / f"usb/again{step}.key")      # the same key as the first time
+        assert fresh.read(left[0]) in (before, b"private text 1\n") and all(fresh.read(s) for s in left)
+        works = [k for k in (new, tmp_path / f"usb/again{step}.key") if k.exists() and age.public_of(age.read_secret(k)) == fresh.publics()[1]]
+        assert len(works) == 1 and "it opened all" in fresh.drill(works[0])
+        assert not list(vault.folder.rglob("*.part")) and not (vault.folder / "next").exists()
+        if count[0] < step:                             # it ran to its end: every step has been tried
+            break
+    assert step > 15
+
+
+def test_after_destroy_nothing_in_the_vault_helps_to_guess(vault, tmp_path):
+    log = tmp_path / "divorce-papers" / "log.txt"
+    log.parent.mkdir()
+    text = f"building\nDB_PASSWORD={WORD}\ndone, 12 tests pass\n"
+    log.write_text(text)
+    s = vault.start(log)
+    vault.add(s)
+    notes = b"".join(p.read_bytes() for p in (vault.folder / "sessions" / s).rglob("*") if p.is_file())
+    guess = sha(text.encode()).hex().encode()
+    assert guess not in notes and b"password" not in notes and b'"length"' not in notes      # not even before
+    assert vault.removed(s)[0]["length"] == len(WORD)                            # the owner can still read it
+    vault.destroy(s)
+    kept = everything(vault)
+    assert guess not in kept and b"divorce" not in kept and not (vault.folder / "sessions" / s / "notes.age").exists()
+    with pytest.raises(VaultError, match="gone"):
+        vault.removed(s)
+
+
+KNOWN = ["sunflower", "correcthorsebatterystaple", "884213957", "x7Kq2p", "c2VjcmV0cGFzc3dvcmQ=", "mango-Tree-77", "3f2b8c1e-9a4d-4c6b-8e2f-1a2b3c4d5e6f",
+         "with=equals", "a b & c", 'say "hi"']
+
+
+def test_known_secrets_always_go(vault, tmp_path):
+    known = tmp_path / "known"
+    rows = [f"export DEPLOY={v}" if v == "mango-Tree-77" else v for v in KNOWN]
+    known.write_text("\n".join(["# mine", *rows, "DEBUG=1", "QUOTED='violet'", ""]))
+    for form in ("txt", "jsonl"):
+        log = tmp_path / f"k.{form}"
+        said_it = [f"then {v} was used, twice: {v}" for v in [*KNOWN, "violet"]]
+        rows = [json.dumps({"message": {"content": x, "n": 884213957}, "url": quote(KNOWN[8])}) for x in said_it] if form == "jsonl" else said_it
+        log.write_text("\n".join(rows) + "\n")
+        told = cli(vault, "add", log, "--known", known)
+        assert "NOT USED: line 12" in told and "11 different" in told
+        text = vault.read(told.split()[1]).decode()
+        plain = "\n".join(str(json.loads(x)) for x in text.splitlines()) if form == "jsonl" else text
+        assert not [v for v in [*KNOWN, "violet"] if v in plain or quote(v) in plain]
+
+
+def test_known_secrets_are_remembered_by_the_session(vault, tmp_path):
+    known, log = tmp_path / "known", tmp_path / "b.txt"
+    known.write_text("zebra-Moon-55\n")
+    log.write_text("start\n")
+    s = vault.start(log)
+    vault.add(s, known=known)
+    with log.open("a") as f:
+        f.write("they said zebra-Moon-55 opens the door\n")
+    cli(vault, "done", "All work is done now", "--author", "me", "--session", s)
+    assert b"zebra" not in vault.read(s) and b"zebra" not in everything(vault)     # and the list itself is not in the vault
+    known.unlink()
+    with log.open("a") as f:
+        f.write("and zebra-Moon-55 again\n")
+    with pytest.raises(VaultError, match="Nothing was locked"):
+        vault.add(s)
+    assert len(vault.pieces(s)) == 2
+    vault.add(s, known="none")
+    assert len(vault.pieces(s)) == 3
+
+
+def test_a_secret_named_late_is_reported_wherever_someone_looks(vault, tmp_path):
+    known, log = tmp_path / "known", tmp_path / "c.txt"
+    known.write_text("zebra-Moon-55\n")
+    log.write_text("they said zebra-Moon-55 opens the door\n")
+    s = vault.start(log)
+    vault.add(s)
+    told = vault.add(s, known=known).text()                                       # nothing new in the log, and still
+    assert "WARNING" in told and "piece 1" in told and "zebra" not in told
+    for text in (cli(vault, "removed", s), cli(vault, "verify", s, ok=3), cli(vault, "share", s, tmp_path / "o")):
+        assert "WARNING" in text and "piece 1" in text
+    assert "Do NOT hand it over" in cli(vault, "share", s, tmp_path / "o2")
+
+
+def test_a_secret_recognised_late_is_reported_by_share(vault, tmp_path):
+    log = tmp_path / "a.txt"
+    log.write_text("try zebra-Moon-55 at the door\n")
+    s = vault.start(log)
+    vault.add(s)
+    with log.open("a") as f:
+        f.write("DB_PASSWORD=zebra-Moon-55\n")
+    assert "WARNING" in vault.add(s).text()
+    for text in (cli(vault, "removed", s), cli(vault, "verify", s, ok=3), cli(vault, "close", s), cli(vault, "share", s, tmp_path / "o")):
+        assert "WARNING" in text and "piece 1" in text and "zebra" not in text
+
+
+def test_a_table_split_over_two_pieces(vault, tmp_path):
+    log = tmp_path / "log.txt"
+    log.write_text("exporting users\nid,login,password\n")
+    s = vault.start(log)
+    vault.add(s)
+    for i in range(3):                                                             # and a third and a fourth piece of the same table
+        with log.open("a") as f:
+            f.write(f"{i},ann,tulip-garden-seven{chr(97 + i)}\n")
+        Vault(vault.folder).add(s)
+    assert b"tulip" not in vault.read(s)
+    with log.open("a") as f:
+        f.write("done\n\nthe password for the lab is\n")
+    vault.add(s)
+    with log.open("a") as f:
+        f.write("Walnut-igloo-11\n")
+    vault.add(s)
+    cleaned = vault.read(s)
+    assert b"Walnut" not in cleaned or "WARNING" in vault.share(s, tmp_path / "o")
+
+
+def test_scan_can_look_into_the_locked_session_itself(vault, tmp_path, monkeypatch):
+    """What a scan of the log cannot show: here the pieces were locked while the detector missed something."""
+    log = tmp_path / "log.txt"
+    log.write_text(f"DB_PASSWORD={WORD}\nmore\n")
+    with monkeypatch.context() as m:
+        m.setattr("vault.redact.look", lambda *a: [])
+        s = vault.start(log)
+        vault.add(s)
+    assert WORD.encode() in vault.read(s)
+    told = cli(vault, "scan", s, "--reveal")
+    assert "STILL IN IT" in told and WORD in told
+    warned = cli(vault, "share", s, tmp_path / "o")
+    assert "WARNING" in warned and "log line 1" in warned and WORD not in warned
+    assert "STILL" not in cli(vault, "scan", log)
+
+
+def test_the_hint_for_a_lost_owner_key_works_as_it_stands(vault, three, tmp_path):
+    (vault.folder / "owner.key").unlink()
+    told = cli(vault, "read", three, ok=2)
+    hint = re.search(r"python3 -m vault (recover .*)", told)[1].replace("RECOVERY-KEY-FILE", str(tmp_path / "usb/recovery.key")).replace("NEW-FILE", str(tmp_path / "usb/new.key"))
+    cli(vault, *hint.split())
+    assert vault.read(three)
+
+
+def test_drill_refuses_every_key_but_the_recovery_key(vault, three, tmp_path):
+    with pytest.raises(VaultError, match="OWNER key"):
+        vault.drill(vault.folder / "owner.key")
+    out = tmp_path / "out"
+    vault.share(three, out)
+    with pytest.raises(VaultError, match="not the recovery key"):
+        vault.drill(out / "key.txt")
+
+
+def test_the_whole_folder_can_be_read_and_a_backup_without_the_owner_key_cannot(vault, three, tmp_path):
+    readme = (ROOT / "vault/README.md").read_text()
+    assert "whoever has the whole vault folder can read everything" in readme.lower()
+    command = re.search(r"^tar .*$", readme, re.M)[0].replace("~/.done-vault", str(vault.folder)).replace("/media/backup", str(tmp_path))
+    (vault.folder / ".owner.key.77.part").write_text("left behind")
+    subprocess.run(command, shell=True, check=True, cwd=tmp_path, capture_output=True)
+    subprocess.run(["tar", "-xzf", str(next(tmp_path.glob("*.tar.gz"))), "-C", str(tmp_path / "usb")], check=True)
+    copy = next((tmp_path / "usb").rglob("recovery.pub")).parent
+    assert not list(copy.rglob("*owner.key*"))
+    with pytest.raises(VaultError):
+        Vault(copy).read(three)
+    Vault(copy).recover(tmp_path / "usb/recovery.key", tmp_path / "usb/n.key")
+    assert Vault(copy).read(three) == vault.read(three)
+
+
+def test_prices_in_the_readme_are_the_tool_s_own():
+    readme = (ROOT / "vault/README.md").read_text()
+    zcash, arweave = storage.Zcash().estimate(2_000_000), storage.Arweave().estimate(2_000_000)
+    assert f"${zcash.low:.0f} to ${zcash.high:.0f} once" in readme and f"{arweave.low * 100:.0f} to {arweave.high * 100:.0f} cents once" in readme

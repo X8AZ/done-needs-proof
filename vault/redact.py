@@ -39,17 +39,19 @@ DULL = set("""none null nil true false undefined yes no on off str string bytes 
     username test example changeme change_me placeholder redacted removed masked todo tbd n/a self this function return
     await new import const let var os sys env config settings request response input prompt getpass sensitive bearer basic
     append store_true store_false""".split())
-PLACEHOLDER = re.compile(r"""^[$%]|^\W*$|^(.)\1+$|^[<\[{(].*[>\]})]$|^\{\{|[xX*•.]{4,}|(?i:^(?:<|\[)?(?:your|my|some|insert|enter|the)[-_ ])|
+PLACEHOLDER = re.compile(r"""^\$(?:[({A-Za-z_]|\d\W*$)|^%[%(A-Za-z_]|^\W*$|^(.)\1+$|^[<\[{(].*[>\]})]$|^\{\{|[xX*•.]{4,}|(?i:^(?:<|\[)?(?:your|my|some|insert|enter|the)[-_ ])|
     (?i:example$|placeholder|redacted|\bremoved\b|changeme|change-me|replace[-_ ](?:me|with|this)|not[-_ ]?a[-_ ]?real|dummy|generate[-_ ]with)""", re.X)
 CODE = re.compile(r"^[A-Za-z_]\w*(?:(?:\.|->|::)[A-Za-z_]\w*)+$|^(?:os|process|self|this|config|settings|env|secrets|vars|args)\b[.\[(]")
 IDS = re.compile(r"^(?:toolu|srvtoolu|msg|req|session|cse|file|trig|env|event|chatcmpl|resp|run|thread|asst|call)[_-]")
 SUMS = re.compile(r"(?:(?:sha(?:1|224|256|384|512)|md5|h1|blake2b|blake3)[-:=]|\betag\\*[\"']?: ?(?:W/)?\\*[\"']?|public[-_ ]?key\W{1,6}|image/\w{3,8};base64,)$", re.I)
 PUBLIC = re.compile(r"^(?:pk_(?:live|test)_|AC[0-9a-f]{32}$|age1|ssh-|AAAA[BCE]|iVBORw0KG|/9j/|R0lGOD)|/AC[0-9a-f]{32}\b")        # made to be shown around
+NAME_OF = re.compile(r"^[A-Z]+(?:_[A-Z]+)+$|^test_[a-z0-9_]+$")                 # the name of a variable or of a test
 PROMPT = re.compile(r"^[\w.-]+@[\w.-]+:\S*[$#%>]$")
 
 
 def dull(v: str) -> bool:
-    return v.lower().strip("\"'`,;:.!?") in DULL or bool(PLACEHOLDER.search(v) or CODE.match(v) and sum(c.isdigit() for c in v) < 3 or PUBLIC.search(v) or PROMPT.match(v))
+    return v.lower().strip("\"'`,;:.!?") in DULL or bool(PLACEHOLDER.search(v) or CODE.match(v) and sum(c.isdigit() for c in v) < 3 or PUBLIC.search(v) or PROMPT.match(v)
+                                                                      or NAME_OF.match(v))
 
 
 def classes(v: str) -> str:
@@ -144,7 +146,7 @@ PROSE = re.compile(rf"""(?ix)\b(?P<strong>password|passwd|passphrase|passcode|pa
     (?:[^\n:=]{{0,40}}?(?:\b(?:is|was|to|are|as|now|use|with)\b|:|=|->)|\s)\s{{0,3}}(?:(?:still|now|currently|just|actually|probably|again|set\sto)\s)?
     (?:(?P<q>{QUOTE})(?P<quoted>[^\s"'`]{{4,100}})(?P=q)|(?P<bare>[^\s"'`<>\\]{{4,100}}))""")
 PAIR = re.compile(r"(?i)\b(?:login|log in|creds?|credentials?|sign in|user(?:name)?|account)\b[^\n/]{0,50}?[\w.@+-]{2,}\s{0,2}/\s{0,2}([^\s\"'`<>\\/]{5,60})(?=[\s\"'`\\),.]|$)")
-DEFAULT = re.compile(rf"""(?ix)\b(?:get|getenv|env|config|setdefault|getproperty|getordefault|fetch)\(\s*{QUOTE}(?P<name>[\w.-]{{2,60}}){QUOTE}\s*,\s*(?P<q>{QUOTE})(?P<quoted>[^\n]{{4,300}}?)(?P=q)""")
+DEFAULT = re.compile(rf"""(?ix)\b(?:get|getenv|env|config|setdefault|getproperty|getordefault|fetch|define|set_config)\(\s*{QUOTE}(?P<name>[\w.-]{{2,60}}){QUOTE}\s*,\s*(?P<q>{QUOTE})(?P<quoted>[^\n]{{4,300}}?)(?P=q)""")
 AS_PASSWORD = re.compile(r"""(?i)["'`]?(?P<bare>[^\s"'`]{6,60})["'`]?,?\s(?:as|is|for|was)\s(?:the|my|your|our|its|a)\s(?:\w+\s){0,2}(?:password|passphrase|passcode|pin|secret)\b""")
 WORDS = re.compile(r"""(?i)\bpass(?:phrase|word)\b[^\n:=]{0,40}?(?:\bis\b|:)\s{1,2}["'`]?((?:[A-Za-z0-9'-]+ ){3,9}[A-Za-z0-9'-]*\d[A-Za-z0-9'-]*)(?=["'`.,;(\n]| \(|$)""")
 CODES = re.compile(r"(?i)\b(?:recovery|backup|2fa|mfa|one[- ]time|emergency)[-_ ]?(?:codes?|keys?)\b[^\n]*\n\s{0,4}((?:[ \t>*|\d.)-]{0,6}[a-z0-9]{4,10}(?:[- ][a-z0-9]{4,10}){0,3}[ \t]*(?:\n|$)){2,20})")
@@ -206,7 +208,7 @@ LINK = re.compile(r"""(?i)://[^\s"'<>]{1,300}?/(?:reset|verify|confirm|activate|
 OTP_LABEL = r"(?:authenticator|totp|2fa|mfa|two[- ]factor|one[- ]time password)"
 OTP_KEY = re.compile(rf"""(?i:\b{OTP_LABEL}\b)[^\n]{{0,80}}?(?<![\w])((?:[A-Z2-7]{{4}}[ -]){{3,15}}[A-Z2-7]{{2,4}}|(?:[a-z2-7]{{4}} ){{3,15}}[a-z2-7]{{4}}|[A-Z2-7]{{16,64}})(?!\w)""")
 BYTES = re.compile(r"\[\s{0,9}(?:\d{1,3}\s{0,9},\s{0,9}){63}\d{1,3}\s{0,9}\]")                    # 64 bytes as numbers: how some wallets keep a key
-MAKER = re.compile(r"""openssl\s+rand\b|/dev/u?random\b|\btoken_(?:hex|urlsafe)\b|\bwg\s+gen(?:key|psk)\b|\b(?:pwgen|makepasswd|apg|xkcdpass)\b|\bgenerate-?password\b""")
+MAKER = re.compile(r"""openssl\s+rand\b|/dev/u?random\b|\btoken_(?:hex|urlsafe)\b|\bwg\s+gen(?:key|psk)\b|\b(?:pwgen|makepasswd|apg|xkcdpass)\b|\bcat\s+\S*(?:key|token|secret|passw)|\bgenerate-?password\b""")
 MADE = re.compile(r"(?m)^[ \t]{0,20}([A-Za-z0-9+/_=!@#$%^&*.-]{16,512})[ \t]{0,20}$")
 # Passwords after a label in a script or a language where the words in between do not end at a word border.
 FOREIGN_LABEL = re.compile(r"""(?i)(?:密码|密碼|口令|パスワード|暗証番号|비밀번호|패스워드|पासवर्ड|كلمة\s(?:المرور|السر)|סיסמ[הא]|رمز\sعبور|κωδικός|รหัสผ่าน|mật\skhẩu|şifre|parola|jelszó|heslo|salasana|kata\ssandi)
@@ -477,8 +479,9 @@ def look(text: str, key: str, ids: bool) -> list[tuple[int, int, str]]:
         if key_bytes([int(x) for x in re.findall(r"\d+", m[0])]):
             add(*m.span(), "private key")
     for m in MAKER.finditer(text):
-        for x in list(MADE.finditer(text, m.end(), m.end() + 1500))[:3]:
-            if made(x[1]):
+        at = text.find("\n", m.end()) + 1                       # what the command printed: the first two lines after its own
+        for x in MADE.finditer(text, at, at + 1100) if at else ():
+            if text.count("\n", at, x.start(1)) < 2 and made(x[1]):
                 add(*x.span(1), "freshly made key or password")
     for m in FOREIGN_LABEL.finditer(text) if not text.isascii() else ():
         if re.search(r"\d", m[1]) and re.search(r"[A-Za-z]", m[1]) and not dull(m[1]):
@@ -515,7 +518,7 @@ def key_bytes(numbers: list[int]) -> bool:
 
 def made(v: str) -> bool:
     """One word on a line of its own, after a command that makes keys."""
-    return (random_or_hex(v) or random_looking(v, 16)) and not dull(v)
+    return (random_or_hex(v) or random_looking(v, 16)) and not dull(v) and not v.startswith("MII")
 
 
 def tells(data: bytes) -> bool:
@@ -601,6 +604,7 @@ def inside(v: str) -> str:
     plain = v.rstrip("=").replace("-", "+").replace("_", "/")
     if len(plain) % 4 == 1:
         plain = plain[:-1]                                      # cut off somewhere
+    whole = plain == v.rstrip("=").replace("-", "+").replace("_", "/")
     data = base64.b64decode(plain + "=" * (-len(plain) % 4))
     if KEY_DATA.match(data):
         return "secret"
@@ -609,11 +613,11 @@ def inside(v: str) -> str:
     except UnicodeDecodeError as exc:
         if exc.start < len(data) - 3:
             return ""
-        text = data[:exc.start].decode("utf-8")
+        text, whole = data[:exc.start].decode("utf-8"), False
     if not text or sum(c.isprintable() or c in "\n\t\r" for c in text) < len(text):
         return ""
     login = re.fullmatch(r"[\w.@+-]{2,64}:(?!//)\S*[\d!#$%&*.-]\S*\s?", text) and not re.search(r"\d:\d", text)
-    return "secret" if login or len(text) < 500_000 and find(text) else "text"
+    return "secret" if login or len(text) < 500_000 and find(text) else "text" if whole else ""
 
 
 def merge(hits: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
@@ -758,7 +762,7 @@ class Cleaner:
 
     def json_line(self, line: str):
         found: list = []
-        self.maker = 4 if '"command"' in line and MAKER.search(line) else max(self.maker - 1, 0)
+        self.maker = 2 if '"command"' in line and MAKER.search(line) else max(self.maker - 1, 0)
         try:
             thing = json.loads(line, object_pairs_hook=no_twins)
             if not isinstance(thing, (dict, list)):

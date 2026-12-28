@@ -54,6 +54,7 @@ class Findings:
     changed: list[tuple[int, str]] = field(default_factory=list)
     open: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    gone: int = 0                       # how many sealed records are missing
 
     @property
     def code(self) -> int:
@@ -126,13 +127,14 @@ class Chain:
 
     def seal(self) -> list[str]:
         """Hand over what has no proof yet, and fetch better proofs. Returns what went wrong: the records are kept either way."""
-        problems = []
-        for n, raw in enumerate(self.raws(), 1):
+        problems, raws = [], self.raws()
+        first = sha(raws[0]) if raws else b""
+        for n, raw in enumerate(raws, 1):
             old, mark = self.proof(n), sha(raw)
             try:
                 if old and self.sealer.check(mark, old).kind != "waiting":
                     continue
-                new = self.sealer.newer(mark, old) if old else self.sealer.seal(mark)
+                new = self.sealer.newer(mark, old) if old else self.sealer.seal(mark, first)
                 if new:
                     write(self.proof_file(n), new)
             except (SealError, OSError) as exc:
@@ -140,21 +142,29 @@ class Chain:
                 break
         return problems
 
-    def check(self, seen: tuple[int, str] | None = None) -> tuple[list[Record | None], Findings]:
-        """Every record's own form, number and link, and its seal."""
-        found, out, before = Findings(), [], FIRST
+    def missing(self) -> set[str]:
+        """Fingerprints that were sealed in this history and belong to no record here."""
+        raws = self.raws()
+        return set(self.sealer.sealed(sha(raws[0])) or ()) - {sha(raw).hex() for raw in raws} if raws else set()
+
+    def check(self, seen: tuple[int, str] | None = None, given_up: frozenset[str] = frozenset()) -> tuple[list[Record | None], Findings]:
+        """Every record's own form, number and link, and its seal; and whether the sealer sealed records of this history that are not
+        here. `given_up`: missing ones that the owner has accepted as gone."""
+        found, out, before, wrong, broken = Findings(), [], FIRST, 0, False
         raws, seals = self.raws(), set()
         for n, raw in enumerate(raws, 1):
             try:
                 r = read(raw)
             except VaultError:
                 found.changed.append((n, f"record {n} was changed: it is no longer readable"))
+                wrong += 1
                 out.append(None)
                 before = sha(raw).hex()
                 continue
             if (r.chain, r.n) != (self.name, n):
                 found.changed.append((n, f"record {n} is not the record {n} of this history"))
             if r.prev != before:
+                broken = True
                 found.changed.append((n, f"record {n} does not follow from the one before it: one of the two was changed, or one is missing"))
             before = r.mark
             proof = self.proof(n)
@@ -163,13 +173,19 @@ class Chain:
             else:
                 s = self.sealer.check(r.fingerprint, proof)
                 if s.kind == "wrong":
+                    wrong += 1
                     found.changed.append((n, f"record {n} is not the one that was sealed: {s.says}"))
                 elif s.kind != "sealed":
                     found.open.append(f"record {n}: {s.says}")
                 else:
                     seals.add(self.sealer.name)
             out.append(r)
-        if (self.folder / "proofs").is_dir():
+        missing = self.missing() - given_up
+        if len(missing) > wrong:                        # a changed record is missing in its old form too, and is named above
+            found.gone = len(missing) - wrong
+            which = "some records are gone" if broken else "the last records are gone"
+            found.changed.append((len(raws) + 1, f"{which}: {found.gone} more were sealed than the {len(raws)} that are here"))
+        if not found.gone and (self.folder / "proofs").is_dir():
             extra = [int(p.name) for p in (self.folder / "proofs").iterdir() if p.name.isdigit() and int(p.name) > len(raws)]
             if extra:
                 found.changed.append((len(raws) + 1, f"the last records are gone: there are seals up to record {max(extra)}, and records up to {len(raws)}"))
