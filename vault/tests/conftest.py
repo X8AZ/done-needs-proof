@@ -11,14 +11,14 @@ from vault.sessions import Vault
 
 
 GUARD, ATTEMPTS = Path(__file__).parent / "no_network", Path(tempfile.mkdtemp()) / "attempts"
-os.environ["NETWORK_ATTEMPTS"] = str(ATTEMPTS)
-os.environ["PYTHONPATH"] = os.pathsep.join([str(GUARD), *filter(None, [os.environ.get("PYTHONPATH")])])     # for every program a test starts
-runpy.run_path(str(GUARD / "sitecustomize.py"))                                                             # for this one
+runpy.run_path(str(GUARD / "sitecustomize.py"))             # for this program; it acts only while NETWORK_ATTEMPTS is set
 
 
 @pytest.fixture(autouse=True)
 def nothing_outside(tmp_path_factory, monkeypatch):
     """No network, and nothing written to the home folder of whoever runs the tests."""
+    monkeypatch.setenv("NETWORK_ATTEMPTS", str(ATTEMPTS))
+    monkeypatch.setenv("PYTHONPATH", str(GUARD), prepend=os.pathsep)            # for every program a test starts
     monkeypatch.setenv("DONE_VAULT_STATE", str(tmp_path_factory.mktemp("state")))
     yield
     used = ATTEMPTS.read_text() if ATTEMPTS.exists() else ""

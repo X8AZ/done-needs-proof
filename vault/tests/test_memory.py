@@ -498,6 +498,17 @@ def test_a_verdict_block_repeats_the_whole_lesson(mem):
     assert {k: verdict[k] for k in lesson} == lesson
 
 
+def test_the_network_guard_is_on_here_and_off_in_the_rest_of_the_repository(monkeypatch):
+    import socket
+    from vault.tests.conftest import ATTEMPTS
+    with socket.socket() as s, pytest.raises(OSError, match="allow no network"):
+        s.bind(("127.0.0.1", 0))
+    ATTEMPTS.unlink()
+    monkeypatch.delenv("NETWORK_ATTEMPTS")                                       # as it is while the rest of the repository is tested
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+
+
 def test_the_network_guard_reaches_the_programs_that_tests_start():
     from vault.tests.conftest import ATTEMPTS
     code = "import socket\ntry: socket.create_connection(('127.0.0.1', 9), 1)\nexcept OSError: pass"
