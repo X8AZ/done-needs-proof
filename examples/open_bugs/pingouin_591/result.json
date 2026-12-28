@@ -1,0 +1,157 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-28",
+  "repo": "https://github.com/raphaelvallat/pingouin",
+  "licence": "GPL-3.0-only by pyproject.toml (../candidates.jsonl says LGPL-3)",
+  "commit": "4bdd9d63fd702268210d5b7e9e425d2861581138",
+  "commit_date": "2026-12-28T10:26:44+01:00",
+  "issue": {
+    "id": "raphaelvallat/pingouin#591",
+    "title": "harrelldavis loses a material contribution when beta CDF endpoints round to one",
+    "opened": "2026-12-17",
+    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened"
+  },
+  "reproduced": "The report's snippet on the commit above, unpatched, printed 0.0, 11.236534200954821 and -11.236534200954832: the three numbers in the report.",
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read. The baseline was run in a separate copy. The nearest test was read only after the fix was first written, to add the regression test in its style. The project's contribution guide was read before the fix.",
+    "Both graded runs used the same copy and environment; only patch.diff differs."
+  ],
+  "cause": "Each weight is beta.cdf(right edge) - beta.cdf(left edge). In the upper tail both round to 1, so a small positive weight becomes 0. The lower tail has no such problem because floating-point numbers are dense near 0.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "src/pingouin/nonparametric.py: 5 lines added, 2 removed",
+    "test": "tests/test_nonparametric.py: 2 lines added inside test_harrelldavis, so there is no new test id",
+    "docs": "none; the project's guide says not to update the changelog"
+  },
+  "first_version": "The first version took the upper tail from scipy.stats.beta.sf. It passed the same tests but took 12.6 ms instead of 2.9 ms on 10000 values, so it was replaced by the CDF with the two parameters swapped, and everything was graded again.",
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "uv pip install -e . pytest pytest-cov mpmath 'statsmodels>=0.14.5' ruff==0.15.8",
+    "packages": [
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "coverage==7.18.1",
+      "cycler==0.12.1",
+      "fonttools==4.69.1",
+      "formulaic==1.2.2",
+      "iniconfig==2.3.1",
+      "interface-meta==2.0.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "matplotlib==3.11.2",
+      "mpmath==1.4.1",
+      "narwhals==2.31.0",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "patsy==1.0.3",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "pytest-cov==7.1.0",
+      "python-dateutil==4.0.0",
+      "ruff==0.15.8",
+      "scikit-learn==1.10.0",
+      "scipy==1.18.1",
+      "seaborn==0.13.2",
+      "statsmodels==0.15.0",
+      "tabulate==0.10.0",
+      "threadpoolctl==3.8.0",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6",
+      "wrapt==2.5.2"
+    ]
+  },
+  "suite": {
+    "commands": [
+      "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg PYTHONPATH=src python -m pytest -p no:cacheprovider -q --junitxml=FILE",
+      "the same, python -m pytest -p conftest -p no:cacheprovider --doctest-modules --pyargs pingouin -q --junitxml=FILE"
+    ],
+    "scope": "the whole tests/ folder, then the docstring examples, as in the project's CI; one process (pytest-xdist not installed)",
+    "baseline": {
+      "tests": {
+        "passed": 267,
+        "failed": 0,
+        "skipped": 0
+      },
+      "docstring_examples": {
+        "passed": 79,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "after": {
+      "tests": {
+        "passed": 267,
+        "failed": 0,
+        "skipped": 0
+      },
+      "docstring_examples": {
+        "passed": 79,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [],
+    "regressions": 0
+  },
+  "new_test_without_the_fix": "tests/test_nonparametric.py with the new lines on the unpatched code: 1 failed (test_harrelldavis, 0.0 is not close to 11.2365342), 8 passed. With the fix: 9 passed.",
+  "oldest_supported_versions": {
+    "what": "Python 3.11 with the versions of the project's own 'old-versions' CI row. Only reproduce.py and tests/test_nonparametric.py were run there, the latter only with the patch.",
+    "tests_with_the_patch": "9 passed",
+    "reproduce.py": "exit 1 without the patch, exit 0 with it",
+    "packages": [
+      "cloudpickle==3.1.3",
+      "contourpy==1.3.3",
+      "cycler==0.12.1",
+      "fonttools==4.69.1",
+      "iniconfig==2.3.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "matplotlib==3.10.1",
+      "mpmath==1.4.1",
+      "numpy==2.2.2",
+      "packaging==26.4",
+      "pandas==2.3.0",
+      "patsy==1.0.3",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "pytz==2026.6",
+      "scikit-learn==1.6.1",
+      "scipy==1.15.0",
+      "seaborn==0.13.2",
+      "statsmodels==0.14.5",
+      "tabulate==0.10.0",
+      "threadpoolctl==3.8.0",
+      "tzdata==2026.6"
+    ]
+  },
+  "style": "ruff 0.15.8, the version the project pins: check and format report nothing",
+  "other_inputs": {
+    "script": "other_inputs.py",
+    "ordinary_data": "5400 calls on random samples of 1 to 399 values: the result moved by at most 4.1e-15 of the largest absolute value",
+    "changed": [
+      "empty input still returns 0.0 but now gives one RuntimeWarning (0/0)",
+      "32 zeros and +inf: nan before, inf now"
+    ],
+    "unchanged": "one value, integers, quantile 0 or 1 (nan), a NaN in the data (nan), -inf, 999 zeros and +inf at quantile 0.01 (nan)",
+    "time_10000_values": "2.9 ms before, 2.9 ms after"
+  },
+  "limits": [
+    "It matters only when the largest value is around 1e12 times the estimate or more.",
+    "Weights below about 1e-308 are still 0.",
+    "Not compared with R, Matlab or another Harrell-Davis implementation. The reference is exact fractions.",
+    "One platform. The documentation was not built."
+  ],
+  "nothing_sent_upstream": true,
+  "review": null
+}

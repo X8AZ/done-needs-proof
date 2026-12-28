@@ -1,0 +1,45 @@
+{
+  "claims": [
+    {
+      "id": "PINGOUIN-591-1",
+      "claim": "In released pingouin 0.7.0, harrelldavis returns 0 for the report's data, where exact fractions give 11.2365342; with patch.diff applied all seven cases match the exact values to nine digits",
+      "cmd": "uv run --isolated --quiet --no-project --python 3.13 --with pingouin==0.7.0 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL the report: 0.00000000, exact 11.23653420",
+        "after the patch: exit 0",
+        "  ok   the report: 11.23653420, exact 11.23653420",
+        "  ok   the report, x negated: -11.23653420, exact -11.23653420",
+        "  ok   32 ones and 1e15: 1.01123653, exact 1.01123653",
+        "  ok   32 ones and 1e12: 1.00001124, exact 1.00001124",
+        "  ok   14 ones and 1e12, quantile 0.25: 3.89867255, exact 3.89867255",
+        "  ok   the numbers 1 to 99: 25.25000000, exact 25.25000000",
+        "  ok   99 normal values: 0.07518224, exact 0.07518224"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "np.where(cdf[1:] < 0.5,",
+        "replace": "np.where(cdf[1:] < 9.5,"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PINGOUIN-591-2",
+      "claim": "In the recorded runs of pingouin's whole suite and docstring examples no test id changed outcome or disappeared (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 346 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 346 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_nonparametric::test_harrelldavis\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_nonparametric::test_harrelldavis\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

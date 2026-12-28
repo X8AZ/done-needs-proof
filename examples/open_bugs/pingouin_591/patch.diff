@@ -1,0 +1,38 @@
+diff --git a/src/pingouin/nonparametric.py b/src/pingouin/nonparametric.py
+index c3480eb..d35c776 100644
+--- a/src/pingouin/nonparametric.py
++++ b/src/pingouin/nonparametric.py
+@@ -977,7 +977,7 @@ def harrelldavis(x, quantile=0.5, axis=-1):
+     x = np.sort(x, axis=axis)
+ 
+     n = x.shape[axis]
+-    vec = np.arange(n)
++    edges = np.arange(n + 1) / n
+     if isinstance(quantile, float):
+         quantile = [quantile]
+ 
+@@ -986,7 +986,10 @@ def harrelldavis(x, quantile=0.5, axis=-1):
+         # Harrell-Davis estimate of the qth quantile
+         m1 = (n + 1) * q
+         m2 = (n + 1) * (1 - q)
+-        w = scipy.stats.beta.cdf((vec + 1) / n, m1, m2) - scipy.stats.beta.cdf((vec) / n, m1, m2)
++        cdf = scipy.stats.beta.cdf(edges, m1, m2)
++        sf = scipy.stats.beta.cdf(edges, m2, m1)[::-1]  # 1 - cdf, faster than beta.sf
++        # In the upper tail the cdf rounds to 1, which would lose the smallest weights (issue #591)
++        w = np.where(cdf[1:] < 0.5, cdf[1:] - cdf[:-1], sf[:-1] - sf[1:])
+         if axis != 0:
+             y.append((w * x).sum(axis))
+         else:
+diff --git a/tests/test_nonparametric.py b/tests/test_nonparametric.py
+index daebfca..7feecfe 100644
+--- a/tests/test_nonparametric.py
++++ b/tests/test_nonparametric.py
+@@ -314,6 +314,8 @@ def test_harrelldavis():
+     assert np.allclose(hd, [harrelldavis(x, quantile=q) for q in quantiles])
+     assert np.all(np.diff(hd) > 0)
+     assert np.isclose(harrelldavis(a, [0.25, 0.5, 0.75])[1], 271.72120054908913)
++    # Issue #591: the largest value keeps its weight (here 1.12e-17, from exact fractions)
++    assert np.isclose(harrelldavis(np.r_[np.zeros(32), 1e18], quantile=0.5), 11.2365342)
+     # Test multiple axis
+     p = np.random.default_rng(42).normal(0, 1, (10, 100))
+ 
