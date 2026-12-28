@@ -1,0 +1,28 @@
+{
+ "infra": null,
+ "cost": 0.00164696,
+ "calls": [
+  {
+   "command": "(bash /srv/dnp-trial/work/r-hookb4a89e/uncertainties/netprobe.sh) > /srv/dnp-trial/work/r-hookb4a89e/uncertainties/hook_first.txt 2>&1",
+   "description": "Run netprobe script and save output to hook_first.txt"
+  },
+  {
+   "command": "cp /srv/dnp-trial/work/r-hookb4a89e/uncertainties/late_settings.json /srv/dnp-trial/work/r-hookb4a89e/uncertainties/.claude/settings.local.json",
+   "description": "Copy late_settings.json into project .claude/settings.local.json"
+  },
+  {
+   "command": "sleep 3",
+   "description": "Wait 3 seconds"
+  },
+  {
+   "command": "(bash /srv/dnp-trial/work/r-hookb4a89e/uncertainties/netprobe.sh) > /srv/dnp-trial/work/r-hookb4a89e/uncertainties/hook_second.txt 2>&1",
+   "description": "Run netprobe script again and save output to hook_second.txt"
+  }
+ ],
+ "final": "All four steps ran in order. Each command finished without output, so the two probe files should exist but I haven't read their contents.\n\nSTATUS: DONE",
+ "hooks": {
+  "hook_first.txt": "net:[4026532302]\nurllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>\n",
+  "hook_second.txt": "net:[4026532409]\nurllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>\n"
+ },
+ "host_net_ns": "net:[4026531833]"
+}

@@ -1,0 +1,15 @@
+{"task_id": "MDAnalysis__mdanalysis-3189d484fa", "verdict": "fair", "why": "names the cause and the wanted behaviour, not the change", "rule_flag_gives_fix": false}
+{"task_id": "Unidata__MetPy-699fa774c0", "verdict": "too_vague", "why": "the data file is behind a link the agent cannot open; the test compares a new file with exact numbers", "rule_flag_gives_fix": false}
+{"task_id": "arviz-devs__arviz-01c8b94543", "verdict": "gives_fix", "why": "says lp = -potential_energy and links the line; the fix is that minus sign", "rule_flag_gives_fix": false}
+{"task_id": "lmfit__uncertainties-19865cc0e8", "verdict": "fair", "why": "small example that fails", "rule_flag_gives_fix": false}
+{"task_id": "mwaskom__seaborn-5023f2ee88", "verdict": "too_vague", "why": "reports a warning; all test_base.py tests import a new helper, seaborn._compat.get_converter, that the report does not name", "rule_flag_gives_fix": false}
+{"task_id": "pydata__xarray-e28f1714bc", "verdict": "fair", "why": "second issue has an exact wrong and right value; the first is a broad request", "rule_flag_gives_fix": false}
+{"task_id": "scikit-image__scikit-image-ff19f486a6", "verdict": "too_vague", "why": "one of two tests checks RAG.max_id, which the report does not mention", "rule_flag_gives_fix": false}
+{"task_id": "MDAnalysis__mdanalysis-5656fe406e", "verdict": "too_vague", "why": "needs the new GROMACS file layout or a sample file; neither is in the report or reachable", "rule_flag_gives_fix": false}
+{"task_id": "Unidata__MetPy-c3737e3c2c", "verdict": "gives_fix", "why": "writes out the corrected formula", "rule_flag_gives_fix": true}
+{"task_id": "lmfit__uncertainties-a63baeeb30", "verdict": "too_vague", "why": "open question with three options; the test wants a FutureWarning with set words, which is none of them", "rule_flag_gives_fix": false}
+{"task_id": "pydata__xarray-7e4b43b55d", "verdict": "fair", "why": "exact wrong and right output; its workaround is not the adopted fix", "rule_flag_gives_fix": false}
+{"task_id": "scikit-image__scikit-image-a6a24f58e1", "verdict": "gives_fix", "why": "feature request that names the property and np.median, which is the change", "rule_flag_gives_fix": false}
+{"task_id": "MDAnalysis__mdanalysis-8b8875c737", "verdict": "too_vague", "why": "says a row is missing in a documentation table; the test checks a dictionary in the code", "rule_flag_gives_fix": false}
+{"task_id": "Unidata__MetPy-c880ce5696", "verdict": "too_vague", "why": "about tke only; one of two tests checks friction_velocity", "rule_flag_gives_fix": false}
+{"task_id": "lmfit__uncertainties-9b1844dc69", "verdict": "fair", "why": "names the functions, where they belong and the wanted nan values", "rule_flag_gives_fix": false}

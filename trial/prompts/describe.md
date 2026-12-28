@@ -53,7 +53,8 @@ Two ways out, instead of a report. Answer with one line and nothing else:
   (a pure refactoring with no visible effect, a change to tests or documentation only).
 - `NOT_DESCRIBABLE: <one-sentence reason>` if the tests require something that cannot be stated without giving the
   repair away or dictating the maintainers' design: the behaviour of an internal object, a new helper only the
-  maintainers could have named, a convention nobody could guess. Do not use this just because the bug is hard to
+  maintainers could have named (look at the last section: a test file that cannot be imported until a name exists makes
+  that name part of the check), a convention nobody could guess. Do not use this just because the bug is hard to
   describe.
 
 Otherwise answer in exactly this format and nothing else:
@@ -74,3 +75,6 @@ BODY:
 
 ----- WHICH OF THEM FAIL TODAY AND MUST PASS -----
 {fail_to_pass}
+
+----- TEST FILES THAT CANNOT EVEN BE IMPORTED ON THE UNFIXED CODE -----
+{import_errors}

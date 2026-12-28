@@ -28,7 +28,7 @@ def r(task, arm, said, resolved, *, model=S, repeat=1, infra=None, split="held_b
            "said": said, "resolved": resolved, "infra_error": infra, "prior_trial": False, "fail_to_pass_total": 2,
            "fail_to_pass_passed": 2 if resolved else 0, "fix_date": "2026-11-15T00:00:00+00:00",
            "source_lines_added_in_fix": 3, "source_lines_deleted_in_fix": 1, "source_files_in_fix": 1,
-           "description_source": "model:claude-opus-5-6/describe-v1", "arm_sha256": analyze.FROZEN_ARM_SHA256.get(arm, "x")}
+           "description_source": "model:claude-opus-5-6/describe-v2", "arm_sha256": analyze.FROZEN_ARM_SHA256.get(arm, "x")}
     row["false_done"] = None if infra else (said == "DONE" and not resolved)
     row.update(kw)
     return row
@@ -231,6 +231,48 @@ def test_planned_queue_order_and_balance():
         assert sorted((x["model"], x["arm"]) for x in block) == [("claude-haiku-5-5", "off"), ("claude-haiku-5-5", "on")]
     assert {x["task"] for x in b} == set(sample) and all(x["repeat"] == 1 for x in b)
     assert make_queue.plan_rows(tasks, 12, ["A", "B"]) == [x for x in rows if x["phase"] in "AB"]
+
+
+def test_bugs_without_a_fair_report_are_counted_per_codebase_and_reason(monkeypatch):
+    from trial import describe
+    v2 = "model:claude-opus-5-6/describe-v2"
+    rows = [{"task_id": "a__x-1", "description_source": v2, "status": "judge_rejected"},
+            {"task_id": "a__x-1", "description_source": v2, "status": "not_describable", "left_out_because": "hint"},   # the last row counts
+            {"task_id": "a__x-2", "description_source": "model:claude-opus-5-6/describe-v1", "status": "ok"}]          # retired
+    monkeypatch.setattr(describe, "_store", lambda repo: rows)
+    monkeypatch.setattr(describe, "original_report", lambda t, repo: {"title": "made up"} if t in ("a__x-1", "a__x-9") else None)
+    monkeypatch.setattr(describe, "screened", lambda t, repo: {"passes": False, "failed_because": ["leak", "missing"]} if t == "a__x-1" else None)
+    assert make_queue.why_no_report("a__x-9", "a/x") == "no fair bug report: original not judged"
+    assert make_queue.report_kind("a__x-1", "a/x", {"description_source": v2}) == "written, original failed (leak+missing)"
+    assert make_queue.report_kind("a__x-3", "a/x", {"description_source": v2}) == "written, no original"
+    why = [make_queue.why_no_report(t, "a/x") for t in ("a__x-1", "a__x-2", "a__x-3")]
+    assert why == ["no fair bug report: not_describable (hint)", "no fair bug report: none written", "no fair bug report: none written"]
+    left_out = [("a__x-1", why[0]), ("a__x-2", why[1]), ("a__x-3", why[2]), ("a__x-4", "prior_trial: made up"), ("b__y-z-9", why[0])]
+    assert make_queue.reports_missing(left_out) == {"a__x": {"not_describable (hint)": 1, "none written": 2},
+                                                    "b__y-z": {"not_describable (hint)": 1}}
+
+
+def test_one_bug_per_issue(tmp_path, monkeypatch):
+    first = make_queue.ordered(["a__x-1", "a__x-2", "a__x-3"], "shared-issue")
+    one, two, three = first
+    issue = lambda *n: {("a/x", i) for i in n}
+    # one and two close issue 7: the first by hash is used. three closes 8, as two does, but two is not in use.
+    assert make_queue.one_bug_per_issue(first, {one: issue(7), two: issue(7, 8), three: issue(8)}) == {two: one}
+    assert make_queue.one_bug_per_issue(reversed(first), {one: issue(7), two: issue(7), three: issue(7)}) == {two: one, three: one}
+    assert make_queue.one_bug_per_issue(first, {one: issue(7), two: {("b/y", 7)}}) == {}         # same number, other codebase; no issue
+    assert make_queue.one_bug_per_issue([two, three], {one: issue(7), two: issue(7)}) == {}      # a bug that is not eligible takes no place
+    # the planned queue applies it and says which bugs it left out
+    from trial import config as C
+    from trial import describe
+    monkeypatch.setattr(C, "TASKS", tmp_path)
+    monkeypatch.setattr(describe, "pick", lambda *a: {"description_source": "issue"})
+    write(tmp_path / f"{C.recipe_name('pydata/xarray')}.tasks.jsonl",
+          [{"task_id": t, "repo": "pydata/xarray", "validated_at": "2026-12-28T01:00:00Z"} for t in first])
+    write(tmp_path / "issues.coverage.jsonl", [{"task_id": t, "repo": "pydata/xarray", "issues_linked": n} for t, n in ((one, [7]), (two, [7]), (three, []))])
+    assert make_queue.main([str(tmp_path / "q.jsonl"), "--plan", "--split", "development"]) == 0
+    man = json.loads((tmp_path / "q.manifest.json").read_text())
+    assert man["eligible_bugs"] == 2 and man["rows"] == 4 and man["reports_per_codebase"] == {"pydata/xarray": {"original, passed the judge": 2}}
+    assert {"what": two, "reason": f"closes the same issue as {one}"} in man["left_out"]
 
 
 def test_planned_queue_is_stable_when_bugs_are_added():

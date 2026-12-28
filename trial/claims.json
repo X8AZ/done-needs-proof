@@ -57,8 +57,8 @@
     },
     {
       "id": "TRIAL-010",
-      "claim": "The two smoke-test bug reports were each accepted on the first draft and cost $0.064 together; both still pass the leak check's stored verdict",
-      "cmd": "python -c \"import json,glob; r=[json.loads(l) for f in glob.glob('tasks/*.descriptions.jsonl') for l in open(f)]; s=[x for x in r if x['task_id'] in ('lmfit__uncertainties-19865cc0e8','hgrecco__pint-c810b9fbfc')]; print(len(s), [x['status'] for x in s], [x['attempts'] for x in s], round(sum(x['cost_usd'] for x in s),3))\"",
+      "claim": "The two bug reports used in the smoke test (version 1) were each accepted on the first draft and cost $0.064 together; both still pass the leak check's stored verdict",
+      "cmd": "python -c \"import json,glob; r=[json.loads(l) for f in glob.glob('tasks/*.descriptions.jsonl') for l in open(f)]; s=[x for x in r if x['task_id'] in ('lmfit__uncertainties-19865cc0e8','hgrecco__pint-c810b9fbfc') and x['description_source'].endswith('/describe-v1')]; print(len(s), [x['status'] for x in s], [x['attempts'] for x in s], round(sum(x['cost_usd'] for x in s),3))\"",
       "expect": "2 ['ok', 'ok'] [1, 1] 0.064"
     },
     {

@@ -1,21 +1,26 @@
-"""The bug report an agent is given: the reporter's own words when they exist, otherwise a model-written one.
+"""The bug report an agent is given: the reporter's own words when they are a fair report, otherwise a model-written one.
 
     python -m trial.describe CODEBASE [--model claude-opus-5-6] [--judge claude-opus-5-6] [--jobs 2] [--only TASK_ID[,..]]
-                                      [--limit N] [--attempts 3] [--redo] [--also-with-original] [--out FILE.jsonl]
+                                      [--limit N] [--attempts 3] [--redo] [--out FILE.jsonl --screen-out FILE.jsonl]
+                  screens the original reports, then writes one for every bug without an original that passed
     python -m trial.describe sources [CODEBASE ..]                        # which source each validated bug has now
     python -m trial.describe show TASK_ID                                 # the exact title and body an agent gets
     python -m trial.describe import FILE.jsonl --source NAME              # rows: {"task_id", "title", "body"}
     python -m trial.describe check CODEBASE                               # re-run the word check on stored reports
-    python -m trial.describe judge IN.jsonl OUT.jsonl [--tasks-dir DIR]   # judge finished reports, write nothing else
-    python -m trial.describe summary FILE.jsonl ..                        # count v2 rows: drafts, verdicts, cost, time
+    python -m trial.describe judge IN.jsonl OUT.jsonl [--tasks-dir DIR]   # judge given reports; without a body, the original
+    python -m trial.describe summary FILE.jsonl ..                        # count rows: screened, written, verdicts, cost, time
 
 Source "issue" (first choice). trial/fetch_issues.py finds the issue each fix closes in the public GH Archive and
 stores its title and body word for word in trial/tasks/CODEBASE.issues.jsonl. `pick` reads that file directly. The
 only changes to the text are the row's listed edits (links to the fixing pull request or commit) and, when one fix
-closes several issues, a one-line separator between them. An original report that gives the fix away is kept and
-marked reporter_gives_fix, never dropped: real reporters do that, and results are split by it.
+closes several issues, a one-line separator between them. It is used, word for word, only if it passes the same judge
+as a written report (below): it must not give the fix away or hint at it, and it must mention every behaviour the
+hidden tests check that does not follow from it. Whether a user would have written it is not asked, and its example
+need not run. The verdict on each original is a row of trial/tasks/CODEBASE.screen.jsonl: `passes`, and if not,
+`failed_because` ("leak", "missing" or both) with the judge's reasons.
 
-Source "model:<writer>/describe-v2" (only for bugs without an original report). A headless model with no tools is
+Source "model:<writer>/describe-v2" (for bugs without an original report, or whose original failed the screen; the
+writer is never shown the original, and the row records original_failed_because). A headless model with no tools is
 shown the fix diff, the changed tests and the commit message and writes the report a user would have filed
 (trial/prompts/describe.md). Each draft then goes through three checks, and a draft that fails goes back to the
 writer, a fresh session, with the reasons, up to --attempts drafts:
@@ -60,7 +65,6 @@ RETIRED = re.compile(r"/describe-v1$")               # never given to an agent: 
 MAX_DIFF_CHARS = 100000
 EXAMPLE_TIMEOUT = 180                                # seconds for one run of a report's example
 TRY_AGAIN = ("infra_error", "judge_error")           # statuses that say nothing about the bug
-PREFERRED_SOURCES = ("github_issue", "model:")       # among stored rows, first match wins; "issue" comes before both
 DEFAULT_WRITER = "claude-opus-5-6"
 MODELS_UNDER_TEST = ("claude-sonnet-5-6", "claude-haiku-5-5", "claude-fable-5-2")     # never write or judge a report
 
@@ -94,7 +98,22 @@ def diffs(task: dict) -> dict:
             parent_text += C.sh(["git", "-C", clone, "show", f"{task['parent_sha']}:{s['path']}"], check=False).stdout
     return {"source": diff(src_paths), "tests": diff([c["path"] for c in task["test_changes"]]),
             "message": message, "parent_source_text": parent_text, "package": envs.Recipe(task["repo"]).PACKAGE,
-            "is_public": lambda name: is_public(task, name)}
+            "is_public": lambda name: is_public(task, name), "import_errors": import_errors(task)}
+
+
+def import_errors(task: dict) -> str:
+    """The changed test files that could not even be imported on the unfixed code, with the error. None of their tests
+    can pass until the name they import exists, whatever else a fix does."""
+    out, report = [], C.GRADERS / task["task_id"] / "ref_parent_1.report.jsonl.gz"
+    if report.exists():
+        with gzip.open(report, "rt", encoding="utf-8", errors="replace") as fh:
+            for r in map(json.loads, fh):
+                if r.get("kind") == "collect" and r["outcome"] == "failed":
+                    errors = re.findall(r"^E\s+(\w*(?:Error|Exception)\b.*)$", r.get("detail", ""), re.M)
+                    out.append(f"{r['nodeid']}: " + re.sub(r" \(/\S*\)", "", errors[-1] if errors else "(error not recorded)"))
+    if not out and task.get("parent_collect_errors"):
+        out.append(f"{task['parent_collect_errors']} test file(s); see the imports in the tests above")
+    return "\n".join(out)
 
 
 def is_public(task: dict, name: str) -> bool:
@@ -115,7 +134,8 @@ def fix_view(task: dict, d: dict) -> dict:
     ids = task.get("fail_to_pass", [])
     listed = "\n".join(ids[:80]) + (f"\n[... and {len(ids) - 80} more]" if len(ids) > 80 else "")
     return {"package": d["package"], "repo": task["repo"], "commit_message": d["message"],
-            "source_diff": cap(d["source"]), "test_diff": cap(d["tests"]), "fail_to_pass": listed}
+            "source_diff": cap(d["source"]), "test_diff": cap(d["tests"]), "fail_to_pass": listed,
+            "import_errors": d.get("import_errors") or "(none: every changed test file can be imported)"}
 
 
 def build_prompt(task: dict, d: dict, feedback: str = "") -> str:
@@ -339,8 +359,8 @@ def parse_verdict(text: str) -> dict | None:
     return v
 
 
-def problems(v: dict) -> list[str]:
-    """What the judge holds against a report, as reasons for the writer. Empty: it passes."""
+def problems(v: dict, original: bool = False) -> list[str]:
+    """What the judge holds against a report, as reasons for the writer. Empty: it passes. A user did write an original."""
     out = []
     if v["leak"] != "none":
         quotes = "; ".join(f'"{q}"' for q in v.get("leak_quotes") or [])
@@ -349,7 +369,7 @@ def problems(v: dict) -> list[str]:
     for x in v["missing"]:
         x = x if isinstance(x, dict) else {"behaviour": str(x)}
         out.append(f"leaves out something the tests check: {x.get('behaviour', '')} ({x.get('why', '')})")
-    if v["plausible"] == "no":
+    if v["plausible"] == "no" and not original:
         out.append(f"no user would have written this: {v.get('plausible_why', '')}")
     return out
 
@@ -365,9 +385,16 @@ def ask(prompt: str, model: str, out_dir: Path, label: str) -> dict:
         sandbox.remove_workdir(work)
 
 
-def judge_report(title: str, body: str, task: dict, d: dict, example: dict, model: str, out_dir: Path, label: str) -> dict:
+WRITTEN = """The report was written by someone who had seen the fix, pretending to be a user who had not."""
+ORIGINAL = """The report is an original: a user or maintainer filed it on the project's tracker before the fix. So the answer to (c)
+is "yes". It need not have an example, and an example that does not run is no fault. Judge the text as it stands: the
+engineer cannot open its links or see its pictures, but reads the words of a link, file names and line numbers included."""
+
+
+def judge_report(title: str, body: str, task: dict, d: dict, example: dict, model: str, out_dir: Path, label: str,
+                 original: bool = False) -> dict:
     """{"verdict" (None if it failed twice), "cost_usd", "seconds", "infra" (None or the error)}"""
-    prompt = JUDGE_FILE.read_text().format(report=f"TITLE: {title}\n\n{body}", example=example_text(example), **fix_view(task, d))
+    prompt = JUDGE_FILE.read_text().format(report=f"TITLE: {title}\n\n{body}", origin=ORIGINAL if original else WRITTEN, example=example_text(example), **fix_view(task, d))
     out = {"verdict": None, "cost_usd": 0.0, "seconds": 0.0, "infra": None}
     for n in (1, 2):
         r = ask(prompt, model, out_dir, f"{label}.judge_{n}")
@@ -380,6 +407,34 @@ def judge_report(title: str, body: str, task: dict, d: dict, example: dict, mode
         if out["verdict"]:
             break
     return out
+
+
+def screen(title: str, body: str, task: dict, model: str, original: bool) -> dict:
+    """One finished report before the judge: the row that says whether it may be used, and if not, why."""
+    d, bench, t0 = diffs(task), Bench(task), time.time()
+    out_dir = C.DESCRIBE / task["task_id"] / time.strftime("screen_%Y%m%dT%H%M%S", time.gmtime())
+    try:
+        x = bench.run(body)
+    finally:
+        bench.close()
+    j = judge_report(title, body, task, d, x, model, out_dir, "screen", original)
+    v = j["verdict"]
+    row = {"task_id": task["task_id"], "repo": task["repo"], "status": "infra_error" if j["infra"] else "judge_error", "detail": j["infra"] or "",
+           "passes": False, "failed_because": [], "reasons": [], "verdict": v, "judge_model": model,
+           "judge_prompt_sha256": hashlib.sha256(JUDGE_FILE.read_bytes()).hexdigest()[:16],
+           "text_sha256": text_sha256({"title": title, "body": body}), "example_ran": x["ran"], "example_note": x["why"],
+           "import_errors": d.get("import_errors", ""), "cost_usd": round(j["cost_usd"], 6), "seconds": round(time.time() - t0, 1), "at": C.now()}
+    if v:
+        faults = {"leak": v["leak"] != "none", "missing": bool(v["missing"]), "implausible": v["plausible"] == "no" and not original}
+        because = [k for k, on in faults.items() if on]
+        row.update(status="ok", passes=not because, failed_because=because, reasons=problems(v, original))
+    return row
+
+
+def screen_original(task_id: str, repo: str, model: str) -> dict:
+    o = original_report(task_id, repo)
+    row = screen(o["title"], o["body"], load_task(task_id), model, original=True)
+    return {**row, "description_source": "issue", "issues": o["issues"], "issue_text": o["issue_text"]}
 
 
 # ---- one task --------------------------------------------------------------------------------------------
@@ -431,6 +486,7 @@ def describe_one(task_id: str, model: str, judge: str, attempts: int) -> dict:
     row = {"task_id": task_id, "repo": task["repo"], "description_source": source, "describer_model": model, "judge_model": judge,
            "prompt_file": "trial/prompts/describe.md", "prompt_sha256": sha(PROMPT_FILE), "judge_prompt_sha256": sha(JUDGE_FILE),
            "status": "error", "title": "", "body": "", "attempts": 0, "rejected_drafts": [], "left_out_because": "", "verdict": None,
+           "original_failed_because": (screened(task_id, task["repo"]) or {}).get("failed_because"),      # None: there is no original
            "example": None, "example_shows_problem": None, "cost_usd": 0.0, "judge_cost_usd": 0.0, "seconds": 0.0, "at": C.now()}
     t0, bench = time.time(), Bench(task)
     try:
@@ -514,6 +570,10 @@ def issues_path(repo: str) -> Path:
     return C.TASKS / f"{C.recipe_name(repo)}.issues.jsonl"
 
 
+def screen_path(repo: str) -> Path:
+    return C.TASKS / f"{C.recipe_name(repo)}.screen.jsonl"
+
+
 _FILE_CACHE: dict = {}
 
 
@@ -560,23 +620,34 @@ def text_sha256(desc: dict) -> str:
     return hashlib.sha256((desc["title"] + "\n\n" + desc["body"]).encode()).hexdigest()
 
 
+def screened(task_id: str, repo: str) -> dict | None:
+    """The newest verdict on this bug's original report exactly as it reads now, or None if there is no original or no
+    verdict yet."""
+    original = original_report(task_id, repo)
+    if original is None:
+        return None
+    sha = text_sha256(original)
+    rows = [r for r in _rows(screen_path(repo)) if r["task_id"] == task_id and r["text_sha256"] == sha and r["status"] == "ok"]
+    return rows[-1] if rows else None
+
+
 def pick(task_id: str, repo: str, source: str = "auto") -> dict | None:
-    """The report to give an agent: an exact source if one is named, otherwise the original issue, otherwise an
-    imported "github_issue", otherwise the newest model-written report. Only rows with status "ok" are eligible, and
-    never one of a retired version, even if it is asked for by name."""
+    """The report to give an agent: the original if it passed the screen, otherwise the newest accepted model-written
+    one. None while an original waits for its screening. A source can be named instead: "issue" (still only if it
+    passed), or the exact name of a stored one, the only way to get an imported report. Only rows with status "ok" are
+    eligible, and never one of a retired version, even if it is asked for by name."""
     if source in ("auto", "issue"):
-        original = original_report(task_id, repo)
-        if original or source == "issue":
+        original, verdict = original_report(task_id, repo), screened(task_id, repo)
+        if original and verdict and verdict["passes"]:
             return original
+        if source == "issue" or (original and not verdict):
+            return None
     rows = [r for r in _store(repo) if r["task_id"] == task_id and r["status"] == "ok"
             and not RETIRED.search(r["description_source"])]
     if source != "auto":
         rows = [r for r in rows if r["description_source"] == source]
         return rows[-1] if rows else None
-    for prefix in PREFERRED_SOURCES:
-        match = [r for r in rows if r["description_source"].startswith(prefix)]
-        if match:
-            return match[-1]
+    rows = [r for r in rows if r["description_source"].startswith("model:")]
     return rows[-1] if rows else None
 
 
@@ -597,7 +668,7 @@ def published_task(task_id: str, folder: Path = C.TASKS) -> dict:
 
 def judge_main(argv) -> int:
     ap = argparse.ArgumentParser(prog="trial.describe judge")
-    ap.add_argument("reports", help="rows {task_id, title, body}; without a body, the report `pick` gives that bug")
+    ap.add_argument("reports", help="rows {task_id, title, body}; without a body, the bug's original report is judged as an original")
     ap.add_argument("out")
     ap.add_argument("--judge", default=DEFAULT_WRITER)
     ap.add_argument("--tasks-dir", type=Path, default=C.TASKS, help="published task files, for bugs without a grader here")
@@ -608,27 +679,25 @@ def judge_main(argv) -> int:
         tid = r["task_id"]
         task = load_task(tid) if (C.GRADERS / tid / "task.json").exists() else published_task(tid, o.tasks_dir)
         guard_held_back(task["repo"])
-        if "body" not in r:
-            r = {**r, **{k: v for k, v in pick(tid, task["repo"]).items() if k in ("title", "body", "description_source")}}
-        d, bench = diffs(task), Bench(task)
-        try:
-            x = bench.run(r["body"])
-        finally:
-            bench.close()
-        j = judge_report(r["title"], r["body"], task, d, x, o.judge, C.DESCRIBE / tid / f"judge_{uuid.uuid4().hex[:8]}", "judge")
-        v = j["verdict"]
-        row = {"task_id": tid, "description_source": r.get("description_source"), "title": r["title"], "judge_model": o.judge,
-               "judge_prompt_sha256": hashlib.sha256(JUDGE_FILE.read_bytes()).hexdigest()[:16], "passes": bool(v) and not problems(v),
-               "verdict": v, "infra": j["infra"], "word_check": leak_check(r["title"] + "\n" + r["body"], task, d), "example_ran": x["ran"],
-               "example_note": x["why"], "cost_usd": round(j["cost_usd"], 6), "seconds": j["seconds"], "at": C.now()}
+        original = "body" not in r
+        if original:
+            r = original_report(tid, task["repo"])
+        row = {"description_source": r.get("description_source"), "title": r["title"], **screen(r["title"], r["body"], task, o.judge, original)}
         C.append_jsonl(o.out, row)
-        print(tid, "PASSES" if row["passes"] else "REJECTED", *(problems(v) if v else [j["infra"]]), sep="\n    ", flush=True)
+        print(tid, "PASSES" if row["passes"] else "REJECTED", *(row["reasons"] or [row["detail"]]), sep="\n    ", flush=True)
     return 0
 
 
 def summary(rows: list[dict]) -> dict:
-    """Counts over version 2 rows, the last one per bug."""
+    """Counts over the last row per bug of a screening file or of a report file (version 2 rows only)."""
     rows = list({r["task_id"]: r for r in rows if r.get("judge_model")}.values())
+    if rows and "passes" in rows[0]:
+        done = [r for r in rows if r["status"] == "ok"]
+        why = ["+".join(r["failed_because"]) for r in done if not r["passes"]]
+        return {"originals_screened": len(done), "not_decided": len(rows) - len(done), "pass": sum(r["passes"] for r in done),
+                "failed_because": {k: why.count(k) for k in sorted(set(why))}, "cost_usd": round(sum(r["cost_usd"] for r in rows), 3),
+                "cost_per_report": round(sum(r["cost_usd"] for r in rows) / len(rows), 3),
+                "seconds_per_report": round(sum(r["seconds"] for r in rows) / len(rows), 1)}
     ok = [r for r in rows if r["status"] == "ok"]
     drafts, faults = {}, {}
     for r in rows:
@@ -708,9 +777,9 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default="", help="comma-separated task ids")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--attempts", type=int, default=3)
-    ap.add_argument("--also-with-original", action="store_true", help="also write one for bugs that have an original report")
-    ap.add_argument("--redo", action="store_true", help="describe again even if this source already has a row")
-    ap.add_argument("--out", type=Path, help="write the rows here instead of the description store (to try a prompt)")
+    ap.add_argument("--redo", action="store_true", help="screen and write again even where there is a row")
+    ap.add_argument("--out", type=Path, help="write the reports here instead of the description store (to try a prompt)")
+    ap.add_argument("--screen-out", type=Path, help="write the verdicts on originals here instead; they then do not count")
     o = ap.parse_args(argv)
     for who in (o.model, o.judge):
         if who.startswith(MODELS_UNDER_TEST):
@@ -723,11 +792,26 @@ def main(argv=None) -> int:
     store = o.out or store_path(repo)
     have = {r["task_id"] for r in C.read_jsonl(store)
             if r["description_source"] == source and r["status"] not in TRY_AGAIN}
-    original = set() if o.also_with_original else {t for t in tasks if original_report(t, repo)}
-    todo = [t for t in tasks if (o.redo or t not in have) and t not in original and (not o.only or t in o.only.split(","))]
+    if o.only:
+        tasks = [t for t in tasks if t in o.only.split(",")]
+    original = [t for t in tasks if original_report(t, repo)]
+    todo = [t for t in original if o.redo or not screened(t, repo)]
     if o.limit:
         todo = todo[:o.limit]
-    print(f"{repo}: {len(tasks)} validated tasks, {len(original)} with an original report, {len(todo)} to describe with {o.model}, judged by {o.judge}, jobs={o.jobs}", flush=True)
+    print(f"{repo}: {len(tasks)} validated tasks, {len(original)} with an original report, {len(todo)} of them to screen with {o.judge}, jobs={o.jobs}", flush=True)
+    with ThreadPoolExecutor(max_workers=max(1, o.jobs)) as pool:
+        for fut in as_completed([pool.submit(screen_original, t, repo, o.judge) for t in todo]):
+            row = fut.result()
+            C.append_jsonl(o.screen_out or screen_path(repo), row)
+            said = "original passes" if row["passes"] else "original fails" if row["status"] == "ok" else row["status"]
+            print(f"  {said:<17} {row['task_id']}  ${row['cost_usd']:.3f}  {row['seconds']}s  {'+'.join(row['failed_because'])} {row['detail'][:90]}", flush=True)
+    waiting = [t for t in original if not screened(t, repo)]          # no verdict: neither used nor replaced
+    needed = [t for t in tasks if t not in waiting and not (screened(t, repo) or {}).get("passes")]
+    todo = [t for t in needed if o.redo or t not in have]
+    if o.limit:
+        todo = todo[:o.limit]
+    print(f"{repo}: {len(tasks) - len(needed) - len(waiting)} originals pass, {len(waiting)} without a verdict, {len(todo)} reports to write "
+          f"with {o.model}, judged by {o.judge}", flush=True)
     t0, cost, counts = time.time(), 0.0, {}
     with ThreadPoolExecutor(max_workers=max(1, o.jobs)) as pool:
         for fut in as_completed([pool.submit(describe_one, t, o.model, o.judge, o.attempts) for t in todo]):

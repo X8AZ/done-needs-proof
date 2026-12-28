@@ -136,6 +136,14 @@ def _issue(n, title="crash", body="it crashes", **kw):
             "edits_title": [], "edits_body": [], **kw}
 
 
+def _pass_screen(tmp_path, task_id="hgrecco__pint-aaaaaaaaaa", passes=True):
+    """The screening row that lets the original report be used (or says why not)."""
+    import json
+    o = describe.original_report(task_id, "hgrecco/pint")
+    (tmp_path / "hgrecco_pint.screen.jsonl").write_text(json.dumps(
+        {"task_id": task_id, "status": "ok", "passes": passes, "failed_because": [] if passes else ["leak"], "text_sha256": describe.text_sha256(o)}) + "\n")
+
+
 MODEL_ROW = {"task_id": "hgrecco__pint-aaaaaaaaaa", "description_source": "model:claude-opus-5-6/describe-v2", "status": "ok",
              "title": "m", "body": "model text"}
 
@@ -150,6 +158,7 @@ def test_no_report_file_is_no_report_not_a_crash(tmp_path, monkeypatch):
 def test_the_original_report_comes_first_and_word_for_word(tmp_path, monkeypatch):
     body = "Traceback:\r\n  boom\n\nFixed by #12 maybe"
     _write_issue(tmp_path, monkeypatch, [_issue(9, "second", "b2", reporter_gives_fix=True), _issue(7, "first", body)], [MODEL_ROW])
+    _pass_screen(tmp_path)
     d = describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint")
     assert (d["description_source"], d["title"], d["issues"], d["reporter_gives_fix"]) == ("issue", "first", [7, 9], True)
     assert d["body"] == body + describe.RELATED + "second\n\nb2"
@@ -157,6 +166,7 @@ def test_the_original_report_comes_first_and_word_for_word(tmp_path, monkeypatch
     assert describe.pick("hgrecco__pint-bbbbbbbbbb", "hgrecco/pint") is None
     edited = _issue(7, "first", body, edits_body=[{"find": "#12", "replace": "[link removed]", "why": "points to the fix"}])
     _write_issue(tmp_path, monkeypatch, [edited])
+    _pass_screen(tmp_path)
     d2 = describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint")
     assert d2["body"] == body.replace("#12", "[link removed]") and d2["edits"] == 1
     assert describe.text_sha256(d) != describe.text_sha256(d2)
