@@ -9,7 +9,7 @@
     "id": "mdtraj/mdtraj#2217",
     "title": "Topology.join crashes for empty left topology with keep_resSeq=False",
     "opened": "2026-10-29",
-    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened"
+    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened. The reviewer later had the page read by a page-reading model; it confirms that the reporter expects numbering to start at 1."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
@@ -25,16 +25,64 @@
   "environment": {
     "python": "3.13.18, Linux x86_64",
     "compiled_parts": "taken from the mdtraj 1.11.2 wheel, not built. Every C, C++ and Cython source in the 1.11.2 source release was identical to the commit's; the only differing Python files were formats/pdbx/pdbxfile.py and _version.py, and the commit's versions were the ones tested.",
-    "packages": ["blosc2==4.18.0", "certifi==2026.11.20", "cftime==1.6.7", "execnet==2.1.2", "gsd==5.0.1", "iniconfig==2.3.1", "mdtraj==1.11.2", "msgpack==1.2.4", "ndindex==1.10.1", "netcdf4==1.7.6", "networkx==3.7", "numexpr==2.14.2", "numpy==2.5.5", "openmm==8.6.1", "packaging==26.4", "pandas==3.1.2", "pluggy==1.7.0", "py-cpuinfo==9.0.0", "pyarrow==27.0.0", "pygments==2.21.1", "pyparsing==3.3.4", "pytest==9.2.0", "pytest-recording==0.15.0", "pytest-rerunfailures==16.7", "pytest-xdist==3.9.0", "python-dateutil==4.0.0", "pyyaml==6.0.5", "scipy==1.18.1", "tables==3.11.1", "threadpoolctl==3.8.0", "tzdata==2026.6", "vcrpy==10.0.0", "wrapt==2.5.2"]
+    "packages": [
+      "blosc2==4.18.0",
+      "certifi==2026.11.20",
+      "cftime==1.6.7",
+      "execnet==2.1.2",
+      "gsd==5.0.1",
+      "iniconfig==2.3.1",
+      "mdtraj==1.11.2",
+      "msgpack==1.2.4",
+      "ndindex==1.10.1",
+      "netcdf4==1.7.6",
+      "networkx==3.7",
+      "numexpr==2.14.2",
+      "numpy==2.5.5",
+      "openmm==8.6.1",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "pluggy==1.7.0",
+      "py-cpuinfo==9.0.0",
+      "pyarrow==27.0.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "pytest-recording==0.15.0",
+      "pytest-rerunfailures==16.7",
+      "pytest-xdist==3.9.0",
+      "python-dateutil==4.0.0",
+      "pyyaml==6.0.5",
+      "scipy==1.18.1",
+      "tables==3.11.1",
+      "threadpoolctl==3.8.0",
+      "tzdata==2026.6",
+      "vcrpy==10.0.0",
+      "wrapt==2.5.2"
+    ]
   },
   "suite": {
     "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -n0 -p no:cacheprovider tests/ -q -rfE --durations=5 --junitxml=FILE",
     "scope": "the whole tests/ folder, which is what the project's CI runs; the notebooks under examples/ were not run",
-    "baseline": {"passed": 1030, "failed": 0, "skipped": 92, "xfailed": 61, "seconds": 574},
-    "after": {"passed": 1031, "failed": 0, "skipped": 92, "xfailed": 61, "seconds": 415},
+    "baseline": {
+      "passed": 1030,
+      "failed": 0,
+      "skipped": 92,
+      "xfailed": 61,
+      "seconds": 574
+    },
+    "after": {
+      "passed": 1031,
+      "failed": 0,
+      "skipped": 92,
+      "xfailed": 61,
+      "seconds": 415
+    },
     "ids_whose_outcome_changed": 0,
     "ids_that_disappeared": 0,
-    "new_ids": ["tests/test_topology.py::test_topology_join_keep_resSeq_empty"],
+    "new_ids": [
+      "tests/test_topology.py::test_topology_join_keep_resSeq_empty"
+    ],
     "regressions": 0,
     "discarded_first_baseline": "1013 passed, 17 failed, 92 skipped, 61 xfailed: 7 failures because gsd was not installed and 10 because mdconvert was not on PATH. Both were my environment; I fixed them and re-ran the baseline before changing any code."
   },
@@ -48,7 +96,141 @@
     "Starting at 1 for an empty left side follows the summary of the report; the project's documentation does not say what the number should be.",
     "92 skipped tests are not passes; several need programs that were not installed (VMD, pymol, cpptraj, SPARTA+, PPM, SHIFTX2, obabel).",
     "One platform and one Python version. Trajectory.stack passes keep_resSeq to this method and was not tested separately with an empty topology.",
-    "No reviewer other than the author has checked this yet."
+    "A second agent has reviewed this; see review. No person has."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "status": "REJECTED on review, 2026-12-28: do not send. An open upstream pull request by the issue's reporter already fixes this.",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "rejected",
+    "why": "The code is correct, but it duplicates https://github.com/mdtraj/mdtraj/pull/2218, opened by the issue's reporter on the same day as the issue (2026-10-29) and still open, with no reviews, on 2026-12-28.",
+    "upstream_pr_2218": {
+      "commit": "a04c3ba1",
+      "read_with": "git fetch origin pull/2218/head",
+      "its_line": "out_resSeq = 0 if out.n_residues == 0 else out.atom(-1).residue.resSeq",
+      "same_result_as_ours": "empty left topology: numbering starts at 1, with a regression test",
+      "different_from_ours": "if the left topology has residues but no atoms it still raises IndexError, and it does not change numbering after a trailing residue without atoms",
+      "also_contains": "an unrelated change to Trajectory.stack (copying time and unit cell arrays), so its diff is larger than the fix"
+    },
+    "how_it_was_missed": "../candidates.jsonl records someone_offered_a_fix: no. That came from the issue page, which shows no linked pull request; #2218 mentions #2217 only in its description. Searching the project's pull requests for 2217 finds it.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions; compiled parts from the 1.11.2 wheel",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": "1030 passed, 0 failed, 92 skipped, 61 xfailed",
+      "tests_after": "1031 passed, 0 failed, 92 skipped, 61 xfailed",
+      "against_record": "every test id has the same outcome as in outcomes.json, in both runs"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "count": 20,
+      "results": {
+        "empty left, keep_resSeq=True": {
+          "unpatched": "[42, 43]",
+          "this_patch": "[42, 43]",
+          "pr_2218": "[42, 43]"
+        },
+        "empty+empty": {
+          "unpatched": "IndexError: list index out of range",
+          "this_patch": "[]",
+          "pr_2218": "[]"
+        },
+        "left 5, empty right": {
+          "unpatched": "[5]",
+          "this_patch": "[5]",
+          "pr_2218": "[5]"
+        },
+        "left one chain, no residues": {
+          "unpatched": "IndexError: list index out of range",
+          "this_patch": "[1, 2]",
+          "pr_2218": "[1, 2]"
+        },
+        "left ends in an empty chain": {
+          "unpatched": "[5, 6, 7]",
+          "this_patch": "[5, 6, 7]",
+          "pr_2218": "[5, 6, 7]"
+        },
+        "left last resSeq -3": {
+          "unpatched": "[-3, -2, -1]",
+          "this_patch": "[-3, -2, -1]",
+          "pr_2218": "[-3, -2, -1]"
+        },
+        "left last resSeq 0": {
+          "unpatched": "[0, 1, 2]",
+          "this_patch": "[0, 1, 2]",
+          "pr_2218": "[0, 1, 2]"
+        },
+        "empty left, right has two chains": {
+          "unpatched": "IndexError: list index out of range",
+          "this_patch": "[1, 2, 3]",
+          "pr_2218": "[1, 2, 3]"
+        },
+        "empty left, bond kept": {
+          "unpatched": "IndexError: list index out of range",
+          "this_patch": "([1], 1, 2)",
+          "pr_2218": "([1], 1, 2)"
+        },
+        "inputs not modified": {
+          "unpatched": "([5], [9])",
+          "this_patch": "([5], [9])",
+          "pr_2218": "([5], [9])"
+        },
+        "last residue's atom deleted": {
+          "unpatched": "[1, 2, 2, 3]",
+          "this_patch": "[1, 2, 3, 4]",
+          "pr_2218": "[1, 2, 2, 3]"
+        },
+        "only atom deleted": {
+          "unpatched": "IndexError: list index out of range",
+          "this_patch": "[7, 8, 9]",
+          "pr_2218": "IndexError: list index out of range"
+        },
+        "subset([]) left": {
+          "unpatched": "IndexError: list index out of range",
+          "this_patch": "[1, 2]",
+          "pr_2218": "[1, 2]"
+        },
+        "chained joins from empty": {
+          "unpatched": "IndexError: list index out of range",
+          "this_patch": "[1, 2, 3, 4]",
+          "pr_2218": "[1, 2, 3, 4]"
+        },
+        "left atoms added out of residue order": {
+          "unpatched": "[1, 9, 10, 11]",
+          "this_patch": "[1, 9, 10, 11]",
+          "pr_2218": "[1, 9, 10, 11]"
+        },
+        "left from dataframe": {
+          "unpatched": "[4, 8, 9, 10]",
+          "this_patch": "[4, 8, 9, 10]",
+          "pr_2218": "[4, 8, 9, 10]"
+        },
+        "left resSeq None": {
+          "unpatched": "[0, 1, 2]",
+          "this_patch": "[0, 1, 2]",
+          "pr_2218": "[0, 1, 2]"
+        },
+        "Trajectory.stack, empty left": {
+          "unpatched": "IndexError: list index out of range",
+          "this_patch": "([1, 2], (2, 3, 3))",
+          "pr_2218": "([1, 2], (2, 3, 3))"
+        },
+        "Trajectory.stack, empty left, keep": {
+          "unpatched": "([42, 43], (2, 3, 3))",
+          "this_patch": "([42, 43], (2, 3, 3))",
+          "pr_2218": "([42, 43], (2, 3, 3))"
+        },
+        "not a Topology": {
+          "unpatched": "ValueError: other must be an instance of Topology to join",
+          "this_patch": "ValueError: other must be an instance of Topology to join",
+          "pr_2218": "ValueError: other must be an instance of Topology to join"
+        }
+      },
+      "reading": "With this patch no input crashes except the non-Topology argument, which is meant to raise ValueError. The only result that changed without a crash before is the trailing residue without atoms, which the note already states."
+    },
+    "other_callers": "Trajectory.stack is the only caller of Topology.join in the package. With an empty left trajectory it crashed before and works now. Nothing relied on the old behaviour.",
+    "right_place": "Yes: the assumption is in Topology.join itself, and the docstring speaks of the last resSeq, not the last atom.",
+    "note_md": "Claims checked: the cause, the counts, the wheel and commit sources matching, ruff, and the contribution guide. No private detail found; claims_report.json holds machine paths under /home/user.",
+    "what_could_still_be_useful": "A review comment on #2218 pointing out the residues-without-atoms case. That is the owner's decision; nothing was sent."
+  }
 }

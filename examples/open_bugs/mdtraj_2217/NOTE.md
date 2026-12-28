@@ -1,5 +1,13 @@
 # mdtraj #2217: `Topology.join` on an empty topology with `keep_resSeq=False`
 
+> **REJECTED on review, 28 December 2026: do not send this.** The issue's reporter opened a pull request with the same
+> fix on the day of the report: [#2218](https://github.com/mdtraj/mdtraj/pull/2218). It is still open and has no
+> reviews. A second one would cost the maintainers time and add almost nothing.
+>
+> The patch itself works. A second agent re-ran the tests below from a fresh clone and got the same outcome for every
+> test, then tried 20 inputs, 19 of them not in this note (`review_inputs.py`), and found no wrong result. The one thing #2218 misses: a left
+> topology that has residues but no atoms still raises `IndexError` there. Details are in `result.json` under `review`.
+
 **Check it in two minutes** (needs `uv` and `git`; downloads the mdtraj 1.11.2 wheel, compiles nothing):
 
     uv run --no-project --python 3.13 --with mdtraj==1.11.2 python check_patch.py
@@ -42,8 +50,9 @@ comment, and adds one test.
 - Skipped tests are not passes. Several need programs we did not have, such as VMD, pymol and cpptraj.
 - One Python version on one platform. The compiled parts came from the 1.11.2 wheel; their sources are the same as at
   this commit. The example notebooks were not run.
-- We worked from a summary of the issue, not the issue page. Read the page before sending anything.
-- Nobody but the author has reviewed the patch.
+- The fix was written from a summary of the issue. The reviewer had the page read by a page-reading model, which
+  confirms that the reporter expects numbering to start at 1.
+- A second agent has reviewed the patch. No person has.
 
 ## Who wrote it, and the project's rules
 
