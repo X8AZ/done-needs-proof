@@ -27,8 +27,9 @@ that nothing else broke, not that the fix is right.
 
 ## Cause and fix
 
-As the report says, `chdtr` gives the chance of a J at most as large as the one seen; the test needs the chance of one
-at least as large. The patch uses `chdtrc`, as `lmo/diagnostic.py` already does. It changes two lines in
+The report already names both the cause and this fix: `chdtr` gives the chance of a J at most as large as the one seen,
+and the test needs `chdtrc`, the chance of one at least as large, as `lmo/diagnostic.py` already uses. What this adds is
+a regression test and the checks here. It changes two lines in
 `lmo/inference/_l_gmm.py` and adds one test in a new file, `tests/test_inference.py`. AIC and AICc use this p-value,
 so they need no change of their own.
 
@@ -36,23 +37,32 @@ A check that does not rely on the formula: a 5% test should rarely reject a true
 one. In `calibration.py` (output in `calibration.txt`), the patched p-value rejected a true normal model in 11 of 400
 fits and a wrong one in 20 of 20. The current p-value rejected the wrong one in 0 of 20.
 
+A second check (`review_inputs.py`, output in `review_inputs.txt`) drew 20 samples from each of a normal, a Gumbel and a
+logistic model and let AICc choose among the three: 56 of 60 right with the patch, 0 of 60 before.
+
 ## What to know before merging
 
 - **AIC can now be infinite.** For a very bad fit the p-value underflows to 0. Example: 5000 exponential values fitted
   with a normal gave J = 2372, AIC `inf`, and numpy's "divide by zero encountered in log" warning. A model with a
-  finite AIC still wins, but two such bad models tie. The patch leaves this alone.
+  finite AIC still wins, but two such bad models tie. With `n_extra=2`, J = 1400 is still finite and 1500 is not. The
+  patch leaves this alone.
 - **Every stored p-value, AIC and AICc from `GMMResult` changes.** The old p-values are 1 minus the new ones.
 - **A separate bug, not fixed here:** `l_fit` ignores `random_state=0`, because it uses
   `random_state or self.random_state`. The report's example uses 0, so its J values change a little on every run. The
   script and the test use 1.
+- **Another one, not fixed here:** a parameter held fixed (such as `floc=0`) is still counted as fitted, so the J-test
+  uses too few degrees of freedom. With `floc=0` the patched 5% test rejected a true normal model in 21 of 200 fits; with
+  one more degree of freedom it was 8 of 200.
 
 ## What this does not show
 
 - One Python version on one platform. The full suite was run only with the locked numpy 2.2.4 and scipy 1.15.2.
-- The calibration covers one true model, one sample size and `n_extra=2`. 11 of 400 is below the 20 expected.
-- The patch is for `master`. It does not apply as it is to the released 0.14.2, which the report says has the same bug.
-- The fix was written from a summary of the issue, which names the cause. The issue page itself was not opened.
-- Nobody else, person or agent, has reviewed the patch yet.
+- `calibration.py` covers one true model, one sample size and `n_extra=2`. 11 of 400 is below the 20 expected. Three more
+  true models in `review_inputs.py` gave 13, 8 and 8 of 200, with 10 expected.
+- The patch is for `master`. It does not apply as it is to the released 0.14.2, which has the same line.
+- The issue was read only through a page-reading model's summaries, not word for word.
+- A second AI agent (same model) re-ran everything in a fresh clone and left the patch unchanged. No person has reviewed
+  it. On 2026-12-28 the issue was open, with no comments and no pull request for it.
 
 ## Who wrote it, and the project's rules
 

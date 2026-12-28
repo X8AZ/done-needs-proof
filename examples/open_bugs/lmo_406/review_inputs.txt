@@ -1,0 +1,35 @@
+1. lmo.inference.fit called directly, n_extra 1, no scipy distribution object
+   normal data: J = 0.0247, n_extra 1, p 0.875, upper tail: True
+2. trimmed L-moments of heavy-tailed data (Student t, 2 degrees of freedom), trim 1, n_extra 3
+   norm: J = 8.1, n_extra 3, p 0.0439, upper tail: True
+   logistic: J = 12, n_extra 3, p 0.00726, upper tail: True
+3. a model with a shape parameter, several GMM steps: gamma data
+   gamma: J = 4.73, n_extra 2, p 0.0941, upper tail: True
+4. n_extra 0 must still raise ValueError
+   j_test ValueError: The Sargan Hansen J-test requires `n_extra > 0`
+   AIC ValueError: The Sargan Hansen J-test requires `n_extra > 0`
+   AICc ValueError: The Sargan Hansen J-test requires `n_extra > 0`
+5. hand-made J values, 2 parameters, n_extra 2
+   J 0: p 1, significant False, AIC 4, old AIC inf
+   J 1e-12: p 1, significant False, AIC 4, old AIC 60.65
+   J 5.991: p 0.05, significant False, AIC 9.991, old AIC 4.103
+   J 700: p 9.93e-153, significant True, AIC 704, old AIC 4
+   J 1400: p 9.86e-305, significant True, AIC 1404, old AIC 4
+   J 1500: p 0, significant True, AIC RuntimeWarning (divide by zero encountered in log), old AIC 4
+   J inf: p 0, significant True, AIC RuntimeWarning (divide by zero encountered in log), old AIC 4
+   J nan: p nan, significant False, AIC nan, old AIC nan
+6. smaller J must give a larger p and a smaller AIC, n_extra 1 to 6
+   True
+7. model choice by AICc: 20 samples of 300 from each true model, three two-parameter candidates
+   true norm: right model chosen 18 of 20 with the patch, 0 of 20 before
+   true gumbel_r: right model chosen 20 of 20 with the patch, 0 of 20 before
+   true logistic: right model chosen 18 of 20 with the patch, 0 of 20 before
+8. 5% test on true models the note did not cover, 200 fits each
+   gumbel_r, 300 values, n_extra 1: rejected 13 of 200 (10 expected)
+   logistic, 1000 values, n_extra 2: rejected 8 of 200 (10 expected)
+   norm, 100 values, n_extra 2: rejected 8 of 200 (10 expected)
+9. a parameter held fixed (floc=0): n_extra counts it as fitted
+   loc stayed at 0.0; n_arg 2, n_extra 2; rejected 21 of 200 with 2 degrees of freedom, 8 of 200 with 3
+10. random_state=0 and 1, each used twice on the same data
+   random_state=0: same J both times: False
+   random_state=1: same J both times: True

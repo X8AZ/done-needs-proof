@@ -98,14 +98,61 @@
   "which_tail_is_right": "calibration.py, output in calibration.txt",
   "seen_and_not_fixed": [
     "l_fit passes 'random_state or self.random_state', so random_state=0 is ignored and results differ from run to run. This is why the report's numbers are not reproduced to the last digit. The script and the test use seed 1.",
-    "For very large J the p-value underflows to 0, so AIC is inf and numpy gives 'divide by zero encountered in log'. Two such models cannot be ranked. The old code did not hit this for large J."
+    "For very large J the p-value underflows to 0, so AIC is inf and numpy gives 'divide by zero encountered in log'. Two such models cannot be ranked. The old code did not hit this for large J.",
+    "Found on review: n_arg counts parameters held fixed (floc, fscale, ...), so n_extra, the J-test's degrees of freedom, is too small for such fits. See item 9 of review_inputs.txt."
   ],
   "limits": [
     "One platform and one Python version.",
-    "calibration.py covers one true model (normal), one sample size and n_extra=2. 11 of 400 rejections is below the 20 expected.",
+    "calibration.py covers one true model (normal), one sample size and n_extra=2. 11 of 400 rejections is below the 20 expected. review_inputs.py adds three more true models.",
     "The released 0.14.2 has the same bug according to the report. The patch is for the default branch and does not apply to 0.14.2 as it is.",
-    "No second agent and no person has reviewed this."
+    "No person has reviewed this. A second agent's review is under 'review'."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not reviewed"
+  "status": "fixed, reviewed by a second agent (corrected: note only)",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right, in the right place, and is the change the issue itself asks for; it was not changed. NOTE.md did not say the issue already states this exact fix, and missed that fits with a fixed parameter still use too few degrees of freedom.",
+    "corrected": [
+      "NOTE.md: credits the fix to the report; adds the fixed-parameter limit, the J range where AIC becomes infinite, the model-choice check and three more calibration cases; updates the review status.",
+      "review_inputs.py and review_inputs.txt added."
+    ],
+    "already_fixed_upstream": {
+      "answer": "No fix was found.",
+      "read_with": "a page-reading model's summaries of the issue page (open, no comments, no linked pull request) and of the pull request list (1 open, a dependabot update, #405; 342 in total, only the 25 most recently updated titles seen). git ls-remote shows no pull request numbered above 405, so none was opened after the issue; master is still the recorded commit."
+    },
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment from the project's uv.lock (groups dev and pandas)",
+    "reproduce": {
+      "without_patch": "exit 1",
+      "with_patch": "exit 0"
+    },
+    "suite": {
+      "before": {
+        "passed": 348,
+        "failed": 0,
+        "skipped": 0
+      },
+      "after": {
+        "passed": 349,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ids_whose_outcome_changed": 0,
+      "every_id_and_outcome_equal_to_outcomes_json": true
+    },
+    "new_test_without_the_fix": "1 failed (0.939302 against 0.060698)",
+    "style": "ruff check, ruff format --check, codespell and basedpyright (lmo/inference and the new test) report nothing",
+    "extra_inputs": {
+      "count": 10,
+      "script": "review_inputs.py",
+      "output": "review_inputs.txt",
+      "broke_the_patch": 0,
+      "found": "item 5: AIC is inf with a warning once p underflows (already in the note); item 9: fixed parameters, a separate older fault"
+    },
+    "other_callers": "A search of lmo/, tests/, typetests/ and docs/ finds no reader of j_test, AIC or AICc outside GMMResult itself, and no other use of chdtr.",
+    "right_place": "Yes. j_test is the only place the p-value is made; AIC and AICc read it.",
+    "note_checked": "0.14.2 was checked out: it has the same chdtr call and the patch does not apply. random_state=0 gives a different J on each call. calibration.py itself was not re-run. No private detail found in the folder.",
+    "not_done": "No other platform or Python version."
+  }
 }
