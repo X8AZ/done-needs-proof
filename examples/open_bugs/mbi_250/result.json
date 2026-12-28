@@ -1,0 +1,97 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/ryan112358/mbi",
+ "licence": "Apache-2.0",
+ "commit": "ca1f2869a563217f891fea65a2c5261697cebbcb",
+ "commit_date": "2026-11-29T18:06:28-08:00",
+ "issue": {
+  "id": "ryan112358/mbi#250",
+  "title": "zCDP budget under-accounting for custom initial_cliques and small rounds in AIM.run",
+  "opened": "2026-11-23",
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue suggests a fix but not which; the issue page was not opened."
+ },
+ "contamination_controls": [
+  "No pull request page or comment was opened and no search for a fix was made.",
+  "test/ was moved out of the working copy before any code was read. File names in test/ were listed, and searched for the words mechanisms and aim (no match).",
+  "The source change to aim.py was written before any test file was opened. The git diff printed right after it included deleted test files, of which the first lines were seen; the fix was not changed afterwards.",
+  "The before and after copies share one environment and command; only patch.diff differs."
+ ],
+ "cause": "AIM.run measures initial_cliques, each at a cost of 0.5 / sigma^2, but sets rho_used from the number of one-way cliques in the workload. The loop then spends what it believes is left. Separately, sigma is set from rounds alone, so the initial cliques cost 0.9 * n / rounds of the budget; from n / rounds = 1 / 0.9 that is all of it or more, and nothing checks.",
+ "patch": {
+  "diff": "patch.diff",
+  "source": "mechanisms/aim.py: 7 lines added, 3 removed",
+  "unused_import": "mechanisms/cdp2adp.py: 1 line removed (import matplotlib.pyplot as plt; plt is used nowhere in mechanisms/). The CI workflow does not install matplotlib, so without this the new test could not import aim.py there.",
+  "test": "test/test_aim.py: new file, 71 lines (2 tests, 5 cases)"
+ },
+ "reproduction": {
+  "script": "reproduce.py (11 settings; check_patch.py runs it without and with the patch)",
+  "before": "exit 1: 7 of 11 settings wrong; the report's setting spends 0.040869 of 0.030557 (1.3375x), the numbers in the report",
+  "after": "exit 0, none wrong"
+ },
+ "environment": {
+  "python": "3.12.3, Linux x86_64, CPU",
+  "install": "PyPI wheels; mbi itself from the graded copy (PYTHONPATH=src)",
+  "packages": [
+   "absl-py==2.5.1",
+   "attrs==26.1.0",
+   "chex==0.1.92",
+   "contourpy==1.4.0",
+   "cycler==0.12.1",
+   "fonttools==4.69.1",
+   "iniconfig==2.3.1",
+   "jax==0.12.2",
+   "jaxlib==0.12.2",
+   "kiwisolver==1.5.1",
+   "matplotlib==3.11.2",
+   "ml-dtypes==0.7.0",
+   "networkx==3.7",
+   "numpy==2.5.5",
+   "opt-einsum==3.4.0",
+   "optax==0.2.9",
+   "packaging==26.4",
+   "pandas==3.1.2",
+   "parameterized==0.9.0",
+   "pillow==13.0.0",
+   "pluggy==1.7.0",
+   "pygments==2.21.1",
+   "pyparsing==3.3.4",
+   "pytest==9.2.0",
+   "python-dateutil==4.0.0",
+   "scipy==1.18.1",
+   "toolz==1.2.0",
+   "typing-extensions==4.16.0",
+   "tzdata==2026.6"
+  ]
+ },
+ "suite": {
+  "command": "PYTHONPATH=src python -m pytest -p no:cacheprovider -q test/*.py --junitxml=FILE",
+  "scope": "The project's whole test/ folder. Before the patch it has no test that touches mechanisms/. The project's doctests and type check, which cover src/mbi only, were not run; the patch does not change src/.",
+  "baseline": {
+   "passed": 1892,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 586
+  },
+  "after": {
+   "passed": 1897,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 572
+  },
+  "ids_whose_outcome_changed": [],
+  "ids_that_disappeared": [],
+  "new_ids": [
+   "test/test_aim.py::TestAIM::test_spends_exactly_the_budget_0_default",
+   "test/test_aim.py::TestAIM::test_spends_exactly_the_budget_1_fewer_than_one_way",
+   "test/test_aim.py::TestAIM::test_spends_exactly_the_budget_2_more_than_one_way",
+   "test/test_aim.py::TestAIM::test_too_few_rounds_0_default",
+   "test/test_aim.py::TestAIM::test_too_few_rounds_1_more_than_one_way"
+  ],
+  "regressions": 0,
+  "per_id": "outcomes.json"
+ },
+ "regression_test_without_fix": "With aim.py unpatched: 4 failed, 1 passed (the default setting, which was right). With the fix: 5 passed. Both runs with matplotlib blocked, as in the project's CI. No file left; run once.",
+ "style": "pyink 26.5.1 and flake8 with the CI workflow's options report nothing on the changed files.",
+ "nothing_sent_upstream": true
+}

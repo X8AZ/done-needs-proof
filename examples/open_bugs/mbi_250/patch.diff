@@ -1,0 +1,115 @@
+diff --git a/mechanisms/aim.py b/mechanisms/aim.py
+index c47d3b6..bc98329 100644
+--- a/mechanisms/aim.py
++++ b/mechanisms/aim.py
+@@ -121,14 +121,18 @@ class AIM(Mechanism):
+                 cl for cl in candidates if len(cl) == 1
+             ]  # use one-way marginals
+ 
+-        oneway = [cl for cl in candidates if len(cl) == 1]
+-
+         sigma = np.sqrt(rounds / (2 * 0.9 * self.rho))
+         epsilon = np.sqrt(8 * 0.1 * self.rho / rounds)
+ 
+         measurements = []
+         print("Initial Sigma", sigma)
+-        rho_used = len(oneway) * 0.5 / sigma**2
++        rho_used = len(initial_cliques) * 0.5 / sigma**2
++        if rho_used >= self.rho:
++            raise ValueError(
++                f"Measuring {len(initial_cliques)} initial cliques with"
++                f" rounds={rounds} would use the whole privacy budget."
++                " Increase rounds or pass fewer initial_cliques."
++            )
+         for cl in initial_cliques:
+             x = data.project(cl).datavector()
+             y = x + self.gaussian_noise(sigma, x.size)
+diff --git a/mechanisms/cdp2adp.py b/mechanisms/cdp2adp.py
+index 9a2150a..cc4c13a 100644
+--- a/mechanisms/cdp2adp.py
++++ b/mechanisms/cdp2adp.py
+@@ -20,7 +20,6 @@ limitations under the License.
+ # - Thomas Steinke dgauss@thomas-steinke.net 2020
+ 
+ import math
+-import matplotlib.pyplot as plt
+ 
+ # *********************************************************************
+ # Now we move on to concentrated DP
+diff --git a/test/test_aim.py b/test/test_aim.py
+new file mode 100644
+index 0000000..39cff0d
+--- /dev/null
++++ b/test/test_aim.py
+@@ -0,0 +1,71 @@
++"""Tests for the privacy accounting of the AIM mechanism."""
++
++import pathlib
++import sys
++import unittest
++
++import numpy as np
++from parameterized import parameterized
++
++from mbi import Dataset, Domain
++
++_ROOT = pathlib.Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(_ROOT / "mechanisms"))
++
++from aim import AIM  # pylint: disable=wrong-import-position
++
++_DOMAIN = Domain(["a", "b", "c", "d"], [3, 3, 3, 3])
++_ONE_WAY = [("a",), ("b",), ("c",), ("d",)]
++_TWO_WAY = [("a", "b"), ("b", "c"), ("c", "d")]
++
++
++class _RecordingAIM(AIM):
++  """AIM that adds up the zCDP cost of every noisy query it makes."""
++
++  spent = 0.0
++
++  def gaussian_noise(self, sigma, size):
++    self.spent += 0.5 / sigma**2
++    return super().gaussian_noise(sigma, size)
++
++  def exponential_mechanism(self, qualities, epsilon, *args, **kwargs):
++    self.spent += epsilon**2 / 8
++    return super().exponential_mechanism(qualities, epsilon, *args, **kwargs)
++
++
++def _setup(rounds, initial_cliques):
++  """Returns a mechanism and a function that runs it on random data."""
++  prng = np.random.RandomState(0)
++  data = Dataset(
++      {col: prng.randint(0, 3, 60) for col in _DOMAIN.attributes}, _DOMAIN
++  )
++  workload = [(cl, 1.0) for cl in _TWO_WAY]
++  mech = _RecordingAIM(1.0, 1e-5, prng=prng, rounds=rounds, max_iters=5)
++  return mech, lambda: mech.run(data, workload, 20, initial_cliques)
++
++
++class TestAIM(unittest.TestCase):
++
++  @parameterized.expand([
++      ("default", None),
++      ("fewer_than_one_way", _ONE_WAY[:2]),
++      ("more_than_one_way", _ONE_WAY + _TWO_WAY),
++  ])
++  def test_spends_exactly_the_budget(self, _, initial_cliques):
++    mech, run = _setup(8, initial_cliques)
++    run()
++    self.assertAlmostEqual(mech.spent / mech.rho, 1.0)
++
++  @parameterized.expand([
++      ("default", 3, None),
++      ("more_than_one_way", 6, _ONE_WAY + _TWO_WAY),
++  ])
++  def test_too_few_rounds(self, _, rounds, initial_cliques):
++    mech, run = _setup(rounds, initial_cliques)
++    with self.assertRaisesRegex(ValueError, "privacy budget"):
++      run()
++    self.assertEqual(mech.spent, 0.0)
++
++
++if __name__ == "__main__":
++  unittest.main()
