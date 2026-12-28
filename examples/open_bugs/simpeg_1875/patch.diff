@@ -1,0 +1,123 @@
+diff --git a/simpeg/directives/_directives.py b/simpeg/directives/_directives.py
+index 475700c..affe917 100644
+--- a/simpeg/directives/_directives.py
++++ b/simpeg/directives/_directives.py
+@@ -1152,8 +1152,8 @@ class TargetMisfit(InversionDirective):
+         # phid = ||dpred - dobs||^2
+         if self._phi_d_star is None:
+             nD = 0
+-            for survey in self.survey:
+-                nD += survey.nD
++            for dmis in self.dmisfit.objfcts:
++                nD += dmis.nD
+             self._phi_d_star = nD
+         return self._phi_d_star
+ 
+@@ -1265,7 +1265,7 @@ class MultiTargetMisfits(InversionDirective):
+         if getattr(self, "_phi_d_star", None) is None:
+             # Check if it is a ComboObjective
+             if isinstance(self.dmisfit, ComboObjectiveFunction):
+-                value = np.r_[[survey.nD for survey in self.survey]]
++                value = np.r_[[dmis.nD for dmis in self.dmisfit.objfcts]]
+             else:
+                 value = np.r_[[self.survey.nD]]
+             self._phi_d_star = value
+diff --git a/simpeg/directives/_regularization.py b/simpeg/directives/_regularization.py
+index 92f9dac..231b6aa 100644
+--- a/simpeg/directives/_regularization.py
++++ b/simpeg/directives/_regularization.py
+@@ -220,8 +220,8 @@ class UpdateIRLS(InversionDirective):
+         """
+         value = 0
+ 
+-        for survey in self.survey:
+-            value += survey.nD * chi_factor
++        for dmis in self.dmisfit.objfcts:
++            value += dmis.nD * chi_factor
+ 
+         return value
+ 
+diff --git a/simpeg/directives/_sim_directives.py b/simpeg/directives/_sim_directives.py
+index 7a5f13a..0237e0c 100644
+--- a/simpeg/directives/_sim_directives.py
++++ b/simpeg/directives/_sim_directives.py
+@@ -293,7 +293,7 @@ class PairedBetaSchedule(InversionDirective):
+     @property
+     def target(self):
+         if getattr(self, "_target", None) is None:
+-            nD = np.array([survey.nD for survey in self.survey])
++            nD = np.array([dmis.nD for dmis in self.dmisfit.objfcts])
+ 
+             self._target = nD * self.chifact_target
+ 
+@@ -348,8 +348,8 @@ class MovingAndMultiTargetStopping(InversionDirective):
+     def target(self):
+         if getattr(self, "_target", None) is None:
+             nD = []
+-            for survey in self.survey:
+-                nD += [survey.nD]
++            for dmis in self.dmisfit.objfcts:
++                nD += [dmis.nD]
+             nD = np.array(nD)
+ 
+             self._target = nD * self.chifact_target
+diff --git a/tests/base/test_directives.py b/tests/base/test_directives.py
+index f6059fb..fa05b01 100644
+--- a/tests/base/test_directives.py
++++ b/tests/base/test_directives.py
+@@ -679,6 +679,55 @@ class TestUpdateIRLS:
+         assert sparse_regularization.irls_threshold == irls_threshold
+ 
+ 
++class TestTargetWithAmplitudeData:
++    """
++    Test the default data misfit targets when inverting magnetic amplitude data.
++
++    The survey has three components per station, but there's a single amplitude per
++    station, so the survey has three times more data than the data misfit.
++    """
++
++    @pytest.fixture
++    def data_misfit(self):
++        mesh = discretize.TensorMesh([4, 4, 4])
++        locations = np.array([[0.25, 0.25, 1.25], [0.5, 0.5, 1.25]])
++        amplitude_survey, survey = [
++            mag.Survey(
++                mag.UniformBackgroundField(
++                    receiver_list=[mag.Point(locations, components=components)],
++                    amplitude=5000,
++                    inclination=90,
++                    declination=0,
++                )
++            )
++            for components in (["bx", "by", "bz"], "tmi")
++        ]
++        sim = mag.Simulation3DIntegral(
++            mesh,
++            survey=amplitude_survey,
++            chiMap=maps.IdentityMap(mesh),
++            is_amplitude_data=True,
++        )
++        # Use a survey with a single component to have one datum per station
++        data = simpeg.Data(survey, dobs=np.ones(2), standard_deviation=1.0)
++        return L2DataMisfit(data=data, simulation=sim)
++
++    @pytest.mark.parametrize(
++        ("directive_class", "get_target"),
++        [
++            (directives.TargetMisfit, lambda d: d.target),
++            (directives.MultiTargetMisfits, lambda d: d.phi_d_star),
++            (directives.UpdateIRLS, lambda d: d.misfit_from_chi_factor(1.0)),
++            (directives.PairedBetaSchedule, lambda d: d.target),
++            (directives.MovingAndMultiTargetStopping, lambda d: d.target),
++        ],
++    )
++    def test_target(self, data_misfit, directive_class, get_target):
++        directive = directive_class(dmisfit=data_misfit)
++        assert data_misfit.simulation.survey.nD == 6
++        np.testing.assert_equal(get_target(directive), 2)
++
++
+ class DummySaveEveryIteration(directives.SaveEveryIteration):
+     """
+     Dummy non-abstract class to test SaveEveryIteration.
