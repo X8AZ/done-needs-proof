@@ -1,0 +1,146 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/PPeitsch/pkynetics",
+ "licence": "MIT",
+ "commit": "235eb2c1479ca2bc732fa0a3cb1c0f92b135b923",
+ "commit_date": "2026-12-27T02:01:57-03:00",
+ "issue": {
+  "id": "PPeitsch/pkynetics#123",
+  "title": "[Bug]: Friedman returns nan or unstable activation energies on slightly noisy conversion curves",
+  "opened": "2026-10-01",
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary with the report's script. It says the issue suggests a fix but not what it is; that was not read, so this patch may differ from it."
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "tests/ was moved out of the working copy before any source file was read. Its file names and lengths were seen.",
+  "The source change was written before any test was read and was not changed afterwards.",
+  "Before and after are two copies of the source sharing one environment; only the patch differs."
+ ],
+ "cause": [
+  "friedman_method took the rate from the two points next to each conversion level. On the report's curves (a point every 0.05 K, noise 0.002) the noise is larger than the change between those points.",
+  "Rates that came out zero or negative were dropped, and with fewer than three left the level became nan without a message."
+ ],
+ "patch": {
+  "diff": "patch.diff",
+  "code": "friedman_method.py: 68 lines added, 7 removed",
+  "test": "tests/test_friedman_method.py: 16 lines added",
+  "docs": "CHANGELOG.md 3 lines, friedman.rst 5 lines"
+ },
+ "tried_and_rejected": "A window of fixed width (0.05 of conversion) also fixed the report's curves, but on clean two-step curves the worst error between the steps went from 0.2-0.3 to 25-29 kJ/mol. The width therefore follows the noise. That trial is not kept as a script.",
+ "reproduction": {
+  "command": "uv run --quiet --no-project --python 3.12 --with numpy==2.6.0 --with scipy==1.18.1 --with pandas==3.1.2 --with matplotlib==3.11.2 --with statsmodels==0.15.0 --with chardet==7.8.0 --with pooch==1.9.0 python check_patch.py",
+  "before": "exit 1: nan (first order) and 138.0 [-17.7 to 288.2] (Avrami n=2) with noise, as reported",
+  "after": "exit 0: 149.9 [146.7 to 151.9] and 150.0 [148.3 to 152.1]"
+ },
+ "regression_test": {
+  "id": "tests.test_friedman_method.TestFriedmanMethod::test_slight_noise_on_a_finely_sampled_curve",
+  "without_fix": "FAILED",
+  "with_fix": "PASSED"
+ },
+ "environment": {
+  "python": "3.12.3, Linux x86_64",
+  "packages": [
+   "alabaster==0.7.16",
+   "ast-serialize==0.13.1",
+   "babel==2.19.0",
+   "black==26.5.1",
+   "certifi==2026.11.20",
+   "chardet==7.8.0",
+   "charset-normalizer==3.5.3",
+   "click==8.5.1",
+   "contourpy==1.4.0",
+   "coverage==7.18.1",
+   "cycler==0.12.1",
+   "docutils==0.19",
+   "fonttools==4.69.1",
+   "formulaic==1.2.2",
+   "idna==3.22",
+   "imagesize==2.0.2",
+   "iniconfig==2.3.1",
+   "interface-meta==2.0.1",
+   "isort==9.0.2",
+   "jinja2==3.1.6",
+   "kiwisolver==1.5.1",
+   "librt==0.17.0",
+   "markdown-it-py==2.2.0",
+   "markupsafe==3.0.4",
+   "matplotlib==3.11.2",
+   "mdit-py-plugins==0.3.5",
+   "mdurl==0.1.2",
+   "mypy==2.3.1",
+   "mypy-extensions==1.2.0",
+   "myst-parser==1.0.0",
+   "narwhals==2.31.0",
+   "numpy==2.6.0",
+   "packaging==26.4",
+   "pandas==3.1.2",
+   "pandas-stubs==3.1.2.261202",
+   "pathspec==1.1.1",
+   "patsy==1.0.3",
+   "pillow==13.0.0",
+   "platformdirs==4.16.0",
+   "pluggy==1.7.0",
+   "pooch==1.9.0",
+   "pygments==2.21.1",
+   "pyparsing==3.3.4",
+   "pytest==9.2.0",
+   "pytest-cov==7.1.0",
+   "python-dateutil==4.0.0",
+   "pytokens==0.4.1",
+   "pyyaml==6.0.5",
+   "requests==2.34.2",
+   "scipy==1.18.1",
+   "snowballstemmer==3.2.1",
+   "sphinx==5.3.0",
+   "sphinxcontrib-applehelp==2.0.0",
+   "sphinxcontrib-devhelp==2.0.0",
+   "sphinxcontrib-htmlhelp==2.1.0",
+   "sphinxcontrib-jsmath==2.0.0",
+   "sphinxcontrib-qthelp==2.0.0",
+   "sphinxcontrib-serializinghtml==2.0.0",
+   "statsmodels==0.15.0",
+   "typing-extensions==4.16.0",
+   "tzdata==2026.6",
+   "urllib3==2.8.1",
+   "wrapt==2.5.2"
+  ]
+ },
+ "suite": {
+  "command": "OMP_NUM_THREADS=2 PYTHONPATH=COPY/src python -m pytest -q --no-cov -p no:cacheprovider --junitxml=FILE COPY/tests",
+  "scope": "The whole test suite, network tests included.",
+  "baseline": {
+   "passed": 424,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  },
+  "after": {
+   "passed": 425,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  },
+  "ids_whose_outcome_changed": 0,
+  "ids_that_disappeared": 0,
+  "new_ids": [
+   "tests.test_friedman_method.TestFriedmanMethod::test_slight_noise_on_a_finely_sampled_curve"
+  ],
+  "regressions": 0
+ },
+ "project_checks": {
+  "black": "clean",
+  "isort": "clean",
+  "sphinx-build -W": "clean",
+  "mypy --python-version 3.12 src": "2 errors, the same before and after, in dsc/heat_capacity.py and dsc/baseline.py. With the project's python_version 3.10 mypy stops in numpy 2.6's own stubs, so the check the project runs was not completed."
+ },
+ "other_inputs": "other_inputs.py, output in other_inputs.txt; settings_sweep.txt has the sweep of the two settings.",
+ "limits": [
+  "Synthetic data only; the project's rules ask for real runs, plots and the maintainer's review before a numerical method changes.",
+  "validation.yaml was left alone: friedman is 'pending' there and only the maintainer can change that.",
+  "One platform, one Python version.",
+  "No person has reviewed this."
+ ],
+ "nothing_sent_upstream": true,
+ "status": "fixed, not reviewed by a second agent or a person"
+}

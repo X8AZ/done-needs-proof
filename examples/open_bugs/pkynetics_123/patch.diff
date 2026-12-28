@@ -1,0 +1,171 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index d05e379..c17801b 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ## [Unreleased]
+ 
++### Fixed
++- `friedman_method` took the reaction rate from the two points next to each conversion level, so slight noise on a finely sampled curve gave `nan` or activation energies tens of kJ/mol off, without a message. The rate now comes from a quadratic fit over a window that widens with the noise measured on the curve, up to 0.05 of conversion on each side. On an evenly sampled curve without noise it is still the difference between those two points, unless the sampling is very coarse. Levels that come back as `nan` are logged as a warning. (#123)
++
+ 
+ ## [v0.8.0] - 2026-12-06
+ 
+diff --git a/docs/modules/model_free_methods/friedman.rst b/docs/modules/model_free_methods/friedman.rst
+index 22da27a..fbc8d03 100644
+--- a/docs/modules/model_free_methods/friedman.rst
++++ b/docs/modules/model_free_methods/friedman.rst
+@@ -24,6 +24,11 @@ Being differential, it makes no approximation of the temperature integral
+ — unlike KAS or OFW — but it is correspondingly sensitive to noise in
+ :math:`d\alpha/dT`.
+ 
++The rate at each α comes from a quadratic fit over a window that widens with the
++noise measured on the curve, up to 0.05 of conversion on each side. Where two steps
++meet and the rate changes quickly, noisy curves can still give an :math:`E_a` tens
++of kJ/mol off.
++
+ Usage
+ -----
+ 
+diff --git a/src/pkynetics/model_free_methods/friedman_method.py b/src/pkynetics/model_free_methods/friedman_method.py
+index cb074bf..4047bc0 100644
+--- a/src/pkynetics/model_free_methods/friedman_method.py
++++ b/src/pkynetics/model_free_methods/friedman_method.py
+@@ -9,6 +9,59 @@ from scipy.stats import linregress
+ 
+ logger = logging.getLogger(__name__)
+ 
++# The window for the reaction rate reaches this many standard deviations of the
++# noise on each side of the conversion level, up to a maximum conversion
++_NOISE_MULTIPLE = 50
++_MAX_HALF_WIDTH = 0.05
++
++
++def _rate_half_width(conv: np.ndarray) -> float:
++    """
++    Choose how much conversion to fit on each side of a level from the noise.
++
++    Third differences remove the curve and leave the noise, scaled by sqrt(20).
++
++    Args:
++        conv (np.ndarray): Conversion data.
++
++    Returns:
++        float: Half-width of the window, in conversion. Practically zero for a
++            curve without noise.
++    """
++    reacting = (conv[:-3] > 0.05) & (conv[:-3] < 0.95)
++    differences = np.diff(conv, n=3)[reacting]
++    if not differences.size:
++        return 0.0
++    noise = np.sqrt(np.mean(differences**2) / 20)
++    return float(min(_NOISE_MULTIPLE * noise, _MAX_HALF_WIDTH))
++
++
++def _reaction_rate(
++    temp: np.ndarray, conv: np.ndarray, idx: int, half_width: float
++) -> float:
++    """
++    Estimate d(alpha)/dT at one point from a local quadratic fit.
++
++    The window ends on each side at the first point at least ``half_width`` away
++    in conversion. With one point on each side and evenly spaced temperatures the
++    fit is the central difference.
++
++    Args:
++        temp (np.ndarray): Temperature data.
++        conv (np.ndarray): Conversion data.
++        idx (int): Index of the point, not the first or the last one.
++        half_width (float): Conversion to cover on each side of the point.
++
++    Returns:
++        float: Derivative of the conversion with respect to temperature.
++    """
++    outside = np.flatnonzero(np.abs(conv - conv[idx]) >= half_width)
++    below, above = outside[outside < idx], outside[outside > idx]
++    low = below[-1] if below.size else 0
++    high = above[0] if above.size else len(conv) - 1
++    window = slice(low, high + 1)
++    return float(np.polyfit(temp[window] - temp[idx], conv[window], 2)[1])
++
+ 
+ def friedman_method(
+     temperature: List[np.ndarray],
+@@ -62,21 +115,21 @@ def friedman_method(
+     pre_exp_factor = np.zeros_like(conv_levels)
+     r_squared = np.zeros_like(conv_levels)
+ 
++    half_widths = [_rate_half_width(conv) for conv in conversion]
++
+     for i, alpha in enumerate(conv_levels):
+         y_data = []
+         x_data = []
+ 
+-        for temp, conv, beta in zip(temperature, conversion, heating_rate):
++        for temp, conv, beta, half_width in zip(
++            temperature, conversion, heating_rate, half_widths
++        ):
+             # Find the index closest to the current conversion level
+-            idx = np.argmin(np.abs(conv - alpha))
++            idx = int(np.argmin(np.abs(conv - alpha)))
+ 
+             # Calculate the reaction rate
+             if 0 < idx < len(conv) - 1:
+-                da_dt = (
+-                    (conv[idx + 1] - conv[idx - 1])
+-                    / (temp[idx + 1] - temp[idx - 1])
+-                    * beta
+-                )
++                da_dt = _reaction_rate(temp, conv, idx, half_width) * beta
+                 if da_dt > 0:  # Only include positive reaction rates
+                     y_data.append(np.log(da_dt))
+                     x_data.append(1 / (R * temp[idx]))  # 1/RT
+@@ -90,5 +143,13 @@ def friedman_method(
+         else:
+             activation_energy[i] = pre_exp_factor[i] = r_squared[i] = np.nan
+ 
++    n_failed = int(np.isnan(activation_energy).sum())
++    if n_failed:
++        logger.warning(
++            f"Friedman analysis returned nan at {n_failed} of {len(conv_levels)} "
++            "conversion levels: fewer than three heating rates gave a positive "
++            "reaction rate there"
++        )
++
+     logger.info("Friedman analysis completed")
+     return activation_energy, pre_exp_factor, conv_levels, r_squared
+diff --git a/tests/test_friedman_method.py b/tests/test_friedman_method.py
+index 7ce7023..56a48ac 100644
+--- a/tests/test_friedman_method.py
++++ b/tests/test_friedman_method.py
+@@ -5,6 +5,7 @@ import unittest
+ import numpy as np
+ 
+ from pkynetics.model_free_methods import friedman_method
++from pkynetics.synthetic_data import generate_basic_kinetic_data
+ 
+ 
+ class TestFriedmanMethod(unittest.TestCase):
+@@ -80,6 +81,21 @@ class TestFriedmanMethod(unittest.TestCase):
+         valid_results = np.sum(np.isfinite(activation_energy))
+         self.assertGreaterEqual(valid_results / len(activation_energy), 0.8)
+ 
++    def test_slight_noise_on_a_finely_sampled_curve(self):
++        """Every level stays near the true E_a instead of nan or tens of kJ/mol off."""
++        heating_rates = [5.0, 10.0, 20.0, 40.0]
++        temperature, conversion = generate_basic_kinetic_data(
++            self.e_a_true, 1e12, np.array(heating_rates), (350, 750), num_points=8001
++        )
++        rng = np.random.default_rng(0)
++        noisy = [
++            np.clip(conv + rng.normal(0, 0.002, conv.size), 0, 1) for conv in conversion
++        ]
++
++        activation_energy, _, _, _ = friedman_method(temperature, noisy, heating_rates)
++
++        np.testing.assert_allclose(activation_energy, self.e_a_true, rtol=0.05)
++
+     def test_invalid_input(self):
+         # Test with inconsistent number of datasets
+         with self.assertRaises(ValueError):

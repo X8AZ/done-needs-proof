@@ -1,0 +1,1702 @@
+{
+"tests.test_coats_redfern_method.TestCoatsRedfernMethod::test_activation_energy_in_joules": [
+"passed",
+"passed"
+],
+"tests.test_coats_redfern_method.TestCoatsRedfernMethod::test_first_order": [
+"passed",
+"passed"
+],
+"tests.test_coats_redfern_method.TestCoatsRedfernMethod::test_invalid_input": [
+"passed",
+"passed"
+],
+"tests.test_coats_redfern_method.TestCoatsRedfernMethod::test_nth_order": [
+"passed",
+"passed"
+],
+"tests.test_custom_importer.TestCustomImporter::test_custom_importer": [
+"passed",
+"passed"
+],
+"tests.test_custom_importer.TestCustomImporter::test_detect_delimiter": [
+"passed",
+"passed"
+],
+"tests.test_custom_importer.TestCustomImporter::test_file_not_found": [
+"passed",
+"passed"
+],
+"tests.test_custom_importer.TestCustomImporter::test_suggest_column_names": [
+"passed",
+"passed"
+],
+"tests.test_data_registry::test_a_corrupt_cached_file_is_not_returned": [
+"passed",
+"passed"
+],
+"tests.test_data_registry::test_a_local_directory_is_used_instead_of_downloading": [
+"passed",
+"passed"
+],
+"tests.test_data_registry::test_an_unknown_name_is_rejected_without_touching_the_network": [
+"passed",
+"passed"
+],
+"tests.test_data_registry::test_available_lists_the_registry": [
+"passed",
+"passed"
+],
+"tests.test_data_registry::test_every_entry_declares_a_sha256": [
+"passed",
+"passed"
+],
+"tests.test_data_registry::test_the_data_version_is_a_tag": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_baseline_window_reaching_into_the_transformation_is_trimmed": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_curve_without_a_transformation_is_reported_as_such[constant-offset]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_curve_without_a_transformation_is_reported_as_such[constant-offset_method]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_curve_without_a_transformation_is_reported_as_such[constant-second_derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_curve_without_a_transformation_is_reported_as_such[straight-offset]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_curve_without_a_transformation_is_reported_as_such[straight-offset_method]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_curve_without_a_transformation_is_reported_as_such[straight-second_derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_detector_can_be_called_on_its_own": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_detector_without_baselines_to_choose_refuses_the_option": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_flat_temperature_is_reported": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_larger_offset_method_fraction_narrows_the_limits": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_larger_offset_tightens_the_bracket": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_long_shallow_run_does_not_beat_the_transformation": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_margin_that_does_not_fit_is_skipped_not_fatal": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_second_transformation_in_a_baseline_window_is_reported": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_spike_does_not_beat_the_transformation": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_spike_does_not_move_the_limits": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_stalled_ramp_does_not_become_the_peak_excursion": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_temperature_that_never_moves_gives_no_derivative": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_wide_margin_does_not_cut_the_transformation_short": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_a_wider_deviation_fraction_narrows_the_limits": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_adjacent_segment_masks_needs_enough_points": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_adjacent_segment_masks_rejects_impossible_settings[min_width_fraction-1.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_adjacent_segment_masks_rejects_impossible_settings[penalty-0.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_adjacent_segment_masks_rejects_impossible_settings[slope_tolerance-0.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_an_unknown_baseline_says_which_ones_exist": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_an_unknown_detector_says_which_ones_exist": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_analyze_passes_the_baseline_to_the_lever_rule": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_analyze_range_rejects_a_reversed_range_for_cooling": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_analyze_range_rejects_a_reversed_range_for_heating": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_analyze_range_rejects_temperatures_outside_the_data": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_analyze_range_slices_a_heating_segment": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_auto_margin_is_case_insensitive_and_rejects_anything_else": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_auto_margin_says_so_when_nothing_is_stable": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_auto_margin_steps_over_the_dead_zone": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_auto_margin_works_for_every_detector[derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_auto_margin_works_for_every_detector[double_tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_auto_margin_works_for_every_detector[offset]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_auto_margin_works_for_every_detector[second_derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_available_detectors_lists_what_detection_accepts": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_both_methods_agree_on_the_limits": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_calculate_transformed_fraction_lever": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_cooling_curve_is_detected_and_analysed[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_cooling_curve_is_detected_and_analysed[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_detect_segment_direction": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_detect_segment_direction_ignores_nans": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_detection_and_method_are_chosen_independently[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_detection_and_method_are_chosen_independently[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_double_tangent_barely_moves_with_its_window": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_double_tangent_is_registered_and_selectable": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_double_tangent_needs_enough_points_in_each_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_double_tangent_reads_the_tangent_next_to_the_transformation": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_double_tangent_rejects_a_window_outside_the_unit_interval": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_double_tangent_reproduces_the_reading_off_the_plot": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_double_tangent_says_so_when_the_lines_never_cross": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_double_tangent_with_adjacent_baselines_on_cooling": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_estimate_heating_rate_with_and_without_time": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[lever-derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[lever-double_tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[lever-offset]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[lever-offset_method]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[lever-second_derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[tangent-derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[tangent-double_tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[tangent-offset]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[tangent-offset_method]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_every_detector_crosses_with_every_method[tangent-second_derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_exploring_does_not_leak_the_warnings_of_margins_it_discarded": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_find_optimal_margin_prefers_the_widest_acceptable_margin": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_find_optimal_margin_returns_a_usable_margin": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_find_transformation_limits_needs_enough_points": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_find_transformation_limits_rejects_an_empty_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_find_transformation_limits_rejects_an_impossible_fraction": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_find_transformation_limits_returns_indices_in_array_order": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_fit_quality_is_a_dataclass_but_the_result_carries_a_mapping": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_get_analysis_summary_mentions_the_temperatures": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_get_transformation_metrics": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_insufficient_points_raise": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_lever_hands_its_baseline_to_a_detector_that_fits_lines": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_lever_on_adjacent_baselines_centres_the_kinked_transformation": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_lever_rejects_an_unknown_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_bracket_the_synthetic_transformation[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_bracket_the_synthetic_transformation[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_fall_back_to_the_raw_signal_when_the_local_fit_fails": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_fall_in_the_published_transformation_range[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_fall_in_the_published_transformation_range[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_match_the_measured_onset[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_match_the_measured_onset[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_on_a_real_cooling_run": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_stay_inside_the_data[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_limits_stay_inside_the_data[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_max_backward_step_handles_a_degenerate_fraction": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_max_backward_step_is_zero_for_a_rising_fraction": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_max_backward_step_measures_the_worst_single_step": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_midpoint_temperature_is_accurate[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_midpoint_temperature_is_accurate[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_mismatched_arrays_raise": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_no_detector_cries_wolf_on_a_real_transformation[derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_no_detector_cries_wolf_on_a_real_transformation[double_tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_no_detector_cries_wolf_on_a_real_transformation[offset]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_no_detector_cries_wolf_on_a_real_transformation[offset_method]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_no_detector_cries_wolf_on_a_real_transformation[second_derivative]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_no_qualifying_segment_falls_back_to_the_fixed_window": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_no_usable_margin_at_all_is_an_error": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_nothing_flagged_falls_back_to_the_middle": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_brackets_conservatively_on_a_straight_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_is_registered_and_selectable": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_method_finds_one_percent_transformed[False]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_method_finds_one_percent_transformed[True]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_method_is_registered_and_selectable": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_method_needs_the_adjacent_baseline_past_a_change_of_slope": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_method_on_the_real_runs": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_method_rejects_a_fraction_outside_its_range[0.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_method_rejects_a_fraction_outside_its_range[0.5]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_method_rejects_a_fraction_outside_its_range[1.2]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_needs_enough_points_in_each_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_rejects_a_fraction_outside_the_unit_interval": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_offset_warns_when_it_cannot_clear_the_baseline_curvature": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_result_carries_the_inputs_and_the_method[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_result_carries_the_inputs_and_the_method[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_result_reports_how_far_the_fraction_goes_backwards[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_result_reports_how_far_the_fraction_goes_backwards[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_second_derivative_brackets_inside_the_derivative_detector": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_second_derivative_finds_the_curvature_extrema": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_second_derivative_needs_interior_points_to_look_at": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_second_derivative_rejects_a_prominence_outside_the_unit_interval": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_second_derivative_warns_on_lopsided_curvature": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_statistical_detects_a_transformation_tail_on_a_clean_curve": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_statistical_is_registered_and_selectable": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_statistical_needs_three_points_for_a_variance": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_statistical_rejects_a_non_positive_structure_limit": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_statistical_rejects_an_impossible_confidence": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_statistical_reports_a_bowed_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_statistical_says_so_when_nothing_clears_the_interval": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_statistical_works_on_the_data_it_is_for": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_tangent_method_reports_fit_quality": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_tangent_stays_quiet_when_the_backward_step_is_under_the_threshold": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_tangent_warns_when_the_fraction_steps_too_far_backwards": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_follows_the_ramp_direction": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[0-2.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[0-3.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[0-5.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[1-2.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[1-3.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[1-5.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[2-2.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[2-3.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[2-5.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[3-2.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[3-3.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[3-5.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[4-2.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[4-3.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_holds_across_the_penalty_and_the_noise[4-5.0]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_is_past_the_change_of_slope": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_adjacent_baseline_on_the_real_runs": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_analyzer_carries_the_detector_too": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_default_detector_is_what_the_module_already_did": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_derivative_falls_back_to_differencing_without_a_window": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_derivative_is_taken_against_temperature_not_index": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_derivative_noise_ignores_a_drifting_slope": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_derivative_stays_finite_on_a_flat_temperature": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_detector_name_is_case_insensitive": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_fixed_window_is_not": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_lever_rule_and_double_tangent_default_to_the_adjacent_baselines": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_limits_are_not_dominated_by_the_sampling_rate": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_margin_does_not_move_a_cooling_run": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_margin_has_no_dead_zone": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_old_offset_detector_is_deprecated_but_unchanged": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_runs_test_separates_scatter_from_structure": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_runs_test_stays_quiet_when_it_cannot_be_applied": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_the_widest_plateau_wins_not_the_first": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_too_little_baseline_left_is_reported": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_transformation_limits_still_unpack_as_a_pair": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_transformed_fraction_runs_from_zero_to_one[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_transformed_fraction_runs_from_zero_to_one[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_unsupported_method_raises": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry::test_validate_temperature_range": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry_analyzer::test_an_unsupported_method_is_rejected": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry_analyzer::test_find_limits_detects_the_direction": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry_analyzer::test_it_matches_the_free_function[lever]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry_analyzer::test_it_matches_the_free_function[tangent]": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry_analyzer::test_nothing_is_kept_before_analysing": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry_analyzer::test_one_analyzer_serves_several_curves": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry_analyzer::test_the_inputs_are_kept": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry_analyzer::test_the_limits_agree_with_the_temperatures_reported": [
+"passed",
+"passed"
+],
+"tests.test_dilatometry_analyzer::test_the_settings_are_passed_through": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_asymmetric_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_asymmetric_baseline_accuracy": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_auto_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_auto_baseline_needs_points": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_baseline_evaluation": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_baseline_reproducibility": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_find_quiet_regions": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_full_baseline_workflow": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_insufficient_data": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_invalid_method": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_linear_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_linear_baseline_needs_two_points": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_mismatched_arrays": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_optimize_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_optimize_baseline_without_quiet_regions": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_polynomial_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_polynomial_baseline_needs_more_points_than_the_degree": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_quality_metrics": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_quiet_regions_avoid_peaks": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_rubberband_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_single_baseline_misses_the_step": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_spline_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_spline_baseline_accuracy": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_spline_baseline_is_sampling_invariant": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_spline_baseline_is_scale_invariant": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_step_regions_need_data_on_at_least_one_side": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_stepped_baseline_follows_the_step": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_stepped_baseline_ignores_regions_outside_a_segment": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_stepped_baseline_keeps_the_peak": [
+"passed",
+"passed"
+],
+"tests.test_dsc_baseline::test_stepped_baseline_with_explicit_regions": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_analyze": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_analyze_auto_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_analyze_exo_up": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_cooling_enthalpy_positive": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_curve_without_step_is_unchanged": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_enthalpy_is_exact_on_a_peak_of_known_area[250.0]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_enthalpy_is_exact_on_a_peak_of_known_area[50.0]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_enthalpy_is_exact_on_a_peak_of_known_area[500.0]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_experiment_validation": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_glass_transition_does_not_create_a_peak": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_glass_transition_still_reported": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_heating_rate_from_data": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_single_baseline_across_the_step_is_worse": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_step_region_of_a_transition[None-None]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_step_region_of_a_transition[transition1-expected1]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_step_region_of_a_transition[transition2-None]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_step_region_of_a_transition[transition3-None]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_step_region_of_a_transition[transition4-None]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_core::test_unusable_transition_falls_back_to_one_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_calibration_workflow": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_invalid_inputs": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_isotherms_carry_no_cp_signal": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_modulated_cp": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_quality_metrics": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_reference_cp_sapphire": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_single_step_needs_calibration": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_single_step_units": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_stepped_single_step": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_stepped_three_step": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_three_step_continuous[False]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_three_step_continuous[True]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_heat_capacity::test_three_step_with_cp_array": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_baseline_correction_impact": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_empty_data": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_endset_calculation": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_enthalpy_units": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_find_peaks_noise_does_not_create_spurious_peaks": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_find_peaks_overlapping": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_find_peaks_simple": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_find_peaks_still_detects_a_peak_just_above_the_noise": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_find_peaks_with_noise": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_full_peak_analysis": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_invalid_peak_index": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_mismatched_arrays": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_onset_calculation": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_onset_with_sloped_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_peak_deconvolution": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_peak_deconvolution_of_downward_peaks": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_peak_deconvolution_rejects_impossible_requests": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_peak_deconvolution_shoulder": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_peak_deconvolution_with_an_offset_baseline[-1.0]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_peak_deconvolution_with_an_offset_baseline[1.0]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_peak_analysis::test_peak_width_calculation": [
+"passed",
+"passed"
+],
+"tests.test_dsc_signal_stability::test_clean_signal_exact": [
+"passed",
+"passed"
+],
+"tests.test_dsc_signal_stability::test_evaluate_stability": [
+"passed",
+"passed"
+],
+"tests.test_dsc_signal_stability::test_linear_fit_accepts_ramps": [
+"passed",
+"passed"
+],
+"tests.test_dsc_signal_stability::test_min_points_and_short_signals": [
+"passed",
+"passed"
+],
+"tests.test_dsc_signal_stability::test_noise_level": [
+"passed",
+"passed"
+],
+"tests.test_dsc_signal_stability::test_plateaus_found[False]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_signal_stability::test_plateaus_found[True]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_signal_stability::test_x_values_and_validation": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_complex_event_values": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_crystallization_detection": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_empty_input": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_exo_up_convention": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_first_order_transition": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_glass_transition_detection": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_glass_transition_without_baseline": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_invalid_input_shape": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_melting_detection": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_multiple_crystallization_events": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_multiple_events_detection": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_no_events_in_noise": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_no_glass_transition": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_noisy_data_handling": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_peak_flank_is_not_a_step": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_quality_metrics_calculation": [
+"passed",
+"passed"
+],
+"tests.test_dsc_thermal_events::test_second_order_transition": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_bandpass_filter": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_calculate_derivatives": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_calculate_noise_level": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_check_sampling_rate": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_detect_temperature_program": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_detect_temperature_program_noisy": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_error_handling": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_filter_signal": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_heat_flow_conversion": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_heating_rate_conversion": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_remove_outliers": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_remove_outliers_at_the_edges": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_remove_outliers_flat_signal": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_remove_outliers_keeps_a_genuine_signal": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_remove_outliers_sharing_a_window": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_signal_processing_workflow": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_smooth_signal_lowess": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_smooth_signal_moving_average": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_smooth_signal_savgol": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_temperature_conversion": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_temperature_conversion_chain": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_validate_heat_flow_data": [
+"passed",
+"passed"
+],
+"tests.test_dsc_utilities::test_validate_temperature_data": [
+"passed",
+"passed"
+],
+"tests.test_dsc_visualization::test_plot_cp[False]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_visualization::test_plot_cp[True]": [
+"passed",
+"passed"
+],
+"tests.test_dsc_visualization::test_plot_dsc_analysis": [
+"passed",
+"passed"
+],
+"tests.test_dsc_visualization::test_plot_dsc_curve": [
+"passed",
+"passed"
+],
+"tests.test_dsc_visualization::test_plot_glass_transition": [
+"passed",
+"passed"
+],
+"tests.test_dsc_visualization::test_plot_thermal_events_celsius": [
+"passed",
+"passed"
+],
+"tests.test_freeman_carroll_method.TestFreemanCarrollMethod::test_freeman_carroll_equation": [
+"passed",
+"passed"
+],
+"tests.test_freeman_carroll_method.TestFreemanCarrollMethod::test_freeman_carroll_method_accuracy": [
+"passed",
+"passed"
+],
+"tests.test_freeman_carroll_method.TestFreemanCarrollMethod::test_freeman_carroll_method_with_noise": [
+"passed",
+"passed"
+],
+"tests.test_freeman_carroll_method.TestFreemanCarrollMethod::test_invalid_input": [
+"passed",
+"passed"
+],
+"tests.test_friedman_method.TestFriedmanMethod::test_friedman_method_accuracy": [
+"passed",
+"passed"
+],
+"tests.test_friedman_method.TestFriedmanMethod::test_friedman_method_with_noise": [
+"passed",
+"passed"
+],
+"tests.test_friedman_method.TestFriedmanMethod::test_invalid_input": [
+"passed",
+"passed"
+],
+"tests.test_friedman_method.TestFriedmanMethod::test_slight_noise_on_a_finely_sampled_curve": [
+null,
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_edge_cases": [
+"passed",
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_heating_rate_must_be_positive": [
+"passed",
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_horowitz_metzger_equation": [
+"passed",
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_horowitz_metzger_method_accuracy": [
+"passed",
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_horowitz_metzger_method_with_noise": [
+"passed",
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_invalid_input": [
+"passed",
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_non_first_order_reaction": [
+"passed",
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_pre_exponential_is_exact_given_the_true_activation_energy": [
+"passed",
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_pre_exponential_satisfies_the_rate_maximum": [
+"passed",
+"passed"
+],
+"tests.test_horowitz_metzger_method.TestHorowitzMetzgerMethod::test_pre_exponential_scales_with_the_heating_rate": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestDilatometryImporter::test_bundled_files_with_decimal_comma": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestEncodingDetection::test_encodings": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestImporters::test_dsc_importer_csv": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestImporters::test_dsc_importer_txt": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestImporters::test_file_not_found": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestImporters::test_invalid_manufacturer": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestImporters::test_tga_importer": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestManufacturerDetection::test_bundled_dsc_files": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestManufacturerDetection::test_bundled_heat_capacity_files": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestManufacturerDetection::test_bundled_tga_file": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestManufacturerDetection::test_other_manufacturers_and_unknown": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestManufacturerDetection::test_setaram_export_without_the_name": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestSetaramHeader::test_header_found_by_content": [
+"passed",
+"passed"
+],
+"tests.test_importers.TestTAUniversalAnalysis::test_bundled_eicosane_file": [
+"passed",
+"passed"
+],
+"tests.test_jmak_method.TestJMAKMethod::test_invalid_input": [
+"passed",
+"passed"
+],
+"tests.test_jmak_method.TestJMAKMethod::test_jmak_method_accuracy": [
+"passed",
+"passed"
+],
+"tests.test_jmak_method.TestJMAKMethod::test_jmak_method_with_noise": [
+"passed",
+"passed"
+],
+"tests.test_kas_method.TestKASMethod::test_invalid_input": [
+"passed",
+"passed"
+],
+"tests.test_kas_method.TestKASMethod::test_kas_method_accuracy": [
+"passed",
+"passed"
+],
+"tests.test_kas_method.TestKASMethod::test_kas_method_with_noise": [
+"passed",
+"passed"
+],
+"tests.test_kissinger_method.TestKissingerMethod::test_invalid_input": [
+"passed",
+"passed"
+],
+"tests.test_kissinger_method.TestKissingerMethod::test_kissinger_equation": [
+"passed",
+"passed"
+],
+"tests.test_kissinger_method.TestKissingerMethod::test_kissinger_method_accuracy": [
+"passed",
+"passed"
+],
+"tests.test_kissinger_method.TestKissingerMethod::test_peaks_of_first_order_curves": [
+"passed",
+"passed"
+],
+"tests.test_kissinger_method.TestKissingerMethod::test_rejects_nonpositive_temperatures": [
+"passed",
+"passed"
+],
+"tests.test_ofw_method.TestOFWMethod::test_invalid_input": [
+"passed",
+"passed"
+],
+"tests.test_ofw_method.TestOFWMethod::test_ofw_method_accuracy": [
+"passed",
+"passed"
+],
+"tests.test_ofw_method.TestOFWMethod::test_ofw_method_exported": [
+"passed",
+"passed"
+],
+"tests.test_ofw_method.TestOFWMethod::test_ofw_method_with_noise": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_activation_energy_vs_conversion": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_arrhenius": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_coats_redfern": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_conversion_vs_temperature": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_derivative_thermogravimetry": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_dilatometry_analysis_builds_four_panels": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_freeman_carroll": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_horowitz_metzger_takes_the_heating_rate": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_jmak_results": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_kissinger": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_kissinger_without_a_fit": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_lever_rule": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_modified_jmak_results": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_raw_and_smoothed": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_transformation_points": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_transformed_fraction_flips_the_ends_when_cooling": [
+"passed",
+"passed"
+],
+"tests.test_result_visualization::test_plot_transformed_fraction_marks_the_three_points": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_available_methods": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_every_method_reduces_noise[lowess]": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_every_method_reduces_noise[moving_average]": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_every_method_reduces_noise[savgol]": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_fixed_window_matches_freeman_carroll_filter": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_lowess_uses_the_abscissa": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_moving_average_leaves_a_line_with_offset_unchanged": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_moving_average_passes_the_end_points_through": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_savgol_default_is_unchanged": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_signal_processor_delegates": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_unknown_method_lists_the_valid_ones": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_window_must_be_shorter_than_the_data[lowess]": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_window_must_be_shorter_than_the_data[moving_average]": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_window_must_be_shorter_than_the_data[savgol]": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_x_is_rejected_where_it_would_be_ignored[moving_average]": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_x_is_rejected_where_it_would_be_ignored[savgol]": [
+"passed",
+"passed"
+],
+"tests.test_smoothing::test_x_must_match_the_data": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_data.TestBasicKineticData::test_matches_integrated_rate_equation": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_data.TestBasicKineticData::test_peak_shifts_with_heating_rate": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_data.TestBasicKineticData::test_unsupported_model": [
+"passed",
+"passed"
+],
+"tests.test_validation_registry::test_entries_are_well_formed": [
+"passed",
+"passed"
+],
+"tests.test_validation_registry::test_listed_files_exist": [
+"passed",
+"passed"
+],
+"tests.test_validation_registry::test_targets_exist": [
+"passed",
+"passed"
+]
+}
