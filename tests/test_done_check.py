@@ -933,7 +933,7 @@ def test_a_red_run_that_has_nothing_to_do_with_the_control_is_not_enough(tmp_pat
 def test_a_pass_says_which_file_it_was_seen_red_with(tmp_path, capsys):
     run(tmp_path, [claim(), claim(id="e", control={"file": "work.py"})])
     out = capsys.readouterr().out
-    assert "red when work.py is edited" in out and "red when work.py is emptied" in out
+    assert "red when work.py is edited" in out and "red when work.py is emptied (its functions do nothing" in out
 
 
 def test_the_report_replaces_a_link_and_never_writes_through_it(tmp_path):

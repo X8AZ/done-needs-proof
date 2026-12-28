@@ -1684,7 +1684,7 @@ def check_claim(claim: dict, root: Path, env: dict, secret: dict, wrap=(), why_r
         return done("UNVERIFIED", "passes, awaiting review: " + awaiting)
     if why_review and not authors and not norm_name(claim.get("author")):
         allowed += "; approved, but no author is named, so nobody compared the two"
-    return done("PASS", f"red when {control['file']} is {'edited' if 'find' in control and not i else 'emptied'}{allowed}")
+    return done("PASS", f"red when {control['file']} is {'edited' if 'find' in control and not i else what[len(control['file']) + 1:]}{allowed}")
 
 
 # ---------------------------------------------------------------------------------------------------------------

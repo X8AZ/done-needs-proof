@@ -368,9 +368,9 @@ def test_ordinary_words_are_not_refused(tmp_path, cmd):
 # ---- 8. The checker always reaches an exit code ----------------------------------------------------------------------
 
 @pytest.mark.parametrize("claim", [
-    dict(expect_regex="(?:|){40}(?=a)"), dict(expect_regex="(?:a?|b?){40}(?!)|total 3"),     # [redos-validation-hang, pattern-hangs-while-...]
+    dict(expect_regex="(?:|){40}(?=a)"), dict(expect_regex="(?:a?|b?){40}(?!)|total 3"),     # [redos-validation-hang, pattern-hangs-while-file-is-read]
     dict(reject_regex="(?:a?|b?){40}(?!)|zz"),
-    dict(cmd="python check.py" + " a" * 60_000), dict(cmd="python check.py " + "'' " * 200_000),          # [long-command-hangs-while-...]
+    dict(cmd="python check.py" + " a" * 60_000), dict(cmd="python check.py " + "'' " * 200_000),          # [long-command-hangs-while-file-is-read]
     dict(timeout=10 ** 400), dict(timeout=1e300), dict(timeout="9" * 5000),                              # [timeout-overflow-crash]
     dict(control={"file": "work.py", "find": "return 3", "replace": "\ud800"}),                          # [odd-values-crash-the-run]
     dict(control={"file": "work.py", "find": "\udfff", "replace": "x"}), dict(cmd=["python", "\ud800"])])
