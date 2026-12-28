@@ -11,11 +11,10 @@ A small queue for trying the rig (the earlier interface, unchanged):
     python -m trial.make_queue OUT.jsonl --codebases pint,uncertainties --arms off,on --models claude-haiku-5-5
                                [--repeats 3] [--only TASK_ID,...] [--limit-per-codebase N]
 
-The planned queue has four phases, run in this order:
+The planned queue. Development has phase A only; held back has all four, run in this order:
 
     A  every eligible bug, claude-sonnet-5-6, arms off and on, repeat 1
-    B  the secondary sample of bugs: claude-haiku-5-5 off and on, claude-fable-5-2 off and on, and
-       claude-sonnet-5-6 on_review, all at repeat 1
+    B  the secondary sample of bugs: claude-haiku-5-5 off and on, repeat 1
     C  as A, repeat 2
     D  as A, repeat 3
 
@@ -47,12 +46,12 @@ from pathlib import Path
 from . import config as C
 
 PRIMARY_MODEL = "claude-sonnet-5-6"
-SECONDARY_MODELS = ["claude-haiku-5-5", "claude-fable-5-2"]
+SECONDARY_MODELS = ["claude-haiku-5-5"]
 ARMS = ["off", "on"]
-REVIEW_ARM = "on_review"
-SECONDARY_N = {"development": 70, "held_back": 130}       # 200 bugs in all, in proportion to the candidates (493 : 915)
+SECONDARY_N = {"development": 0, "held_back": 130}
 HELD_BACK_MAX = 600                                       # the size ANALYSIS_PLAN.md section 8 was worked out for
 PHASES = ["A", "B", "C", "D"]
+PLAN_PHASES = {"development": ["A"], "held_back": PHASES}
 QUEUE_SALT = C.SPLIT_SALT + "queue:"
 
 
@@ -104,11 +103,8 @@ def plan_rows(task_ids, secondary_n: int, phases=PHASES) -> list[dict]:
             continue
         if phase == "B":
             for task in ordered(secondary_sample(task_ids, secondary_n), "B"):
-                blocks = [pair(task, m, 1, "B") for m in SECONDARY_MODELS]
-                blocks.append([{"task": task, "arm": REVIEW_ARM, "model": PRIMARY_MODEL, "repeat": 1, "phase": "B"}])
-                turn = int(rank("block-order", task), 16) % len(blocks)
-                for block in blocks[turn:] + blocks[:turn]:
-                    rows += block
+                for model in SECONDARY_MODELS:
+                    rows += pair(task, model, 1, "B")
         else:
             repeat = {"A": 1, "C": 2, "D": 3}[phase]
             for task in ordered(task_ids, phase):
@@ -167,7 +163,7 @@ def main(argv=None) -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--plan", action="store_true", help="build the trial's planned queue for one split")
     ap.add_argument("--split", choices=["development", "held_back"], help="with --plan")
-    ap.add_argument("--phases", default=",".join(PHASES), help="with --plan: which phases to write (default A,B,C,D)")
+    ap.add_argument("--phases", default="", help="with --plan: which phases to write (default: those the plan has for the split)")
     ap.add_argument("--secondary-n", type=int, default=None, help="with --plan: bugs in the secondary sample "
                     f"(default {SECONDARY_N['development']} development, {SECONDARY_N['held_back']} held-back)")
     ap.add_argument("--codebases", default="", help="with --plan: only these codebases of the split; otherwise required")
@@ -195,7 +191,7 @@ def main(argv=None) -> int:
             if wrong:
                 raise SystemExit(f"not {o.split} codebases: {', '.join(wrong)}")
             repos = [r for r in repos if r in chosen]
-        phases = [p for p in o.phases.split(",") if p]
+        phases = [p for p in o.phases.split(",") if p] or PLAN_PHASES[o.split]
         if set(phases) - set(PHASES):
             raise SystemExit(f"unknown phase in {o.phases!r}; phases are {','.join(PHASES)}")
         under_test = {PRIMARY_MODEL, *SECONDARY_MODELS}
@@ -226,7 +222,7 @@ def main(argv=None) -> int:
                                            ("--include-prior-trial", o.include_prior_trial),
                                            (f"--secondary-n {n}", o.secondary_n is not None),
                                            (f"--codebases {o.codebases}", bool(o.codebases)),
-                                           (f"--phases {o.phases}", phases != PHASES)) if on],
+                                           (f"--phases {o.phases}", phases != PLAN_PHASES[o.split])) if on],
             "order_rule": f'sha256("{QUEUE_SALT}<phase>:<task id>"); see trial/make_queue.py',
         }
         mpath = o.out.with_name(o.out.name.removesuffix(".jsonl") + ".manifest.json")
