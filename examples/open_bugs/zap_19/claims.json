@@ -1,0 +1,49 @@
+{
+  "claims": [
+    {
+      "id": "ZAP-19-1",
+      "claim": "At commit ce7f52673f4b an AO cube starting after the notch filter region loses 130 valid slices and one starting inside it keeps 53 slices of the region; with patch.diff both are right, and the four cubes that were right give the same output bytes",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'zap @ git+https://github.com/musevlt/zap@ce7f52673f4b104fc5adb4037d12fd72057bf601' --with numpy==2.5.5 --with astropy==8.0.3 --with scipy==1.18.1 --with scikit-learn==1.10.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL starts after the region, 7000 A (the report): blank 130 slices (644 to 773), expected 0 slices",
+        "FAIL starts inside the region, 5900 A (the report): blank 0 slices, expected 53 slices (0 to 52)",
+        "FAIL random cubes in the three AO modes: 130 of 300 wrong",
+        "after the patch: exit 0",
+        "ok   starts after the region, 7000 A (the report): blank 0 slices, expected 0 slices",
+        "ok   starts inside the region, 5900 A (the report): blank 53 slices (0 to 52), expected 53 slices (0 to 52)",
+        "ok   random cubes in the three AO modes: 0 of 300 wrong",
+        "output byte for byte the same before and after:",
+        "covers the region, 4750 A",
+        "ends inside the region, 5000 A",
+        "ends before the region, 3000 A",
+        "no AO, 7000 A"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                lmin = max(lmin, 0)",
+        "replace": "+                lmin = lmin"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "ZAP-19-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the three new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 2 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 5 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/test_zap.py::test_notch_region_in_cube_section[5750-expected0] (passed) tests/test_zap.py::test_notch_region_in_cube_section[5900-expected1] (passed) tests/test_zap.py::test_notch_region_in_cube_section[6050-expected2] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/test_zap.py::test_process\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/test_zap.py::test_process\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

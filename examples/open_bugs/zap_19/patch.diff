@@ -1,0 +1,89 @@
+diff --git a/CHANGELOG b/CHANGELOG
+index a0bb77f..f70ccf6 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -3,6 +3,9 @@
+ 
+ Not released yet.
+ 
++- Fix the notch filter region for AO cubes that start inside or after it: valid
++  slices could be set to NaN, or the slices of the region not masked.
++
+ 2.2 (2026-07-30)
+ ----------------
+ 
+diff --git a/src/zap/zap.py b/src/zap/zap.py
+index dc9228c..c07f8e3 100644
+--- a/src/zap/zap.py
++++ b/src/zap/zap.py
+@@ -433,19 +433,21 @@ class Zap:
+             self.laxis = (self.laxis * unit).to(u.angstrom).value
+ 
+         # Change laser region into zeros if AO
++        self.notch_limits = None
+         if self.ins_mode in NOTCH_FILTER_RANGES:
+             logger.info(
+                 "Cleaning laser region for AO, mode=%s, limits=%s",
+                 self.ins_mode,
+                 NOTCH_FILTER_RANGES[self.ins_mode],
+             )
+-            self.notch_limits = self.wcs.all_world2pix(
+-                NOTCH_FILTER_RANGES[self.ins_mode], 0
+-            )[0].astype(int)
+-            lmin, lmax = self.notch_limits
+-            self.cube[lmin : lmax + 1] = 0.0
+-        else:
+-            self.notch_limits = None
++            limits = self.wcs.all_world2pix(NOTCH_FILTER_RANGES[self.ins_mode], 0)[0]
++            lmin, lmax = np.floor(limits).astype(int)
++            if lmax >= 0:
++                # The cube may start inside the region: a negative index would
++                # count from the end of the cube
++                lmin = max(lmin, 0)
++                self.notch_limits = np.array([lmin, lmax])
++                self.cube[lmin : lmax + 1] = 0.0
+ 
+         # Zero other NaN slices if requested.
+         if zero_nan_slices:
+@@ -825,7 +827,7 @@ class Zap:
+         if with_nans:
+             cube[self.nancube] = np.nan
+ 
+-        if self.ins_mode in NOTCH_FILTER_RANGES:
++        if self.notch_limits is not None:
+             lmin, lmax = self.notch_limits
+             cube[lmin : lmax + 1] = np.nan
+ 
+diff --git a/tests/test_zap.py b/tests/test_zap.py
+index b1f92cf..54e14ba 100644
+--- a/tests/test_zap.py
++++ b/tests/test_zap.py
+@@ -33,3 +33,28 @@ def test_zero_nan_slices(tmp_path):
+         pytest.raises(ValueError, match="Found array with 0 sample"),
+     ):
+         process(testfile, outcubefits=outfile, zero_nan_slices=False, overwrite=True)
++
++
++@pytest.mark.parametrize(
++    "crval, expected",
++    [
++        (5750, range(44, 173)),  # the notch region is inside the cube
++        (5900, range(0, 53)),  # the cube starts in the notch region
++        (6050, range(0)),  # the cube starts after the notch region
++    ],
++)
++def test_notch_region_in_cube_section(tmp_path, crval, expected):
++    """Only the slices in the notch region must be masked."""
++    data = np.random.default_rng(1).normal(size=(300, 8, 8)).astype(np.float32)
++    hdul = fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(data)])
++    hdul[0].header["INSTRUME"] = "MUSE"
++    hdul[0].header["HIERARCH ESO INS MODE"] = "WFM-AO-N"
++    hdul[1].header.update(CTYPE3="AWAV", CUNIT3="Angstrom", CRPIX3=1.0, CRVAL3=crval)
++    hdul[1].header.update(CD1_1=1.0, CD2_2=1.0, CD3_3=1.25)
++    testfile = str(tmp_path / "section.fits")
++    outfile = str(tmp_path / "OUTPUT.fits")
++    hdul.writeto(testfile)
++
++    process(testfile, outcubefits=outfile)
++    masked = np.isnan(fits.getdata(outfile, 1)).all(axis=(1, 2))
++    assert np.flatnonzero(masked).tolist() == list(expected)

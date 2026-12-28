@@ -1,0 +1,22 @@
+{
+"tests/test_zap.py::test_notch_region_in_cube_section[5750-expected0]": [
+null,
+"passed"
+],
+"tests/test_zap.py::test_notch_region_in_cube_section[5900-expected1]": [
+null,
+"passed"
+],
+"tests/test_zap.py::test_notch_region_in_cube_section[6050-expected2]": [
+null,
+"passed"
+],
+"tests/test_zap.py::test_process": [
+"passed",
+"passed"
+],
+"tests/test_zap.py::test_zero_nan_slices": [
+"passed",
+"passed"
+]
+}

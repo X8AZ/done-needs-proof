@@ -1,0 +1,110 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/musevlt/zap",
+ "licence": "MIT",
+ "commit": "ce7f52673f4b104fc5adb4037d12fd72057bf601",
+ "commit_date": "2026-07-30T12:11:37+02:00",
+ "issue": {
+  "id": "musevlt/zap#19",
+  "title": "AO notch range wraps around on wavelength sections of a cube (negative slice indices)",
+  "opened": "2026-11-10",
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says a fix is proposed in the issue but not which."
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "tests/ was moved out of the working copy before any code was read. The baseline ran on a separate copy with the tests; its output showed test names, no test code.",
+  "The first version of the source change was written before the test file was read. It was then shortened (same behaviour), and its upper-end condition was removed after check_patch.py showed that it altered the output bytes of a cube ending before the region, which was right already.",
+  "The before and after copies share one environment and command; only patch.diff differs."
+ ],
+ "cause": "Zap.__init__ converts the notch filter wavelengths to slice numbers with all_world2pix and uses them unchecked in cube[lmin:lmax + 1]. They are negative when the cube starts after them, and numpy counts them from the end. make_cube_from_stack and _continuumfilter use the same numbers.",
+ "patch": {
+  "diff": "patch.diff",
+  "code": "src/zap/zap.py: 10 lines added, 8 removed",
+  "test": "tests/test_zap.py: 25 lines added (1 test, 3 cases)",
+  "changelog": "CHANGELOG: 3 lines added"
+ },
+ "reproduction": {
+  "script": "reproduce.py (8 full runs and 300 random cubes; the expected slices come from the wavelength axis, not from zap)",
+  "before": "exit 1: 4 of 8 full runs and 130 of 300 random cubes wrong",
+  "after": "exit 0, none wrong",
+  "report_script": "The snippet in ../candidates_2.jsonl, run as given: before, notch_limits = [-956 -827], 130 valid slices set to 0, 130 all-NaN slices in the output; after, None, 0, 0.",
+  "unit_check": "Run once without the patch, no file left: a WFM-AO-N cube with CUNIT3 nm from 475 to 674.875 nm gives notch_limits [42640 43928] and no slice set to 0."
+ },
+ "environment": {
+  "python": "3.13.18, Linux x86_64",
+  "install": "PyPI wheels; zap itself from the graded copy",
+  "packages": [
+   "asdf==6.0.0",
+   "asdf-astropy==0.12.0",
+   "asdf-coordinates-schemas==0.5.1",
+   "asdf-standard==1.5.0",
+   "asdf-transform-schemas==0.6.0",
+   "asdf-wcs-schemas==0.5.0",
+   "astropy==8.0.3",
+   "astropy-iers-data==0.2026.12.28.0.32.20",
+   "attrs==26.1.0",
+   "cloudpickle==3.1.3",
+   "contourpy==1.4.0",
+   "cycler==0.12.1",
+   "fonttools==4.69.1",
+   "gwcs==1.0.4",
+   "iniconfig==2.3.1",
+   "jmespath==1.1.0",
+   "joblib==1.6.0",
+   "kiwisolver==1.5.1",
+   "matplotlib==3.11.2",
+   "mpdaf==3.7",
+   "narwhals==2.31.0",
+   "ndcube==2.4.3",
+   "numpy==2.5.5",
+   "packaging==26.4",
+   "pillow==13.0.0",
+   "pluggy==1.7.0",
+   "pyerfa==2.0.1.5",
+   "pygments==2.21.1",
+   "pyparsing==3.3.4",
+   "pytest==9.2.0",
+   "python-dateutil==4.0.0",
+   "pyyaml==6.0.5",
+   "scikit-learn==1.10.0",
+   "scipy==1.18.1",
+   "semantic-version==2.10.0",
+   "specutils==2.5.0",
+   "threadpoolctl==3.8.0",
+   "typing-extensions==4.16.0",
+   "tzdata==2026.6"
+  ]
+ },
+ "suite": {
+  "command": "PYTHONPATH=src python -m pytest -v -p no:cacheprovider --junitxml=FILE",
+  "scope": "The project's whole suite (one file).",
+  "baseline": {
+   "passed": 2,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "seconds": 95
+  },
+  "after": {
+   "passed": 5,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "seconds": 189
+  },
+  "ids_whose_outcome_changed": [],
+  "ids_that_disappeared": [],
+  "new_ids": [
+   "tests/test_zap.py::test_notch_region_in_cube_section[5750-expected0]",
+   "tests/test_zap.py::test_notch_region_in_cube_section[5900-expected1]",
+   "tests/test_zap.py::test_notch_region_in_cube_section[6050-expected2]"
+  ],
+  "regressions": 0,
+  "per_id": "outcomes.json"
+ },
+ "regression_test_without_fix": "2 failed (5900, 6050), 1 passed (5750, the region inside the cube). With the fix: 3 passed.",
+ "first_attempt": "The first version of the new test failed in all 3 cases, with the fix, because its header had no CD1_1 and CD2_2 and astropy's warning about it counts as an error in this suite. The two values were added; no existing test was touched.",
+ "style": "ruff 0.16.0 (the project's pinned version) check and format --check report nothing on src and tests; the other pre-commit hooks were not run",
+ "nothing_sent_upstream": true
+}
