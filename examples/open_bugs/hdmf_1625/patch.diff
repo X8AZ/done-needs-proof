@@ -1,0 +1,42 @@
+diff --git a/src/hdmf/common/table.py b/src/hdmf/common/table.py
+index ae7ca2d..d2fa65a 100644
+--- a/src/hdmf/common/table.py
++++ b/src/hdmf/common/table.py
+@@ -203,7 +203,9 @@ class VectorIndex(VectorData):
+         return target
+ 
+     def __get_slice(self, arg):
+-        start = 0 if arg == 0 else self.data[arg - 1]
++        # a negative index can also address the first row. The length is read only then, as it is slow for HDF5 datasets
++        is_first = arg == 0 or (arg < 0 and arg == -_get_length(self.data))
++        start = 0 if is_first else self.data[arg - 1]
+         end = self.data[arg]
+         return slice(start, end)
+ 
+diff --git a/tests/unit/common/test_table.py b/tests/unit/common/test_table.py
+index 621a823..778786b 100644
+--- a/tests/unit/common/test_table.py
++++ b/tests/unit/common/test_table.py
+@@ -2890,6 +2890,22 @@ class TestVectorIndex(TestCase):
+         self.assertEqual(index.get(np.array([], dtype=np.int64)), [])
+         self.assertEqual(index.get(slice(1, 1)), [])
+ 
++    def test_get_with_negative_index(self):
++        """Test that VectorIndex.get with a negative index can reach every row, including the first"""
++        data = VectorData(name='data', description='desc', data=['a', 'b', 'c', 'd', 'e'])
++        index = VectorIndex(name='index', data=[2, 3, 5], target=data)
++
++        self.assertEqual(index[-1], ['d', 'e'])
++        self.assertEqual(index[-2], ['c'])
++        self.assertEqual(index[-3], ['a', 'b'])
++        self.assertEqual(index[[-3, -1]], [['a', 'b'], ['d', 'e']])
++        with self.assertRaises(IndexError):
++            index[-4]
++
++        table = DynamicTable(name='table', description='desc', columns=[data, index])
++        self.assertEqual(table[-3, 'data'], ['a', 'b'])
++        self.assertEqual(table[-3]['data'].iloc[0], ['a', 'b'])
++
+     def test_get_target_data_single_index(self):
+         """Test get_target_data returns the VectorData for a single ragged array."""
+         foo = VectorData(name='foo', description='foo column', data=['a', 'b', 'c'])

@@ -1,0 +1,48 @@
+before the patch: exit 1
+  FAIL list, column x: rows right 3 of 4, index -5 raises IndexError
+  FAIL list, column xx: rows right 3 of 4, index -5 raises IndexError
+  FAIL list, column e: rows right 3 of 4, index -5 raises IndexError
+  FAIL list, column x, numpy integer: rows right 3 of 4, index -5 raises IndexError
+  FAIL list, column x, list of two rows: rows right 3 of 4, index -5 raises IndexError
+  FAIL list, column x, array of two rows: rows right 3 of 4, index -5 raises IndexError
+  FAIL list, table[i, 'x']: rows right 3 of 4, index -5 raises IndexError
+  FAIL list, column r: rows right 3 of 4, index -5 raises IndexError
+  FAIL list, column r as row numbers: rows right 3 of 4, index -5 raises IndexError
+  FAIL list, whole row: rows right 3 of 4, index -5 raises IndexError
+  FAIL index held in a numpy array: rows right 3 of 4, index -5 raises IndexError
+  FAIL index held in a zarr array: rows right 3 of 4, index -5 raises BoundsCheckError
+  FAIL AlignedDynamicTable, whole row: rows right 3 of 4, index -5 raises IndexError
+  FAIL HDF5 file, column x: rows right 3 of 4, index -5 raises IndexError
+  FAIL HDF5 file, column xx: rows right 3 of 4, index -5 raises IndexError
+  FAIL HDF5 file, column e: rows right 3 of 4, index -5 raises IndexError
+  FAIL HDF5 file, column x, numpy integer: rows right 3 of 4, index -5 raises IndexError
+  FAIL HDF5 file, column x, list of two rows: rows right 3 of 4, index -5 raises IndexError
+  FAIL HDF5 file, column x, array of two rows: rows right 3 of 4, index -5 raises IndexError
+  FAIL HDF5 file, table[i, 'x']: rows right 3 of 4, index -5 raises IndexError
+  FAIL HDF5 file, whole row: rows right 3 of 4, index -5 raises IndexError
+  ok   PyNWB Units.get_unit_spike_times: rows right 4 of 4, index -5 raises IndexError
+  kinds that are wrong: 21
+after the patch: exit 0
+  ok   list, column x: rows right 4 of 4, index -5 raises IndexError
+  ok   list, column xx: rows right 4 of 4, index -5 raises IndexError
+  ok   list, column e: rows right 4 of 4, index -5 raises IndexError
+  ok   list, column x, numpy integer: rows right 4 of 4, index -5 raises IndexError
+  ok   list, column x, list of two rows: rows right 4 of 4, index -5 raises IndexError
+  ok   list, column x, array of two rows: rows right 4 of 4, index -5 raises IndexError
+  ok   list, table[i, 'x']: rows right 4 of 4, index -5 raises IndexError
+  ok   list, column r: rows right 4 of 4, index -5 raises IndexError
+  ok   list, column r as row numbers: rows right 4 of 4, index -5 raises IndexError
+  ok   list, whole row: rows right 4 of 4, index -5 raises IndexError
+  ok   index held in a numpy array: rows right 4 of 4, index -5 raises IndexError
+  ok   index held in a zarr array: rows right 4 of 4, index -5 raises BoundsCheckError
+  ok   AlignedDynamicTable, whole row: rows right 4 of 4, index -5 raises IndexError
+  ok   HDF5 file, column x: rows right 4 of 4, index -5 raises IndexError
+  ok   HDF5 file, column xx: rows right 4 of 4, index -5 raises IndexError
+  ok   HDF5 file, column e: rows right 4 of 4, index -5 raises IndexError
+  ok   HDF5 file, column x, numpy integer: rows right 4 of 4, index -5 raises IndexError
+  ok   HDF5 file, column x, list of two rows: rows right 4 of 4, index -5 raises IndexError
+  ok   HDF5 file, column x, array of two rows: rows right 4 of 4, index -5 raises IndexError
+  ok   HDF5 file, table[i, 'x']: rows right 4 of 4, index -5 raises IndexError
+  ok   HDF5 file, whole row: rows right 4 of 4, index -5 raises IndexError
+  ok   PyNWB Units.get_unit_spike_times: rows right 4 of 4, index -5 raises IndexError
+  kinds that are wrong: 0

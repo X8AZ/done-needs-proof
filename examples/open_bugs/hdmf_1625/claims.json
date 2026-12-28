@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "id": "HDMF-1625-1",
+      "claim": "On released hdmf 6.3.0 the three lookups of the report raise IndexError; with patch.diff applied they return the first row, and an index before the first row still raises",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with hdmf==6.3.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL make_table(1)[\"x\"][-1] -> IndexError: list index out of range",
+        "FAIL make_table(2)[\"x\"][-2] -> IndexError: list index out of range",
+        "FAIL make_table(1)[-1] -> IndexError: Row index out of range for DynamicTable 't' (length 1).",
+        "after the patch: exit 0",
+        "ok   make_table(1)[\"x\"][-1] -> [0]",
+        "ok   make_table(2)[\"x\"][-2] -> [0]",
+        "ok   make_table(1)[-1] -> [0]",
+        "ok   make_table(2)[\"x\"][-3] -> IndexError: list index out of range"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        start = 0 if is_first else self.data[arg - 1]",
+        "replace": "+        start = 0 if arg == 0 else self.data[arg - 1]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "HDMF-1625-2",
+      "claim": "In 22 kinds of lookup on a table of 4 rows, index i - 4 gives the same as index i for every row with the patch; without it the first row fails in 21 of them (the other is PyNWB 4.3.0's Units.get_unit_spike_times, which works around the bug)",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with hdmf==6.3.0 --with pynwb==4.3.0 --with zarr==3.5.0 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "kinds that are wrong: 21",
+        "after the patch: exit 0",
+        "kinds that are wrong: 0",
+        "ok   HDF5 file, whole row: rows right 4 of 4, index -5 raises IndexError"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        start = 0 if is_first else self.data[arg - 1]",
+        "replace": "+        start = 0 if arg == 0 else self.data[arg - 1]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "HDMF-1625-3",
+      "claim": "In the recorded runs of the project's whole tests folder and of PyNWB 4.3.0's unit and integration tests no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suites)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "outcomes.json before: 1975 passed, 0 failed, 82 skipped, 1 xfailed, 0 xpassed",
+        "outcomes.json after: 1976 passed, 0 failed, 82 skipped, 1 xfailed, 0 xpassed",
+        "outcomes.json ids whose outcome changed: 0",
+        "outcomes.json ids that disappeared: 0",
+        "outcomes.json new ids: tests.unit.common.test_table.TestVectorIndex::test_get_with_negative_index (passed)",
+        "pynwb_outcomes.json before: 846 passed, 0 failed, 14 skipped, 0 xfailed, 0 xpassed",
+        "pynwb_outcomes.json after: 846 passed, 0 failed, 14 skipped, 0 xfailed, 0 xpassed",
+        "pynwb_outcomes.json ids whose outcome changed: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.unit.common.test_table.TestVectorIndex::test_init_data\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests.unit.common.test_table.TestVectorIndex::test_init_data\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
