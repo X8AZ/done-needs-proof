@@ -52,7 +52,7 @@
       "expect_all": [
         "before the patch: exit 1",
         "17 of 19 wrong",
-        "FAIL past, one to two slices after it, 5967.3 A: 0 slices lost, 699 others off by more than 0.01",
+        "FAIL past, one to two slices after it, 5967.3 A: 0 slices lost, 699 others off by more than 0.01, not the same bytes",
         "info whole cube inside, 5850 A, 60 slices: runs, 36 slices blank",
         "after the patch: exit 0",
         "0 of 19 wrong",

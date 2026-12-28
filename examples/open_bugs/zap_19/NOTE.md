@@ -31,10 +31,11 @@ without the AO mode.
 `Zap.__init__` turns the region's two wavelengths into slice numbers. If the cube starts after them the numbers are
 negative, and numpy counts negative numbers from the end of the array, so other slices are blanked. The median continuum
 filter splits the cube at the same numbers, so the slices that are kept change too: starting at 5967.3 Å, no slice was
-lost but 699 of 700 had values off by more than 0.01 (noise of 1). The patch cuts the
-range at the first slice, and sets `notch_limits` to `None` when the whole region lies before the cube. The output step
-now tests `notch_limits` instead of the mode. It changes 18 lines in `src/zap/zap.py` (10 added, 8 removed), and adds one
-test and a `CHANGELOG` entry.
+lost but 699 of 700 had values off by more than 0.01 (noise of 1).
+
+The patch cuts the range at the first slice, and sets `notch_limits` to `None` when the whole region lies before the cube.
+The output step now tests `notch_limits` instead of the mode. It changes 18 lines in `src/zap/zap.py` (10 added, 8
+removed), and adds one test and a `CHANGELOG` entry.
 
 It also rounds down (`np.floor`) where the old code rounded towards zero. The two differ only for negative numbers.
 Without that, a cube starting less than one slice after the region would lose its first slice.
@@ -46,9 +47,8 @@ one (tried on 1.10.1, 1.13.1, 1.15.3, 1.16.3 and 1.18.1).
 
 ## For the maintainers to know
 
-- A cube that lies wholly inside the region has nothing to clean and now always stops with scikit-learn's
-  `ValueError: Input X contains NaN`. Before, some did and some ran on with the wrong slices blanked (30 and 60 slices from
-  5850 Å). A clearer message may be wanted.
+- A cube that lies wholly inside the region has nothing to clean and now stops with scikit-learn's `ValueError: Input X
+  contains NaN`. Tried from 5850 Å: 30 slices did so before too; 60 slices ran before, with 36 of the 60 blanked. A clearer message may be wanted.
 - `notch_limits` can now be `None` for an AO cube. Code outside zap that unpacks it would have to allow for that.
 - The log still says "Cleaning laser region for AO" when the cube holds none of the region.
 - Not touched: the limits are in Å, but they are compared with the header's own unit. An AO cube in nm (`CUNIT3 = "nm"`)

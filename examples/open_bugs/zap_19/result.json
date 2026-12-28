@@ -111,7 +111,7 @@
   "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
   "date_utc": "2026-12-28",
   "verdict": "corrected",
-  "why": "The patch is right and in the right place and was not changed. NOTE.md did not say that the reporter had proposed the same approach, that slices which were kept also came out wrong, or that a cube wholly inside the region now always stops with a ValueError, and it listed as not run several uses that have now been run.",
+  "why": "The patch is right and in the right place and was not changed. NOTE.md did not say that the reporter had proposed the same approach, that slices which were kept also came out wrong, or that a cube wholly inside the region now stops with a ValueError, and it listed as not run several uses that have now been run.",
   "already_fixed_upstream": "No: issue #19 open, no comment, no linked pull request; the project lists 5 pull requests, all merged, the last on 2026-07-30; master is still the recorded commit; its other branch, ignore-spectrum, is older and unrelated.",
   "corrected": [
    "NOTE.md: the four points above, scipy versions, and who reviewed it.",
