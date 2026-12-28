@@ -83,7 +83,8 @@ with tempfile.TemporaryDirectory() as tmp:
             tally[kind(x, y)] += 1
             if np.isfinite(old(x, y)):
                 sizes.append(abs(new(x, y) - old(x, y)))
-        print(f"{group}: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + f"; largest change of a finite value {max(sizes):.4f}")
+        print(f"{group}: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())))
+        print(f"{group}, largest change of a finite value: {max(sizes):.4f}")
 
     for label in ("before", "after"):
         shutil.copytree(Path(tmp, f"sts_{label}"), Path(tmp, label, "similarity_ts"))

@@ -68,7 +68,8 @@ Because flat windows are no longer skipped, the window chosen by `kl` or `js` ca
 ## What this does not show
 
 - That the finite values are smooth. A distance a hair above the amount taken off still leaves almost nothing, as before:
-  with two equal samples and a third at that point, `kl` is 24.0, against 12.2 exactly at the amount and 12.0 at twice the amount.
+  with two equal samples and a third at that point, `kl` is 24.0, against 12.2 exactly at the amount and 12.0 at
+  twice the amount.
 - That the finite values are good estimates. `eps` is a fixed 0.000001 whatever the scale of the data, so with many
   duplicates or very small numbers the result depends on that choice.
 - Any other platform or Python version than 3.13 on Linux.

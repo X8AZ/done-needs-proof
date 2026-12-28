@@ -110,7 +110,7 @@
     "why": "The patch is right, in the only place both kl and js use, and unchanged. NOTE.md missed the worst effect of the bug, a silently wrong window choice, and a jump in value that the patch leaves in place.",
     "corrected": [
       "NOTE.md: the wrong window choice on partly flat data and that the chosen window can change after the patch; the size of the 606 changes; the jump just above the discount; an infinite result when a distance equals the discount; the report proposes no code (the note said an unseen fix existed).",
-      "other_inputs.py prints the largest change of a finite value; its other output is as recorded.",
+      "other_inputs.py also prints the largest change of a finite value; its other lines are as recorded.",
       "review_inputs.py, review_inputs.txt and claim SIMILARITYTS-5-4 were added."
     ],
     "already_fixed_upstream": "No. The issue is open with no comments or linked pull request, the pull request list is empty (open and closed), and main is still the recorded commit with no other branch (git ls-remote). Both pages were read through a page-reading model.",
