@@ -90,5 +90,106 @@
     "the Apollo 17 cutoff in check_date, see NOTE.md",
     "no review by a person"
   ],
-  "sent_upstream": false
+  "sent_upstream": false,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch does what it says, in the right place, and was not changed. NOTE.md did not say that Event tapes, which share the PSE reader, also move by a day with no evidence about how they count, and it missed independent support for the fix.",
+    "corrected": [
+      "NOTE.md: Event tapes; the Apollo 15 first-data time; what applies to maintenance_1.6.x; the second check.",
+      "check_patch.py can run another script before and after. review_inputs.py and claim OBSPY-3850-3 were added."
+    ],
+    "re_run": {
+      "where": "a fresh clone at the recorded commit, a fresh Python 3.13 environment with the recorded package versions, compiled libraries from the 1.5.2 wheel",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 1720,
+        "failed": 1,
+        "skipped": 31
+      },
+      "tests_after": {
+        "passed": 1721,
+        "failed": 1,
+        "skipped": 31
+      },
+      "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+      "new_test_without_the_fix": "fails (1 failed, 16 passed in obspy/io/alsep)",
+      "style": "flake8 obspy/io/alsep: nothing reported"
+    },
+    "maintenance_branches": "without its CHANGELOG.txt part the patch applies to maintenance_1.5.x and maintenance_1.6.x; on 1.6.x with the patch, obspy/io/alsep: 17 passed (compiled libraries from the 1.5.2 wheel)",
+    "extra_inputs": {
+      "tried": 15,
+      "file": "review_inputs.py",
+      "before": [
+        "file pse.a12.10.91.mini: year 1976, first counter 14.00001 days, earliest trace that passes the checks 1976-01-15T00:00:00.560000Z",
+        "file pse.a12.6.117.mini: year 1972, first counter 348.59816 days, earliest trace that passes the checks 1972-12-14T14:21:21.413000Z",
+        "file pse.a14.4.171.mini: year 1973, first counter 5.73889 days, earliest trace that passes the checks 1973-01-06T17:44:00.129000Z",
+        "file pse.a15.1.2.mini: year 1971, first counter 380.78246 days, earliest trace that passes the checks 1971-08-02T23:12:49.482000Z",
+        "file wth.1.5.mini: year 1976, first counter 231.26493 days, earliest trace that passes the checks 1976-08-19T06:21:30.060000Z",
+        "file wth.5.6.mini: year 1977, first counter 19.44791 days, earliest trace that passes the checks 1977-01-20T10:44:59.816000Z",
+        "file wtn.1.2.mini: year 1976, first counter 61.37500 days, earliest trace that passes the checks 1976-03-02T08:59:59.755000Z",
+        "file wtn.6.30.mini: year 1976, first counter 213.89320 days, earliest trace that passes the checks 1976-08-01T21:26:11.884000Z",
+        "1 PSE S14 first instant of 1974: 10 traces S14 1974-01-02T00:00:00.000000Z",
+        "2 PSE S14 last day of 1973, day 365.5: 10 traces S14 1974-01-01T12:00:00.000000Z",
+        "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1977-01-01T12:00:00.000000Z",
+        "4 PSE S15 on its first allowed day, 212.5 of 1971: 10 traces S15 1971-08-01T12:00:00.000000Z",
+        "5 PSE S15 the day before, 211.5 of 1971: 10 traces S15 1971-07-31T12:00:00.000000Z",
+        "6 PSE S14 year= overrides a wrong year: 10 traces S14 1975-04-11T12:00:00.000000Z",
+        "7 PSE S14 counter 0 (bad frame), ignore_error: 10 traces S14 1973-01-01T00:00:00.000000Z",
+        "8 Event tape (type 2) goes to the PSE reader: True",
+        "8 Event tape, day 100.5 of 1973: 10 traces S14 1973-04-11T12:00:00.000000Z",
+        "9 PSE S14 headonly: 10 traces S14 1973-04-11T12:00:00.000000Z",
+        "10 WTN day 274.5 of 1977 (October 1): 0 traces  no traces",
+        "11 WTN last millisecond of September 30, 1977: 0 traces  no traces",
+        "12 WTH day 273.5 of 1977: 0 traces  no traces",
+        "13 get_utc called with two arguments: 1976-01-02T00:00:00.000000Z",
+        "14 PSE S14 two records, December 31, 1973 and January 1, 1974: ['1973-01-02', '1973-01-06', '1974-01-01']",
+        "15 S17 WTN day 61.5 of 1976 accepted: True",
+        "15 S17 WTN day 272.5 of 1977 accepted: False",
+        "15 S17 WTN day 273.5 of 1977 accepted: False"
+      ],
+      "after": [
+        "file pse.a12.10.91.mini: year 1976, first counter 14.00001 days, earliest trace that passes the checks 1976-01-14T00:00:00.560000Z",
+        "file pse.a12.6.117.mini: year 1972, first counter 348.59816 days, earliest trace that passes the checks 1972-12-13T14:21:21.413000Z",
+        "file pse.a14.4.171.mini: year 1973, first counter 5.73889 days, earliest trace that passes the checks 1973-01-05T17:44:00.129000Z",
+        "file pse.a15.1.2.mini: year 1971, first counter 380.78246 days, earliest trace that passes the checks 1971-08-01T23:12:49.482000Z",
+        "file wth.1.5.mini: year 1976, first counter 231.26493 days, earliest trace that passes the checks 1976-08-19T06:21:30.060000Z",
+        "file wth.5.6.mini: year 1977, first counter 19.44791 days, earliest trace that passes the checks 1977-01-20T10:44:59.816000Z",
+        "file wtn.1.2.mini: year 1976, first counter 61.37500 days, earliest trace that passes the checks 1976-03-01T08:59:59.755000Z",
+        "file wtn.6.30.mini: year 1976, first counter 213.89320 days, earliest trace that passes the checks 1976-07-31T21:26:11.884000Z",
+        "1 PSE S14 first instant of 1974: 10 traces S14 1974-01-01T00:00:00.000000Z",
+        "2 PSE S14 last day of 1973, day 365.5: 10 traces S14 1973-12-31T12:00:00.000000Z",
+        "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1976-12-31T12:00:00.000000Z",
+        "4 PSE S15 on its first allowed day, 212.5 of 1971: 10 traces S15 1971-07-31T12:00:00.000000Z",
+        "5 PSE S15 the day before, 211.5 of 1971: 0 traces  no traces",
+        "6 PSE S14 year= overrides a wrong year: 10 traces S14 1975-04-10T12:00:00.000000Z",
+        "7 PSE S14 counter 0 (bad frame), ignore_error: 10 traces S14 1972-12-31T00:00:00.000000Z",
+        "8 Event tape (type 2) goes to the PSE reader: True",
+        "8 Event tape, day 100.5 of 1973: 10 traces S14 1973-04-10T12:00:00.000000Z",
+        "9 PSE S14 headonly: 10 traces S14 1973-04-10T12:00:00.000000Z",
+        "10 WTN day 274.5 of 1977 (October 1): 0 traces  no traces",
+        "11 WTN last millisecond of September 30, 1977: 18 traces S12,S15 1977-09-30T23:59:59.753000Z",
+        "12 WTH day 273.5 of 1977: 0 traces  no traces",
+        "13 get_utc called with two arguments: 1976-01-02T00:00:00.000000Z",
+        "14 PSE S14 two records, December 31, 1973 and January 1, 1974: ['1973-01-01', '1973-01-05', '1973-12-31']",
+        "15 S17 WTN day 61.5 of 1976 accepted: True",
+        "15 S17 WTN day 272.5 of 1977 accepted: True",
+        "15 S17 WTN day 273.5 of 1977 accepted: False"
+      ]
+    },
+    "other_callers": "get_utc is called only by the three ALSEP readers; outside obspy/io/alsep the name alsep appears only in the plugin list, setup.py, CODEOWNERS, the docs index and the changelog. Two-argument calls keep their old result.",
+    "right_place": "Yes. The shift is made where the counter becomes a date, before the date check, as the reporter proposed. Widening the date check would have loaded September 30 under the wrong date.",
+    "independent_evidence": "The Apollo 15 Mission Report, section 4, as quoted in web search results (the page itself is blocked here): initial data were received at 1850 G.M.T. on July 31, 1971. The module's example for pse.a15.1.2 starts 18:52:00 on August 1 without the patch, July 31 with it.",
+    "seen_but_not_caused_by_the_patch": [
+      "A PSE file that runs over New Year keeps the year of its first record, so January frames get the old year (input 14), before and after."
+    ],
+    "already_fixed_upstream": "No sign of it: a summary of the issue page shows it open with no comments or linked pull request, and the pull request search for 'alsep' lists three, all closed or merged by 2024.",
+    "not_done": [
+      "the reporter's files and the PDS data (blocked)",
+      "tests outside obspy/io and obspy/core",
+      "no Event tape was available"
+    ],
+    "side_effect": "With ignore_error=True a counter below one day now lands on December 31 of the year before instead of January 1 (input 7); this is a consequence of the patch, seen only for bad frames."
+  }
 }

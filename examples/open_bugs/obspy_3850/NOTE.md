@@ -37,6 +37,11 @@ in the module's example output (by arithmetic, not by reading that file again), 
 
 - **The one-day offset rests on the reporter's evidence.** They matched 710 blocks of samples to the PDS timing
   channels, all exactly 86,400 seconds late. We could not repeat that comparison.
+- **One independent sign agrees.** The module's own example for `pse.a15.1.2` starts at 18:52:00 on August 1, 1971.
+  NASA's Apollo 15 Mission Report (section 4, read only as quoted by a web search) says the seismometer's first data
+  arrived at 18:50 GMT on **July 31**. With the patch the example starts two minutes after that, not a day later.
+- **Event tapes move too.** They go through the same reader as PSE tapes, so their times also shift by a day. The issue
+  does not mention them, obspy ships no sample, and nobody has checked how they count.
 - **Every PSE and WTN time changes by a day.** Anyone who already corrects for it in their own code will now be a day early.
 - **WTH is unchanged**, as the reporter asked, because nobody has checked its dates independently. If WTH tapes count the
   same way, they are still a day late, and Apollo 17 times from WTH and WTN now follow different rules.
@@ -52,10 +57,12 @@ in the module's example output (by arithmetic, not by reading that file again), 
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6) wrote the patch, the test and this note. No person has reviewed it, and nothing has been sent.
+An AI (Claude Opus 5.6) wrote the patch, the test and this note. A second run of the
+same model, which did not write it, tried 15 more inputs and re-ran the tests. No person has reviewed it, and nothing
+has been sent.
 
 The pull request template has a section "AI used?": "If AI tools were used in creating the PR please indicate here how
 they were used". The project also asks for a word in the issue before a pull request, a test, a changelog line, and
-**bug fixes against the latest maintenance branch**. This patch was made on `master`; its changelog line sits under
-"master" and would have to move. The reporter asked in the issue whether a pull request from them would be welcome, so
+**bug fixes against the latest maintenance branch**. This patch was made on `master`; its changelog line does
+not apply to `maintenance_1.6.x` and has to be placed by hand. The rest applies there, and the ALSEP tests pass. The reporter asked in the issue whether a pull request from them would be welcome, so
 ask there first.

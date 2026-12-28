@@ -39,6 +39,27 @@
         "replace": "\"io.alsep.tests.test_alsep.TestAlsep::test_frame_loss\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "OBSPY-3850-3",
+      "claim": "Reviewer's extra inputs: with the patch year ends and the first and last allowed days are dated correctly, October 1, 1977 is still refused, WTH and two-argument get_utc calls are unchanged, and Event tapes, which use the PSE reader, move by a day too",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with obspy==1.5.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1977-01-01T12:00:00.000000Z",
+        "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1976-12-31T12:00:00.000000Z",
+        "4 PSE S15 on its first allowed day, 212.5 of 1971: 10 traces S15 1971-07-31T12:00:00.000000Z",
+        "5 PSE S15 the day before, 211.5 of 1971: 0 traces",
+        "8 Event tape, day 100.5 of 1973: 10 traces S14 1973-04-10T12:00:00.000000Z",
+        "10 WTN day 274.5 of 1977 (October 1): 0 traces",
+        "11 WTN last millisecond of September 30, 1977: 18 traces S12,S15 1977-09-30T23:59:59.753000Z"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                start_time = get_utc(year, frame.msec_of_year, first_day=1)",
+        "replace": "+                start_time = get_utc(year, frame.msec_of_year, first_day=0)"
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
     }
   ]
 }
