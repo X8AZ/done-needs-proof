@@ -1,0 +1,61 @@
+{
+  "claims": [
+    {
+      "id": "SIMILARITYTS-5-1",
+      "claim": "At commit 8db2ac4f726b the report's input gives nan from Kl.kl_divergence and Js().compute_distance; with patch.diff applied both are finite and no warning is raised",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'similarity_ts @ git+https://github.com/alejandrofdez-us/similarity-ts@8db2ac4f726be5d02c461c09212cb5bd6018d05f' --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report's input: kl nan, js nan, warnings 6",
+        "FAIL a nearly flat series: kl nan, js nan, warnings 2",
+        "FAIL all samples equal: kl 0.405465, js 0.405465, warnings 6",
+        "after the patch: exit 0",
+        "ok   the report's input: kl 0.405465, js 0.405465, warnings 0",
+        "ok   a nearly flat series: kl 6.235761, js 5.740899, warnings 0",
+        "ok   all samples equal: kl 0.405465, js 0.405465, warnings 0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "lambda r_i: r_i - pr if r_i > pr else eps",
+        "replace": "lambda r_i: eps if r_i == 0 else r_i - pr"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SIMILARITYTS-5-2",
+      "claim": "On 6,000 random inputs patch.diff leaves no result non-finite, changes nothing for data without duplicates, and changes a finite value only where the old code divided one negative distance by another; the whole tool, which stopped on nearly flat data, runs",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'similarity_ts @ git+https://github.com/alejandrofdez-us/similarity-ts@8db2ac4f726be5d02c461c09212cb5bd6018d05f' --with numpy==2.5.5 --with scipy==1.18.1 python other_inputs.py",
+      "expect_all": [
+        "no duplicates: 2000 same value",
+        "rounded to a grid: 447 not finite before, finite after, 1553 same value",
+        "mostly flat: 606 changed, was negative / negative, 136 not finite before, finite after, 1258 same value",
+        "whole tool before: AssertionError: Both samples must be consistent in shape.",
+        "whole tool after: kl 8.537155"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "lambda s_i: s_i - ps if s_i > ps else eps",
+        "replace": "lambda s_i: s_i - ps if s_i > ps else 2 * eps"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SIMILARITYTS-5-3",
+      "claim": "In the recorded runs of the project's eight usage examples nothing changed (this recounts the record, it does not re-run them; the project has no tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 8 of 8 scripts ended normally, 204 figures",
+        "after: 8 of 8 scripts ended normally, 204 figures",
+        "scripts whose exit code, printed output, figure count or errors changed: 0"
+      ],
+      "control": {
+        "file": "examples_before_after.json",
+        "find": "\"figures\": 31",
+        "replace": "\"figures\": 30"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

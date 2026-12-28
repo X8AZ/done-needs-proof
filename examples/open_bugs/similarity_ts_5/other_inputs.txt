@@ -1,0 +1,5 @@
+no duplicates: 2000 same value
+rounded to a grid: 447 not finite before, finite after, 1553 same value
+mostly flat: 606 changed, was negative / negative, 136 not finite before, finite after, 1258 same value
+whole tool before: AssertionError: Both samples must be consistent in shape.
+whole tool after: kl 8.537155

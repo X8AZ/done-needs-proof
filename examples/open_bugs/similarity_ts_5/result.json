@@ -1,0 +1,105 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. The project has no tests, so the baseline is its usage examples.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/alejandrofdez-us/similarity-ts",
+  "licence": "MIT",
+  "commit": "8db2ac4f726be5d02c461c09212cb5bd6018d05f",
+  "commit_date": "2024-12-23T16:48:10+01:00",
+  "issue": {
+    "id": "alejandrofdez-us/similarity-ts#5",
+    "title": "Kl.kl_divergence returns NaN for finite inputs with duplicate samples",
+    "opened": "2026-08-04",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page was not opened. The summary says the issue contains a suggested fix but does not show it."
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "There were no tests to move out of the working copy: the repository has none at this commit.",
+    "The baseline ran in a separate, unpatched copy in the same environment."
+  ],
+  "cause": [
+    "Zero nearest-neighbour distances are replaced by eps and every other distance is reduced by eps * zeros / non-zeros (pr, ps). A non-zero distance smaller than that becomes negative and np.log gives nan (exactly equal: infinite).",
+    "The division by zero named in the report happens when all distances are zero. It only raises a warning: the infinite pr or ps is then never used, and three equal samples give 0.405465 before and after."
+  ],
+  "patch": {
+    "diff": "patch.diff",
+    "code": "src/similarity_ts/metrics/kl.py: 5 lines added (1 comment), 4 removed",
+    "test": "tests/test_kl.py: new file, 1 test"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "wheels only; the project was not installed, src/ was on PYTHONPATH",
+    "packages": [
+      "chardet==7.8.0",
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "dtaidistance==2.5.1",
+      "fonttools==4.69.1",
+      "iniconfig==2.3.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "matplotlib==3.11.2",
+      "narwhals==2.31.0",
+      "natsort==8.4.0",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "scikit-learn==1.10.0",
+      "scipy==1.18.1",
+      "threadpoolctl==3.8.0",
+      "tqdm==4.70.2",
+      "tzdata==2026.6"
+    ]
+  },
+  "suite": {
+    "command": "python -m pytest -p no:cacheprovider -q",
+    "scope": "the whole repository",
+    "baseline": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "note": "no tests ran, exit 5: the project has no test files"
+    },
+    "after": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "note": "only the new test"
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/test_kl.py::TestKlDivergence::test_duplicate_samples_give_a_finite_value"
+    ],
+    "regressions": 0,
+    "regressions_note": "0 because there is nothing to regress; see usage_examples and other_inputs.txt for the evidence there is"
+  },
+  "usage_examples": {
+    "command": "python run_examples.py CLONE OUT.json",
+    "scripts": 8,
+    "changed": 0,
+    "record": "examples_before_after.json, recounted by compare.py",
+    "note": "Two of the eight (cc_plot.py, ed.py) only define classes. Three print a caught t-SNE error both before and after: scikit-learn 1.10.0 has no n_iter."
+  },
+  "new_test_without_the_fix": "fails for both inputs. With only the division guarded it still fails for the report's input, on the invalid logarithm.",
+  "other_inputs": "other_inputs.py, output in other_inputs.txt",
+  "seen_and_not_fixed": [
+    "kl_divergence_univariate(y, z, num_bins=100) is nan for y = 30,000 samples, one of them 1 and the rest 0, and z = np.linspace(0, 1, 30000).",
+    "kl_divergence with one sample in x raises ZeroDivisionError (n - 1).",
+    "plots/tsne.py passes n_iter, which scikit-learn 1.10.0 rejects."
+  ],
+  "limits": [
+    "One platform and one Python version.",
+    "The finite value is not shown to be a good estimate: eps is fixed at 1e-6 whatever the scale of the data.",
+    "606 of 6,000 random inputs had a finite value before and a different one after; in all of them the old code divided a negative distance by a negative distance.",
+    "No person has reviewed this."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not reviewed by a second agent or a person"
+}

@@ -1,0 +1,151 @@
+{
+ "_what": "Each script in usage_examples run with numpy seed 0, [before, after] the patch. The project has no tests, so this is the nearest thing to a baseline.",
+ "examples": {
+  "cc_plot.py": [
+   {
+    "exit": 0,
+    "stdout_lines": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "figures": 0,
+    "errors": []
+   },
+   {
+    "exit": 0,
+    "stdout_lines": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "figures": 0,
+    "errors": []
+   }
+  ],
+  "configuring_metrics_plots_example.py": [
+   {
+    "exit": 0,
+    "stdout_lines": 10,
+    "stdout_sha256": "e9a8835b4f85d2710b15b482ddabc1cd17d451de6a525e9a90571ecc322c715b",
+    "figures": 31,
+    "errors": []
+   },
+   {
+    "exit": 0,
+    "stdout_lines": 10,
+    "stdout_sha256": "e9a8835b4f85d2710b15b482ddabc1cd17d451de6a525e9a90571ecc322c715b",
+    "figures": 31,
+    "errors": []
+   }
+  ],
+  "ed.py": [
+   {
+    "exit": 0,
+    "stdout_lines": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "figures": 0,
+    "errors": []
+   },
+   {
+    "exit": 0,
+    "stdout_lines": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "figures": 0,
+    "errors": []
+   }
+  ],
+  "minimal_example_figures.py": [
+   {
+    "exit": 0,
+    "stdout_lines": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "figures": 56,
+    "errors": [
+     "TSNE.__init__() got an unexpected keyword argument 'n_iter'",
+     "{e}', Warning)"
+    ]
+   },
+   {
+    "exit": 0,
+    "stdout_lines": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "figures": 56,
+    "errors": [
+     "TSNE.__init__() got an unexpected keyword argument 'n_iter'",
+     "{e}', Warning)"
+    ]
+   }
+  ],
+  "minimal_example_metrics.py": [
+   {
+    "exit": 0,
+    "stdout_lines": 40,
+    "stdout_sha256": "9f10d9bb13a06a63577a26b5f5f3bbed015fb51122385c09f572adbb7da1b1f9",
+    "figures": 0,
+    "errors": []
+   },
+   {
+    "exit": 0,
+    "stdout_lines": 40,
+    "stdout_sha256": "9f10d9bb13a06a63577a26b5f5f3bbed015fb51122385c09f572adbb7da1b1f9",
+    "figures": 0,
+    "errors": []
+   }
+  ],
+  "minimal_example_metrics_figures.py": [
+   {
+    "exit": 0,
+    "stdout_lines": 40,
+    "stdout_sha256": "9f10d9bb13a06a63577a26b5f5f3bbed015fb51122385c09f572adbb7da1b1f9",
+    "figures": 56,
+    "errors": [
+     "TSNE.__init__() got an unexpected keyword argument 'n_iter'",
+     "{e}', Warning)"
+    ]
+   },
+   {
+    "exit": 0,
+    "stdout_lines": 40,
+    "stdout_sha256": "9f10d9bb13a06a63577a26b5f5f3bbed015fb51122385c09f572adbb7da1b1f9",
+    "figures": 56,
+    "errors": [
+     "TSNE.__init__() got an unexpected keyword argument 'n_iter'",
+     "{e}', Warning)"
+    ]
+   }
+  ],
+  "minimal_example_metrics_figures_plugin.py": [
+   {
+    "exit": 0,
+    "stdout_lines": 45,
+    "stdout_sha256": "9277d239b88ef91ae9868d07ef5ea059a3392ffc46080e542508d59f169e8464",
+    "figures": 61,
+    "errors": [
+     "TSNE.__init__() got an unexpected keyword argument 'n_iter'",
+     "{e}', Warning)"
+    ]
+   },
+   {
+    "exit": 0,
+    "stdout_lines": 45,
+    "stdout_sha256": "9277d239b88ef91ae9868d07ef5ea059a3392ffc46080e542508d59f169e8464",
+    "figures": 61,
+    "errors": [
+     "TSNE.__init__() got an unexpected keyword argument 'n_iter'",
+     "{e}', Warning)"
+    ]
+   }
+  ],
+  "minimal_example_metrics_plugin.py": [
+   {
+    "exit": 0,
+    "stdout_lines": 45,
+    "stdout_sha256": "9277d239b88ef91ae9868d07ef5ea059a3392ffc46080e542508d59f169e8464",
+    "figures": 0,
+    "errors": []
+   },
+   {
+    "exit": 0,
+    "stdout_lines": 45,
+    "stdout_sha256": "9277d239b88ef91ae9868d07ef5ea059a3392ffc46080e542508d59f169e8464",
+    "figures": 0,
+    "errors": []
+   }
+  ]
+ }
+}
