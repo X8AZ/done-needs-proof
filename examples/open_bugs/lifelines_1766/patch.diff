@@ -1,0 +1,35 @@
+diff --git a/lifelines/tests/utils/test_utils.py b/lifelines/tests/utils/test_utils.py
+index f7fe5e2..3e2b482 100644
+--- a/lifelines/tests/utils/test_utils.py
++++ b/lifelines/tests/utils/test_utils.py
+@@ -132,6 +132,12 @@ def test_qth_survival_time_returns_inf():
+     assert utils.qth_survival_time(0.5, sf) == np.inf
+ 
+ 
++def test_qth_survival_time_returns_first_time_when_curve_goes_back_up():
++    # see #1766
++    assert utils.qth_survival_time(0.5, pd.Series([1.0, 0.4, 0.6], index=[10, 20, 30])) == 20
++    assert utils.qth_survival_time(0.5, pd.Series([1.0, 0.4, 0.6, 0.3], index=[10, 20, 30, 40])) == 20
++
++
+ def test_qth_survival_time_accepts_a_model():
+     kmf = KaplanMeierFitter().fit([1.0, 0.7, 0.6])
+     assert utils.qth_survival_time(0.8, kmf) > 0
+diff --git a/lifelines/utils/__init__.py b/lifelines/utils/__init__.py
+index ee87e2d..621cda7 100644
+--- a/lifelines/utils/__init__.py
++++ b/lifelines/utils/__init__.py
+@@ -176,9 +176,11 @@ def qth_survival_time(q: float, model_or_survival_function) -> float:
+             )
+         return qth_survival_time(q, model_or_survival_function.T.squeeze())
+     elif isinstance(model_or_survival_function, pd.Series):
+-        if model_or_survival_function.iloc[-1] > q:
++        # a binary search is not safe here: curves from additive models can increase.
++        reached = (model_or_survival_function <= q).to_numpy()
++        if not reached.any():
+             return np.inf
+-        return model_or_survival_function.index[(-model_or_survival_function).searchsorted([-q])[0]]
++        return model_or_survival_function.index[reached.argmax()]
+     else:
+         raise ValueError(
+             "Unable to compute median of object %s - should be a DataFrame, Series or lifelines univariate model"

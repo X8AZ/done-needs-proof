@@ -1,0 +1,2814 @@
+{
+"lifelines.tests.test_estimation.TestAFTFitters::test_accept_initial_params": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_aft_mean_behaviour": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_aft_median_behaviour": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_aft_models_can_do_left_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_fit_intercept_can_be_false_and_not_provided": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_fit_intercept_can_be_false_but_provided": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_heterogenous_initial_point": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_log_likelihood_is_maximized_for_data_generating_model": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_model_ancillary_parameter_works_as_expected": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_percentile_gives_proper_result_compared_to_survival_function": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_predict_median_accepts_series": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_predict_median_takes_dataframe_with_bools": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_warning_is_present_if_entry_greater_than_duration": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAFTFitters::test_weights_col_and_start_col_is_not_included_in_the_output": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_aalen_additive_fitter_versus_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_aalen_additive_fitter_versus_R_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_aalen_additive_median_predictions_split_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_can_accept_formula": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_can_accept_formula2": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_crossval_for_aalen_add": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_crossval_for_aalen_add_concordance_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_cumulative_hazards_versus_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_dataframe_input_with_nonstandard_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_input_column_order_is_equal_to_output_hazards_order": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_large_dimensions_for_recursion_error": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_penalizer_reduces_norm_of_hazards": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_predict_cumulative_hazard_inputs": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_slope_tests_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenAdditiveFitter::test_swapping_order_of_columns_in_a_df_is_okay": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenJohansenFitter::test_aj_less_than_km": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenJohansenFitter::test_ci_calculation_against_sas": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenJohansenFitter::test_event_table_is_correct": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenJohansenFitter::test_jitter": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenJohansenFitter::test_no_competing_risk": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenJohansenFitter::test_tied_input_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenJohansenFitter::test_updated_censor_ties": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenJohansenFitter::test_updated_input_ties": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestAalenJohansenFitter::test_variance_calculation_against_sas": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestBaseFitter::test_repr_without_fitter": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestBreslowFlemingHarringtonFitter::test_BHF_fit_when_KMF_throws_an_error": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_AIC_partial_": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_adding_non_integer_weights_is_fine_if_robust_is_on": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_all_okay_with_non_trivial_index_in_dataframe": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_baseline_cumulative_hazard_is_the_same_indp_of_location": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_baseline_estimation_for_parameteric[cph0]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_baseline_estimation_for_parameteric[cph1]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_baseline_hazard_works_with_strata_against_R_output": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_baseline_hazard_works_with_weights_against_R_output": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_baseline_survival_is_the_same_indp_of_location": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_baseline_survival_is_the_same_indp_of_scale": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_categorical_variables_are_still_encoded_correctly": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_check_assumptions": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_check_assumptions_fails_for_nonunique_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_check_assumptions_for_subset_of_columns": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_check_assumptions_throws_if_raise_on_fail_enabled": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_check_assumptions_with_formulas": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_cluster_option": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_cluster_option_with_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_coef_output_against_R_super_accurate": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_coef_output_against_R_using_non_trivial_but_integer_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_coef_output_against_R_with_strata_super_accurate": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_coef_output_against_Survival_Analysis_by_John_Klein_and_Melvin_Moeschberger": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_compute_followup_hazard_ratios": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_compute_likelihood_ratio_test_is_different_if_weights_are_provided": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_conditional_after_in_prediction": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_conditional_after_in_prediction_multiple_subjects": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_conditional_after_in_prediction_multiple_subjects_with_custom_times": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_conditional_after_with_custom_times": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_conditional_after_with_strata_in_prediction": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_conditional_after_with_strata_in_prediction2": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_cox_ph_prediction_monotonicity": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_cox_ph_prediction_with_series": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_cox_ph_prediction_with_series_of_longer_length": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_coxph_throws_a_explainable_error_when_predict_sees_a_strata_it_hasnt_seen": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_cph_doesnt_modify_original_dataframe": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_cph_will_handle_times_with_only_censored_individuals": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_crossval_for_cox_ph": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_crossval_for_cox_ph_normalized": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_crossval_for_cox_ph_with_normalizing_times": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_data_normalization": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_delta_betas_are_the_same_as_in_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_delta_betas_with_strata_are_the_same_as_in_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_delta_betas_with_weights_are_the_same_as_in_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_doubling_the_weights_halves_the_variance": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_durations_of_zero_are_okay": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_entry_col_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_error_thrown_weights_are_nonpositive": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_fit_kwargs_works_for_semiparametric": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_fit_kwargs_works_for_spline_model": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_fit_method": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_formula_can_accept_numpy_functions": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_formulas_can_be_used_for_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_formulas_can_be_used_with_prediction[cph0]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_formulas_can_be_used_with_prediction[cph1]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_formulas_can_be_used_with_prediction[cph2]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_formulas_can_have_np_and_custom_functions": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_formulas_handles_categories_at_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_has_c_index": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_input_column_order_is_equal_to_output_hazards_order": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_late_entries_where_obs_is_equal_to_entry": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_less_trivial_float_weights_with_no_ties_is_the_same_as_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_log_likelihood": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_log_likelihood_test_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_log_likelihood_test_against_R_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_martingale_residuals": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_model_can_accept_null_covariates": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_non_trivial_float_weights_with_no_ties_is_the_same_as_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_original_index_is_respected_in_all_residual_tests": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_original_index_is_respected_in_all_residual_tests_with_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_output_with_strata_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_p_value_against_Survival_Analysis_by_John_Klein_and_Melvin_Moeschberger": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_parameterized_model_can_handle_specific_outliers[cph0]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_parameterized_model_can_handle_specific_outliers[cph1]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_parametric_models_can_do_interval_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_parametric_models_can_do_left_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_parametric_strata_null_dof": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_parametric_strata_score": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_penalized_output_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_penalizer_can_be_an_array": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_penalizer_can_be_an_array_and_check_it_behaves_as_expected": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_penalty_term_is_used_in_log_likelihood_value": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_prediction_methods_will_accept_a_times_arg_to_reindex_the_predictions": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_print_summary": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_print_summary_with_decimals": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_print_summary_with_styles": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_robust_errors_against_R_no_ties": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_robust_errors_is_the_same_as_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_robust_errors_with_less_trivial_weights_is_the_same_as_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_robust_errors_with_non_trivial_weights_is_the_same_as_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_robust_errors_with_non_trivial_weights_with_censorship_is_the_same_as_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_robust_errors_with_strata_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_robust_errors_with_strata_against_R_super_accurate": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_robust_errors_with_trivial_weights_is_the_same_than_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_scaled_schoenfeld_residuals_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_scaled_schoenfeld_residuals_against_R_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_schoenfeld_residuals_no_strata_but_with_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_schoenfeld_residuals_with_censorship_and_ties": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_schoenfeld_residuals_with_first_subjects_censored": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_schoenfeld_residuals_with_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_schoenfeld_residuals_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_score_function_works_with_formulas": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_se_against_Survival_Analysis_by_John_Klein_and_Melvin_Moeschberger": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_spline_and_breslow_models_offer_very_comparible_baseline_survivals": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_standard_error_coef_output_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_strata_against_R_output": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_strata_estimation_for_parameterized[cph0]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_strata_estimation_for_parameterized[cph1]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_strata_estimation_is_same_if_using_trivial_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_strata_from_init_is_used_in_fit_later": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_strata_removes_variable_from_summary_output": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_strata_will_work_with_matched_pairs": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_strata_works_if_only_a_single_element_is_in_the_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_summary_output_using_non_trivial_but_integer_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_survival_prediction_is_the_same_indp_of_location": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_survival_prediction_is_the_same_indp_of_scale": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_that_a_convergence_warning_is_not_thrown_if_using_compute_residuals": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_that_adding_strata_will_change_c_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_timeline_argument_can_be_set": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_trivial_entry_col": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_trivial_entry_col_with_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_trivial_float_weights_with_no_ties_is_the_same_as_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_using_dataframes_vs_numpy_arrays": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_warning_is_raised_if_complete_separation_is_present": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_warning_is_raised_if_df_has_a_near_constant_column": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_warning_is_raised_if_df_has_a_near_constant_column_in_one_separation": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_what_happens_to_nans": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_what_happens_when_column_is_constant_for_all_non_deaths": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_what_happens_with_colinear_inputs": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter::test_z_value_output_against_R_to_3_decimal_places": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitterPieces::test_baseline_hazard_has_correct_functional_form": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitterPieces::test_trivial_model_doesnt_fail": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter_SemiParametric::test_baseline_prediction_with_extreme_means": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter_SemiParametric::test_baseline_prediction_with_extreme_scaling": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter_SemiParametric::test_batch_efron_computed_by_hand_examples": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter_SemiParametric::test_efron_newtons_method": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxPHFitter_SemiParametric::test_single_efron_computed_by_hand_examples": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_all_okay_with_non_trivial_index_in_dataframe": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_against_cph_for_static_datasets_but_one_is_long": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_baseline_cumulative_hazard_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_fitter_will_give_the_same_results_as_static_cox_model": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_fitter_will_handle_integer_weight_as_static_model": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_fitter_will_handle_trivial_weight_col": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_prediction_methods": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_ratio_test_with_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_ratio_test_with_strata_and_initial_point": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_with_multiple_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_ctv_with_strata_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_doubling_the_weights_halves_the_variance": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_error_thrown_if_column_doesnt_exist": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_error_thrown_weights_are_nonpositive": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_fitter_accept_boolean_columns": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_fitter_is_okay_with_trivial_df": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_fitter_will_error_if_degenerate_time": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_fitter_will_raise_a_warning_if_instaneous_observation_present": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_fitter_will_raise_an_error_if_immediate_death_present": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_inference_against_known_R_output": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_inference_against_known_R_output_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_likelihood_ratio_test_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_model_can_accept_null_covariates": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_non_numeric_data_is_okay_with_formulas": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_penalizer": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_penalizer_can_be_an_array": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_penalizer_can_be_an_array_and_check_it_behaves_as_expected": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_print_summary": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_repr_with_fitter": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_summary_output_versus_Rs_against_standford_heart_transplant": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_that_id_col_is_optional": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_warning_is_raised_if_df_has_a_near_constant_column": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_warning_is_raised_if_df_has_a_near_constant_column_in_one_separation": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_warning_is_raised_if_df_has_start_eq_stop_at_event_time": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCoxTimeVaryingFitter::test_what_happens_to_nans": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCustomRegressionModel::test_custom_regression_model_accepts_infs_in_interval_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCustomRegressionModel::test_formulas_can_be_used_for_regressors": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCustomRegressionModel::test_reparameterization_flips_the_sign": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCustomRegressionModel::test_score_works_for_interval_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestCustomRegressionModel::test_warning_is_thrown_in_predict_median": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestExponentialFitter::test_fit_computes_correct_asymptotic_variance": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestExponentialFitter::test_fit_computes_correct_lambda_": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestGeneralizedGammaFitter::test_against_reliability_software": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestGeneralizedGammaFitter::test_exponential_data_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestGeneralizedGammaFitter::test_gamma_data_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestGeneralizedGammaFitter::test_inverse_gamma_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestGeneralizedGammaFitter::test_inverse_weibull_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestGeneralizedGammaFitter::test_lognormal_data_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestGeneralizedGammaFitter::test_weibull_data_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_adding_weights_to_KaplanMeierFitter": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_interval_censoring_fit_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_interval_censoring_to_r_test_0_and_inf": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_interval_censoring_with_custom_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_interval_censoring_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_kaplan_meier_no_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_kaplan_meier_with_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_kmf_confidence_intervals_output_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_kmf_does_not_drop_to_zero_if_last_point_is_censored": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_kmf_has_both_survival_function_and_cumulative_density": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_kmf_left_censored_data_stats": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_kmf_overflow_error": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_kmf_survival_curve_output_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_kmf_survival_curve_output_against_R_super_accurate": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_late_entry_with_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_late_entry_with_almost_tied_entry_and_death_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_late_entry_with_tied_entry_and_death": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_left_truncation_against_Cole_and_Hudgens": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_passing_in_left_censorship_creates_a_cumulative_density": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_really_late_entrance": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_shifting_durations_doesnt_affect_survival_function_values": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_sort_doesnt_affect_kmf": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_stat_error_is_raised_if_too_few_early_deaths": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_weights_can_be_floats": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestKaplanMeierFitter::test_weights_with_unaligned_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogLogisticAFTFitter::test_coefs_with_fitted_ancillary_params": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogLogisticAFTFitter::test_proportional_odds": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogLogisticFitter::test_llf_large_values": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogLogisticFitter::test_llf_less_simple_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogLogisticFitter::test_llf_less_simple_inference_with_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogLogisticFitter::test_llf_simple_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogLogisticFitter::test_llf_small_values": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestLogLogisticFitter::test_loglogistic_model_does_not_except_negative_or_zero_values": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogLogisticFitter::test_loglogistic_model_has_sensible_interval_censored_initial_values_for_data_with_lots_of_infs": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalAFTFitter::test_coefs_with_fitted_ancillary_params": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalFitter::test_cumulative_hazard_doesnt_fail": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalFitter::test_fit": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalFitter::test_lnf_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalFitter::test_lnf_inference_no_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalFitter::test_lnf_inference_with_large_sigma": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalFitter::test_lnf_inference_with_really_small_sigma": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalFitter::test_lnf_inference_with_small_sigma": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalFitter::test_lognormal_model_does_not_except_negative_or_zero_values": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestLogNormalFitter::test_lognormal_model_has_sensible_interval_censored_initial_values_for_data_with_lots_of_infs": [
+"xpassed",
+"xpassed"
+],
+"lifelines.tests.test_estimation.TestMixtureCureFitter::test_exponential_data_produces_correct_inference_for_both_cure_and_non_cure_fractions": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestMixtureCureFitter::test_should_get_same_values_as_custom_weibull_on_kidney_transplant_data_set": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestMixtureCureFitter::test_should_raise_exception_if_cure_parameter_is_already_in_list_of_parameter_names": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_adding_weights_to_NelsonAalenFitter": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_censor_nelson_aalen": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_cumulative_hazard_at_times": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_iloc_slicing": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_loc_slicing": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_nelson_aalen_no_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_nelson_aalen_smoothing": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_smoothing_hazard_nontied": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_smoothing_hazard_ties": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_smoothing_hazard_ties_all_events_observed": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_smoothing_hazard_with_spike_at_time_0": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestNelsonAalenFitter::test_variance_calculation_does_not_overflow": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricRegressionFitter::test_AIC_on_models": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricRegressionFitter::test_custom_weibull_model_gives_the_same_data_as_implemented_weibull_model": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricRegressionFitter::test_fit_options": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricRegressionFitter::test_penalizer_can_be_an_array": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricRegressionFitter::test_penalizer_can_be_an_array_and_check_it_behaves_as_expected": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_AIC_on_models": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_confidence_interval_is_expected": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_models_can_handle_really_large_duration_values": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_models_can_handle_really_small_duration_values": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_models_can_handle_really_small_duration_values_for_left_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_parameteric_models_all_can_do_interval_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_parameteric_models_all_can_do_interval_censoring_with_prediction": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_parameteric_models_fail_if_passing_in_bad_event_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_parametric_univariate_fitters_can_print_summary": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_parametric_univariate_fitters_has_confidence_intervals": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_print_summary": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_spline_fitter_has_specific_fit_method": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestParametricUnivariateFitters::test_warnings_for_problematic_cumulative_hazards": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestPiecewiseExponentialFitter::test_fit_on_simulated_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestPiecewiseExponentialFitter::test_fit_with_bad_breakpoints_raises_error": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestPiecewiseExponentialRegressionFitter::test_inference": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestPiecewiseExponentialRegressionFitter::test_print_summary": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_all_models_have_censoring_type": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_all_models_have_regressors_property": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_alpha_will_vary_the_statistics_in_summary": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_categorical_prediction": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_compute_central_values_of_raw_training_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_compute_central_values_of_raw_training_data_with_integer_categorical_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_compute_central_values_of_raw_training_data_with_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_dill_serialization": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_duration_vector_can_be_normalized_up_to_an_intercept": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_error_is_not_raised_if_using_non_numeric_data_in_fit": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_error_is_thrown_if_there_is_nans_in_the_duration_col": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_error_is_thrown_if_there_is_nans_in_the_event_col": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_fit_raise_an_error_if_nan_in_event_col": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_fit_will_accept_object_dtype_as_event_col": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_joblib_serialization": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_no_observations": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_pickle_serialization": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_predict_methods_in_regression_return_same_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_predict_methods_in_regression_return_same_types": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_prediction_methods_respect_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_print_summary": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_regression_model_has_concordance_index_": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_regression_model_updates_concordance_index_": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_regression_models_will_not_fail_when_provided_int_times_on_prediction": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_score_method_returns_same_value_for_unpenalized_models": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_score_method_returns_same_value_for_unpenalized_models_fails_for_an_unknown_reason": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_estimation.TestRegressionFitters::test_spline_model_can_use_score": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_all_models_have_censoring_type": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_allow_dataframes": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_ci_is_not_all_nan": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_ci_labels": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_conditional_time_to_allows_custom_timelines": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_confidence_interval_has_the_correct_order_so_plotting_doesnt_break": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_cumulative_density_ci_is_ordered_correctly": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_custom_timeline": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_custom_timeline_can_be_list_or_array": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_default_alpha_is_005": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_dill_serialization": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_divide_function": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_divide_function_with_labelled_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_has_percentile_function": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_joblib_serialization": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_label_is_a_property": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_label_is_not_overwritten": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_lists_and_tuples_as_input": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_pickle_serialization": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_predict_method_returns_an_approximation_if_not_in_the_index_and_interpolate_set_to_true": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_predict_method_returns_exact_value_if_given_an_observed_time": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_predict_method_returns_the_previous_value_if_not_in_the_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_predict_methods_returns_a_scalar_or_a_array_depending_on_input": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_repr_with_fitter": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_subtract_function_with_labelled_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_subtraction_function": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_typeerror_is_thrown_if_there_is_nans_in_the_duration_col": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_typeerror_is_thrown_if_there_is_nans_in_the_event_col": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_univariate_fitters_accept_late_entries": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_univariate_fitters_accepts_fit_options": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_univariate_fitters_allows_one_to_change_alpha_at_fit_time": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_univariate_fitters_have_a_plot_method": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_univariate_fitters_ok_if_given_timedelta": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_univariate_fitters_okay_if_given_boolean_col_with_object_dtype": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_univariate_fitters_with_survival_function_have_conditional_time_to_": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestUnivariateFitters::test_valueerror_is_thrown_if_alpha_out_of_bounds": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_aft_weibull_can_do_interval_prediction": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_aft_weibull_with_ancillary_model_and_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_aft_weibull_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_ancillary_None_is_same_as_False": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_ancillary_True_is_same_as_full_df": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_coefs_with_fitted_ancillary_params": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_fit_intercept": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_fitted_coefs_match_with_flexsurv_has": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_fitted_coefs_with_eha_when_left_truncated": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_fitted_log_likelihood_match_with_flexsurv_has": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_fitted_log_likelihood_ratio_test_match_with_flexsurv_has": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_fitted_se_match_with_flexsurv_has": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_fitted_se_with_eha_when_left_truncated": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_inference_is_the_same_if_using_right_censorship_or_interval_censorship_with_inf_endpoints": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_interval_censoring_with_ancillary": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_interval_censoring_with_formula": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_passing_in_additional_ancillary_in_predict_methods_if_fitted_with_one": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_passing_in_additional_ancillary_in_predict_methods_okay_if_not_fitted_with_one": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_robust_errors_against_R": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_robust_errors_against_R_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullAFTFitter::test_weibull_interval_censoring_inference_on_known_R_output": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_convergence_completes_for_ever_increasing_data_sizes": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_exponential_data_produces_correct_inference_no_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_exponential_data_produces_correct_inference_with_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_interval_censoring_against_reliasoft": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_interval_censoring_with_excepted_results": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_left_censorship_inference[1500]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_left_censorship_inference[750]": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_unstable_data": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_weibull_fit_returns_float_timelines": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_weibull_model_does_not_accept_negative_or_zero_values": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_estimation.TestWeibullFitter::test_weibull_with_delayed_entries": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_generate_datasets::test_exponential_data_sets_correct_censor": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_generate_datasets::test_exponential_data_sets_fit": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_generate_datasets::test_kmf_minimum_observation_bias": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_npmle::test_create_turnbull_intervals": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_npmle::test_is_subset": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_npmle::test_max_lower_bound_less_than_min_upper_bound": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_npmle::test_mice_and_optimization_flag": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_npmle::test_mice_scipy": [
+"xfailed",
+"xfailed"
+],
+"lifelines.tests.test_npmle::test_npmle": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_npmle::test_npmle_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_npmle::test_npmle_with_weights_is_identical_if_uniform_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_npmle::test_sf_doesnt_return_nans": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_MACS_data_with_plot_lifetimes": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_aalen_additive_fit_no_censor": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_aalen_additive_fit_with_censor": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_aalen_additive_plot": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_aalen_additive_smoothed_plot": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_aft_plot_partial_effects_on_outcome_with_categorical": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_ajf_plotting": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_ajf_plotting_no_confidence_intervals": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_ajf_plotting_with_add_count_at_risk": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_at_risk_looks_right_when_scales_are_magnitudes_of_order_larger": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_at_risk_looks_right_when_scales_are_magnitudes_of_order_larger_single_attribute": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_at_risk_looks_with_start_of_period_counts": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_at_risk_with_late_entry": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_breslow_fleming_harrington_plotting": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_cumulative_hazard": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_multiple_variables": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_multiple_variables_and_strata": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_nonnumeric_strata": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_single_strata": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_strata": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_strata_and_complicated_dtypes": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plotting": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plotting_with_hazards_ratios": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxph_plotting_with_subset_of_columns": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxtv_plotting": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_coxtv_plotting_with_subset_of_columns": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_flat_style_with_custom_censor_styles": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_hide_ci_from_legend": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_kmf_add_at_risk_counts_with_custom_subplot": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_kmf_add_at_risk_counts_with_single_row_multi_groups": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_kmf_add_at_risk_counts_with_specific_rows": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_kmf_add_at_risk_counts_with_subplot": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_kmf_left_censorship_plots": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_kmf_plotting": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_kmf_with_interval_censoring_plotting": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_kmf_with_risk_counts": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_label_can_be_changed_on_univariate_fitters": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_left_censorship_cdf_plots": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_loglogs_plot": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_logx_plotting": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_naf_plot_cumulative_hazard": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_naf_plot_cumulative_hazard_bandwidth_1": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_naf_plot_cumulative_hazard_bandwidth_2": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_naf_plotting_slice": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_naf_plotting_with_custom_colours": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_negative_times_still_plots": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_parametric_plotting_with_show_censors": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_parametric_univaraite_fitters_has_cumhazard_plotting_methods": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_parametric_univariate_fitters_has_hazard_plotting_methods": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_parametric_univariate_fitters_has_survival_plotting_methods": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_plot_lifetimes_calendar": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_plot_lifetimes_left_truncation": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_plot_lifetimes_relative": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_qq_plot_left_censoring": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_qq_plot_left_censoring2": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_qq_plot_left_censoring_with_known_distribution": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_qq_plot_right_censoring_with_known_distribution": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_qq_plot_with_weights_and_entry": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_right_censorship_cdf_plots": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_rmst_plot_with_single_model": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_rmst_plot_with_two_model": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_seaborn_doesnt_cause_kmf_plot_error": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_show_censor_with_discrete_date": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_show_censor_with_index_0": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_spline_coxph_plot_partial_effects_on_outcome_with_strata": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_survival_probability_calibration": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_survival_probability_calibration_on_out_of_sample_data": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_weibull_aft_plot_partial_effects_on_outcome": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_weibull_aft_plot_partial_effects_on_outcome_with_multiple_columns": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_weibull_aft_plotting": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_weibull_aft_plotting_with_subset_of_columns": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting.TestPlotting::test_weibull_plotting": [
+"skipped",
+"skipped"
+],
+"lifelines.tests.test_plotting::test_add_at_risk_counts_is_numpy_scalar_compatible": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_StatisticalResult_can_be_added": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_StatisticalResult_can_be_printed": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_StatisticalResult_kwargs": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_equal_intensity_with_negative_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_integer_times_logrank_test": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_load_lymphoma_logrank": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_log_rank_returns_None_if_equal_arrays": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_log_rank_test_on_waltons_dataset": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_log_rank_test_on_waltons_dataset_with_case_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_logrank_test_is_symmetric": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_logrank_test_output_against_R_1": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_logrank_test_output_against_R_2": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_logrank_test_with_t_0": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_multivariate_log_rank_is_identital_to_log_rank_for_n_equals_2": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_multivariate_logrank_on_dd_dataset": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_multivariate_unequal_intensities": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_pairwise_allows_dataframes_and_gives_correct_counts": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_pairwise_waltons_dataset_is_significantly_different": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_peto_weighted_logrank_on_leukemia_dataset": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_power_under_cph": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_proportional_hazard_test": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_proportional_hazard_test_with_all": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_proportional_hazard_test_with_kmf": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_proportional_hazard_test_with_kmf_with_some_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_proportional_hazard_test_with_kmf_with_some_censorship_and_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_proportional_hazard_test_with_list": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_proportional_hazard_test_with_log_transform": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_proportional_hazard_test_with_strata_weights_and_strata": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_proportional_hazard_test_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_rank_test_output_against_R_no_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_rank_test_output_against_R_with_censorship": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_sample_size_necessary_under_cph": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_statistical_result_has_correct_decimal": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_survival_difference_at_fixed_point_in_time_test_interval_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_survival_difference_at_fixed_point_in_time_test_left_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_survival_difference_at_fixed_point_in_time_test_nonparametric": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_survival_difference_at_fixed_point_in_time_test_parametric": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_tarone_ware_weighted_logrank_on_leukemia_dataset": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_unequal_intensity_event_observed": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_unequal_intensity_with_negative_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_unequal_intensity_with_random_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.test_statistics::test_wilcoxon_weighted_logrank_on_leukemia_dataset": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_btree::test_btree": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_concordance::test_both_concordance_index_function_deal_with_ties_the_same_way": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_concordance::test_both_concordance_index_with_only_censoring_fails_gracefully": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_concordance::test_concordance_index_fast_is_same_as_slow": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_concordance::test_concordance_index_function_exits": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_concordance::test_concordance_index_returns_same_after_shifting": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_concordance::test_concordance_index_will_not_overflow": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestAccumulators::test_linear_accumulator": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestAccumulators::test_quadratic_accumulator": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_a_new_row_is_not_created_if_start_times_are_the_same": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_adding_cvs_with_the_same_column_name_will_insert_appropriately": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_adding_cvs_with_the_same_column_name_will_overwrite_update_appropriately": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_adding_cvs_with_the_same_column_name_will_sum_update_appropriately": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_covariates_from_event_matrix": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_covariates_from_event_matrix_with_simple_addition": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_cumulative_sum": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_cvs_with_null_values_are_dropped": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_delay": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_enum_flag": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_error_is_raised_if_columns_are_missing_in_seed_df": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_event_col_is_properly_inserted": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_if_cvs_include_a_start_time_after_the_final_time_it_is_excluded": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_if_cvs_include_a_start_time_before_it_is_included": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_order_of_adding_covariates_doesnt_matter": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_order_of_adding_covariates_doesnt_matter_in_cumulative_sum": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_redundant_cv_columns_are_dropped": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_to_episodic_format_adds_id_col": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_to_episodic_format_handles_floating_durations": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_to_episodic_format_handles_floating_durations_and_preserves_events": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_to_episodic_format_handles_floating_durations_with_time_gaps": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_to_episodic_format_preserves_outcome": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_to_episodic_format_uses_custom_index_as_id": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_to_episodic_format_with_long_time_gap_is_identical": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestLongDataFrameUtils::test_will_convert_event_column_to_bools": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestStepSizer::test_StepSizer_step_will_decrease_if_explodes": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestStepSizer::test_StepSizer_step_will_decrease_if_unstable": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils.TestStepSizer::test_StepSizer_step_will_increase_if_stable": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_concordance_index": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_cross_validator_returns_fitters_k_results": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_cross_validator_returns_k_results": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_cross_validator_with_predictor": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_cross_validator_with_specific_loss_function": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_cross_validator_with_stratified_cox_model": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_datetimes_to_durations_censor": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_datetimes_to_durations_custom_censor": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_datetimes_to_durations_will_handle_dates_above_fill_date": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_datetimes_to_durations_will_handle_dates_above_multi_fill_date": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_datetimes_to_durations_will_handle_dates_above_multi_fill_date2": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_datetimes_to_durations_with_different_frequencies": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_find_best_parametric_model": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_find_best_parametric_model_can_accept_other_models": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_find_best_parametric_model_with_BIC": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_find_best_parametric_model_works_for_interval_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_find_best_parametric_model_works_for_left_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_find_best_parametric_model_works_with_weights_and_entry": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_format_p_values": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_group_survival_table_from_events_on_waltons_data": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_group_survival_table_from_events_works_with_series": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_group_survival_table_with_weights": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_lstsq_returns_correct_values": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_lstsq_returns_similar_values_to_ridge_regression": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_median": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_median_accepts_series": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_normalize": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_qth_survival_time_accepts_a_model": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_qth_survival_time_returns_first_time_when_curve_goes_back_up": [
+null,
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_qth_survival_time_returns_inf": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_qth_survival_time_with_dataframe": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_qth_survival_times_multi_dim_input": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_qth_survival_times_with_duplicate_q_returns_valid_index_and_shape": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_qth_survival_times_with_multivariate_q": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_qth_survival_times_with_varying_datatype_inputs": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_ridge_regression_with_extreme_c1_penalty_equals_close_to_zero_vector": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_ridge_regression_with_extreme_c2_penalty_equals_close_to_offset": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_ridge_regression_with_penalty_is_less_than_without_penalty": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_rmst_approximate_solution": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_rmst_exactly_with_known_solution": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_rmst_variance": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_rmst_works_at_kaplan_meier_edge_case": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_rmst_works_at_kaplan_meier_with_left_censoring": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_rmst_works_with_return_variance": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_safe_exp": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_events_from_table_no_ties": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_events_from_table_with_ties": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_at_risk_column": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_binned_with_empty_bin": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_raises_value_error_if_too_early_births": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_will_collapse_if_asked": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_will_collapse_to_desired_bins": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_with_future_bins": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_with_negative_T_and_lagged_births": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_with_negative_T_and_no_lagged_births": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_with_non_negative_T_and_lagged_births": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_with_non_negative_T_and_no_lagged_births": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_from_events_with_non_trivial_censorship_column": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_survival_table_to_events_casts_to_float": [
+"passed",
+"passed"
+],
+"lifelines.tests.utils.test_utils::test_unnormalize": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_generate_datasets::test_exponential_data_sets_correct_censor": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_generate_datasets::test_exponential_data_sets_fit": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_generate_datasets::test_kmf_minimum_observation_bias": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_MACS_data_with_plot_lifetimes": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_aalen_additive_fit_no_censor": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_aalen_additive_fit_with_censor": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_aalen_additive_plot": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_aalen_additive_smoothed_plot": [
+"failed",
+"failed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_aft_plot_partial_effects_on_outcome_with_categorical": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_ajf_plotting": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_ajf_plotting_no_confidence_intervals": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_ajf_plotting_with_add_count_at_risk": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_at_risk_looks_right_when_scales_are_magnitudes_of_order_larger": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_at_risk_looks_right_when_scales_are_magnitudes_of_order_larger_single_attribute": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_at_risk_looks_with_start_of_period_counts": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_at_risk_with_late_entry": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_breslow_fleming_harrington_plotting": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_cumulative_hazard": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_multiple_variables": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_multiple_variables_and_strata": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_nonnumeric_strata": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_single_strata": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_strata": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plot_partial_effects_on_outcome_with_strata_and_complicated_dtypes": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plotting": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plotting_with_hazards_ratios": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxph_plotting_with_subset_of_columns": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxtv_plotting": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_coxtv_plotting_with_subset_of_columns": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_flat_style_with_custom_censor_styles": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_hide_ci_from_legend": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_kmf_add_at_risk_counts_with_custom_subplot": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_kmf_add_at_risk_counts_with_single_row_multi_groups": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_kmf_add_at_risk_counts_with_specific_rows": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_kmf_add_at_risk_counts_with_subplot": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_kmf_left_censorship_plots": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_kmf_plotting": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_kmf_with_interval_censoring_plotting": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_kmf_with_risk_counts": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_label_can_be_changed_on_univariate_fitters": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_left_censorship_cdf_plots": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_loglogs_plot": [
+"failed",
+"failed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_logx_plotting": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_naf_plot_cumulative_hazard": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_naf_plot_cumulative_hazard_bandwidth_1": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_naf_plot_cumulative_hazard_bandwidth_2": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_naf_plotting_slice": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_naf_plotting_with_custom_colours": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_negative_times_still_plots": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_parametric_plotting_with_show_censors": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_parametric_univaraite_fitters_has_cumhazard_plotting_methods": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_parametric_univariate_fitters_has_hazard_plotting_methods": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_parametric_univariate_fitters_has_survival_plotting_methods": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_plot_lifetimes_calendar": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_plot_lifetimes_left_truncation": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_plot_lifetimes_relative": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_qq_plot_left_censoring": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_qq_plot_left_censoring2": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_qq_plot_left_censoring_with_known_distribution": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_qq_plot_right_censoring_with_known_distribution": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_qq_plot_with_weights_and_entry": [
+"failed",
+"failed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_right_censorship_cdf_plots": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_rmst_plot_with_single_model": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_rmst_plot_with_two_model": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_seaborn_doesnt_cause_kmf_plot_error": [
+"failed",
+"failed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_show_censor_with_discrete_date": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_show_censor_with_index_0": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_spline_coxph_plot_partial_effects_on_outcome_with_strata": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_survival_probability_calibration": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_survival_probability_calibration_on_out_of_sample_data": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_weibull_aft_plot_partial_effects_on_outcome": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_weibull_aft_plot_partial_effects_on_outcome_with_multiple_columns": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_weibull_aft_plotting": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_weibull_aft_plotting_with_subset_of_columns": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting.TestPlotting::test_weibull_plotting": [
+"passed",
+"passed"
+],
+"display::lifelines.tests.test_plotting::test_add_at_risk_counts_is_numpy_scalar_compatible": [
+"passed",
+"passed"
+]
+}

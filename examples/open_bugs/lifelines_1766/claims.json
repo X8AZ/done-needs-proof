@@ -1,0 +1,87 @@
+{
+  "claims": [
+    {
+      "id": "LIFELINES-1766-1",
+      "claim": "With lifelines 0.30.3 and numpy 2.5.5, 3 of the report's 432 medians are not the first week that person's curve is at or under 0.5; with patch.diff applied none is wrong",
+      "cmd": "uv run --isolated --quiet --no-project --python 3.13 --with lifelines==0.30.3 --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL person 42: predict_median 43.0, first week at or under 0.5: 40.0",
+        "  FAIL person 188: predict_median inf, first week at or under 0.5: 50.0",
+        "  FAIL report: 3 of 432 medians wrong",
+        "after the patch: exit 0",
+        "  ok   report: 0 of 432 medians wrong",
+        "  ok   curve [1.0, 0.4, 0.6]: 1, first position at or under 0.5: 1",
+        "  ok   curve [1.0, 0.4, 0.6, 0.3]: 1, first position at or under 0.5: 1"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "index[reached.argmax()]",
+        "replace": "index[-1 - reached[::-1].argmax()]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "LIFELINES-1766-2",
+      "claim": "With numpy 2.3.2 the same released lifelines gets 5 medians wrong, including persons 140 and 175; with patch.diff applied none is wrong there either",
+      "cmd": "uv run --isolated --quiet --no-project --python 3.13 --with lifelines==0.30.3 --with numpy==2.3.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL person 140: predict_median 50.0, first week at or under 0.5: 48.0",
+        "  FAIL person 175: predict_median 50.0, first week at or under 0.5: 48.0",
+        "  FAIL report: 5 of 432 medians wrong",
+        "after the patch: exit 0",
+        "  ok   report: 0 of 432 medians wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "index[reached.argmax()]",
+        "replace": "index[-1 - reached[::-1].argmax()]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "LIFELINES-1766-3",
+      "claim": "The patch changes no answer on 20000 random curves that never rise, nor on Kaplan-Meier, Cox and Weibull AFT curves; on Aalen additive curves at three penalizers it changes 214, 206 and 194 of 8208 percentiles and leaves none wrong",
+      "cmd": "uv run --isolated --quiet --no-project --python 3.13 --with lifelines==0.30.3 --with numpy==2.5.5 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "after the patch: exit 0",
+        "  20000 random curves that never rise: 0 answers differ from before",
+        "  Kaplan-Meier, waltons, curve and interval: 0 of 3 curves rise; 57 percentiles, 0 changed, 0 wrong now",
+        "  Cox, rossi: 0 of 432 curves rise; 8208 percentiles, 0 changed, 0 wrong now",
+        "  Weibull AFT, rossi: 0 of 432 curves rise; 8208 percentiles, 0 changed, 0 wrong now",
+        "  Aalen additive, rossi, coef_penalizer=0.1: 432 of 432 curves rise; 8208 percentiles, 214 changed, 0 wrong now",
+        "  Aalen additive, rossi, coef_penalizer=1.0: 432 of 432 curves rise; 8208 percentiles, 206 changed, 0 wrong now",
+        "  Aalen additive, rossi, coef_penalizer=10.0: 432 of 432 curves rise; 8208 percentiles, 194 changed, 0 wrong now"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "index[reached.argmax()]",
+        "replace": "index[-1 - reached[::-1].argmax()]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "LIFELINES-1766-4",
+      "claim": "In the recorded runs of the whole lifelines test suite no test id changed outcome or disappeared (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "suite, before: 537 passed, 0 failed, 76 skipped, 11 xfailed, 1 xpassed",
+        "suite, after: 538 passed, 0 failed, 76 skipped, 11 xfailed, 1 xpassed",
+        "display, before: 73 passed, 4 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "display, after: 73 passed, 4 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"lifelines.tests.utils.test_utils::test_qth_survival_time_returns_inf\": [\n\"passed\",\n\"passed\"\n]",
+        "replace": "\"lifelines.tests.utils.test_utils::test_qth_survival_time_returns_inf\": [\n\"passed\",\n\"failed\"\n]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

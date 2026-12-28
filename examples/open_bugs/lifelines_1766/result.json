@@ -1,0 +1,139 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-28",
+  "repo": "https://github.com/CamDavidsonPilon/lifelines",
+  "licence": "MIT",
+  "commit": "7a8fc34a013ecd79fa405017b89e1697c1cc6e17",
+  "commit_date": "2026-03-06T20:40:07-05:00",
+  "issue": {
+    "id": "CamDavidsonPilon/lifelines#1766",
+    "title": "AalenAdditiveFitter.predict_median can be wrong: searchsorted on a curve that goes back up",
+    "opened": "2026-12-25",
+    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened"
+  },
+  "reproduced": "The report's snippet on the commit above, unpatched, numpy 2.5.5: persons 42 (43 instead of 40) and 188 (inf instead of 50) as reported, and also person 241 (37 instead of 34), which the summary does not mention. With lifelines 0.30.3 and numpy 2.3.2, persons 140 and 175 are wrong as well, as reported.",
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened. candidates.jsonl names an open pull request, #1715, that changes the same lines for another reason; it was not opened.",
+    "lifelines/tests was moved out of the working copy before any code was read, and put back after the fix was written, to add the regression test. The baseline ran in a separate copy.",
+    "Both graded runs used the same environment and commit; only patch.diff differs."
+  ],
+  "cause": "qth_survival_time negates the curve and calls Series.searchsorted, a binary search that needs sorted values. It also returns inf whenever the last value is above q, even if the curve was under q earlier. exp(-cumulative hazard) of Aalen's additive model can rise, because its hazard can be negative.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "lifelines/utils/__init__.py: 4 lines added, 2 removed",
+    "test": "lifelines/tests/utils/test_utils.py: 6 lines added, one new test",
+    "docs": "none. CHANGELOG.md has no section for an unreleased version, so none was invented."
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "uv pip install -e . pytest flaky Jinja2 joblib statsmodels dill black pytest-icdiff (not the whole reqs/dev-requirements.txt)",
+    "packages": [
+      "autograd==1.9.1",
+      "autograd-gamma==0.5.0",
+      "black==26.12.0",
+      "click==8.5.1",
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "dill==0.4.1",
+      "flaky==3.8.1",
+      "fonttools==4.69.1",
+      "formulaic==1.2.2",
+      "icdiff==2.0.10",
+      "iniconfig==2.3.1",
+      "interface-meta==2.0.1",
+      "jinja2==3.1.6",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "markupsafe==3.0.4",
+      "matplotlib==3.11.2",
+      "mypy-extensions==1.2.0",
+      "narwhals==2.31.0",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pandas==2.3.3",
+      "pathspec==1.1.1",
+      "patsy==1.0.3",
+      "pillow==13.0.0",
+      "platformdirs==4.16.0",
+      "pluggy==1.7.0",
+      "pprintpp==0.4.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "pytest-icdiff==0.9",
+      "python-dateutil==4.0.0",
+      "pytokens==0.4.1",
+      "pytz==2026.6",
+      "scipy==1.18.1",
+      "statsmodels==0.15.0",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6",
+      "wrapt==2.5.2"
+    ]
+  },
+  "suite": {
+    "commands": [
+      "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg PYTHONPATH=$PWD:PLUGIN_DIR python -m pytest -p seedplug -p no:cacheprovider --block=False -q lifelines/tests --junitxml=FILE",
+      "the same with DISPLAY=:0, on lifelines/tests/test_plotting.py lifelines/tests/test_generate_datasets.py"
+    ],
+    "scope": "the whole lifelines/tests folder, one process; then the two files that skip without a display. The docstring examples (sybil, docs/) were not run; the project's CI does not run them.",
+    "seeding": "conftest.py draws a new random seed for every test. seedplug.py, kept outside the project, calls np.random.seed(zlib.crc32(item.nodeid.encode())) in a tryfirst pytest_runtest_setup hook, so each test got the same seed before and after.",
+    "baseline": {
+      "passed": 537,
+      "failed": 0,
+      "skipped": 76,
+      "xfailed": 11,
+      "xpassed": 1
+    },
+    "after": {
+      "passed": 538,
+      "failed": 0,
+      "skipped": 76,
+      "xfailed": 11,
+      "xpassed": 1
+    },
+    "skipped": "75 need a display (73 plotting, 2 dataset), 1 needs a download that was blocked. A skipped test is not a passed test.",
+    "display_run": {
+      "baseline": {
+        "passed": 73,
+        "failed": 4
+      },
+      "after": {
+        "passed": 73,
+        "failed": 4
+      },
+      "same_4_failures_same_messages": {
+        "test_aalen_additive_smoothed_plot": "TypeError: Infs were detected in the dataset",
+        "test_loglogs_plot": "AttributeError: no attribute plot_survival_function_loglogs",
+        "test_seaborn_doesnt_cause_kmf_plot_error": "seaborn not installed here",
+        "test_qq_plot_with_weights_and_entry": "ValueError: Axis limits cannot be NaN or Inf"
+      }
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "lifelines.tests.utils.test_utils::test_qth_survival_time_returns_first_time_when_curve_goes_back_up"
+    ],
+    "regressions": 0
+  },
+  "new_test_without_the_fix": "Run on the unpatched code with -k 'qth or median': the new test is the only failure of 10. With the fix: 10 passed.",
+  "other_inputs": {
+    "script": "other_inputs.py",
+    "unchanged": "20000 random non-rising curves; Kaplan-Meier, Cox and Weibull AFT percentiles",
+    "changed": [
+      "Aalen additive, rossi: 214, 206 and 194 of 8208 percentiles at coef_penalizer 0.1, 1 and 10",
+      "curve with NaN: a NaN is never counted as reached. [1, 0.9, nan] gave the position of the NaN, now inf; all-NaN gave the first position, now inf",
+      "empty curve: IndexError before, inf now"
+    ],
+    "time": "See the script: 50 time points took about 11 us before and 26 us after; 100000 points about 55 and 42 us. One loaded machine."
+  },
+  "style": "black (26.12.0, line length 120) reports the same pre-existing differences in lifelines/utils/__init__.py with and without the patch. The version the project pins, 22.8.0, was not run.",
+  "limits": [
+    "The answer is the first time the predicted curve is at or under q. The curve itself still rises, which a true survival function cannot do; the patch does not change it.",
+    "AalenAdditiveFitter percentiles were checked on one data set (rossi).",
+    "One platform, one Python version; numpy 2.5.5 and, for reproduce.py only, 2.3.2.",
+    "The patch shares lines with open pull request #1715, so one of the two may need a rebase."
+  ],
+  "nothing_sent_upstream": true
+}
