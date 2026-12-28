@@ -21,7 +21,7 @@ be worked out by hand:
 | `t_closeness` | **0.1667** | 0.75 | 0.75 |
 | `classification_metric` (not in the report) | **0.3333** | 0 | 0 |
 
-Here every wrong answer makes the table look safer, or the grouping better, than it is.
+Every wrong privacy level here makes the table look safer than it is.
 
 **The project's own tests** (the whole suite, `pytest`, Python 3.12, the versions pinned in `pyproject.toml`, Linux):
 
@@ -44,10 +44,11 @@ adds two tests: one runs every function in `pycanon.anonymity` on a shuffled ind
 
 ## What to know before merging
 
-- **A shorter fix would change anjana's results.** Changing `get_equiv_class` to return positions (`shorter_fix.diff`) takes 2 lines. But anjana
-  1.2.4 passes its result to `DataFrame.drop`, which needs labels. With that fix anjana's `k_anonymity` gave a different
-  answer on a shuffled table: it blanked the whole `age` column where it now only drops 3 of 60 rows. To see it:
-  `uv run --no-project --python 3.12 --with anjana==1.2.4 python anjana_check.py`. So `get_equiv_class` stays as it is.
+- **A shorter fix would change anjana's results.** Changing `get_equiv_class` to return positions takes 2 lines
+  (`shorter_fix.diff`). But anjana 1.2.4 passes its result to `DataFrame.drop`, which needs labels. With that fix
+  anjana's `k_anonymity` gave a different answer on a shuffled table: it blanked the whole `age` column where it now only
+  drops 3 of 60 rows. To see it: `uv run --no-project --python 3.12 --with anjana==1.2.4 python anjana_check.py`. So
+  `get_equiv_class` stays as it is.
 - **Results on a default index do not change.** On other indexes they do, so numbers computed earlier from sorted or
   filtered tables may have been wrong. Tables read from a CSV file and used as they are were fine.
 - **Other inputs.** Add `other_inputs.py` to the end of the first command. It tries seven kinds of index (shuffled,
