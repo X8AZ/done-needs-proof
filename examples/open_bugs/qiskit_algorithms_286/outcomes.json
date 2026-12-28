@@ -1,1462 +1,367 @@
 {
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_aux_operators_dict_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_aux_operators_dict_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_aux_operators_list_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_aux_operators_list_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k1_1q_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k1_1q_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k1_1q_3": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k2_1q_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k2_1q_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k2_1q_3": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_filtered_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_filtered_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_filtered_empty_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_filtered_empty_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_pauli_op": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_scalar_op": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_ansatz_resize_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_aux_operator_std_dev_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_aux_operator_std_dev_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_aux_operators_dict_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_aux_operators_dict_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_aux_operators_list_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_aux_operators_list_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_basic_operator_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_beta_autoeval_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_callback_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_convergence_threshold": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_full_spectrum": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_mismatching_num_qubits_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_missing_varform_params_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_optimizer_list_1": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_transpiler_1_None": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_transpiler_2": [
-"passed",
-"passed"
-],
-"test.eigensolvers.test_vqd.TestVQD::test_vqd_optimizer_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_converged": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_01___1__1___True_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_02___1__11___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_03___11__1___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_04___1__12___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_05___12__2___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_06___1__1__1___True_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_07___1__2__1___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_08___1__2__2___True_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_09___1__2__21___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_10___1__12__2___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_11___11__1__2___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_12___1__2__1__1___True_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_13___1__2__1__2___True_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_14___1__2__1__21___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_15___11__2__1__2___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_16___1__11__1__111___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_17___11__1__111__1___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_18___1__2__3__1__2__3___True_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_19___1__2__3__4__1__2__3___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_20___11__2__3__1__2__3___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_21___1__2__3__1__2__31___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_22___1__2__3__4__1__2__3__4___True_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_23___11__2__3__4__1__2__3__4___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_24___1__2__3__4__1__2__3__41___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_25___1__2__3__4__5__1__2__3__4___False_": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_default": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_eigenvalue_threshold": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_gradient_calculation_1_None": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_gradient_calculation_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_maximum": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_supports_aux_operators": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_transpiler_with_aux_operators_1_None": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_transpiler_with_aux_operators_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_transpiler_without_aux_operators_1_None": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_transpiler_without_aux_operators_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_vqe_solver": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_aux_operators_dict_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_aux_operators_dict_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_aux_operators_list_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_aux_operators_list_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_1q_1_X": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_1q_2_Y": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_1q_3_Z": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_aux_ops_dict_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_aux_ops_dict_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_filter_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_filter_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_filter_empty_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_filter_empty_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_reuse_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_reuse_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_change_operator_size": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_optimizer_scipy_callable": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_initial_point_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_initial_point_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_initial_point_3": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_qc_mixer_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_qc_mixer_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_qc_mixer_many_parameters": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_qc_mixer_no_parameters": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_random_initial_point": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_transpiler": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_aggregation": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_ansatz_resize_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_auxops_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_batch_evaluate_slsqp_1": [
-"skipped",
-"skipped"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_batch_evaluate_with_qnspsa": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_callback_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_exact_sampler_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_invalid_ansatz_size_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_invalid_initial_point_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_missing_varform_params_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_nondiag_observable_raises": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_optimizer_callable": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_optimizer_scipy_callable": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_ansatz_resize": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_aux_operators_dict_1_None": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_aux_operators_dict_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_aux_operators_list_1_None": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_aux_operators_list_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_batch_evaluate_with_qnspsa": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_callback": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_default_batch_evaluation_on_spsa": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_gradient_passed": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_gradient_run": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_invalid_ansatz_size": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_invalid_initial_point": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_max_evals_grouped": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_missing_ansatz_params": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_optimizer_callable": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_optimizer_scipy_callable": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_reuse": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_transpiler_1_None": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_transpiler_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_using_ref_estimator_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_using_ref_estimator_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_vqe_optimizer_reuse": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_1": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_2": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_3": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_4": [
-"passed",
-"passed"
-],
-"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_5": [
-"passed",
-"passed"
-],
-"test.optimizers.test_adam.TestADAM::test_adam_max_evals_1_1": [
-"passed",
-"passed"
-],
-"test.optimizers.test_adam.TestADAM::test_adam_max_evals_2_5": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_ask": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_callback": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_continue_condition": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_evaluate": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_minimize": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_no_start": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_pauli_two_design": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_start": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_step": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_tell": [
-"passed",
-"passed"
-],
-"test.optimizers.test_gradient_descent.TestGradientDescent::test_wrong_dimension_gradient": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_int_values": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_list": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_max_grouped_evals_non_parallelizable": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_max_grouped_evals_parallelizable_1_1": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_max_grouped_evals_parallelizable_2_2": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_max_grouped_evals_parallelizable_3_3": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_raises_exception": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_simple": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizer_nft.TestOptimizerNFT::test_nft": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_adam": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_aqgd": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_bobyqa": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_gradient_descent": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_gsls": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_imfil": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_independent_reconstruction": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_qnspsa": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_01": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_02": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_03": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_04": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_05": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_06": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_07": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_08": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_09": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_10": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_11": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_12": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_13": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_14": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_15": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_spsa": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizerSerialization::test_spsa_custom_iterators": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_adam": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_cg": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_cobyla": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_gradient_descent": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_gsls": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_l_bfgs_b": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_nelder_mead": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_1": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_2": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_3": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_4": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_5": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_6": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_7": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_p_bfgs": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_powell": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_scipy_optimizer": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_scipy_optimizer_callback": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_scipy_optimizer_parse_bounds": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_slsqp": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_spsa": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers.TestOptimizers::test_tnc": [
-"passed",
-"passed"
-],
-"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_bobyqa": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_imfil": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_snobfit": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_snobfit_missing_bounds_1__None__": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_snobfit_missing_bounds_2_____1__1____None__None____": [
-"skipped",
-"skipped"
-],
-"test.optimizers.test_spsa.TestSPSA::test_callback": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_estimate_stddev_1_1": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_estimate_stddev_2_2": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_estimate_stddev_3_3": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_estimate_stddev_4_4": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_learning_rate_perturbation_as_arrays": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_learning_rate_perturbation_as_iterators": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_pauli_two_design_1_spsa": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_pauli_two_design_2_2spsa": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_pauli_two_design_3_qnspsa": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_point_sample": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_qnspsa_fidelity_primitives": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_qnspsa_max_evals_grouped": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_recalibrate_at_optimize": [
-"passed",
-"passed"
-],
-"test.optimizers.test_spsa.TestSPSA::test_termination_checker": [
-"passed",
-"passed"
-],
-"test.optimizers.test_umda.TestUMDA::test_callback": [
-"passed",
-"passed"
-],
-"test.optimizers.test_umda.TestUMDA::test_get_set": [
-"passed",
-"passed"
-],
-"test.optimizers.test_umda.TestUMDA::test_minimize": [
-"passed",
-"passed"
-],
-"test.optimizers.test_umda.TestUMDA::test_nfev": [
-null,
-"passed"
-],
-"test.optimizers.test_umda.TestUMDA::test_settings": [
-"passed",
-"passed"
-],
-"test.optimizers.utils.test_learning_rate.TestLearningRate::test_learning_rate": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_1param_pair": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_1param_pair_local": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_4param_pairs": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_asymmetric_params": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_circuit_mismatch": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_input_format": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_input_measurements": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_left_param": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_local": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_no_params": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_not_set_circuits": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_right_param": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_shots": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_symmetry": [
-"passed",
-"passed"
-],
-"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_transpiler": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestAmplitudeEstimation::test_warns_if_good_state_set": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_iqae_circuits_1_True": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_iqae_circuits_2_False": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_mlae_circuits_1_True": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_mlae_circuits_2_False": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_qae_circuit_1_True": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_qae_circuit_2_False": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_1": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_2": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_3": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_4": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_5": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_6": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_7": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_8": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestBernoulli::test_sampler_without_shot_metadata": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestFasterAmplitudeEstimation::test_good_state": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestFasterAmplitudeEstimation::test_rescaling": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestFasterAmplitudeEstimation::test_rescaling_with_custom_grover_raises": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestFasterAmplitudeEstimation::test_sampler_run_without_rescaling": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestSineIntegral::test_confidence_intervals_1": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestSineIntegral::test_confidence_intervals_2": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestSineIntegral::test_iqae_confidence_intervals": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestSineIntegral::test_sampler_with_shots_1": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestSineIntegral::test_sampler_with_shots_2": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestSineIntegral::test_sampler_with_shots_3": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestSineIntegral::test_sampler_with_shots_4": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestTranspiler::test_transpiler_ae_iae_1": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestTranspiler::test_transpiler_ae_iae_2": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestTranspiler::test_transpiler_fae": [
-"passed",
-"passed"
-],
-"test.test_amplitude_estimators.TestTranspiler::test_transpiler_mlae": [
-"skipped",
-"skipped"
-],
-"test.test_grover.TestAmplificationProblem::test_groverop_getter_1": [
-"passed",
-"passed"
-],
-"test.test_grover.TestAmplificationProblem::test_groverop_getter_2": [
-"passed",
-"passed"
-],
-"test.test_grover.TestAmplificationProblem::test_groverop_getter_3": [
-"passed",
-"passed"
-],
-"test.test_grover.TestAmplificationProblem::test_groverop_getter_4": [
-"passed",
-"passed"
-],
-"test.test_grover.TestAmplificationProblem::test_is_good_state_1_list_str": [
-"passed",
-"passed"
-],
-"test.test_grover.TestAmplificationProblem::test_is_good_state_2_list_int": [
-"passed",
-"passed"
-],
-"test.test_grover.TestAmplificationProblem::test_is_good_state_3_statevector": [
-"passed",
-"passed"
-],
-"test.test_grover.TestAmplificationProblem::test_is_good_state_4_callable": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_circuit_result": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_construct_circuit_1_GroverOperator": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_construct_circuit_2_grover_operator": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_fixed_iterations_without_good_state": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_growth_rate": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_implicit_phase_oracle_is_good_state_1_PhaseOracle": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_implicit_phase_oracle_is_good_state_2_PhaseOracleGate": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_iterations_with_good_state_1__1__2__3_": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_iterations_with_good_state_2_None": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_iterations_with_good_state_3_2": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_iterations_with_good_state_sample_from_iterations_1__1__2__3_": [
-"skipped",
-"skipped"
-],
-"test.test_grover.TestGrover::test_iterations_with_good_state_sample_from_iterations_2_None": [
-"skipped",
-"skipped"
-],
-"test.test_grover.TestGrover::test_iterations_with_good_state_sample_from_iterations_3_2": [
-"skipped",
-"skipped"
-],
-"test.test_grover.TestGrover::test_iterations_without_good_state_1__1__2__3_": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_iterations_without_good_state_2_None": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_iterator": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_max_num_iterations": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_max_power": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_max_probability": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_optimal_num_iterations": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_oracle_evaluation_1_PhaseOracle": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_oracle_evaluation_2_PhaseOracleGate": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_run_circuit_oracle": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_run_custom_grover_operator_1_GroverOperator": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_run_custom_grover_operator_2_grover_operator": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_run_state_vector_oracle": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_sampler_setter": [
-"passed",
-"passed"
-],
-"test.test_grover.TestGrover::test_transpiler": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_H2_hamiltonian_sampler_1": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_H2_hamiltonian_sampler_2": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_matrix_evolution_sampler": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_pauli_sum_1_sampler_1": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_pauli_sum_1_sampler_2": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_pauli_sum_2_sampler_1": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_pauli_sum_2_sampler_2": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_single_pauli_op_sampler": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_single_pauli_op_sampler_with_transpiler": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_check_num_iterations_sampler": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_phase_estimation_scale_from_operator": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_RZ_sampler_1": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_RZ_sampler_2": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_RZ_sampler_3": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_RZ_sampler_4": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_X_plus_minus_sampler_1": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_X_plus_minus_sampler_2": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_X_plus_minus_sampler_3": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_X_plus_minus_sampler_4": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_1": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_2": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_3": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_4": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_5": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_6": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Zplus_sampler_1_True": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Zplus_sampler_2_False": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_two_qubit_unitary_1": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_two_qubit_unitary_2": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_two_qubit_unitary_3": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_qpe_two_qubit_unitary_4": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_transpiler_1_PhaseEstimation": [
-"passed",
-"passed"
-],
-"test.test_phase_estimator.TestPhaseEstimation::test_transpiler_2_IterativePhaseEstimation": [
-"passed",
-"passed"
-],
-"test.test_validation.TestValidation::test_validate_in_set": [
-"passed",
-"passed"
-],
-"test.test_validation.TestValidation::test_validate_max": [
-"passed",
-"passed"
-],
-"test.test_validation.TestValidation::test_validate_min": [
-"passed",
-"passed"
-],
-"test.test_validation.TestValidation::test_validate_range": [
-"passed",
-"passed"
-],
-"test.utils.test_validate_bounds.TestValidateBounds::test_with_ansatz_bounds": [
-"passed",
-"passed"
-],
-"test.utils.test_validate_bounds.TestValidateBounds::test_with_mismatched_num_params": [
-"passed",
-"passed"
-],
-"test.utils.test_validate_bounds.TestValidateBounds::test_with_no_ansatz_bounds": [
-"passed",
-"passed"
-],
-"test.utils.test_validate_initial_point.TestValidateInitialPoint::test_with_mismatched_params": [
-"passed",
-"passed"
-],
-"test.utils.test_validate_initial_point.TestValidateInitialPoint::test_with_no_initial_point": [
-"passed",
-"passed"
-],
-"test.utils.test_validate_initial_point.TestValidateInitialPoint::test_with_no_initial_point_or_bounds": [
-"passed",
-"passed"
-]
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_aux_operators_dict_1": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_aux_operators_dict_2": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_aux_operators_list_1": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_aux_operators_list_2": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_1": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_2": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k1_1q_1": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k1_1q_2": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k1_1q_3": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k2_1q_1": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k2_1q_2": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k2_1q_3": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_1": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_2": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_filtered_1": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_filtered_2": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_filtered_empty_1": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_ce_k4_filtered_empty_2": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_pauli_op": ["passed", "passed"],
+"test.eigensolvers.test_numpy_eigensolver.TestNumPyEigensolver::test_scalar_op": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_ansatz_resize_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_aux_operator_std_dev_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_aux_operator_std_dev_2": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_aux_operators_dict_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_aux_operators_dict_2": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_aux_operators_list_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_aux_operators_list_2": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_basic_operator_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_beta_autoeval_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_callback_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_convergence_threshold": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_full_spectrum": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_mismatching_num_qubits_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_missing_varform_params_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_optimizer_list_1": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_transpiler_1_None": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_transpiler_2": ["passed", "passed"],
+"test.eigensolvers.test_vqd.TestVQD::test_vqd_optimizer_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_converged": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_01___1__1___True_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_02___1__11___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_03___11__1___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_04___1__12___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_05___12__2___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_06___1__1__1___True_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_07___1__2__1___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_08___1__2__2___True_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_09___1__2__21___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_10___1__12__2___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_11___11__1__2___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_12___1__2__1__1___True_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_13___1__2__1__2___True_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_14___1__2__1__21___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_15___11__2__1__2___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_16___1__11__1__111___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_17___11__1__111__1___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_18___1__2__3__1__2__3___True_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_19___1__2__3__4__1__2__3___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_20___11__2__3__1__2__3___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_21___1__2__3__1__2__31___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_22___1__2__3__4__1__2__3__4___True_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_23___11__2__3__4__1__2__3__4___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_24___1__2__3__4__1__2__3__41___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_cyclicity_25___1__2__3__4__5__1__2__3__4___False_": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_default": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_eigenvalue_threshold": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_gradient_calculation_1_None": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_gradient_calculation_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_maximum": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_supports_aux_operators": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_transpiler_with_aux_operators_1_None": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_transpiler_with_aux_operators_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_transpiler_without_aux_operators_1_None": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_transpiler_without_aux_operators_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_adapt_vqe.TestAdaptVQE::test_vqe_solver": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_aux_operators_dict_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_aux_operators_dict_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_aux_operators_list_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_aux_operators_list_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_1q_1_X": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_1q_2_Y": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_1q_3_Z": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_aux_ops_dict_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_aux_ops_dict_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_filter_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_filter_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_filter_empty_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_filter_empty_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_reuse_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_numpy_minimum_eigensolver.TestNumPyMinimumEigensolver::test_cme_reuse_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_change_operator_size": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_optimizer_scipy_callable": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_initial_point_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_initial_point_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_initial_point_3": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_qc_mixer_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_qc_mixer_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_qc_mixer_many_parameters": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_qc_mixer_no_parameters": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_qaoa_random_initial_point": ["passed", "passed"],
+"test.minimum_eigensolvers.test_qaoa.TestQAOA::test_transpiler": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_aggregation": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_ansatz_resize_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_auxops_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_batch_evaluate_slsqp_1": ["skipped", "skipped"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_batch_evaluate_with_qnspsa": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_callback_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_exact_sampler_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_invalid_ansatz_size_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_invalid_initial_point_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_missing_varform_params_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_nondiag_observable_raises": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_optimizer_callable": ["passed", "passed"],
+"test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_optimizer_scipy_callable": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_ansatz_resize": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_aux_operators_dict_1_None": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_aux_operators_dict_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_aux_operators_list_1_None": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_aux_operators_list_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_batch_evaluate_with_qnspsa": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_callback": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_default_batch_evaluation_on_spsa": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_gradient_passed": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_gradient_run": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_invalid_ansatz_size": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_invalid_initial_point": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_max_evals_grouped": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_missing_ansatz_params": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_optimizer_callable": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_optimizer_scipy_callable": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_reuse": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_transpiler_1_None": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_transpiler_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_using_ref_estimator_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_using_ref_estimator_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_vqe_optimizer_reuse": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_1": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_2": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_3": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_4": ["passed", "passed"],
+"test.minimum_eigensolvers.test_vqe.TestVQE::test_with_gradient_5": ["passed", "passed"],
+"test.optimizers.test_adam.TestADAM::test_adam_max_evals_1_1": ["passed", "passed"],
+"test.optimizers.test_adam.TestADAM::test_adam_max_evals_2_5": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_ask": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_callback": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_continue_condition": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_evaluate": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_minimize": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_no_start": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_pauli_two_design": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_start": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_step": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_tell": ["passed", "passed"],
+"test.optimizers.test_gradient_descent.TestGradientDescent::test_wrong_dimension_gradient": ["passed", "passed"],
+"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_int_values": ["passed", "passed"],
+"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_list": ["passed", "passed"],
+"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_max_grouped_evals_non_parallelizable": ["passed", "passed"],
+"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_max_grouped_evals_parallelizable_1_1": ["passed", "passed"],
+"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_max_grouped_evals_parallelizable_2_2": ["passed", "passed"],
+"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_max_grouped_evals_parallelizable_3_3": ["passed", "passed"],
+"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_raises_exception": ["passed", "passed"],
+"test.optimizers.test_optimizer_aqgd.TestOptimizerAQGD::test_simple": ["passed", "passed"],
+"test.optimizers.test_optimizer_nft.TestOptimizerNFT::test_nft": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_adam": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_aqgd": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_bobyqa": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_gradient_descent": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_gsls": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_imfil": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_independent_reconstruction": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_qnspsa": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_01": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_02": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_03": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_04": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_05": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_06": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_07": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_08": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_09": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_10": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_11": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_12": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_13": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_14": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_scipy_15": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_spsa": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizerSerialization::test_spsa_custom_iterators": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_adam": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_cg": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_cobyla": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_gradient_descent": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_gsls": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_l_bfgs_b": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_nelder_mead": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_1": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_2": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_3": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_4": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_5": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_6": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizers::test_nlopt_7": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizers::test_p_bfgs": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_powell": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_scipy_optimizer": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_scipy_optimizer_callback": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_scipy_optimizer_parse_bounds": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_slsqp": ["passed", "passed"],
+"test.optimizers.test_optimizers.TestOptimizers::test_spsa": ["skipped", "skipped"],
+"test.optimizers.test_optimizers.TestOptimizers::test_tnc": ["passed", "passed"],
+"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_bobyqa": ["skipped", "skipped"],
+"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_imfil": ["skipped", "skipped"],
+"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_snobfit": ["skipped", "skipped"],
+"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_snobfit_missing_bounds_1__None__": ["skipped", "skipped"],
+"test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_snobfit_missing_bounds_2_____1__1____None__None____": ["skipped", "skipped"],
+"test.optimizers.test_spsa.TestSPSA::test_callback": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_estimate_stddev_1_1": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_estimate_stddev_2_2": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_estimate_stddev_3_3": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_estimate_stddev_4_4": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_learning_rate_perturbation_as_arrays": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_learning_rate_perturbation_as_iterators": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_pauli_two_design_1_spsa": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_pauli_two_design_2_2spsa": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_pauli_two_design_3_qnspsa": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_point_sample": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_qnspsa_fidelity_primitives": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_qnspsa_max_evals_grouped": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_recalibrate_at_optimize": ["passed", "passed"],
+"test.optimizers.test_spsa.TestSPSA::test_termination_checker": ["passed", "passed"],
+"test.optimizers.test_umda.TestUMDA::test_callback": ["passed", "passed"],
+"test.optimizers.test_umda.TestUMDA::test_get_set": ["passed", "passed"],
+"test.optimizers.test_umda.TestUMDA::test_minimize": ["passed", "passed"],
+"test.optimizers.test_umda.TestUMDA::test_nfev": [null, "passed"],
+"test.optimizers.test_umda.TestUMDA::test_settings": ["passed", "passed"],
+"test.optimizers.utils.test_learning_rate.TestLearningRate::test_learning_rate": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_1param_pair": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_1param_pair_local": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_4param_pairs": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_asymmetric_params": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_circuit_mismatch": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_input_format": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_input_measurements": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_left_param": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_local": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_no_params": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_not_set_circuits": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_right_param": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_shots": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_symmetry": ["passed", "passed"],
+"test.state_fidelities.test_compute_uncompute.TestComputeUncompute::test_transpiler": ["passed", "passed"],
+"test.test_amplitude_estimators.TestAmplitudeEstimation::test_warns_if_good_state_set": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_iqae_circuits_1_True": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_iqae_circuits_2_False": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_mlae_circuits_1_True": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_mlae_circuits_2_False": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_qae_circuit_1_True": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_qae_circuit_2_False": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_1": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_2": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_3": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_4": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_5": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_6": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_7": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_sampler_with_shots_8": ["passed", "passed"],
+"test.test_amplitude_estimators.TestBernoulli::test_sampler_without_shot_metadata": ["passed", "passed"],
+"test.test_amplitude_estimators.TestFasterAmplitudeEstimation::test_good_state": ["passed", "passed"],
+"test.test_amplitude_estimators.TestFasterAmplitudeEstimation::test_rescaling": ["passed", "passed"],
+"test.test_amplitude_estimators.TestFasterAmplitudeEstimation::test_rescaling_with_custom_grover_raises": ["passed", "passed"],
+"test.test_amplitude_estimators.TestFasterAmplitudeEstimation::test_sampler_run_without_rescaling": ["passed", "passed"],
+"test.test_amplitude_estimators.TestSineIntegral::test_confidence_intervals_1": ["passed", "passed"],
+"test.test_amplitude_estimators.TestSineIntegral::test_confidence_intervals_2": ["passed", "passed"],
+"test.test_amplitude_estimators.TestSineIntegral::test_iqae_confidence_intervals": ["passed", "passed"],
+"test.test_amplitude_estimators.TestSineIntegral::test_sampler_with_shots_1": ["passed", "passed"],
+"test.test_amplitude_estimators.TestSineIntegral::test_sampler_with_shots_2": ["passed", "passed"],
+"test.test_amplitude_estimators.TestSineIntegral::test_sampler_with_shots_3": ["passed", "passed"],
+"test.test_amplitude_estimators.TestSineIntegral::test_sampler_with_shots_4": ["passed", "passed"],
+"test.test_amplitude_estimators.TestTranspiler::test_transpiler_ae_iae_1": ["passed", "passed"],
+"test.test_amplitude_estimators.TestTranspiler::test_transpiler_ae_iae_2": ["passed", "passed"],
+"test.test_amplitude_estimators.TestTranspiler::test_transpiler_fae": ["passed", "passed"],
+"test.test_amplitude_estimators.TestTranspiler::test_transpiler_mlae": ["skipped", "skipped"],
+"test.test_grover.TestAmplificationProblem::test_groverop_getter_1": ["passed", "passed"],
+"test.test_grover.TestAmplificationProblem::test_groverop_getter_2": ["passed", "passed"],
+"test.test_grover.TestAmplificationProblem::test_groverop_getter_3": ["passed", "passed"],
+"test.test_grover.TestAmplificationProblem::test_groverop_getter_4": ["passed", "passed"],
+"test.test_grover.TestAmplificationProblem::test_is_good_state_1_list_str": ["passed", "passed"],
+"test.test_grover.TestAmplificationProblem::test_is_good_state_2_list_int": ["passed", "passed"],
+"test.test_grover.TestAmplificationProblem::test_is_good_state_3_statevector": ["passed", "passed"],
+"test.test_grover.TestAmplificationProblem::test_is_good_state_4_callable": ["passed", "passed"],
+"test.test_grover.TestGrover::test_circuit_result": ["passed", "passed"],
+"test.test_grover.TestGrover::test_construct_circuit_1_GroverOperator": ["passed", "passed"],
+"test.test_grover.TestGrover::test_construct_circuit_2_grover_operator": ["passed", "passed"],
+"test.test_grover.TestGrover::test_fixed_iterations_without_good_state": ["passed", "passed"],
+"test.test_grover.TestGrover::test_growth_rate": ["passed", "passed"],
+"test.test_grover.TestGrover::test_implicit_phase_oracle_is_good_state_1_PhaseOracle": ["passed", "passed"],
+"test.test_grover.TestGrover::test_implicit_phase_oracle_is_good_state_2_PhaseOracleGate": ["passed", "passed"],
+"test.test_grover.TestGrover::test_iterations_with_good_state_1__1__2__3_": ["passed", "passed"],
+"test.test_grover.TestGrover::test_iterations_with_good_state_2_None": ["passed", "passed"],
+"test.test_grover.TestGrover::test_iterations_with_good_state_3_2": ["passed", "passed"],
+"test.test_grover.TestGrover::test_iterations_with_good_state_sample_from_iterations_1__1__2__3_": ["skipped", "skipped"],
+"test.test_grover.TestGrover::test_iterations_with_good_state_sample_from_iterations_2_None": ["skipped", "skipped"],
+"test.test_grover.TestGrover::test_iterations_with_good_state_sample_from_iterations_3_2": ["skipped", "skipped"],
+"test.test_grover.TestGrover::test_iterations_without_good_state_1__1__2__3_": ["passed", "passed"],
+"test.test_grover.TestGrover::test_iterations_without_good_state_2_None": ["passed", "passed"],
+"test.test_grover.TestGrover::test_iterator": ["passed", "passed"],
+"test.test_grover.TestGrover::test_max_num_iterations": ["passed", "passed"],
+"test.test_grover.TestGrover::test_max_power": ["passed", "passed"],
+"test.test_grover.TestGrover::test_max_probability": ["passed", "passed"],
+"test.test_grover.TestGrover::test_optimal_num_iterations": ["passed", "passed"],
+"test.test_grover.TestGrover::test_oracle_evaluation_1_PhaseOracle": ["passed", "passed"],
+"test.test_grover.TestGrover::test_oracle_evaluation_2_PhaseOracleGate": ["passed", "passed"],
+"test.test_grover.TestGrover::test_run_circuit_oracle": ["passed", "passed"],
+"test.test_grover.TestGrover::test_run_custom_grover_operator_1_GroverOperator": ["passed", "passed"],
+"test.test_grover.TestGrover::test_run_custom_grover_operator_2_grover_operator": ["passed", "passed"],
+"test.test_grover.TestGrover::test_run_state_vector_oracle": ["passed", "passed"],
+"test.test_grover.TestGrover::test_sampler_setter": ["passed", "passed"],
+"test.test_grover.TestGrover::test_transpiler": ["passed", "passed"],
+"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_H2_hamiltonian_sampler_1": ["passed", "passed"],
+"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_H2_hamiltonian_sampler_2": ["passed", "passed"],
+"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_matrix_evolution_sampler": ["passed", "passed"],
+"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_pauli_sum_1_sampler_1": ["passed", "passed"],
+"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_pauli_sum_1_sampler_2": ["passed", "passed"],
+"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_pauli_sum_2_sampler_1": ["passed", "passed"],
+"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_pauli_sum_2_sampler_2": ["passed", "passed"],
+"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_single_pauli_op_sampler": ["passed", "passed"],
+"test.test_phase_estimator.TestHamiltonianPhaseEstimation::test_single_pauli_op_sampler_with_transpiler": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_check_num_iterations_sampler": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_phase_estimation_scale_from_operator": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_RZ_sampler_1": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_RZ_sampler_2": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_RZ_sampler_3": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_RZ_sampler_4": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_X_plus_minus_sampler_1": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_X_plus_minus_sampler_2": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_X_plus_minus_sampler_3": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_X_plus_minus_sampler_4": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_1": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_2": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_3": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_4": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_5": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Z_sampler_6": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Zplus_sampler_1_True": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_Zplus_sampler_2_False": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_two_qubit_unitary_1": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_two_qubit_unitary_2": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_two_qubit_unitary_3": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_qpe_two_qubit_unitary_4": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_transpiler_1_PhaseEstimation": ["passed", "passed"],
+"test.test_phase_estimator.TestPhaseEstimation::test_transpiler_2_IterativePhaseEstimation": ["passed", "passed"],
+"test.test_validation.TestValidation::test_validate_in_set": ["passed", "passed"],
+"test.test_validation.TestValidation::test_validate_max": ["passed", "passed"],
+"test.test_validation.TestValidation::test_validate_min": ["passed", "passed"],
+"test.test_validation.TestValidation::test_validate_range": ["passed", "passed"],
+"test.utils.test_validate_bounds.TestValidateBounds::test_with_ansatz_bounds": ["passed", "passed"],
+"test.utils.test_validate_bounds.TestValidateBounds::test_with_mismatched_num_params": ["passed", "passed"],
+"test.utils.test_validate_bounds.TestValidateBounds::test_with_no_ansatz_bounds": ["passed", "passed"],
+"test.utils.test_validate_initial_point.TestValidateInitialPoint::test_with_mismatched_params": ["passed", "passed"],
+"test.utils.test_validate_initial_point.TestValidateInitialPoint::test_with_no_initial_point": ["passed", "passed"],
+"test.utils.test_validate_initial_point.TestValidateInitialPoint::test_with_no_initial_point_or_bounds": ["passed", "passed"]
 }

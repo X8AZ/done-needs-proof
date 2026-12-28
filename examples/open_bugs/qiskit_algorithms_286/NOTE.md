@@ -58,7 +58,7 @@ the count.
 - One platform and one Python version. `black` and `pylint` pass on the two Python files and `mypy` reports nothing in
   `umda.py`; the docs build and spell check were not run.
 - The issue was read only through a page-reading model's summary. It says the report suggests a fix, but not which.
-- No person has reviewed this.
+- Neither a person nor a second agent has reviewed this.
 
 ## Who wrote it, and the project's rules
 
