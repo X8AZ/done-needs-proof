@@ -1,0 +1,117 @@
+{
+  "ran_at": "2026-12-28T23:47:17+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/fxpmath_113/claims.json",
+    "sha256": "57e88fe0dd202d7ad75259204ac31c0dfc114319da9470a7a06854f8f80b4f70"
+  },
+  "tree": "git commit 44583bfeb443, working files match it",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "FXPMATH-113-1",
+      "claim": "At commit ac21f999a486 the six np functions in the report fail or return an Fxp; with patch.diff each returns the same type and value as on a plain array",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with numpy==2.6.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL np.where(x): TypeError: 'tuple' object does not support item assignment",
+        "FAIL np.argmax(x): Fxp 1",
+        "after the patch: exit 0",
+        "ok   np.where(x): tuple (array([1, 3]),)",
+        "ok   np.shape(x): tuple (4,)",
+        "ok   np.any(x): bool True",
+        "ok   np.argmax(x): int64 1",
+        "ok   np.argsort(x): ndarray [0 2 3 1]",
+        "ok   np.flatnonzero(x): ndarray [1 3]"
+      ],
+      "timeout": 300,
+      "control": {
+        "file": "patch.diff",
+        "find": "(tuple, bool)",
+        "replace": "(bool, bool)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   np.argmax(x): int64 1\n  ok   np.argsort(x): ndarray [0 2 3 1]\n  ok   np.flatnonzero(x): ndarray [1 3]\n  note, not changed by the patch: a * 0.3 is fxp-s16/2([0.25 0.  ]), np.multiply(a, 0.3) is fxp-s71/56([0.375 -0.15])",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'(tuple, bool)' replaced by '(bool, bool)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 6.4
+    },
+    {
+      "id": "FXPMATH-113-2",
+      "claim": "Of 870 calls (87 calls on ten kinds of Fxp), 517 give the same result or error with patch.diff, 241 that raised now return plain numpy results, and 112 that returned an Fxp now return a plain index or count, all from 13 named functions",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with numpy==2.6.0 python check_patch.py --more",
+      "expect_all": [
+        "870 calls, 517 with the same result or error",
+        "112 went from Fxp to plain",
+        "241 went from error to plain",
+        "functions that no longer return an Fxp: argmax argmin argpartition argsort argwhere count_nonzero digitize flatnonzero nanargmax nanargmin ndim searchsorted size"
+      ],
+      "timeout": 300,
+      "control": {
+        "file": "patch.diff",
+        "find": "or func in _NUMPY_INDEX_FUNCTIONS:",
+        "replace": "or isinstance(val, np.ndarray):"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "870 calls, 517 with the same result or error\n112 went from Fxp to plain\n241 went from error to plain\nfunctions that no longer return an Fxp: argmax argmin argpartition argsort argwhere count_nonzero digitize flatnonzero nanargmax nanargmin ndim searchsorted size",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'or func in _NUMPY_INDEX_FUNCTIONS:' replaced by 'or isinstance(val, np.ndarray):' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 9.9
+    },
+    {
+      "id": "FXPMATH-113-3",
+      "claim": "In the recorded runs of the project's test suite no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 218 passed, 0 failed, 0 skipped, 0 error",
+        "after: 219 passed, 0 failed, 0 skipped, 0 error",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_issue_113_v0_5_0\": [\nnull,\n\"passed\"",
+        "replace": "test_issue_113_v0_5_0\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 219 passed, 0 failed, 0 skipped, 0 error\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/test_issues.py::test_issue_113_v0_5_0 (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'test_issue_113_v0_5_0\": [\\nnull,\\n\"passed\"' replaced by 'test_issue_113_v0_5_0\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
