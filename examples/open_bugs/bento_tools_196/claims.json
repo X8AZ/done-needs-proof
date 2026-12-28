@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "id": "BENTO-196-1",
+      "claim": "In released bento-tools 2.1.4.post2, tl.span cuts diameters down to whole numbers; with patch.diff applied it returns the exact diameter, and a whole-number span and a shape in two parts give the same as before",
+      "cmd": "uv run --quiet --no-project --python 3.11 --with bento-tools==2.1.4.post2 --with numpy==1.26.4 --with pandas==2.3.3 --with shapely==2.0.7 --with pyarrow==21.0.0 --with setuptools==80.10.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report, 2 x 2 square: span = 2.000000, expected 2.828427",
+        "FAIL 0.5 x 0.5 square: span = 0.000000, expected 0.707107",
+        "after the patch: exit 0",
+        "ok   the report, 2 x 2 square: span = 2.828427, expected 2.828427",
+        "ok   0.5 x 0.5 square: span = 0.707107, expected 0.707107",
+        "ok   3 x 4 rectangle: span = 5.000000, expected 5.000000",
+        "ok   two separate squares: span = nan, expected nan"
+      ],
+      "timeout": 1800,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        return distance_matrix(shape_coo, shape_coo).max()",
+        "replace": "+        return int(distance_matrix(shape_coo, shape_coo).max())"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "BENTO-196-2",
+      "claim": "In the recorded runs of bento-tools' whole test suite no test id changed outcome or disappeared, and the one new test passed (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 29 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 30 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.test_shape_features::test_span_noninteger (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_lp::test_lp\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_lp::test_lp\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

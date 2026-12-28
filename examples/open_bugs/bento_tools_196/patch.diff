@@ -1,0 +1,60 @@
+diff --git a/bento/tools/_shape_features.py b/bento/tools/_shape_features.py
+index 3777492..73c59a7 100644
+--- a/bento/tools/_shape_features.py
++++ b/bento/tools/_shape_features.py
+@@ -542,7 +542,7 @@ def span(sdata: SpatialData, shape_key: str, recompute: bool = False) -> None:
+             return np.nan
+ 
+         shape_coo = np.array(poly.coords.xy).T
+-        return int(distance_matrix(shape_coo, shape_coo).max())
++        return distance_matrix(shape_coo, shape_coo).max()
+ 
+     span = get_shape(sdata, shape_key, sync=False).exterior.apply(get_span)
+     set_shape_metadata(
+diff --git a/tests/test_shape_features.py b/tests/test_shape_features.py
+index 9c049b5..dc20824 100644
+--- a/tests/test_shape_features.py
++++ b/tests/test_shape_features.py
+@@ -1,5 +1,12 @@
++import geopandas as gpd
++import numpy as np
++import pandas as pd
+ import pytest
+ import bento as bt
++from anndata import AnnData
++from shapely.geometry import box
++from spatialdata import SpatialData
++from spatialdata.models import ShapesModel, TableModel
+ 
+ from tests import conftest
+ 
+@@ -43,3 +50,29 @@ def test_shape_stats(shape_features_data):
+     assert "nucleus_boundaries_area" in nucleus_columns
+     assert "nucleus_boundaries_aspect_ratio" in nucleus_columns
+     assert "nucleus_boundaries_density" in nucleus_columns
++
++
++# Test case to check that span is not truncated to an integer (issue #196)
++def test_span_noninteger():
++    table = AnnData(
++        np.zeros((1, 1)),
++        obs=pd.DataFrame(
++            {"id": ["a"], "region": pd.Categorical(["cells"])}, index=["a"]
++        ),
++    )
++    sdata = SpatialData(
++        shapes={
++            "cells": ShapesModel.parse(
++                gpd.GeoDataFrame(geometry=[box(0, 0, 2, 2)], index=["a"])
++            )
++        },
++        tables={
++            "table": TableModel.parse(
++                table, region="cells", region_key="region", instance_key="id"
++            )
++        },
++    )
++    bt.tl.span(sdata, "cells")
++
++    # Diagonal of a 2 x 2 square
++    assert sdata.shapes["cells"].loc["a", "cells_span"] == pytest.approx(np.sqrt(8))

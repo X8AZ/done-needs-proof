@@ -1,0 +1,11 @@
+cells: 15, exact span 426.03 to 794.97
+largest part cut off: 0.20% of the span
+cell and gene pairs: 2008
+  l_max: differs in 1806, median change 0.001747
+  l_max_gradient: differs in 1974, median change 0.001224
+  l_min_gradient: differs in 1974, median change 0.0009592
+  l_monotony: differs in 1790, median change 2.941e-05
+  l_half_radius: differs in 1974, median change 0.08619
+pairs whose pattern labels change: 11
+labels that change, by pattern: cell_edge 0, cytoplasmic 6, none 4, nuclear 1, nuclear_edge 2
+pairs carrying each label, before -> after: cell_edge 169 -> 169, cytoplasmic 329 -> 329, none 669 -> 665, nuclear 327 -> 326, nuclear_edge 175 -> 173
