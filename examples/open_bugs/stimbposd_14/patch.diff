@@ -1,0 +1,117 @@
+diff --git a/src/stimbposd/dem_to_matrices.py b/src/stimbposd/dem_to_matrices.py
+index 861b62c..222bac5 100644
+--- a/src/stimbposd/dem_to_matrices.py
++++ b/src/stimbposd/dem_to_matrices.py
+@@ -10,11 +10,18 @@ import stim
+ def iter_set_xor(set_list: List[List[int]]) -> FrozenSet[int]:
+     out = set()
+     for x in set_list:
+-        s = set(x)
+-        out = (out - s) | (s - out)
++        for i in x:
++            out ^= {i}
+     return frozenset(out)
+ 
+ 
++def add_probability(
++    obs_probs: Dict[FrozenSet[int], float], obs: FrozenSet[int], prob: float
++) -> None:
++    p = obs_probs.get(obs, 0.0)
++    obs_probs[obs] = p * (1 - prob) + prob * (1 - p)
++
++
+ def dict_to_csc_matrix(
+     elements_dict: Dict[int, FrozenSet[int]], shape: Tuple[int, int]
+ ) -> csc_matrix:
+@@ -72,6 +79,10 @@ def detector_error_model_to_check_matrices(
+         If True, don't raise an exception if a hyperedge is not decomposable. Instead, the hyperedge `h` is still added
+         to the `DemMatrices.check_matrix`, `DemMatrices.observables_matrix` and `DemMatrices.priors` but it will not
+         have any edges in its decomposition in `DemMatrices.hyperedge_to_edge_matrix[:, h]`.
++
++    Error mechanisms that flip the same detectors are merged into a single column. If they flip different observables,
++    the column is given the observables that are most likely to be flipped.
++
+     Returns
+     -------
+     DemMatrices
+@@ -79,8 +90,8 @@ def detector_error_model_to_check_matrices(
+     """
+     hyperedge_ids: Dict[FrozenSet[int], int] = {}
+     edge_ids: Dict[FrozenSet[int], int] = {}
+-    hyperedge_obs_map: Dict[int, FrozenSet[int]] = {}
+-    edge_obs_map: Dict[int, FrozenSet[int]] = {}
++    hyperedge_obs_probs: Dict[int, Dict[FrozenSet[int], float]] = {}
++    edge_obs_probs: Dict[int, Dict[FrozenSet[int], float]] = {}
+     priors_dict: Dict[int, float] = {}
+     hyperedge_to_edge: Dict[int, FrozenSet[int]] = {}
+ 
+@@ -94,13 +105,13 @@ def detector_error_model_to_check_matrices(
+             hyperedge_ids[hyperedge_dets] = len(hyperedge_ids)
+             priors_dict[hyperedge_ids[hyperedge_dets]] = 0.0
+         hid = hyperedge_ids[hyperedge_dets]
+-        hyperedge_obs_map[hid] = hyperedge_obs
++        add_probability(hyperedge_obs_probs.setdefault(hid, {}), hyperedge_obs, prob)
+         priors_dict[hid] = priors_dict[hid] * (1 - prob) + prob * (1 - priors_dict[hid])
+ 
+         eids = []
+         for i in range(len(detectors)):
+-            e_dets = frozenset(detectors[i])
+-            e_obs = frozenset(observables[i])
++            e_dets = iter_set_xor([detectors[i]])
++            e_obs = iter_set_xor([observables[i]])
+ 
+             if len(e_dets) > 2:
+                 if not allow_undecomposed_hyperedges:
+@@ -116,7 +127,7 @@ def detector_error_model_to_check_matrices(
+                 edge_ids[e_dets] = len(edge_ids)
+             eid = edge_ids[e_dets]
+             eids.append(eid)
+-            edge_obs_map[eid] = e_obs
++            add_probability(edge_obs_probs.setdefault(eid, {}), e_obs, prob)
+ 
+         if hid not in hyperedge_to_edge:
+             hyperedge_to_edge[hid] = frozenset(eids)
+@@ -147,7 +158,8 @@ def detector_error_model_to_check_matrices(
+         shape=(dem.num_detectors, len(hyperedge_ids)),
+     )
+     observables_matrix = dict_to_csc_matrix(
+-        hyperedge_obs_map, shape=(dem.num_observables, len(hyperedge_ids))
++        {hid: max(p, key=p.get) for hid, p in hyperedge_obs_probs.items()},
++        shape=(dem.num_observables, len(hyperedge_ids)),
+     )
+     priors = np.zeros(len(hyperedge_ids))
+     for i, p in priors_dict.items():
+@@ -159,7 +171,8 @@ def detector_error_model_to_check_matrices(
+         {v: k for k, v in edge_ids.items()}, shape=(dem.num_detectors, len(edge_ids))
+     )
+     edge_observables_matrix = dict_to_csc_matrix(
+-        edge_obs_map, shape=(dem.num_observables, len(edge_ids))
++        {eid: max(p, key=p.get) for eid, p in edge_obs_probs.items()},
++        shape=(dem.num_observables, len(edge_ids)),
+     )
+     return DemMatrices(
+         check_matrix=check_matrix,
+diff --git a/tests/dem_to_mat_test.py b/tests/dem_to_mat_test.py
+index c020cb3..2769392 100644
+--- a/tests/dem_to_mat_test.py
++++ b/tests/dem_to_mat_test.py
+@@ -54,3 +54,19 @@ error(0.4) D1 D2 L1"""
+     assert_csc_eq(mats.edge_observables_matrix, [[1, 0], [1, 1]])
+     assert_csc_eq(mats.hyperedge_to_edge_matrix, [[1, 1, 0], [1, 0, 1]])
+     assert np.allclose(mats.priors, np.array([0.22, 0.2, 0.46]))
++
++
++def test_dem_to_check_matrices_parallel_errors_and_repeated_targets():
++    dem = stim.DetectorErrorModel(
++        """error(0.1) D0 L0
++error(0.1) D0 L0
++error(0.15) D0
++error(0.2) D1 D2 D1 D1 L1 L1
++error(0.01) D1 D2 L1"""
++    )
++    mats = detector_error_model_to_check_matrices(dem)
++    assert_csc_eq(mats.check_matrix, [[1, 0], [0, 1], [0, 1]])
++    assert_csc_eq(mats.observables_matrix, [[1, 0], [0, 0]])
++    assert_csc_eq(mats.edge_check_matrix, [[1, 0], [0, 1], [0, 1]])
++    assert_csc_eq(mats.edge_observables_matrix, [[1, 0], [0, 0]])
++    assert np.allclose(mats.priors, np.array([0.276, 0.206]))

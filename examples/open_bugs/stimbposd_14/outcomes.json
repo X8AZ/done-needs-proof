@@ -1,0 +1,17 @@
+{
+  "tests.bp_lsd_test::test_bplsd_decoder": ["passed", "passed"],
+  "tests.bp_lsd_test::test_sinter_decode_bplsd": ["passed", "passed"],
+  "tests.bp_lsd_test::test_sinter_decoders_dict": ["passed", "passed"],
+  "tests.bp_osd_test::test_bposd_on_bivariate_bicycle_circuits[bivariate_bicycle_nkd_72_12_6_p_0.001_round_6-0-12]": ["passed", "passed"],
+  "tests.bp_osd_test::test_noiseless_circuit": ["passed", "passed"],
+  "tests.bp_osd_test::test_sinter_decode_bivariate_bicycle[bivariate_bicycle_nkd_72_12_6_p_0.001_round_6-False]": ["passed", "passed"],
+  "tests.bp_osd_test::test_sinter_decode_bivariate_bicycle[bivariate_bicycle_nkd_72_12_6_p_0.001_round_6-True]": ["passed", "passed"],
+  "tests.bp_osd_test::test_sinter_decode_noiseless_repetition_code": ["passed", "passed"],
+  "tests.bp_osd_test::test_sinter_decode_repetition_code[False]": ["passed", "passed"],
+  "tests.bp_osd_test::test_sinter_decode_repetition_code[True]": ["passed", "passed"],
+  "tests.bp_osd_test::test_sinter_decoders_dict": ["passed", "passed"],
+  "tests.dem_to_mat_test::test_dem_to_check_matrices": ["passed", "passed"],
+  "tests.dem_to_mat_test::test_dem_to_check_matrices_parallel_errors_and_repeated_targets": [null, "passed"],
+  "tests.dem_to_mat_test::test_dict_to_csc_matrix": ["passed", "passed"],
+  "tests.dem_to_mat_test::test_iter_set_xor": ["passed", "passed"]
+}

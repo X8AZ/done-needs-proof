@@ -1,0 +1,6 @@
+surface_code:rotated_memory_x
+surface_code:rotated_memory_z
+surface_code:unrotated_memory_x
+surface_code:unrotated_memory_z
+repetition_code:memory
+color_code:memory_xyz

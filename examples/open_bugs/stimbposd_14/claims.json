@@ -1,0 +1,95 @@
+{
+  "claims": [
+    {
+      "id": "STIMBPOSD-14-1",
+      "claim": "At commit 5ed95e415be2 both of the report's examples decode wrongly; with patch.diff applied both are right",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with stimbposd@git+https://github.com/oscarhiggott/stimbposd@5ed95e415be245f93d5326c4898bd0182fe8f3bd --with ldpc==2.4.1 --with stim==1.16.0 --with numpy==2.2.6 --with scipy==1.17.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL 1. BPOSD, L0 flipped: [[True]], expected [[False]]",
+        "FAIL 1. BPLSD, L0 flipped: [[True]], expected [[False]]",
+        "FAIL 2. BPOSD, repeated targets: [True, False], expected [False, False]",
+        "after the patch: exit 0",
+        "ok   1. BPOSD, L0 flipped: [[False]], expected [[False]]",
+        "ok   1. BPLSD, L0 flipped: [[False]], expected [[False]]",
+        "ok   2. BPOSD, repeated targets: [False, False], expected [False, False]"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        {hid: max(p, key=p.get) for hid, p in hyperedge_obs_probs.items()},",
+        "replace": "+        {hid: min(p, key=p.get) for hid, p in hyperedge_obs_probs.items()},"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "STIMBPOSD-14-2",
+      "claim": "On 200,000 seeded shots BPOSD's wrong predictions fall from 50,201 to 2 on the report's circuit and from 10,193 to 8,016 on Stim's distance-3 colour code",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with stimbposd@git+https://github.com/oscarhiggott/stimbposd@5ed95e415be245f93d5326c4898bd0182fe8f3bd --with ldpc==2.4.1 --with stim==1.16.0 --with numpy==2.2.6 --with scipy==1.17.1 python check_patch.py error_rates.py",
+      "expect_all": [
+        "report's circuit: 50201 wrong of 200000",
+        "colour code, distance 3: 10193 wrong of 200000",
+        "report's circuit: 2 wrong of 200000",
+        "colour code, distance 3: 8016 wrong of 200000"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        {hid: max(p, key=p.get) for hid, p in hyperedge_obs_probs.items()},",
+        "replace": "+        {hid: min(p, key=p.get) for hid, p in hyperedge_obs_probs.items()},"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "STIMBPOSD-14-3",
+      "claim": "Of 18 circuits made by Stim's own generator only the distance-3 colour code can hit part 1 of the bug",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with stim==1.16.0 --with numpy==2.2.6 python affected.py",
+      "expect_all": [
+        "color_code:memory_xyz distance 3: 64 detector sets, 8 disagree, 2 end with a less likely error",
+        "circuits affected: 1 of 18"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "affected_tasks.txt",
+        "find": "color_code:memory_xyz",
+        "replace": "repetition_code:memory"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "STIMBPOSD-14-4",
+      "claim": "In the recorded runs of the whole test suite with numpy 2.2.6 no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "outcomes.json before: 14 passed, 0 failed, 0 skipped",
+        "outcomes.json after: 15 passed, 0 failed, 0 skipped",
+        "outcomes.json ids whose outcome changed: 0",
+        "outcomes.json ids that disappeared: 0",
+        "outcomes.json new ids: tests.dem_to_mat_test::test_dem_to_check_matrices_parallel_errors_and_repeated_targets (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.dem_to_mat_test::test_iter_set_xor\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.dem_to_mat_test::test_iter_set_xor\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "STIMBPOSD-14-5",
+      "claim": "The same with numpy 2.4.6, where 8 tests fail both before and after the patch",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "outcomes_numpy246.json before: 6 passed, 8 failed, 0 skipped",
+        "outcomes_numpy246.json after: 7 passed, 8 failed, 0 skipped",
+        "outcomes_numpy246.json ids whose outcome changed: 0",
+        "outcomes_numpy246.json ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes_numpy246.json",
+        "find": "\"tests.bp_osd_test::test_sinter_decoders_dict\": [\"failed\", \"failed\"]",
+        "replace": "\"tests.bp_osd_test::test_sinter_decoders_dict\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
