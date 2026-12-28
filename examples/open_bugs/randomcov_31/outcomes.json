@@ -1,0 +1,494 @@
+{
+"tests/corrgens/test_block_equicorr_psd.py::test_defaults_are_psd_and_unchanged_by_the_guard": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_block_equicorr_psd.py::test_mildly_negative_between_that_keeps_psd_is_allowed": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_block_equicorr_psd.py::test_negative_between_that_breaks_psd_raises": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_block_equicorr_psd.py::test_reduced_matrix_check_matches_dense_eigenvalues": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_determinant_matches_lkj_theory[0.5-lkj-lkj_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_determinant_matches_lkj_theory[0.5-onion-onion_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_determinant_matches_lkj_theory[0.5-vine-vine_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_determinant_matches_lkj_theory[1.0-lkj-lkj_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_determinant_matches_lkj_theory[1.0-onion-onion_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_determinant_matches_lkj_theory[1.0-vine-vine_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_determinant_matches_lkj_theory[2.0-lkj-lkj_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_determinant_matches_lkj_theory[2.0-onion-onion_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_determinant_matches_lkj_theory[2.0-vine-vine_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_eta_is_not_inert[lkj-lkj_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_eta_is_not_inert[onion-onion_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_eta_is_not_inert[vine-vine_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_exchangeable[lkj-lkj_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_exchangeable[onion-onion_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_elliptope_measure.py::test_exchangeable[vine-vine_corr]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_diagonal_elements": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_different_dimensions": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_eta_equals_one": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_eta_greater_than_one": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_eta_less_than_one": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_invalid_eta": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_invalid_n": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_positive_definite": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_shape": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj.py::test_lkj_corr_symmetry": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj_dispatch.py::test_random_correlation_matrix_positive_definite_enum": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj_dispatch.py::test_random_correlation_matrix_positive_definite_string": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj_dispatch.py::test_random_correlation_matrix_shape_enum": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj_dispatch.py::test_random_correlation_matrix_shape_string": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj_dispatch.py::test_random_correlation_matrix_symmetry_enum": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_lkj_dispatch.py::test_random_correlation_matrix_symmetry_string": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_density_zero_is_the_identity": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_dispatcher_accepts_in_range_density": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_dispatcher_refuses_the_same_values[-0.1]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_dispatcher_refuses_the_same_values[1.1]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_dispatcher_refuses_the_same_values[inf]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_dispatcher_refuses_the_same_values[nan]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_in_range_density_prices_a_correlation[0.0]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_in_range_density_prices_a_correlation[0.5]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_in_range_density_prices_a_correlation[1.0]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_out_of_range_or_non_finite_density_is_refused[-0.1]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_out_of_range_or_non_finite_density_is_refused[-inf]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_out_of_range_or_non_finite_density_is_refused[1.1]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_out_of_range_or_non_finite_density_is_refused[inf]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_sparseprecision.py::test_out_of_range_or_non_finite_density_is_refused[nan]": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_walk.py::test_walk_corr_diagonal_elements": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_walk.py::test_walk_corr_positive_definite_large_epsilon": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_walk.py::test_walk_corr_shape": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_walk.py::test_walk_corr_symmetry_many_steps": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_wishart.py::test_wishart_corr_large": [
+"passed",
+"passed"
+],
+"tests/corrgens/test_wishart.py::test_wishart_corr_small": [
+"passed",
+"passed"
+],
+"tests/corrutil/test_corr_sample_update.py::test_corr_sample_update_basic": [
+"passed",
+"passed"
+],
+"tests/corrutil/test_corr_sample_update.py::test_corr_sample_update_low_rank": [
+"passed",
+"passed"
+],
+"tests/corrutil/test_corr_sample_update.py::test_corr_sample_update_no_mean_removal": [
+"passed",
+"passed"
+],
+"tests/corrutil/test_corr_sample_update.py::test_corr_sample_update_stability": [
+"passed",
+"passed"
+],
+"tests/corrutil/test_corr_sample_update.py::test_corr_sample_update_target_not_posdef": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_kernel_tiny_length_scale_gives_identity[matern]": [
+null,
+"passed"
+],
+"tests/test_generators.py::test_kernel_tiny_length_scale_gives_identity[rbf]": [
+null,
+"passed"
+],
+"tests/test_generators.py::test_seed_determinism": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_spectrum_preserved": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-animals]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-ar1]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-archakov_hansen]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-block_equicorr]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-factor]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-hierarchical]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-kernel]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-lkj]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-onion]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-residuals]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-sparse_precision]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-spectrum]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-vine]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-walk]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[2-wishart]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-animals]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-ar1]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-archakov_hansen]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-block_equicorr]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-factor]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-hierarchical]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-kernel]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-lkj]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-onion]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-residuals]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-sparse_precision]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-spectrum]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-vine]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-walk]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[40-wishart]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-animals]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-ar1]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-archakov_hansen]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-block_equicorr]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-factor]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-hierarchical]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-kernel]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-lkj]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-onion]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-residuals]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-sparse_precision]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-spectrum]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-vine]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-walk]": [
+"passed",
+"passed"
+],
+"tests/test_generators.py::test_valid_correlation[5-wishart]": [
+"passed",
+"passed"
+],
+"tests/test_kwargs_not_mutated.py::test_shared_kwargs_dict_is_not_mutated": [
+"passed",
+"passed"
+],
+"tests/test_readme.py::test_gen": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_different_dimensions[lognormal0]": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_different_dimensions[lognormal1]": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_invalid_method[lognormal0]": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_invalid_method[lognormal1]": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_invalid_n[lognormal0]": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_invalid_n[lognormal1]": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_lognormal_parameters_enum": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_lognormal_parameters_string": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_positive_values_enum": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_positive_values_string": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_shape_enum": [
+"passed",
+"passed"
+],
+"tests/vargens/test_vargens.py::test_random_variance_vector_shape_string": [
+"passed",
+"passed"
+]
+}

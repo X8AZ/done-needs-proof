@@ -1,0 +1,31 @@
+diff --git a/randomcov/corrgens/kernelcorr.py b/randomcov/corrgens/kernelcorr.py
+index 60bf478..84fe06a 100644
+--- a/randomcov/corrgens/kernelcorr.py
++++ b/randomcov/corrgens/kernelcorr.py
+@@ -22,6 +22,8 @@ def kernel_corr(n, d=2, length_scale=None, nu="rbf", rng=None):
+     if nu == "rbf":
+         C = np.exp(-0.5 * r * r)
+     else:                                  # matern 3/2
+-        C = (1.0 + np.sqrt(3) * r) * np.exp(-np.sqrt(3) * r)
++        # exp(-1000) is already 0.0; the cap avoids inf * 0 = nan
++        s = np.minimum(np.sqrt(3) * r, 1000.0)
++        C = (1.0 + s) * np.exp(-s)
+     np.fill_diagonal(C, 1.0)
+     return C
+diff --git a/tests/test_generators.py b/tests/test_generators.py
+index 1ea1836..3ce0bad 100644
+--- a/tests/test_generators.py
++++ b/tests/test_generators.py
+@@ -43,3 +43,12 @@ def test_seed_determinism():
+     a = onion_corr(12, rng=7)
+     b = onion_corr(12, rng=7)
+     assert np.abs(a - b).max() == 0.0
++
++
++@pytest.mark.parametrize("nu", ["rbf", "matern"])
++def test_kernel_tiny_length_scale_gives_identity(nu):
++    # distance / length_scale overflows to inf here
++    from randomcov.corrgens.kernelcorr import kernel_corr
++    with np.errstate(over="ignore"):
++        C = kernel_corr(5, length_scale=1e-309, nu=nu, rng=7)
++    assert np.array_equal(C, np.eye(5))
