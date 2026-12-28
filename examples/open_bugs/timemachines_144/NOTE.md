@@ -11,7 +11,7 @@ It runs `reproduce.py` with `main` (`54e22a5cc173`), then with a copy that has `
 | The report: 8 ticks of `float32`, `int32` or `int64` | **8 of 8 skipped**, no p-value | 0 skipped, a p-value |
 | 300 ticks of noise, then an outlier, as `float16`, `float32`, `longdouble`, `int16/32/64`, `uint8/64` | **301 of 301 skipped, no alarm** | 0 skipped, alarm at 1e-4, same p-values as Python floats |
 | The same as `np.float64` | right | right |
-| NaN, infinities, `None`, strings, lists, dates (14 inputs) | skipped | skipped |
+| NaN, infinities, `None`, strings, lists, dates, complex, `np.bool_`, `Decimal`, 0-d arrays (19 inputs) | skipped | skipped |
 | Python floats, with and without gaps; ints; jumps to 1e300 | right | p-values and forecasts exactly the same |
 
 **The project's own tests** (the whole suite): 40 passed before, 41 after, none failed or skipped. The extra pass is the
@@ -23,15 +23,18 @@ The check for missing values in `mahalanobis` asked for `isinstance(y, (int, flo
 `np.float32` and numpy's integers are neither, so every tick counted as missing. Nothing is raised: `state["skipped"]`
 is the only sign.
 
-The patch asks `math.isfinite(y)` and treats a `TypeError` or `ValueError` as missing, which is the test `skaters` uses in
-its own parade. It then converts `y` to a Python float, so nothing after it runs in 32 bits. It changes 11 lines in
-`src/timemachines/heads/mahalanobis.py` (9 added, 2 removed) and adds one test. numpy is not a dependency, so the test
-uses a small stand-in class and runs in the project's CI, which does not ask for numpy.
+The patch follows the issue's first suggestion: it asks for `numbers.Real`, then converts `y` with `float(y)`, so nothing after
+it runs in 32 bits. The `try` is needed because numpy also registers `np.timedelta64` as `Real`: without it such a tick,
+skipped today, raises a `TypeError`. It changes 11 lines in `src/timemachines/heads/mahalanobis.py` (9 added, 2 removed) and
+adds one test. numpy is not a dependency, so the test uses `Fraction` and runs in the project's CI, which does not ask for
+numpy.
 
 ## For the maintainer to know
 
-- Everything `math.isfinite` accepts now counts as an observation, so also 0-d arrays, `np.bool_`, `Decimal` and
-  `Fraction`. `np.complex64` is accepted too: its imaginary part is dropped, with numpy's `ComplexWarning`.
+- Still skipped without an error, as before: `Decimal`, 0-d arrays, `np.bool_`, complex numbers and strings. The issue calls the
+  first two a separate decision. It also asks that unsupported types raise or have a documented skip policy; the patch does
+  neither, so **that part of the issue stays open**. `skaters` itself is wider: its parade takes whatever `math.isfinite` takes.
+- `Fraction` is now an observation. So is a `np.timedelta64` with no unit, which numpy 2.5 has deprecated.
 - `np.float64` input is now converted as well, so forecasts and p-values can change in the last digits.
   In one separate run the p-values moved by at most 7e-14, relative. Python ints above 2**53 are rounded to a float.
 - An int too large for a float (`10**400`) raises `OverflowError`, as before. A `Fraction` that large was skipped and now
@@ -41,12 +44,12 @@ uses a small stand-in class and runs in the project's CI, which does not ask for
 
 ## What this does not show
 
-- The streams are made-up noise with `k=2` and the default engine. No real data was tried, nor torch or pandas values.
+- The streams are made-up noise with `k=2` and the default engine. No real data was tried, nor torch values.
 - One platform (Linux). The project's tests ran on Python 3.13 only; `check_patch.py` also gave the right result on Python
   3.10 with skaters 0.12.1 and numpy 1.26.4.
-- The issue was read through a summary by a page-reading model, not word for word. It says the issue suggests a direction
-  for the fix, but not which, so this patch may differ from it.
-- No person has reviewed this.
+- The issue was read through summaries by a page-reading model, not word for word.
+- A second AI agent reviewed the first patch, which took anything `math.isfinite` takes (and so dropped the imaginary part of
+  `np.complex64`), and narrowed it to the issue's suggestion. No person has reviewed this.
 
 ## Who wrote it, and the project's rules
 

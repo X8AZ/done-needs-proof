@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T17:13:04+00:00",
+  "ran_at": "2026-12-28T17:24:43+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,9 +7,9 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/timemachines_144/claims.json",
-    "sha256": "945210f082d1ab4d4617ad43c3c517f364dc7ead9529119711464c6d90f270e1"
+    "sha256": "77839ef5e69f0fd52cbee649314f516d70885e7c36923229ff0f097a32b4da4b"
   },
-  "tree": "git commit 852480b8a121, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit bdcd74303903, plus 10 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
@@ -36,7 +36,7 @@
         "ok   report, int32: wald skipped 0 of 8, laplace skipped 0 of 8, last p-value a number",
         "ok   report, int64: wald skipped 0 of 8, laplace skipped 0 of 8, last p-value a number",
         "ok   outlier after 300 ticks, float32: skipped 0 of 301, alarm, exactly the same as Python floats",
-        "ok   missing or not a number: skipped 14 of 14",
+        "ok   missing or not a number: skipped 19 of 19",
         "p-values, skips and forecasts exactly the same before and after:",
         "Python floats with gaps",
         "Python ints",
@@ -45,7 +45,7 @@
       "timeout": 600,
       "control": {
         "file": "patch.diff",
-        "find": "+            finite = math.isfinite(y)",
+        "find": "+            finite = isinstance(y, numbers.Real) and math.isfinite(y)",
         "replace": "+            finite = isinstance(y, (int, float)) and math.isfinite(y)"
       },
       "author": "Claude Opus 5.6",
@@ -53,13 +53,13 @@
       "stdout_tail": "  Python floats\n  Python floats with gaps\n  Python ints\n  huge jumps",
       "stderr_tail": "",
       "control_run": {
-        "broke": "'+            finite = math.isfinite(y)' replaced by '+            finite = isinstance(y, (int, float)) and math.isfinite(y)' in patch.diff",
+        "broke": "'+            finite = isinstance(y, numbers.Real) and math.isfinite(y)' replaced by '+            finite = isinstance(y, (int, float)) and math.isfinite(y)' in patch.diff",
         "status": "ran",
         "exit": 1
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 136.6
+      "seconds": 61.8
     },
     {
       "id": "TIMEMACHINES-144-2",
@@ -70,7 +70,7 @@
         "after: 41 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
         "ids whose outcome changed: 0",
         "ids that disappeared: 0",
-        "new ids: tests/test_hardening.py::test_finite_numbers_that_are_not_float_instances (passed)"
+        "new ids: tests/test_hardening.py::test_finite_reals_that_are_not_float_instances (passed)"
       ],
       "control": {
         "file": "outcomes.json",
@@ -79,7 +79,7 @@
       },
       "author": "Claude Opus 5.6",
       "exit": 0,
-      "stdout_tail": "after: 41 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/test_hardening.py::test_finite_numbers_that_are_not_float_instances (passed)",
+      "stdout_tail": "after: 41 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/test_hardening.py::test_finite_reals_that_are_not_float_instances (passed)",
       "stderr_tail": "",
       "control_run": {
         "broke": "'\"tests/test_hardening.py::test_nan_on_first_tick\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests/test_hardening.py::test_nan_on_first_tick\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
@@ -88,7 +88,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.2
+      "seconds": 0.1
     }
   ]
 }

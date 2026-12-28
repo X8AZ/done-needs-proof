@@ -67,7 +67,7 @@
 "passed",
 "passed"
 ],
-"tests/test_hardening.py::test_finite_numbers_that_are_not_float_instances": [
+"tests/test_hardening.py::test_finite_reals_that_are_not_float_instances": [
 null,
 "passed"
 ],

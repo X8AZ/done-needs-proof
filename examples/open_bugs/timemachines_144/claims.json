@@ -15,7 +15,7 @@
         "ok   report, int32: wald skipped 0 of 8, laplace skipped 0 of 8, last p-value a number",
         "ok   report, int64: wald skipped 0 of 8, laplace skipped 0 of 8, last p-value a number",
         "ok   outlier after 300 ticks, float32: skipped 0 of 301, alarm, exactly the same as Python floats",
-        "ok   missing or not a number: skipped 14 of 14",
+        "ok   missing or not a number: skipped 19 of 19",
         "p-values, skips and forecasts exactly the same before and after:",
         "Python floats with gaps",
         "Python ints",
@@ -24,7 +24,7 @@
       "timeout": 600,
       "control": {
         "file": "patch.diff",
-        "find": "+            finite = math.isfinite(y)",
+        "find": "+            finite = isinstance(y, numbers.Real) and math.isfinite(y)",
         "replace": "+            finite = isinstance(y, (int, float)) and math.isfinite(y)"
       },
       "author": "Claude Opus 5.6"
@@ -38,7 +38,7 @@
         "after: 41 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
         "ids whose outcome changed: 0",
         "ids that disappeared: 0",
-        "new ids: tests/test_hardening.py::test_finite_numbers_that_are_not_float_instances (passed)"
+        "new ids: tests/test_hardening.py::test_finite_reals_that_are_not_float_instances (passed)"
       ],
       "control": {
         "file": "outcomes.json",

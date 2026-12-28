@@ -9,6 +9,7 @@ import random
 import sys
 import warnings
 import zlib
+from decimal import Decimal
 
 import numpy as np
 
@@ -54,7 +55,7 @@ for value in (np.float32(0.1), np.int32(1), np.int64(1)):
           f"wald skipped {skipped} of 8, laplace skipped {state.get('skipped', 'an unrecorded number')} of 8, "
           f"last p-value {'None' if pvalues[-1] is None else 'a number'}")
 
-# Noise with one large outlier at the end, in every numpy number type and as 0-d arrays.
+# Noise with one large outlier at the end, in every numpy number type.
 noise = [rng.gauss(0, 10) + 100 for _ in range(300)] + [250.0]
 for name in ("float16", "float32", "float64", "longdouble", "int16", "int32", "int64", "uint8", "uint64"):
     values = np.array(noise).astype(name)
@@ -63,12 +64,11 @@ for name in ("float16", "float32", "float64", "longdouble", "int16", "int32", "i
     alarm = pvalues[-1] is not None and pvalues[-1] < 1e-4
     check(f"outlier after 300 ticks, {name}", same != "not the same" and alarm,
           f"skipped {skipped} of 301, {'alarm' if alarm else 'no alarm'}, {same} as Python floats")
-values = [np.array(v) for v in noise]
-check("outlier after 300 ticks, 0-d arrays", run(values) == run(noise), f"skipped {run(values)[1]} of 301")
 
-# What is missing must stay missing.
+# What is missing must stay missing, and what is not a real number scalar is still skipped.
 bad = [float("nan"), float("inf"), np.float32("nan"), np.float32("-inf"), np.float64("nan"), None, "1.0", b"1",
-       np.str_("1"), 1j, [1.0], np.array([1.0, 2.0]), np.datetime64("2026-01-01"), np.timedelta64("NaT", "s")]
+       np.str_("1"), 1j, [1.0], np.array([1.0, 2.0]), np.datetime64("2026-01-01"), np.timedelta64("NaT", "s"),
+       np.timedelta64(5, "s"), np.complex64(1), np.bool_(True), np.array(1.0), Decimal("1")]
 clean = noise[:50]
 pvalues, skipped, _ = run(clean + bad)
 check("missing or not a number", skipped == len(bad) and pvalues[-len(bad):] == [None] * len(bad),
