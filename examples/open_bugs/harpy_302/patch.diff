@@ -1,0 +1,54 @@
+diff --git a/src/harpy/_tests/test_table/test_allocation.py b/src/harpy/_tests/test_table/test_allocation.py
+index 551ce5a..9a3be37 100644
+--- a/src/harpy/_tests/test_table/test_allocation.py
++++ b/src/harpy/_tests/test_table/test_allocation.py
+@@ -1947,3 +1947,34 @@ def test_bin_counts_assigns_points_to_the_pixel_that_contains_them():
+     )
+     square_of_point = counts.idxmax(axis=0)
+     assert square_of_point[names].to_list() == [1, 1, 2, 2]
++
++
++@pytest.mark.parametrize(("dtype", "wide_dtype"), [("uint8", "uint64"), ("int8", "int64")])
++def test_bin_counts_accepts_8_bit_labels(dtype, wide_dtype):
++    """Labels with few instances are often 8-bit, which SpatialData rejects as instance ids (#302)."""
++    adata = AnnData(
++        X=sparse.csr_matrix(np.eye(2, dtype=np.float32)),
++        obs=pd.DataFrame(index=["a", "b"]),
++        var=pd.DataFrame(index=["gene1", "gene2"]),
++    )
++    adata.obsm[_SPATIAL] = np.array([[0.5, 0.5], [1.5, 0.5]])
++    labels = np.array([[1, 2]])
++    sdata = SpatialData(
++        labels={
++            "labels": Labels2DModel.parse(labels.astype(dtype), dims=("y", "x")),
++            "wide_labels": Labels2DModel.parse(labels.astype(wide_dtype), dims=("y", "x")),
++        },
++        tables={"spots": TableModel.parse(adata)},
++    )
++
++    sdata = bin_counts(sdata, table_name="spots", labels_name="labels", output_table_name="binned")
++
++    binned = sdata.tables["binned"]
++    assert binned.obs[_INSTANCE_KEY].to_list() == [1, 2]
++    assert np.array_equal(_to_memory(binned.X).toarray(), np.eye(2))
++
++    # The ids stay integers when wider ones are appended.
++    sdata = bin_counts(sdata, table_name="spots", labels_name="wide_labels", output_table_name="binned", append=True)
++    binned = sdata.tables["binned"]
++    assert binned.obs[_INSTANCE_KEY].to_list() == [1, 2, 1, 2]
++    assert binned.obs[_INSTANCE_KEY].dtype == wide_dtype
+diff --git a/src/harpy/table/_allocation.py b/src/harpy/table/_allocation.py
+index 2bb1a8a..f7da663 100644
+--- a/src/harpy/table/_allocation.py
++++ b/src/harpy/table/_allocation.py
+@@ -916,6 +916,10 @@ def bin_counts(
+     nonzero_rows = row_sums != 0
+     summed_counts = summed_counts[nonzero_rows, :]
+     unique_labels = unique_labels[nonzero_rows]
++    # SpatialData rejects 8-bit instance ids. Widen them only to 16 bits: int64 ids would
++    # become floats when appended to a table with uint64 ids, e.g. of aggregate_points.
++    if unique_labels.dtype.itemsize == 1:
++        unique_labels = unique_labels.astype(np.uint16 if unique_labels.dtype.kind == "u" else np.int16)
+ 
+     adata = AnnData(
+         X=summed_counts, obs=pd.DataFrame(unique_labels, columns=[instance_key], index=unique_labels), var=adata_in.var
