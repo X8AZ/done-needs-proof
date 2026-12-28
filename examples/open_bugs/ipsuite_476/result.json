@@ -33,7 +33,7 @@
    "before": "1.962 +- 0.020, Var 2.30",
    "after": "0.997 +- 0.013, Var 1.04"
   },
-  "after_seed_2": "[exited with code 0]"
+  "after_seed_2": "ok   <V>/exact = 1.001 +- 0.007, Var(V)/exact = 1.07 (200000 steps, seed 2)"
  },
  "other_inputs": {
   "script": "other_inputs.py, run by check_patch.py --more",

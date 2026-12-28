@@ -46,7 +46,8 @@ and the line kept.
   report's estimate.
 - A 150 ps run of 32 copper atoms was tried as a second long check. Its error bar (about 930 bar) was too large to prove
   anything, so it is not used as evidence.
-- The rest of the integrator was not reviewed. The full run ends two error bars below 1 (0.990 ± 0.005).
+- The rest of the integrator was not reviewed. The full run ends two error bars below 1 (0.990 ± 0.005); a second
+  seed is in `result.json`.
 - One platform, Python 3.13 with the newest packages; the project pins 3.11 and `uv.lock`.
 - The issue was read through a page-reading model, not word for word.
 
