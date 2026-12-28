@@ -77,6 +77,7 @@ KEPT = ["commit 888cb7b0c1d2e3f405162738495a6b7c8d9e0f11", "token = next(tokens)
         "src/components/UserProfileCard2/ProfileHeaderView.test.tsx", "https://example.com:8080/a@b", "author: jane smith", "The password must be long.",
         base64.b64encode(b"Hello world, this is a plain text.").decode(), "ssh-ed25519 " + "AAAAC3NzaC1lZDI1NTE5" + r(48), "tokenizer: cl100k_base",
         "secret_name: db-prod", "password_file: /run/secrets/db",
+        "DNP-001   PASS        uncertainties fail", "x = total / widths**2 and 1.0 / 10.0**exp2", "usage: tool [--pass-env NAME] [--key-file x1y2z3a4b5]",
         "PASSWORD_MIN_LENGTH = 12", "JWT_SECRET=generate-with-openssl-rand-hex-32", "GIT_SHA=" + "ec4d75ab60" * 4, "STRIPE_PK=pk_" + "live_" + r(60)]
 
 
@@ -124,6 +125,15 @@ def test_ids_in_a_claude_code_log_are_kept():
     line = json.dumps({"uuid": r(30), "message": {"id": "msg_01" + r(22), "content": [{"type": "tool_use", "id": "toolu_01" + r(22)},
                       {"type": "thinking", "signature": base64.b64encode(rnd.randbytes(300)).decode()}]}})
     assert clean(line, "jsonl")[0] == line
+
+
+def test_a_word_or_an_id_does_not_take_the_log_with_it():
+    out = clean("password=uncertainties\nuncertainties here\n")[0]
+    assert "uncertainties here" in out and "password=uncertainties" not in out
+    uuid = "0b1c2d3e-1111-4222-8333-444455556666"
+    lines = json.dumps({"sessionId": uuid, "message": {"content": f"API_KEY={uuid}"}}) + "\n" + json.dumps({"sessionId": uuid}) + "\n"
+    rows = [json.loads(x) for x in clean(lines, "jsonl")[0].splitlines()]
+    assert [x["sessionId"] for x in rows] == [uuid, uuid] and uuid not in rows[0]["message"]["content"]
 
 
 def test_long_input_does_not_take_forever():

@@ -41,7 +41,7 @@ PLACEHOLDER = re.compile(r"""^[$%]|^\W*$|^(.)\1+$|^[<\[{(].*[>\]})]$|^\{\{|[xX*�
 CODE = re.compile(r"^[A-Za-z_]\w*(?:(?:\.|->|::)[A-Za-z_]\w*)+$|^(?:os|process|self|this|config|settings|env|secrets|vars|args)\b[.\[(]")
 IDS = re.compile(r"^(?:toolu|srvtoolu|msg|req|session|cse|file|trig|env|event|chatcmpl|resp|run|thread|asst|call)[_-]")
 SUMS = re.compile(r"(?:(?:sha(?:1|224|256|384|512)|md5|h1|blake2b|blake3)[-:=]|\betag\\*[\"']?: ?(?:W/)?\\*[\"']?|public[-_ ]?key\W{1,6}|image/\w{3,8};base64,)$", re.I)
-PUBLIC = re.compile(r"^(?:pk_(?:live|test)_|AC[0-9a-f]{32}$|age1|ssh-|AAAA[BCE])|/AC[0-9a-f]{32}\b")        # made to be shown around
+PUBLIC = re.compile(r"^(?:pk_(?:live|test)_|AC[0-9a-f]{32}$|age1|ssh-|AAAA[BCE]|iVBORw0KG|/9j/|R0lGOD)|/AC[0-9a-f]{32}\b")        # made to be shown around
 PROMPT = re.compile(r"^[\w.-]+@[\w.-]+:\S*[$#%>]$")
 
 
@@ -152,7 +152,7 @@ QUOTED_WORDS = re.compile(r"""(?i)\bpass(?:phrase|word)\b[^\n"]{0,40}?(?:\bis\b|
 BARE_PAIR = re.compile(r"""(?<![\w/])[\w.@-]{2,40} / ([^\s"'`<>/\\]{8,60})""")
 CSV_HEAD = re.compile(r"""(?mi)^[^\n,;\t]{0,60}?(?:[\w "-]*[,;\t])*"?(?:password|passwd|pwd|pass|secret|token|api_?key)"?(?:[,;\t][\w "-]*)*$""")
 LONE_WORDS = re.compile(r"""(?m)(?:^|["'`])((?:[a-z]{3,8} ){11,23}[a-z]{3,8})(?=["'`]|\s*$)""")
-TABLE = re.compile(r"""\b(?P<name>[A-Z0-9_]{0,50}(?:PASSWORD|PASS|SECRET|TOKEN|KEY|CREDENTIALS?)[A-Z0-9_]{0,50}(?=["'`]?(?:[ ]{2}|\t|[ ]?[|│]))|[a-z0-9_]{0,50}(?:password|passwd|secret|token|api_key)[a-z0-9_]{0,50}(?=["'`]?\s{0,30}[|│]))["'`]?(?:\s*[|│]\s*|[ ]{2,}|\t+)["'`]?(?P<bare>[^\s"'`|│\\]{6,})""")
+TABLE = re.compile(r"""\b(?P<name>[A-Z0-9_]{0,50}(?:PASSWORD|_PASS|SECRET|TOKEN|KEY|CREDENTIALS?)[A-Z0-9_]{0,50}(?=["'`]?(?:[ ]{2}|\t|[ ]?[|│]))|[a-z0-9_]{0,50}(?:password|passwd|secret|token|api_key)[a-z0-9_]{0,50}(?=["'`]?\s{0,30}[|│]))["'`]?(?:\s*[|│]\s*|[ ]{2,}|\t+)["'`]?(?P<bare>[^\s"'`|│\\]{6,})""")
 NAMED_ENTRY = re.compile(rf"""(?ix)\b(?:name|key|parametername)(?:{QUOTE})?\s*[:=]\s*(?:{QUOTE})?(?P<name>[\w./-]{{2,80}})(?:{QUOTE})?\s*,?\s*(?:\\n|\n)?[\s-]*
     (?:{QUOTE})?(?:value|stringvalue|parametervalue)(?:{QUOTE})?\s*[:=]\s*(?:(?P<q>{QUOTE})(?P<quoted>[^\n]{{3,400}}?)(?P=q)|(?P<bare>[^\s"'`,;\\]{{3,}}))""")
 HEADER = re.compile(rf"""(?ix)\b(?:proxy-)?authorization(?:{QUOTE})?\s*[:=,]\s*(?:{QUOTE})?(?:(?:bearer|basic|token|apikey|api-key|digest|key|negotiate|splunk|bot|ssws)\s+)?
@@ -235,6 +235,8 @@ def worth(v: str, strong: bool, quoted: bool, after: str = "", name: str = "") -
     """Is this value, standing next to such a name, likely to be a secret?"""
     if dull(v):
         return False
+    if re.search(r"^\w+[(\]]$", v):
+        return False
     if not strong:
         return " " not in v and tokenish(v)
     if quoted:
@@ -267,7 +269,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
         if any(n in text for n in needles):
             for m in pattern.finditer(text):
                 g = 1 if pattern.groups else 0
-                if m[g] and not dull(m[g]) and (kind != "service token" or tokenish(m[g]) or changes(m[g]) >= 0.3):
+                if m[g] and not dull(m[g]) and (kind != "service token" or tokenish(m[g]) or changes(m[g]) >= 0.3 and re.search(r"[a-z][A-Z]", m[g])):
                     add(*m.span(g), kind)
     if ids:
         return merge(hits)
@@ -283,6 +285,9 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
             if pattern is DEFAULT and not secret_name(name) and random_or_hex(v):
                 add(*m.span(part), kind)
             if pattern in (NAMED_ENTRY, TABLE, DEFAULT) and not (secret_name(name) or SECRET_ENV.search(name)):
+                continue
+            if pattern is FLAG and not secret_name(name) and secret_name(re.sub(r"[-_][a-z]+$", "", name)) \
+                    or pattern is TABLE and not re.search(r"\d", v):
                 continue
             if worth(v, strong, part == "quoted", text[m.end():m.end() + 1], name + (d.get("tail") or "")):
                 add(*m.span(part), kind)
@@ -319,7 +324,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
         if not dull(m[2]):
             add(*m.span(2), "password in a sentence")
     for m in BARE_PAIR.finditer(text):
-        if typed_password(m[1].rstrip(".,;:?)")) and re.search(r"[!#$%&*?@^]", m[1]):
+        if typed_password(m[1].rstrip(".,;:?)")) and re.search(r"[!#$%&*?@^]", m[1]) and not re.search(r"\*\*|\^", m[1]):
             add(*m.span(1), "password in a sentence")
     for m in CSV_HEAD.finditer(text) if re.search(r"[,;\t]", text) else ():
         for a, b in csv_column(text, *m.span()):
@@ -463,9 +468,12 @@ ID_KEYS = {"uuid", "parentUuid", "sessionId", "requestId", "id", "tool_use_id", 
            "sourceToolAssistantUUID", "version", "gitBranch", "cwd", "timestamp", "type", "slug", "model", "role", "userType", "toolUseID", "parentToolUseID"}
 
 
+UUID = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
+
+
 def spreads(v: str) -> bool:
-    """Whether to remove this value everywhere else as well. A password such as `postgres` would take half the log with it."""
-    return len(v) >= 12 or len(v) >= 7 and any(c.isdigit() for c in v) and any(not c.isdigit() for c in v)
+    """Whether to remove this value everywhere else as well. A password that is an ordinary word would take half the log with it."""
+    return len(v) >= 7 and any(c.isdigit() for c in v) and any(not c.isdigit() for c in v) or len(v) >= 12 and changes(v) > 0.3 and not v.islower()
 
 
 class Cleaner:
@@ -587,7 +595,7 @@ class Cleaner:
             if isinstance(thing, list):
                 return [deep(v) for v in thing]
             if isinstance(thing, dict):
-                return {deep(k): deep(v) for k, v in thing.items()}
+                return {deep(k): v if k in ID_KEYS and isinstance(v, str) and UUID.fullmatch(v) else deep(v) for k, v in thing.items()}
             return thing
         if isinstance(draft, str):
             return deep(draft)
