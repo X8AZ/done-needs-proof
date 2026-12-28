@@ -1,0 +1,66 @@
+{
+  "claims": [
+    {
+      "id": "QALG-286-1",
+      "claim": "At commit 88c4630082ea the report's example makes 68 objective calls and UMDA reports 60, with callback counts 20, 40, 60; with patch.diff applied it reports 68 and 20, 44, 68, and finds the same best value",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'qiskit-algorithms @ git+https://github.com/qiskit-community/qiskit-algorithms@88c4630082eadb30ff7b1e4775e41725beb343a3' --with qiskit==2.2.3 --with numpy==2.3.5 --with scipy==1.16.3 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "callback (reported, really made): [(20, 20), (40, 44), (60, 68)]",
+        "result.nfev: 60",
+        "after the patch: exit 0",
+        "callback (reported, really made): [(20, 20), (44, 44), (68, 68)]",
+        "result.nfev: 68",
+        "calls really made: 68",
+        "what UMDA finds is identical before and after: True"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            nfev += len(self._generation)",
+        "replace": "+            nfev += self._size_gen"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "QALG-286-2",
+      "claim": "In the recorded runs of the project's tests (all except test/gradients and test/time_evolvers) no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 344 passed, 0 failed, 20 skipped, 0 xfailed, 0 xpassed",
+        "after: 345 passed, 0 failed, 20 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: test.optimizers.test_umda.TestUMDA::test_nfev (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"test.optimizers.test_umda.TestUMDA::test_callback\": [\"passed\", \"passed\"]",
+        "replace": "\"test.optimizers.test_umda.TestUMDA::test_callback\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "QALG-286-3",
+      "claim": "Over 216 settings of UMDA result.nfev was wrong in 90 and a callback count in 58 before patch.diff, none after it, and every result.x and result.fun is bit for bit the same",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'qiskit-algorithms @ git+https://github.com/qiskit-community/qiskit-algorithms@88c4630082eadb30ff7b1e4775e41725beb343a3' --with qiskit==2.2.3 --with numpy==2.3.5 --with scipy==1.16.3 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "settings: 216, stopped before maxiter: 114",
+        "result.nfev wrong: 90",
+        "a callback count wrong: 58",
+        "after the patch: exit 0",
+        "result.nfev wrong: 0",
+        "a callback count wrong: 0",
+        "what UMDA finds is identical before and after: True"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        result.nfev = nfev",
+        "replace": "+        result.nfev = nfev - 1"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

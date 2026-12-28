@@ -1,0 +1,98 @@
+diff --git a/qiskit_algorithms/optimizers/umda.py b/qiskit_algorithms/optimizers/umda.py
+index 140524d..539e249 100644
+--- a/qiskit_algorithms/optimizers/umda.py
++++ b/qiskit_algorithms/optimizers/umda.py
+@@ -1,6 +1,6 @@
+ # This code is part of a Qiskit project.
+ #
+-# (C) Copyright IBM 2018, 2025.
++# (C) Copyright IBM 2018, 2026.
+ #
+ # This code is licensed under the Apache License, Version 2.0. You may
+ # obtain a copy of this license in the LICENSE.txt file in the root directory
+@@ -221,7 +221,7 @@ class UMDA(Optimizer):
+ 
+         self._best_cost_global = 999999999999
+         self._best_ind_global = None
+-        history = []
++        nfev = 0
+         self._evaluations = np.array(0)
+ 
+         self._vector = self._initialization()
+@@ -233,12 +233,13 @@ class UMDA(Optimizer):
+ 
+         for _ in range(self._maxiter):
+             self._check_generation(fun)
++            # includes the individuals carried over from the previous generation
++            nfev += len(self._generation)
+             self._truncation()
+             self._update_vector()
+ 
+             best_mae_local: float = min(self._evaluations)
+ 
+-            history.append(best_mae_local)
+             best_ind_local = np.where(self._evaluations == best_mae_local)[0][0]
+             best_ind_local = self._generation[best_ind_local]
+ 
+@@ -254,15 +255,13 @@ class UMDA(Optimizer):
+                     break
+ 
+             if self.callback is not None:
+-                self.callback(
+-                    len(history) * self._size_gen, self._best_ind_global, self._best_cost_global
+-                )
++                self.callback(nfev, self._best_ind_global, self._best_cost_global)
+ 
+             self._new_generation()
+ 
+         result.x = self._best_ind_global
+         result.fun = self._best_cost_global
+-        result.nfev = len(history) * self._size_gen
++        result.nfev = nfev
+ 
+         return result
+ 
+diff --git a/releasenotes/notes/fix-umda-nfev-3b7d1c9e52a8f046.yaml b/releasenotes/notes/fix-umda-nfev-3b7d1c9e52a8f046.yaml
+new file mode 100644
+index 0000000..14fa9a5
+--- /dev/null
++++ b/releasenotes/notes/fix-umda-nfev-3b7d1c9e52a8f046.yaml
+@@ -0,0 +1,7 @@
++---
++fixes:
++  - |
++    :class:`.UMDA` now reports the number of objective function evaluations it really made, in
++    ``nfev`` of the result and in the count passed to the ``callback``. The evaluations of the
++    individuals carried over from one generation to the next were left out before, so the reported
++    counts are now higher. The optimization itself is unchanged.
+diff --git a/test/optimizers/test_umda.py b/test/optimizers/test_umda.py
+index 54bf326..b757acc 100644
+--- a/test/optimizers/test_umda.py
++++ b/test/optimizers/test_umda.py
+@@ -91,3 +91,26 @@ class TestUMDA(QiskitAlgorithmsTestCase):
+ 
+         self.assertEqual(len(fvals), 1)
+         self.assertIsInstance(fvals[0], float)
++
++    def test_nfev(self):
++        """Test the reported evaluation counts are the calls made to the objective."""
++        algorithm_globals.random_seed = 12345
++        num_calls = 0
++        nfevs, expected = [], []
++
++        def objective(x):
++            nonlocal num_calls
++            num_calls += 1
++            return float(np.dot(x, x))
++
++        def store_nfev(nfev, *_):
++            nfevs.append(nfev)
++            expected.append(num_calls)
++
++        optimizer = UMDA(maxiter=3, size_gen=20, callback=store_nfev)
++        res = optimizer.minimize(objective, x0=np.zeros(2))
++
++        # 20 new individuals per generation, plus 4 carried over from the second one on
++        self.assertListEqual(expected, [20, 44, 68])
++        self.assertListEqual(nfevs, expected)
++        self.assertEqual(res.nfev, num_calls)

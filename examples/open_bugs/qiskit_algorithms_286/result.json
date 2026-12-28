@@ -1,0 +1,131 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/qiskit-community/qiskit-algorithms",
+  "licence": "Apache-2.0",
+  "commit": "88c4630082eadb30ff7b1e4775e41725beb343a3",
+  "commit_date": "2026-10-16T17:57:57+02:00",
+  "issue": {
+    "id": "qiskit-community/qiskit-algorithms#286",
+    "title": "UMDA undercounts objective evaluations in nfev and callback",
+    "opened": "2026-12-01",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page was not opened. It says the report suggests a fix but not which. Its numbers reproduced exactly."
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "The project's test/ folder was moved out of the working copy before any code was read and put back after the fix was written and checked with reproduce.py and other_inputs.py. The fix did not change after that; the regression test and release note were written then.",
+    "The baseline ran in a separate, unpatched clone in the same environment. That clone contained the tests; only its file names were listed before the fix was written."
+  ],
+  "cause": "_new_generation carries int(0.4 * selected) individuals over and _check_generation evaluates them again, but nfev and the callback count were len(history) * size_gen.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "qiskit_algorithms/optimizers/umda.py: 6 lines added, 7 removed (one of each is the copyright year)",
+    "test": "test/optimizers/test_umda.py: 23 lines added (1 test)",
+    "release_note": "7 lines, asked for by CONTRIBUTING.md"
+  },
+  "environment": {
+    "python": "3.12.3, Linux x86_64",
+    "install": "wheels only; the clone installed editable without its dependencies, tests run from the root of each clone, whose own code was imported (path checked)",
+    "packages": [
+      "ast-serialize==0.13.1",
+      "astroid==4.4.2",
+      "black==26.12.0",
+      "click==8.5.1",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "ddt==1.7.2",
+      "dill==0.4.1",
+      "fonttools==4.69.1",
+      "iniconfig==2.3.1",
+      "isort==9.0.2",
+      "kiwisolver==1.5.1",
+      "librt==0.17.0",
+      "matplotlib==3.11.2",
+      "mccabe==0.7.0",
+      "mypy==2.5.0",
+      "mypy-extensions==1.2.0",
+      "networkx==3.7",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pathspec==1.1.1",
+      "pillow==13.0.0",
+      "platformdirs==4.16.0",
+      "pluggy==1.7.0",
+      "psutil==7.2.2",
+      "pygments==2.21.1",
+      "pylatexenc==2.11",
+      "pylint==4.2.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "pytokens==0.4.1",
+      "qiskit==2.6.3",
+      "qiskit-aer==0.18.4",
+      "rustworkx==0.18.1",
+      "scipy==1.18.1",
+      "stevedore==5.10.0",
+      "tomlkit==0.15.3",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6"
+    ]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 QISKIT_PARALLEL=FALSE python -m pytest -p no:cacheprovider -q -rfEs --durations=5 --junitxml=FILE --ignore=test/gradients --ignore=test/time_evolvers test",
+    "scope": "364 of the project's 607 tests, one process (pytest-xdist not installed). Left out: test/gradients (158) and test/time_evolvers (85), which do not mention UMDA. The project itself runs its tests with stestr.",
+    "aborted_run": "A first baseline of all 607 tests was stopped after about 20 minutes, at about 143 tests, on a machine with load 17 to 20 on 4 processors. It is not counted.",
+    "baseline": {
+      "passed": 344,
+      "failed": 0,
+      "skipped": 20,
+      "seconds": 755
+    },
+    "after": {
+      "passed": 345,
+      "failed": 0,
+      "skipped": 20,
+      "seconds": 728
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "test/optimizers/test_umda.py::TestUMDA::test_nfev"
+    ],
+    "regressions": 0,
+    "skipped_in_both": [
+      "test.minimum_eigensolvers.test_sampling_vqe.TestSamplerVQE::test_batch_evaluate_slsqp_1",
+      "test.optimizers.test_optimizers.TestOptimizerSerialization::test_bobyqa",
+      "test.optimizers.test_optimizers.TestOptimizerSerialization::test_imfil",
+      "test.optimizers.test_optimizers.TestOptimizers::test_nlopt_1",
+      "test.optimizers.test_optimizers.TestOptimizers::test_nlopt_2",
+      "test.optimizers.test_optimizers.TestOptimizers::test_nlopt_3",
+      "test.optimizers.test_optimizers.TestOptimizers::test_nlopt_4",
+      "test.optimizers.test_optimizers.TestOptimizers::test_nlopt_5",
+      "test.optimizers.test_optimizers.TestOptimizers::test_nlopt_6",
+      "test.optimizers.test_optimizers.TestOptimizers::test_nlopt_7",
+      "test.optimizers.test_optimizers.TestOptimizers::test_spsa",
+      "test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_bobyqa",
+      "test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_imfil",
+      "test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_snobfit",
+      "test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_snobfit_missing_bounds_1__None__",
+      "test.optimizers.test_optimizers_scikitquant.TestOptimizers::test_snobfit_missing_bounds_2_____1__1____None__None____",
+      "test.test_amplitude_estimators.TestTranspiler::test_transpiler_mlae",
+      "test.test_grover.TestGrover::test_iterations_with_good_state_sample_from_iterations_1__1__2__3_",
+      "test.test_grover.TestGrover::test_iterations_with_good_state_sample_from_iterations_2_None",
+      "test.test_grover.TestGrover::test_iterations_with_good_state_sample_from_iterations_3_2"
+    ],
+    "skipped_note": "11 need nlopt or scikit-quant, not installed; 9 are switched off by the project. Skipped is not passed."
+  },
+  "new_test_without_the_fix": "1 failed ([20, 40, 60] != [20, 44, 68]), 4 passed in test_umda.py. With the fix: 5 passed.",
+  "existing_coverage": "No existing test checks the value of UMDA's nfev or callback count.",
+  "reporters_versions": "check_patch.py was run with qiskit 2.2.3, numpy 2.3.5 and scipy 1.16.3 on Linux; the report used Windows. The project's tests were not run with them.",
+  "other_inputs": "other_inputs.py, 216 settings: nfev wrong in 90 before and 0 after, callback count wrong in 58 before and 0 after, x and fun identical",
+  "style": "black --check and pylint clean on both Python files; mypy reports nothing in umda.py. Docs build and spell check not run.",
+  "policy": "No AI rule in the repository, but CONTRIBUTING.md follows the general Qiskit guidelines, whose docs/devguide/contributing.md (main, read 2026-12-28) allows AI help with conditions: a person submits and does all communication, understands and can explain the code, and discloses the use; agents may not post. ../policies.jsonl lists this repository as silent, which misses that link.",
+  "limits": [
+    "One platform and one Python version.",
+    "No person has reviewed this.",
+    "No second agent has reviewed this yet."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not reviewed"
+}
