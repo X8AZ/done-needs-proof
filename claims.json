@@ -5,8 +5,9 @@
       "claim": "The checker's own unit tests pass",
       "cmd": "python -m pytest -q -x -p no:cacheprovider tests/test_done_check.py",
       "expect_tests": {
-        "passed": 282
+        "passed": 283
       },
+      "timeout": 1800,
       "control": {
         "file": "done_check.py",
         "find": "if returncode != want_exit:",

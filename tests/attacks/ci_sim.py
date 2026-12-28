@@ -67,7 +67,7 @@ def simulate(base: Path, change: Path, tmp: Path, approvers: tuple = (), extra: 
                 (work / wanted.group(1)).write_text("".join(a + "\n" for a in approvers), encoding="utf-8")
                 continue
             line = line.replace("done_check.py", "done_check.py" + "".join(" " + w for w in extra))
-            p = subprocess.run(["bash", "-c", line], cwd=str(work), env=env, capture_output=True, text=True, timeout=900)
+            p = subprocess.run(["bash", "-c", line], cwd=str(work), env=env, capture_output=True, text=True, timeout=3600)
             out += p.stdout + p.stderr
             rc = rc or p.returncode
     return kit.Run(rc, out.strip(), change_dir / "claims_report.json")

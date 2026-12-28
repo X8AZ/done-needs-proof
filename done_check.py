@@ -936,6 +936,12 @@ class _LoadShape(ast.NodeTransformer):
         return ast.Constant(None)
     visit_Constant = visit_JoinedStr = visit_Lambda
 
+    def visit_List(self, node):                         # a table of values is a value, whatever its length
+        shape = self.generic_visit(node)
+        parts = [*shape.keys, *shape.values] if isinstance(shape, ast.Dict) else shape.elts
+        return ast.Constant(None) if all(isinstance(p, ast.Constant) for p in parts) else shape
+    visit_Tuple = visit_Set = visit_Dict = visit_List
+
     def visit_Expr(self, node):                         # a call made while loading (print("ok")) is kept word for word
         return ast.Pass() if isinstance(node.value, ast.Constant) else node
 
@@ -1640,7 +1646,7 @@ def check_claim(claim: dict, root: Path, env: dict, secret: dict, wrap=(), why_r
                 elif "find" in control and not i and adds_a_stop(control):
                     stopped = "the edit stops the program instead of changing a result"
                 else:
-                    stopped = merely_stopped(claim, code, out, err, tests) or early * (code != claim.get("expect_exit", 0))
+                    stopped = merely_stopped(claim, code, out, err, tests) or early * (code not in (0, claim.get("expect_exit", 0)))
                 if red != "PASS" and not stopped:
                     break
                 green, ended = green or what * (red == "PASS"), ended or f"with {what}, {stopped}" * (red != "PASS")

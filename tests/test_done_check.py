@@ -1057,6 +1057,18 @@ def test_a_program_that_only_ends_early_has_not_seen_the_work(tmp_path):
     assert rc == 2 and "JSONDecodeError" in r["g"]["detail"]
 
 
+def test_a_longer_table_is_another_value_not_a_file_that_cannot_be_loaded(tmp_path):
+    """And a run that ends with exit 0 has not crashed, also where the claim expects another exit code."""
+    def problem(old, new):
+        return dc.edit_problem({"file": "a.py"}, old, new)
+    assert not problem("K = ['fft']\n", "K = ['fft', 'dct']\n") and not problem("K = {'a': (1, 2)}\n", "K = {}\n")
+    assert problem("K = [f]\n", "K = [f, g]\n") and problem("K = ['fft']\n", "Q = ['fft']\n") and problem("K = 1\n", "K = 1\nprint(1)\n")
+    cli = "import plugins\nif 'x' not in plugins.known():\n    print('unknown')\n    raise SystemExit(127)\n"
+    files = {"plugins.py": "from os import sep\n\n\ndef known():\n    return ['fft']\n", "check.py": cli}
+    added = {"file": "plugins.py", "find": "import sep\n\n\ndef known():\n    return ['fft'", "replace": "import sep, path\n\n\ndef known():\n    return ['x'"}
+    assert run(tmp_path, [claim(expect="unknown", expect_exit=127, control=added)], files=files)[0] == 0
+
+
 def test_a_check_that_notices_only_that_the_file_was_edited(tmp_path):
     size = dict(WORK, **{"check.py": "import os\nassert os.path.getsize('work.py') == 26\nprint('total 3')\n"})
     longer = {"file": "work.py", "find": "return 3", "replace": "return 44"}

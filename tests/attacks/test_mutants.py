@@ -308,6 +308,11 @@ CASES += [] if OLD else [("0.2", name, what, fn) for name, what, fn in EXTRA]
 FAST = () if OLD else ("--fast",)
 
 
+def timeouts(run) -> list:
+    """Claims that ran out of time: that makes a run red as well, on a slow machine without any break being noticed."""
+    return [(r["id"], r["detail"]) for r in (run.report or {}).get("results", []) if str(r.get("detail")).startswith("timeout after")]
+
+
 @pytest.fixture(scope="module")
 def simulated(tmp_path_factory):
     """One simulated CI run per mutant, started in the background; a test waits only for its own."""
@@ -322,7 +327,8 @@ def simulated(tmp_path_factory):
             with open(os.environ["DNP_MUTANT_LOG"], "a", encoding="utf-8") as log:
                 log.write(json.dumps({"name": name, "target": target, "what": what, "exit": run.rc, "red": ci_sim.red(run),
                                       "target_verdict": run.verdicts.get(target), "not_pass": sorted(
-                                          i for i, v in run.verdicts.items() if v != "PASS")}) + "\n")
+                                          i for i, v in run.verdicts.items() if v != "PASS"),
+                                      "timed_out": sorted(i for i, d in timeouts(run))}) + "\n")
         return run
 
     pool = ThreadPoolExecutor(max_workers=int(os.environ.get("DNP_JOBS", min(4, os.cpu_count() or 1))))
@@ -343,3 +349,4 @@ def test_unbroken_repository_is_green(simulated):
 def test_planted_break_turns_ci_red(simulated, target, name, what):
     run = simulated[name].result()
     assert ci_sim.red(run), f"{what}: simulated CI stayed green.\n{run!r}"
+    assert not timeouts(run), f"{what}: red, but because a claim ran out of time, which shows nothing: {timeouts(run)}"
