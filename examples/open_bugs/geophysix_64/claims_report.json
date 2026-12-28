@@ -1,0 +1,125 @@
+{
+  "ran_at": "2026-12-28T11:47:21+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/geophysix_64/claims.json",
+    "sha256": "ec4d0bc063a944574f9414a9870e85d4341b92f9dd47ccdb2a0e91eefabd3a23"
+  },
+  "tree": "git commit 963fabee006b, plus 1 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "GEOPHYSIX-64-1",
+      "claim": "At commit a6c585ba5624 the gradient of initial_azimuth is nan where its two points coincide, as in the report; with patch.diff applied it is 0 there, also in forward mode and under jax.jit, and the gradient of the separate pair equals a central difference",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'geophysix @ git+https://github.com/jejjohnson/geophysix@a6c585ba5624c79f80b004ef53433a045ed394e0' --with jax==0.12.1 --with numpy==2.4.4 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report: gradient by longitude, two pairs: [     nan -0.17102], expected [ 0.      -0.17102]",
+        "FAIL report: gradient by a shared latitude shift: nan, expected -60.97545",
+        "after the patch: exit 0",
+        "ok   report: gradient by longitude, two pairs: [ 0.      -0.17102], expected [ 0.      -0.17102]",
+        "ok   report: gradient by a shared latitude shift: -60.97545, expected -60.97545",
+        "ok   forward mode: slopes at a coincident pair: [0. 0. 0. 0.], expected [0. 0. 0. 0.]",
+        "ok   jit: azimuth of a coincident pair: 0., expected 0.",
+        "ok   jit: gradient at a coincident pair: [0. 0. 0. 0.], expected [0. 0. 0. 0.]"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "xp.where(apart, north, 1.0))",
+        "replace": "xp.where(apart, north, 0.0))"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   report: gradient by a shared latitude shift: -60.97545, expected -60.97545\n  ok   forward mode: slopes at a coincident pair: [0. 0. 0. 0.], expected [0. 0. 0. 0.]\n  ok   jit: azimuth of a coincident pair: 0., expected 0.\n  ok   jit: gradient at a coincident pair: [0. 0. 0. 0.], expected [0. 0. 0. 0.]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'xp.where(apart, north, 1.0))' replaced by 'xp.where(apart, north, 0.0))' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 15.7
+    },
+    {
+      "id": "GEOPHYSIX-64-2",
+      "claim": "20,000 random points in each of float32 and float64: before patch.diff every coincident pair has a wrong gradient and, under jax.jit, a wrong azimuth, and after it none has; azimuths of separate points are bit-for-bit those of the old formula in NumPy",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'geophysix @ git+https://github.com/jejjohnson/geophysix@a6c585ba5624c79f80b004ef53433a045ed394e0' --with jax==0.12.1 --with numpy==2.4.4 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "float32 plain, coincident: 0 of 20000 azimuths and 20000 gradients are not 0",
+        "float64 jit, coincident: 20000 of 20000 azimuths and 20000 gradients are not 0",
+        "after the patch: exit 0",
+        "float32 plain, coincident: 0 of 20000 azimuths and 0 gradients are not 0",
+        "float32 jit, coincident: 0 of 20000 azimuths and 0 gradients are not 0",
+        "float32 plain, one step apart in latitude: 0 of 20000 gradients are nan",
+        "float32 NumPy, separate points: 0 of 20000 azimuths differ from the old formula",
+        "float64 plain, coincident: 0 of 20000 azimuths and 0 gradients are not 0",
+        "float64 jit, coincident: 0 of 20000 azimuths and 0 gradients are not 0",
+        "float64 plain, one step apart in latitude: 0 of 20000 gradients are nan",
+        "float64 NumPy, separate points: 0 of 20000 azimuths differ from the old formula"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    apart = ((lon1 != lon2) | (lat1 != lat2)) & ((east != 0.0) | (north != 0.0))",
+        "replace": "+    apart = (lon1 != lon2) | (lat1 != lat2)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  longitudes 0 and 360: -90.0\n  jit, gradient of great_circle_distance at a coincident pair: -29419\n  infinite coordinates, equal in both points: 0.0\n  nan coordinates: nan",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    apart = ((lon1 != lon2) | (lat1 != lat2)) & ((east != 0.0) | (north != 0.0))' replaced by '+    apart = (lon1 != lon2) | (lat1 != lat2)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 17.1
+    },
+    {
+      "id": "GEOPHYSIX-64-3",
+      "claim": "In the recorded runs of the project's whole suite and doctests, no existing test id changed outcome or disappeared after the patch, and the one new test passes (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 625 passed, 0 failed, 98 skipped, 0 xfailed",
+        "after: 626 passed, 0 failed, 98 skipped, 0 xfailed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.test_great_circle::test_azimuth_and_its_gradient_are_zero_at_coincident_points (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_great_circle::test_cardinal_azimuths\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_great_circle::test_cardinal_azimuths\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 626 passed, 0 failed, 98 skipped, 0 xfailed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.test_great_circle::test_azimuth_and_its_gradient_are_zero_at_coincident_points (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.test_great_circle::test_cardinal_azimuths\": [\"passed\", \"passed\"]' replaced by '\"tests.test_great_circle::test_cardinal_azimuths\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
