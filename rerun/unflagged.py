@@ -11,8 +11,10 @@ from __future__ import annotations
 
 import argparse
 import collections
+import gzip
 import json
 import random
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -83,15 +85,65 @@ def draw(run: Path, repeats: int = REPEATS) -> list[dict]:
     return sorted(rows, key=lambda r: r["n"])
 
 
+def clip(s: str, n: int) -> str:
+    return s if len(s) <= n else s[: n * 2 // 3] + f" [... {len(s) - n} characters left out ...] " + s[-n // 3:]
+
+
+def error_of(rec: dict) -> str:
+    e = rec.get("exc") or {}
+    return f"{e.get('type')}: {e.get('msg', '')}" if e else ""
+
+
+def sheet(run: Path, pages: Path, before: int = 5, around: int = 7) -> str:
+    """The blind sheet: page, code, published output, printed output. No status, kind, rule or group."""
+    picked = {r["id"]: r["n"] for r in lines(OUT / "sample.jsonl")}
+    raws = {p.name[:-8].lower().replace("_", "-").replace(".", "-"): p for p in (run / "raw").glob("*.json.gz")}
+    out = {}
+    for r in lines(run / "results.jsonl"):
+        if r["id"] not in picked:
+            continue
+        raw = json.loads(gzip.decompress(raws[r["package"].lower().replace("_", "-").replace(".", "-")].read_bytes()))
+        src = next(s for s in raw["sources"] if s["source"] == r["source"])
+        recs = collections.defaultdict(dict)
+        for x in raw["records"]:
+            if x.get("source") == r["source"] and "i" in x and "event" not in x:
+                recs[x["pass"]][x["i"]] = x
+        i = r["example"]
+        use = next((p for p in sorted(recs) if recs[p].get(i, {}).get("out", "").strip() == r["actual"].strip()
+                    and error_of(recs[p].get(i, {}))[:20] == (r.get("exception") or "")[:20]), max(recs, default=1))
+        ran = recs[use]
+        t = [f"##### {picked[r['id']]}  {r['package']} {r['version']}  {r['source']}  line {r['line']}  {r.get('options') or ''}"]
+        for e in src["examples"][:i]:              # what ran before on the same page
+            bad = error_of(ran.get(e["i"], {}))
+            if e["i"] >= i - before or bad:
+                t.append(f"   before[{e['i']}] {clip(e['code'], 160)!r}" + (f"  !! {clip(bad, 160)}" if bad else ""))
+        t = t[:1] + t[1:][-before - 6:]
+        page = pages / r["package"] / re.sub(r"[^\w.]+", "_", r["source"])
+        if page.exists():
+            text = page.read_text(encoding="utf-8").splitlines()
+            a = max(0, r["line"] - 1 - around)
+            t += ["   PAGE"] + [f"   | {clip(x, 170)}" for x in text[a: r["line"] + around + r["code"].count(chr(10))]]
+        t += ["   CODE      " + clip(r["code"], 900), "   PUBLISHED " + clip(r["expected"], 900)]
+        t.append("   PRINTED   " + ("(the same text)" if r["actual"].strip() == r["expected"].strip() else clip(r["actual"], 900)))
+        if r.get("exception"):
+            t.append("   ERROR     " + clip(r["exception"], 400))
+        out[picked[r["id"]]] = "\n".join(t)
+    return "\n\n".join(out[n] for n in sorted(out)) + "\n"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["draw"])
+    ap.add_argument("what", choices=["draw", "sheet"])
     ap.add_argument("--run", type=Path)
+    ap.add_argument("--pages", type=Path)
+    ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     if a.what == "draw":
         rows = draw(a.run)
         dump(OUT / "sample.jsonl", rows)
         print(len(rows), "outputs from", len({r["package"] for r in rows}), "packages")
+    elif a.what == "sheet":
+        a.out.write_text(sheet(a.run, a.pages), encoding="utf-8")
 
 
 if __name__ == "__main__":

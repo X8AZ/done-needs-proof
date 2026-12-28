@@ -1,0 +1,200 @@
+{"n": 1, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 2, "label": "omitted_import", "how": "re-run", "note": "page never imports graphblas as gb; with it the shown value comes"}
+{"n": 3, "label": "same", "how": "sheet", "note": ""}
+{"n": 4, "label": "page_gap", "how": "page", "note": "needs a controller and an included example file"}
+{"n": 5, "label": "rig", "how": "source", "note": "the grid needs the optional package matrepr; the first line is the same"}
+{"n": 6, "label": "omitted_import", "how": "re-run", "note": "page imports sympy only; with import vector the shown value comes"}
+{"n": 7, "label": "same", "how": "sheet", "note": ""}
+{"n": 8, "label": "rig", "how": "sheet", "note": "continuation lines without '...' were read as output"}
+{"n": 9, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 10, "label": "same", "how": "sheet", "note": ""}
+{"n": 11, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 12, "label": "rig", "how": "sheet", "note": "'<output omitted>' is a placeholder, not an output"}
+{"n": 13, "label": "same", "how": "sheet", "note": ""}
+{"n": 14, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 15, "label": "random", "how": "sheet", "note": "unseeded random values"}
+{"n": 16, "label": "random", "how": "sheet", "note": "unseeded random values"}
+{"n": 17, "label": "random", "how": "sheet", "note": "the current time"}
+{"n": 18, "label": "same", "how": "sheet", "note": ""}
+{"n": 19, "label": "changed", "how": "sheet", "note": "the configuration has a new section (locale) the page does not show", "weight_to_user": "low", "inherited": false}
+{"n": 20, "label": "page_gap", "how": "page", "note": "uses an object from another page or a hidden set-up"}
+{"n": 21, "label": "same", "how": "sheet", "note": ""}
+{"n": 22, "label": "omitted_import", "how": "re-run", "note": "math, numpy and the package import are missing; with them True"}
+{"n": 23, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 24, "label": "omitted_import", "how": "re-run", "note": "page imports sympy only; with import vector the shown value comes"}
+{"n": 25, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 26, "label": "changed", "how": "page", "note": "page shows bytes for bytes input and says bytearray output matches bytearray input; the release always returns a bytearray", "weight_to_user": "low", "inherited": false}
+{"n": 27, "label": "same", "how": "sheet", "note": ""}
+{"n": 28, "label": "same", "how": "sheet", "note": ""}
+{"n": 29, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 30, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 31, "label": "omitted_import", "how": "re-run", "note": "SINT is not imported on the page (the text says types import from pycomm3); with it the shown value comes"}
+{"n": 32, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 33, "label": "rig", "how": "sheet", "note": "commands of the pyOCD console, not Python"}
+{"n": 34, "label": "page_gap", "how": "sheet", "note": "needs an open Google worksheet"}
+{"n": 35, "label": "same", "how": "sheet", "note": ""}
+{"n": 36, "label": "changed", "how": "page", "note": "page says an expression is not evaluated until simplify(), then prints the simplified form without calling it; the release prints it unevaluated", "weight_to_user": "high", "inherited": false}
+{"n": 37, "label": "omitted_import", "how": "re-run", "note": "imports missing in this section; with them the shown value comes"}
+{"n": 38, "label": "cosmetic", "how": "sheet", "note": "OrderedDict is now a dict in the same order; the values are equal"}
+{"n": 39, "label": "author_machine", "how": "sheet", "note": "a path on the author's machine"}
+{"n": 40, "label": "changed", "how": "page", "note": "the query selects one column, the shown row has two values; every neighbouring example shows one. By reading only: needs a server", "weight_to_user": "low", "inherited": false}
+{"n": 41, "label": "rig", "how": "page", "note": "session inside the project's own command-line shell"}
+{"n": 42, "label": "cosmetic", "how": "sheet", "note": "the same error in other words"}
+{"n": 43, "label": "same", "how": "sheet", "note": ""}
+{"n": 44, "label": "author_machine", "how": "sheet", "note": "memory or time measured on the author's machine"}
+{"n": 45, "label": "page_gap", "how": "page", "note": "needs a running database server and a client the page does not create"}
+{"n": 46, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 47, "label": "changed", "how": "page", "note": "page shows XML printed by an assignment; the call prints nothing", "weight_to_user": "low", "inherited": false}
+{"n": 48, "label": "changed", "how": "re-run", "note": "page shows text keys (key-1), the release gives bytes (b'key-1'); the row itself failed because the page's optional 'del db' step had run", "weight_to_user": "low", "inherited": false}
+{"n": 49, "label": "omitted_import", "how": "re-run", "note": "import optree missing before the prompts; with it the shown value comes"}
+{"n": 50, "label": "same", "how": "sheet", "note": ""}
+{"n": 51, "label": "random", "how": "sheet", "note": "unseeded random values"}
+{"n": 52, "label": "changed", "how": "page", "note": "page says an expression is not evaluated until simplify(), then prints the simplified form without calling it; the release prints it unevaluated", "weight_to_user": "high", "inherited": false}
+{"n": 53, "label": "same", "how": "sheet", "note": ""}
+{"n": 54, "label": "random", "how": "sheet", "note": "unseeded random values"}
+{"n": 55, "label": "same", "how": "sheet", "note": ""}
+{"n": 56, "label": "same", "how": "sheet", "note": ""}
+{"n": 57, "label": "cosmetic", "how": "sheet", "note": "last decimals or noise around zero"}
+{"n": 58, "label": "same", "how": "sheet", "note": ""}
+{"n": 59, "label": "rig", "how": "sheet", "note": "'<output omitted>' is a placeholder, not an output"}
+{"n": 60, "label": "same", "how": "sheet", "note": ""}
+{"n": 61, "label": "same", "how": "sheet", "note": ""}
+{"n": 62, "label": "omitted_import", "how": "re-run", "note": "page never imports graphblas as gb; with it the shown value comes"}
+{"n": 63, "label": "page_gap", "how": "page", "note": "needs a running database server and a client the page does not create"}
+{"n": 64, "label": "same", "how": "sheet", "note": ""}
+{"n": 65, "label": "same", "how": "sheet", "note": ""}
+{"n": 66, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 67, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 68, "label": "same", "how": "sheet", "note": ""}
+{"n": 69, "label": "author_machine", "how": "sheet", "note": "memory or time measured on the author's machine"}
+{"n": 70, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 71, "label": "rig", "how": "re-run", "note": "the trace goes to a log stream the tool does not keep; run by hand it appears"}
+{"n": 72, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 73, "label": "same", "how": "sheet", "note": ""}
+{"n": 74, "label": "same", "how": "sheet", "note": ""}
+{"n": 75, "label": "omitted_import", "how": "re-run", "note": "import optree missing before the prompts; with it the shown value comes"}
+{"n": 76, "label": "page_gap", "how": "page", "note": "uses an object from another page or a hidden set-up"}
+{"n": 77, "label": "same", "how": "sheet", "note": ""}
+{"n": 78, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 79, "label": "omitted_import", "how": "re-run", "note": "SINT is not imported on the page (the text says types import from pycomm3); with it the shown value comes"}
+{"n": 80, "label": "page_gap", "how": "sheet", "note": "needs the reader's own data file"}
+{"n": 81, "label": "rig", "how": "page", "note": "session inside the project's own command-line shell"}
+{"n": 82, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 83, "label": "omitted_import", "how": "re-run", "note": "loader not imported; with it the shown table comes"}
+{"n": 84, "label": "page_gap", "how": "re-run", "note": "the page's optional 'del db' step had run, the text says to skip it; with an open database None"}
+{"n": 85, "label": "same", "how": "sheet", "note": ""}
+{"n": 86, "label": "same", "how": "sheet", "note": ""}
+{"n": 87, "label": "cosmetic", "how": "re-run", "note": "same quantity and unit, longer printed form"}
+{"n": 88, "label": "rig", "how": "re-run", "note": "log lines go to stderr and the module was already imported; by hand three of the four lines appear"}
+{"n": 89, "label": "same", "how": "sheet", "note": ""}
+{"n": 90, "label": "changed", "how": "sheet", "note": "cons('a', 'string') is shown as ConsPair('a' 'a string'); the release gives ConsPair('a', 'string')", "weight_to_user": "low", "inherited": false}
+{"n": 91, "label": "same", "how": "sheet", "note": ""}
+{"n": 92, "label": "same", "how": "sheet", "note": ""}
+{"n": 93, "label": "cosmetic", "how": "sheet", "note": "OrderedDict is now a dict in the same order; the values are equal"}
+{"n": 94, "label": "omitted_import", "how": "re-run", "note": "import optree missing before the prompts; with it the shown value comes"}
+{"n": 95, "label": "omitted_import", "how": "re-run", "note": "imports missing in this section; with them the shown value comes"}
+{"n": 96, "label": "page_gap", "how": "sheet", "note": "needs a sample file that is not shipped"}
+{"n": 97, "label": "changed", "how": "source", "note": "the notice about a missing repository is now off unless an environment variable is set", "weight_to_user": "low", "inherited": false}
+{"n": 98, "label": "omitted_import", "how": "re-run", "note": "loader not imported; with it the shown table comes"}
+{"n": 99, "label": "same", "how": "sheet", "note": ""}
+{"n": 100, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 101, "label": "same", "how": "sheet", "note": ""}
+{"n": 102, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 103, "label": "page_gap", "how": "page", "note": "needs a running database server and a client the page does not create"}
+{"n": 104, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 105, "label": "same", "how": "sheet", "note": ""}
+{"n": 106, "label": "omitted_import", "how": "re-run", "note": "tensorflow_text not imported; with it (and that day's numpy) the shown value comes"}
+{"n": 107, "label": "page_gap", "how": "page", "note": "uses an object from another page or a hidden set-up"}
+{"n": 108, "label": "page_gap", "how": "page", "note": "needs a running database server and a client the page does not create"}
+{"n": 109, "label": "changed", "how": "re-run", "note": "'from collections import namedtuples' is a slip and stops with ImportError; with namedtuple the shown result comes", "weight_to_user": "high", "inherited": true}
+{"n": 110, "label": "same", "how": "sheet", "note": ""}
+{"n": 111, "label": "same", "how": "sheet", "note": ""}
+{"n": 112, "label": "changed", "how": "sheet", "note": "uri shown as a full address, the attribute now holds only the page name", "weight_to_user": "low", "inherited": false}
+{"n": 113, "label": "same", "how": "sheet", "note": ""}
+{"n": 114, "label": "changed", "how": "re-run", "note": "format() without a pattern now gives ISO form with T, microseconds and +01:00; the page shows '2012-02-01 21:32:10+0100' (the time itself is random)", "weight_to_user": "low", "inherited": false}
+{"n": 115, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 116, "label": "cosmetic", "how": "sheet", "note": "last decimals or noise around zero"}
+{"n": 117, "label": "rig", "how": "sheet", "note": "continuation lines without '...' were read as output"}
+{"n": 118, "label": "same", "how": "sheet", "note": ""}
+{"n": 119, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 120, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 121, "label": "same", "how": "sheet", "note": ""}
+{"n": 122, "label": "cosmetic", "how": "sheet", "note": "last decimals or noise around zero"}
+{"n": 123, "label": "cosmetic", "how": "sheet", "note": "OrderedDict is now a dict in the same order; the values are equal"}
+{"n": 124, "label": "changed", "how": "re-run", "note": "'I spent 20 pounds' is shown as pound sterling; a plain install gives pound-mass, and with the documented extra a fresh install stops with AttributeError (tokenizers 1.0)", "weight_to_user": "high", "inherited": false}
+{"n": 125, "label": "cosmetic", "how": "sheet", "note": "last decimals or noise around zero"}
+{"n": 126, "label": "rig", "how": "sheet", "note": "needs the network, and multi-line calls were split"}
+{"n": 127, "label": "changed", "how": "page", "note": "page says an expression is not evaluated until simplify(), then prints the simplified form without calling it; the release prints it unevaluated", "weight_to_user": "high", "inherited": false}
+{"n": 128, "label": "changed", "how": "page", "note": "page shows bytes for bytes input and says bytearray output matches bytearray input; the release always returns a bytearray", "weight_to_user": "low", "inherited": false}
+{"n": 129, "label": "same", "how": "sheet", "note": ""}
+{"n": 130, "label": "rig", "how": "sheet", "note": "needs the network, and multi-line calls were split"}
+{"n": 131, "label": "changed", "how": "re-run", "note": "weightings shown as 1.0 are now whole numbers (int64); setting one to 0.5 raises TypeError with the installed pandas", "weight_to_user": "high", "inherited": false}
+{"n": 132, "label": "same", "how": "sheet", "note": ""}
+{"n": 133, "label": "rig", "how": "sheet", "note": "commands of the pyOCD console, not Python"}
+{"n": 134, "label": "author_machine", "how": "sheet", "note": "memory or time measured on the author's machine"}
+{"n": 135, "label": "page_gap", "how": "page", "note": "needs a running database server and a client the page does not create"}
+{"n": 136, "label": "omitted_import", "how": "re-run", "note": "tensorflow_text not imported; with it (and that day's numpy) the shown value comes"}
+{"n": 137, "label": "same", "how": "sheet", "note": ""}
+{"n": 138, "label": "cosmetic", "how": "sheet", "note": "Python 2 print with backquotes on an unfinished example"}
+{"n": 139, "label": "omitted_import", "how": "re-run", "note": "numpy not imported on the page, so y fails; with it the shown value comes"}
+{"n": 140, "label": "same", "how": "sheet", "note": ""}
+{"n": 141, "label": "same", "how": "sheet", "note": ""}
+{"n": 142, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 143, "label": "same", "how": "sheet", "note": ""}
+{"n": 144, "label": "same", "how": "sheet", "note": ""}
+{"n": 145, "label": "rig", "how": "page", "note": "an error message shown under the code was read as code; the present release raises the same error in other words"}
+{"n": 146, "label": "same", "how": "sheet", "note": ""}
+{"n": 147, "label": "rig", "how": "sheet", "note": "needs the network, and multi-line calls were split"}
+{"n": 148, "label": "author_machine", "how": "sheet", "note": "a path on the author's machine"}
+{"n": 149, "label": "changed", "how": "re-run", "note": "map() is shown as a list (Python 2) and the last value for input 0 as 34; the release gives a map object and 0", "weight_to_user": "low", "inherited": false}
+{"n": 150, "label": "changed", "how": "page", "note": "'mygene.MyGeneInfo()get_client(...)' is a syntax error as printed", "weight_to_user": "high", "inherited": true}
+{"n": 151, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 152, "label": "changed", "how": "re-run", "note": "shown class cadquery.cq.Wire does not exist there; the release gives cadquery.occ_impl.shapes.Wire", "weight_to_user": "low", "inherited": false}
+{"n": 153, "label": "same", "how": "sheet", "note": ""}
+{"n": 154, "label": "same", "how": "sheet", "note": ""}
+{"n": 155, "label": "rig", "how": "re-run", "note": "multi-line list without '...' was split; run whole it gives the same two numbers"}
+{"n": 156, "label": "rig", "how": "sheet", "note": "needs the network, and multi-line calls were split"}
+{"n": 157, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 158, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 159, "label": "cosmetic", "how": "sheet", "note": "the same error in other words"}
+{"n": 160, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 161, "label": "same", "how": "sheet", "note": ""}
+{"n": 162, "label": "omitted_import", "how": "re-run", "note": "page never imports graphblas as gb; with it the shown value comes"}
+{"n": 163, "label": "rig", "how": "page", "note": "session inside the project's own command-line shell"}
+{"n": 164, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 165, "label": "same", "how": "sheet", "note": ""}
+{"n": 166, "label": "same", "how": "sheet", "note": ""}
+{"n": 167, "label": "same", "how": "sheet", "note": ""}
+{"n": 168, "label": "same", "how": "sheet", "note": ""}
+{"n": 169, "label": "random", "how": "sheet", "note": "the current time"}
+{"n": 170, "label": "same", "how": "sheet", "note": ""}
+{"n": 171, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 172, "label": "same", "how": "sheet", "note": ""}
+{"n": 173, "label": "omitted_import", "how": "re-run", "note": "imports missing in this section; with them the shown value comes"}
+{"n": 174, "label": "omitted_import", "how": "re-run", "note": "OCP import explained in the text above but not in the example; with it the shown class comes"}
+{"n": 175, "label": "same", "how": "sheet", "note": ""}
+{"n": 176, "label": "rig", "how": "sheet", "note": "continuation lines without '...' were read as output"}
+{"n": 177, "label": "page_gap", "how": "sheet", "note": "needs an open Google worksheet"}
+{"n": 178, "label": "same", "how": "sheet", "note": ""}
+{"n": 179, "label": "page_gap", "how": "sheet", "note": "needs the reader's own data file"}
+{"n": 180, "label": "page_gap", "how": "re-run", "note": "needs excel.xlsx from the project's tests; with it the shown list comes"}
+{"n": 181, "label": "omitted_import", "how": "re-run", "note": "tensorflow_text not imported; with it (and that day's numpy) the shown value comes"}
+{"n": 182, "label": "same", "how": "sheet", "note": ""}
+{"n": 183, "label": "cosmetic", "how": "sheet", "note": "last decimals or noise around zero"}
+{"n": 184, "label": "random", "how": "sheet", "note": "the current time"}
+{"n": 185, "label": "omitted_import", "how": "re-run", "note": "TiffSequence is not imported, so an older variable is printed; with it (1, 2)"}
+{"n": 186, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 187, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 188, "label": "same", "how": "sheet", "note": ""}
+{"n": 189, "label": "page_gap", "how": "sheet", "note": "commented-out code with an illustrative output; needs the network"}
+{"n": 190, "label": "page_gap", "how": "sheet", "note": "needs an open Google worksheet"}
+{"n": 191, "label": "same", "how": "sheet", "note": ""}
+{"n": 192, "label": "changed", "how": "page", "note": "page opens the file as 'result' and then uses 'rst', which it never defines", "weight_to_user": "high", "inherited": true}
+{"n": 193, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 194, "label": "author_machine", "how": "sheet", "note": "a path on the author's machine"}
+{"n": 195, "label": "same", "how": "sheet", "note": ""}
+{"n": 196, "label": "rig", "how": "sheet", "note": "'<output omitted>' is a placeholder, not an output"}
+{"n": 197, "label": "cosmetic", "how": "sheet", "note": "the same values printed in another form"}
+{"n": 198, "label": "cosmetic", "how": "sheet", "note": "last decimals or noise around zero"}
+{"n": 199, "label": "same", "how": "sheet", "note": "the same values to the digits shown, or as the '...' allows"}
+{"n": 200, "label": "rig", "how": "page", "note": "an error message shown under the code was read as code; the present release raises the same error in other words"}
