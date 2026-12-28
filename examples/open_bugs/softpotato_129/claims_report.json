@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T06:19:43+00:00",
+  "ran_at": "2026-12-28T06:42:58+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/softpotato_129/claims.json",
-    "sha256": "f2ea2ece89e98d84d02f5b45b968418f38370bc5301bca2ef5dfe3104fbcb150"
+    "sha256": "3689947ae311db8fecab3d4b9f4099bbde64ad7120f89782f3407950098327c7"
   },
-  "tree": "git commit 5297421f0455, plus 2 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit b6b88c01ae35, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -48,7 +48,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 66.5
+      "seconds": 89.3
     },
     {
       "id": "SOFTPOTATO-129-2",
@@ -82,7 +82,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 61.9
+      "seconds": 82.6
     },
     {
       "id": "SOFTPOTATO-129-3",
@@ -112,6 +112,38 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.2
+    },
+    {
+      "id": "SOFTPOTATO-129-4",
+      "claim": "With patch.diff, 17 further inputs chosen by the reviewer behave as review_inputs.py expects, including the cases where tolist() loses the NumPy type",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'softpotato @ git+https://github.com/oliverrdz/softpotato@e67c4dcaf94f8e5ed729c5aef766b660a27e6bc5' --with numpy==2.4.6 --with scipy==1.18.1 --with matplotlib==3.11.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL read-only array: TypeError",
+        "after the patch: exit 0",
+        "ok   read-only array: [0.1, 0.2]",
+        "ok   masked element becomes None: [0.1, None]",
+        "ok   function calling a NumPy method, array: AttributeError",
+        "ok   step potentials of a chronoamperometry, same currents as a list: True"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            values = values.tolist()",
+        "replace": "+            values = values"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   array of values with a list of techniques: ValueError\n  ok   array of values with a mapping: ValueError\n  ok   step potentials of a chronoamperometry, same currents as a list: True\n  ok   the caller's array is untouched: True",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            values = values.tolist()' replaced by '+            values = values' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 61.2
     }
   ]
 }
