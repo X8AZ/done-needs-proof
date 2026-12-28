@@ -329,7 +329,9 @@ measured. Checking and loading those 100 lessons took 1.9 seconds.
 **The sealed history.** Sealing takes about 5 ms for each record. One "done" with its session takes 0.2 seconds in a vault with 1,000 sealed records
 and 0.9 seconds with 10,000, because the whole history is checked first. This was on a busy machine.
 
-**The tests of the claims.** MUTANTS
+**The tests of the claims.** 35 checks in the code were switched off, one at a time. At first the tests missed 6 of them; tests for those were
+added, and now each of the 35 turns a test red (`results/claim_mutants.json`). The author of the code chose the 35, so this is no proof that
+nothing else is missing. Nobody else has attacked this part yet.
 
 Not measured: any effect on an agent's work; other machines; logs from other tools than Claude Code. The connector was tried with the official
 Python client and once with a real Claude Haiku session.

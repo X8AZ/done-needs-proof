@@ -7,6 +7,7 @@ leaves it. Everything else is the same code as in a real vault.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import tempfile
 import time
@@ -25,6 +26,7 @@ def show(title: str, *text: str) -> None:
 
 def tour() -> int:
     library()                                               # says what to install, before anything is made
+    os.environ["no_proxy"] = os.environ["NO_PROXY"] = "127.0.0.1"        # the stand-in is on this machine: do not ask a proxy for it
     from app.tests.fake_calendar import FakeCalendar
     begun = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="done-vault-tour-") as t:
