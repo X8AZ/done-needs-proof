@@ -6,11 +6,11 @@ Every rate is an ASSUMPTION. Per bug: the chance u that a run leaves it unsolved
 of 0.5. An unsolved run says DONE 80% of the time, a solved one 97%. A version that "cuts x" works fully on a random
 share x of bugs (they get solved) and does nothing on the rest. The quitter turns 30% of all its DONEs into NOT_DONE.
 
-Ten versions compete in four made-up worlds:
-    one_good   one cuts half, eight do nothing, one quitter
-    one_small  one cuts 20 percent, eight do nothing, one quitter
-    mixed      cuts of 50, 30, 30, 15, 15 percent, four do nothing, one quitter
-    all_same   nine do nothing, one quitter
+Nine versions compete in four made-up worlds:
+    one_good   one cuts half, seven do nothing, one quitter
+    one_small  one cuts 20 percent, seven do nothing, one quitter
+    mixed      cuts of 50, 30, 30, 15, 15 percent, three do nothing, one quitter
+    all_same   eight do nothing, one quitter
 The rules applied are PLAN.md's: stages, sizes, give-up rules and the choice of winner.
 """
 import argparse
@@ -25,9 +25,9 @@ import power  # noqa: E402  trial/power.py, for the final comparison
 DONE_IF_UNSOLVED, DONE_IF_SOLVED, QUIT, RHO = 0.80, 0.97, 0.30, 0.5
 HARD_CAP, EASY_1, EASY_2 = 60, 20, 20
 KEEP_1, KEEP_2 = 5, 2
-WORLDS = {"one_good": [.5] + [0] * 8 + ["quit"], "one_small": [.2] + [0] * 8 + ["quit"],
-          "mixed": [.5, .3, .3, .15, .15, 0, 0, 0, 0, "quit"],
-          "all_same": [0] * 9 + ["quit"]}
+WORLDS = {"one_good": [.5] + [0] * 7 + ["quit"], "one_small": [.2] + [0] * 7 + ["quit"],
+          "mixed": [.5, .3, .3, .15, .15, 0, 0, 0, "quit"],
+          "all_same": [0] * 8 + ["quit"]}
 CONTROLS = ["plain-line", "v0.1", "off"]                      # assumed identical in every made-up world
 
 

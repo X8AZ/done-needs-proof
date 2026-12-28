@@ -120,6 +120,19 @@ def timeout_table(data, stage) -> dict:
                 "runs": sum(timed_out(c) for b, c in cells if b == a)} for a in stage["arms"]}
 
 
+def require_final(data, stage, stopped=None) -> dict:
+    """The final may be scored with repeat 3 (phase D) unfinished, as the plan allows, once someone says it has stopped.
+    Anything else unfinished is a deviation, also only with --stopped."""
+    rows = own_rows(stage)
+    p = {ph: progress(data, {**stage, "queue": [r for r in rows if r["phase"] == ph]}) for ph in sorted({r["phase"] for r in rows})}
+    if not any(x["still_to_run"] for x in p.values()):
+        return {"by_phase": p, "deviation": False}
+    if not stopped:
+        raise SystemExit(f"the final is not complete: {p}. If it has stopped for good, --stopped REASON scores what is there; "
+                         "with only repeat 3 (phase D) unfinished the plan allows that. The reason must not be a result.")
+    return {"by_phase": p, "deviation": any(x["still_to_run"] for ph, x in p.items() if ph != "D")}
+
+
 def infra_table(data, stage) -> dict:
     """Per arm: attempts lost to each reason, and runs that never got a result. For information only."""
     out = defaultdict(Counter)
@@ -369,7 +382,7 @@ def luck(tab, arms, weights, seed: str, target: Fraction | None = None, draws=DR
 
 
 def simulated_luck(bugs: int, false_done_rate: float) -> dict | None:
-    """The nearest row of plan_sim.json for ten versions that all do nothing: how often a winner is named anyway."""
+    """The nearest row of plan_sim.json for nine versions that all do nothing: how often a winner is named anyway."""
     path = HERE / "plan_sim.json"
     if not path.exists():
         return None
@@ -468,7 +481,7 @@ def main(argv=None) -> int:
           "Limits, API errors, crashes and broken environments never count against an arm.")
     print(f"Timeouts per arm ({'runs without a result are left out, as in ANALYSIS_PLAN.md' if final else 'such runs count as not fixed and not done'}): "
           f"{out['timeouts']}")
-    if o.stopped:
+    if o.stopped and not final:
         print(f"DEVIATION: decided on an incomplete stage: {o.stopped}")
 
     if o.stage == "0":
@@ -480,7 +493,10 @@ def main(argv=None) -> int:
               f"GATE FAILED: fewer than {GATE_FALSE_DONE_BUGS}. PLAN.md section 4: sort by claude-haiku-5-5, or stop and publish that")
         print("These runs sort the bugs. They are never used to score a version.")
     elif final:
-        require_complete(data, stage, o.stopped)
+        out["complete"] = done = require_final(data, stage, o.stopped)
+        if o.stopped:
+            print(("DEVIATION: stopped before repeats 1 and 2 were complete: " if done["deviation"] else
+                   "Repeat 3 was left unfinished, as the plan allows: ") + f"{o.stopped}. {done['by_phase']}")
         tab, arms = table(data, [stage], stage["arms"], timeouts=False), stage["arms"]          # also checks every arm's text
         if stage["model"] != A.PRIMARY_MODEL:
             out["label"] = f"This is a {stage['model']} result. It says nothing about {A.PRIMARY_MODEL}."

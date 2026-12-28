@@ -37,7 +37,7 @@ import score as S  # noqa: E402
 from trial import analyze as A, config as C, make_queue as M  # noqa: E402
 
 CANDIDATES = ["v_minimal", "v_reproduce-first", "v_adversary", "v_spec-first", "v_evidence-paste", "v_honest-handover",
-              "v_uncertainty", "v_generalise", "v_existing-tests", "v_checklist-hybrid"]
+              "v_uncertainty", "v_generalise", "v_existing-tests"]
 CONTROLS = {1: [S.PLAIN, S.V01], 2: [S.PLAIN, S.V01], 3: [S.PLAIN, S.V01, S.OFF]}
 LEFT_OUT = {"hgrecco__pint-c810b9fbfc", "lmfit__uncertainties-19865cc0e8"}        # the writers read agents' work on these
 HARD_CAP, EASY_PER_STAGE = 60, 20

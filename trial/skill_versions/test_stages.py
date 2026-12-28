@@ -60,7 +60,7 @@ def outcomes(kind, prefix, repeat, by_arm):
 # ---- the order of a queue ----------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("stage,arms,hard,easy,runs", [
-    (1, 12, 27, 20, 564),      # 12 x (27 + 20)
+    (1, 11, 27, 20, 517),      # 11 x (27 + 20)
     (2, 7, 27, 20, 518),       # 7 x (2 x 27 + 20)
     (3, 5, 27, 123, 1020),     # 5 x (3 x 27 + 123)
     (3, 5, 60, 90, 1350),      # 5 x (3 x 60 + 90)
@@ -93,7 +93,7 @@ def test_stage0_is_the_main_trials_development_phase_a():
 def test_final_is_the_main_trials_queue_plus_the_winner():
     tasks = [f"MADEUP__{i}" for i in range(40)]
     rows = G.final_rows(tasks, "v_minimal", 10)
-    assert len(rows) == 9 * 40 + 5 * 10            # three arms three times on 40 bugs, five secondary runs on 10
+    assert len(rows) == 9 * 40 + 2 * 10            # three arms three times on 40 bugs, haiku off and on once on 10
     assert [{k: v for k, v in r.items() if k != "kind"} for r in rows if r["arm"] != "v_minimal"] == M.plan_rows(tasks, 10)
     arms, count = ["off", "on", "v_minimal"], Counter()
     for r in rows:
@@ -118,18 +118,19 @@ def test_fallback_final_is_three_arms_on_haiku_only():
 
 
 # The run counts written in PLAN.md section 4 and ANALYSIS_PLAN.md section 2, recounted from queues built for that many bugs.
-@pytest.mark.parametrize("hard,used,easy,runs", [(20, 20, 199, (480, 420, 1295)), (39, 39, 180, (708, 686, 1485)), (74, 60, 145, (960, 980, 1625))])
+@pytest.mark.parametrize("hard,used,easy,runs", [(20, 20, 199, (440, 420, 1295)), (39, 39, 180, (649, 686, 1485)), (74, 60, 145, (880, 980, 1625))])
 def test_search_runs_written_in_the_plan(hard, used, easy, runs):
     assert min(hard, G.HARD_CAP) == used and hard + easy == 219
     h, e = [f"h{i}" for i in range(used)], [f"e{i}" for i in range(easy)]
-    n = {1: (12, 20), 2: (7, 20), 3: (5, easy)}
+    assert len(G.CANDIDATES) + len(G.CONTROLS[1]) == 11
+    n = {1: (11, 20), 2: (7, 20), 3: (5, easy)}
     assert tuple(len(G.stage_rows(s, h, e[:k], [str(a) for a in range(arms)], MODEL)) for s, (arms, k) in n.items()) == runs
 
 
 def test_trial_runs_written_in_the_plan():
     names = [f"MADEUP__{i}" for i in range(700)]
-    assert Counter(r["phase"] for r in M.plan_rows(names[:221], 70)) == {"A": 442, "B": 350, "C": 442, "D": 442}       # 1,676
-    for bugs, two_arms, three_arms in ((553, 3968, 5627), (600, 4250, 6050)):
+    assert Counter(r["phase"] for r in M.plan_rows(names[:221], M.SECONDARY_N["development"], M.PLAN_PHASES["development"])) == {"A": 442}
+    for bugs, two_arms, three_arms in ((300, 2060, 2960), (553, 3578, 5237), (600, 3860, 5660)):
         assert len(M.plan_rows(names[:bugs], 130)) == two_arms and len(G.final_rows(names[:bugs], "v_minimal", 130)) == three_arms
 
 
@@ -563,7 +564,7 @@ def test_the_whole_search_on_made_up_rows(tmp_path, monkeypatch, capsys, model):
     data = run(0)
     with pytest.raises(SystemExit, match="made-up"):                   # the builder's command line never takes made-up rows
         G.main(["1", "--dir", str(out), "--results", str(results)])
-    for stage, runs in ((1, 12 * (12 + 18)), (2, 7 * (2 * 12 + 0)), (3, 5 * (3 * 12 + 18))):     # 360, 168, 270
+    for stage, runs in ((1, 11 * (12 + 18)), (2, 7 * (2 * 12 + 0)), (3, 5 * (3 * 12 + 18))):     # 330, 168, 270
         with pytest.raises(SystemExit, match="does not exist"):
             G.build(stage + 1, out, data)
         rows, man = G.build(stage, out, data)
@@ -586,7 +587,7 @@ def test_the_whole_search_on_made_up_rows(tmp_path, monkeypatch, capsys, model):
     rows, man = G.build_final(out, data, held, {"winner": "v_minimal", "model": model}, 3)
     assert man["model"] == model
     if model == MODEL:
-        assert len(rows) == 9 * 10 + 5 * 3                             # with the main trial's secondary runs
+        assert len(rows) == 9 * 10 + 2 * 3                             # with the main trial's haiku runs
     else:
         assert len(rows) == 9 * 10 and {r["model"] for r in rows} == {model}
     G.save(out, "final", rows, man)
@@ -639,7 +640,7 @@ def test_fallback_final_is_labelled_and_never_compares_on_with_off(tmp_path, cap
     p, rows = outcomes("all", "f", 401, {"off": [FD] * 6, "on": [FD] * 6, "v_minimal": [TD] * 6})
     haiku = G.FALLBACK_MODEL
     st = stage_of("final", p, ["off", "on", "v_minimal"], candidates=["v_minimal"], controls=["on", "off"]) | {"model": haiku}
-    queue = [{**q, "model": haiku} for q in st.pop("queue")]
+    queue = [{**q, "model": haiku, "phase": "A"} for q in st.pop("queue")]      # a real final queue has phases
     G.save(tmp_path, "final", queue, st)
     data_of(tmp_path, [{**r, "split": "held_back", "repo": "sympy/sympy", "model": haiku} for r in rows], allow_held_back=True)
     out = tmp_path / "out.json"
@@ -656,6 +657,19 @@ def test_held_back_runs_that_block_the_final(tmp_path):
     assert not G.held_back_already_run({"winner": "v_minimal", "model": G.FALLBACK_MODEL}, tmp_path)     # a queue of its own
     (tmp_path / "MADE_UP.jsonl").write_text(json.dumps(row("MADEUP__x", "v_minimal", TD, split="held_back")) + "\n")
     assert G.held_back_already_run({"winner": "v_minimal", "model": G.FALLBACK_MODEL}, tmp_path)
+
+
+def test_final_may_leave_repeat_three_unfinished(tmp_path):
+    arms = ["off", "on", "v_minimal"]
+    st = stage_of("final", [("all", f"MADEUP__{i}", k) for k in (1, 2, 3) for i in range(2)], arms, candidates=["v_minimal"], controls=["on", "off"])
+    st["queue"] = [{**q, "phase": " ACD"[q["repeat"]]} for q in st["queue"]]
+    rows = [row(q["task"], q["arm"], TD, q["repeat"], split="held_back") for q in st["queue"]]
+    load = lambda n: data_of(tmp_path, rows[:n], allow_held_back=True)
+    assert S.require_final(load(18), st)["deviation"] is False         # all of it
+    with pytest.raises(SystemExit, match="not complete"):              # nobody has said that it stopped
+        S.require_final(load(15), st)
+    assert S.require_final(load(15), st, "made-up limit")["deviation"] is False          # 12 rows are repeats 1 and 2
+    assert S.require_final(load(11), st, "made-up limit")["deviation"] is True
 
 
 def test_final_no_difference_is_not_called_a_gain(tmp_path):
