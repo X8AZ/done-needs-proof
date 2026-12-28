@@ -10,7 +10,7 @@
     "id": "easyscience/dynamics-lib#359",
     "title": "evaluate ignores the units of a component's parameters when x is in its x_unit",
     "opened": "2026-12-14",
-    "source_read": "the row in ../candidates_2.jsonl only: a page-reading model's summary, which says the issue suggests a fix but does not give it."
+    "source_read": "the row in ../candidates_2.jsonl only, for the first version. The reviewer read a page summary, which gives the suggested line, eval_unit = detected_unit or self.x_unit, and names Exponential's amplitude and Polynomial's coefficients."
   },
   "is_it_intended": "No. The reporter is a maintainer and it is labelled a bug. The user guide (docs/docs/user-guide/concept.md) lists convert_unit as a way to change a Parameter's unit, and the same component evaluated correctly when x was in another unit.",
   "contamination_controls": [
@@ -20,11 +20,11 @@
     "The develop branch was only run, not read, before the fix.",
     "The baselines ran on unpatched code in the same environment."
   ],
-  "cause": "ModelComponent.evaluate passed eval_unit=None to _evaluate_values when x was unitless or in x_unit, and None means 'use raw parameter values'. Exponential also used amplitude.value whatever its unit.",
+  "cause": "ModelComponent.evaluate passed eval_unit=None to _evaluate_values when x was unitless or in x_unit, and None means 'use raw parameter values'. Exponential also used amplitude.value whatever its unit. Convolution's analytical formulas and delta peaks read parameter.value directly in the same way.",
   "patch": {
     "diff": "patch.diff",
-    "code": "model_component.py: 7 lines added, 7 removed, one of them code, the rest comments and docstrings; exponential.py: 1 line changed",
-    "test": "test_model_component.py: 1 test with 4 cases, 27 lines"
+    "code": "model_component.py: 7 lines added, 7 removed, one of them code, the rest comments and docstrings; exponential.py: 1 line changed; convolution/: one helper of 31 lines with its import and docstring, and its use in analytical_convolution.py, convolution.py and numerical_convolution_base.py",
+    "test": "test_model_component.py: 1 test with 4 cases, 27 lines; test_convolution.py: 1 test with 3 cases"
   },
   "environment": {
     "python": "3.12.3, Linux x86_64",
@@ -139,13 +139,13 @@
         "passed": 2598,
         "failed": 0,
         "skipped": 0,
-        "seconds": 131
+        "seconds": 91
       },
       "after": {
-        "passed": 2602,
+        "passed": 2605,
         "failed": 0,
         "skipped": 0,
-        "seconds": 116
+        "seconds": 91
       }
     },
     "develop": {
@@ -153,32 +153,65 @@
         "passed": 2600,
         "failed": 0,
         "skipped": 0,
-        "seconds": 82
+        "seconds": 102
       },
       "after": {
-        "passed": 2604,
+        "passed": 2607,
         "failed": 0,
         "skipped": 0,
-        "seconds": 118
+        "seconds": 95
       }
     },
     "ids_whose_outcome_changed": 0,
     "ids_that_disappeared": 0,
-    "new_ids": "4 on each branch, the cases of test_evaluate_unchanged_by_converting_a_parameter",
-    "regressions": 0
+    "new_ids": "7 on each branch: 4 cases of test_evaluate_unchanged_by_converting_a_parameter, 3 of test_convolution_independent_of_parameter_units",
+    "regressions": 0,
+    "run_by": "the reviewer, on the final patch, in a fresh clone and environment; both baselines have the outcome recorded by the first agent for every id"
   },
-  "new_test_without_the_fix": "all 4 cases fail",
   "other_inputs": "other_inputs.py (claim DYNAMICS-359-2): 49 of 75 checks fail before, none after",
-  "cost": "timing.txt: one evaluate() of a Gaussian on 200 points takes 32.0-32.4 microseconds, 9.2-12.3 before; the diffusion-model fitting test 2.8-5.1 CPU seconds, 3.4-5.2 before. Measured on a machine busy with other jobs.",
+  "cost": "timing.txt. evaluate() of a Gaussian on 200 points: 30.7-41.4 microseconds, 11.7-12.1 before. Convolution of a delta, Gaussian, Lorentzian or Voigt with a Gaussian: 55-146, 23-71 before. The diffusion-model fitting test, timed on the first version only: 2.8-5.1 CPU seconds, 3.4-5.2 before. Measured on a machine busy with other jobs.",
   "behaviour_changes": [
-    "A parameter whose unit cannot be converted to the one evaluate needs now raises UnitError; it was used as a bare number. Tried by hand with a width made dependent on w*w."
+    "A parameter whose unit cannot be converted to the one evaluate needs now raises UnitError; it was used as a bare number. Tried by hand with a width made dependent on w*w.",
+    "A component whose x_unit and y_unit are in different scales (meV and 1/ueV) gives another curve for a plain x with no parameter converted: 1000 times smaller in that example, and now equal to the curve for x in ueV."
   ],
   "limits": [
-    "Convolution's analytical path has the same fault and is not fixed: not_fixed.py.",
+    "Polynomial's coefficients were left alone.",
     "Tutorial notebooks not run, docs not built, pixi run check not run.",
     "One platform, one Python version.",
-    "No person or second agent has reviewed this."
+    "No person has reviewed this. The convolution part was written by the reviewing agent and has had no second look."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed by a second agent"
+  "status": "fixed; corrected in review",
+  "new_tests_without_the_fix": "all 7 cases fail; the 3 Convolution cases also fail with the first version of the patch",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the first version",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The evaluate change is right and is what the reporter proposed, but on its own it broke the relative peak heights of Convolution, which had relied on both of its halves ignoring units. The patch now covers Convolution, and NOTE.md says whose line it is and which curves change.",
+    "corrected": [
+      "patch.diff: Convolution reads parameter values through a unit-aware helper; one regression test with 3 cases added.",
+      "NOTE.md: the reporter's authorship of the line, the Convolution problem, the curves that change with nothing converted, the new costs. The first version said Convolution was left as it was; for models that mix analytical and numerical peaks it was made worse.",
+      "review_inputs.py, timing_conv.py and claim DYNAMICS-359-5 added; not_fixed.py removed, since it is fixed; outcomes and timings replaced by runs of the final patch."
+    ],
+    "upstream": "Read through page summaries: issue open, no comment, no linked pull request; a pull request search for 359 finds none; open pull requests #363 and #368 are about ExpressionComponent. In the git clone no remote branch that has the eval_unit line had changed it. Reporter does not say a fix is coming.",
+    "re_run_of_first_version": {
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "default_branch_before": "2597 passed, 1 failed: the download the network blocks; it passed when given the two files from the clone",
+      "default_branch_after": "2601 passed, 1 failed: the same test, which also passed with the files",
+      "against_record": "every other id as recorded",
+      "new_test_without_the_fix": "all 4 cases fail"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "count": 26,
+      "wrong_before": 22,
+      "wrong_with_first_version": 14,
+      "wrong_after": 0,
+      "right_before_and_wrong_with_first_version": 2,
+      "not_graded": "Nine components over 12 x_units and 8 y_units with nothing converted, by hand on the first version: results were bit-identical before and after except where x_unit was ueV and y_unit 1/meV. Five components over 7 compound units and 3 y_units, on the final patch: the same 12 digits. The width made dependent on w*w raises UnitError as NOTE.md says. These scripts were not kept."
+    },
+    "callers": "All callers of evaluate in src/ were listed. Analysis1d, SampleModel and ComponentCollection only pass values on. Convolution was the one that relied on the old behaviour. normalize_area already converts units.",
+    "right_place": "Yes for evaluate: the conversion code was there and was skipped. A cheaper version could compare units once instead of on every call; that is the maintainers' choice.",
+    "lint": "ruff check gives the same 12 notices with and without the patch; ruff format, pydoclint (convolution and components) and format-docstring (convolution) are clean."
+  }
 }

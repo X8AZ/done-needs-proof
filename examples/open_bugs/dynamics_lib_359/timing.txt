@@ -1,12 +1,20 @@
 evaluate(), microseconds per call (python timing.py on each copy, taken in turn, on a busy machine):
-before: Gaussian: 12.3 Lorentzian: 11.2 DampedHarmonicOscillator: 11.8 Voigt: 27.6 Exponential: 17.9 
-after: Gaussian: 32.4 Lorentzian: 25.9 DampedHarmonicOscillator: 27.9 Voigt: 38.1 Exponential: 26.8 
-before: Gaussian: 9.2 Lorentzian: 9.8 DampedHarmonicOscillator: 11.5 Voigt: 29.2 Exponential: 10.5 
-after: Gaussian: 32.0 Lorentzian: 27.8 DampedHarmonicOscillator: 28.6 Voigt: 49.3 Exponential: 23.4 
-before: Gaussian: 11.9 Lorentzian: 9.7 DampedHarmonicOscillator: 11.3 Voigt: 26.5 Exponential: 9.9 
-after: Gaussian: 32.1 Lorentzian: 27.3 DampedHarmonicOscillator: 30.2 Voigt: 38.8 Exponential: 19.1 
+before: Gaussian: 11.7 Lorentzian: 9.1 DampedHarmonicOscillator: 11.0 Voigt: 27.4 Exponential: 10.4 
+after: Gaussian: 32.2 Lorentzian: 29.7 DampedHarmonicOscillator: 29.1 Voigt: 49.2 Exponential: 24.3 
+before: Gaussian: 12.1 Lorentzian: 9.7 DampedHarmonicOscillator: 17.1 Voigt: 27.7 Exponential: 9.8 
+after: Gaussian: 30.7 Lorentzian: 28.3 DampedHarmonicOscillator: 28.9 Voigt: 52.8 Exponential: 26.2 
+before: Gaussian: 12.1 Lorentzian: 9.3 DampedHarmonicOscillator: 11.3 Voigt: 27.3 Exponential: 10.3 
+after: Gaussian: 41.4 Lorentzian: 32.8 DampedHarmonicOscillator: 54.2 Voigt: 62.6 Exponential: 30.1 
 
-tests/integration/fitting/test_fitting_with_diffusion_model.py, CPU seconds, four runs in a row, twice:
+Convolution.convolution() with a Gaussian resolution, microseconds per call (python timing_conv.py, same way):
+before: DeltaFunction: 62 Gaussian: 50 Lorentzian: 48 Voigt: 45 DampedHarmonicOscillator: 296 
+after: DeltaFunction: 61 Gaussian: 55 Lorentzian: 69 Voigt: 93 DampedHarmonicOscillator: 549 
+before: DeltaFunction: 29 Gaussian: 23 Lorentzian: 39 Voigt: 35 DampedHarmonicOscillator: 171 
+after: DeltaFunction: 114 Gaussian: 128 Lorentzian: 146 Voigt: 140 DampedHarmonicOscillator: 275 
+before: DeltaFunction: 30 Gaussian: 23 Lorentzian: 41 Voigt: 71 DampedHarmonicOscillator: 410 
+after: DeltaFunction: 112 Gaussian: 77 Lorentzian: 113 Voigt: 101 DampedHarmonicOscillator: 360 
+
+tests/integration/fitting/test_fitting_with_diffusion_model.py, CPU seconds, four runs in a row, twice; measured on the first version of the patch:
 before: [3.5, 3.84, 3.68, 4.5]
 after: [3.16, 3.81, 3.91, 5.1]
 before: [3.44, 3.43, 4.77, 5.17]

@@ -1,3 +1,269 @@
+diff --git a/src/easydynamics/convolution/analytical_convolution.py b/src/easydynamics/convolution/analytical_convolution.py
+index 1f7e4e7..f89f6de 100644
+--- a/src/easydynamics/convolution/analytical_convolution.py
++++ b/src/easydynamics/convolution/analytical_convolution.py
+@@ -231,8 +231,8 @@ class AnalyticalConvolution(ConvolutionBase):
+         np.ndarray
+             The evaluated convolution values at self.energy.
+         """
+-        return sample_component.area.value * resolution_component.evaluate(
+-            self.energy_with_offset.values - sample_component.center.value
++        return self._component_value(sample_component, 'area') * resolution_component.evaluate(
++            self.energy_with_offset.values - self._component_value(sample_component, 'center')
+         )
+ 
+     def _convolute_gaussian_gaussian(
+@@ -257,11 +257,18 @@ class AnalyticalConvolution(ConvolutionBase):
+             The evaluated convolution values at self.energy.
+         """
+ 
+-        width = np.sqrt(sample_component.width.value**2 + resolution_component.width.value**2)
++        width = np.sqrt(
++            self._component_value(sample_component, 'width') ** 2
++            + self._component_value(resolution_component, 'width') ** 2
++        )
+ 
+-        area = sample_component.area.value * resolution_component.area.value
++        area = self._component_value(sample_component, 'area') * self._component_value(
++            resolution_component, 'area'
++        )
+ 
+-        center = sample_component.center.value + resolution_component.center.value
++        center = self._component_value(sample_component, 'center') + self._component_value(
++            resolution_component, 'center'
++        )
+ 
+         return self._gaussian_eval(area=area, center=center, width=width)
+ 
+@@ -286,14 +293,18 @@ class AnalyticalConvolution(ConvolutionBase):
+         np.ndarray
+             The evaluated convolution values at self.energy.
+         """
+-        center = sample_component.center.value + resolution_component.center.value
+-        area = sample_component.area.value * resolution_component.area.value
++        center = self._component_value(sample_component, 'center') + self._component_value(
++            resolution_component, 'center'
++        )
++        area = self._component_value(sample_component, 'area') * self._component_value(
++            resolution_component, 'area'
++        )
+ 
+         return self._voigt_eval(
+             area=area,
+             center=center,
+-            gaussian_width=sample_component.width.value,
+-            lorentzian_width=resolution_component.width.value,
++            gaussian_width=self._component_value(sample_component, 'width'),
++            lorentzian_width=self._component_value(resolution_component, 'width'),
+         )
+ 
+     def _convolute_gaussian_voigt(
+@@ -318,15 +329,20 @@ class AnalyticalConvolution(ConvolutionBase):
+         np.ndarray
+             The evaluated convolution values at self.energy.
+         """
+-        area = sample_component.area.value * resolution_component.area.value
++        area = self._component_value(sample_component, 'area') * self._component_value(
++            resolution_component, 'area'
++        )
+ 
+-        center = sample_component.center.value + resolution_component.center.value
++        center = self._component_value(sample_component, 'center') + self._component_value(
++            resolution_component, 'center'
++        )
+ 
+         gaussian_width = np.sqrt(
+-            sample_component.width.value**2 + resolution_component.gaussian_width.value**2
++            self._component_value(sample_component, 'width') ** 2
++            + self._component_value(resolution_component, 'gaussian_width') ** 2
+         )
+ 
+-        lorentzian_width = resolution_component.lorentzian_width.value
++        lorentzian_width = self._component_value(resolution_component, 'lorentzian_width')
+ 
+         return self._voigt_eval(
+             area=area,
+@@ -356,11 +372,17 @@ class AnalyticalConvolution(ConvolutionBase):
+         np.ndarray
+             The evaluated convolution values at self.energy.
+         """
+-        area = sample_component.area.value * resolution_component.area.value
++        area = self._component_value(sample_component, 'area') * self._component_value(
++            resolution_component, 'area'
++        )
+ 
+-        center = sample_component.center.value + resolution_component.center.value
++        center = self._component_value(sample_component, 'center') + self._component_value(
++            resolution_component, 'center'
++        )
+ 
+-        width = sample_component.width.value + resolution_component.width.value
++        width = self._component_value(sample_component, 'width') + self._component_value(
++            resolution_component, 'width'
++        )
+ 
+         return self._lorentzian_eval(area=area, center=center, width=width)
+ 
+@@ -388,15 +410,19 @@ class AnalyticalConvolution(ConvolutionBase):
+         np.ndarray
+             The evaluated convolution values at self.energy.
+         """
+-        area = sample_component.area.value * resolution_component.area.value
++        area = self._component_value(sample_component, 'area') * self._component_value(
++            resolution_component, 'area'
++        )
+ 
+-        center = sample_component.center.value + resolution_component.center.value
++        center = self._component_value(sample_component, 'center') + self._component_value(
++            resolution_component, 'center'
++        )
+ 
+-        gaussian_width = resolution_component.gaussian_width.value
++        gaussian_width = self._component_value(resolution_component, 'gaussian_width')
+ 
+-        lorentzian_width = (
+-            sample_component.width.value + resolution_component.lorentzian_width.value
+-        )
++        lorentzian_width = self._component_value(
++            sample_component, 'width'
++        ) + self._component_value(resolution_component, 'lorentzian_width')
+ 
+         return self._voigt_eval(
+             area=area,
+@@ -428,17 +454,22 @@ class AnalyticalConvolution(ConvolutionBase):
+         np.ndarray
+             The evaluated convolution values at self.energy.
+         """
+-        area = sample_component.area.value * resolution_component.area.value
++        area = self._component_value(sample_component, 'area') * self._component_value(
++            resolution_component, 'area'
++        )
+ 
+-        center = sample_component.center.value + resolution_component.center.value
++        center = self._component_value(sample_component, 'center') + self._component_value(
++            resolution_component, 'center'
++        )
+ 
+         gaussian_width = np.sqrt(
+-            sample_component.gaussian_width.value**2 + resolution_component.gaussian_width.value**2
++            self._component_value(sample_component, 'gaussian_width') ** 2
++            + self._component_value(resolution_component, 'gaussian_width') ** 2
+         )
+ 
+-        lorentzian_width = (
+-            sample_component.lorentzian_width.value + resolution_component.lorentzian_width.value
+-        )
++        lorentzian_width = self._component_value(
++            sample_component, 'lorentzian_width'
++        ) + self._component_value(resolution_component, 'lorentzian_width')
+         return self._voigt_eval(
+             area=area,
+             center=center,
+diff --git a/src/easydynamics/convolution/convolution.py b/src/easydynamics/convolution/convolution.py
+index 83dcebb..8c78806 100644
+--- a/src/easydynamics/convolution/convolution.py
++++ b/src/easydynamics/convolution/convolution.py
+@@ -200,9 +200,9 @@ class Convolution(NumericalConvolutionBase):
+             The convolved values of the delta function c components evaluated at energy.
+         """
+         return sum(
+-            delta.area.value
++            self._component_value(delta, 'area')
+             * self._resolution_components.evaluate(
+-                self.energy_with_offset.values - delta.center.value
++                self.energy_with_offset.values - self._component_value(delta, 'center')
+             )
+             for delta in self._delta_sample_components
+         )
+diff --git a/src/easydynamics/convolution/convolution_base.py b/src/easydynamics/convolution/convolution_base.py
+index 7052e25..2a6dc31 100644
+--- a/src/easydynamics/convolution/convolution_base.py
++++ b/src/easydynamics/convolution/convolution_base.py
+@@ -13,6 +13,7 @@ from easydynamics.sample_model.components.model_component import ModelComponent
+ from easydynamics.utils.utils import Numeric
+ from easydynamics.utils.utils import convert_parameter_unit
+ from easydynamics.utils.utils import convert_units_with_rollback
++from easydynamics.utils.utils import convert_value_unit
+ from easydynamics.utils.utils import energy_to_scipp
+ from easydynamics.variable import Parameter
+ 
+@@ -227,6 +228,36 @@ class ConvolutionBase(EasyDynamicsModelBase):
+         if isinstance(energy_offset, Parameter):
+             self._energy_offset = energy_offset
+ 
++    @staticmethod
++    def _component_value(component: ModelComponent, name: str) -> float:
++        """
++        Get the value of a component's parameter in the unit implied by the component's x_unit.
++
++        The parameter's own unit can differ from that unit, as after ``parameter.convert_unit()``.
++        This is the value ``component.evaluate`` uses for x in x_unit.
++
++        Parameters
++        ----------
++        component : ModelComponent
++            The component that has the parameter.
++        name : str
++            Name of an x-based parameter (e.g. ``'center'``, ``'width'``) or ``'area'``.
++
++        Returns
++        -------
++        float
++            The value in x_unit, or in ``x_unit * y_unit`` for an area. Unconverted if a unit it
++            needs is None.
++        """
++        parameter = getattr(component, name)
++        unit = component.x_unit
++        if name == 'area' and unit is not None:
++            y_unit = component.y_unit
++            unit = None if y_unit is None else str(sc.Unit(unit) * sc.Unit(y_unit))
++        if unit is None:
++            return parameter.value
++        return convert_value_unit(parameter.value, parameter.unit, unit)
++
+     @property
+     def energy_with_offset(self) -> sc.Variable:
+         """
+diff --git a/src/easydynamics/convolution/numerical_convolution_base.py b/src/easydynamics/convolution/numerical_convolution_base.py
+index 22e22a0..dee988a 100644
+--- a/src/easydynamics/convolution/numerical_convolution_base.py
++++ b/src/easydynamics/convolution/numerical_convolution_base.py
+@@ -509,16 +509,16 @@ class NumericalConvolutionBase(ConvolutionBase):
+ 
+         for comp in components:
+             for attribute_name in width_attribute_names:
+-                width_param = getattr(comp, attribute_name, None)
+-                if width_param is None:
++                if getattr(comp, attribute_name, None) is None:
+                     continue
++                width = self._component_value(comp, attribute_name)
+                 width_label = attribute_name.replace('_', ' ')
+-                if width_param.value > LARGE_WIDTH_THRESHOLD * self._energy_grid.energy_span_dense:
++                if width > LARGE_WIDTH_THRESHOLD * self._energy_grid.energy_span_dense:
+                     warnings.warn(
+                         (
+                             f'The {width_label} of the {model_name} component '
+                             f"'{comp.unique_name}' "
+-                            f'({width_param.value}) is large compared to the span of the input '
++                            f'({width}) is large compared to the span of the input '
+                             f'array ({self._energy_grid.energy_span_dense}). '
+                             f'This may lead to inaccuracies in the convolution. '
+                             f'Increase extension_factor to improve accuracy.'
+@@ -526,12 +526,12 @@ class NumericalConvolutionBase(ConvolutionBase):
+                         UserWarning,
+                         stacklevel=3,
+                     )
+-                if width_param.value < SMALL_WIDTH_THRESHOLD * self._energy_grid.energy_dense_step:
++                if width < SMALL_WIDTH_THRESHOLD * self._energy_grid.energy_dense_step:
+                     warnings.warn(
+                         (
+                             f'The {width_label} of the {model_name} component '
+                             f"'{comp.unique_name}' "
+-                            f'({width_param.value}) is small compared to the spacing of the input '
++                            f'({width}) is small compared to the spacing of the input '
+                             f'array ({self._energy_grid.energy_dense_step}). '
+                             f'This may lead to inaccuracies in the convolution. '
+                             f'Increase upsample_factor to improve accuracy.'
 diff --git a/src/easydynamics/sample_model/components/exponential.py b/src/easydynamics/sample_model/components/exponential.py
 index 00e42e5..557c88d 100644
 --- a/src/easydynamics/sample_model/components/exponential.py
@@ -50,6 +316,53 @@ index c397625..0b65b1f 100644
  
          Returns
          -------
+diff --git a/tests/unit/easydynamics/convolution/test_convolution.py b/tests/unit/easydynamics/convolution/test_convolution.py
+index d28b70a..7560f0c 100644
+--- a/tests/unit/easydynamics/convolution/test_convolution.py
++++ b/tests/unit/easydynamics/convolution/test_convolution.py
+@@ -912,3 +912,42 @@ class TestConvolution:
+         # EXPECT
+         assert conv.y_unit == '1/eV'
+         assert conv._numerical_convolver._y_unit == '1/eV'
++
++    @pytest.mark.parametrize(
++        ('y_unit', 'converted'),
++        [
++            ('dimensionless', {'area': 'microeV'}),
++            ('dimensionless', {'center': 'microeV', 'width': 'microeV'}),
++            ('1/microeV', {}),
++        ],
++    )
++    def test_convolution_independent_of_parameter_units(self, y_unit, converted):
++        "Regression: parameter values used to be read without checking their units"
++
++        # WHEN delta, analytical and numerical sample components
++        def convolve(y_unit, converted):
++            units = {'x_unit': 'meV', 'y_unit': y_unit}
++            sample_components = ComponentCollection(
++                components=[
++                    DeltaFunction(name='D', area=1.0, center=0.5, **units),
++                    Lorentzian(name='L', area=1.0, center=0.5, width=0.4, **units),
++                    DampedHarmonicOscillator(name='DHO', area=1.0, center=3, width=0.4, **units),
++                ],
++                **units,
++            )
++            resolution_components = ComponentCollection(
++                components=[Gaussian(name='R', area=1.0, center=0.1, width=0.5, **units)], **units
++            )
++            for component in (*sample_components, *resolution_components):
++                for name, unit in converted.items():
++                    if hasattr(component, name):
++                        getattr(component, name).convert_unit(unit)
++            return Convolution(
++                energy=np.linspace(-10, 10, 1001),
++                sample_components=sample_components,
++                resolution_components=resolution_components,
++                **units,
++            ).convolution()
++
++        # THEN EXPECT the same numbers as with every parameter in its implied unit
++        np.testing.assert_allclose(convolve(y_unit, converted), convolve('dimensionless', {}))
 diff --git a/tests/unit/easydynamics/sample_model/components/test_model_component.py b/tests/unit/easydynamics/sample_model/components/test_model_component.py
 index 8f39f5e..25e8774 100644
 --- a/tests/unit/easydynamics/sample_model/components/test_model_component.py

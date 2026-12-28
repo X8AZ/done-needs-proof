@@ -40,11 +40,11 @@
     },
     {
       "id": "DYNAMICS-359-3",
-      "claim": "In the recorded runs of the project's whole tests/ folder on the default branch (df75b40e3ce8) no test id changed outcome or disappeared; the four new ids are the cases of the added regression test (this recounts the record, it does not re-run the tests)",
+      "claim": "In the recorded runs of the project's whole tests/ folder on the default branch (df75b40e3ce8) no test id changed outcome or disappeared; the seven new ids are the cases of the two added regression tests (this recounts the record, it does not re-run the tests)",
       "cmd": "python compare.py",
       "expect_all": [
         "default branch, before: 2598 passed, 0 failed, 0 skipped",
-        "default branch, after: 2602 passed, 0 failed, 0 skipped",
+        "default branch, after: 2605 passed, 0 failed, 0 skipped",
         "default branch, ids whose outcome changed: 0",
         "default branch, ids that disappeared: 0"
       ],
@@ -57,11 +57,11 @@
     },
     {
       "id": "DYNAMICS-359-4",
-      "claim": "In the recorded runs of the project's whole tests/ folder on develop (cbdf50b6b5f9) no test id changed outcome or disappeared; the four new ids are the cases of the added regression test (this recounts the record, it does not re-run the tests)",
+      "claim": "In the recorded runs of the project's whole tests/ folder on develop (cbdf50b6b5f9) no test id changed outcome or disappeared; the seven new ids are the cases of the two added regression tests (this recounts the record, it does not re-run the tests)",
       "cmd": "python compare.py",
       "expect_all": [
         "develop, before: 2600 passed, 0 failed, 0 skipped",
-        "develop, after: 2604 passed, 0 failed, 0 skipped",
+        "develop, after: 2607 passed, 0 failed, 0 skipped",
         "develop, ids whose outcome changed: 0",
         "develop, ids that disappeared: 0"
       ],
@@ -71,6 +71,25 @@
         "replace": "\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "DYNAMICS-359-5",
+      "claim": "Of 26 further checks written by the reviewer, 22 fail before patch.diff and none after it; the control, which leaves Convolution reading bare numbers, breaks two that passed before",
+      "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with easyscience==3.0.2 --with numpy==2.5.5 --with scipy==1.18.1 --with scipp==26.11.0 --with plopp==26.11.0 --with matplotlib==3.11.2 --with h5py==3.16.0 --with sympy==1.14.0 --with ipython==9.19.1 --with ipywidgets==8.1.9 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "checks failed: 22 of 26",
+        "after the patch: exit 0",
+        "checks failed: 0 of 26",
+        "ok   [guard] Convolution, DHO height / Lorentzian height 0.5457, y_unit 1/ueV, nothing converted"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        return convert_value_unit(parameter.value, parameter.unit, unit)",
+        "replace": "+        return parameter.value"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)"
     }
   ]
 }
