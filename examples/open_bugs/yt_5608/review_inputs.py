@@ -24,6 +24,7 @@ X, Y, Z = (("index", ax) for ax in "xyz")
 PX, PY, PZ = (("all", f"particle_position_{ax}") for ax in "xyz")
 PM, PV = ("all", "particle_mass"), ("all", "particle_velocity_x")
 outside = 0
+keep = []  # a data object holds only a weak reference to its dataset, so the datasets are kept here
 
 
 def guard(name, ndim):
@@ -44,8 +45,9 @@ for n in (1, 2, 3):
     guard(f"new_bin_profile{n}d", n)
 
 
-def make(**kwargs):
-    return fake_random_ds(16, fields=("density", "temperature"), units=("g/cm**3", "K"), particles=200, **kwargs)
+def make(size=16, **kwargs):
+    keep.append(fake_random_ds(size, fields=("density", "temperature"), units=("g/cm**3", "K"), particles=200, **kwargs))
+    return keep[-1]
 
 
 def units(**change):
@@ -76,7 +78,8 @@ def phase_plot(profile):
 
 ds = make()
 ad = ds.all_data()
-amr = fake_amr_ds(fields=[D, T], units=["g/cm**3", "K"]).all_data()
+keep.append(fake_amr_ds(fields=[D, T], units=["g/cm**3", "K"]))
+amr = keep[-1].all_data()
 big = make(length_unit=3.1e24)
 mks = make(length_unit=3.1e24, unit_system="mks").all_data()
 sphere = ds.sphere([0.5] * 3, (0.4, "code_length"))
@@ -175,7 +178,7 @@ for label, profile in (
 
 changed = tried = 0
 for size in (10, 16, 20):
-    data = fake_random_ds(size, fields=("density", "temperature"), units=("g/cm**3", "K")).all_data()
+    data = make(size).all_data()
     for n_bins in (4, 5, 8):
         expected = yt.create_profile(data, X, T, n_bins=n_bins, weight_field=None)
         for unit in ("km", "m", "pc", "kpc", "inch", "mm", "AU", "um", "ft"):

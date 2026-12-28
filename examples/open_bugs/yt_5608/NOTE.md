@@ -85,7 +85,7 @@ drop the outermost cells again.
 An AI (Claude Opus 5.6) wrote the patch, the test and this note. A second agent (same model) that did not write the
 patch repeated the checks in a fresh clone and build, with the same outcome for every test, and tried 18 more inputs:
 16 were wrong before the patch and none after (`python check_patch.py review_inputs.py`, unyt 3.1.0). It found the
-patch sound and added the first three points under "What to know before merging". No person has reviewed it, and
+patch sound and added the hand-edit, `output_units` and `set_xlim` points above. No person has reviewed it, and
 nothing has been sent to the project.
 
 yt accepts AI-written patches on conditions (`CONTRIBUTING.rst`, "Generative AI Policy", and `AGENTS.md`):
