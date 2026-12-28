@@ -1,0 +1,87 @@
+{
+  "ran_at": "2026-12-28T17:18:32+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/obspy_3850/claims.json",
+    "sha256": "149d8bed12a5ab3de6e95c7fa637ad45e10b2b86eac51032e064fbf3f47ce5d3"
+  },
+  "tree": "git commit b71bf4135ffc, plus 5 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "OBSPY-3850-1",
+      "claim": "With released obspy 1.5.2 the reporter's PSE counter value reads as July 30, 1971 and WTN frames of September 30, 1977 cannot be read; with patch.diff they read as July 29 and September 30. In the bundled files the patch moves PSE and WTN start times by exactly one day, leaves the samples alone and leaves WTH unchanged",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with obspy==1.5.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL PSE, the reporter's 18,219,235,580 ms in 1971: got 1971-07-30T20:53:55.580000Z, expected 1971-07-29T20:53:55.580000Z",
+        "FAIL WTN, noon of day 273 of 1977: got no data (Exception: Cannot open file/files: <_io.BytesIO obj), expected 1977-09-30T12:00:00.000000Z",
+        "after the patch: exit 0",
+        "ok   PSE, the reporter's 18,219,235,580 ms in 1971: got 1971-07-29T20:53:55.580000Z, expected 1971-07-29T20:53:55.580000Z",
+        "ok   WTN, noon of day 273 of 1977: got 1977-09-30T12:00:00.000000Z, expected 1977-09-30T12:00:00.000000Z",
+        "pse.a15.1.2.mini ignore_error=True: 4654 traces, samples the same, start times moved by [-1.0] days",
+        "wth.1.5.mini ignore_error=True: 12 traces, samples the same, start times moved by [0.0] days"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                start_time = get_utc(year, frame.msec_of_year, first_day=1)",
+        "replace": "+                start_time = get_utc(year, frame.msec_of_year, first_day=0)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  wtn.6.30.mini ignore_error=True: 18 traces, samples the same, start times moved by [-1.0] days\n  January 1, day 1: 1976-01-02T00:00:00.000000Z -> 1976-01-01T00:00:00.000000Z\n  leap day, day 60: 1976-03-01T00:00:00.000000Z -> 1976-02-29T00:00:00.000000Z\n  December 31, day 366: 1977-01-01T00:00:00.000000Z -> 1976-12-31T00:00:00.000000Z",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+                start_time = get_utc(year, frame.msec_of_year, first_day=1)' replaced by '+                start_time = get_utc(year, frame.msec_of_year, first_day=0)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 11.4
+    },
+    {
+      "id": "OBSPY-3850-2",
+      "claim": "In the recorded runs of the obspy/io and obspy/core tests no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1720 passed, 1 failed, 31 skipped, 0 xfailed, 0 xpassed",
+        "after: 1721 passed, 1 failed, 31 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: io.alsep.tests.test_alsep.TestAlsep::test_pse_and_wtn_dates (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"io.alsep.tests.test_alsep.TestAlsep::test_frame_loss\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"io.alsep.tests.test_alsep.TestAlsep::test_frame_loss\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 1721 passed, 1 failed, 31 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: io.alsep.tests.test_alsep.TestAlsep::test_pse_and_wtn_dates (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"io.alsep.tests.test_alsep.TestAlsep::test_frame_loss\": [\\n\"passed\",\\n\"passed\"' replaced by '\"io.alsep.tests.test_alsep.TestAlsep::test_frame_loss\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
