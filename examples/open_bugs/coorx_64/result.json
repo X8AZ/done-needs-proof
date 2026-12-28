@@ -1,0 +1,192 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json and timing_repeats.txt with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/campagnola/coorx",
+  "licence": "BSD-3-Clause (from the row in ../candidates_2.jsonl); CONTRIBUTING.md takes contributions under the 2-Clause BSD licence",
+  "commit": "0e219f364e632fb7951cca213530cffd4d798986",
+  "commit_date": "2026-10-29T07:16:08-07:00",
+  "issue": {
+    "id": "campagnola/coorx#64",
+    "title": "CompositeTransform.dims reports its endpoints in the wrong order",
+    "opened": "2026-10-26",
+    "source_read": "only the row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue text refers to a fix; that part was not in the row and was not looked up."
+  },
+  "is_it_intended": "No. The base class documents dims as the '(input, output) dimensions', and CompositeTransform.systems, in the same file, already takes its input from the first transform and its output from the last.",
+  "contamination_controls": [
+    "No pull request, comment or search for a fix was opened.",
+    "coorx/tests and conftest.py were moved out of the working copy before any code was read and put back after the source fix was written; the regression test was written then. The source fix was not changed afterwards.",
+    "The baseline ran in a separate, unpatched clone in the same environment."
+  ],
+  "cause": "CompositeTransform.dims returned (last.dims[0], first.dims[1]) instead of (first.dims[0], last.dims[1]). The two agree when the number of dimensions never changes along the chain, so existing tests did not notice. InverseTransform reverses the wrong tuple and checks points against it.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "coorx/composite.py: 1 line changed",
+    "test": "coorx/tests/test_transforms.py: 8 lines added, 1 test id"
+  },
+  "environment": {
+    "python": "3.12.3, Linux x86_64",
+    "install": "the packages in .github/workflows/test.yml, wheels only, without itk (its 1.4 GB went over this job's disk limit)",
+    "packages": [
+      "anyio==4.16.0",
+      "argon2-cffi==25.1.0",
+      "argon2-cffi-bindings==26.2.0",
+      "arrow==1.4.0",
+      "asttokens==3.0.2",
+      "attrs==26.1.0",
+      "beautifulsoup4==4.15.0",
+      "certifi==2026.11.20",
+      "cffi==2.1.1",
+      "charset-normalizer==3.5.3",
+      "colorama==0.4.6",
+      "comm==0.2.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "debugpy==1.8.23",
+      "defusedxml==0.7.1",
+      "executing==2.3.0",
+      "fastjsonschema==2.22.3",
+      "fonttools==4.69.1",
+      "fqdn==1.6.0",
+      "freetype-py==2.5.1",
+      "gitdb==4.0.12",
+      "gitpython==3.2.1",
+      "hsluv==5.0.5",
+      "idna==3.22",
+      "iniconfig==2.3.1",
+      "ipykernel==7.4.0",
+      "ipython==9.19.1",
+      "ipython-pygments-lexers==1.2.0",
+      "isoduration==20.11.0",
+      "jedi==0.20.2",
+      "jinja2==3.1.6",
+      "jsonpointer==3.13",
+      "jsonschema==4.26.0",
+      "jsonschema-specifications==2025.9.1",
+      "jupyter-client==8.10.0",
+      "jupyter-core==5.9.1",
+      "jupyter-events==0.12.1",
+      "jupyter-server==2.21.3",
+      "jupyter-server-terminals==0.5.4",
+      "jupyterlab-pygments==0.3.0",
+      "kiwisolver==1.5.1",
+      "lark==1.3.1",
+      "markupsafe==3.0.4",
+      "matplotlib==3.10.7",
+      "matplotlib-inline==0.2.2",
+      "mistune==3.4.0",
+      "nbclient==0.11.0",
+      "nbconvert==7.18.0",
+      "nbdime==4.0.4",
+      "nbformat==5.11.1",
+      "nest-asyncio2==1.7.4",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pandocfilters==1.5.1",
+      "parso==0.8.8",
+      "pexpect==4.9.0",
+      "pillow==13.0.0",
+      "platformdirs==4.16.0",
+      "pluggy==1.7.0",
+      "prometheus-client==0.27.0",
+      "prompt-toolkit==3.0.53",
+      "psutil==7.2.2",
+      "ptyprocess==0.7.0",
+      "pure-eval==0.2.4",
+      "pycparser==3.12",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pyqt5==5.15.13",
+      "pyqt5-qt5==5.15.19",
+      "pyqt5-sip==12.20.2",
+      "pyqtgraph==0.14.0",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "python-json-logger==4.2.0",
+      "pyyaml==6.0.5",
+      "pyzmq==27.3.0",
+      "referencing==0.37.0",
+      "requests==2.34.2",
+      "rfc3339-validator==0.1.4",
+      "rfc3986-validator==0.1.1",
+      "rfc3987-syntax==1.1.0",
+      "rpds-py==2026.12.2",
+      "scipy==1.18.1",
+      "send2trash==2.2.0",
+      "six==1.17.0",
+      "smmap==5.0.3",
+      "soupsieve==4.1.6",
+      "stack-data==0.6.3",
+      "terminado==0.19.0",
+      "tornado==6.6.2",
+      "traitlets==5.16.1",
+      "turbohtml==1.18.2",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6",
+      "uri-template==1.3.0",
+      "urllib3==2.8.1",
+      "vispy==0.17.0",
+      "wcwidth==0.9.6",
+      "webcolors==26.12.1",
+      "websocket-client==1.9.2"
+    ]
+  },
+  "suite": {
+    "command": "QT_QPA_PLATFORM=offscreen JUPYTER_PATH=<env>/share/jupyter python -m pytest -p no:cacheprovider -v -rs (one process)",
+    "scope": "the whole suite, two rounds, each one run before and one after; all four runs are recorded",
+    "round_1": {
+      "baseline": {
+        "passed": 567,
+        "failed": 1,
+        "skipped": 1,
+        "xfailed": 1
+      },
+      "after": {
+        "passed": 567,
+        "failed": 2,
+        "skipped": 1,
+        "xfailed": 1
+      }
+    },
+    "round_2": {
+      "baseline": {
+        "passed": 566,
+        "failed": 2,
+        "skipped": 1,
+        "xfailed": 1
+      },
+      "after": {
+        "passed": 568,
+        "failed": 1,
+        "skipped": 1,
+        "xfailed": 1
+      }
+    },
+    "ids_whose_outcome_changed": {
+      "coorx/tests/test_callbacks.py::TestCallbackRegistryScaling::test_registration_scales_linearly": "round 1 passed -> failed; round 2 failed -> passed"
+    },
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "coorx/tests/test_transforms.py::CompositeTransform::test_dims"
+    ],
+    "timing_test": "It asserts that registering 2000 callbacks takes less than 8 times as long as 500. The machine was overloaded (load 12 to 14 on 4 processors). Run alone, 20 times on each tree in turn: 6 failures without the patch, 5 with it (timing_repeats.txt). CompositeTransform.dims was called 0 times while its test class ran, so the patch cannot affect it. Counted as noise, not as a pass.",
+    "regressions": 0,
+    "failed_in_all_runs": [
+      "coorx/tests/test_image.ipynb::notebook_execution"
+    ],
+    "failed_in_all_runs_note": "The rendered figures are twice the recorded size in each direction. The cause was not looked for. The differences reported were the same in the before and after runs of round 1, apart from the order of the lines.",
+    "skipped": "coorx/tests/test_transforms.py::TTransform::test_itk_compat: itk not installed. It tests TTransform only."
+  },
+  "new_test_without_the_fix": "test_dims fails on the unpatched tree: (3, 3) == (2, 4).",
+  "other_inputs": "other_inputs.py (claim COORX-64-2), run by check_patch.py",
+  "behaviour_changes": [
+    "Code that worked around the bug by swapping or hard-coding the wrong dims will now be wrong. HomogeneousEmbeddedTransform raises ValueError if given dims that match the old, wrong value."
+  ],
+  "limits": [
+    "One platform, one Python version.",
+    "Inverse mapping of the report's own chain still fails, now with LinAlgError: AffineTransform cannot invert a matrix that is not square.",
+    "Nothing checks that neighbouring transforms in a chain agree on their number of dimensions; dims reads only the two ends.",
+    "Only the author has checked this. No second agent and no person has reviewed it."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed; not yet reviewed"
+}

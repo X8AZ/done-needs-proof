@@ -1,0 +1,32 @@
+diff --git a/coorx/composite.py b/coorx/composite.py
+index 3d833d0..16fd7d2 100644
+--- a/coorx/composite.py
++++ b/coorx/composite.py
+@@ -171,7 +171,7 @@ class CompositeTransform(Transform):
+     def dims(self):
+         if len(self.transforms) == 0:
+             return (None, None)
+-        return self.transforms[-1].dims[0], self.transforms[0].dims[1]
++        return self.transforms[0].dims[0], self.transforms[-1].dims[1]
+ 
+     def set_params(self, transforms=None):
+         self._state.setdefault("transforms", [])
+diff --git a/coorx/tests/test_transforms.py b/coorx/tests/test_transforms.py
+index 41230cc..d815afb 100644
+--- a/coorx/tests/test_transforms.py
++++ b/coorx/tests/test_transforms.py
+@@ -405,6 +405,14 @@ class CompositeTransform(unittest.TestCase):
+         assert composite.map((1, 1, 1)).tolist() == t3.map(t2.map(t1.map((1, 1, 1)))).tolist()
+         assert composite.map((1, 1, 1)).tolist() == explicit.map((1, 1, 1)).tolist()
+ 
++    def test_dims(self):
++        t1 = coorx.AffineTransform(matrix=np.ones((3, 2)))
++        t2 = coorx.AffineTransform(matrix=np.ones((4, 3)))
++        composite = coorx.CompositeTransform([t1, t2])
++        assert composite.dims == (2, 4)
++        assert composite.inverse.dims == (4, 2)
++        assert composite.map(np.zeros((5, 2))).shape == (5, 4)
++
+     def test_as_affine(self):
+         t1 = coorx.STTransform(scale=(2, 3, 1))
+         t2 = coorx.TTransform(offset=(3, 4, 0))
