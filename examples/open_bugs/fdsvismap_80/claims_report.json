@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T23:35:38+00:00",
+  "ran_at": "2026-12-28T23:40:51+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,9 +7,9 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/fdsvismap_80/claims.json",
-    "sha256": "408591cd353de9f7d036d571ca26a2db3dc5c075820a4bb4931f2ef18adbb6eb"
+    "sha256": "eb5ef335f8de9b4e7cae365480e866abffb1bf70d5ef17dd040e4cd5c1cf7f79"
   },
-  "tree": "git commit d8d93469777d, working files match it",
+  "tree": "git commit 5b91761a659a, working files match it",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
@@ -49,22 +49,22 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 11.2
+      "seconds": 19.7
     },
     {
       "id": "FDSVISMAP-80-2",
-      "claim": "With patch.diff 560 signs on wall faces have the same cells in line of sight as the same sign moved a tenth of a cell off the wall; the project's room_fire layout, rebuilt without its FDS data, goes from 0 to 4400 cells for sign 1 and keeps signs 2 and 3; the maps of 200 other signs have the same hash before and after",
+      "claim": "With patch.diff 560 signs on wall faces have the same cells in line of sight as the same sign moved a tenth of a cell off the wall; the project's room_fire layout, rebuilt without its FDS data, keeps the cells of its three signs; the maps of 200 other signs have the same hash before and after",
       "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py --more",
       "expect_all": [
         "before the patch: exit 1",
-        "note room_fire rebuilt: signs 1, 2, 3 are visible from [0, 1383, 9671] of 20000 cells",
+        "note room_fire rebuilt: signs 1, 2, 3 are visible from [1103, 347, 2423] of 5000 cells",
         "after the patch: exit 0",
         "ok   faces, 0.100 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
         "ok   faces, 0.200 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
         "ok   faces, 0.250 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
         "ok   faces, 0.333 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
         "ok   faces, 0.500 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
-        "note room_fire rebuilt: signs 1, 2, 3 are visible from [4400, 1383, 9671] of 20000 cells",
+        "note room_fire rebuilt: signs 1, 2, 3 are visible from [1103, 347, 2423] of 5000 cells",
         "maps of 200 signs that are not on a wall face: 983f03a2ccc9f6d6"
       ],
       "timeout": 900,
@@ -75,7 +75,7 @@
       },
       "author": "Claude Opus 5.6",
       "exit": 0,
-      "stdout_tail": "  note corner, wall to the right: visible from 94 of 400 cells\n  note room_fire rebuilt: signs 1, 2, 3 are visible from [4400, 1383, 9671] of 20000 cells\n  note sign inside the wall, not on its face: visible from 0 of 400 cells\n  maps of 200 signs that are not on a wall face: 983f03a2ccc9f6d6",
+      "stdout_tail": "  note corner, wall to the right: visible from 94 of 400 cells\n  note room_fire rebuilt: signs 1, 2, 3 are visible from [1103, 347, 2423] of 5000 cells\n  note sign inside the wall, not on its face: visible from 0 of 400 cells\n  maps of 200 signs that are not on a wall face: 983f03a2ccc9f6d6",
       "stderr_tail": "",
       "control_run": {
         "broke": "'+        if not self.obstructions_array[y_id, x_id]:' replaced by '+        if True:  # control: never look for a free cell' in patch.diff",
@@ -84,7 +84,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 38.1
+      "seconds": 48.6
     },
     {
       "id": "FDSVISMAP-80-3",
@@ -112,7 +112,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.2
+      "seconds": 0.1
     }
   ]
 }

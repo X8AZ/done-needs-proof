@@ -60,8 +60,8 @@ documentation and one test.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6) wrote the patch, the test and this note, and a second AI agent checked them. No person has reviewed it, and nothing has been sent to
-the project.
+An AI (Claude Opus 5.6) wrote the patch, the test and this note, and a second AI agent checked them.
+No person has reviewed them, and nothing has been sent to the project.
 
 The repository has no contributing guide and no rule on AI-written patches. Its README asks for `uv run pre-commit run
 --all-files` and `uv run pytest`. **Not done in full here**: `ruff` and `mypy` with the project's settings report nothing,
