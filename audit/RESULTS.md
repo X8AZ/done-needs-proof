@@ -1,18 +1,19 @@
 # What public agent instruction files say about proof
 
-An audit of 137,777 repositories, read on 27 and 28 December 2026 (UTC).
+An audit of 129,100 repositories, out of 137,777 listed. Read on 27 and 28 December 2026 (UTC).
 
 Many public repositories now carry a file that tells AI coding agents how to work there: `AGENTS.md`, `CLAUDE.md`,
 `.github/copilot-instructions.md` and others. We counted how many of those files ask an agent to prove its work.
 
 **In short**
 
-- 14,023 of the 129,100 repositories we could read have such a file: 11.5% of research software and 9.7% of general software.
-- Nearly all of these files mention tests. About half the repositories with a file ask for at least one of five kinds of
-  proof (rules B to F below): 53.1% of research and 48.3% of general repositories as sorted by our classifier. Corrected
-  for its measured errors, that is 59.3 or 60.9% (interval 52.5 to 66.1) and 55.3 or 57.6% (48.6 to 63.6).
-- The one clear difference between the groups is checking results against known or independent values: 19.0% of research
-  and 9.7% of general repositories as sorted; corrected, 21.8 or 23.9% (14.4 to 30.7) and 13.3 or 16.9% (8.1 to 25.3).
+- 14,023 of the 129,100 repositories we could read have such a file: 11.5% of research software and 9.6% of general software.
+- Most of these files mention tests. Fewer ask for proof: 53.1% of research and 48.3% of general repositories with a file ask for at
+  least one of five kinds (rules B to F below) as sorted by our classifier. Corrected for its measured errors, that is 59.3 or 60.9%
+  (interval 52.5 to 66.1) and 55.3 or 57.6% (48.6 to 63.6). The most common kind is "run the tests before calling it done".
+- The clearest difference between the groups is checking results against known or independent values: 19.0% of research
+  and 9.7% of general repositories as sorted; corrected, 21.8 or 23.9% (14.4 to 30.7) and 13.2 or 16.9% (8.0 to 25.3).
+  Part of it is [one template that 146 Julia packages share](#one-template-in-146-repositories); without those, research stands at 17.8% as sorted.
 
 "Corrected" comes in two values on purpose; [the reason is below](#why-there-are-two-corrected-values).
 The labels for B to F, and both readings that all labels were checked against, came from a language model (A and A_CMD were sorted by
@@ -44,10 +45,10 @@ The list was put together from public registries, not from memory.
   NumFOCUS and Scientific Python project lists.
 - **General software** (44,982 listed): repositories high in GitHub star rankings or in the download rankings of PyPI,
   npm, crates.io, Packagist, Hex, pub.dev and RubyGems, plus the conda-forge, R and Julia packages with no sign of being scientific.
-- A repository found in both groups counts as research.
+- A repository found in both groups counts as research, also when each group lists it under a different name.
 
 For each one we noted its current commit, listed every path at that commit, and downloaded the files that agent tools read, nested
-ones included ([README.md](README.md) has the paths). Skill and command files, which are loaded only on demand, are in the data but
+ones included ([README.md](README.md) has the paths), up to 80 per repository. Skill and command files, which are loaded only on demand, are in the data but
 not in the rates.
 
 <!-- recount:coverage -->
@@ -56,17 +57,18 @@ not in the rates.
 | Listed | 92,795 | 44,982 | 137,777 |
 | Gone or private | 6,087 | 483 | 6,570 |
 | Empty, or not readable | 83 | 5 | 88 |
-| Second name of one already counted | 1,232 | 787 | 2,019 |
-| **Read, each counted once** | 85,393 | 43,707 | 129,100 |
+| Second name of one already counted | 1,130 | 889 | 2,019 |
+| **Read, each counted once** | 85,495 | 43,605 | 129,100 |
 | Only skill or command files (not counted below) | 322 | 136 | 458 |
-| **With at least one instruction file** | 9,805 | 4,218 | 14,023 |
-| Share with a file | 11.5% (11.3-11.7) | 9.7% (9.4-9.9) | 10.9% (10.7-11.0) |
-| Repositories with exactly one distinct text | 6,419 | 2,638 | 9,057 |
-| Instruction files counted | 20,310 | 13,189 | 33,499 |
-| Distinct texts (one can be in both groups) | 17,368 | 11,004 | 28,291 |
+| **With at least one instruction file** | 9,824 | 4,199 | 14,023 |
+| Share with a file | 11.5% (11.3-11.7) | 9.6% (9.4-9.9) | 10.9% (10.7-11.0) |
+| Repositories with exactly one distinct text | 6,432 | 2,625 | 9,057 |
+| Instruction files counted | 20,351 | 13,148 | 33,499 |
+| Distinct texts (one can be in both groups) | 17,402 | 10,970 | 28,291 |
 <!-- /recount -->
 
-Percentages carry 95% intervals in brackets.
+Percentages carry 95% intervals in brackets. "Second name" means that two listed names lead to the same commit: a renamed repository, a
+mirror or an unchanged fork.
 
 ## Answers
 
@@ -74,61 +76,83 @@ Percentages carry 95% intervals in brackets.
 errors. The two values are the two ways those errors can fall (next section but one), and the interval covers both.
 
 <!-- recount:main -->
-| Percent of repositories with a file | Research, as sorted (n=9,805) | Research, corrected | General, as sorted (n=4,218) | General, corrected |
+| Percent of repositories with a file | Research, as sorted (n=9,824) | Research, corrected | General, as sorted (n=4,199) | General, corrected |
 |---|---|---|---|---|
-| A. Mentions tests | 91.7% (91.1-92.2) | 86.5 / 87.4 (79.7-90.7) | 90.9% (90.0-91.7) | 85.7 / 86.9 (79.1-90.2) |
-| A_CMD. Gives a test command | 75.0% (74.1-75.8) | 75.7 / 77.7 (67.2-82.6) | 70.2% (68.8-71.6) | 72.1 / 74.8 (63.8-80.1) |
-| B. Run the tests before calling it done | 34.7% (33.8-35.7) | 43.6 / 46.4 (36.7-53.9) | 34.7% (33.2-36.1) | 43.5 / 47.1 (36.6-54.8) |
+| A. Mentions tests | 91.7% (91.1-92.2) | 86.5 / 87.5 (79.7-90.8) | 90.8% (89.9-91.7) | 85.7 / 86.9 (79.1-90.2) |
+| A_CMD. Gives a test command | 75.0% (74.1-75.8) | 75.7 / 77.7 (67.2-82.7) | 70.2% (68.8-71.5) | 72.0 / 74.8 (63.7-80.1) |
+| B. Run the tests before calling it done | 34.7% (33.8-35.7) | 43.6 / 46.4 (36.6-53.9) | 34.7% (33.3-36.2) | 43.5 / 47.2 (36.6-54.8) |
 | C. Show what was run, or claim no pass without running | 20.4% (19.6-21.2) | 22.5 / 23.5 (18.4-29.6) | 17.8% (16.7-19.0) | 20.0 / 21.8 (16.1-29.0) |
-| D. Do not weaken or skip tests | 11.0% (10.4-11.6) | 12.1 / 12.6 (9.2-18.5) | 9.5% (8.6-10.4) | 10.7 / 11.6 (7.8-18.6) |
-| E. A reviewer other than the author | 9.8% (9.3-10.4) | 12.0 / 13.4 (8.0-20.2) | 8.6% (7.8-9.4) | 10.9 / 13.3 (7.4-21.3) |
-| F. Check against known or independent values | 19.0% (18.2-19.8) | 21.8 / 23.9 (14.4-30.7) | 9.7% (8.9-10.7) | 13.3 / 16.9 (8.1-25.3) |
+| D. Do not weaken or skip tests | 10.9% (10.3-11.6) | 12.1 / 12.6 (9.2-18.5) | 9.5% (8.7-10.4) | 10.8 / 11.6 (7.8-18.6) |
+| E. A reviewer other than the author | 9.8% (9.2-10.4) | 12.0 / 13.3 (8.0-20.2) | 8.6% (7.8-9.5) | 10.9 / 13.3 (7.4-21.3) |
+| F. Check against known or independent values | 19.0% (18.3-19.8) | 21.8 / 23.9 (14.4-30.7) | 9.7% (8.8-10.6) | 13.2 / 16.9 (8.0-25.3) |
 | At least one of B to F | 53.1% (52.1-54.1) | 59.3 / 60.9 (52.5-66.1) | 48.3% (46.8-49.8) | 55.3 / 57.6 (48.6-63.6) |
 <!-- /recount -->
 
-Rules B to F together are rare: 157 research repositories (1.6%) and 27 general ones (0.6%) meet all five, as sorted.
+Rules B to F together are rare: 157 research repositories (1.6%) and 27 general ones (0.6%) meet all five, as sorted. Of the 157, 106 share
+one template (see below).
 
-The same per distinct text, where each text counts once however many repositories carry it. Here there is only one corrected value.
+The same per distinct text, where each text counts once however many repositories carry it. Only exact copies are merged: a template with
+a few words changed counts once per version. Here there is only one corrected value.
 
 <!-- recount:texts -->
-| Percent of distinct texts | Research, as sorted (n=17,368) | Research, corrected | General, as sorted (n=11,004) | General, corrected |
+| Percent of distinct texts | Research, as sorted (n=17,402) | Research, corrected | General, as sorted (n=10,970) | General, corrected |
 |---|---|---|---|---|
-| A. Mentions tests | 77.4% (76.8-78.0) | 73.0 (67.8-77.5) | 73.4% (72.5-74.2) | 69.2 (64.3-74.0) |
-| A_CMD. Gives a test command | 52.3% (51.5-53.0) | 58.3 (50.9-65.2) | 41.3% (40.4-42.2) | 49.9 (42.7-58.0) |
-| B. Run the tests before calling it done | 22.6% (22.0-23.2) | 33.1 (26.5-40.6) | 18.2% (17.5-18.9) | 29.3 (22.7-37.3) |
+| A. Mentions tests | 77.4% (76.8-78.0) | 73.0 (67.8-77.5) | 73.3% (72.5-74.1) | 69.2 (64.2-73.9) |
+| A_CMD. Gives a test command | 52.3% (51.6-53.1) | 58.4 (51.0-65.2) | 41.2% (40.3-42.2) | 49.8 (42.6-58.0) |
+| B. Run the tests before calling it done | 22.6% (22.0-23.2) | 33.1 (26.5-40.6) | 18.2% (17.5-19.0) | 29.3 (22.7-37.3) |
 | C. Show what was run, or claim no pass without running | 13.5% (13.0-14.0) | 15.6 (12.5-20.4) | 9.1% (8.5-9.6) | 11.3 (8.7-16.5) |
-| D. Do not weaken or skip tests | 6.8% (6.5-7.2) | 7.9 (5.9-12.0) | 4.4% (4.0-4.8) | 5.5 (3.8-9.8) |
-| E. A reviewer other than the author | 6.2% (5.8-6.5) | 8.5 (5.5-13.4) | 3.8% (3.4-4.1) | 6.2 (3.8-11.4) |
+| D. Do not weaken or skip tests | 6.8% (6.4-7.2) | 7.9 (5.9-12.0) | 4.4% (4.0-4.8) | 5.5 (3.8-9.8) |
+| E. A reviewer other than the author | 6.2% (5.8-6.5) | 8.4 (5.5-13.4) | 3.8% (3.4-4.2) | 6.2 (3.8-11.4) |
 | F. Check against known or independent values | 12.8% (12.3-13.3) | 16.1 (10.5-21.3) | 5.4% (5.0-5.9) | 9.3 (5.4-15.1) |
-| At least one of B to F | 37.7% (37.0-38.5) | 46.0 (39.6-52.4) | 28.6% (27.8-29.5) | 38.1 (31.7-45.8) |
+| At least one of B to F | 37.7% (37.0-38.4) | 46.0 (39.6-52.4) | 28.6% (27.8-29.5) | 38.1 (31.7-45.8) |
 <!-- /recount -->
 
 ### Research against general
 
 <!-- recount:differences -->
-| Research minus general, points | Misses go together | Misses independent |
-|---|---|---|
-| B. Run the tests before calling it done | +0.1 (-1.9 to +1.8) | -0.7 (-2.6 to +1.0) |
-| C. Show what was run, or claim no pass without running | +2.5 (+0.8 to +3.8) | +1.7 (-0.4 to +3.1) |
-| D. Do not weaken or skip tests | +1.4 (+0.1 to +2.4) | +1.0 (-0.9 to +2.0) |
-| E. A reviewer other than the author | +1.1 (-0.2 to +2.2) | +0.0 (-2.0 to +1.3) |
-| F. Check against known or independent values | +8.5 (+5.2 to +9.8) | +6.9 (+2.9 to +8.7) |
-| At least one of B to F | +4.1 (+1.9 to +5.7) | +3.3 (+1.2 to +4.9) |
+| Research minus general, points | Misses go together | Misses independent | Together, without the template | Independent, without the template |
+|---|---|---|---|---|
+| B. Run the tests before calling it done | +0.0 (-1.9 to +1.8) | -0.7 (-2.6 to +1.0) | -0.8 (-2.6 to +1.0) | -1.5 (-3.4 to +0.2) |
+| C. Show what was run, or claim no pass without running | +2.4 (+0.8 to +3.8) | +1.7 (-0.4 to +3.1) | +1.3 (-0.3 to +2.7) | +0.5 (-1.4 to +2.0) |
+| D. Do not weaken or skip tests | +1.3 (+0.1 to +2.4) | +1.0 (-0.9 to +2.0) | -0.0 (-1.2 to +1.1) | -0.3 (-2.1 to +0.7) |
+| E. A reviewer other than the author | +1.1 (-0.3 to +2.2) | -0.0 (-2.0 to +1.2) | +0.2 (-1.0 to +1.3) | -0.9 (-2.8 to +0.4) |
+| F. Check against known or independent values | +8.6 (+5.2 to +9.8) | +7.0 (+3.0 to +8.7) | +7.4 (+4.2 to +8.7) | +5.9 (+2.0 to +7.6) |
+| At least one of B to F | +4.1 (+1.9 to +5.7) | +3.3 (+1.1 to +4.9) | +3.4 (+1.4 to +5.1) | +2.7 (+0.6 to +4.4) |
 <!-- /recount -->
 
-Only F and "at least one of B to F" differ clearly under both assumptions. The interval supposes that the classifier errs alike in
-both groups, which 319 files cannot confirm. F may also differ because of subject: a solver has exact solutions to compare with and a web
-library often does not. And some of the gaps come from organisations that carry one text into many repositories. Counting
-each owner once leaves the gap in F and removes the one in C:
+Only F and "at least one of B to F" differ clearly under both assumptions, with or without the template explained below. The interval supposes
+that the classifier errs alike in both groups, which 319 files cannot confirm. F may also differ because of subject: a solver has exact
+solutions to compare with and a web library often does not. Some of the gaps come from organisations that carry one text into many
+repositories. Counting each owner once keeps the gap in F and leaves little or none in C, D and E:
 
 <!-- recount:owners -->
 | As sorted | Counted | B | C | D | E | F | Any of B to F |
 |---|---|---|---|---|---|---|---|
-| Research, each repository once | 9,805 | 34.7 | 20.4 | 11.0 | 9.8 | 19.0 | 53.1 |
-| Research, each owner once | 7,247 | 34.5 | 19.6 | 9.7 | 9.0 | 16.6 | 52.4 |
-| General, each repository once | 4,218 | 34.7 | 17.8 | 9.5 | 8.6 | 9.7 | 48.3 |
-| General, each owner once | 3,000 | 36.0 | 19.1 | 9.3 | 8.7 | 8.9 | 49.6 |
+| Research, each repository once | 9,824 | 34.7 | 20.4 | 10.9 | 9.8 | 19.0 | 53.1 |
+| Research, each owner once | 7,258 | 34.5 | 19.6 | 9.7 | 9.0 | 16.5 | 52.4 |
+| General, each repository once | 4,199 | 34.7 | 17.8 | 9.5 | 8.6 | 9.7 | 48.3 |
+| General, each owner once | 2,990 | 36.0 | 19.1 | 9.3 | 8.7 | 8.8 | 49.5 |
 <!-- /recount -->
+
+### One template in 146 repositories
+
+146 research repositories, nearly all of the SciML and JuliaSymbolics organisations, carry an `AGENTS.md` made from one template, with details changed
+per package. It asks for B, C, D and F, and mostly for E too. For those projects that is a sound way to work. For this count it
+means that one decision appears 146 times:
+
+<!-- recount:template -->
+| As sorted | With a file | B | C | D | E | F | Any of B to F | All five (count) |
+|---|---|---|---|---|---|---|---|---|
+| Research | 9,824 | 34.7 | 20.4 | 10.9 | 9.8 | 19.0 | 53.1 | 157 |
+| Research, without the shared template | 9,678 | 33.7 | 19.2 | 9.6 | 8.9 | 17.8 | 52.4 | 51 |
+| Research in the Julia registry | 633 | 43.9 | 34.8 | 30.6 | 18.6 | 40.0 | 58.5 | 107 |
+| The same, without the shared template | 488 | 27.3 | 15.4 | 10.0 | 2.7 | 22.1 | 46.1 | 2 |
+| General (none has the template) | 4,199 | 34.7 | 17.8 | 9.5 | 8.6 | 9.7 | 48.3 | 27 |
+<!-- /recount -->
+
+So the small lead of research on D is almost entirely this template, about half the lead on C is too, and the high rates in the Julia row of the
+next table describe one community rather than Julia packages in general. The lead on F shrinks from 9.3 to 8.1 points and stays.
+[data/shared_template.tsv](data/shared_template.tsv) lists the files. Other copied templates exist, but we found none that moves B to F this much.
 
 ### The groups are mixtures
 
@@ -137,18 +161,18 @@ As sorted, not corrected:
 <!-- recount:parts -->
 | Part (a repository can be in several) | Read | With a file | B | C | D | E | F | Any of B to F |
 |---|---|---|---|---|---|---|---|---|
-| All research | 85,393 | 9,805 (11.5%) | 34.7 | 20.4 | 11.0 | 9.8 | 19.0 | 53.1 |
-| Research without PyPI packages filed under artificial intelligence only | 72,699 | 7,149 (9.8%) | 34.3 | 20.6 | 12.0 | 10.0 | 22.0 | 54.1 |
-| PyPI packages filed under artificial intelligence only | 12,694 | 2,656 (20.9%) | 35.9 | 19.9 | 8.2 | 9.5 | 11.0 | 50.6 |
-| JOSS (published), rOpenSci, pyOpenSci | 4,250 | 287 (6.8%) | 34.1 | 19.9 | 10.8 | 12.5 | 15.0 | 54.0 |
-| Bioconductor, Bioconda | 7,960 | 332 (4.2%) | 29.8 | 12.0 | 9.0 | 6.0 | 19.0 | 45.5 |
-| Research on CRAN or R-universe | 16,333 | 919 (5.6%) | 23.4 | 15.0 | 7.8 | 7.8 | 19.8 | 43.6 |
-| Research in the Julia registry | 6,974 | 633 (9.1%) | 43.9 | 34.8 | 30.6 | 18.6 | 40.0 | 58.5 |
-| All general | 43,707 | 4,218 (9.7%) | 34.7 | 17.8 | 9.5 | 8.6 | 9.7 | 48.3 |
-| General: popular projects (stars, downloads) | 20,739 | 2,806 (13.5%) | 36.9 | 19.8 | 10.4 | 9.6 | 8.9 | 50.4 |
-| General: other conda-forge, R and Julia packages | 22,968 | 1,412 (6.1%) | 30.2 | 13.9 | 7.6 | 6.5 | 11.5 | 44.1 |
-| Research, also on the list of agent-tool repositories | 3,729 | 1,274 (34.2%) | 38.1 | 22.9 | 9.0 | 11.4 | 14.5 | 53.8 |
-| General, also on the list of agent-tool repositories | 927 | 600 (64.7%) | 51.3 | 29.2 | 17.3 | 15.2 | 13.8 | 64.7 |
+| All research | 85,495 | 9,824 (11.5%) | 34.7 | 20.4 | 10.9 | 9.8 | 19.0 | 53.1 |
+| Research without PyPI packages filed under artificial intelligence only | 72,797 | 7,166 (9.8%) | 34.3 | 20.6 | 12.0 | 9.9 | 22.0 | 54.1 |
+| PyPI packages filed under artificial intelligence only | 12,698 | 2,658 (20.9%) | 35.9 | 19.9 | 8.2 | 9.4 | 11.0 | 50.5 |
+| JOSS (published), rOpenSci, pyOpenSci | 4,272 | 288 (6.7%) | 34.0 | 19.8 | 10.8 | 12.5 | 14.9 | 53.8 |
+| Bioconductor, Bioconda | 7,965 | 334 (4.2%) | 29.6 | 12.0 | 9.0 | 6.0 | 18.9 | 45.2 |
+| Research on CRAN or R-universe | 16,338 | 920 (5.6%) | 23.4 | 15.0 | 7.8 | 7.8 | 19.8 | 43.6 |
+| Research in the Julia registry | 6,976 | 633 (9.1%) | 43.9 | 34.8 | 30.6 | 18.6 | 40.0 | 58.5 |
+| All general | 43,605 | 4,199 (9.6%) | 34.7 | 17.8 | 9.5 | 8.6 | 9.7 | 48.3 |
+| General: popular projects (stars, downloads) | 20,718 | 2,794 (13.5%) | 36.9 | 19.8 | 10.5 | 9.6 | 8.9 | 50.4 |
+| General: other conda-forge, R and Julia packages | 22,887 | 1,405 (6.1%) | 30.3 | 13.9 | 7.5 | 6.5 | 11.2 | 44.1 |
+| Research, also on the list of agent-tool repositories | 3,731 | 1,275 (34.2%) | 38.1 | 22.9 | 9.0 | 11.4 | 14.5 | 53.8 |
+| General, also on the list of agent-tool repositories | 924 | 598 (64.7%) | 51.5 | 29.3 | 17.4 | 15.2 | 13.9 | 64.9 |
 <!-- /recount -->
 
 ## How good the sorting is
@@ -231,18 +255,19 @@ either, so we give both, and the interval runs from the low end of the first to 
 
 The size of the correction also depends on how the 320 texts are weighted. They were drawn when 18,641 of the repositories had been fetched,
 and repositories on a list of agent tools had been fetched first. The weights we use make up for that, and were chosen before there was
-any full result to look at (commit `b922465`). The other choice, weights for only the texts fetched by then, mostly gives lower rates:
+any full result to look at (commit `b922465`). The other choice, weights for only the texts fetched by then, mostly gives lower rates, and for F
+clearly lower ones (16.0 or 17.7% of research, 9.1 or 11.9% of general):
 
 <!-- recount:weights -->
 | Corrected percent of repositories | Research, weights used | Research, other weights | General, weights used | General, other weights |
 |---|---|---|---|---|
-| A. Mentions tests | 86.5 / 87.4 (79.7-90.7) | 86.8 / 87.7 (82.6-90.0) | 85.7 / 86.9 (79.1-90.2) | 86.0 / 87.1 (81.8-89.5) |
-| A_CMD. Gives a test command | 75.7 / 77.7 (67.2-82.6) | 73.9 / 75.8 (68.5-79.3) | 72.1 / 74.8 (63.8-80.1) | 70.1 / 72.7 (64.8-76.5) |
-| B. Run the tests before calling it done | 43.6 / 46.4 (36.7-53.9) | 38.2 / 40.3 (33.7-45.1) | 43.5 / 47.1 (36.6-54.8) | 38.1 / 40.9 (33.6-46.0) |
-| C. Show what was run, or claim no pass without running | 22.5 / 23.5 (18.4-29.6) | 20.7 / 21.4 (17.8-24.6) | 20.0 / 21.8 (16.1-29.0) | 18.4 / 19.4 (15.5-23.2) |
-| D. Do not weaken or skip tests | 12.1 / 12.6 (9.2-18.5) | 12.8 / 13.7 (10.4-17.2) | 10.7 / 11.6 (7.8-18.6) | 11.5 / 12.9 (9.0-17.2) |
-| E. A reviewer other than the author | 12.0 / 13.4 (8.0-20.2) | 10.3 / 11.6 (7.1-16.2) | 10.9 / 13.3 (7.4-21.3) | 9.4 / 11.8 (6.6-17.1) |
-| F. Check against known or independent values | 21.8 / 23.9 (14.4-30.7) | 16.0 / 17.7 (11.0-22.7) | 13.3 / 16.9 (8.1-25.3) | 9.1 / 11.9 (5.8-17.3) |
+| A. Mentions tests | 86.5 / 87.5 (79.7-90.8) | 86.8 / 87.7 (82.6-90.1) | 85.7 / 86.9 (79.1-90.2) | 86.0 / 87.1 (81.7-89.4) |
+| A_CMD. Gives a test command | 75.7 / 77.7 (67.2-82.7) | 73.9 / 75.8 (68.5-79.3) | 72.0 / 74.8 (63.7-80.1) | 70.0 / 72.6 (64.7-76.5) |
+| B. Run the tests before calling it done | 43.6 / 46.4 (36.6-53.9) | 38.1 / 40.3 (33.7-45.1) | 43.5 / 47.2 (36.6-54.8) | 38.2 / 40.9 (33.6-46.0) |
+| C. Show what was run, or claim no pass without running | 22.5 / 23.5 (18.4-29.6) | 20.7 / 21.3 (17.8-24.5) | 20.0 / 21.8 (16.1-29.0) | 18.4 / 19.4 (15.5-23.2) |
+| D. Do not weaken or skip tests | 12.1 / 12.6 (9.2-18.5) | 12.8 / 13.7 (10.4-17.2) | 10.8 / 11.6 (7.8-18.6) | 11.5 / 12.9 (9.0-17.2) |
+| E. A reviewer other than the author | 12.0 / 13.3 (8.0-20.2) | 10.3 / 11.6 (7.1-16.2) | 10.9 / 13.3 (7.4-21.3) | 9.5 / 11.8 (6.6-17.1) |
+| F. Check against known or independent values | 21.8 / 23.9 (14.4-30.7) | 16.0 / 17.7 (11.0-22.7) | 13.2 / 16.9 (8.0-25.3) | 9.1 / 11.9 (5.8-17.3) |
 | At least one of B to F | 59.3 / 60.9 (52.5-66.1) | 55.1 / 56.5 (50.7-60.2) | 55.3 / 57.6 (48.6-63.6) | 51.0 / 53.0 (46.7-57.1) |
 <!-- /recount -->
 
@@ -285,9 +310,9 @@ wording, not a ranking.
 
 - **No person has read the sample.** This is the largest gap. A few hundred texts labelled by people would close it.
 - **The second read is small and leans on agent tools.** 220 of its 320 texts come from repositories that are also on a list of agent
-  tools, against 1,874 of the 14,023 repositories with a file. The other 100 texts carry most of the weight, which is why the corrected
+  tools, against 1,873 of the 14,023 repositories with a file. The other 100 texts carry most of the weight, which is why the corrected
   intervals are wide. The rules were also reworded on some of the texts the classifier was then scored on.
-- **"Research" is broad.** Science classifiers on PyPI are chosen by the package's author, and 2,656 of the 9,805 research repositories with a file are
+- **"Research" is broad.** Science classifiers on PyPI are chosen by the package's author, and 2,658 of the 9,824 research repositories with a file are
   PyPI packages filed under artificial intelligence and nothing else. The table of parts gives the rates without them.
 - **"General" holds some research software.** The language model that wrote the grouping rules checked them on 200 repositories, by name and summary:
 
@@ -308,6 +333,9 @@ wording, not a ranking.
 - **Private and deleted repositories look the same** from outside, so 6,570 are reported as "gone or private".
 - **What a file says is all we saw.** A project may keep its rules in a contributor guide or in CI. A "no" here is not a verdict
   on a project, and any single label can be wrong: use the data for rates, not to judge one repository.
+- **Forks with commits of their own count as separate repositories.** We cannot see from a commit alone that one repository was forked from
+  another. Among the 14,023 with a file there are 18 pairs with the same name, different owners and a shared text of 300 characters or more.
+- **24 repositories were cut short.** They hold more instruction files than the 80 we read, so a rule may have been missed there.
 - **As-sorted intervals treat repositories as unrelated.** Many share an owner or a copied text, so those intervals are somewhat too narrow.
 
 ## Earlier work
@@ -331,7 +359,8 @@ python3 done_check.py                 # the same headline figures as claims
 
 `audit/data/` holds every repository with its commit, every file with its path and git hash, and every label. It holds no file contents.
 [publish.py](publish.py) describes the columns. The files stay with their owners and can be opened at `https://github.com/<repository>/blob/<commit>/<path>`.
-Three things on this page cannot be re-counted from that folder: the 55% of PyPI, the order in which repositories were fetched, and the first trial.
+Five things on this page cannot be re-counted from that folder: the 55% of PyPI, the order in which repositories were fetched, the 24 repositories cut at
+80 files, the search for other templates (it needs the texts), and the first trial.
 The scripts that built the lists are not published yet; the lists are.
 
 ## Next run
@@ -342,5 +371,5 @@ registered repositories as a separate group.
 
 ## How to cite
 
-> done-needs-proof project. *What public agent instruction files say about proof: an audit of 137,777 repositories.* December 2026.
+> done-needs-proof project. *What public agent instruction files say about proof: an audit of 129,100 repositories.* December 2026.
 > https://github.com/X8AZ/done-needs-proof, `audit/RESULTS.md`. Please give the commit you read.

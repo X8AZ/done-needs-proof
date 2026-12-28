@@ -20,6 +20,9 @@ Tables (tab-separated, xz-compressed; the first line names the columns):
       text_sha (first 24 hex digits of the SHA-256 of the text with line endings and outer white space evened out); chars; pointer (1 if the text
       only names another file); keywords and final (yes/no for A, A_CMD, B, C, D, E, F in that order); by (m: B to F were read by the
       model, k: keywords only); dropped (rules on which the model said yes but its quote was not in the file, counted as no)
+  shared_template.tsv (plain text, not written by this script)
+      repo; path; git_hash of the 146 counted files that hold the sentence "Never weaken a test to get a green run" (case, punctuation
+      and line breaks ignored): one template, kept by one group of Julia packages. Found by searching the fetched files
 """
 import argparse, json, lzma, os, re, sys
 
@@ -40,6 +43,15 @@ FAMILIES = [("joss", "joss-published"), ("joss-draft", "joss-draft"), ("ropensci
 
 def group_of(groups):
     return "research" if "research" in groups else "general"
+
+
+def first_names(rows):
+    """Commit -> the one name under which it is counted: a research name before a general one, then in alphabetical order."""
+    first = {}
+    for r in sorted(rows, key=lambda r: (group_of(r["groups"]) != "research", r["repo"].lower())):
+        if r.get("head"):
+            first.setdefault(r["head"], r["repo"])
+    return first
 
 
 def families(sources):
@@ -85,13 +97,16 @@ def pack(a):
         index[L["text_sha"]] = str(len(texts))
         texts.append([L["text_sha"], str(L["chars"]), str(int(L["pointer"])), bits(L["kw"]), bits(L["final"]),
                       "m" if L["model"] else "k", ",".join(L["unverified"])])
+    rows = list(jl(os.path.join(a.data, "results.jsonl")))
+    first = first_names(rows)
     repos, files = {"research": [], "general": []}, []
-    for r in jl(os.path.join(a.data, "results.jsonl")):
+    for r in rows:
         k = r["repo"].lower()
         fam = families(r["sources"])
         if r["host"] != "github.com" or not fam:
             sys.exit(f"unexpected row {r['repo']}")
-        repos[group_of(r["groups"])].append([r["repo"], STATUS.get(r["status"], r["status"]), r.get("head", ""), r.get("duplicate_of", ""), fam,
+        repos[group_of(r["groups"])].append([r["repo"], STATUS.get(r["status"], r["status"]), r.get("head", ""),
+                                             first[r["head"]] if r.get("head") and first[r["head"]] != r["repo"] else "", fam,
                                              ("a" if k in ai else "") + ("l" if "ai-native" in r["groups"] else "")])
         for f in r["files"]:
             if re.search(r"[\t\n\r]", f["path"]):

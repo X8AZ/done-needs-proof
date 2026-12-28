@@ -37,18 +37,18 @@
     },
     {
       "id": "AUD-001",
-      "claim": "Audit, as sorted: 14,023 of 129,100 repositories have an agent instruction file; at least one of the five proof rules is met by 5,209 of 9,805 research and 2,037 of 4,218 general ones, and the known-values rule by 1,864 and 411. Counted from audit/data",
+      "claim": "Audit, as sorted: 14,023 of 129,100 repositories have an agent instruction file; at least one of the five proof rules is met by 5,218 of 9,824 research and 2,028 of 4,199 general ones, and the known-values rule by 1,868 and 407. Counted from audit/data",
       "cmd": "python audit/recount.py headline",
       "expect_all": [
         "exist, counted once 129100  with an instruction file 14023",
-        "research: 9805 of 85393 have a file (11.5%)",
-        "general: 4218 of 43707 have a file (9.7%)",
-        "research b: 3406 of 9805 (34.7%)",
-        "general b: 1462 of 4218 (34.7%)",
-        "research f: 1864 of 9805 (19.0%)",
-        "general f: 411 of 4218 (9.7%)",
-        "research any: 5209 of 9805 (53.1%)",
-        "general any: 2037 of 4218 (48.3%)"
+        "research: 9824 of 85495 have a file (11.5%)",
+        "general: 4199 of 43605 have a file (9.6%)",
+        "research b: 3411 of 9824 (34.7%)",
+        "general b: 1457 of 4199 (34.7%)",
+        "research f: 1868 of 9824 (19.0%)",
+        "general f: 407 of 4199 (9.7%)",
+        "research any: 5218 of 9824 (53.1%)",
+        "general any: 2028 of 4199 (48.3%)"
       ]
     },
     {
@@ -56,10 +56,10 @@
       "claim": "Audit, corrected for the sorting's measured errors: both corrected values and the interval for the headline rules. The errors were measured against labels made by a language model, not by people",
       "cmd": "python audit/recount.py corrected",
       "expect_all": [
-        "research b: together 43.6 independent 46.4 interval 36.7 to 53.9",
-        "general b: together 43.5 independent 47.1 interval 36.6 to 54.8",
+        "research b: together 43.6 independent 46.4 interval 36.6 to 53.9",
+        "general b: together 43.5 independent 47.2 interval 36.6 to 54.8",
         "research f: together 21.8 independent 23.9 interval 14.4 to 30.7",
-        "general f: together 13.3 independent 16.9 interval 8.1 to 25.3",
+        "general f: together 13.2 independent 16.9 interval 8.0 to 25.3",
         "research any: together 59.3 independent 60.9 interval 52.5 to 66.1",
         "general any: together 55.3 independent 57.6 interval 48.6 to 63.6"
       ]
@@ -68,7 +68,7 @@
       "id": "AUD-003",
       "claim": "Every table in audit/RESULTS.md is what the committed data gives",
       "cmd": "python audit/recount.py check",
-      "expect": "12 of 12 tables in RESULTS.md match the data",
+      "expect": "13 of 13 tables in RESULTS.md match the data",
       "timeout": 900
     },
     {

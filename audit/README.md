@@ -11,8 +11,8 @@ compact data; the text of the fetched files is not committed.
 | `RULES.md` | The seven rules, each with examples that count and examples that do not |
 | `classify.py` | Stage 1 keywords; stage 2 a model reads each distinct text against RULES.md and must quote its evidence |
 | `report.py` | Every headline rate by group, with intervals, per repository and per distinct text; the strongest files |
-| `RESULTS.md` | The results of the full run: 137,777 repositories, December 2026 |
-| `data/` | Every repository with its commit, every file with its git hash, every label; no file contents. `publish.py` describes the columns |
+| `RESULTS.md` | The results of the full run: 137,777 repositories listed, 129,100 read, December 2026 |
+| `data/` | Every repository with its commit, every file with its git hash, every label, and the files that share one template; no file contents. `publish.py` describes the columns |
 | `publish.py` | Writes `data/` from a finished run, turns it back into input for `report.py`, or lists the repositories for a re-run |
 | `recount.py` | Counts every figure of `RESULTS.md` again from `data/` and `validation/` |
 | `agreement.py` | Agreement between hand labels and the classifier, per rule |

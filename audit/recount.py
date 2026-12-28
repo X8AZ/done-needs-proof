@@ -52,7 +52,12 @@ class Data:
                     self.have.append(r)
                     r["texts"] = list({f["text"]["text_sha"]: f["text"] for f in r["counted"]}.values())
                     r["yes"] = {x: any(t["final"][x] for t in r["texts"]) for x in RULES + ["any"]}
+        with open(os.path.join(HERE, "data", "shared_template.tsv"), encoding="utf-8") as fh:
+            self.template = {l.split("\t")[0].lower() for l in list(fh)[1:]}
         self._corr = {}
+
+    def without_template(self, rows):
+        return [r for r in rows if r["repo"].lower() not in self.template]
 
     def group(self, rows, g):
         return [r for r in rows if g in (r["group"], "all")]
@@ -208,6 +213,15 @@ def tables(D):
                     + [f"{100 * sum(sum(r['yes'][x] for r in v) / len(v) for v in own.values()) / len(own):.1f}" for x in STRONG + ["any"]])
     T["owners"] = table(["As sorted", "Counted", "B", "C", "D", "E", "F", "Any of B to F"], rows)
 
+    rows = []                                              # one template carried by many repositories of one community
+    julia = [r for r in H["research"] if "julia" in r["registries"]]
+    for name, h in [("Research", H["research"]), ("Research, without the shared template", D.without_template(H["research"])),
+                    ("Research in the Julia registry", julia), ("The same, without the shared template", D.without_template(julia)),
+                    ("General (none has the template)", D.without_template(H["general"]))]:
+        rows.append([name, f"{len(h):,}"] + [f"{100 * sum(r['yes'][x] for r in h) / len(h):.1f}" for x in STRONG + ["any"]]
+                    + [sum(all(r["yes"][x] for x in STRONG) for r in h)])
+    T["template"] = table(["As sorted", "With a file", "B", "C", "D", "E", "F", "Any of B to F", "All five (count)"], rows)
+
     with open(os.path.join(HERE, "data", "group_label_check.tsv"), encoding="utf-8") as fh:
         c = collections.Counter(tuple(l.rstrip("\n").split("\t")[i] for i in (0, 1, 3)) for l in list(fh)[1:])
     T["groups"] = table(["List", "Put in group", "Checked", "Right", "Unclear", "Wrong"],
@@ -248,14 +262,14 @@ def tables(D):
     return T
 
 
-def difference(D, x):
+def difference(D, x, keep=lambda rows: rows):
     """Corrected research rate minus corrected general rate, both ends, with a 95% interval: the sorting's error is shared by both
     groups (same draws), the chance error of each group is its own."""
     import random
     C, rng, out = D.correction(), random.Random(7), []
     sig = {}
     for g in GROUPS:
-        sig[g] = collections.Counter(tuple(sorted(collections.Counter(c for c in (C.cell(t, x) for t in r["texts"]) if c).items())) for r in D.group(D.have, g))
+        sig[g] = collections.Counter(tuple(sorted(collections.Counter(c for c in (C.cell(t, x) for t in r["texts"]) if c).items())) for r in keep(D.group(D.have, g)))
     size = {g: sum(sig[g].values()) for g in GROUPS}
     lo = lambda v, s: max((v[k] for k, _ in s), default=0)
     hi = lambda v, s: 1 - math.prod((1 - v[k]) ** j for k, j in s)
@@ -274,7 +288,8 @@ def difference(D, x):
 
 def differences_table(D):
     f = lambda t: f"{t[0]:+.1f} ({t[1]:+.1f} to {t[2]:+.1f})"
-    return table(["Research minus general, points", "Misses go together", "Misses independent"], [[NAMES[x]] + [f(t) for t in difference(D, x)] for x in STRONG + ["any"]])
+    return table(["Research minus general, points", "Misses go together", "Misses independent", "Together, without the template", "Independent, without the template"],
+                 [[NAMES[x]] + [f(t) for t in difference(D, x) + difference(D, x, D.without_template)] for x in STRONG + ["any"]])
 
 
 def quotes(D):

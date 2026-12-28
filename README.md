@@ -40,7 +40,7 @@ so a wider count gives a different number for a reason you can see rather than a
 | `.github/workflows/done-check.yml` | Runs the checker on every pull request |
 | `tests/` | Tests for the checker |
 | `examples/lmfit_1072/` | Worked example: the method run once on a public research codebase, with its limits |
-| `audit/` | An audit of 137,777 public repositories: what their agent instruction files say about proof ([results](audit/RESULTS.md)), with the tools and data |
+| `audit/` | An audit of 129,100 public repositories: what their agent instruction files say about proof ([results](audit/RESULTS.md)), with the tools and data |
 | `examples/board_review_log.json` | The review log behind the numbers above, stripped to ticket ids and verdicts |
 
 ## Try it (2 minutes)

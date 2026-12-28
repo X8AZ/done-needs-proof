@@ -556,14 +556,17 @@ def main():
             fh.write(json.dumps(labels[sha], ensure_ascii=False) + "\n")
 
     # repository rows; repositories that resolve to the same HEAD commit (renames, mirrors) are counted once
+    # (under the name that sorts first, but a research name goes before any other, so that found in both groups means research)
     seen_head = {}
+    for r in sorted(repos, key=lambda r: ("research" not in r["groups"], r.get("host", ""), r["repo"].lower())):
+        if r.get("head"):
+            seen_head.setdefault(r["head"], r["repo"])
     with open(os.path.join(D, "results.jsonl"), "w", encoding="utf-8") as fh:
         for r in sorted(repos, key=lambda r: (r.get("host", ""), r["repo"].lower())):
             row = {k: r.get(k) for k in ("repo", "host", "groups", "sources", "status", "head", "branch") if r.get(k) is not None}
             if r.get("head"):
-                if r["head"] in seen_head:
+                if seen_head[r["head"]] != r["repo"]:
                     row["duplicate_of"] = seen_head[r["head"]]
-                seen_head.setdefault(r["head"], r["repo"])
             files, agg, agg_root, agg_all = [], {x: 0 for x in RULES}, {x: 0 for x in RULES}, {x: 0 for x in RULES}
             for f in r.get("files", []):
                 if f.get("status") != "ok":

@@ -187,3 +187,22 @@ def test_recount_uses_the_same_correction_as_the_report():
     C = D.correction()
     assert all(C.draws[k] == v and C.shares[k] == plain.shares[k] for k, v in plain.draws.items()) and C.noise == plain.noise
     assert {k[1] for k in C.draws if k not in plain.draws} == {"any"}
+
+
+def test_a_repository_named_in_both_groups_counts_as_research():
+    import publish
+    rows = [{"repo": "a/old-name", "groups": ["general"], "head": "1"}, {"repo": "b/new-name", "groups": ["research"], "head": "1"},
+            {"repo": "d/x", "groups": ["general"], "head": "2"}, {"repo": "c/x", "groups": ["general"], "head": "2"}, {"repo": "e/gone", "groups": ["general"]}]
+    assert publish.first_names(rows) == {"1": "b/new-name", "2": "c/x"}
+    repos, _ = publish.load()
+    group = {r["repo"]: r["group"] for r in repos}
+    assert not [r["repo"] for r in repos if r["group"] == "research" and group.get(r["same_commit_as"]) == "general"]
+
+
+def test_every_file_of_the_shared_template_is_a_counted_file():
+    import publish
+    repos, _ = publish.load()
+    counted = {(r["repo"], f["path"], f["blob"]) for r in repos if not r["same_commit_as"] for f in r["files"] if f["kind"] in publish.COUNTED}
+    with open(os.path.join(publish.DATA, "shared_template.tsv"), encoding="utf-8") as fh:
+        rows = [tuple(l.rstrip("\n").split("\t")) for l in fh][1:]
+    assert len(rows) == len({r[0] for r in rows}) == 146 and set(rows) <= counted
