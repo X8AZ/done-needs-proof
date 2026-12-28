@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T22:17:59+00:00",
+  "ran_at": "2026-12-28T22:18:39+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/qiskit_ionq_293/claims.json",
-    "sha256": "a5ab5d2fff7b65962f0ca2716440eac44a6d5601fca0862059acc69ffa55f753"
+    "sha256": "075663b0e41e54f3d3571940442859b3195a07095e147c446d64c04c0b679c84"
   },
-  "tree": "git commit 57069d1ec8b7, working files match it",
+  "tree": "git commit 5b68ee4e429e, working files match it",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 3,
   "counts": {
-    "PASS": 2,
-    "FAIL": 1,
+    "PASS": 3,
+    "FAIL": 0,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 14.4
+      "seconds": 10.9
     },
     {
       "id": "QISKIT-IONQ-293-2",
@@ -90,8 +90,8 @@
         "before the patch: exit 1",
         "after the patch: exit 0",
         "8 compiled block under a control equals the controlled original: True",
-        "TrappedIonOptimizerPlugin level 3: largest phase error 0.0000",
-        "gphase in the text: False",
+        "9 30 pairs of U, compiled, then TrappedIonOptimizerPlugin level 3: largest phase error 0.0000",
+        "11 mid-circuit measurement, sent as OpenQASM 3: circuit global_phase 4.3916, gphase in the text: False",
         "12 ch(): largest phase error 0.2500"
       ],
       "timeout": 600,
@@ -104,9 +104,14 @@
       "exit": 0,
       "stdout_tail": "  12 ch(): largest phase error 0.2500\n  12 cu(0.3, 0.4, 0.5, 0.6): largest phase error 0.5000\n  12 cp(0.4,): largest phase error 0.5000\n  12 swap(): largest phase error 0.7500",
       "stderr_tail": "",
-      "verdict": "FAIL",
-      "detail": "missing evidence line 'TrappedIonOptimizerPlugin level 3: largest phase error 0.0000' (it appears only inside a longer line; evidence must be a whole line); missing evidence line 'gphase in the text: False' (it appears only inside a longer line; evidence must be a whole line)",
-      "seconds": 8.6
+      "control_run": {
+        "broke": "'global_phase=(phi + lam - np.pi) / 2' replaced by 'global_phase=(phi + lam + np.pi) / 2' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 14.8
     }
   ]
 }
