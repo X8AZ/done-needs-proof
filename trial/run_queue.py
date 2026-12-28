@@ -451,8 +451,9 @@ def load_queue(path: Path, opts) -> list[dict]:
             problems.append(f"{row['task']}: not a validated task (no grader)")
             continue
         fake = row["model"].startswith("fake:")      # rig self-tests call no model and need no bug report
-        if task["split"] == "held_back" and not fake and not (C.plan_frozen() and opts.allow_held_back):
-            problems.append(f"{row['task']}: held-back codebase; needs {C.FROZEN_MARKER.name} and --allow-held-back")
+        if task["split"] == "held_back" and not fake and (C.why_held_back_closed() or not opts.allow_held_back):
+            problems.append(f"{row['task']}: held-back codebase; needs {C.FROZEN_MARKER.name}, {C.WINNER_FILE.name} and "
+                            f"--allow-held-back ({C.why_held_back_closed() or '--allow-held-back not given'})")
         if not fake and describe.pick(row["task"], task["repo"], opts.description_source) is None:
             problems.append(f"{row['task']}: no usable description (source {opts.description_source})")
         arm = load_arm(row["arm"])
@@ -508,7 +509,7 @@ def main(argv=None) -> int:
     ap.add_argument("--retry-seconds", type=float, default=60, help="first backoff before a row is retried; doubles")
     ap.add_argument("--no-probe", action="store_true", help="after a pause, resume without the one-word model probe")
     ap.add_argument("--probe-model", default="claude-haiku-5-5")
-    ap.add_argument("--allow-held-back", action="store_true", help=f"only honoured once {C.FROZEN_MARKER.name} exists")
+    ap.add_argument("--allow-held-back", action="store_true", help=f"only honoured once {C.FROZEN_MARKER.name} and {C.WINNER_FILE.name} exist")
     ap.add_argument("--keep-work", action="store_true", help="leave working copies in place (debugging)")
     ap.add_argument("--status", action="store_true", help="print progress for this queue and results file, run nothing")
     opts = ap.parse_args(argv)
