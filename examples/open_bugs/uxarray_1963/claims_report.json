@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T04:57:36+00:00",
+  "ran_at": "2026-12-28T05:44:40+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/uxarray_1963/claims.json",
-    "sha256": "b0b3c71787f57cc533162c3664ecd3b72065002f8ba5553f23960b76d1afdc87"
+    "sha256": "047d16a476da730998dcb4e78fdb934e2f3b98d4c9cbfaeb8ed88e9834acbd8f"
   },
   "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -56,7 +56,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 154.0
+      "seconds": 254.0
     },
     {
       "id": "UXARRAY-1963-2",
@@ -90,7 +90,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 75.3
+      "seconds": 138.6
     },
     {
       "id": "UXARRAY-1963-3",
@@ -119,7 +119,48 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.1
+      "seconds": 0.2
+    },
+    {
+      "id": "UXARRAY-1963-4",
+      "claim": "A second reviewer's 22000 answers on other random faces (concave, up to 10 nodes, clockwise, near a pole, repeated nodes, float32, a pole on the boundary), graded by a different exact test: 2265 wrong at commit 161dbdcb8b09, none with patch.diff applied",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'uxarray @ https://github.com/UXARRAY/uxarray/archive/161dbdcb8b09202821be81c5ed35837cdeb76a1f.zip' --with numba==0.68.1 --with numpy==2.5.5 --with xarray==2026.12.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "1 concave faces, 4 to 10 nodes, crossing the equator: 3000 answers, 380 inside, 417 wrongly inside, 38 wrongly outside",
+        "2 small faces (0.1 to 2 degrees) around or beside a pole: 3000 answers, 634 inside, 0 wrongly inside, 0 wrongly outside",
+        "3 the same faces as 1 in kind, clockwise: 3000 answers, 386 inside, 401 wrongly inside, 28 wrongly outside",
+        "5 nodes at 0, 90, 180, 270; edges exactly along lon 0: 4000 answers, 1000 inside, 0 wrongly inside, 1000 wrongly outside",
+        "6 a node on the pole, an edge over the pole (counts as inside): 4000 answers, 2000 inside, 0 wrongly inside, 0 wrongly outside",
+        "7 nodes repeated (zero-length edges): 2000 answers, 330 inside, 135 wrongly inside, 12 wrongly outside",
+        "8 float32 coordinates: 3000 answers, 519 inside, 227 wrongly inside, 7 wrongly outside",
+        "after the patch: exit 0",
+        "1 concave faces, 4 to 10 nodes, crossing the equator: 3000 answers, 380 inside, 0 wrongly inside, 0 wrongly outside",
+        "2 small faces (0.1 to 2 degrees) around or beside a pole: 3000 answers, 634 inside, 0 wrongly inside, 0 wrongly outside",
+        "3 the same faces as 1 in kind, clockwise: 3000 answers, 386 inside, 0 wrongly inside, 0 wrongly outside",
+        "5 nodes at 0, 90, 180, 270; edges exactly along lon 0: 4000 answers, 1000 inside, 0 wrongly inside, 0 wrongly outside",
+        "6 a node on the pole, an edge over the pole (counts as inside): 4000 answers, 2000 inside, 0 wrongly inside, 0 wrongly outside",
+        "7 nodes repeated (zero-length edges): 2000 answers, 330 inside, 0 wrongly inside, 0 wrongly outside",
+        "8 float32 coordinates: 3000 answers, 519 inside, 0 wrongly inside, 0 wrongly outside"
+      ],
+      "timeout": 1800,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return _point_in_face((0.0, 0.0, 1.0 * pole),",
+        "replace": "+    return _point_in_face((0.0, 0.0, -1.0 * pole),"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  11 bounds of lat-lon boxes (is_latlonface=True), wrong beyond 1e-6 degrees of the box itself:\n    up to 170 degrees wide: latitude wrong in 0 of 500, longitude in 0\n    185 to 350 degrees wide: latitude wrong in 0 of 500, longitude in 228\n    up to 170 degrees wide, top side on the pole: latitude wrong in 0 of 500, longitude in 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    return _point_in_face((0.0, 0.0, 1.0 * pole),' replaced by '+    return _point_in_face((0.0, 0.0, -1.0 * pole),' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 399.9
     }
   ]
 }

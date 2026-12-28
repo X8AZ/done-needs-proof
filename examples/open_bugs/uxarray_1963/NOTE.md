@@ -58,8 +58,9 @@ compares with exact fractions:
 | triangles crossing the equator | 933 | 0 |
 
 A second reviewer's script (`python check_patch.py review_inputs.py`) uses a different exact test and other faces:
-concave, up to 10 nodes, clockwise, close to a pole, repeated nodes, float32, a pole on a node or edge. Of 22000 answers,
-2265 were wrong before and none after. `review_inputs.txt` has the output, with counts for 13 of the project's grids.
+concave, up to 10 nodes, clockwise, close to a pole, repeated nodes, float32, a pole on a node or edge. Of 22000
+answers, 2265 were wrong before and none after. `review_inputs.txt` has the output, with counts for 13 of the project's
+grids.
 
 ## What to know before merging
 
@@ -79,20 +80,20 @@ concave, up to 10 nodes, clockwise, close to a pole, repeated nodes, float32, a 
   set of library versions. Released versions were not tested.
 - Longitude bounds of lat-lon boxes wider than 180 degrees are often wrong with `is_latlonface=True` (228 of 500), the
   same before and after. That is a separate fault.
-- We read the issue only through a page-reading model's summaries. On 2026-12-28 they showed it open, with no comments and
-  no linked pull request.
+- We read the issue only through a page-reading model's summaries. On 2026-12-28 they showed it open, with no comments
+  and no linked pull request.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. A second AI agent (same
-model) re-ran everything in a fresh clone, left the code change as it was, and added the user guide line and one test
-case. No person has reviewed it. Nothing has been sent to the project.
+An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. A second AI agent (same model)
+re-ran it all in a fresh clone, left the code change as it was, and added the user guide line and one test case. No person has reviewed it. Nothing has been sent to the project.
 
 The pull request template says "Please specify all AI tools used." It asks for:
 
 - an "AI Usage" line, and a ticked box: "I have tested and take responsibility for all AI-generated content in my PR."
   **Only the person sending it can tick that**;
 - a linked issue (#1963), an overview, and a word on scope: here, that `grid.bounds` was already repaired;
-- adequate tests, updated docstrings, and ASV benchmarks if speed could change. None was run. In a rough timing on three
-  test grids a call took 0.34 to 0.59 microseconds before and 0.36 to 0.65 after, 5 to 18% slower (`review_timing.py`);
+- adequate tests, updated docstrings, and ASV benchmarks if speed could change. None was run. Rough timing
+  (`review_timing.py`, three test grids, five runs each) shows no clear difference: 0.28 to 0.63 microseconds per call
+  before, 0.22 to 0.65 after;
 - draft status until it is ready for review.
