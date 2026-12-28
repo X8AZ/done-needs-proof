@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T17:23:52+00:00",
+  "ran_at": "2026-12-28T17:24:40+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/obspy_3850/claims.json",
-    "sha256": "5b1c3c201d9105c3fe0b6501c82161f263e577c09b3fe408f10eb02ca94d4eb3"
+    "sha256": "de99ec28899024235d631fe8063bcd768489d2edfc9443254026028812bec336"
   },
-  "tree": "git commit bdcd74303903, plus 10 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 167dfc4c8eba, plus 11 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 3,
   "counts": {
-    "PASS": 2,
-    "FAIL": 1,
+    "PASS": 3,
+    "FAIL": 0,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 11.0
+      "seconds": 13.2
     },
     {
       "id": "OBSPY-3850-2",
@@ -91,9 +91,9 @@
         "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1977-01-01T12:00:00.000000Z",
         "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1976-12-31T12:00:00.000000Z",
         "4 PSE S15 on its first allowed day, 212.5 of 1971: 10 traces S15 1971-07-31T12:00:00.000000Z",
-        "5 PSE S15 the day before, 211.5 of 1971: 0 traces",
+        "5 PSE S15 the day before, 211.5 of 1971: 0 traces  no traces",
         "8 Event tape, day 100.5 of 1973: 10 traces S14 1973-04-10T12:00:00.000000Z",
-        "10 WTN day 274.5 of 1977 (October 1): 0 traces",
+        "10 WTN day 274.5 of 1977 (October 1): 0 traces  no traces",
         "11 WTN last millisecond of September 30, 1977: 18 traces S12,S15 1977-09-30T23:59:59.753000Z"
       ],
       "timeout": 600,
@@ -106,9 +106,14 @@
       "exit": 0,
       "stdout_tail": "14 PSE S14 two records, December 31, 1973 and January 1, 1974: ['1973-01-01', '1973-01-05', '1973-12-31']\n15 S17 WTN day 61.5 of 1976 accepted: True\n15 S17 WTN day 272.5 of 1977 accepted: True\n15 S17 WTN day 273.5 of 1977 accepted: False",
       "stderr_tail": "",
-      "verdict": "FAIL",
-      "detail": "missing evidence line '5 PSE S15 the day before, 211.5 of 1971: 0 traces' (it appears only inside a longer line; evidence must be a whole line); missing evidence line '10 WTN day 274.5 of 1977 (October 1): 0 traces' (it appears only inside a longer line; evidence must be a whole line)",
-      "seconds": 3.1
+      "control_run": {
+        "broke": "'+                start_time = get_utc(year, frame.msec_of_year, first_day=1)' replaced by '+                start_time = get_utc(year, frame.msec_of_year, first_day=0)' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 9.4
     }
   ]
 }
