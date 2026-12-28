@@ -28,8 +28,10 @@ in half). Because each bug's rank depends only on its own id, validating more bu
 again inserts them without moving the others.
 
 Eligible: validated, has a usable bug report, not one of the bugs agents already worked (prior_trial), and the
-report was not written by a model that is under test in this queue. Held-back codebases are refused until the
-coordinator has created trial/ANALYSIS_PLAN_FROZEN. A manifest (what went in, what was left out and why, the
+report was not written by a model that is under test in this queue. If more than HELD_BACK_MAX held-back bugs are
+eligible, the first HELD_BACK_MAX by sha256("...:queue:held-back-sample:<task id>") are used. Held-back codebases are
+refused until the coordinator has created trial/ANALYSIS_PLAN_FROZEN, and while trial/skill_versions/WINNER_FROZEN.json
+is missing or names a winner that shares these runs: skill_versions/make_stage.py then builds the three-arm queue. A manifest (what went in, what was left out and why, the
 secondary sample, a hash of the queue) is written next to the queue.
 """
 from __future__ import annotations
@@ -49,7 +51,9 @@ SECONDARY_MODELS = ["claude-haiku-5-5", "claude-fable-5-2"]
 ARMS = ["off", "on"]
 REVIEW_ARM = "on_review"
 SECONDARY_N = {"development": 70, "held_back": 130}       # 200 bugs in all, in proportion to the candidates (493 : 915)
+HELD_BACK_MAX = 600                                       # the size ANALYSIS_PLAN.md section 8 was worked out for
 PHASES = ["A", "B", "C", "D"]
+WINNER_FILE = C.HERE / "skill_versions" / "WINNER_FROZEN.json"
 QUEUE_SALT = C.SPLIT_SALT + "queue:"
 
 
@@ -63,6 +67,25 @@ def ordered(task_ids, tag: str) -> list[str]:
 
 def secondary_sample(task_ids, n: int) -> list[str]:
     return ordered(task_ids, "secondary-sample")[:n]
+
+
+def held_back_sample(task_ids) -> list[str]:
+    """The held-back bugs that are run: all of them, or the first HELD_BACK_MAX by hash if there are more."""
+    return ordered(set(task_ids), "held-back-sample")[:HELD_BACK_MAX]
+
+
+def refuse_held_back(winner_file: Path | None = None) -> None:
+    """Held-back bugs need the frozen plan and, for this two-arm queue, a record that no version of job 2 belongs in it."""
+    winner_file = winner_file or WINNER_FILE
+    if not C.plan_frozen():
+        raise SystemExit(f"the held-back queue cannot be built: {C.FROZEN_MARKER.name} does not exist")
+    if not winner_file.exists():
+        raise SystemExit(f"the held-back queue cannot be built: {winner_file.name} does not exist, so job 2's search has not "
+                         "recorded a winner or that nothing won (skill_versions/PLAN.md section 6)")
+    w = json.loads(winner_file.read_text())
+    if "winner" not in w or (w["winner"] and w.get("model", PRIMARY_MODEL) == PRIMARY_MODEL):
+        raise SystemExit(f"the two-arm held-back queue cannot be built: {winner_file.name} names {w.get('winner', 'no winner field')}, "
+                         "which runs beside off and on. Use python trial/skill_versions/make_stage.py final")
 
 
 def pair(task: str, model: str, repeat: int, phase: str) -> list[dict]:
@@ -159,8 +182,8 @@ def main(argv=None) -> int:
     if o.plan:
         if not o.split or o.arms or o.models or o.only or o.limit_per_codebase:
             raise SystemExit("--plan needs --split and takes none of --arms, --models, --only, --limit-per-codebase")
-        if o.split == "held_back" and not C.plan_frozen():
-            raise SystemExit(f"the held-back queue cannot be built: {C.FROZEN_MARKER.name} does not exist")
+        if o.split == "held_back":
+            refuse_held_back()
         repos = [r for r in C.split_order() if C.split_of(r) == o.split]
         if o.codebases:
             chosen = [C.repo_of(n) for n in o.codebases.split(",")]
@@ -175,6 +198,10 @@ def main(argv=None) -> int:
         tasks, left_out = eligible(repos, o.description_source, under_test,
                                    allow_describer_under_test=o.allow_describer_under_test,
                                    include_prior_trial=o.include_prior_trial)
+        if o.split == "held_back":
+            chosen = set(held_back_sample(tasks))
+            left_out += [(t, f"beyond the first {HELD_BACK_MAX} held-back bugs by hash") for t in sorted(set(tasks) - chosen)]
+            tasks = {t: r for t, r in tasks.items() if t in chosen}
         n = SECONDARY_N[o.split] if o.secondary_n is None else o.secondary_n
         rows = plan_rows(tasks, n, phases)
         digest = write_queue(o.out, rows)
@@ -214,8 +241,8 @@ def main(argv=None) -> int:
     rows, skipped = [], []
     for name in o.codebases.split(","):
         repo = C.repo_of(name)
-        if C.split_of(repo) == "held_back" and not C.plan_frozen():
-            raise SystemExit(f"{repo} is held back and {C.FROZEN_MARKER.name} does not exist")
+        if C.split_of(repo) == "held_back":
+            refuse_held_back()
         n = 0
         for tid, task in sorted(latest(C.TASKS / f"{C.recipe_name(repo)}.tasks.jsonl").items()):
             if o.only and tid not in o.only.split(","):

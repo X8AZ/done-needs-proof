@@ -243,12 +243,14 @@ def build_final(folder: Path, data, tasks: dict, frozen: dict, secondary_n: int,
     wrong = [t for t, repo in tasks.items() if C.split_of(repo) != "held_back"]
     if wrong or not tasks:
         raise SystemExit(f"refused: the final needs held-back bugs only, got {wrong[:5] or 'none'}")
+    used = M.held_back_sample(tasks)                # the main trial's rule when more bugs are usable than it was sized for
+    beyond, tasks = sorted(set(tasks) - set(used)), {t: tasks[t] for t in sorted(used)}
     winner = frozen["winner"]
     hashes, words = arm_facts(["off", "on", winner])
     rows = final_rows(tasks, winner, secondary_n) if model == M.PRIMARY_MODEL else fallback_final_rows(tasks, winner, model)
     return rows, {
         "stage": "final", "model": model, "candidates": [winner], "controls": ["on", "off"], "arms": ["off", "on", winner],
-        "arm_sha256": hashes, "words": words, "codebases": tasks, "frozen": frozen,
+        "arm_sha256": hashes, "words": words, "codebases": tasks, "frozen": frozen, "beyond_the_held_back_sample": beyond,
         "deviations": [f"stage 3 was stopped early: {stopped}"] if stopped else []}
 
 
