@@ -1,0 +1,69 @@
+{
+  "claims": [
+    {
+      "id": "SEABORN-4064-1",
+      "claim": "With seaborn 0.13.2 and pandas 3.0.6 the report's facet B2 shows Y=1 instead of Y=2, and the objects interface swaps colours the same way; with patch.diff applied each group shows its own data",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with seaborn==0.13.2 --with pandas==3.0.6 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL displot with col and hue: {'B2': [1], 'B1': [2]}, expected {'B2': [2], 'B1': [1]}",
+        "FAIL objects.Plot with color and linestyle: {'A2': 1, 'A1': 2}, expected {'A2': 2, 'A1': 1}",
+        "after the patch: exit 0",
+        "ok   displot with col and hue: {'B2': [2], 'B1': [1]}, expected {'B2': [2], 'B1': [1]}",
+        "ok   displot with col and row: {'A2 B2': [2], 'A2 B1': [], 'A1 B2': [], 'A1 B1': [1]}, expected {'A2 B2': [2], 'A2 B1': [], 'A1 B2': [], 'A1 B1': [1]}",
+        "ok   objects.Plot with color and linestyle: {'A2': 2, 'A1': 1}, expected {'A2': 2, 'A1': 1}"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                grouping_vars, sort=False, as_index=False, observed=True,",
+        "replace": "+                grouping_vars, sort=False, as_index=False, observed=False,"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SEABORN-4064-2",
+      "claim": "Of 21 plots of seaborn's own tips data, 11 differ with pandas 3.0.6 from the same data given as strings, and none does with patch.diff applied (downloads tips.csv)",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with seaborn==0.13.2 --with pandas==3.0.6 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "WRONG displot(x='total_bill', col='time', hue='sex')",
+        "pandas 3.0.6: 11 of 21 plots differ from the same data as strings",
+        "after the patch: exit 0",
+        "pandas 3.0.6: 0 of 21 plots differ from the same data as strings"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                    grouping_vars, sort=False, as_index=False, observed=True,",
+        "replace": "+                    grouping_vars, sort=False, as_index=False, observed=False,"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SEABORN-4064-3",
+      "claim": "In the recorded test runs no test id changed outcome or disappeared (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "whole suite, pandas 3.0.6, before: 2364 passed, 0 failed, 13 skipped, 6 xfailed, 0 xpassed",
+        "whole suite, pandas 3.0.6, after: 2366 passed, 0 failed, 13 skipped, 6 xfailed, 0 xpassed",
+        "whole suite, pandas 3.0.6, ids whose outcome changed: 0",
+        "whole suite, pandas 3.0.6, ids that disappeared: 0",
+        "nearest tests, pandas 3.1.2, before: 1122 passed, 0 failed, 2 skipped, 6 xfailed, 0 xpassed",
+        "nearest tests, pandas 3.1.2, after: 1124 passed, 0 failed, 2 skipped, 6 xfailed, 0 xpassed",
+        "nearest tests, pandas 3.1.2, ids whose outcome changed: 0",
+        "nearest tests, pandas 3.1.2, ids that disappeared: 0",
+        "nearest tests, oldest supported versions, pandas 2.2.2, before: 1122 passed, 0 failed, 2 skipped, 6 xfailed, 0 xpassed",
+        "nearest tests, oldest supported versions, pandas 2.2.2, after: 1124 passed, 0 failed, 2 skipped, 6 xfailed, 0 xpassed",
+        "nearest tests, oldest supported versions, pandas 2.2.2, ids whose outcome changed: 0",
+        "nearest tests, oldest supported versions, pandas 2.2.2, ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_base.TestVectorPlotter::test_iter_data_reverse\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_base.TestVectorPlotter::test_iter_data_reverse\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
