@@ -1,0 +1,186 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/SCIInstitute/UncertainSCI",
+  "licence": "MIT",
+  "commit": "a0e84945f266ed3035218c218d1b4dbb37fc07a5",
+  "commit_date": "2026-12-15T15:52:27-07:00",
+  "issue": {
+    "id": "SCIInstitute/UncertainSCI#127",
+    "title": "Non-square Solve in PolynomialChaosExpansion",
+    "opened": "2026-07-02",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary with the reporter's script; the issue page itself was not opened"
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read, and the fix was written before any test content was read. The fix was not changed afterwards."
+  ],
+  "cause": "lstsq_loocv_error drops one row of an M x N problem and calls numpy.linalg.solve on the triangular factor. With M <= N that factor has M-1 rows and N columns, so it is not square. The fit itself (weighted_lsq) uses numpy.linalg.lstsq and handles this case.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "UncertainSCI/utils/linalg.py: 10 lines added, 3 removed (3 of the added and 1 of the removed are docstring)",
+    "test": "tests/test_linalg.py: 27 lines added (1 test)"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "editable install of the commit, dependencies from wheels",
+    "packages": [
+      "absl-py==2.5.1",
+      "autopep8==2.4.0",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "equinox==0.13.8",
+      "flake8==7.5.0",
+      "fonttools==4.69.1",
+      "iniconfig==2.3.1",
+      "jax==0.12.2",
+      "jaxlib==0.12.2",
+      "jaxtyping==0.3.11",
+      "kiwisolver==1.5.1",
+      "matplotlib==3.11.2",
+      "mccabe==0.7.0",
+      "ml-dtypes==0.7.0",
+      "numpy==2.6.0",
+      "opt-einsum==3.4.0",
+      "optax==0.2.9",
+      "packaging==26.4",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "pycodestyle==2.15.0",
+      "pyflakes==4.1.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "pytest-timeout==2.4.0",
+      "python-dateutil==4.0.0",
+      "scipy==1.18.1",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6",
+      "wadler-lindig==0.1.8"
+    ]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg python -m pytest -p no:cacheprovider tests -q -rfE --junitxml=OUT",
+    "covers": "the whole suite (tests/), one process, on two copies of the commit that differ only by patch.diff",
+    "baseline": {
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0
+    },
+    "after": {
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests.test_linalg.LinalgTestCase::test_lstsq_loocv_error_underdetermined"
+    ],
+    "regressions": 0,
+    "note": "Many of the project's tests draw new random inputs on every run, so the two runs did not use the same inputs."
+  },
+  "new_test_without_the_fix": "1 failed (LinAlgError); with the fix 1 passed, and it passed for 300 fixed seeds (that loop's script was not kept)",
+  "style": "autopep8 2.4.0 and flake8 7.5.0 with the project's settings report nothing on the two changed files",
+  "numpy_versions": "numpy 1.26.4 also refuses a 2 x 35 matrix in linalg.solve with the same message (a one-line check; UncertainSCI itself was not run on it). So the bug is not specific to numpy 2.",
+  "other_inputs": {
+    "script": "other_inputs.py",
+    "before": [
+      "1x4 b(1,) LinAlgError Last 2 dimensions of the array must be square",
+      "1x4 b(1, 1) LinAlgError Last 2 dimensions of the array must be square",
+      "1x4 b(1, 3) LinAlgError Last 2 dimensions of the array must be square",
+      "2x4 b(2,) LinAlgError Last 2 dimensions of the array must be square",
+      "2x4 b(2, 1) LinAlgError Last 2 dimensions of the array must be square",
+      "2x4 b(2, 3) LinAlgError Last 2 dimensions of the array must be square",
+      "3x35 b(3,) LinAlgError Last 2 dimensions of the array must be square",
+      "3x35 b(3, 1) LinAlgError Last 2 dimensions of the array must be square",
+      "3x35 b(3, 3) LinAlgError Last 2 dimensions of the array must be square",
+      "19x20 b(19,) LinAlgError Last 2 dimensions of the array must be square",
+      "19x20 b(19, 1) LinAlgError Last 2 dimensions of the array must be square",
+      "19x20 b(19, 3) LinAlgError Last 2 dimensions of the array must be square",
+      "20x20 b(20,) LinAlgError Last 2 dimensions of the array must be square",
+      "20x20 b(20, 1) LinAlgError Last 2 dimensions of the array must be square",
+      "20x20 b(20, 3) LinAlgError Last 2 dimensions of the array must be square",
+      "21x20 b(21,) ok",
+      "21x20 b(21, 1) ok",
+      "21x20 b(21, 3) ok",
+      "22x20 b(22,) ok",
+      "22x20 b(22, 1) ok",
+      "22x20 b(22, 3) ok",
+      "40x20 b(40,) ok",
+      "40x20 b(40, 1) ok",
+      "40x20 b(40, 3) ok",
+      "repeated sample 5x9 LinAlgError Last 2 dimensions of the array must be square",
+      "overdetermined rank deficient 12x9 ('DIFF', array([2.05959576, 8.66053571]), array([4.058432 , 4.0478064]))",
+      "mean LinAlgError Last 2 dimensions of the array must be square",
+      "stdev LinAlgError Last 2 dimensions of the array must be square",
+      "total_sensitivity LinAlgError Last 2 dimensions of the array must be square",
+      "global_sensitivity LinAlgError Last 2 dimensions of the array must be square",
+      "quantile LinAlgError Last 2 dimensions of the array must be square",
+      "adapt_robustness LinAlgError Last 2 dimensions of the array must be square",
+      "adapt_expressivity LinAlgError Last 2 dimensions of the array must be square",
+      "rebuild LinAlgError Last 2 dimensions of the array must be square"
+    ],
+    "after": [
+      "1x4 b(1,) ok",
+      "1x4 b(1, 1) ok",
+      "1x4 b(1, 3) ok",
+      "2x4 b(2,) ok",
+      "2x4 b(2, 1) ok",
+      "2x4 b(2, 3) ok",
+      "3x35 b(3,) ok",
+      "3x35 b(3, 1) ok",
+      "3x35 b(3, 3) ok",
+      "19x20 b(19,) ok",
+      "19x20 b(19, 1) ok",
+      "19x20 b(19, 3) ok",
+      "20x20 b(20,) ok",
+      "20x20 b(20, 1) ok",
+      "20x20 b(20, 3) ok",
+      "21x20 b(21,) ok",
+      "21x20 b(21, 1) ok",
+      "21x20 b(21, 3) ok",
+      "22x20 b(22,) ok",
+      "22x20 b(22, 1) ok",
+      "22x20 b(22, 3) ok",
+      "40x20 b(40,) ok",
+      "40x20 b(40, 1) ok",
+      "40x20 b(40, 3) ok",
+      "repeated sample 5x9 ok",
+      "overdetermined rank deficient 12x9 ('DIFF', array([2.05959576, 8.66053571]), array([4.058432 , 4.0478064]))",
+      "mean ok (2,)",
+      "stdev ok (2,)",
+      "total_sensitivity ok (3, 2)",
+      "global_sensitivity ok (7, 2)",
+      "quantile ok (1, 2)",
+      "new samples:     10",
+      "old residual: 0.000e+00,  old loocv: 1.926e-01",
+      "new residual: 0.000e+00,  new loocv: 1.468e-01",
+      "adapt_robustness ok ()",
+      "Current residual error too small: Not adding indices",
+      "adapt_expressivity TypeError object of type 'NoneType' has no len()",
+      "rebuild ok ()"
+    ],
+    "timing_seconds": {
+      "310x300, this function": {
+        "before": 0.57,
+        "after": 0.75
+      },
+      "estimate for 310 lstsq calls instead (20 timed, scaled)": {
+        "in the before run": 2.71,
+        "in the after run": 4.91
+      },
+      "note": "shared, loaded machine; the calculation is the same before and after"
+    }
+  },
+  "not_fixed": [
+    "adapt_expressivity after a build with M <= N: numpy's lstsq returns no residuals, so its first recorded residual is nan and loocv inf, and it then stops with a TypeError because an exact fit leaves nothing to add. Before the patch the build itself failed.",
+    "With M > N but a rank-deficient matrix, the metric does not match a refit, before and after (other_inputs.py, 12x9 case)."
+  ],
+  "limits": [
+    "One platform and one Python version.",
+    "The maintainers may prefer an error or a warning when there are fewer samples than basis functions."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not yet reviewed by a second agent"
+}

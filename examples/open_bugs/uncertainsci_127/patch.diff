@@ -1,0 +1,71 @@
+diff --git a/UncertainSCI/utils/linalg.py b/UncertainSCI/utils/linalg.py
+index 4978d1b..d9289fe 100644
+--- a/UncertainSCI/utils/linalg.py
++++ b/UncertainSCI/utils/linalg.py
+@@ -148,7 +148,9 @@ def greedy_d_optimal(A, p, pstart=None):
+ def lstsq_loocv_error(A, b, weights):
+     """Computes the leave-one-out cross validation (LOOCV) metric.
+ 
+-    The metric is computed for a least-squares problem.
++    The metric is computed for a least-squares problem. When leaving out a
++    sample gives an underdetermined problem (M <= N), the minimum-norm solution
++    is used, as in weighted_lsq.
+ 
+     Args:
+         A: The M x N design matrix from a least-squares procedure.
+@@ -174,10 +176,15 @@ def lstsq_loocv_error(A, b, weights):
+         Qm, Rm = qr_delete(Q, R, m)
+         bm = np.delete(b, m, axis=0)
+ 
++        if M > N:
++            xm = np.linalg.solve(Rm, Qm.T @ bm)
++        else:  # Rm is not square.
++            xm = np.linalg.lstsq(Rm, Qm.T @ bm, rcond=None)[0]
++
+         if bdim > 1:
+-            cv += weights[m]*(b[m, :] - A[m, P] @ np.linalg.solve(Rm, Qm.T @ bm))**2
++            cv += weights[m]*(b[m, :] - A[m, P] @ xm)**2
+         else:
+-            cv += weights[m]*(b[m] - A[m, P] @ np.linalg.solve(Rm, Qm.T @ bm))**2
++            cv += weights[m]*(b[m] - A[m, P] @ xm)**2
+ 
+     return np.sqrt(cv/M)
+ 
+diff --git a/tests/test_linalg.py b/tests/test_linalg.py
+index cb061c4..c99908c 100644
+--- a/tests/test_linalg.py
++++ b/tests/test_linalg.py
+@@ -121,6 +121,33 @@ class LinalgTestCase(unittest.TestCase):
+ 
+         self.assertAlmostEqual(np.linalg.norm(cv - cv2), 0, delta=delta)
+ 
++    def test_lstsq_loocv_error_underdetermined(self):
++        """Tests leave-one-out cross validation with no more samples than unknowns."""
++        delta = 1e-8
++
++        N = 30
++        P = 5
++
++        for M in [3, N - 1, N]:
++            A = np.random.randn(M, N) / np.sqrt(N)
++            b = np.random.randn(M, P)
++            weights = np.random.rand(M)
++
++            cv = np.zeros(P)
++
++            for m in range(M):
++                Am = np.delete(A, m, axis=0)
++                bm = np.delete(b, m, axis=0)
++                xm = np.linalg.lstsq(Am, bm, rcond=None)[0]
++
++                cv += weights[m] * (b[m, :] - A[m, :] @ xm)**2
++
++            cv = np.sqrt(cv / M)
++            cv2 = UncertainSCI.utils.linalg.lstsq_loocv_error(A, b, weights)
++
++            errstr = 'Failed for (M,N) = ({0:d}, {1:d})'.format(M, N)
++            self.assertAlmostEqual(np.linalg.norm(cv - cv2), 0, delta=delta, msg=errstr)
++
+ 
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)
