@@ -1,6 +1,6 @@
 # mbi #250: AIM can spend more privacy budget than it was given
 
-**Check it** (needs `uv`, `git` and github.com; took about 45 s here):
+**Check it** (needs `uv`, `git` and github.com; took about a minute here):
 
     uv run --no-project --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 --with networkx==3.7 --with attrs==26.1.0 --with jax==0.12.2 --with jaxlib==0.12.2 --with chex==0.1.92 --with optax==0.2.9 --with pandas==3.1.2 --with matplotlib==3.11.2 python check_patch.py
 
