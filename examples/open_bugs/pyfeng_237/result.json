@@ -9,7 +9,7 @@
     "id": "quants-net/PyFENG#237",
     "title": "BsmDisp.theta has the wrong sign and size (it does not match the decay of BsmDisp.price)",
     "opened": "2026-12-13",
-    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary says the issue contains a suggested fix but does not say what it is, so this fix was derived from the code and may or may not match it. The report's numbers all reproduced to the last digit given."
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary says the issue contains a suggested fix but does not say what it is, so this fix was derived from the code and may or may not match it. The report's numbers all reproduced to the last digit given. The second agent opened the page through the same kind of model: see review."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
@@ -17,7 +17,7 @@
     "The baseline ran in a separate, unpatched copy in the same environment."
   ],
   "cause": [
-    "Bsm.theta uses self.price and self.delta. Called from BsmDisp.theta with inputs already displaced, these are the BsmDisp versions, so spot and strike are displaced twice.",
+    "Bsm.theta uses self.price, self.delta and self.vega. Called from BsmDisp.theta with inputs already displaced, these are the BsmDisp versions, so spot and strike are displaced twice.",
     "BsmDisp.disp_strike contains the forward of the pivot, so the displaced strike moves with texp unless is_fwd=True or intr=divr. Bsm.theta holds the strike fixed. Removing only the first cause gives 0.520998 for the report's call, where -1.202253 is right."
   ],
   "patch": {
@@ -95,9 +95,60 @@
   ],
   "limits": [
     "One platform and one Python version.",
-    "beta <= 0 and texp = 0 were not tested.",
-    "No second agent and no person has reviewed this."
+    "beta <= 0 is not a usable model in this class; texp = 0 raises ZeroDivisionError, as in Bsm.theta. See review_inputs.py.",
+    "No person has reviewed this."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not reviewed"
+  "status": "fixed, reviewed by a second agent, not reviewed by a person",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "The docstring in patch.diff and the cause in NOTE.md named price and delta as the methods that displace the inputs twice; Bsm.theta also calls vega, which does the same. One docstring line changed, no code. Everything below was run on the corrected patch.",
+      "NOTE.md said the fix was not compared with the one the issue suggests. Now compared: the suggested moving-strike term, added to the old theta, gives -0.460865 for the call and 1.069125 for the put, both wrong, because the double displacement remains. The issue's other suggestion, a theta from the displaced price, is what the patch does.",
+      "NOTE.md called beta <= 0 and texp = 0 untested. Both now tried and described.",
+      "check_patch.py now accepts a script name; claim PYFENG-237-3 and review_inputs.py were added."
+    ],
+    "existing_fix": "none found: issue open, no comments, no linked branch or pull request; searching the pull requests for 'theta' finds only #233 (merged in May 2026); the only open pull request, #235, changes asian.py and adds one test file. Read through a page-reading model. The recorded commit was still the head of main (git ls-remote).",
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment with the recorded package versions, two copies: untouched and patched",
+    "reproduce": {
+      "without_patch": "exit 1, 2 FAIL lines of 2",
+      "with_patch": "exit 0, 2 ok lines of 2"
+    },
+    "regression_test": {
+      "without_source_change": "fails (1.262386 != -1.202253)",
+      "with_patch": "passes"
+    },
+    "suite": {
+      "scope": "the same command as under suite",
+      "before": {
+        "passed": 135,
+        "failed": 6,
+        "skipped": 0
+      },
+      "after": {
+        "passed": 136,
+        "failed": 6,
+        "skipped": 0
+      },
+      "test_ids_whose_outcome_changed": [],
+      "new_test_ids": 1,
+      "compared_with_outcomes_json": "the same outcome for every test id, before and after; the six failures have the same messages before and after and none has BsmDisp in its traceback"
+    },
+    "other_inputs": "re-run both ways: the same counts as other_inputs.txt",
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "count": 19,
+      "wrong_before": 18,
+      "wrong_after": 0
+    },
+    "side_effect": "With a displaced strike below zero the price is nan. theta was about 0 there and is now nan, like the price.",
+    "other_callers": "None. american.py calls theta only on a plain Bsm. No class in the package derives from BsmDisp, and no existing test calls its theta.",
+    "right_place": "Yes. The formula was derived again by hand from the price. Changing Bsm.theta would not help, because the strike's movement exists only in the displaced class, and the other methods of BsmDisp are overridden in the same place. A maintainer may find the docstring long for a four-line method.",
+    "not_done": [
+      "any other platform or Python version",
+      "the issue's own words were not read, only summaries of the page"
+    ]
+  }
 }

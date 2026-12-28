@@ -37,6 +37,26 @@
         "replace": "\"tests.test_bsm_norm.TestBsmMethods::test_BsmDisp\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYFENG-237-3",
+      "claim": "19 further inputs chosen by a second agent, checked against a 40-digit price formula: 18 give a wrong BsmDisp.theta before patch.diff and none after it. Mending only one of the two causes does not fix the report's cases",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'pyfeng @ git+https://github.com/quants-net/PyFENG@c3e2e21fdcb0a54e2f82186524a98321f1802b5c' --with numpy==2.3.5 --with scipy==1.16.3 --with mathpf==0.7.9 --with statsmodels==0.15.0 --with mpmath==1.4.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "18 of 19 wrong",
+        "after the patch: exit 0",
+        "0 of 19 wrong",
+        "call: neither 1.262386, displaced once 0.520998, moving strike -0.460865, both -1.202253",
+        "put: neither 4.082243, displaced once 0.847101, moving strike 1.069125, both -2.166017"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+               - self.sigma_disp / (2 * texp)",
+        "replace": "+               - self.sigma / (2 * texp)"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)"
     }
   ]
 }

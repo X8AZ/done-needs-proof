@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T02:48:03+00:00",
+  "ran_at": "2026-12-28T02:55:48+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,17 +7,17 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/pyfeng_237/claims.json",
-    "sha256": "5513fe30be60f6f88da8502e36b731b15223967d4fef23995648e28ce69f7c8f"
+    "sha256": "01c79d1838f4b1b053817b8c0d616e46fce4c1caddc44ecfdb294016b1f71105"
   },
-  "tree": "git commit ced0ebe26eff, plus 2 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit f3032749fdb4, plus 9 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
     "PASS": 2,
     "FAIL": 0,
-    "UNVERIFIED": 0
+    "UNVERIFIED": 1
   },
   "skipped_ids": [],
   "results": [
@@ -50,7 +50,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 17.0
+      "seconds": 14.6
     },
     {
       "id": "PYFENG-237-2",
@@ -80,6 +80,37 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.2
+    },
+    {
+      "id": "PYFENG-237-3",
+      "claim": "19 further inputs chosen by a second agent, checked against a 40-digit price formula: 18 give a wrong BsmDisp.theta before patch.diff and none after it. Mending only one of the two causes does not fix the report's cases",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'pyfeng @ git+https://github.com/quants-net/PyFENG@c3e2e21fdcb0a54e2f82186524a98321f1802b5c' --with numpy==2.3.5 --with scipy==1.16.3 --with mathpf==0.7.9 --with statsmodels==0.15.0 --with mpmath==1.4.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "18 of 19 wrong",
+        "after the patch: exit 0",
+        "0 of 19 wrong",
+        "call: neither 1.262386, displaced once 0.520998, moving strike -0.460865, both -1.202253",
+        "put: neither 4.082243, displaced once 0.847101, moving strike 1.069125, both -2.166017"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+               - self.sigma_disp / (2 * texp)",
+        "replace": "+               - self.sigma / (2 * texp)"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)",
+      "exit": 0,
+      "stdout_tail": "    displaced strike below zero: price nan, theta nan\n    beta -0.5: price -4.639201, theta 4.292227\n    expiry 0: price 0.000000, theta ZeroDivisionError\n    expiry 0, plain Bsm: price 0.000000, theta ZeroDivisionError",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+               - self.sigma_disp / (2 * texp)' replaced by '+               - self.sigma / (2 * texp)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "UNVERIFIED",
+      "detail": "passes here, but review_inputs.py is not committed (untracked or git-ignored), so nobody else can re-run this",
+      "seconds": 35.4
     }
   ]
 }

@@ -1,5 +1,5 @@
 diff --git a/pyfeng/bsm.py b/pyfeng/bsm.py
-index 3fd17cc..a4e1e29 100644
+index 3fd17cc..d942cbe 100644
 --- a/pyfeng/bsm.py
 +++ b/pyfeng/bsm.py
 @@ -600,9 +600,20 @@ class BsmDisp(Bsm):
@@ -17,7 +17,7 @@ index 3fd17cc..a4e1e29 100644
 +        or Θ = r·C − σ/(2T)·𝒱 when is_fwd=True (F₀ is held fixed).
 +
 +        `Bsm.theta` can't be reused: it holds the displaced strike fixed, although it depends on T,
-+        and it calls `self.price` and `self.delta`, which would displace spot and strike twice.
++        and it calls `self.price`, `self.delta` and `self.vega`, which would displace the inputs twice.
 +        """
 +        carry, drift = (self.intr, 0.0) if self.is_fwd else (self.divr, self.intr - self.divr)
 +        return carry * self.price(strike, spot, texp, cp) \
