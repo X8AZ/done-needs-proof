@@ -183,5 +183,28 @@ def test_reporter_gives_fix_wording():
     from trial import fetch_issues as f
     assert f.gives_fix("## Suggested fix\nuse abs()", [])
     assert f.gives_fix("Changing `a` to `b` in core fixes it", [])
-    assert f.gives_fix("boom", ["name introduced by the fix (and not needed by the tests) in report: _safe"])
-    assert not f.gives_fix("Calling f(1) raises TypeError, I expected 2. Please fix.", ["line-number reference"])
+    assert not f.gives_fix("Calling f(1) raises TypeError, I expected 2. Please fix.", [])
+    assert not f.gives_fix("### Describe the solution you'd like\nMore speed", [])
+    assert f.code_matches("maybe call _safe_exponent there", DIFFS) == ["name introduced by the fix: _safe_exponent"]
+    assert f.code_matches("use `digits = _safe_exponent(value) if value else 0`", DIFFS)[0].startswith("added source line")
+    assert f.code_matches("the code is digits = int(math.log10(value)) and fails", DIFFS) == []       # the unfixed code
+
+
+def test_which_issue_a_fix_answers():
+    """Made-up events: stated links win, timing alone counts only for a fix that landed alone, later issues never do."""
+    from collections import defaultdict
+    from trial import fetch_issues as f
+    s = object.__new__(f.Store)
+    s.ids, s.by_num, s.closed, s.prs, s.landed_alone = set(), defaultdict(list), defaultdict(list), {"a/b": {10, 11}}, {"alone"}
+
+    def ev(i, n, created, closed=None, action="closed", body="b", pr=False):
+        s.add({"id": i, "repo": "a/b", "number": n, "type": "PullRequestEvent" if pr else "IssuesEvent", "action": action, "at": closed or created,
+               "created_at": created, "closed_at": closed, "is_pr": pr, "title": "t", "body": body, "hour": "h"})
+    ev(1, 5, "2025-01-01T00:00:00Z", "2025-02-01T12:00:30Z")
+    ev(2, 6, "2025-02-01T12:00:10Z", "2025-02-01T12:00:40Z")                 # opened after the fix landed
+    ev(3, 10, "2025-01-20T00:00:00Z", "2025-02-01T12:00:00Z", body="Fixes #7, see #8", pr=True)
+    fix = {"task_id": "alone", "repo": "a/b", "landed_at": "2025-02-01T12:00:00Z", "landed_sha": "x", "pulls": [], "closes": {}, "mentions": {}}
+    assert {n: v["kind"] for n, v in s.linked(fix)[0].items()} == {5: "closed_with_fix"}
+    assert s.linked({**fix, "task_id": "crowded"})[0] == {}
+    found, mentions = s.linked({**fix, "pulls": [10]})
+    assert {n: v["kind"] for n, v in found.items()} == {7: "closes"} and set(mentions) == {8}
