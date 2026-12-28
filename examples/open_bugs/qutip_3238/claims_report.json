@@ -1,0 +1,114 @@
+{
+  "ran_at": "2026-12-28T08:36:26+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/qutip_3238/claims.json",
+    "sha256": "1e5a7d9c08ed0931cfb5eea8996edfafbf0b70474413b7344ab4809022c04841"
+  },
+  "tree": "a clean export of the last commit (--committed)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "QUTIP-3238-1",
+      "claim": "With the code of commit 6c23714c89c6, putting alpha=1e-7 in the bath gives an excited population of 0.22256 where putting it in the operator gives 0.12232, and alpha=1e-10 in the bath raises IndexError; with patch.diff applied both descriptions agree at every alpha tried",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with qutip==5.4.0 --with numpy==2.4.6 --with scipy==1.16.3 python check_patch.py",
+      "expect_all": [
+        "the installed files are the ones at commit 6c23714c89c6: True",
+        "before the patch: exit 1",
+        "alpha 1e-07: in the operator 0.12232, in the bath 0.22256",
+        "alpha 1e-10: in the operator 0.11769, in the bath IndexError: index -1 is out of bounds for axis 0 with size 0",
+        "after the patch: exit 0",
+        "alpha 1e-07: in the operator 0.12202, in the bath 0.12202",
+        "alpha 1e-10: in the operator 0.11717, in the bath 0.11717"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    \"JC_options\": {\"atol\": 0, \"rtol\": 1e-3},",
+        "replace": "+    \"JC_options\": {\"atol\": 1e-4, \"rtol\": 1e-3},"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  alpha 1: in the operator 0.12168, in the bath 0.12168\n  alpha 0.001: in the operator 0.12179, in the bath 0.12179\n  alpha 1e-07: in the operator 0.12202, in the bath 0.12202\n  alpha 1e-10: in the operator 0.11717, in the bath 0.11717",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    \"JC_options\": {\"atol\": 0, \"rtol\": 1e-3},' replaced by '+    \"JC_options\": {\"atol\": 1e-4, \"rtol\": 1e-3},' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 8.5
+    },
+    {
+      "id": "QUTIP-3238-2",
+      "claim": "In the recorded runs of tests/solver (without heom) and tests/core/test_environment.py no test id changed outcome or disappeared; the three new ids are the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 2144 passed, 2 failed, 64 skipped, 6 xfailed, 0 xpassed",
+        "after: 2147 passed, 2 failed, 64 skipped, 6 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.solver.test_ulme::test_pickle\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.solver.test_ulme::test_pickle\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 2147 passed, 2 failed, 64 skipped, 6 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.solver.test_ulme::test_coupling_strength_in_bath_or_operator[0.001] (passed) tests.solver.test_ulme::test_coupling_strength_in_bath_or_operator[1e-07] (passed) tests.solver.test_ulme::test_coupling_strength_in_bath_or_operator[1e-10] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.solver.test_ulme::test_pickle\": [\"passed\", \"passed\"]' replaced by '\"tests.solver.test_ulme::test_pickle\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "QUTIP-3238-3",
+      "claim": "Over 8 baths and 6 coupling strengths, compared with the eigen method, the error of the default method depended on the strength in 15 settings and 2 raised IndexError before patch.diff, none after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with qutip==5.4.0 --with numpy==2.4.6 --with scipy==1.16.3 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "settings: 48, error depends on the strength: 15, IndexError: 2",
+        "after the patch: exit 0",
+        "settings: 48, error depends on the strength: 0, IndexError: 0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    \"JC_options\": {\"atol\": 0, \"rtol\": 1e-3},",
+        "replace": "+    \"JC_options\": {\"atol\": 1e-4, \"rtol\": 1e-3},"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  super-Ohmic, T=0.5        10.57%      10.52%      10.53%      10.60%      10.84%      10.22%\n  underdamped, T=0.3         0.08%       0.08%       0.08%       0.08%       0.06%       0.09%\n  narrow, T=0                0.35%       0.34%       0.33%       0.32%       0.35%       0.37%\n  settings: 48, error depends on the strength: 0, IndexError: 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    \"JC_options\": {\"atol\": 0, \"rtol\": 1e-3},' replaced by '+    \"JC_options\": {\"atol\": 1e-4, \"rtol\": 1e-3},' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 37.1
+    }
+  ]
+}
