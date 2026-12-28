@@ -1777,7 +1777,8 @@ def compare(old_tree: Path, root: Path, top, checkout, old_claims: list, claims:
     old_top, new_top, sub, missing = common_top(old_tree, root, known, top)
     edited = edited_since(old_top, new_top, checkout)
     edited -= {posixpath.join(sub, n) + new for n in (own, "claims_report.json") for new in ("", " (new)")}  # compared already
-    old_files = files_of(old_top) if edited else []
+    # Nor is the claims file followed as a list of files: it names those of every claim.
+    old_files = [f for f in files_of(old_top) if f != posixpath.join(sub, own)] if edited else []
     installed, added = installed_modules() if edited else set(), {}
     for c in known:
         files = weakened_checks(c, edited, old_top, old_files, new_top, sub, installed) if edited else []

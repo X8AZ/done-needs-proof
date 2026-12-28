@@ -5,7 +5,7 @@
       "claim": "The checker's own unit tests pass",
       "cmd": "python -m pytest -q -x -p no:cacheprovider tests/test_done_check.py",
       "expect_tests": {
-        "passed": 283
+        "passed": 285
       },
       "timeout": 1800,
       "control": {
@@ -123,10 +123,10 @@
     },
     {
       "id": "DNP-008",
-      "claim": "Every planted break of this repository (the 27 from 2026-12-26, the 54 for 0.2 and 0.2.1, and 40 for 0.3) turns a simulated CI run red, and the unbroken repository stays green",
+      "claim": "Every planted break of this repository (the 27 from 2026-12-26, the 54 for 0.2 and 0.2.1, and 41 for 0.3) turns a simulated CI run red, and the unbroken repository stays green",
       "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_mutants.py",
       "expect_tests": {
-        "passed": 122
+        "passed": 123
       },
       "tier": "slow",
       "timeout": 14400,

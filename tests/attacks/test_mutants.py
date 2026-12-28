@@ -9,8 +9,10 @@ broken copy (simulated, see ci_sim.py), and require the run to go red.
   mean anything.
 
 The simulated CI runs with --fast so that this suite does not start itself again inside each copy; a run counts as
-red when any claim that ran is FAIL or UNVERIFIED. Set DNP_JOBS to change how many copies are checked at once
-(default 4, or fewer on a smaller machine) and DNP_MUTANT_LOG to a file name to keep one line of JSON per mutant.
+red when any claim that ran is FAIL or UNVERIFIED. That a claim awaits somebody's approval (any edit to a file of a
+check does that) does not count here: some claim has to notice what the break does. Set DNP_JOBS to change how many
+copies are checked at once (default 4, or fewer on a smaller machine) and DNP_MUTANT_LOG to a file name to keep one
+line of JSON per mutant.
 """
 
 from __future__ import annotations
@@ -288,6 +290,8 @@ EXTRA = [
     ("z_new_tests_may_help", "old tests may need a new test file to pass", edit(D, 'if alone != "PASS":', "if False:")),
     ("z_python_files_ignored", "test files named by python_files are not followed", edit(D, 're.findall(r"[\\w*?.\\[\\]/-]+", settings.get("python_files", ""))', "[]")),
     ("z_doctests_ignored", "examples in a source file may be edited", edit(D, "if not hit and in_source and root and", "if False and")),
+    ("z_claims_file_followed", "a check that mentions claims.json is made of the files of every claim",
+     edit(D, "old_files = [f for f in files_of(old_top) if f != posixpath.join(sub, own)] if edited", "old_files = files_of(old_top) if edited")),
     ("z_package_init_not_followed", "what a package passes on is not followed", edit(D, "            seen |= passed_on_by(os.path.join(old_root, f), seen)", "            pass")),
     ("z_future_import", "the checker imports __future__ before it has cleaned its search path",
      edit(D, "import os\nimport sys\n\nif __name__", "from __future__ import annotations\nimport os\nimport sys\n\nif __name__")),
@@ -313,6 +317,12 @@ def timeouts(run) -> list:
     return [(r["id"], r["detail"]) for r in (run.report or {}).get("results", []) if str(r.get("detail")).startswith("timeout after")]
 
 
+def noticed_by(run) -> list:
+    """Claims that are not PASS for another reason than that somebody has to approve the edit."""
+    return sorted(r["id"] for r in (run.report or {}).get("results", [])
+                  if r["verdict"] != "PASS" and not str(r.get("detail")).startswith("passes, awaiting review"))
+
+
 @pytest.fixture(scope="module")
 def simulated(tmp_path_factory):
     """One simulated CI run per mutant, started in the background; a test waits only for its own."""
@@ -328,6 +338,7 @@ def simulated(tmp_path_factory):
                 log.write(json.dumps({"name": name, "target": target, "what": what, "exit": run.rc, "red": ci_sim.red(run),
                                       "target_verdict": run.verdicts.get(target), "not_pass": sorted(
                                           i for i, v in run.verdicts.items() if v != "PASS"),
+                                      "noticed_by": noticed_by(run),
                                       "timed_out": sorted(i for i, d in timeouts(run))}) + "\n")
         return run
 
@@ -349,4 +360,5 @@ def test_unbroken_repository_is_green(simulated):
 def test_planted_break_turns_ci_red(simulated, target, name, what):
     run = simulated[name].result()
     assert ci_sim.red(run), f"{what}: simulated CI stayed green.\n{run!r}"
+    assert OLD or noticed_by(run), f"{what}: red only until somebody approves the edit; no claim noticed the break.\n{run!r}"
     assert not timeouts(run), f"{what}: red, but because a claim ran out of time, which shows nothing: {timeouts(run)}"

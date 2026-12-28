@@ -497,6 +497,9 @@ def test_under_the_control_a_test_must_fail_not_merely_stop_loading(tmp_path):
     renamed = {"file": "work.py", "find": "def total", "replace": "def other"}              # an import error, no more
     rc, r = run(tmp_path, [dict(suite, control=renamed)], files=TESTED)                    # so the checker goes on
     assert rc == 0 and "its functions do nothing" in r["g"]["control_run"]["broke"]
+    asks_nothing = dict(TESTED, **{"tests/test_work.py": "from work import total\n\ndef test_total():\n    assert callable(total)\n"})
+    rc, r = run(tmp_path, [dict(suite, control=renamed)], files=asks_nothing)
+    assert rc != 0 and "no test failed" in r["g"]["detail"], r
     calls = dict(TESTED, **{"tests/test_work.py": "import work\n\ndef test_total():\n    work.total()\n"})     # ... and asserts nothing
     for control in (renamed, dict(renamed, find="return 3", replace="raise ValueError")):
         rc, r = run(tmp_path, [dict(suite, control=control)], files=calls)
@@ -1023,6 +1026,16 @@ def test_adding_a_claim_is_not_an_edit_of_the_check(tmp_path):
                "--baseline", str(tmp_path / "old"), files=files)[0] == 0
 
 
+def test_the_claims_file_is_no_list_of_a_checks_files(tmp_path):
+    """It names the files of every claim. A script that mentions it is not made of all of them."""
+    script = {"count.py": '"""Evidence for a claim\nin claims.json."""\nprint(\'rows\', len(open(\'log.csv\').readlines()))\n', "log.csv": "1\n2\n"}
+    count = claim(id="n", cmd="python count.py", expect="rows 2", control={"file": "log.csv"})
+    tree(tmp_path / "old", [claim(), count], {**WORK, **script})
+    tidier = {**WORK, **script, "work.py": WORK["work.py"] + "\n\n# tidier\n"}
+    rc, r = run(tmp_path / "new", [claim(), count], "--baseline", str(tmp_path / "old"), files=tidier)
+    assert rc == 0, r["n"]["detail"]
+
+
 def test_ignored_files_are_mentioned_beside_the_commit(tmp_path):
     tree(tmp_path, [claim()], dict(WORK, **{".gitignore": "claims_report.json\n__pycache__/\n"}))
     git(tmp_path, "init", "-q")
@@ -1123,6 +1136,7 @@ def test_a_summary_counts_whatever_evidence_was_asked_for():
 def test_what_other_runners_call_it(line, counts):
     zero = dict.fromkeys(dc.COUNTED, 0)
     assert dc.test_counts(line + "\n") == dc.test_counts("", line + "\n") == {**zero, **counts}
+    assert dc.test_counts("Result for flux: 4 passed and 2 ignored\n") == {**zero, "passed": 4, "skipped": 2}       # in a sentence
 
 
 def test_the_last_word_is_the_runners_only_if_the_runner_was_started():
@@ -1213,11 +1227,12 @@ def test_a_command_that_changes_the_tree_ends_the_run(tmp_path):
     assert rc == 2 and "changed files of the tree" in r["g"]["detail"] and "answers.txt" in r["g"]["detail"] and "log.txt" not in r["g"]["detail"]
     assert "not graded" in r["next"]["detail"]
     git(tmp_path, "init", "-q")
-    (tmp_path / "answers.txt").write_text("3")
+    # In a copy of its own each claim finds 3 and adds an x in each of its three runs; the next must not find those.
+    once = "assert open('answers.txt').read() in ('3', '3x', '3xx')\n"
+    f = tree(tmp_path, [claim(), claim(id="next")], dict(writes, **{"check.py": once + writes["check.py"]}))
     git(tmp_path, "add", "work.py", "check.py", "answers.txt", "claims.json")
     git(tmp_path, "commit", "-qm", "work")
-    once = "import os\nassert open('answers.txt').read() in ('3', '3x', '3xx')\n"
-    assert run(tmp_path, [claim(), claim(id="next")], "--committed", files=dict(writes, **{"check.py": once + writes["check.py"]}))[0] == 0
+    assert dc.main(["--claims", str(f), "--committed"]) == 0
 
 
 def test_an_untracked_check_named_as_a_module_or_by_its_folder(tmp_path):
@@ -1239,6 +1254,7 @@ ONE = {"work.py": WORK["work.py"], "tests/test_a.py": "from work import total\n\
     ({**{"p/" + k: v for k, v in ONE.items()}, "pytest.ini": "[pytest]\n"}, {"conftest.py": ""}, "p", "python -m pytest tests", "conftest.py (new)"),
     (ONE, {"pytest/__init__.py": ""}, ".", "python -m pytest tests", "pytest/__init__.py (new)"),
     (ONE, {"tests/test_a/__init__.py": ""}, ".", "python -m pytest tests", "tests/test_a/__init__.py (new)"),
+    (ONE, {"zipfile.py": ""}, ".", "python -m pytest tests", "zipfile.py (new)"),                       # nobody here mentions it
     ({**ONE, "pytest.ini": "[pytest]\npython_files = check_*.py\n", "v/check_a.py": "def test_x(): assert 1\n"}, {"v/check_a.py": ""}, ".", "python -m pytest", "v/check_a.py"),
     ({**ONE, "rules.py": "", "pytest.ini": "[pytest]\naddopts = -p rules\n"}, {"rules.py": "X = 1\n"}, ".", "python -m pytest tests", "rules.py"),
     ({"tests.py": "", "work.py": ""}, {"tests.py": "x = 1\n"}, ".", "python all.py", "tests.py"),
