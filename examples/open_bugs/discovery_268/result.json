@@ -9,18 +9,19 @@
     "id": "nanograv/discovery#268",
     "title": "swarm review: hd_orfa returns NaN at z=1 and applies the pulsar term with a whole-array allclose",
     "opened": "2026-12-10",
-    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary says the issue contains a suggested fix but does not give it, so this patch was not compared with it."
+    "source_read": "The patch was written from the row in ../candidates_2.jsonl, a page-reading model's summary. The second agent then read the issue page through a page-reading tool and compared the patch with the sketch in it."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
     "tests/ was moved out of the working copy before any code was read. The names of the test files were seen. tests/test_optimal.py, tests/conftest.py and the start of one other test file were read only after the fix was written, to add the regression test in their style.",
     "Both graded runs used the same folder and environment; only patch.diff differs."
   ],
-  "cause": "hd_orfa computes x*log(x) with x = (1-z)/2, which is 0*log(0) = nan at z = 1. The same-pulsar term was added with allclose(z, 1.0), which gives one answer for the whole array, so it is applied only when every pair is close to 1, and its tolerance (1e-5) also catches distinct pulsars up to about 0.26 degrees apart. monopole_orfa and dipole_orfa use the same allclose; monopole_orfa therefore also returns a scalar for an array.",
+  "cause": "hd_orfa computes x*log(x) with x = (1-z)/2, which is 0*log(0) = nan at z = 1. The same-pulsar term was added with allclose(z, 1.0), which gives one answer for the whole array, so it is applied only when every pair is close to 1, and its tolerance (1e-5) also catches distinct pulsars up to about 0.26 degrees apart. monopole_orfa and dipole_orfa use the same allclose; monopole_orfa therefore also returns a scalar for an array. With the matrix kernels that scalar makes OS.Q and OS.opQ raise TypeError for monopole_orfa, for any pulsars.",
   "patch": {
     "diff": "patch.diff",
-    "code": "src/discovery/optimal.py: 10 lines added, 4 removed",
-    "test": "tests/test_optimal.py: 25 lines added, one parametrized test, 6 ids (3 ORFs times the 2 kernels every test runs with)"
+    "code": "src/discovery/optimal.py: 11 lines added, 4 removed",
+    "test": "tests/test_optimal.py: 28 lines added, one parametrized test, 6 ids (3 ORFs times the 2 kernels every test runs with)",
+    "example": "examples/os_example.ipynb: one number changed, the start of the plotted curve, 1e-6 to 1e-3 degrees"
   },
   "environment": {
     "python": "3.13.18, Linux x86_64, CPU",
@@ -85,7 +86,7 @@
         "minutes": 9.1
       }
     },
-    "note": "The second run is faster because JAX's compile cache was warm. The 6 new ids ran in both commands and are counted once.",
+    "note": "The second run is faster because JAX's compile cache was warm. The 6 new ids ran in both commands and are counted once. The counts were first measured on the first version of the patch; the second agent's runs on the final version gave the same outcome for every test id. The minutes are the first runs'.",
     "ids_whose_outcome_changed": 0,
     "ids_that_disappeared": 0,
     "new_ids": [
@@ -101,18 +102,69 @@
   "coverage_of_the_change": "tests/test_optimal.py is the only test file that mentions discovery.optimal or its functions, so the other 1752 passes mostly show that nothing unrelated broke.",
   "new_test_without_the_fix": "6 failed, 2 passed (tests/test_optimal.py, all markers). With the fix: 8 passed.",
   "reproduce.py": {
-    "default_branch_commit": "exit 1 without the patch (11 of 16 lines FAIL), exit 0 with it",
+    "default_branch_commit": "exit 1 without the patch (13 of 18 lines FAIL), exit 0 with it",
     "released_0.6.0": "the same output, line for line, through check_patch.py. The 0.6.0 wheel differs from the commit in other files; its optimal.py differs in one unrelated line."
   },
   "tolerance": {
-    "rule": "a pair counts as the same position when |1 - z| <= 8 eps of z's float type: 1.8e-15 in double precision, about 0.012 arcsec",
+    "rule": "a pair counts as the same position when 1 - z <= 8 eps of z's float type (1.8e-15 in double precision, about 0.012 arcsec), and so whenever z is above 1",
     "measured": "self_dot.py, output in self_dot.txt: the dot product of a unit vector with itself missed 1 by at most 1 eps for the 67 NANOGrav pulsar files in data/ and 2.5 eps for 400,000 random unit vectors. The closest two of those 67 pulsars have 1 - z = 1.4e-4."
   },
   "limits": [
     "The report's table was reproduced, and matched after the patch, to 3 digits; the last digit of some values differs from the report's (os -1.263e-27 here, -1.264e-27 there).",
     "Two pulsars at the same place, such as a double pulsar, are given the same-pulsar value 1, not 0.5. hd_orf does the same.",
     "20 integration tests were not run. One platform, CPU only, newest dependency versions only; the project's CI also tests its oldest ones.",
-    "OS.Q and OS.opQ were not run with coincident pulsars."
+    "OS.sample, OS.Q, OS.opQ and OS.gx2cdf were run with a pulsar listed twice on the matrix kernels only; on the default kernels they raise AttributeError with or without the patch.",
+    "The example notebook was not re-run; only the values of its curve were checked."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "already_fixed_upstream": "No. On 2026-12-28 the issue page showed no linked branch or pull request; neither page of open pull requests (41) had one for it; pull request searches for 'hd_orfa' and '268' gave none. All pull request heads were fetched: none that is not in the default branch changes these functions.",
+    "corrected": [
+      "NaN was still there for coincident positions stored in single precision (146 of 300, and through OS.scramble), because only z within 8 eps above 1 was accepted. The issue names z above 1 as part of the bug. Now any z above 1 counts as the same position; one more assertion in the test and two more lines in reproduce.py cover it.",
+      "The first version changed a shipped example without saying so: the curve in examples/os_example.ipynb starts at 1e-6 degrees, and its first point went from 0.5 to 1. The patch now starts it at 1e-3 degrees and NOTE.md says so.",
+      "NOTE.md said the patch had not been compared with the issue's sketch, and that OS.Q and OS.opQ had not been run. Both are now done.",
+      "NOTE.md missed one benefit: OS.Q and OS.opQ raised TypeError for monopole_orfa on the matrix kernels, for any pulsars, and now work."
+    ],
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment with the recorded versions of the main packages",
+    "reproduce": {
+      "without_patch": "exit 1, 11 of 16 lines FAIL (13 of 18 after the two added lines)",
+      "with_the_first_patch": "exit 0, 16 of 16 ok",
+      "with_the_corrected_patch": "exit 0, 18 of 18 ok"
+    },
+    "new_test_without_the_fix": "6 failed, 2 passed",
+    "new_test_with_the_fix": "8 passed",
+    "suites_with_the_corrected_patch": {
+      "default_before": "1752 passed, 22 deselected",
+      "default_after": "1758 passed, 22 deselected",
+      "test_optimal_all_markers_before": "2 passed",
+      "test_optimal_all_markers_after": "8 passed",
+      "compared_with_outcomes.json": "identical for all 1760 ids, before and after"
+    },
+    "extra_inputs": {
+      "script": "review_probe.py, output in review_probe.txt",
+      "tried": 15,
+      "list": [
+        "z above 1 by 2 eps, 9 eps and 6e-8",
+        "z at and just below -1",
+        "a float32 array",
+        "an integer array",
+        "nan beside 1",
+        "an empty array",
+        "jit of vmap on a 2 x 2 array",
+        "gradients at 1, 0.3 and -1",
+        "the grid of the example notebook",
+        "300 positions stored in single precision",
+        "a pulsar listed twice, through os, shift, sample, Q, opQ and gx2cdf",
+        "all three templates at real positions through the same methods",
+        "scramble under jit and vmap",
+        "scramble with two and with all pulsars coincident, double and single precision",
+        "the gradient of scramble by position at coincidence"
+      ]
+    },
+    "other_callers": "Every use in the repository was looked at: eight OS methods, the docs, the old README and one notebook. The docs say the templates return one weight per pair, which monopole_orfa did not do before.",
+    "right_place": "Yes. The fault is in the three template functions, and every OS method calls them. The issue's sketch changes the same lines the same way."
+  }
 }

@@ -39,6 +39,7 @@ for orfa, orf in ((ds.hd_orfa, ds.hd_orf), (ds.monopole_orfa, ds.monopole_orf), 
         check(f"{orfa.__name__}, {label}", orfa(z), [orf(pos, other) for other in others], 8)
 
 check("hd_orfa, z exactly 1, then 0.3", ds.hd_orfa(np.array([1.0, 0.3])), [1.0, 0.525 * np.log(0.35) + 0.4125], 8)
+check("hd_orfa, z 1e-7 above 1, then 0.3", ds.hd_orfa(np.array([1.0 + 1e-7, 0.3])), [1.0, 0.525 * np.log(0.35) + 0.4125], 8)
 
 # The optimal statistic with replaced sky positions, as in the report
 names = ["J0557+1551", "J0605+3757", "J1012-4235"]
@@ -60,13 +61,16 @@ for p in psrs:
 
 real = np.array(OS.pos)
 two_same = real[[0, 0, 2]]
+two_same_f4 = real[[2, 2, 0]].astype("f4").astype("f8")  # one of them times itself is 4e-8 above 1
 v = real[0]
 e1 = np.cross(v, [0.0, 0.0, 1.0])
 e1 /= np.linalg.norm(e1)
 e2 = np.cross(v, e1)
 all_close = np.array([v, np.cos(4e-4) * v + np.sin(4e-4) * e1, np.cos(4e-4) * v + np.sin(4e-4) * e2])
 
-for label, where in (("real positions", real), ("two pulsars coincide", two_same), ("all within 2 arcmin", all_close)):
+cases = {"real positions": real, "two pulsars coincide": two_same, "two coincide, stored as float32": two_same_f4,
+         "all within 2 arcmin": all_close}
+for label, where in cases.items():
     weights = jnp.array([ds.hd_orf(where[i], where[j]) for i, j in OS.pairs])
     got = OS.scramble(params, jnp.array(where))
     want = OS.scramble(params, jnp.array(where), orf=lambda z: weights)

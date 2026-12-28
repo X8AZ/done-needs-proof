@@ -1,0 +1,115 @@
+== without the patch
+hd_orfa, z above 1 by 2 eps, 9 eps, 6e-8: [nan nan nan]
+hd_orfa, z = -1 and just below: [0.25 0.25]
+hd_orfa, float32 array 1, 1 - 1e-6, 0.3: [      nan  0.499989 -0.138657]
+hd_orfa, integers 1, 0, -1: [     nan -0.14486  0.25   ]
+hd_orfa, nan next to 1: [nan nan]
+hd_orfa, empty: []
+hd_orfa, jit of vmap, 2 x 2: [[      nan -0.138657]
+ [-0.149774  0.5     ]]
+hd_orfa, gradient at 1, 0.3, -1: [      nan  0.162367 -0.625   ]
+hd_orfa, first two points of os_example.ipynb's curve from 1e-06 degrees: [0.5     0.48914]
+hd_orfa, first two points of os_example.ipynb's curve from 0.001 degrees: [0.5      0.489135]
+hd_orfa, 300 positions stored as float32, each with itself: 146 nan, 0 give 1, 154 give 0.5
+three pulsars, hd_orfa, os snr: -0.01329
+three pulsars, hd_orfa, shift snr: -0.01329
+three pulsars, hd_orfa, sample: -0.042785
+three pulsars, hd_orfa, norm of Q: 0.707107
+three pulsars, hd_orfa, norm of opQ: 0.592701
+three pulsars, hd_orf, os snr: -0.01329
+three pulsars, hd_orf, shift snr: -0.01329
+three pulsars, hd_orf, sample: -0.042785
+three pulsars, hd_orf, norm of Q: 0.707107
+three pulsars, hd_orf, norm of opQ: 0.592701
+three pulsars, monopole_orfa, os snr: -0.558566
+three pulsars, monopole_orfa, shift snr: -0.558566
+three pulsars, monopole_orfa, sample: -0.026613
+three pulsars, monopole_orfa, norm of Q: TypeError: iteration over a 0-d array
+three pulsars, monopole_orfa, norm of opQ: TypeError: iteration over a 0-d array
+three pulsars, dipole_orfa, os snr: -0.383372
+three pulsars, dipole_orfa, shift snr: -0.383372
+three pulsars, dipole_orfa, sample: -0.038057
+three pulsars, dipole_orfa, norm of Q: 0.707107
+three pulsars, dipole_orfa, norm of opQ: 0.804451
+three pulsars, gx2cdf at 0 and 1: [0.531757 0.879602]
+first pulsar listed twice, hd_orfa, os snr: nan
+first pulsar listed twice, hd_orfa, shift snr: nan
+first pulsar listed twice, hd_orfa, sample: nan
+first pulsar listed twice, hd_orfa, norm of Q: nan
+first pulsar listed twice, hd_orfa, norm of opQ: nan
+first pulsar listed twice, hd_orf, os snr: 1.082098
+first pulsar listed twice, hd_orf, shift snr: 1.082098
+first pulsar listed twice, hd_orf, sample: -0.057212
+first pulsar listed twice, hd_orf, norm of Q: 0.707107
+first pulsar listed twice, hd_orf, norm of opQ: 0.747689
+first pulsar listed twice, monopole_orfa, os snr: 0.220466
+first pulsar listed twice, monopole_orfa, shift snr: 0.220466
+first pulsar listed twice, monopole_orfa, sample: -0.032233
+first pulsar listed twice, monopole_orfa, norm of Q: TypeError: iteration over a 0-d array
+first pulsar listed twice, monopole_orfa, norm of opQ: TypeError: iteration over a 0-d array
+first pulsar listed twice, dipole_orfa, os snr: 0.878618
+first pulsar listed twice, dipole_orfa, shift snr: 0.878618
+first pulsar listed twice, dipole_orfa, sample: -0.054713
+first pulsar listed twice, dipole_orfa, norm of Q: 0.707107
+first pulsar listed twice, dipole_orfa, norm of opQ: 0.880278
+first pulsar listed twice, gx2cdf at 0 and 1: [0.5      1.376347]
+scramble snr, jit of vmap: real, two coincide, two coincide stored as float32, all coincide: [-0.01329      nan      nan      nan]
+scramble snr, gradient by position, two coincide: all finite: False
+
+== with patch.diff
+hd_orfa, z above 1 by 2 eps, 9 eps, 6e-8: [1. 1. 1.]
+hd_orfa, z = -1 and just below: [0.25 0.25]
+hd_orfa, float32 array 1, 1 - 1e-6, 0.3: [ 1.        0.499989 -0.138657]
+hd_orfa, integers 1, 0, -1: [ 1.      -0.14486  0.25   ]
+hd_orfa, nan next to 1: [nan  1.]
+hd_orfa, empty: []
+hd_orfa, jit of vmap, 2 x 2: [[ 1.       -0.138657]
+ [-0.149774  1.      ]]
+hd_orfa, gradient at 1, 0.3, -1: [-0.        0.162367 -0.625   ]
+hd_orfa, first two points of os_example.ipynb's curve from 1e-06 degrees: [1.      0.48914]
+hd_orfa, first two points of os_example.ipynb's curve from 0.001 degrees: [0.5      0.489135]
+hd_orfa, 300 positions stored as float32, each with itself: 0 nan, 146 give 1, 154 give 0.5
+three pulsars, hd_orfa, os snr: -0.01329
+three pulsars, hd_orfa, shift snr: -0.01329
+three pulsars, hd_orfa, sample: -0.042785
+three pulsars, hd_orfa, norm of Q: 0.707107
+three pulsars, hd_orfa, norm of opQ: 0.592701
+three pulsars, hd_orf, os snr: -0.01329
+three pulsars, hd_orf, shift snr: -0.01329
+three pulsars, hd_orf, sample: -0.042785
+three pulsars, hd_orf, norm of Q: 0.707107
+three pulsars, hd_orf, norm of opQ: 0.592701
+three pulsars, monopole_orfa, os snr: -0.558566
+three pulsars, monopole_orfa, shift snr: -0.558566
+three pulsars, monopole_orfa, sample: -0.026613
+three pulsars, monopole_orfa, norm of Q: 0.707107
+three pulsars, monopole_orfa, norm of opQ: 1.027114
+three pulsars, dipole_orfa, os snr: -0.383372
+three pulsars, dipole_orfa, shift snr: -0.383372
+three pulsars, dipole_orfa, sample: -0.038057
+three pulsars, dipole_orfa, norm of Q: 0.707107
+three pulsars, dipole_orfa, norm of opQ: 0.804451
+three pulsars, gx2cdf at 0 and 1: [0.531757 0.879602]
+first pulsar listed twice, hd_orfa, os snr: 1.082098
+first pulsar listed twice, hd_orfa, shift snr: 1.082098
+first pulsar listed twice, hd_orfa, sample: -0.057212
+first pulsar listed twice, hd_orfa, norm of Q: 0.707107
+first pulsar listed twice, hd_orfa, norm of opQ: 0.747689
+first pulsar listed twice, hd_orf, os snr: 1.082098
+first pulsar listed twice, hd_orf, shift snr: 1.082098
+first pulsar listed twice, hd_orf, sample: -0.057212
+first pulsar listed twice, hd_orf, norm of Q: 0.707107
+first pulsar listed twice, hd_orf, norm of opQ: 0.747689
+first pulsar listed twice, monopole_orfa, os snr: 0.220467
+first pulsar listed twice, monopole_orfa, shift snr: 0.220467
+first pulsar listed twice, monopole_orfa, sample: -0.032233
+first pulsar listed twice, monopole_orfa, norm of Q: 0.707107
+first pulsar listed twice, monopole_orfa, norm of opQ: 1.014259
+first pulsar listed twice, dipole_orfa, os snr: 0.878618
+first pulsar listed twice, dipole_orfa, shift snr: 0.878618
+first pulsar listed twice, dipole_orfa, sample: -0.054713
+first pulsar listed twice, dipole_orfa, norm of Q: 0.707107
+first pulsar listed twice, dipole_orfa, norm of opQ: 0.880278
+first pulsar listed twice, gx2cdf at 0 and 1: [0.505676 0.880522]
+scramble snr, jit of vmap: real, two coincide, two coincide stored as float32, all coincide: [-0.01329  -0.190811 -0.190811 -0.558566]
+scramble snr, gradient by position, two coincide: all finite: True

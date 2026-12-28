@@ -1,15 +1,29 @@
+diff --git a/examples/os_example.ipynb b/examples/os_example.ipynb
+index 2377d30..3efbbef 100644
+--- a/examples/os_example.ipynb
++++ b/examples/os_example.ipynb
+@@ -916,7 +916,7 @@
+    "source": [
+     "pp.errorbar(iotas, oses, yerr=osigs, fmt='.')\n",
+     "\n",
+-    "a = np.linspace(1e-6, 180)\n",
++    "a = np.linspace(1e-3, 180)\n",
+     "hd = ost.os(p0)['os'] * ds.hd_orfa(np.cos(a * (np.pi/180.0)))\n",
+     "\n",
+     "pp.plot(a, hd)\n",
 diff --git a/src/discovery/optimal.py b/src/discovery/optimal.py
-index 1262818..e6cedb0 100644
+index 1262818..c5e8754 100644
 --- a/src/discovery/optimal.py
 +++ b/src/discovery/optimal.py
-@@ -11,15 +11,21 @@ import jax
+@@ -11,15 +11,22 @@ import jax
  # these versions of ORFs take only one parameter (the angle)
  # z = matrix.jnp.dot(pos1, pos2)
  
 +def _same_position(z):
-+    # elementwise; the dot product of a unit vector with itself can miss 1 by a few ulps
++    # elementwise; the dot product of a unit vector with itself can miss 1 by a few ulps, and
++    # exceeds 1 by more if the vector was stored in lower precision
 +    omz = 1.0 - z
-+    return matrix.jnp.abs(omz) <= 8.0 * matrix.jnp.finfo(matrix.jnp.result_type(omz)).eps
++    return omz <= 8.0 * matrix.jnp.finfo(matrix.jnp.result_type(omz)).eps
 +
  def hd_orfa(z):
 -    omc2 = (1.0 - z) / 2.0
@@ -29,10 +43,10 @@ index 1262818..e6cedb0 100644
  
  def make2d(array):
 diff --git a/tests/test_optimal.py b/tests/test_optimal.py
-index 85b94c0..573b555 100644
+index 85b94c0..3818c4f 100644
 --- a/tests/test_optimal.py
 +++ b/tests/test_optimal.py
-@@ -42,3 +42,28 @@ def test_shift_zero_phases_matches_os(os_obj):
+@@ -42,3 +42,31 @@ def test_shift_zero_phases_matches_os(os_obj):
  
      for key in ("os", "os_sigma", "snr"):
          np.testing.assert_allclose(shifted[key], expected[key], rtol=1e-10, err_msg=key)
@@ -61,3 +75,6 @@ index 85b94c0..573b555 100644
 +    for i in range(len(z)):
 +        np.testing.assert_allclose(orfa(z[i:i + 1]), expected[i:i + 1], rtol=1e-12)
 +        np.testing.assert_allclose(orfa(z[i]), expected[i], rtol=1e-12)
++
++    # a position stored in single precision can give z above 1 by about 1e-7
++    np.testing.assert_allclose(orfa(1.0 + 1e-7), orf(pos, pos), rtol=1e-6)

@@ -16,13 +16,15 @@
         "ok   dipole_orfa, same, far: [1.000001 0.6], expected [1.000001 0.6]",
         "ok   OS.scramble os, os_sigma, snr, real positions: [-2.7e-28 2e-26 -0.013], expected [-2.7e-28 2e-26 -0.013]",
         "ok   OS.scramble os, os_sigma, snr, two pulsars coincide: [-1.3e-27 6.6e-27 -0.19], expected [-1.3e-27 6.6e-27 -0.19]",
+        "ok   hd_orfa, z 1e-7 above 1, then 0.3: [1 -0.13865662], expected [1 -0.13865662]",
+        "ok   OS.scramble os, os_sigma, snr, two coincide, stored as float32: [-1.3e-27 6.6e-27 -0.19], expected [-1.3e-27 6.6e-27 -0.19]",
         "ok   OS.scramble os, os_sigma, snr, all within 2 arcmin: [-5.7e-27 1e-26 -0.56], expected [-5.7e-27 1e-26 -0.56]"
       ],
       "timeout": 900,
       "control": {
         "file": "patch.diff",
-        "find": "matrix.jnp.abs(omz) <= 8.0",
-        "replace": "matrix.jnp.abs(omz) <= -8.0"
+        "find": "return omz <= 8.0",
+        "replace": "return omz <= -8.0"
       },
       "author": "Claude Opus 5.6"
     },
