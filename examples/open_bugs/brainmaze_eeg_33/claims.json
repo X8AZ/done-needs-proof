@@ -64,6 +64,29 @@
         "replace": "\"brainmaze_eeg/tests/test_preprocessing.py::test_channel_data_rate_thresholding\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "BRAINMAZE-33-4",
+      "claim": "The reviewing agent's inputs (1D, read-only, float32, views, empty arrays, recording lengths, 2000 random arrays against exact fractions) are all right with patch.diff applied and not without it; the line proposed in the issue would still drop a channel with 1 of 10 samples valid at the default threshold 0.1",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'brainmaze-eeg @ git+https://github.com/bnelair/brainmaze-eeg@abe58a9a875c182730b8e217117f26277a0bfd55' --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3.1.2 --with scikit-learn==1.10.0 --with brainmaze-utils==3.0.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "after the patch: exit 0",
+        "FAIL recording lengths, 1 to 99 percent, at/below/above: wrong of 396: 316, expected 0",
+        "ok   recording lengths, 1 to 99 percent, at/below/above: wrong of 396: 0, expected 0",
+        "ok   random arrays against exact fractions, result and input: wrong of 2000: 0, expected 0",
+        "ok   view of every second sample: NaNs in (view, recording) afterwards: (9, 18), expected (9, 18)",
+        "ok   read-only input, below: dropped: True, expected True",
+        "note the line proposed in the issue, (1 - NaN fraction) < threshold, drops 1 of 10 valid at 0.1: True",
+        "note the same line, recording lengths, channels exactly at the threshold it drops: 80 of 396"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    data_rate = (~np.isnan(x)).sum(axis=1) / x.shape[1]",
+        "replace": "+    data_rate = 1 - np.isnan(x).sum(axis=1) / x.shape[1]"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

@@ -9,7 +9,7 @@
     "id": "bnelair/brainmaze-eeg#33",
     "title": "channel_data_rate_thresholding: gates on <= (drops a channel at exactly the threshold) and mutates its input in place",
     "opened": "2026-07-14",
-    "source_read": "only the row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue proposes a fix; that text was not in the row and was not looked up."
+    "source_read": "By the fixing agent: only the row in ../candidates_2.jsonl, a page-reading model's summary. By the reviewing agent, after the fix: the issue page, through a page-reading model; its proposed line and its preference for a copy are in NOTE.md."
   },
   "is_it_intended": "No. The function's docstring says it masks a channel 'if the channel data rate is below the threshold', and nothing in it says the input is changed. By the summary, the issue's author says a maintainer confirmed strict <; that was not seen first-hand.",
   "contamination_controls": [
@@ -93,7 +93,7 @@
     "commit_date": "2025-12-19T16:28:50-06:00",
     "same_faulty_lines": true,
     "git_apply_check": "applies",
-    "tests_run_there": false
+    "tests_run_there": "test_preprocessing.py only: 9 passed before, 10 after (by the reviewing agent)"
   },
   "behaviour_changes": [
     "Code that ignores the return value and relies on the input being changed in place no longer gets the NaNs, with no error.",
@@ -101,10 +101,48 @@
     "The returned array is always a new one, so each call needs memory for a copy."
   ],
   "limits": [
-    "One platform, one Python version; the lowest supported package versions were not tried.",
+    "The whole suite: one platform, one Python version; with the lowest supported package versions and on the dev branch only test_preprocessing.py was run (see review).",
     "Synthetic arrays only.",
-    "No person and no second agent has reviewed it."
+    "No person has reviewed it."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed"
+  "status": "fixed",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch and its test are right and were not changed. NOTE.md said the fix proposed in the issue had not been seen: it has now been read, and it would still drop a channel exactly at the default threshold, which a maintainer needs to know because the patch differs from their own line. Only the first page of the pull request list had been read; all three now have been.",
+    "corrected": [
+      "NOTE.md: the issue's own proposed line and why the patch differs, the callers searched, the pull request check, the lowest versions and dev branch, thresholds that are themselves rounded, int arrays.",
+      "review_inputs.py and claim BRAINMAZE-33-4 added."
+    ],
+    "already_fixed_upstream": "No. The issue is open with no comment and no linked pull request; the 60 pull requests on three list pages have no title about this function; the faulty line is on main (still the recorded commit) and on dev.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 1275,
+        "failed": 0,
+        "skipped": 5
+      },
+      "tests_after": {
+        "passed": 1276,
+        "failed": 0,
+        "skipped": 5
+      },
+      "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+      "new_test_without_the_fix": "fails",
+      "lowest_versions": "Python 3.10, numpy 1.24.0, scipy 1.10.0, pandas 2.2.0, scikit-learn 1.6.1, test_preprocessing.py only: 10 passed before, 11 after; reproduce.py passes with the patch only (output not kept)"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "count": 17,
+      "counted": "15 checks and 3 notes on inputs, less the 1D channel below the threshold, which the patch's own test already has",
+      "result": "all 15 checks right with the patch, 10 wrong without it. Not settled by the patch and the same before: int arrays raise ValueError; a threshold that is itself rounded up (0.1 + 0.2, np.float32(0.8)) drops a channel at 0.3 or 0.8."
+    },
+    "other_callers": "None in the repository outside the tests, on any branch. A text search of the default branches of best-toolbox, best-utils, bnelair.github.io, brainmaze-eeg-models, brainmaze-sphinx, brainmaze-torch, brainmaze-utils, brainmaze-zmq, mef3io-server, mef3io-studio, mef_tools and mxutilsLegacy found none. bnel-emu-pipeline could not be opened.",
+    "right_place": "Yes. Both faults are in this function, and the patch does what the issue asks. A copy is made even when nothing is dropped; that costs memory but the result never shares memory with the input.",
+    "is_it_worth_sending": "Yes, if the maintainer has not done it first: it is short, and the rounding is something the issue's own line misses.",
+    "not_done": "The whole suite was not run on the lowest versions or on dev. Pull requests were judged by title, not opened one by one."
+  }
 }
