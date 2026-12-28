@@ -1,43 +1,25 @@
-# pymc-devs/pymc: recipe notes (2026-12-27)
+# pymc-devs/pymc: recipe notes (2026-12-28)
 
-**Status: not proven.** One of 41 candidates has been validated here. Work stopped when validation moved to
-another machine. Recipe: `trial/recipes/pymc_devs_pymc.py`; its docstring gives the reason for each setting.
-Numbers re-count from `trial/tasks/pymc_devs_pymc.*`; the logs named below are in the private folder
-`jobs/job1/pymc_notes/` of the session's scratch and are not in the repository.
+**Status: full validation in progress on one machine.** Recipe: `trial/recipes/pymc_devs_pymc.py`; its docstring
+gives the reason for each setting. Numbers re-count from `trial/tasks/pymc_devs_pymc.*`.
 
-## What was run
+## Memory: run at most 2 jobs on 15 GB, and check for kills
 
-- **Dependencies resolve for all 41 candidates** (`resolve_all.out`): 25 distinct environments. pymc moves its
-  pytensor pin every few weeks, so few bugs can share. 12 of the 41 share `a88626a390cb` (October 2026).
-  Only `a9b83c020f75` has been built: 80.3 s, 962,724,296 bytes.
-- **Validated: 1 of 1 tried** (`validate_1.log`): `53e0774685` (2025-02-24, 1 source file), 2 fail-to-pass,
-  49 pass-to-pass, 0 flaky, 0 skipped, 4 failing at the fix commit. No rejections.
-- Time: 1,206.6 s. Parent run 546.5 s, first fix run 530.8 s, second fix run 42.8 s. The first run in each tree
-  compiles C from an empty cache; the second fix run reuses it. The machine was shared with other jobs.
+`tests/distributions/test_continuous.py` grows to about 6 GB in one pytest process. With `--jobs 3` on a 15 GB
+machine the kernel killed three test runs. **A killed parent run is not caught by `trial/validate.py`:** it checks that
+the two fix runs completed, not the parent run. Every test the parent run never reached then counts as "does not
+pass on the parent", so the bug validates with false fail-to-pass ids and too few pass-to-pass ids. That was about to
+happen to `b0e5091c70`; the run was stopped before it was recorded and the three bugs are being redone with 2 jobs.
 
-## Open defect: pytensor cannot link to a BLAS
+Check after any validation, for any codebase: the last line of each `ref_parent_1.report.jsonl.gz` and
+`ref_fix_*.report.jsonl.gz` in the grader folder must have `"kind": "session"`, and `dmesg | grep -i "out of memory"`
+must be empty. Suggested repair in `validate.py` (not made here): treat an incomplete parent run like a fix one.
 
-The 4 tests that fail at the fix commit fail because of the environment, not the bug: `test_scan` and three
-`test_custom_dist_multivariate_logp` cases in `tests/distributions/test_custom.py`. pytensor warns "could not link
-to a BLAS installation" and the warning is raised as an error. They fail in all three reference runs, so they drop
-out of both id sets (this machine has the runtime `libblas.so.3` but no development link), but a bug whose own new test meets this warning would be wrongly rejected as `no_fail_to_pass`.
+## Environment faults found and repaired
 
-**Fix this before validating the rest.** Likely repair, not tried: install a system BLAS with its development link
-(`apt-get install libopenblas-dev`) and, if pytensor does not find it by itself, set
-`PYTENSOR_FLAGS=blas__ldflags=-lopenblas` in the recipe's `ENV`. Then run
-`python -m trial.validate pymc --jobs 1 --only 53e0774685` with its existing record removed (a decided candidate is
-not run again) and check that `failing_at_fix_count` falls from 4 to 0. The committed record was made before this repair.
-
-## Not tested
-
-- Any candidate with pytensor 2.28 or later, including all of pytensor 3.x (numba instead of C).
-- `bca2b1e02b`, whose pytensor is a git commit chosen by date; it resolves but has never been built.
-- The jax / alternative-backends environments, multi-file fixes, and the rig's self-test on a pymc task.
-
-## Full validation
-
-`python -m trial.validate pymc --jobs 1` from the repository root; it resumes and does the 40 left.
-At the one measured time that is about 800 minutes; one bug is too few to trust that figure, and later pytensor
-versions may be much faster or slower. 25 environments at the one measured size are about 24 GB if all are kept
-(less where uv's cache is shared), so on a small disk run in date batches with `--only` and delete each batch's
-environments afterwards.
+- **BLAS.** pytensor installed from PyPI finds no BLAS and warns, and pymc's tests turn warnings into errors.
+  `apt-get install libopenblas-dev` is not enough by itself; the recipe's `ENV` also sets
+  `PYTENSOR_FLAGS=blas__ldflags=-lopenblas`. With both, `53e0774685` goes from 4 failing tests at the fix commit to 0,
+  and `603b487716`, wrongly rejected before, validates.
+- **matplotlib** is missing from environments with arviz 1.x and is now installed; it cost 2 tests in `b45f042d3a`.
+- All records were re-made after these repairs.

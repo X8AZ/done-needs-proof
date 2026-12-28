@@ -85,3 +85,29 @@ def test_command_line(tmp_path):
     done.unlink()
     (tmp_path / "m1.jsonl").write_text((tmp_path / "m1.jsonl").read_text() * 2)
     assert M.main(args + files) == 1 and not done.exists()
+
+
+def test_closed_machine_takes_nothing_and_pinned_bugs_stay():
+    w = M.assign(QUEUE, HOMES, closed=("m3",), pinned=("b/small",))
+    assert {t for t, m in w.items() if m == "m3"} == {"c__tiny-0000000001"}
+    assert all(w[t] == "m2" for t in TASKS if t.startswith("b__"))
+    assert any(w[t] == "m2" for t in TASKS if t.startswith("a__"))
+
+
+def test_earlier_split_is_kept(tmp_path):
+    first = M.assign(QUEUE, HOMES)
+    fewer = [r for r in QUEUE if r["task"] in TASKS[:12]]
+    again = M.assign(fewer, HOMES, before=first)
+    assert again == {t: first[t] for t in TASKS[:12]}
+    q, homes, kept = tmp_path / "q.jsonl", tmp_path / "h.json", tmp_path / "a.json"
+    q.write_text("".join(json.dumps(r) + "\n" for r in QUEUE)); homes.write_text(json.dumps(HOMES))
+    assert M.main(["split", str(q), str(tmp_path / "o"), "--homes", str(homes), "--assignments", str(kept)]) == 0
+    assert json.loads(kept.read_text()) == first
+
+
+def test_rebuild_accepts_only_the_same_test_lists():
+    from trial.rebuild import compare
+    a = {"ids_sha256": {"fail_to_pass": "x", "pass_to_pass": "y"}, "fail_to_pass_count": 1, "pass_to_pass_count": 5}
+    assert compare(a, a) == ""
+    b = {**a, "ids_sha256": {"fail_to_pass": "z", "pass_to_pass": "y"}, "fail_to_pass_count": 2}
+    assert compare(b, a) == "fail_to_pass: 2 here, 1 published"

@@ -62,12 +62,17 @@ hard-linked file counted once; part is shared with uv's cache). Build 10 to 48 s
 | 2026-06-26 | 7d3f0214b460 | 26 |
 | 2026-09-24 | e26ab0967fb3 | 26 |
 
-## Full validation (not started)
+## Full validation on machine 3 (2026-12-28): 119 of 140 validated, 21 rejected
 
-`python -m trial.validate networkx --jobs 2` from the repository root; it resumes and does the 122 left.
-Seconds per candidate, environments already built, `--jobs 1`, machine load 20 to 25 on 4 CPUs: median 33.7,
-mean 62.8, largest 319.8 (18 changed test files). At that mean the 122 take about 128 minutes at `--jobs 1`;
-about 65 at `--jobs 2` if the second job slows nothing down, which was not measured.
+`--jobs 2`, all 140 candidates decided on one machine; median 8.9 s per bug. The 16 bugs validated earlier gave
+identical fail-to-pass and pass-to-pass id hashes.
+
+- Rejected: `no_fail_to_pass` 18, `reference_timeout` 2, `no_test_targets` 1.
+- Timeouts, on the parent run: c003d0a9f6, f02879d8bd. c003d0a9f6 fixes an infinite loop. f02879d8bd replaces an exponential-time
+  function. The rig cannot validate a bug whose unfixed code does not finish.
+- Flaky ids: one, in 58edf3456c. No test fails at the fix commit in any validated bug.
+- Every changed test file fails to import on the parent and there is no pass-to-pass test (new features rather than bugs,
+  see 1 below): 9d866a5f44, 0c0c31bc54, 708ebfa8bc, fa30c164e6, 0d3fe6ac99, 3dacd1bdcb, 33768e175b.
 
 ## Things the coordinator should know
 
