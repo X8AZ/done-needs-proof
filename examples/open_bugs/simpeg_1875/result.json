@@ -173,14 +173,16 @@
     "file": "examples/03-magnetics/plot_inv_mag_nonLinear_Amplitude.py, run whole with numpy's seed set to 0",
     "before": "400 data, target 1200, final data misfit 26.9, correlation with the true block 0.012",
     "after": "400 data, target 400, final data misfit 26.9, correlation 0.007",
-    "reading": "The example's signal is far below its noise because of issue #1872 (see ../simpeg_1872), so it says nothing about the quality of the model."
+    "reading": "The example's signal is far below its noise because of issue #1872 (see ../simpeg_1872), so it says nothing about the quality of the model. Run with that fix as well, it does test this one: see review.gallery_example."
   },
   "behaviour_changes_to_know": [
     "Amplitude inversions run longer and fit the data more closely.",
-    "Code that works around the bug with chifact=1/3 will get a target three times too small. Setting phi_d_star or target by hand works as before."
+    "Code that works around the bug with chifact=1/3 will get a target three times too small. Setting phi_d_star or target by hand works as before.",
+    "A home-made term in the misfit that has a simulation but no nD used to work in these directives and now raises AttributeError. Subclasses of BaseDataMisfit have nD."
   ],
   "not_fixed": [
-    "SaveOutputEveryIteration.load_results and plot_tikhonov_curves also read simulation.survey.nD, but from the inverse problem's data misfit, which is always a sum of misfits and has no simulation. plot_tikhonov_curves raises AttributeError before and after (other_inputs.py, line 8); load_results has the same line and was not run.",
+    "SaveOutputEveryIteration.load_results and plot_tikhonov_curves also read simulation.survey.nD, but from the inverse problem's data misfit, which is always a sum of misfits and has no simulation. plot_tikhonov_curves raises AttributeError before and after (other_inputs.py, line 8); load_results has the same line and raises the same error (review_inputs.py, line 16).",
+    "Update_Wj with its default k and PGI_AddMrefInSmooth.DMtarget, when nothing has set it, also read survey.nD and raise AttributeError before and after, for other reasons (review_inputs.py, lines 17 and 18).",
     "survey.nD itself still counts three per station, so Data must be given a one-component survey, as in the report and in the project's gallery example."
   ],
   "limits": [
@@ -189,5 +191,98 @@
     "The maintainers may prefer to correct the count in the survey or the simulation instead."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed by a second agent"
+  "status": "fixed, reviewed by a second agent (corrected: note only)",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right and in the right place and was not changed. NOTE.md did not say that the reporter had already named the five directives and this fix, that a home-made misfit term without nD now fails, or that the recovered models hardly change.",
+    "corrected": [
+      "NOTE.md: the three points above, the simulation's own nD (#1646), the open docstring pull request #1876, two more places that read survey.nD, the gallery example with #1872 fixed as well, and who has reviewed it.",
+      "patch.diff, reproduce.py, claims.json and outcomes.json: unchanged."
+    ],
+    "issue_page": "Issue and the titles of all 48 open pull requests read on 2026-12-28 through a page-reading model: issue open, no comments, no linked pull request, and no title about this. #1876 was opened: it edits docstrings only. The default branch was still at the recorded commit.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one test process at a time. The run was started by an earlier session of this review that was interrupted; its clones, patch and results were checked before use.",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it, the figures as in NOTE.md",
+      "tests_before": "1523 passed, 0 failed, 4 skipped, 341 xfailed",
+      "tests_after": "1528 passed, 0 failed, 4 skipped, 341 xfailed",
+      "against_record": "the same 35 files; every test id has the outcome in outcomes.json, in both runs",
+      "new_test_without_the_fix": "5 failed, 6 instead of 2 in each",
+      "other_inputs.py": "the same lines as recorded above, both ways",
+      "style": "black 26.10.1 and ruff 0.16.6 report nothing on the four files; flake8 was not re-run"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "count": 19,
+      "reading": "With the patch every amplitude case has the right target. Cases 9 to 12 and 19 did not change. Case 13 is a new error. Cases 14 to 18 fail before and after.",
+      "before": [
+        "1 amplitude, two receiver groups: 100 data, targets [300.0]",
+        "2 amplitude, one station: 1 data, targets [3.0]",
+        "3 amplitude of a magnetization vector model: 100 data, targets [300.0]",
+        "4 amplitude data held in a gravity survey: 100 data, targets [300.0]",
+        "5 the report's inversion, ten other noise seeds: 100 data each, final data misfits [214, 225, 247, 235, 211, 218, 218, 238, 230, 201]",
+        "6 relative error of the recovered model, the same ten: [0.919, 0.918, 0.919, 0.918, 0.919, 0.919, 0.918, 0.918, 0.919, 0.919]",
+        "7 the report's inversion, sensitivities not stored (choclo): 227",
+        "8 joint inversion of amplitude and total field, MultiTargetMisfits: targets [300. 100.], final data misfits [244, 96], 12 iterations",
+        "9 six components, not amplitude: 600 data, targets [600.0]",
+        "10 meta simulation, total field and three components: 400 data, targets [400.0]",
+        "11 frequency-domain EM: 12 data, targets [12.0]",
+        "12 LinearSimulation: 5 data, targets [5.0]",
+        "13 a home-made term with a simulation but no nD: 200.0",
+        "14 a home-made term without a simulation: AttributeError: 'L2ObjectiveFunction' object has no attribute 'simulation'",
+        "15 a sum inside a sum: AttributeError: 'ComboObjectiveFunction' object has no attribute 'simulation'",
+        "16 SaveOutputEveryIteration.load_results: AttributeError: 'ComboObjectiveFunction' object has no attribute 'simulation'",
+        "17 PGI_AddMrefInSmooth.DMtarget, without MultiTargetMisfits: AttributeError: 'ComboObjectiveFunction' object has no attribute 'survey'",
+        "18 Update_Wj with its default k: AttributeError: 'list' object has no attribute 'nD'",
+        "19 viscous magnetization, 3 stations, a window of active times: 30 times in all, 12 data, targets [12.0]"
+      ],
+      "after": [
+        "1 amplitude, two receiver groups: 100 data, targets [100.0]",
+        "2 amplitude, one station: 1 data, targets [1.0]",
+        "3 amplitude of a magnetization vector model: 100 data, targets [100.0]",
+        "4 amplitude data held in a gravity survey: 100 data, targets [100.0]",
+        "5 the report's inversion, ten other noise seeds: 100 data each, final data misfits [74, 82, 70, 97, 75, 78, 78, 91, 90, 65]",
+        "6 relative error of the recovered model, the same ten: [0.917, 0.917, 0.917, 0.917, 0.917, 0.917, 0.917, 0.917, 0.917, 0.917]",
+        "7 the report's inversion, sensitivities not stored (choclo): 86",
+        "8 joint inversion of amplitude and total field, MultiTargetMisfits: targets [100. 100.], final data misfits [89, 19], 15 iterations",
+        "9 six components, not amplitude: 600 data, targets [600.0]",
+        "10 meta simulation, total field and three components: 400 data, targets [400.0]",
+        "11 frequency-domain EM: 12 data, targets [12.0]",
+        "12 LinearSimulation: 5 data, targets [5.0]",
+        "13 a home-made term with a simulation but no nD: AttributeError: 'Term' object has no attribute 'nD'",
+        "14 a home-made term without a simulation: AttributeError: 'L2ObjectiveFunction' object has no attribute 'nD'",
+        "15 a sum inside a sum: AttributeError: 'ComboObjectiveFunction' object has no attribute 'nD'",
+        "16 SaveOutputEveryIteration.load_results: AttributeError: 'ComboObjectiveFunction' object has no attribute 'simulation'",
+        "17 PGI_AddMrefInSmooth.DMtarget, without MultiTargetMisfits: AttributeError: 'ComboObjectiveFunction' object has no attribute 'survey'",
+        "18 Update_Wj with its default k: AttributeError: 'list' object has no attribute 'nD'",
+        "19 viscous magnetization, 3 stations, a window of active times: 30 times in all, 12 data, targets [12.0]"
+      ]
+    },
+    "gallery_example": {
+      "script": "review_gallery.py",
+      "how": "with ../simpeg_1872/patch.diff applied to both copies ('src' = without this patch, 'patched' = with it). The seed fixes the noise only: SimPEG's beta estimate is not seeded, so a repeat can differ a little (seed 0 without this patch gave 1370.1 and 1379.3).",
+      "results": [
+        "seed 0 src + 1872: 400 data, target 1200, final data misfit 1379.3, correlation with the true block 0.411",
+        "seed 0 patched + 1872: 400 data, target 400, final data misfit 385.7, correlation with the true block 0.374",
+        "seed 1 src + 1872: 400 data, target 1200, final data misfit 1365.9, correlation with the true block 0.380",
+        "seed 1 patched + 1872: 400 data, target 400, final data misfit 387.2, correlation with the true block 0.370",
+        "seed 2 src + 1872: 400 data, target 1200, final data misfit 1201.3, correlation with the true block 0.405",
+        "seed 2 patched + 1872: 400 data, target 400, final data misfit 389.2, correlation with the true block 0.370",
+        "seed 3 src + 1872: 400 data, target 1200, final data misfit 1369.2, correlation with the true block 0.376",
+        "seed 3 patched + 1872: 400 data, target 400, final data misfit 388.1, correlation with the true block 0.367"
+      ],
+      "without_the_1872_fix": [
+        "src: 400 data, target 1200, final data misfit 26.8, correlation with the true block 0.012",
+        "patched: 400 data, target 400, final data misfit 26.9, correlation with the true block 0.003"
+      ]
+    },
+    "callers": "Every use of nD in simpeg/directives, inverse_problem.py, data_misfit.py and meta was listed. Data checks that dobs has the length of its own survey, so in normal use the two counts differ only when the data and the simulation have different surveys, which is how amplitude data are set up. A text search for is_amplitude_data and chifact found no directive, example, tutorial or test that relies on the old count.",
+    "right_fix_in_right_place": "Yes. The simulation needs survey.nD to count components, so changing the survey would break it. The misfit is summed over the data, so its own count is the right expected value.",
+    "not_done": [
+      "The rest of the test suite was not run here either.",
+      "One platform and one Python version."
+    ],
+    "private_details": "none found in the folder"
+  }
 }
