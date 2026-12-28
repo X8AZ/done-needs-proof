@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T09:31:39+00:00",
+  "ran_at": "2026-12-28T09:49:55+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/mne_bids_1762/claims.json",
-    "sha256": "3b721b93e017ef39bdecbc2f80baf67c17b2296ba97c4fce2e40f55e6f2dc6e9"
+    "sha256": "ced6d6679c30c6cc0028b73da5f446556082a27fef5942492f22c388a5e023de"
   },
-  "tree": "git commit 9035c5071c3f, plus 2 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 254a0b8ff43a, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -48,7 +48,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 10.2
+      "seconds": 3.8
     },
     {
       "id": "MNEBIDS-1762-2",
@@ -88,7 +88,62 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 13.1
+      "seconds": 4.5
+    },
+    {
+      "id": "MNEBIDS-1762-4",
+      "claim": "The reviewer's 16 lines, other inputs than claims 1 and 2: 12 are wrong before the patch, and all 16 agree after it",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with mne-bids==0.21.0 --with mne==1.13.2 --with numpy==2.5.5 --with pybv==0.9.0 --with edfio==0.4.18 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL 1 MEG file from disk, copied and not converted: count 1, rows 4",
+        "FAIL 2 EDF file from disk, copied, one channel set to bio by the user: count 0, rows 1",
+        "FAIL 3 EEG written as EDF: count 1, rows 2",
+        "FAIL 4 only bio channels beside one ECoG channel: count 0, rows 4",
+        "FAIL 5 every bio channel marked bad: count 0, rows 2",
+        "FAIL 6 types changed after the recording was made: count 1, rows 2",
+        "FAIL 7 ignored trigger channel STI 014 beside bio channels: count 0, rows 2",
+        "FAIL 8 NIRS, hbo and hbr (the two describing functions called directly): count 1, rows 2",
+        "FAIL 9 first write: count 1, rows 2",
+        "FAIL 11 same count in both generations: 1 then 2",
+        "FAIL 13 after mark_channels: count 1, rows 2",
+        "FAIL 14 100 random channel mixes: 69 wrong",
+        "after the patch: exit 0",
+        "ok   1 MEG file from disk, copied and not converted: count 4, rows 4",
+        "ok   2 EDF file from disk, copied, one channel set to bio by the user: count 1, rows 1",
+        "ok   3 EEG written as EDF: count 2, rows 2",
+        "ok   4 only bio channels beside one ECoG channel: count 4, rows 4",
+        "ok   5 every bio channel marked bad: count 2, rows 2",
+        "ok   6 types changed after the recording was made: count 2, rows 2",
+        "ok   7 ignored trigger channel STI 014 beside bio channels: count 2, rows 2",
+        "ok   8 NIRS, hbo and hbr (the two describing functions called directly): count 2, rows 2",
+        "ok   9 first write: count 2, rows 2",
+        "ok   10 read back and written again (bio comes back as misc): count 2, rows 2",
+        "ok   11 same count in both generations: 2 then 2",
+        "ok   12 after anonymize_dataset: count 2, rows 2",
+        "ok   13 after mark_channels: count 2, rows 2",
+        "ok   14 100 random channel mixes: 0 wrong",
+        "ok   15 no bio and no misc channel: count 0, rows 0",
+        "ok   16 resp and gsr stay out of the count: 0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        n_chan_per_kind[FIFF.FIFFV_MISC_CH] + n_chan_per_kind[FIFF.FIFFV_BIO_CH]",
+        "replace": "+        n_chan_per_kind[FIFF.FIFFV_MISC_CH] + 0 * n_chan_per_kind[FIFF.FIFFV_BIO_CH]"
+      },
+      "author": "Claude Opus 5.6 (second agent)",
+      "exit": 0,
+      "stdout_tail": "  ok   13 after mark_channels: count 2, rows 2\n  ok   14 100 random channel mixes: 0 wrong\n  ok   15 no bio and no misc channel: count 0, rows 0\n  ok   16 resp and gsr stay out of the count: 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        n_chan_per_kind[FIFF.FIFFV_MISC_CH] + n_chan_per_kind[FIFF.FIFFV_BIO_CH]' replaced by '+        n_chan_per_kind[FIFF.FIFFV_MISC_CH] + 0 * n_chan_per_kind[FIFF.FIFFV_BIO_CH]' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 12.4
     },
     {
       "id": "MNEBIDS-1762-3",
