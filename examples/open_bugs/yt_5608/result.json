@@ -164,6 +164,7 @@
     },
     "not_counted": "set_x_unit('degC') and ('degF') raise in unyt before any binning, patched or not. A profile reloaded from a file still loads and changes unit; add_fields on it raises AttributeError, patched or not.",
     "other_callers": "No code in yt outside profiles.py writes to x_bins, y_bins or z_bins of a profile. yt_astro_analysis only calls create_profile; ytree and trident do not use these classes.",
+    "claims": "done_check.py: 4 of 4 PASS, controls included. The first run failed YT-5608-4 because the reviewer's script let a dataset be garbage-collected; the script was corrected, not the claim.",
     "right_place": "Yes. The public edges have two jobs, display and binning, and only display should follow a unit change. Converting the data or the edges back would round the outer edges and lose cells again. A maintainer could still object that hand-edited x_bins are now ignored in silence.",
     "not_done": [
       "full suite",

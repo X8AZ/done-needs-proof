@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T02:44:07+00:00",
+  "ran_at": "2026-12-28T02:51:53+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -9,14 +9,14 @@
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/yt_5608/claims.json",
     "sha256": "be26883fd62ddb089e92d630473284a698206702e582a0cb8ba5ef1ffcf0876b"
   },
-  "tree": "git commit 1738c0087065, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 5b02013286ee, plus 2 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 4,
   "counts": {
-    "PASS": 3,
-    "FAIL": 1,
+    "PASS": 4,
+    "FAIL": 0,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -54,7 +54,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 103.7
+      "seconds": 58.6
     },
     {
       "id": "YT-5608-2",
@@ -85,7 +85,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 97.3
+      "seconds": 43.7
     },
     {
       "id": "YT-5608-3",
@@ -114,7 +114,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.1
+      "seconds": 0.2
     },
     {
       "id": "YT-5608-4",
@@ -136,12 +136,17 @@
         "replace": "+        bin_ind = np.digitize(bf_x, self.x_bins) - 1"
       },
       "author": "Claude Opus 5.6 (reviewing agent)",
-      "exit": 1,
-      "stdout_tail": "  part 2, subclass sets edge 0.25: [515.22, 1525.04]\n  part 2, bin field in cm with output_units m, no unit change: [2040.26, 0.0]\n  part 2, the same after set_x_unit('m'): [1021.71, 1018.55]\n  part 3, set_unit then set_xlim(): 33 of 81 changed the totals",
-      "stderr_tail": "  File \"/tmp/tmp0n63bssd/yt/data_objects/data_containers.py\", line 1476, in _determine_fields\n    if str(fields) in self.ds._determined_fields:\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\nReferenceError: weakly-referenced object no longer exists",
-      "verdict": "FAIL",
-      "detail": "exit 1 != 0; the program crashed with an uncaught Python traceback; a crash is not evidence; missing evidence line 'after the patch, review_inputs.py: exit 0'; missing evidence line 'part 1, unyt 3.1.0: 18 inputs, 0 wrong, 0 calls outside the array'; missing evidence line 'part 2, edge assigned at 0.25: [1021.71, 1018.55]'",
-      "seconds": 39.3
+      "exit": 0,
+      "stdout_tail": "  part 2, subclass sets edge 0.25: [1021.71, 1018.55]\n  part 2, bin field in cm with output_units m, no unit change: [2040.26, 0.0]\n  part 2, the same after set_x_unit('m'): [2040.26, 0.0]\n  part 3, set_unit then set_xlim(): 33 of 81 changed the totals",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        bin_ind = np.digitize(bf_x, self._bin_edges[0]) - 1' replaced by '+        bin_ind = np.digitize(bf_x, self.x_bins) - 1' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 81.2
     }
   ]
 }
