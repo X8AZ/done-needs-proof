@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T18:19:46+00:00",
+  "ran_at": "2026-12-28T18:46:42+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,17 +7,17 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/matchms_1081/claims.json",
-    "sha256": "c092ec221f5067ec3441dc1063e50f9308b26afc29798043a13f75a2cd74018e"
+    "sha256": "e186cae353082e39790b29667d70de03da42348d02512a3f54d9fdec437229a7"
   },
-  "tree": "git commit 70cdaaf7dc8c, plus 2 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit dc9a893230fb, plus 7 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
     "PASS": 2,
     "FAIL": 0,
-    "UNVERIFIED": 0
+    "UNVERIFIED": 1
   },
   "skipped_ids": [],
   "results": [
@@ -56,7 +56,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 72.4
+      "seconds": 83.4
     },
     {
       "id": "MATCHMS-1081-2",
@@ -84,7 +84,42 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.1
+      "seconds": 0.2
+    },
+    {
+      "id": "MATCHMS-1081-3",
+      "claim": "Why the patch was rejected: with patch.diff a filtered spectrum that is saved as MGF, JSON, MSP or mzML and loaded again has retention_time 5.9905; with first_version.diff, which converts in the loader, it has 359.43",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'matchms @ git+https://github.com/matchms/matchms@025630587d917434cd641d1fd2cebf4adb36e368' --with numpy==2.4.6 python review_proof.py",
+      "expect_all": [
+        "patch.diff: exit 1",
+        "patch.diff: must WRONG 9 filtered as a single spectrum, then written and read as mgf, spectrum: 5.9905, right value 359.43",
+        "patch.diff: must WRONG 9 filtered as a single spectrum, then written and read as json, spectrum: 5.9905, right value 359.43",
+        "patch.diff: must WRONG 9 filtered as a single spectrum, then written and read as msp, spectrum: 5.9905, right value 359.43",
+        "patch.diff: must WRONG 13 filtered as a single spectrum, then written and read as mzML, spectrum: 5.9905, right value 359.43",
+        "first_version.diff: exit 0",
+        "first_version.diff: must ok    9 filtered as a single spectrum, then written and read as mgf, spectrum: 359.43, right value 359.43",
+        "first_version.diff: must ok    9 filtered as a single spectrum, then written and read as json, spectrum: 359.43, right value 359.43",
+        "first_version.diff: must ok    9 filtered as a single spectrum, then written and read as msp, spectrum: 359.43, right value 359.43",
+        "first_version.diff: must ok    13 filtered as a single spectrum, then written and read as mzML, spectrum: 359.43, right value 359.43"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "first_version.diff",
+        "find": "unitfloat(value * 60,",
+        "replace": "unitfloat(value * 1,"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  first_version.diff: limit WRONG 12 mzML in hours (outside the standard, which allows minutes and seconds), spectrum: 0.5, right value 1800\n  first_version.diff: limit WRONG 12 mzML in hours (outside the standard, which allows minutes and seconds), collection: 0.5, right value 1800\n  first_version.diff: must ok    13 filtered as a single spectrum, then written and read as mzML, spectrum: 359.43, right value 359.43\n  first_version.diff: must ok    13 filtered as a single spectrum, then written and read as mzML, collection: 359.43, right value 359.43",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'unitfloat(value * 60,' replaced by 'unitfloat(value * 1,' in first_version.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "UNVERIFIED",
+      "detail": "passes here, but review_proof.py is not committed (untracked or git-ignored), so nobody else can re-run this",
+      "seconds": 71.6
     }
   ]
 }

@@ -42,6 +42,30 @@
         "replace": "\"tests/importing/test_load_from_mzml.py::test_load_from_mzml_2\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MATCHMS-1081-3",
+      "claim": "Why the patch was rejected: with patch.diff a filtered spectrum that is saved as MGF, JSON, MSP or mzML and loaded again has retention_time 5.9905; with first_version.diff, which converts in the loader, it has 359.43",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'matchms @ git+https://github.com/matchms/matchms@025630587d917434cd641d1fd2cebf4adb36e368' --with numpy==2.4.6 python review_proof.py",
+      "expect_all": [
+        "patch.diff: exit 1",
+        "patch.diff: must WRONG 9 filtered as a single spectrum, then written and read as mgf, spectrum: 5.9905, right value 359.43",
+        "patch.diff: must WRONG 9 filtered as a single spectrum, then written and read as json, spectrum: 5.9905, right value 359.43",
+        "patch.diff: must WRONG 9 filtered as a single spectrum, then written and read as msp, spectrum: 5.9905, right value 359.43",
+        "patch.diff: must WRONG 13 filtered as a single spectrum, then written and read as mzML, spectrum: 5.9905, right value 359.43",
+        "first_version.diff: exit 0",
+        "first_version.diff: must ok    9 filtered as a single spectrum, then written and read as mgf, spectrum: 359.43, right value 359.43",
+        "first_version.diff: must ok    9 filtered as a single spectrum, then written and read as json, spectrum: 359.43, right value 359.43",
+        "first_version.diff: must ok    9 filtered as a single spectrum, then written and read as msp, spectrum: 359.43, right value 359.43",
+        "first_version.diff: must ok    13 filtered as a single spectrum, then written and read as mzML, spectrum: 359.43, right value 359.43"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "first_version.diff",
+        "find": "unitfloat(value * 60,",
+        "replace": "unitfloat(value * 1,"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

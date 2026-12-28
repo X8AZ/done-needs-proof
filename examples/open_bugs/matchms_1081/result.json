@@ -23,7 +23,7 @@
       "file": "first_version.diff",
       "tests_hidden": true,
       "idea": "convert minutes to seconds in the loader, so scan_start_time itself becomes 359.43",
-      "outcome": "rejected: tests/importing/test_load_from_mzml.py::test_load_from_mzml_2 fails, because it expects scan_start_time 5.9905 for a file in minutes. In the four nearest test files: 1 failed, 74 passed. The wider suite was not run on it."
+      "outcome": "rejected: tests/importing/test_load_from_mzml.py::test_load_from_mzml_2 fails, because it expects scan_start_time 5.9905 for a file in minutes. In the four nearest test files: 1 failed, 74 passed. The wider suite was not run on it. The reviewer ran the whole suite on it later (see review)."
     },
     {
       "file": "patch.diff",
@@ -191,8 +191,57 @@
     "One platform, one Python version.",
     "The speed of building a large collection was not measured.",
     "The documentation was not built.",
-    "No person and no second agent has reviewed this."
+    "No person has reviewed this. A second agent did and rejected it (see review)."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not reviewed"
+  "status": "REJECTED on review, 2026-12-28: do not send. The value is right in memory but wrong again after a Spectrum is saved and loaded; the conversion belongs in the loader.",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "rejected",
+    "why": "With patch.diff a filtered Spectrum has retention_time 359.43, but saved as MGF, MSP, JSON or mzML and loaded again it has 5.9905, because the unconverted scan_start_time is saved without its unit and wins on loading. Converting in the loader (first_version.diff) closes this and is the first fix the reporter proposes.",
+    "not_in_the_report": "The report named only the case of saving BEFORE add_retention_time. Saving after it, the ordinary order, is broken too.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit, a fresh Python 3.13 environment from uv.lock, no network, own copy of the plugin that skips the retry waits",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 4069,
+        "failed": 5,
+        "skipped": 2
+      },
+      "tests_after": {
+        "passed": 4081,
+        "failed": 5,
+        "skipped": 2
+      },
+      "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+      "new_test_without_the_fix": "8 failed, 59 passed in tests/filtering/test_add_retention.py",
+      "ruff": "check reports nothing on matchms and the changed test file; format was not re-run"
+    },
+    "first_version.diff": {
+      "suite": {
+        "passed": 4068,
+        "failed": 6,
+        "skipped": 2
+      },
+      "against_before": "one id changed: tests/importing/test_load_from_mzml.py::test_load_from_mzml_2, passed to failed",
+      "with_the_test_from_patch.diff": "tests/filtering/test_add_retention.py: 67 passed",
+      "review_inputs.py": "exit 0"
+    },
+    "extra_inputs": {
+      "count": 13,
+      "script": "review_inputs.py",
+      "wrong_with_patch.diff": [
+        "9 (MGF, MSP and JSON of a filtered Spectrum)",
+        "13 (mzML of a filtered Spectrum, default options)"
+      ],
+      "wrong_with_either": [
+        "12 (mzML in hours, outside the standard)"
+      ]
+    },
+    "upstream": "Read on 28 December through a page-reading model: the issue is open, no comments, nobody assigned, no linked pull request. The reporter proposes converting in the loader or logging a warning, and names test_load_from_mzml_2 as expecting the unconverted value. In #725 (closed as stale) one commenter questioned unit handling in matchms. Open pull request #1063 edits _safe_convert_to_float: patch.diff does not apply on it with git apply; with a three-way merge only CHANGELOG.md conflicts.",
+    "right_place": "No. The unit is dropped at every step after loading (collections, each exporter), and the patch covers only two of them.",
+    "note_md": "No private detail found. The claims about runs matched; the statement that one path is not fixed was too narrow and is corrected.",
+    "what_could_still_be_useful": "first_version.diff with the expected value in test_load_from_mzml_2 changed, if the maintainers choose that option."
+  }
 }
