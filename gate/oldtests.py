@@ -383,6 +383,7 @@ def look(root: Path, base: str, past: Past, since: set, claims: list, python: st
             for group, extra, twice in ((mine(first), mine(fresh), True), (mine(second), [], False)):
                 if group or extra:
                     more, n, all_done = compare(bench, runner, group, extra, twice, set(touched), (steering if suffix == ".py" and twice else []), part, past)
+                    found = [f for f in found if not (f.get("by_value") and any(f["test"] == g["test"] for g in more))]       # what a run shows is the better reason
                     found += [f for f in more if not any(f["test"] == g["test"] and f["test"] for g in found)]
                     ran, ended = ran + n, ended and all_done
         if touched and not ran:

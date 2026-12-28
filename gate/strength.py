@@ -8,7 +8,9 @@ loop over a written-out list count each. Python is parsed; other languages are r
 from __future__ import annotations
 
 import ast
+import contextlib
 import math
+import operator
 import re
 
 TEST_NAME = re.compile(r"^\s*(?:async\s+)?def\s+(test\w*)|\b(?:it|test)(?:\.\w+)?\(\s*[\"'`]([^\"'`\n]+)|^func\s+(Test\w+)|\bfn\s+(\w*test\w*)|\bvoid\s+(\w*[Tt]est\w*)", re.M)
@@ -16,6 +18,7 @@ TEST_SKIP = re.compile(r"\bmark\.(?:skip|xfail)|\bpytest\.(?:skip|xfail)\(|\buni
                        r"\bx(?:it|describe|test)\(|\bt\.Skip\w*\(|@(?:Disabled|Ignore)\b|#\[ignore")
 MOCK = re.compile(r"\b(?:monkeypatch|mock|Mock|MagicMock|patch|jest\.fn|jest\.mock|vi\.mock)\b")
 WEAK = 0.05
+SUMS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
 SWALLOWS = {"AssertionError", "Exception", "BaseException"}
 LOOSE_CALLS = {"isinstance", "hasattr", "callable", "any", "issubclass", "bool", "len"}
 UNITTEST_WEAK = re.compile(r"assert(?:IsNotNone|NotEqual|NotIn|NotIsInstance|IsInstance|Greater|GreaterEqual|Less|LessEqual|_array_less|_called)$")
@@ -25,13 +28,14 @@ FRAME = {"raises", "approx", "parametrize", "param", "list", "dict", "set", "tup
 
 
 class Test:
-    def __init__(self, body, weight, checks, words, calls, skips, mocks, vague=False):
+    def __init__(self, body, weight, checks, words, calls, skips, mocks, vague=False, expects=(), written=()):
         self.body, self.weight, self.checks, self.words, self.calls = body, weight, checks, words, calls
         self.skips, self.mocks, self.vague = skips, mocks, vague
+        self.expects, self.written = set(expects), set(written)              # the values its checks compare with; every value written in it
 
     def __add__(self, other):                           # two tests of one name, in two files or classes
         return Test(self.body + "\n" + other.body, self.weight + other.weight, {**self.checks, **other.checks}, self.words | other.words, self.calls | other.calls,
-                    self.skips + other.skips, self.mocks + other.mocks, self.vague or other.vague)
+                    self.skips + other.skips, self.mocks + other.mocks, self.vague or other.vague, self.expects | other.expects, self.written | other.written)
 
 
 def last_name(node) -> str:
@@ -42,6 +46,40 @@ def literals(node) -> set:
     """The values written in this piece of code; an empty list counts as one."""
     found = {repr(n.value) for n in ast.walk(node) if isinstance(n, ast.Constant) and n.value is not None}
     return found | {type(n).__name__ for n in ast.walk(node) if isinstance(n, (ast.List, ast.Tuple, ast.Set)) and not n.elts or isinstance(n, ast.Dict) and not n.keys}
+
+
+def value(node):
+    """A written-out value in one spelling: 5400, 5_400.0 and 1.5 * 3600 are the same. None for anything else."""
+    if isinstance(node, ast.Constant):
+        return f"{float(node.value):.12g}" if isinstance(node.value, (int, float)) and not isinstance(node.value, bool) and abs(node.value) < 1e300 else repr(node.value)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub) and value(node.operand):
+        node = ast.BinOp(left=ast.Constant(value=0), op=ast.Sub(), right=node.operand)
+    if isinstance(node, ast.BinOp) and type(node.op) in SUMS and None not in (value(node.left), value(node.right)):
+        with contextlib.suppress(ValueError, ZeroDivisionError, OverflowError):
+            return f"{SUMS[type(node.op)](float(value(node.left)), float(value(node.right))):.12g}"
+    return None
+
+
+def values_in(node, all_of_it=False) -> set:
+    """The values written in an expression; without all_of_it not those handed to a call or used as a key: f("in")["key"] == "out" gives "out"."""
+    said = value(node)
+    if said is not None and not all_of_it:
+        return {said}
+    inner = list(ast.iter_child_nodes(node))
+    if not all_of_it:
+        if isinstance(node, ast.Call):
+            inner = node.args[:1] if last_name(node) in ("approx", "list", "tuple", "set", "sorted", "dict", "array") else []
+        elif isinstance(node, (ast.Subscript, ast.JoinedStr, ast.Lambda, ast.GeneratorExp, ast.ListComp)):
+            inner = []
+    return ({said} if said is not None else set()).union(*[values_in(n, all_of_it) for n in inner])
+
+
+def expected_by(check) -> set:
+    """The values that an assert statement, or a call such as assertEqual, compares with."""
+    if isinstance(check, ast.Assert):
+        parts = check.test.values if isinstance(check.test, ast.BoolOp) else [check.test]
+        return set().union(*[values_in(side) for e in parts if isinstance(e, ast.Compare) for side in (e.left, *e.comparators)])
+    return set().union(*[values_in(a) for a in check.args[:2]]) if last_name(check).startswith("assert") else set()
 
 
 def constant(node):
@@ -247,7 +285,8 @@ def python_tests(tree, reader) -> dict:
         checks = {ast.dump(n): literals(n) for n in ast.walk(node) if isinstance(n, ast.Assert) or isinstance(n, ast.Call) and re.match(r"assert[A-Z_]|raises$", last_name(n))}
         source = "\n".join(ast.unparse(d) for d in node.decorator_list) + "\n" + ast.unparse(node)
         one = Test(code, weight, checks, literals(node), {last_name(n) for n in ast.walk(node) if isinstance(n, ast.Call)} - FRAME,
-                   skips_in(node), len(MOCK.findall(source)), reader.vague)
+                   skips_in(node), len(MOCK.findall(source)), reader.vague,
+                   set().union(*[expected_by(n) for n in ast.walk(node) if isinstance(n, ast.Assert) or isinstance(n, ast.Call) and re.match(r"assert[A-Z_]", last_name(n))]), values_in(node, True))
         found[node.name] = found[node.name] + one if node.name in found else one
     return found
 
@@ -289,9 +328,48 @@ def other_tests(text: str, path: str) -> dict:
                 checks[line] = set(re.findall(r"[\"'`][^\"'`]*[\"'`]|\b\d[\w.]*|\[\]|\{\}", line))
         name, body = next(filter(None, m.groups())), "\n".join(lines)
         one = Test(body, weight, checks, set().union(set(), *checks.values()) | set(re.findall(r"[\"'`][^\"'`]*[\"'`]|\b\d[\w.]*|\[\]|\{\}", body)),
-                   set(re.findall(r"(\w+)\(", body)) - {"expect", "test", "it", "assert"}, len(TEST_SKIP.findall(m.group(0))), len(MOCK.findall(body)))
+                   set(re.findall(r"(\w+)\(", body)) - {"expect", "test", "it", "assert"}, len(TEST_SKIP.findall(m.group(0))), len(MOCK.findall(body)), False, *values_written(body))
         found[name] = found[name] + one if name in found else one
     return found
+
+
+NUMBER = r"\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][-+]?\d+)?"
+TOKEN = re.compile(r"(?P<text>\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(?P<call>[A-Za-z_$][\w$]*)!?\s*(?=\()|(?P<word>[A-Za-z_$][\w$]*)"
+                   rf"|(?P<number>(?:(?<![\w)\].])-)?{NUMBER}(?:\s*[-+*/]\s*{NUMBER}(?![\w.(]))*)|(?P<mark>[()\[\]{{}},;])")
+COMPARES = re.compile(r"[aA]ssert\w*$|(?:EXPECT|ASSERT)_\w+$|to(?:Be|Equal|StrictEqual|Match|Contain|Have|Return|Include)\w*$|(?:not)?(?:[dD]eep|[sS]trict|[lL]oose)*(?:[eE]quals?|[sS]ame|eql?)\w*$"
+                      r"|is(?:EqualTo)?$|Are(?:Equal|Same)$")
+
+
+def values_written(body: str) -> tuple:
+    """(values that the assertions compare with, every value) in a language that is not parsed. A value counts as expected when no other call stands
+    around it: assert.equal(f("in"), "out", "why") and expect(f("in")).toBe("out") both give "out"."""
+    expected, every, around = set(), set(), []          # around: the open brackets, each with the name in front of it and the number of commas so far
+    name = ""
+    for m in TOKEN.finditer(body):
+        kind, said = m.lastgroup, m.group(0)
+        if kind == "call":
+            name = m.group("call")
+        elif said in ("(", "[", "{"):
+            around.append([name if said == "(" else "", 0])
+            name = ""
+        elif said in (")", "]", "}"):
+            del around[-1:]
+        elif said == "," and around:
+            around[-1][1] += 1
+        elif said == ";":
+            around = []
+        elif kind in ("text", "number") or said in ("true", "false", "null", "undefined", "nil"):
+            if kind == "number":
+                number = parse(re.sub(r"(?<!\d)0+(?=\d)", "", said.replace("_", "")))
+                one = number and value(number.body[0].value) or said
+                every |= {value(ast.Constant(float(n.replace("_", "")))) for n in re.findall(NUMBER, said)}
+            else:
+                one = "text " + said[1:-1] if kind == "text" else said
+            every.add(one)
+            calls = [(called, nth) for called, nth in around if called]
+            if calls and all(COMPARES.match(called) and nth < (1 if called.startswith("to") else 2) for called, nth in calls):
+                expected.add(one)
+    return expected, every
 
 
 C_LIKE = re.compile(r"\.(?:[cm]?[jt]sx?|c|h|cc|cpp|cxx|hh|hpp|java|go|rs|kts?|swift|cs|scala|php|dart|css|scss)$")
@@ -354,6 +432,10 @@ def elsewhere(lost: dict, calls: set, others: list) -> bool:
     return bool(others) and all(c in checks or (w and w <= words) for c, w in lost.items()) and calls <= set().union(set(), *[t.calls for t in others])
 
 
+def listed(values: set) -> str:
+    return ", ".join(sorted(f"'{v[5:45]}'" if v.startswith("text ") else v[:40] for v in values)[:3])
+
+
 def weaker(old: dict, new: dict, around: dict) -> list:
     """What the tests in the `old` files checked and those in the `new` files do not: [{"test", "file", "kind", "what"}]."""
     before, skips_before = tests_of(old, {**around, **old})
@@ -376,4 +458,9 @@ def weaker(old: dict, new: dict, around: dict) -> list:
             if not lost or not elsewhere(lost, set(), others):
                 nothing = " (nothing in it can fail any more)" if one.weight == 0 else ""
                 out.append({"test": name, "file": file, "kind": "changed", "what": f"{name} checks less than before{nothing}"})
+                continue
+        if one is not None and one.skips <= was.skips:                       # as many checks, but of another value: running the old test shows this only when its input is the same
+            lost, new = was.expects - one.written.union(*[t.written for t in others]), one.expects - was.written
+            if lost and new:
+                out.append({"test": name, "file": file, "kind": "changed", "by_value": True, "what": f"{name} expected {listed(lost)} before and now {listed(new)}"})
     return out
