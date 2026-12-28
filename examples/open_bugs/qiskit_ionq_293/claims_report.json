@@ -1,0 +1,86 @@
+{
+  "ran_at": "2026-12-28T22:14:11+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/qiskit_ionq_293/claims.json",
+    "sha256": "e7aa5450f7fd6c214d9af338290c8facc79af5d3be3d7810bd221d7d8e8eae47"
+  },
+  "tree": "git commit 0fdc07c20e26, working files match it",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "QISKIT-IONQ-293-1",
+      "claim": "At the recorded commit the report's U(0, 0, 0), 200 random U gates and a symbolic U come out of the native transpile with a wrong global phase, and a Hadamard test reads 0.5 instead of 1; with patch.diff applied all are right",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with \"qiskit==2.6.3\" --with \"qiskit-ionq @ git+https://github.com/qiskit-community/qiskit-ionq@03572a838de8eb2fbd21fb979d427b6ee7699aff\" python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report's U(0, 0, 0): phase error / pi = 0.5000, expected 0",
+        "FAIL Hadamard test of U(0, 0, 0): probability of 0 = 0.5000, expected 1",
+        "after the patch: exit 0",
+        "ok   the report's U(0, 0, 0): phase error / pi = 0.0000, expected 0",
+        "ok   largest of 200 random U: phase error / pi = 0.0000, expected 0",
+        "ok   symbolic U, bound after transpiling: phase error / pi = 0.0000, expected 0",
+        "ok   Hadamard test of U(0, 0, 0): probability of 0 = 1.0000, expected 1"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "global_phase=(phi + lam - np.pi) / 2",
+        "replace": "global_phase=(phi + lam + np.pi) / 2"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   U(0.25, 0.5, 0.75): phase error / pi = 0.0000, expected 0\n  ok   largest of 200 random U: phase error / pi = 0.0000, expected 0\n  ok   symbolic U, bound after transpiling: phase error / pi = 0.0000, expected 0\n  ok   Hadamard test of U(0, 0, 0): probability of 0 = 1.0000, expected 1",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'global_phase=(phi + lam - np.pi) / 2' replaced by 'global_phase=(phi + lam + np.pi) / 2' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 9.6
+    },
+    {
+      "id": "QISKIT-IONQ-293-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the four new ids are the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 519 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 523 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_u_gate_transpilation_keeps_global_phase[angles0]\": [\nnull,\n\"passed\"",
+        "replace": "test_u_gate_transpilation_keeps_global_phase[angles0]\": [\nnull,\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 523 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles0] (passed) test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles1] (passed) test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles2] (passed) test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles3] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'test_u_gate_transpilation_keeps_global_phase[angles0]\": [\\nnull,\\n\"passed\"' replaced by 'test_u_gate_transpilation_keeps_global_phase[angles0]\": [\\nnull,\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}

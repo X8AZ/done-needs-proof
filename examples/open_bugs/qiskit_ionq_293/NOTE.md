@@ -59,7 +59,7 @@ The repository has no AI rule of its own, but its CONTRIBUTING.md starts with "F
 contributing guidelines" and links Qiskit's. Those do have one (`docs/devguide/contributing.md` in Qiskit/qiskit, read
 on 28 December 2026). A person must open the pull request and do all the talking, must have reviewed and understood all
 the code and be able to explain it without an LLM writing the explanation, and must disclose the AI use in the
-description. Posting by an agent is forbidden. A contributor licence agreement must be signed. **So this patch should not
+description. Posting by an agent is forbidden, and work to which a person added nothing beyond prompting is rejected. A contributor licence agreement must be signed. **So this patch should not
 go out until a person has done that work.** (That rule is written for the Qiskit repository; we read it as applying here.)
 
 The project also asks for a comment on the issue before starting, its pull request template ("If you do not respect this
