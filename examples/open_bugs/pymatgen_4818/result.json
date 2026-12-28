@@ -29,7 +29,7 @@
   "before": "exit 1: 10 of 13 compounds and 3 of 2135 formulas depend on the order; the report's PdH gives -0.179 or 0.000 eV",
   "after": "exit 0, none depends on the order"
  },
- "alternative_tried": "Sorting ties by symbol, as pymatgen's own Element ordering does, also removes the order dependence. It gives PdH 0.000 eV, Li+Tc+Si 0.000 eV and Li+Re+Si 0.071 eV. Run once on the first version of reproduce.py; no file left.",
+ "alternative_tried": "Sorting ties by symbol, as pymatgen's own Element ordering does, also removes the order dependence. It gives PdH 0.000 eV, Li+Tc+Si 0.000 eV and Li+Re+Si 0.071 eV. Run once on the first version of reproduce.py; no file left. It would keep the value that a structure in pymatgen's sorted order gets today.",
  "environment": {
   "python": "3.12.3, Linux x86_64",
   "install": "PyPI wheels; pymatgen itself from the graded copy (PYTHONPATH=src)",
@@ -121,5 +121,47 @@
  },
  "regression_test_without_fix": "With the source unpatched: 8 failed. With the fix: 8 passed. No file left; run once.",
  "style": "ruff 0.16.9 check and format with the project's configuration report nothing on the two changed files. mypy, pyright and codespell were not run.",
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "why": "The fix does what it says and its behaviour was not changed. The patch's code comment said the result no longer depends on the input order, which is false when an element has no electronegativity, and NOTE.md left that out.",
+  "corrected": [
+   "patch.diff: the code comment now speaks only of the tied elements. No code changed.",
+   "NOTE.md: compounds with He, Ne, Ar or Rf to Og still depend on the order; a PdH structure in pymatgen's sorted order changes from 0.000 to -0.179 eV, while sorting ties by symbol would keep it; why CSe3 is corrected.",
+   "review_inputs.py and claim PYMATGEN-4818-3 were added, and check_patch.py runs both scripts."
+  ],
+  "re_run": {
+   "where": "a fresh clone at the recorded commit (with test-files/) and a fresh environment with the recorded package versions, one test process, on the corrected patch",
+   "reproduce.py": "exit 1 without the patch, exit 0 with it",
+   "tests_before": {
+    "passed": 1573,
+    "failed": 5,
+    "skipped": 124,
+    "xfailed": 8
+   },
+   "tests_after": {
+    "passed": 1581,
+    "failed": 5,
+    "skipped": 124,
+    "xfailed": 8
+   },
+   "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+   "new_test_without_the_fix": "8 failed",
+   "style": "ruff 0.16.9 check and format --check report nothing on the compatibility folder and the test file"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py",
+   "count": 27,
+   "with_an_electronegativity_for_every_element": "24 inputs: 16 depend on the order before, 0 after",
+   "without": "3 inputs (with Ar or He): all 3 depend on the order before and after",
+   "sweep": "every pair of elements in five ratios. Both have a value: 24750 binaries, 36 order dependent before, 0 after; the 24265 without a tie keep their corrections. One has none: 9765 binaries, 890 before and after."
+  },
+  "other_callers": "The sorted list is used only inside get_adjustments: for the anion rule and to choose the +U corrections, which exist for O and F only, and no element ties with those. The aqueous scheme, the mixing scheme and MPRester's entry processing call this class and get the new values. The older schemes sort by electronegativity in UCorrection, for O and F only, so a tie does not matter there. structure_vtk.py and entry_tools.py also sort by it, for sphere sizes and CSV column order; not changed.",
+  "right_place": "Yes. The sort is where the order gets in, and one key settles it. Which tied element should win is still a choice for the maintainers.",
+  "experimental_check": "Not possible with the data at hand: none of the 423 computed entries shipped with pymatgen, nor the 279 in its test files, is a tied compound.",
+  "is_it_worth_sending": "Only by a person who agrees with the tie rule and writes the pull request themselves, as the project's AI policy requires. Asking in the issue which value is right should come first.",
+  "not_done": "The issue page, its comments and any pull request were not opened, as the shared instructions for these fixes ask. mypy, pyright, codespell and other platforms were not run."
+ }
 }

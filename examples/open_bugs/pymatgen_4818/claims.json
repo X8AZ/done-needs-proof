@@ -5,16 +5,16 @@
       "claim": "At commit 349ab92fdd81 the MP2020 correction of PdH is -0.179 eV or 0.000 eV depending on the order of the elements; with patch.diff it is -0.179 eV in both orders, no order changes any of the 2135 formulas shipped with pymatgen, and the 2130 of them without an electronegativity tie at the top keep their corrections",
       "cmd": "uv run --quiet --no-project --python 3.12 --with pymatgen-core==2026.12.15 --with networkx==3.7 --with numpy==2.5.5 python check_patch.py",
       "expect_all": [
-        "before the patch: exit 1",
+        "before the patch, reproduce.py: exit 1",
         "FAIL PdH (the report): -0.179 eV as written, 0.000 eV reversed",
         "ok   PdH2, where pymatgen guesses H -1: -0.358 eV as written, -0.358 eV reversed",
         "2135 shipped formulas, order changes the correction of 3: Re2Si Re5Si3 ReSi2",
-        "after the patch: exit 0",
+        "after the patch, reproduce.py: exit 0",
         "ok   PdH (the report): -0.179 eV as written, -0.179 eV reversed",
         "ok   Li + C + Se: -0.472 eV as written, -0.472 eV reversed",
         "ok   Li + Tc + Si: 0.071 eV as written, 0.071 eV reversed",
         "2135 shipped formulas, order changes the correction of 0:",
-        "formulas without a tie: corrections unchanged"
+        "formulas and binaries without a tie: corrections unchanged"
       ],
       "timeout": 900,
       "control": {
@@ -42,6 +42,33 @@
         "replace": "\"tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ir]\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYMATGEN-4818-3",
+      "claim": "Of 24 inputs added by the reviewer in which every element has an electronegativity, 16 depend on the element order without patch.diff and none with it; of 24750 such binaries 36 do without it and none with it. The patch does not help compounds with an element that has no electronegativity (such as Ar): 890 of 9765 such binaries depend on the order before and after",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pymatgen-core==2026.12.15 --with networkx==3.7 --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch, review_inputs.py: exit 1",
+        "ORDER PdH structure: -0.179 or 0.000 eV",
+        "ORDER PdH, aqueous scheme: -0.179 or 0.000 eV",
+        "named inputs where all elements have an electronegativity: 24, order dependent: 16",
+        "24750 binaries where both have an electronegativity, order dependent: 36",
+        "after the patch, review_inputs.py: exit 0",
+        "same  PdH structure: -0.179 eV",
+        "same  PdH, aqueous scheme: -0.179 eV",
+        "named inputs where all elements have an electronegativity: 24, order dependent: 0",
+        "ORDER HAr: -0.179 or 0.000 eV",
+        "24750 binaries where both have an electronegativity, order dependent: 0",
+        "9765 binaries where one has none, order dependent: 890",
+        "elements tied with O or F, where the +U correction would be affected: none"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "key=lambda el: (el.X, el.symbol in self.comp_correction)",
+        "replace": "key=lambda el: el.X"
+      },
+      "author": "Claude Opus 5.6 (the reviewer)"
     }
   ]
 }

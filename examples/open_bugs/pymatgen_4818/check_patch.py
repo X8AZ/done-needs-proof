@@ -1,4 +1,4 @@
-"""Fetch pymatgen at the commit the patch was made on, run reproduce.py on it, apply patch.diff, run it again.
+"""Fetch pymatgen at the commit the patch was made on, run reproduce.py and review_inputs.py, apply patch.diff, run again.
 
 Needs git, access to github.com and an environment with pymatgen-core. The command is in NOTE.md and claims.json.
 """
@@ -28,15 +28,17 @@ with tempfile.TemporaryDirectory() as tmp:
     for label in ("before", "after"):
         if label == "after":
             git("apply", str(HERE / "patch.diff"))
-        command = [sys.executable, "-B", str(HERE / "reproduce.py")]
-        run = subprocess.run(command, cwd=tmp, capture_output=True, text=True)
-        if f"module from {os.path.realpath(tmp)}" not in run.stdout:
-            sys.exit("the copy was not the one tested\n" + run.stdout + run.stderr)
-        codes.append(run.returncode)
-        lines = run.stdout.splitlines()[:-1]
-        checksums.append(lines.pop())
-        print(f"{label} the patch: exit {run.returncode}")
-        print("\n".join("  " + line for line in lines))
+        for script in ("reproduce.py", "review_inputs.py"):
+            command = [sys.executable, "-B", str(HERE / script)]
+            run = subprocess.run(command, cwd=tmp, capture_output=True, text=True)
+            if f"module from {os.path.realpath(tmp)}" not in run.stdout:
+                sys.exit("the copy was not the one tested\n" + run.stdout + run.stderr)
+            codes.append(run.returncode)
+            lines = run.stdout.splitlines()[:-1]
+            checksums += [line for line in lines if line.startswith("checksum")]
+            print(f"{label} the patch, {script}: exit {run.returncode}")
+            print("\n".join("  " + line for line in lines if not line.startswith("checksum")))
 
-print("formulas without a tie: corrections", "unchanged" if checksums[0] == checksums[1] else "CHANGED")
-sys.exit(0 if codes == [1, 0] and checksums[0] == checksums[1] else 1)
+unchanged = len(checksums) == 4 and checksums[:2] == checksums[2:]
+print("formulas and binaries without a tie: corrections", "unchanged" if unchanged else "CHANGED")
+sys.exit(0 if codes == [1, 1, 0, 0] and unchanged else 1)

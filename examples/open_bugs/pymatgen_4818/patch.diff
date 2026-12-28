@@ -9,7 +9,7 @@ index f546493..2a1e958 100644
 -        # sorted list of elements, ordered by electronegativity
 -        sorted_elements = sorted((el for el in comp.elements if comp[el] > 0), key=lambda el: el.X)
 +        # sorted list of elements, ordered by electronegativity. On a tie (e.g. H and Pd) the element
-+        # that has an anion correction goes last, so the result does not depend on the input order
++        # that has an anion correction goes last, whichever of them was listed first
 +        sorted_elements = sorted(
 +            (el for el in comp.elements if comp[el] > 0), key=lambda el: (el.X, el.symbol in self.comp_correction)
 +        )
