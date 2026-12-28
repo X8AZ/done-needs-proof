@@ -1,0 +1,55 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/neuromechanist/biosigio",
+ "licence": "BSD-3-Clause",
+ "commit": "547f6f03cf3af91194a2e0a30316ab99a6acfc29",
+ "commit_date": "2026-11-20T16:42:50-08:00",
+ "issue": {
+  "id": "neuromechanist/biosigio#175",
+  "title": "EDF/BDF export: a channel labelled like the format's annotation signal gives a file that cannot be opened",
+  "opened": "2026-10-21",
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue suggests a fix but not which; the patch was written without knowing it."
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "biosigio/tests was moved out of the working copy before any package code was read, and put back after the source change was written. The names of the test files were seen before that. The baseline ran on a separate copy with the tests.",
+  "The before and after copies share one environment and command; only patch.diff differs."
+ ],
+ "cause": "EDFExporter.export (biosigio/exporters/edf.py) wrote any channel label. EDF+/BDF+ readers find the annotations signal by its label, so a data channel stored as 'EDF Annotations' in EDF or 'BDF Annotations' in BDF is read as annotations and the file is rejected.",
+ "patch": {
+  "diff": "patch.diff",
+  "code": "biosigio/exporters/edf.py: 14 lines added, 1 removed (the removed line is moved)",
+  "test": "biosigio/tests/test_repeated_labels.py: 19 lines added (1 test, 4 cases)"
+ },
+ "reproduction": {
+  "script": "reproduce.py, run without and with the patch by check_patch.py",
+  "before": "exit 1: 4 of 8 cases wrong",
+  "after": "exit 0, none wrong",
+  "report_match": "The error text and the labels read back are as in the report."
+ },
+ "environment": {
+  "python": "3.13.18, Linux x86_64",
+  "install": "PyPI wheels, except pyedflib, built from its source package; biosigio from the graded copy (PYTHONPATH), so its command was not on PATH; run as root",
+  "packages": ["numpy==2.5.5", "scipy==1.18.1", "pandas==3.1.2", "pyedflib==0.1.42", "mne==1.13.2", "pymef==1.4.8", "neo==0.14.6", "pyarrow==27.0.0", "zarr==3.5.0", "h5py==3.16.0", "wfdb==7.0.0", "pyxdf==1.18.0", "pytest==9.2.0"]
+ },
+ "suite": {
+  "command": "PYTHONPATH=REPO OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg python -m pytest -q -o addopts= -p no:cacheprovider --junitxml=FILE",
+  "scope": "The project's whole suite, in one process; about 28 minutes on a busy machine.",
+  "baseline": {"passed": 1477, "failed": 0, "skipped": 45, "xfailed": 3, "seconds": 1672},
+  "after": {"passed": 1481, "failed": 0, "skipped": 45, "xfailed": 3, "seconds": 1735},
+  "ids_whose_outcome_changed": [],
+  "ids_that_disappeared": [],
+  "new_ids": [
+   "biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[bdf-edf-exact]",
+   "biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[bdf-edf-truncated]",
+   "biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[edf-bdf-exact]",
+   "biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[edf-bdf-truncated]"
+  ],
+  "regressions": 0,
+  "per_id": "outcomes.json"
+ },
+ "regression_test_without_fix": "All 4 cases fail. With the fix: 4 pass.",
+ "other_checks": "The project's CI lint, ruff 0.15.4 check and format --check on biosigio/: clean with the patch. The type check, spelling check and documentation build were not run.",
+ "nothing_sent_upstream": true
+}

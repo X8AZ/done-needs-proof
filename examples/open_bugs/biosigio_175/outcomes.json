@@ -1,0 +1,6118 @@
+{
+"biosigio/tests/test_accessors.py::test_get_duration": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_accessors.py::test_get_n_channels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_accessors.py::test_get_n_samples": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_accessors.py::test_get_sampling_frequency_empty_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_accessors.py::test_get_sampling_frequency_mixed_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_accessors.py::test_get_sampling_frequency_uniform": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_accessors.py::test_has_metadata": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_case.py::test_ambiguous_case_match_is_not_applied[two-channels]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_case.py::test_ambiguous_case_match_is_not_applied[two-rows]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_case.py::test_case_match_does_not_normalize_unicode": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_case.py::test_case_match_uses_full_unicode_casefold": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_case.py::test_case_only_difference_applies_in_memory": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_case.py::test_case_only_difference_applies_when_streaming": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_case.py::test_exact_match_wins_over_a_case_match": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_tsv.py::test_bids_channels_off_falls_back_to_header_inference": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_tsv.py::test_channels_tsv_assigns_seeg_types": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_tsv.py::test_find_channels_tsv_resolves_sibling": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_a_blank_units_cell_is_skipped_and_logged_at_debug": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_a_channel_with_no_samples_is_not_relabelled[V-uV]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_a_channel_with_no_samples_is_not_relabelled[\\xb5V-uV]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_a_matching_unit_also_drops_a_stale_bids_unit": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_adopting_a_unit_drops_a_stale_bids_unit": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_an_unknown_type_no_longer_costs_the_row_its_unit": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_applying_the_sidecar_twice_does_not_double_convert": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_channels_missing_from_the_sidecar_are_logged_at_debug": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_channels_tsv_converts_volts_to_microvolts": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_channels_tsv_recovers_the_files_own_microvolts": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_discrete_trigger_channels_are_never_rescaled": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_duplicate_rows_for_one_channel_compose_and_count_once": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_float32_columns_stay_float32_through_a_conversion": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_integer_columns_become_float64_when_scaled": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_matching_units_leave_an_edf_recording_untouched": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_reapplying_an_unconvertible_sidecar_warns_once": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_report_distinguishes_no_units_column_from_already_correct": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_rescale_preserves_a_float_columns_precision_and_promotes_integers": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_spelling_difference_relabels_without_rescaling": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_unconvertible_units_keep_the_values_and_record_bids_unit[T]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_unconvertible_units_keep_the_values_and_record_bids_unit[Volt]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_unconvertible_units_keep_the_values_and_record_bids_unit[a.u.]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_unconvertible_units_keep_the_values_and_record_bids_unit[count]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_units_that_already_match_are_left_alone_even_when_unparsable": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_unknown_units_on_the_importer_side_are_not_overwritten": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_zarr_export_carries_the_converted_unit_and_values": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units.py::test_zarr_reimport_restores_the_converted_unit_and_values": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units_importers.py::test_a_millivolt_sidecar_cannot_corrupt_meg_trigger_codes": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units_importers.py::test_csv_millivolt_sidecar_promotes_the_integer_column": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units_importers.py::test_csv_spelling_only_sidecar_relabels_an_integer_column": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units_importers.py::test_ctf_meg_and_eeg_channels_move_independently": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units_importers.py::test_eeglab_sidecar_in_millivolts_scales_down_and_keeps_float32": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units_importers.py::test_meg_sidecar_in_femtotesla_converts_and_spares_the_triggers": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units_importers.py::test_planar_gradiometers_convert_from_tesla_per_metre": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units_importers.py::test_the_pyedflib_mojibake_micro_sign_relabels_without_rescaling": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_channels_units_importers.py::test_tolerant_edf_fallback_is_a_no_op_when_the_sidecar_matches": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_apply_events_tsv_real_fixture": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_apply_events_tsv_replaces_native_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_description_column_override": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_description_prefers_trial_type_then_value": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_events_sorted_by_onset": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_find_events_tsv_resolves_sibling": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_missing_forced_description_column_preserves_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_skips_rows_with_missing_onset": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_skips_rows_with_nonfinite_onset": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_unparsable_sidecar_preserves_existing_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bids_events_tsv.py::test_valid_empty_sidecar_returns_empty_not_none": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_differently_named_eeg_alone_is_not_guessed": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_empty_data_file_is_a_typed_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_exemplar_is_a_minute_of_eight_channels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_exemplar_is_the_fixtures_first_eight_channels_bit_for_bit": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_exemplar_reads_like_mne": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_exemplar_samples_are_the_interleaved_floats_in_the_data_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_extension_case_mismatch[file-upper]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_extension_case_mismatch[header-upper]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_frame_boundary_cut_is_a_documented_undetected_limit": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_missing_data_file_is_a_typed_error_naming_the_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_missing_marker_file_is_a_typed_error_on_old_mne": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_missing_marker_file_reads_the_data_without_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_same_stem_dat_wins_over_a_differently_named_eeg": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_stale_data_reference_is_read_from_the_same_stem_eeg": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_truncated_data_file_is_refused_on_both_read_paths[half-minus-1-byte]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_exemplar.py::test_truncated_data_file_is_refused_on_both_read_paths[half-plus-3-bytes]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_ieeg_channels.py::test_brainvision_resolution_is_applied_once": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_ieeg_channels.py::test_multi_channel_brainvision_ieeg_keeps_every_channel": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_ieeg_channels.py::test_multi_channel_brainvision_ieeg_streaming_keeps_every_channel": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_ieeg_channels.py::test_single_channel_brainvision_ieeg_exports_one_channel": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_ieeg_channels.py::test_single_channel_brainvision_ieeg_imports_one_channel": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_importer.py::test_brainvision_channels_and_units": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_importer.py::test_brainvision_markers_become_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_importer.py::test_brainvision_no_markers_gives_empty_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_importer.py::test_brainvision_roundtrip_through_edf": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_ahdr_frame_counts_the_extra_channel_mne_adds": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_ahdr_partial_frame_is_refused_by_the_streaming_source": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_ahdr_streaming_source_honors_the_flag": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_ahdr_with_a_stale_data_file_name_streams_from_its_sibling": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_ascii_data_has_no_fixed_frame_and_is_not_refused[importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_ascii_data_has_no_fixed_frame_and_is_not_refused[stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_equal_to_the_true_count_reads[importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_equal_to_the_true_count_reads[stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[decimal-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[decimal-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[empty-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[empty-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[exponent-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[exponent-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[negative-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[negative-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[text-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[text-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[zero-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_data_points_that_is_not_a_positive_integer_keeps_the_frame_check_only[zero-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_edf_importer_load_rejects_the_keyword": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_longer_than_data_points_is_read_as_mne_reads_it[importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_longer_than_data_points_is_read_as_mne_reads_it[stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_smaller_than_data_points_is_refused[data-cut-by-one-whole-frame-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_smaller_than_data_points_is_refused[data-cut-by-one-whole-frame-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_smaller_than_data_points_is_refused[declares-one-sample-more-than-the-data-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_smaller_than_data_points_is_refused[declares-one-sample-more-than-the-data-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_with_no_whole_frame_is_refused_by_default[ten-bytes-from_file]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_with_no_whole_frame_is_refused_by_default[ten-bytes-importer_load]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_with_no_whole_frame_is_refused_by_default[ten-bytes-open_stream_source]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_with_no_whole_frame_is_refused_by_default[ten-bytes-stream_to_zarr]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_with_no_whole_frame_is_refused_by_default[zero-bytes-from_file]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_with_no_whole_frame_is_refused_by_default[zero-bytes-importer_load]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_with_no_whole_frame_is_refused_by_default[zero-bytes-open_stream_source]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_file_with_no_whole_frame_is_refused_by_default[zero-bytes-stream_to_zarr]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_fixture_triplet_still_reads_as_mne_reads_it": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_is_ignored_by_other_importers": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_is_keyword_only_on_from_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_changes_nothing_for_a_partial_tail_beyond_a_positive_data_points[importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_changes_nothing_for_a_partial_tail_beyond_a_positive_data_points[stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_leaves_a_whole_frame_file_alone": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_reads_the_whole_frames_as_mne_reads_them[five-extra-bytes]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_reads_the_whole_frames_as_mne_reads_them[half-a-frame-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_reads_the_whole_frames_as_mne_reads_them[one-byte-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_records_the_dropped_byte_count[five-extra-bytes]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_records_the_dropped_byte_count[half-a-frame-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_records_the_dropped_byte_count[one-byte-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_smaller_than_data_points[importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_smaller_than_data_points[stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_with_no_whole_frame[ten-bytes-from_file]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_with_no_whole_frame[ten-bytes-importer_load]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_with_no_whole_frame[ten-bytes-open_stream_source]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_with_no_whole_frame[ten-bytes-stream_to_zarr]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_with_no_whole_frame[zero-bytes-from_file]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_with_no_whole_frame[zero-bytes-importer_load]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_with_no_whole_frame[zero-bytes-open_stream_source]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_a_file_with_no_whole_frame[zero-bytes-stream_to_zarr]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_vectorized_data[one-byte-short-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_vectorized_data[one-byte-short-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_vectorized_data[one-extra-byte-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_still_refuses_vectorized_data[one-extra-byte-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_warns_naming_the_file_and_the_dropped_bytes[five-extra-bytes]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_warns_naming_the_file_and_the_dropped_bytes[half-a-frame-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_flag_on_warns_naming_the_file_and_the_dropped_bytes[one-byte-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_frame_size_follows_the_declared_binary_format": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_free_text_in_the_comment_section_does_not_hide_the_check": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_header_naming_no_channels_is_left_to_mne": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_header_with_windows_line_endings_is_checked": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_importer_refuses_a_partial_frame_by_default": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_int32_frame_follows_the_declared_binary_format": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_lowercase_common_infos_section_is_checked": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_multiplexed_file_with_a_partial_frame_beyond_data_points_reads_as_mne_reads_it[importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_multiplexed_file_with_a_partial_frame_beyond_data_points_reads_as_mne_reads_it[stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_no_entry_point_signature_shows_a_private_keyword": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_partial_frame_is_refused[half-a-frame-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_partial_frame_is_refused[one-byte-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_partial_frame_is_refused_by_the_streaming_source[half-a-frame-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_partial_frame_is_refused_by_the_streaming_source[one-byte-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_partial_frame_is_refused_unless_the_flag_is_on": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_partial_frame_of_a_header_recovered_from_a_sibling_names_the_dataset_file[importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_partial_frame_of_a_header_recovered_from_a_sibling_names_the_dataset_file[stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_percent_sign_in_the_data_file_name_is_not_interpolated": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_stream_to_zarr_honors_the_flag_and_stores_the_dropped_count": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_streaming_source_honors_the_flag[five-extra-bytes]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_streaming_source_honors_the_flag[half-a-frame-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_streaming_source_honors_the_flag[one-byte-short]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_unreadable_header_and_missing_data_file_are_left_to_mne": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_copy_reads_the_samples_of_the_multiplexed_fixture": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_file_of_whole_frames_with_matching_data_points_reads[importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_file_of_whole_frames_with_matching_data_points_reads[stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_file_with_a_partial_frame_is_refused_even_when_longer_than_data_points[frame-minus-one-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_file_with_a_partial_frame_is_refused_even_when_longer_than_data_points[frame-minus-one-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_file_with_a_partial_frame_is_refused_even_when_longer_than_data_points[one-extra-byte-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_file_with_a_partial_frame_is_refused_even_when_longer_than_data_points[one-extra-byte-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_partial_frame_is_refused[half-a-frame-short-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_partial_frame_is_refused[half-a-frame-short-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_partial_frame_is_refused[one-byte-short-importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_partial_frame_is_refused[one-byte-short-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_whole_extra_frame_beyond_data_points_is_a_known_undetected_gap[importer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_whole_extra_frame_beyond_data_points_is_a_known_undetected_gap[stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_vectorized_whole_frame_cut_without_data_points_is_not_detected": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_warning_names_the_callers_file_not_biosigios[from_file]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_warning_names_the_callers_file_not_biosigios[importer_load]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_warning_names_the_callers_file_not_biosigios[open_stream_source]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_warning_names_the_callers_file_not_biosigios[stream_to_zarr]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_partial_frame.py::test_whole_fixture_still_opens_on_the_streaming_source": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_ambiguous_case_insensitive_siblings_are_not_guessed": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_concurrent_calls_use_distinct_temp_copies": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_corrupt_error_type_is_kept_when_the_path_is_rewritten": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_corrupt_header_is_typed_on_both_paths[matching]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_corrupt_header_is_typed_on_both_paths[stale]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_eeg_sibling_wins_over_dat": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_header_read_exhaustion_is_raised_not_swallowed": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_header_with_utf8_bom": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_legacy_dat_sibling_is_tolerated": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_lone_cr_header_is_patched_line_by_line": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_lone_cr_header_under_a_path_the_codepage_cannot_spell": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_matching_header_is_read_unchanged": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_matching_header_records_nothing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_missing_marker_error_names_the_file_the_header_named": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_missing_sibling_still_errors": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_nel_inside_a_latin1_channel_name_is_not_a_line_break": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_no_codepage_latin1_header_under_a_path_latin1_cannot_spell": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_patched_copy_keeps_encoding_and_line_endings[\\n-UTF-8-utf-8]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_patched_copy_keeps_encoding_and_line_endings[\\r\\n-ANSI-cp1252]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_path_no_encoding_can_spell_is_still_recovered[no-codepage]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_path_no_encoding_can_spell_is_still_recovered[utf8]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_path_outside_the_codepage_keeps_the_codepage": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_recovery_is_logged_and_recorded_in_metadata": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_sibling_stem_matches_across_unicode_normalization": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_sibling_with_a_different_stem_case_is_not_taken": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_staged_file_in_a_message_names_the_dataset_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_stale_references_resolve_to_same_stem_siblings[marker-only]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_stale_references_resolve_to_same_stem_siblings[s13_run2_060717.eeg-s13_run2_060717.vmrk]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_stale_references_resolve_to_same_stem_siblings[sub-01_task-MOBA_game_eeg.eeg-sub-01_task-MOBA_game_eeg.vmrk]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_temp_copy_failure_is_a_host_error_not_a_file_error[missing]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_temp_copy_failure_is_a_host_error_not_a_file_error[read-only]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_unreadable_header_yields_original_without_chained_context": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_upper_case_siblings_are_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_brainvision_stale_header.py::test_windows_style_stale_reference": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_bti_channel_types_preserved": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_bti_directory_auto_detects_to_meg_importer": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_bti_explicit_importer_matches_auto_detect": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_bti_metadata_records_chosen_pdf_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_bti_real_duplicate_pdf_prefers_crfdc_and_records_it": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_bti_sampling_and_shape": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_bti_source_format_recorded": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_bti_stim_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_bti_units": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_datalad_dataset_directory_not_misdetected_end_to_end": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_explicit_meg_importer_on_non_bti_directory_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_config_present_but_no_crf_file_returns_none": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_empty_or_missing_directory": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_falls_back_to_filtered_only_variant_and_warns": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_optional_hs_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_permission_error_propagates": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_prefers_crfdc_regardless_of_listdir_order": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_prefers_crfdc_when_filtered_created_first": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_prefers_crfdc_when_filtered_created_second": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_recognizes_conventional_layout": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_recognizes_filtered_pdf_variant": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_rejects_datalad_config_only": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_requires_config_sibling": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_find_bti_pdf_warns_when_multiple_candidates_present": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_non_bti_extensionless_directory_raises_unsupported": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_resolve_bti_reader_kwargs_missing_hs_file_is_none": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_resolve_bti_reader_kwargs_raises_for_non_bti_directory": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_bti_importer.py::test_resolve_bti_reader_kwargs_resolves_sidecars": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_apply_modality_fills_only_unknown_channels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_convert_creates_file_and_verifies": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_convert_no_channels_tsv": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_corrupt_file_is_runtime_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_help_lists_subcommands": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_info_eeg_never_injects_emg_when_modality_omitted": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_info_json_shape_and_no_fabricated_emg": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_is_unknown_uses_channel_type_not_modality": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_missing_input_is_input_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_modality_fills_only_unknown_channels": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_cli.py::test_no_subcommand_is_usage_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_subprocess_info_json_alone_on_stdout": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_cli.py::test_subprocess_missing_file_exit_code": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_cli.py::test_subprocess_version": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_cli.py::test_unknown_modality_is_usage_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_unsupported_extension_is_usage_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_verify_identical_passes": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_verify_json_payload": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_verify_mismatch_fails": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_cli.py::test_version_returns_ok": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_add_channel": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_add_channel_validation": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_add_channel_with_prefilter": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_add_event_integer_inputs_coerced_to_float": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_add_multiple_channels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_emg_add_event": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_emg_initialization": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_from_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_get_channel_types": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_get_channels_by_type": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_invalid_channel_selection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_metadata": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_plot_signals_basic": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_core.py::test_plot_signals_channel_selection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_plot_signals_customization": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_core.py::test_plot_signals_style_options": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_core.py::test_plot_signals_time_range": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_plot_signals_validation": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_plot_single_axis": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_select_channels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_select_channels_empty_result": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_select_channels_none_with_type": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_select_channels_with_type_filter": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_to_edf_bypass_analysis_defaulting": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_to_edf_empty_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_to_edf_external_events_are_written_and_object_untouched": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_core.py::test_to_edf_writes_real_file_and_channels_tsv": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_bdf_exemplar.py::test_quantization_stays_within_one_digital_step[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_bdf_exemplar.py::test_quantization_stays_within_one_digital_step[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_bdf_exemplar.py::test_reads_exactly_like_pyedflib[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_bdf_exemplar.py::test_reads_exactly_like_pyedflib[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_add_channel_refuses_a_duplicate_label": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_bdf_duplicate_labels_keep_every_channel": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_channels_tsv_on_suffixed_names_applies_in_memory": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_duplicate_labels_keep_every_channel_with_mne_suffixes": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_every_suffix_colliding_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_in_memory_store_keeps_the_rename_map": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_more_than_26_repeats_use_running_numbers": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_stream_store_uses_the_same_suffixed_labels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_suffix_that_collides_with_a_real_label_falls_through": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_suffixes_match_mne": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_tolerant_fallback_keeps_duplicate_labels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_unique_labels_are_unchanged": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_unique_labels_return_an_empty_rename_map": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_warning_and_error_name_the_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_duplicate_labels.py::test_zarr_store_with_duplicate_labels_reimports": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_channel_gains_matches_expected_for_known_units": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_channel_gains_semantic_drift_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_channel_gains_shape_mismatch_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_check_not_truncated_direct": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[some unrelated OSError-None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: The file is discontinuous and cannot be read-discontinuous_datarecords]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: the file is not EDF(+) or BDF(+) compliant (Digital Maximum)-malformed_numeric_field]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: the file is not EDF(+) or BDF(+) compliant (EDF+ Patientname)-None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: the file is not EDF(+) or BDF(+) compliant (Filesize)-None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: the file is not EDF(+) or BDF(+) compliant (Number of Datarecords)-malformed_numeric_field]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: the file is not EDF(+) or BDF(+) compliant (Physical Maximum)-degenerate_physical_range]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: the file is not EDF(+) or BDF(+) compliant (Physical Minimum)-degenerate_physical_range]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: the file is not EDF(+) or BDF(+) compliant (Prefilter)-None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: the file is not EDF(+) or BDF(+) compliant (Sample in Datarecord)-malformed_numeric_field]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_classify_pyedflib_error[x: the file is not EDF(+) or BDF(+) compliant (it contains format errors)-None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_degenerate_physical_range_nonzero_constant": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_degenerate_physical_range_recovered": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_degenerate_range_with_stim_channel_recovered": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_discontinuous_edfd_recovered": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_edf_source_fallback_matches_edf_importer_degenerate": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_edf_source_fallback_matches_edf_importer_discontinuous": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_fallback_matches_pyedflib_reading": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_fallback_matches_pyedflib_reading_bdf": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_malformed_numeric_field_recovered": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_mne_missing_raises_import_error_naming_the_extra": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_mne_recovery_records_no_first_record_onset": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_pairing_accepts_exactly_mnes_rename_forms": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_pairing_rejects_anything_else[mne_names0-header_labels0-A-B]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_pairing_rejects_anything_else[mne_names1-header_labels1-A-0x]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_pairing_rejects_anything_else[mne_names2-header_labels2-A-ab]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_pairing_rejects_anything_else[mne_names3-header_labels3-A0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_pairing_rejects_anything_else[mne_names4-header_labels4-a.b-0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_probe_edf_header_rejects_short_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_probe_edf_header_tolerant_of_nul_padding": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_pyedflib_writer_refuses_degenerate_range_directly": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_stream_edf_degenerate_range_matches_in_memory_export": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_suffix_is_accepted_only_for_a_repeated_label": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_truncated_and_degenerate_still_raises_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_fallback.py::test_truncated_file_still_raises_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_memory_error.py::test_edf_memory_error_in_channel_loop_propagates_unchanged": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_memory_error.py::test_edf_memory_error_on_open_propagates_unchanged": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_memory_error.py::test_real_on008083_edf_memory_error_propagates_unchanged": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_edf_memory_error.py::test_real_on008083_edf_reads_normally": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_edf_mixed_rate.py::test_invalid_mixed_rate_value_rejected": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_mixed_rate.py::test_mixed_rate_errors_by_default": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_mixed_rate.py::test_mixed_rate_resample_unifies_grid": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_mixed_rate.py::test_resampled_recording_exports_to_zarr": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_mixed_rate.py::test_resampled_slow_channel_preserves_amplitude": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_mixed_rate.py::test_single_rate_edf_unaffected_by_policy": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_bounds_bracket_when_pyedflib_parses_a_bound_one_ulp_low[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_bounds_bracket_when_pyedflib_parses_a_bound_one_ulp_low[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_constant_below_half_an_lsb_is_not_reported_and_reads_back_as_zero[-3e-15]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_constant_below_half_an_lsb_is_not_reported_and_reads_back_as_zero[1e-12]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_constant_zero_channels_are_not_reported[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_constant_zero_channels_are_not_reported[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_export_does_not_need_the_system_temp_directory[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_export_does_not_need_the_system_temp_directory[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_export_without_channels_raises_and_leaves_nothing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_extreme_samples_read_back_within_half_lsb[bdf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_extreme_samples_read_back_within_half_lsb[bdf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_extreme_samples_read_back_within_half_lsb[edf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_extreme_samples_read_back_within_half_lsb[edf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_fit_physical_bound_fits_fixed_notation[-1.234e-07--1e-05-0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_fit_physical_bound_fits_fixed_notation[-1e-06--1e-05-0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_fit_physical_bound_fits_fixed_notation[-3.5e-05--4e-05--3e-05]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_fit_physical_bound_fits_fixed_notation[-53820.612--53820.7--53820.6]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_fit_physical_bound_fits_fixed_notation[1e-06-1e-06-1e-06]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_fit_physical_bound_fits_fixed_notation[95382.648-95382.64-95382.65]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_fit_physical_bound_fixed_text_sweep": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_fixed_text_has_no_exponent": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_float_residue_channel_is_reported_and_loses_its_variation": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_header_verification_accepts_the_stored_bounds_and_refuses_others[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_header_verification_accepts_the_stored_bounds_and_refuses_others[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_meg_in_bdf_resolves_its_channels_without_a_warning": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_meg_in_edf_warns_about_channels_below_four_lsb": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_meg_stored_bounds_bracket_every_channel[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_meg_stored_bounds_bracket_every_channel[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_mixed_eeg_emg_channels_keep_their_own_scale[bdf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_mixed_eeg_emg_channels_keep_their_own_scale[bdf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_mixed_eeg_emg_channels_keep_their_own_scale[edf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_mixed_eeg_emg_channels_keep_their_own_scale[edf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_mouvi_stored_bounds_bracket_every_channel[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_mouvi_stored_bounds_bracket_every_channel[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_nan_in_a_positive_only_channel_reads_back_as_physical_min[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_nan_in_a_positive_only_channel_reads_back_as_physical_min[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_nan_samples_are_written_as_zero[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_nan_samples_are_written_as_zero[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_offset_channel_is_told_to_subtract_the_offset": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_padding_of_a_partial_last_record_reads_back_as_zero[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_padding_of_a_partial_last_record_reads_back_as_zero[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_quantize_rounds_to_nearest_level_and_saturates": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[meg-bdf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[meg-bdf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[meg-edf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[meg-edf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[mouvi-bdf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[mouvi-bdf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[mouvi-edf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[mouvi-edf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[sessantaquattro-bdf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[sessantaquattro-bdf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[sessantaquattro-edf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[sessantaquattro-edf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[wristband-bdf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[wristband-bdf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[wristband-edf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_real_examples_read_back_within_half_lsb[wristband-edf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_refused_export_leaves_no_file_behind[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_refused_export_leaves_no_file_behind[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_samples_outside_the_window_saturate_at_the_stored_bounds[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_samples_outside_the_window_saturate_at_the_stored_bounds[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_sessantaquattro_stored_bounds_bracket_every_channel[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_sessantaquattro_stored_bounds_bracket_every_channel[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_settle_leaves_no_scratch_file_on_success_or_failure": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_settle_refuses_a_window_the_header_cannot_bracket": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_settle_widens_a_bound_that_is_stored_inside_its_window": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_stored_bounds_bracket_extreme_samples[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_stored_bounds_bracket_extreme_samples[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_stored_bounds_bracket_random_windows[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_stored_bounds_bracket_random_windows[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_stored_bounds_bracket_when_a_decimal_is_stored_short[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_stored_bounds_bracket_when_a_decimal_is_stored_short[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_stored_bounds_that_raise_leave_no_scratch_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_uniform_noise_reads_back_within_half_lsb[bdf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_uniform_noise_reads_back_within_half_lsb[bdf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_uniform_noise_reads_back_within_half_lsb[edf-mne]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_uniform_noise_reads_back_within_half_lsb[edf-pyedflib]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_unresolved_threshold_is_four_lsb": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_unresolved_threshold_is_strict_at_exactly_four_lsb": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_warning_names_the_channel_not_the_edf_label": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_wristband_padding_reads_back_as_zero[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_wristband_padding_reads_back_as_zero[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_wristband_stored_bounds_bracket_every_channel[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_wristband_stored_bounds_bracket_every_channel[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_zero_and_residue_channels_read_back_on_a_valid_window[values0-bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_zero_and_residue_channels_read_back_on_a_valid_window[values0-edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_zero_and_residue_channels_read_back_on_a_valid_window[values1-bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_zero_and_residue_channels_read_back_on_a_valid_window[values1-edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_zero_and_residue_channels_read_back_on_a_valid_window[values2-bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_quantization.py::test_zero_and_residue_channels_read_back_on_a_valid_window[values2-edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_roundtrip.py::test_export_preserves_full_recording_length[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_roundtrip.py::test_export_preserves_full_recording_length[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_roundtrip.py::test_export_rejects_mixed_sample_rates": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_determine_scaling_factors_brackets[False]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_determine_scaling_factors_brackets[True]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_determine_scaling_factors_special_cases": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_constant_and_zero_channels[-3.5]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_constant_and_zero_channels[0.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_constant_and_zero_channels[1.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_never_clips_within_header_window[0.5-0.0-edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_never_clips_within_header_window[1.0-5000.0-edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_never_clips_within_header_window[1000000.0-0.0-bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_never_clips_within_header_window[1e-05-0.0-bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_rejects_huge_positive_offset": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_rejects_unrepresentable_magnitude[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_export_rejects_unrepresentable_magnitude[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-0.0002587]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-0.5]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-1.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-100000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-1e-06]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-2325.4321]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-357.512]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-360.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-7481.3]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[-999999.9]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[0.0001234]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[0.01698]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[0.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[0.5]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[1.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[100000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[12.57]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[130.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[14730.512]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[1e-06]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[22254.7]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[2325.4321]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[3.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[616.7234]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_and_fits[999999.9]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_extreme_magnitudes[-10000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_extreme_magnitudes[-100000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_extreme_magnitudes[-1000000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_extreme_magnitudes[-120000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_extreme_magnitudes[10000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_extreme_magnitudes[100000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_extreme_magnitudes[1000000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_extreme_magnitudes[10000000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_brackets_extreme_magnitudes[120000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_random_sweep": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_fit_physical_bound_zero": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_resolve_window_auto_clips_single_spike_in_edf": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_resolve_window_bdf_absorbs_outlier_that_edf_cannot": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_resolve_window_clean_signal_is_full_range": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_resolve_window_constant_bulk_with_spikes": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_resolve_window_false_never_clips": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_resolve_window_true_is_noop_without_outliers": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_scaling.py::test_singularity_protection_recovers_bulk": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[bdf-small_onset_with_later_defect]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[bdf-timekeeping_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[bdf-timekeeping_tal_with_a_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[bdf-timekeeping_tal_with_text]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[bdf-timekeeping_tal_without_onset]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[edf-small_onset_with_later_defect]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[edf-timekeeping_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[edf-timekeeping_tal_with_a_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[edf-timekeeping_tal_with_text]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_declined_file_never_needs_scratch_space[edf-timekeeping_tal_without_onset]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_failed_write_of_the_scratch_copy_is_a_host_error[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_failed_write_of_the_scratch_copy_is_a_host_error[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_large_onset_the_calendar_can_hold_is_recovered[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_a_large_onset_the_calendar_can_hold_is_recovered[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_an_onset_no_date_can_hold_is_refused_identically[bdf-309-digits-beyond-float]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_an_onset_no_date_can_hold_is_refused_identically[bdf-5000-digits]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_an_onset_no_date_can_hold_is_refused_identically[bdf-beyond-year-9999]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_an_onset_no_date_can_hold_is_refused_identically[edf-309-digits-beyond-float]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_an_onset_no_date_can_hold_is_refused_identically[edf-5000-digits]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_an_onset_no_date_can_hold_is_refused_identically[edf-beyond-year-9999]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_block_reproduces_defect[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_block_reproduces_defect[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_edf_source_serves_bounded_windows[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_edf_source_serves_bounded_windows[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_mixed_rate_policy_is_unchanged[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_mixed_rate_policy_is_unchanged[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_covers_every_annotation_signal[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_covers_every_annotation_signal[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-continuity_break]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-later_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-later_tal_without_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-malformed_later_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-non_ascii_data_signal_header]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-non_ascii_patient_byte]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-shifted_tal_no_longer_fits]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-small_onset_with_later_defect]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-timekeeping_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-timekeeping_tal_with_a_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-timekeeping_tal_with_text]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-timekeeping_tal_without_onset]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-truncated_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[bdf-unterminated_annotation_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-continuity_break]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-later_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-later_tal_without_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-malformed_later_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-non_ascii_data_signal_header]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-non_ascii_patient_byte]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-shifted_tal_no_longer_fits]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-small_onset_with_later_defect]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-timekeeping_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-timekeeping_tal_with_a_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-timekeeping_tal_with_text]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-timekeeping_tal_without_onset]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-truncated_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_a_file_that_is_still_corrupt[edf-unterminated_annotation_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_other_refusals[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_declines_other_refusals[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_leaves_no_copy_behind[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_leaves_no_copy_behind[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_reports_a_fractional_first_onset[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_reports_a_fractional_first_onset[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_reports_first_onset[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_probe_reports_first_onset[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_real_recording_with_a_late_first_onset": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_recovered_events_are_relative_to_the_first_record[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_recovered_events_are_relative_to_the_first_record[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_recovered_read_matches_onset_corrected_copy[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_recovered_read_matches_onset_corrected_copy[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_recovery_does_not_import_mne[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_recovery_does_not_import_mne[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_scratch_copy_that_cannot_be_read_back_is_a_host_error[bdf-removed]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_scratch_copy_that_cannot_be_read_back_is_a_host_error[bdf-unreadable]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_scratch_copy_that_cannot_be_read_back_is_a_host_error[edf-removed]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_scratch_copy_that_cannot_be_read_back_is_a_host_error[edf-unreadable]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_startdate_follows_a_fractional_first_onset[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_startdate_follows_a_fractional_first_onset[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-continuity_break]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-later_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-later_tal_without_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-malformed_later_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-non_ascii_data_signal_header]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-non_ascii_patient_byte]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-shifted_tal_no_longer_fits]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-small_onset_with_later_defect]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-timekeeping_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-timekeeping_tal_with_a_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-timekeeping_tal_with_text]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-timekeeping_tal_without_onset]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-truncated_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[bdf-unterminated_annotation_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-continuity_break]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-later_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-later_tal_without_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-malformed_later_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-non_ascii_data_signal_header]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-non_ascii_patient_byte]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-shifted_tal_no_longer_fits]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-small_onset_with_later_defect]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-timekeeping_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-timekeeping_tal_with_a_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-timekeeping_tal_with_text]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-timekeeping_tal_without_onset]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-truncated_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_in_memory[edf-unterminated_annotation_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-continuity_break]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-later_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-later_tal_without_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-malformed_later_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-non_ascii_data_signal_header]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-non_ascii_patient_byte]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-shifted_tal_no_longer_fits]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-small_onset_with_later_defect]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-timekeeping_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-timekeeping_tal_with_a_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-timekeeping_tal_with_text]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-timekeeping_tal_without_onset]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-truncated_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[bdf-unterminated_annotation_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-continuity_break]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-later_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-later_tal_without_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-malformed_later_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-non_ascii_data_signal_header]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-non_ascii_patient_byte]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-shifted_tal_no_longer_fits]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-small_onset_with_later_defect]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-timekeeping_onset_with_no_sign]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-timekeeping_tal_with_a_duration]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-timekeeping_tal_with_text]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-timekeeping_tal_without_onset]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-truncated_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_still_corrupt_streaming[edf-unterminated_annotation_block]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_stream_matches_in_memory_store[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_stream_matches_in_memory_store[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_stream_mixed_rate_is_still_refused[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_stream_mixed_rate_is_still_refused[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_unusable_scratch_directory_is_a_host_error[bdf-missing]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_unusable_scratch_directory_is_a_host_error[bdf-read-only]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_unusable_scratch_directory_is_a_host_error[edf-missing]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edf_timekeeping_onset.py::test_unusable_scratch_directory_is_a_host_error[edf-read-only]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_edfd_gaps.py::test_a_file_with_no_data_signal_has_its_tolerance_held_to_half_a_record": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_a_gap_before_the_last_record_is_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_a_gap_larger_than_the_rounding_of_coarse_onsets_is_still_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_a_second_annotations_signal_does_not_hide_contiguity_either": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_coarsely_rounded_onsets_of_a_non_round_record_duration_are_not_gaps": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_edfd_file_without_an_annotations_signal_cannot_be_shown_contiguous": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_every_error_code_has_a_default_reason[BiosigIOError]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_every_error_code_has_a_default_reason[CorruptFileError]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_every_error_code_has_a_default_reason[DiscontinuousRecordingError]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_every_error_code_has_a_default_reason[EmptyRecordingError]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_every_error_code_has_a_default_reason[FileReadError]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_every_error_code_has_a_default_reason[MixedSamplingRateError]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_every_error_code_has_a_default_reason[NotContinuousRecordingError]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_every_error_code_has_a_default_reason[UnsupportedFormatError]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_every_gap_is_named_in_order": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_file_not_labeled_discontinuous_is_read_as_before": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_gap_is_found_when_another_defect_sends_the_file_to_the_fallback_first": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_gap_is_found_when_the_header_record_count_is_unknown": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_gap_is_measured_against_the_header_record_duration": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_gapped_bdfd_is_found_when_another_defect_sends_it_to_the_fallback_first": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_importer_reads_contiguous_edfd_and_records_that_it_was_verified": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_importer_refuses_gapped_file_and_names_the_gap[bdfd_gap_8s.bdf-gaps2]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_importer_refuses_gapped_file_and_names_the_gap[edfd_gap_1s.edf-gaps1]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_importer_refuses_gapped_file_and_names_the_gap[edfd_gap_8s.edf-gaps0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_long_gap_list_is_kept_whole_but_summarized_in_the_message": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_only_the_first_annotations_signal_keeps_time": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_onset_error_above_the_tolerance_is_a_gap": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_onset_jitter_below_the_tolerance_is_not_a_gap": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_onset_with_an_absurd_number_of_digits_is_unreadable_not_a_crash": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_overlapping_or_backward_records_are_refused_too": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_plus_minus_zero_first_onset_contiguous_file_reads_and_is_flagged": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_plus_minus_zero_first_onset_gapped_file_is_refused": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_records_without_samples_cannot_be_shown_contiguous": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_reserved_field_is_matched_without_regard_to_case": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_run_of_signs_is_read_with_the_last_sign_winning": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_sample_width_comes_from_the_header_not_the_file_name": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_streaming_export_reads_contiguous_edfd_and_records_that_it_was_verified": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_streaming_export_refuses_gapped_file_and_writes_no_store[bdfd_gap_8s.bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_streaming_export_refuses_gapped_file_and_writes_no_store[edfd_gap_1s.edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_streaming_export_refuses_gapped_file_and_writes_no_store[edfd_gap_8s.edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_the_error_survives_pickling": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_the_message_counts_and_names_gaps_or_overlaps": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_the_tolerance_never_reaches_half_a_sample_period": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_unparseable_onset_in_a_later_record_is_a_refusal": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_edfd_gaps.py::test_unreadable_time_keeping_annotation_cannot_be_shown_contiguous": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_bids_fixture.py::test_eeglab_bids_eeg_fixture_imports": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_classic_missing_srate_defaults_with_a_warning": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_channel_type_detection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_column_form_chanlocs_loads_all_channels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_event_processing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_fdt_missing_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_fdt_resolves_sibling_despite_renamed_embedded_name": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_fdt_size_mismatch_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_file_not_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_header_nbchan_mismatch_warns": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_importer": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_metadata_extraction": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_nested_eeg_struct_inline_data": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_nested_eeg_struct_to_zarr_non_empty": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_nested_eeg_struct_with_fdt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_padded_label_collision_stays_unique": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_reads_epoched_fdt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_reads_separate_fdt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_repeated_label_never_takes_a_genuine_label": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_short_chanlocs_never_truncates_data": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_importer.py::test_eeglab_to_edf_export": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_deref_h5_value_null_empty_bytes_and_bare_value": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_is_matlab_v73_missing_file_returns_false": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_chanlocs_xyz_dereferenced_including_zero": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_channel_count_and_sampling_rate": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_channel_labels_dereferenced_through_refs": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_channel_major_orientation_survives_transpose": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_channel_type_dereferenced": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_companion_fdt_missing_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_companion_fdt_resolved": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_eeg_group_wins_over_flat_root_fields": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_empty_channel_label_is_counted": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_empty_top_level_chanlocs_or_event_loads[False-True-False]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_empty_top_level_chanlocs_or_event_loads[False-True-True]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_empty_top_level_chanlocs_or_event_loads[True-False-False]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_empty_top_level_chanlocs_or_event_loads[True-False-True]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_empty_top_level_chanlocs_or_event_loads[True-True-False]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_empty_top_level_chanlocs_or_event_loads[True-True-True]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_events_loaded": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_events_with_empty_type_are_dropped_and_counted": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_flat_root_struct_companion_fdt_resolved": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_flat_root_struct_loads": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_flat_root_without_pnts_is_not_accepted": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_header_nbchan_mismatch_warns_but_data_matrix_wins": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_magic_sniff_detects_v73": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_magic_sniff_does_not_misfire_on_classic_set": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_masked_memory_error_via_h5py_exit_is_still_recognized": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_matlab_empty_chanloc_field_is_no_value[False]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_matlab_empty_chanloc_field_is_no_value[True]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_metadata_fields_extracted": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_missing_chanlocs_falls_back_to_default_labels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_missing_srate_defaults_with_a_warning[0.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_missing_srate_defaults_with_a_warning[None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_non_eeg_top_level_raises_not_eeglab_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_non_empty_non_struct_chanlocs_or_event_is_a_read_error[char-chanlocs]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_non_empty_non_struct_chanlocs_or_event_is_a_read_error[char-event]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_non_empty_non_struct_chanlocs_or_event_is_a_read_error[numeric-chanlocs]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_non_empty_non_struct_chanlocs_or_event_is_a_read_error[numeric-event]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_non_monotonic_labels_preserve_order": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_orientation_cross_check_skips_redundant_transpose": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_present_srate_logs_nothing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_repeated_label_never_takes_a_genuine_label": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_root_without_core_fields_raises_not_eeglab_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_sample_values_round_trip_exactly": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_trials_greater_than_one_raises_not_continuous": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_eeglab_v73_importer.py::test_v73_via_recording_from_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_ctf_trial_truncation_is_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_filesize_is_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_host_condition_wins_over_a_truncation_match[buffer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_host_condition_wins_over_a_truncation_match[reshape]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_includes_filepath_when_given": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_incomplete_split_is_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_near_miss_text_is_not_corrupt[buffer]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_near_miss_text_is_not_corrupt[reshape]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_no_raw_data_is_not_continuous": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_not_a_raw_file_is_not_continuous": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_numpy_partial_element_buffer_is_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_numpy_reshape_size_mismatch_is_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_passes_through_existing_typed_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_negative_case_enoent_still_classifies_as_read_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_enomem_oserror": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_host_io_errors[EACCES]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_host_io_errors[EDQUOT]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_host_io_errors[EIO]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_host_io_errors[ENOSPC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_host_io_errors[EPERM]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_host_io_errors[EROFS]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_host_io_errors[ESTALE]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_host_io_errors[ETIMEDOUT]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_memory_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_numpy_array_memory_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_read_error_reraises_thread_exhaustion_runtime_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_truncated_fif_names_the_file_without_its_directory": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_unknown_falls_back_to_file_read_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_classify_unrelated_value_error_is_not_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_every_code_has_a_reason": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_fif_cut_at_a_data_buffer_boundary_is_corrupt[at_boundary]": [
+"xfailed",
+"xfailed"
+],
+"biosigio/tests/test_exceptions.py::test_fif_cut_at_a_data_buffer_boundary_is_corrupt[partial_next_header]": [
+"xfailed",
+"xfailed"
+],
+"biosigio/tests/test_exceptions.py::test_fif_cut_just_inside_a_data_buffer_is_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_file_problems_are_not_host_conditions[enoent]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_file_problems_are_not_host_conditions[errno-less-oserror]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_file_problems_are_not_host_conditions[valueerror]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_host_condition_includes_resource_exhaustion": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_host_condition_is_found_behind_a_wrapper": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_incomplete_split_fif_chain_is_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_intact_fif_still_reads_as_mne_reads_it": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_cannot_allocate_memory_message_only": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_chain_depth_is_bounded": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_chain_walk_stops_at_unrelated_root": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_eagain_oserror": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_emfile_oserror": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_enfile_oserror": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_enomem_oserror": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_memory_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_negative_case_different_errno_not_matched": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_negative_case_genuine_missing_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_negative_case_unrelated_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_numpy_array_memory_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_thread_start_failure": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_too_many_open_files_message_only": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_walks_explicit_cause_chain": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_is_resource_exhaustion_walks_implicit_context_chain": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_kit_cut_that_reads_as_zeros_is_refused": [
+"xfailed",
+"xfailed"
+],
+"biosigio/tests/test_exceptions.py::test_mixed_rate_edf_raises_typed_but_valueerror": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_real_evoked_ave_fif_is_not_continuous": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_bti_data_keeps_the_generic_read_error[0.5]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_bti_data_keeps_the_generic_read_error[0.9]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_bti_metadata_is_corrupt[0.5-config]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_bti_metadata_is_corrupt[0.5-hs_file]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_bti_metadata_is_corrupt[0.9-config]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_bti_metadata_is_corrupt[0.9-hs_file]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_ctf_meg4_is_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_edf_is_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_fif_data_is_corrupt[half]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_fif_data_is_corrupt[partial_sample]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_fif_data_is_corrupt[whole_samples]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_kit_data_is_corrupt[0.7]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_truncated_kit_data_is_corrupt[0.9]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_typed_errors_are_valueerrors": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exceptions.py::test_unknown_extension_raises_unsupported_format": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_bdf_format_selection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_determine_scaling_factors": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_dynamic_range_calculation": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_edf_export": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_edf_export_bypass_analysis": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_edf_export_file_permissions": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_edf_export_force_analysis": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_edf_export_no_channels_tsv": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_edf_export_no_signals": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_format_reproducibility": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_format_selection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_high_dynamic_range": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_signal_analysis": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_exporters.py::test_user_format_selection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_chain_has_two_parts_and_the_second_holds_samples": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_missing_split_part_raises_corrupt_file_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_reader_matches_mne[chain]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_reader_matches_mne[single]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_sensor_types_and_units_stay_distinct[chain]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_sensor_types_and_units_stay_distinct[single]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_trigger_events_match_mne_find_events[chain]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_trigger_events_match_mne_find_events[single]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_truncated_part_raises_corrupt_file_error[chain_raw-1.fif]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_fif_exemplar.py::test_truncated_part_raises_corrupt_file_error[chain_raw.fif]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_host_conditions.py::test_brainvision_unreadable[.eeg]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_host_conditions.py::test_brainvision_unreadable[.vhdr]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_host_conditions.py::test_brainvision_unreadable[.vmrk]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_host_conditions.py::test_edf_unreadable": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_host_conditions.py::test_eeglab_classic_set_unreadable": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_host_conditions.py::test_eeglab_v73_unreadable": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_host_conditions.py::test_wfdb_unreadable[.dat]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_host_conditions.py::test_wfdb_unreadable[.hea]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_importer_handles_record_name_input": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_label_collision_is_a_typed_read_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_load_annotations": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_load_basic": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_load_dat_missing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_load_file_not_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_load_no_annotations_file": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_malformed_record_is_a_typed_read_error[empty_header]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_malformed_record_is_a_typed_read_error[syntax]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_malformed_record_is_a_typed_read_error[truncated_dat]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_malformed_record_is_a_typed_read_error[unknown_fmt]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_repeated_sig_name_keeps_every_signal": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importer_wfdb.py::test_wfdb_unique_sig_names_record_no_renames": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_csv_delimiter_detection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_csv_file_not_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_csv_format_detection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_csv_importer_basic": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_csv_importer_channel_params": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_csv_importer_custom_names": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_csv_importer_selection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_edf_annotation_readback": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_edf_channel_type_detection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_edf_file_not_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_edf_importer": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_edf_metadata_extraction": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_edf_no_annotations_yields_empty_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_edf_plain_format_has_no_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_otb_file_not_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_otb_importer": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_otb_metadata_parsing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_otb_temp_cleanup": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_trigno_csv_structure_analysis": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_trigno_file_not_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_trigno_importer": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_importers.py::test_trigno_metadata_parsing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_kit_importer.py::test_kit_converts_to_zarr": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_kit_importer.py::test_kit_has_meg_channels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_kit_importer.py::test_kit_reads_channels_and_rate": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_kit_importer.py::test_kit_source_format_recorded": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_cli_lowres_creates_100hz_16bit": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_cli_lowres_default_is_double_lowres": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_cli_lowres_skips_when_already_low": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_resample_above_source_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_resample_anti_aliasing_removes_above_nyquist": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_resample_eeg_250_to_100_structure": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_resample_equal_rate_returns_unchanged_copy": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_resample_mixed_rate_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_resample_no_signals_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_resample_non_integer_target_stores_actual_rate": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_resample_preserves_channel_and_recording_metadata": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_lowres.py::test_resample_roundtrip_through_edf": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_channel_count_and_rate": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_channel_type_and_modality": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_different_units_conversion_factor": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_encrypted_session_correct_password_roundtrips": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_encrypted_session_empty_password_raises_typed_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_encrypted_session_wrong_password_raises_typed_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_extension_dispatches_to_mef3_importer": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_missing_file_raises_typed_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_nonmonotonic_channel_labels_do_not_get_reordered": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_password_roundtrips_when_empty": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_sample_values_roundtrip": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_source_format_recorded": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_toc_gap_becomes_event": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_trailing_slash_dispatches_to_mef3": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mef3_units_are_volts": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mne_version_tuple_compares_numerically_not_lexicographically": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mne_version_tuple_parses_plain_and_prerelease": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_mne_version_tuple_unparseable_is_lowest": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_require_mne_mef_accepts_exact_floor_version": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_require_mne_mef_raises_for_old_mne_version": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_require_mne_mef_raises_when_pymef_missing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_mef3_importer.py::test_require_mne_mef_succeeds_with_real_environment": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_ctf_alternate_coil_descriptors[Nasion-LPA-RPA]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_ctf_alternate_coil_descriptors[mixed-case]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_ctf_ds_trailing_slash_dispatches_to_meg": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_ctf_reads_channel_types": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_ctf_sampling_and_shape": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_ctf_stim_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_ctf_units_and_modalities": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_meg_channel_types_preserved": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_meg_extensions_dispatch_to_meg_importer": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_meg_roundtrip_preserves_tesla_signals": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_meg_sampling_and_shape": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_meg_stim_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_meg_importer.py::test_meg_units_and_modalities": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[ACC-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[DBS-IEEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[ECG-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[ECOG-IEEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[EEG-EEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[EKG-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[EMG-EMG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[EOG-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[GYRO-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[MEGGRADAXIAL-MEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[MEGGRADPLANAR-MEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[MEGMAG-MEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[MEGREFMAG-MEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[MISC-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[OTHER-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[PPG-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[REF-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[SEEG-IEEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality[TRIG-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[ACC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[CTRL]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[DBS]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[ECG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[ECOG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[EEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[EKG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[EMG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[EOG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[GSR]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[GYRO]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[HEOG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[MAGN]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[MEGGRADAXIAL]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[MEGGRADPLANAR]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[MEGMAG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[MEGREFGRADAXIAL]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[MEGREFGRADPLANAR]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[MEGREFMAG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[OTHER]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[PPG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[QUAT]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[REF]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[RESP]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[SEEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[SYSCLOCK]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[TEMP]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[TRIG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_is_always_valid[VEOG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_infer_modality_rejects_unknown": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[ACC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[CTRL]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[DBS]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[ECG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[ECOG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[EEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[EKG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[EMG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[EOG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[GSR]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[GYRO]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[HEOG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[MAGN]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[MEGGRADAXIAL]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[MEGGRADPLANAR]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[MEGMAG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[MEGREFGRADAXIAL]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[MEGREFGRADPLANAR]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[MEGREFMAG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[OTHER]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[PPG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[QUAT]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[REF]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[RESP]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[SEEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[SYSCLOCK]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[TEMP]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[TRIG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_accepts_canonical[VEOG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_normalizes[  ecg  -ECG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_normalizes[Emg-EMG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_normalizes[eeg-EEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_rejects_na[  ]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_rejects_na[N/A]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_rejects_na[]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_rejects_na[n/a]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_rejects_na[na]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_rejects_unknown[BOGUS]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_rejects_unknown[channel]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_rejects_unknown[eeg2]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_channel_type_rejects_unknown[muscle]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_modality_normalizes[Misc-MISC]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_modality_normalizes[eeg-EEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_modality_normalizes[ieeg-IEEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_modality_rejects_unknown[BOGUS]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_modality_rejects_unknown[]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_modality_rejects_unknown[ecog]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality.py::test_validate_modality_rejects_unknown[n/a]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality_integration.py::test_add_channel_requires_channel_type": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality_integration.py::test_add_channel_validates_and_infers_modality": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality_integration.py::test_csv_time_column_is_not_an_invalid_type": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality_integration.py::test_real_eeg_does_not_creep_to_emg": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality_integration.py::test_set_channel_and_modality_selectors": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_modality_integration.py::test_xdf_channels_carry_valid_type_and_modality": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_channel_names_from_annotations_else_generated": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_events_and_epochs_aligned_to_stream_origin": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_events_without_labels_get_generated_descriptions": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_merged_stream_channel_names_are_unique": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_merged_stream_suffix_never_takes_a_genuine_name": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_neo_channel_type_labels_whole_recording": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_neo_from_file_routing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_neo_infer_importer_extensions": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_neo_roundtrip_single_stream": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_select_ambiguous_stream_name_rejected": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_select_multirate_requires_selector": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_select_no_signals_rejected": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_select_same_rate_differing_lengths_rejected": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_select_same_rate_differing_t_start_rejected": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_neo_importer.py::test_select_single_and_same_rate_merge": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_real_data_edfd_gaps.py::test_importer_reads_the_real_contiguous_edfd_file": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_edfd_gaps.py::test_importer_refuses_the_real_gapped_file": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_edfd_gaps.py::test_real_signed_zero_first_onset_is_read_not_refused": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_edfd_gaps.py::test_real_signed_zero_first_onset_streams": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_edfd_gaps.py::test_streaming_export_reads_the_real_contiguous_edfd_file": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_edfd_gaps.py::test_streaming_export_refuses_the_real_gapped_file": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000181.py::test_every_member_of_the_real_file_is_classified": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000181.py::test_in_memory_export": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000181.py::test_streaming_export[importer_metadata]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000181.py::test_streaming_export[pyedflib_header]": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000181.py::test_the_header_really_carries_subject_members": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000182.py::test_sidecar_puts_the_real_recording_on_a_microvolt_scale": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000182.py::test_the_sidecar_recovers_the_files_own_numbers": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000182.py::test_zarr_export_of_the_real_recording_carries_microvolts": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000183.py::test_streamed_matches_an_in_memory_export_of_the_same_run": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000183.py::test_streamed_store_carries_the_sidecars_microvolts": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_real_data_nm000183.py::test_the_run_is_genuinely_over_the_streaming_threshold": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_recording.py::test_emg_alias_removed": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_recording.py::test_recording_access_emits_no_warning": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_recording.py::test_recording_is_the_canonical_class": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_recording.py::test_unknown_attribute_still_raises_attributeerror": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_csv_repeated_channel_names_are_refused_by_name": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_csv_repeated_header_keeps_every_column": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_edf_export_channels_tsv_keeps_full_label_when_truncation_stays_unique": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_edf_export_channels_tsv_names_the_written_labels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_edf_export_channels_tsv_renames_only_the_colliding_rows": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_edf_export_keeps_labels_distinct_after_truncation": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[bdf-edf-exact]": [
+null,
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[bdf-edf-truncated]": [
+null,
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[edf-bdf-exact]": [
+null,
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_edf_export_refuses_the_annotations_label[edf-bdf-truncated]": [
+null,
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_feather_with_a_repeated_column_is_refused": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_accepts_a_set": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_accepts_any_iterable_of_names[dict_keys]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_accepts_any_iterable_of_names[generator]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_accepts_any_iterable_of_names[list]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_accepts_any_iterable_of_names[ndarray]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_accepts_any_iterable_of_names[pd.Index]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_accepts_any_iterable_of_names[pd.Series]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_accepts_any_iterable_of_names[tuple]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_accepts_the_recordings_own_keys": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_refuses_a_name_listed_twice": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_refuses_a_repeat_in_any_iterable[list]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_refuses_a_repeat_in_any_iterable[ndarray]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_refuses_a_repeat_in_any_iterable[pd.Index]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_select_channels_refuses_a_repeat_in_any_iterable[pd.Series]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_suffix_keeps_the_first_occurrence": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_suffix_leaves_unique_labels_alone": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_suffix_never_takes_a_genuine_label": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_suffix_skips_names_already_synthesized": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_trigno_distinct_labels_import": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_trigno_example_file_records_no_renames": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_trigno_repeated_label_keeps_every_channel": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_trigno_repeated_label_takes_each_lines_metadata_in_order": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_trigno_repeated_label_with_unmatchable_header_is_refused": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_xdf_same_named_streams_keep_both_timestamp_channels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_xdf_streams_sharing_labels_keep_every_channel": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_xdf_suffix_never_takes_a_genuine_label": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_xdf_timestamp_channel_never_overwrites_a_data_channel": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_repeated_labels.py::test_xdf_unique_labels_record_no_renames": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_csv_specialized_format_sniff_exhaustion_propagates": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_csv_structure_analysis_exhaustion_propagates": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_meg_find_events_exhaustion_propagates": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[brainvision-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[brainvision-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[csv-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[csv-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[edf-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[edf-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[eeglab_classic-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[eeglab_classic-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[mef3-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[mef3-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[meg-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[meg-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[neo-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[neo-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[otb-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[otb-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[tabular-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[tabular-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[wfdb-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[wfdb-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[zarr-emfile]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_resource_exhaustion_propagates_from_every_importer[zarr-memory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_resource_exhaustion_all_importers.py::test_wfdb_annotation_exhaustion_propagates": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_event_roundtrip_through_edf": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_meg_fif_imports_via_mne": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_mixed_rate_export_raises[trigno]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_mixed_rate_export_raises[xdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_roundtrip_preserves_signal_values[eeg]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_roundtrip_preserves_signal_values[emg]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_roundtrip_preserves_signal_values[ieeg]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_roundtrip_preserves_signal_values[otb]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_roundtrip_preserves_structure[eeg]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_roundtrip_preserves_structure[emg]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_roundtrip_preserves_structure[ieeg]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_roundtrip.py::test_roundtrip_preserves_structure[otb]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_empty_recording_to_arrow_unified_message": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_empty_recording_to_parquet_unified_message": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_empty_recording_to_zarr_unified_message": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_fresh_tabular_import_gets_tabular_source_format": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_from_file_sets_source_format": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_infer_importer_zarr_trailing_slash": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_reimport_preserves_original_source_format": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_zarr_reads_legacy_v1_string_metadata": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_zarr_recording_metadata_is_native_object": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_zarr_rejects_future_format_version": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_serialization.py::test_zarr_trailing_slash_infers_importer": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_constant_names_exactly_the_documented_spellings": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_docs_list_exactly_the_constant": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[admincode]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[age]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[birthdate]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[birthday]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[brainvision_header_recovered]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[comments]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[dob]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[eeglab_fdt_recovered]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[equipment]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[experimenter]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[filename]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[filepath]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[first_name]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[gender]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[group]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[hand]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[handedness]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[height]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[his_id]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[last_name]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[local_patient_identification]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[local_recording_identification]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[middle_name]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[operator]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[participant_id]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[patient]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[patient_additional]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[patient_id]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[patient_name]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[patientcode]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[patientname]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[record_name]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[recording_additional]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[setname]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[sex]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[subject]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[subject_id]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[subject_info]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[technician]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_every_documented_spelling_is_removed[weight]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_flat_members_removed_others_kept_in_order": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_importers_recovery_keys_are_in_the_constant": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_input_is_never_modified": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_label_keyed_maps_are_not_descended": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_matching_is_case_insensitive": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_member_removed_whatever_its_value[0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_member_removed_whatever_its_value[None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_member_removed_whatever_its_value[]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_member_removed_whatever_its_value[value3]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_member_removed_whatever_its_value[value4]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_member_removed_whatever_its_value[value5]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_members_inside_lists_and_tuples_removed": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_near_miss_names_are_kept": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_nested_members_removed_at_any_depth": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_non_dict_mappings_are_stripped": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_non_dict_values_and_non_string_keys_kept": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_non_mapping_input_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[Birth-Date]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[D.O.B.]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[Patient Name]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[PatientName]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[Record_Name]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[SEX]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[Sex:]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[Subject_Info]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[birth_date]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[first name]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[patient-code]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_normalized_spellings_match[sex ]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_public_names_are_exported": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_recording_dates_are_kept[meas_date]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_recording_dates_are_kept[recording_date]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_recording_dates_are_kept[startdate]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_recording_dates_are_kept[starttime]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_technical_name_and_description_at_depth_are_kept": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_subject_info.py::test_whole_entries_removed_with_their_contents": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_tabular.py::test_non_serializable_metadata_raises": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_tabular.py::test_plain_parquet_is_rejected": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_tabular.py::test_tabular_explicit_importer_and_no_modality_creep": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_tabular.py::test_tabular_roundtrip_is_lossless[feather-to_arrow]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_tabular.py::test_tabular_roundtrip_is_lossless[parquet-to_parquet]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_tabular.py::test_tabular_roundtrip_with_no_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_is_exact_not_merely_close": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_is_none_when_not_convertible[None-V]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_is_none_when_not_convertible[V-None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_is_none_when_not_convertible[V-T]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_is_none_when_not_convertible[V-a.u.]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_is_none_when_not_convertible[V-count]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_is_none_when_not_convertible[deg/s-rad/s]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_is_none_when_not_convertible[n/a-uV]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_is_none_when_not_convertible[uV-n/a]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[T-fT-1000000000000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[T/m-fT/cm-10000000000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[V-V-1.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[V-uV-1000000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[\\u03a9-\\u2126-1.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[\\u03bcV-uV-1.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[\\u2126-kOhm-0.001]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[kOhm-Ohm-1000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[k\\u2126-\\u03a9-1000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[mV-uV-1000.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[uV-V-1e-06]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[uV-\\xb5V-1.0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factor_table[uV-mV-0.001]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factors_are_reciprocal[T-fT]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factors_are_reciprocal[T/m-fT/cm]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factors_are_reciprocal[V-uV]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factors_are_reciprocal[mV-nV]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_conversion_factors_are_reciprocal[uS-S]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[   ]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[N/A]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[V/m]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[Volt]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[a.u.]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[arbitrary]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[count]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[mmHg]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[n/a]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[rad]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_rejects_non_units_and_unknown_spellings[unknown]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[  uV  -expected24]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[MV-expected7]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[M\\u2126-expected23]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[T-expected8]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[T/m-expected11]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[V-expected0]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[\\u03a9-expected20]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[\\u03bcV-expected4]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[\\u2126-expected21]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[\\x83\\xcaV-expected25]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[\\xb5V-expected3]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[deg/s-expected16]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[fT-expected9]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[fT/cm-expected12]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[g-expected17]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[kOhm-expected19]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[kV-expected6]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[k\\u03a9-expected22]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[mA-expected14]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[mV-expected1]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[mg-expected18]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[ms-expected15]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[nV-expected5]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[pT-expected10]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[uS-expected13]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_parse_unit_splits_prefix_from_quantity[uV-expected2]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_units.py::test_prefix_parsing_is_case_sensitive": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_compare_signals_different": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_compare_signals_different_lengths": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_compare_signals_empty_intersection": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_compare_signals_identical": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_compare_signals_invalid_channel_map": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_compare_signals_with_channel_map": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_compare_signals_with_constant_signal": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_report_verification_results_all_identical": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_report_verification_results_differences": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_report_verification_results_no_comparisons": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_verification.py::test_report_verification_results_unmatched": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_comparison_basic": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_comparison_different_lengths": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_comparison_no_common_channels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_comparison_order_based": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_comparison_parameters": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_comparison_with_channel_map": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_signals_basic": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_signals_errors": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_signals_options": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_signals_parameters": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_visualization.py::test_plot_signals_with_constant": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_include_timestamps_by_type": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_include_timestamps_default_false": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_include_timestamps_export_roundtrip": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_include_timestamps_multistream": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_include_timestamps_single_stream": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_channel_labels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_import_all": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_import_by_name": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_import_by_type": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_import_multiple_types": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_marker_stream_info": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_reference_stream_not_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_reference_stream_parameter": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_sampling_rates": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_summarize": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_multistream_uses_highest_sample_rate": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_summarize_xdf": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_summarize_xdf_str_representation": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_summarize_xdf_stream_lookup": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_xdf_default_channel_type": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_xdf_export_roundtrip": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_xdf_file_not_found": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_xdf_importer_basic": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_xdf_importer_channel_labels": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_xdf_importer_from_emg_class": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_xdf_importer_stream_selection_by_name": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_xdf_importer_stream_selection_by_type": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_xdf_importer.py::test_xdf_importer_timestamps": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_reference_store_view_chunk_counts": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_view_chunk_columns_caps_at_level_length": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_chunk_width_does_not_change_stored_values": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_discrete_channel_nearest_not_inference": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_events_roundtrip": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_float32_preserves_nan": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_float32_roundtrip_lossless": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_infer_importer_and_no_signals": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_int16_within_quantization_step": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_int16_zerofills_and_flags_non_finite": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_metadata_types_preserved": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_modality_cap_resamples_and_flags_antialias": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_multigroup_requires_group_selector": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_real_emg_fixture_exports_and_reconstructs": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_rejects_non_positive_view_chunk_columns": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_short_view_level_is_a_single_chunk": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_two_group_store_carries_per_group_geometry": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_two_group_store_narrow_chunks_keep_content_per_group": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_view_chunk_columns_override_changes_chunk_shape": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_view_chunk_grid_at_the_1024_boundary[exactly-1024]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_view_chunk_grid_at_the_1024_boundary[one-column-over]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_view_levels_chunked_at_constant_columns": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_view_pyramid_flagged_not_for_inference": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_view_values_read_back_across_chunk_boundary[float32]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr.py::test_zarr_view_values_read_back_across_chunk_boundary[int16]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_memory.py::test_zarr_export_peak_memory_bounded": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_real_emg_fixture_view_geometry_matches_across_exporters": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_and_in_memory_agree_on_view_geometry": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_ctf_trailing_slash_dispatches_same_as_without": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_edf_matches_in_memory_export": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_embeds_events": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_frees_each_groups_scratch_before_the_next": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_mef3_below_min_mne_version_raises_clear_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_mixed_rate_edf_rejected": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_multi_shard_store_matches_the_signal": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_no_resample_reproduces_signal": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_real_bti_reproduces_full_load": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_real_ctf_reproduces_full_load": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_real_fif_reproduces_full_load": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_real_mef3_reproduces_full_load": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_rejects_bad_dtype": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_split_fif_covers_whole_chain": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_store_structure_and_pyramid": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_two_group_store_carries_per_group_geometry": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_view_values_read_back_across_chunk_boundary[float32]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_view_values_read_back_across_chunk_boundary[int16]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_with_resample_matches_reference": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream.py::test_stream_writes_each_shard_and_view_chunk_once": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_bad_sidecar_closes_the_streaming_source[binary]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_bad_sidecar_closes_the_streaming_source[directory]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_bad_sidecar_closes_the_streaming_source[malformed]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_channel_the_sidecar_does_not_name_is_left_alone": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_dataframe_agrees_across_both_export_paths": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_dataframe_sidecar_matches_the_file_it_was_read_from": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_duplicated_edf_label_is_converted_on_every_entry": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_failure_inside_the_export_closes_the_source": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_sidecar_with_no_name_column_applies_nothing": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_sidecar_with_no_units_column_still_applies_types": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_a_successful_export_also_closes_the_source": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_an_explicit_path_agrees_across_both_export_paths": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_an_explicit_sidecar_path_overrides_the_sibling_one": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_an_unconvertible_sidecar_unit_leaves_the_streamed_values_alone": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_an_unrecognised_type_does_not_cost_the_row_its_unit": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_auto_resolves_the_sidecar_inside_a_bids_tree": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_bids_channels_none_disables_the_sidecar_like_off": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_ctf_directory_sidecar_applies_on_both_paths[plain]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_ctf_directory_sidecar_applies_on_both_paths[trailing_slash]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_discrete_trigger_channels_survive_the_streaming_path": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_force_modality_wins_over_the_sidecars_type_for_grouping": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_from_file_auto_and_off_are_unchanged": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_meg_femtotesla_sidecar_agrees_across_both_export_paths": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_streamed_and_in_memory_stores_agree_on_units_and_types[IEEG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_streamed_and_in_memory_stores_agree_on_units_and_types[None]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_channels_tsv.py::test_streaming_without_the_sidecar_still_serves_the_importers_volts": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_refusal.py::test_stream_fallback_eio_propagates_as_the_os_error[degenerate_range]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_refusal.py::test_stream_fallback_eio_propagates_as_the_os_error[nul_padded_field]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_refusal.py::test_stream_fallback_memory_error_propagates_unchanged[degenerate_range]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_refusal.py::test_stream_fallback_memory_error_propagates_unchanged[nul_padded_field]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_refusal.py::test_stream_memory_error_on_open_propagates_unchanged": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_refusal.py::test_stream_refused_edf_raises_corrupt_file_error": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_refusal.py::test_stream_truncated_and_degenerate_raises_corrupt": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_stream_refusal.py::test_stream_unreadable_edf_raises_the_os_error_unchanged": [
+"skipped",
+"skipped"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_bti_paths_reduced_to_final_component_in_both_writers": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_channels_named_like_members_keep_their_sidecar_entries": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_eeglab_subject_and_provenance_left_out": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[BTi]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[BrainVision]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[CTF]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[EDF BIDS EMG]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[EEGLAB BIDS set]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[EEGLAB set]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[FIF]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[KIT]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[OTB Sessantaquattro]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[OTB two Mouvi]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[Trigno]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[WFDB record 100]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[XDF multi-stream]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[XDF]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[neo]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[pyedflib BDF+]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_importer_member_is_classified[pyedflib EDF+]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_pyedflib_header_field_but_the_start_date_is_subject_info[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_every_pyedflib_header_field_but_the_start_date_is_subject_info[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_exporter_called_directly_honors_the_option[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_exporter_called_directly_honors_the_option[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_exporter_default_keeps_subject_members[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_exporter_default_keeps_subject_members[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_in_memory_default_and_off_write_what_1_2_10_wrote[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_in_memory_default_and_off_write_what_1_2_10_wrote[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_in_memory_exclude_drops_every_member[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_in_memory_exclude_drops_every_member[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_member_inside_an_encoded_value_is_stripped[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_member_inside_an_encoded_value_is_stripped[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_nested_recording_info_from_an_older_store_is_stripped": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_reexport_without_the_option_does_not_carry_the_flag[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_reexport_without_the_option_does_not_carry_the_flag[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_source_file_reduced_on_posix_and_windows_paths": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_store_written_with_exclude_round_trips[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_store_written_with_exclude_round_trips[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_default_and_off_write_what_1_2_10_wrote[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_default_and_off_write_what_1_2_10_wrote[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_exclude_strips_caller_and_source_metadata[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_exclude_strips_caller_and_source_metadata[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_exclude_without_caller_metadata[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_exclude_without_caller_metadata[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_source_members_are_classified[bdf-bti]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_source_members_are_classified[bdf-edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_source_members_are_classified[edf-bti]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_streaming_source_members_are_classified[edf-edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_unencodable_value_under_a_dropped_member_does_not_fail[bdf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_unencodable_value_under_a_dropped_member_does_not_fail[edf]": [
+"passed",
+"passed"
+],
+"biosigio/tests/test_zarr_subject_info.py::test_wfdb_header_comments_and_record_name_left_out": [
+"passed",
+"passed"
+]
+}
