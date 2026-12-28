@@ -962,10 +962,13 @@ class _LoadShape(ast.NodeTransformer):
 
 
 def assertions(tree) -> list[str]:
-    """Every assertion and every test function in a Python file, as text that can be compared."""
-    return sorted(ast.dump(n) for n in ast.walk(tree) if isinstance(n, ast.Assert)
-                  or isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test")
-                  or isinstance(n, ast.Call) and re.match(r"_*assert|fail(If|Unless)?$", getattr(n.func, "attr", getattr(n.func, "id", ""))))
+    """Every assertion in a Python file, and every test function that makes one, as text that can be compared. (A name is
+    not enough: test_statistic() may well be the work.)"""
+    def asserts(n):
+        return isinstance(n, ast.Assert) or isinstance(n, ast.Call) and re.match(
+            r"_*assert|(fail(If|Unless)?|raises|warns|AssertionError)$", getattr(n.func, "attr", getattr(n.func, "id", "")))
+    return sorted(ast.dump(n) for n in ast.walk(tree) if asserts(n) or isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+                  and n.name.startswith("test") and any(map(asserts, ast.walk(n))))
 
 
 # Programs that read source code and do not run it.

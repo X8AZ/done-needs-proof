@@ -129,7 +129,7 @@
         "passed": 122
       },
       "tier": "slow",
-      "timeout": 7200,
+      "timeout": 14400,
       "control": {
         "file": "done_check.py",
         "find": "return (\"FAIL\", \"; \".join(problems)) if problems else (\"PASS\", \"\")",

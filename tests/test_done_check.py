@@ -1,6 +1,7 @@
 """Tests for done_check.py. The first seven tests are the v0.1 tests, kept by name and migrated to the 0.2 rules
 (see MIGRATION.md); the rest pin the behaviour behind each promise in THREAT_MODEL.md."""
 
+import ast
 import json
 import os
 import shutil
@@ -1093,6 +1094,10 @@ def test_an_edit_of_the_assertion_is_not_a_control(tmp_path):
                           "from checks import good\nfrom work import total\ngood(total())\nprint('total 3')\n"})
     rc, r = run(tmp_path, [claim(control={"file": "checks.py", "find": "== 3", "replace": "== 4"})], files=files)
     assert rc == 2 and "edits an assertion" in r["g"]["detail"]
+    named = {"work.py": "def test_statistic():\n    return 3\n", "check.py": "from work import test_statistic as total\nprint('total', total())\n"}
+    assert run(tmp_path / "b", [claim()], files=named)[0] == 0                         # work that is only named like a test
+    for text in ("def test_a():\n    want = 3\n    assert f() == want\n", "def test_a():\n    want = 3\n    with raises(E):\n        f(want)\n"):
+        assert dc.assertions(ast.parse(text)) != dc.assertions(ast.parse(text.replace("3", "4")))
 
 
 def test_a_linter_may_be_shown_broken_code(tmp_path):
