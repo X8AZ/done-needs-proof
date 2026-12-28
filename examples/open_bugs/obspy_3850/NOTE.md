@@ -57,12 +57,11 @@ in the module's example output (by arithmetic, not by reading that file again), 
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6) wrote the patch, the test and this note. A second run of the
-same model, which did not write it, tried 15 more inputs and re-ran the tests. No person has reviewed it, and nothing
-has been sent.
+An AI (Claude Opus 5.6) wrote the patch, the test and this note. A second run of the same model,
+which did not write it, tried 15 more inputs and re-ran the tests. No person has reviewed it, and nothing has been sent.
 
 The pull request template has a section "AI used?": "If AI tools were used in creating the PR please indicate here how
 they were used". The project also asks for a word in the issue before a pull request, a test, a changelog line, and
-**bug fixes against the latest maintenance branch**. This patch was made on `master`; its changelog line does
-not apply to `maintenance_1.6.x` and has to be placed by hand. The rest applies there, and the ALSEP tests pass. The reporter asked in the issue whether a pull request from them would be welcome, so
-ask there first.
+**bug fixes against the latest maintenance branch**. This patch was made on `master`; its changelog line does not
+apply to `maintenance_1.6.x` and has to be placed by hand. The rest applies there, and the ALSEP tests pass. The
+reporter asked in the issue whether a pull request from them would be welcome, so ask there first.

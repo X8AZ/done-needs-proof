@@ -48,9 +48,9 @@
         "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1977-01-01T12:00:00.000000Z",
         "3 PSE S14 last day of leap 1976, day 366.5: 10 traces S14 1976-12-31T12:00:00.000000Z",
         "4 PSE S15 on its first allowed day, 212.5 of 1971: 10 traces S15 1971-07-31T12:00:00.000000Z",
-        "5 PSE S15 the day before, 211.5 of 1971: 0 traces",
+        "5 PSE S15 the day before, 211.5 of 1971: 0 traces  no traces",
         "8 Event tape, day 100.5 of 1973: 10 traces S14 1973-04-10T12:00:00.000000Z",
-        "10 WTN day 274.5 of 1977 (October 1): 0 traces",
+        "10 WTN day 274.5 of 1977 (October 1): 0 traces  no traces",
         "11 WTN last millisecond of September 30, 1977: 18 traces S12,S15 1977-09-30T23:59:59.753000Z"
       ],
       "timeout": 600,
