@@ -1,0 +1,115 @@
+{
+  "ran_at": "2026-12-28T13:21:22+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/similarity_ts_5/claims.json",
+    "sha256": "81f6bee9bee94f9249cf920f6be86abef9864dd73fbccca8dad9d8440466038f"
+  },
+  "tree": "git commit 013dcc30bb26, working files match it",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "SIMILARITYTS-5-1",
+      "claim": "At commit 8db2ac4f726b the report's input gives nan from Kl.kl_divergence and Js().compute_distance; with patch.diff applied both are finite and no warning is raised",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'similarity_ts @ git+https://github.com/alejandrofdez-us/similarity-ts@8db2ac4f726be5d02c461c09212cb5bd6018d05f' --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report's input: kl nan, js nan, warnings 6",
+        "FAIL a nearly flat series: kl nan, js nan, warnings 2",
+        "FAIL all samples equal: kl 0.405465, js 0.405465, warnings 6",
+        "after the patch: exit 0",
+        "ok   the report's input: kl 0.405465, js 0.405465, warnings 0",
+        "ok   a nearly flat series: kl 6.235761, js 5.740899, warnings 0",
+        "ok   all samples equal: kl 0.405465, js 0.405465, warnings 0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "lambda r_i: r_i - pr if r_i > pr else eps",
+        "replace": "lambda r_i: eps if r_i == 0 else r_i - pr"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after the patch: exit 0\n  ok   the report's input: kl 0.405465, js 0.405465, warnings 0\n  ok   a nearly flat series: kl 6.235761, js 5.740899, warnings 0\n  ok   all samples equal: kl 0.405465, js 0.405465, warnings 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'lambda r_i: r_i - pr if r_i > pr else eps' replaced by 'lambda r_i: eps if r_i == 0 else r_i - pr' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 3.8
+    },
+    {
+      "id": "SIMILARITYTS-5-2",
+      "claim": "On 6,000 random inputs patch.diff leaves no result non-finite, changes nothing for data without duplicates, and changes a finite value only where the old code divided one negative distance by another; the whole tool, which stopped on nearly flat data, runs",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'similarity_ts @ git+https://github.com/alejandrofdez-us/similarity-ts@8db2ac4f726be5d02c461c09212cb5bd6018d05f' --with numpy==2.5.5 --with scipy==1.18.1 python other_inputs.py",
+      "expect_all": [
+        "no duplicates: 2000 same value",
+        "rounded to a grid: 447 not finite before, finite after, 1553 same value",
+        "mostly flat: 606 changed, was negative / negative, 136 not finite before, finite after, 1258 same value",
+        "whole tool before: AssertionError: Both samples must be consistent in shape.",
+        "whole tool after: kl 8.537155"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "lambda s_i: s_i - ps if s_i > ps else eps",
+        "replace": "lambda s_i: s_i - ps if s_i > ps else 2 * eps"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "rounded to a grid: 447 not finite before, finite after, 1553 same value\nmostly flat: 606 changed, was negative / negative, 136 not finite before, finite after, 1258 same value\nwhole tool before: AssertionError: Both samples must be consistent in shape.\nwhole tool after: kl 8.537155",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'lambda s_i: s_i - ps if s_i > ps else eps' replaced by 'lambda s_i: s_i - ps if s_i > ps else 2 * eps' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 28.3
+    },
+    {
+      "id": "SIMILARITYTS-5-3",
+      "claim": "In the recorded runs of the project's eight usage examples nothing changed (this recounts the record, it does not re-run them; the project has no tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 8 of 8 scripts ended normally, 204 figures",
+        "after: 8 of 8 scripts ended normally, 204 figures",
+        "scripts whose exit code, printed output, figure count or errors changed: 0"
+      ],
+      "control": {
+        "file": "examples_before_after.json",
+        "find": "\"cc_plot.py\": [\n   {\n    \"exit\": 0",
+        "replace": "\"cc_plot.py\": [\n   {\n    \"exit\": 1"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "before: 8 of 8 scripts ended normally, 204 figures\nafter: 8 of 8 scripts ended normally, 204 figures\nscripts whose exit code, printed output, figure count or errors changed: 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"cc_plot.py\": [\\n   {\\n    \"exit\": 0' replaced by '\"cc_plot.py\": [\\n   {\\n    \"exit\": 1' in examples_before_after.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
