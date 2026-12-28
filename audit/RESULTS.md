@@ -15,21 +15,22 @@ Many public repositories now carry a file that tells AI coding agents how to wor
   and 9.7% of general repositories as sorted; corrected, 21.8 or 23.9% (14.4 to 30.7) and 13.3 or 16.9% (8.1 to 25.3).
 
 "Corrected" comes in two values on purpose; [the reason is below](#why-there-are-two-corrected-values).
-Every label in this audit, and both readings it is checked against, came from a language model. No person has checked them.
+The labels for B to F, and both readings that all labels were checked against, came from a language model (A and A_CMD were sorted by
+keywords). No person has checked them.
 
 ## The question
 
-Of the public repositories that have instructions for AI agents, how many tell the agent to:
+Of the public repositories that have instructions for AI agents, in how many do those instructions:
 
 | | Rule |
 |---|---|
 | A | mention tests at all |
-| A_CMD | use a test command that is given in the file |
-| B | run the tests before calling the work done |
-| C | show what was run, or never claim a pass without running it |
-| D | not weaken, skip or delete tests to get a pass |
-| E | have someone other than the author review the change |
-| F | check results against known or independent values, not against the code's own output |
+| A_CMD | give a command that runs the tests |
+| B | tell the agent to run the tests before calling the work done |
+| C | tell it to show what was run, or never to claim a pass without running it |
+| D | forbid weakening, skipping or deleting tests to get a pass |
+| E | require a review by someone other than the author |
+| F | ask for checks against known or independent values, not against the code's own output |
 
 [RULES.md](RULES.md) defines each one, with examples that count and examples that do not. A repository meets a rule if any of its
 instruction files does. We measured what the files say, not whether agents obey them or whether the projects' own practice is good.
