@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "id": "COFFEA-1710-1",
+      "claim": "With ignore_missing=True, bins without a correction give 1 in the issue's example, when the last formula depends on x, when every bin is missing and for a jagged awkward array; bins that have a correction keep it",
+      "cmd": "python reproduce.py",
+      "expect_all": [
+        "ok    issue's example: got [2. 1.], wanted [2 1]",
+        "ok    last formula depends on x: got [2. 1.], wanted [2 1]",
+        "ok    every bin missing: got [1. 1.], wanted [1 1]",
+        "ok    jagged awkward array: got [2, 1, 1], wanted [2 1 1]",
+        "ok    nothing missing: got [2.  9.5], wanted [2.  9.5]",
+        "wrong: 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/lookup_tools/dense_mapped_lookup.py",
+        "find": "                    raise ValueError(\"No correction was available for some items\")\n                continue\n",
+        "replace": "                    raise ValueError(\"No correction was available for some items\")\n"
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1710-2",
+      "claim": "In the b-tag file from the project's own tests, the four shifts that exist for light jets only give 1 for c and b jets, not the light-jet value",
+      "cmd": "python reproduce.py",
+      "expect_all": [
+        "ok    b-tag file, up_correlated for light, c and b jets: got [1.1522 1.     1.    ], wanted [1.1522 1.     1.    ]",
+        "ok    b-tag file, down_correlated for c and b jets: got [1. 1.], wanted [1 1]",
+        "ok    b-tag file, up_uncorrelated for c and b jets: got [1. 1.], wanted [1 1]",
+        "ok    b-tag file, down_uncorrelated for c and b jets: got [1. 1.], wanted [1 1]",
+        "wrong: 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/lookup_tools/dense_mapped_lookup.py",
+        "find": "                    raise ValueError(\"No correction was available for some items\")\n                continue\n",
+        "replace": "                    raise ValueError(\"No correction was available for some items\")\n"
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1710-3",
+      "claim": "Without ignore_missing, a bin without a correction still raises the same ValueError",
+      "cmd": "python reproduce.py",
+      "expect_all": [
+        "ok    without ignore_missing: ValueError: No correction was available for some items",
+        "wrong: 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/lookup_tools/dense_mapped_lookup.py",
+        "find": "                if not ignore_missing:\n                    raise ValueError(\"No correction was available for some items\")\n",
+        "replace": ""
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1710-4",
+      "claim": "The new regression test passes, and fails without the fix",
+      "cmd": "python -m pytest -q tests/test_lookup_tools.py -k ignore_missing",
+      "expect_tests": {
+        "passed": 2,
+        "deselected": 22
+      },
+      "control": {
+        "file": "src/coffea/lookup_tools/dense_mapped_lookup.py",
+        "find": "                    raise ValueError(\"No correction was available for some items\")\n                continue\n",
+        "replace": "                    raise ValueError(\"No correction was available for some items\")\n"
+      },
+      "author": "claude-opus-5-6"
+    }
+  ]
+}

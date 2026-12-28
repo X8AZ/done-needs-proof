@@ -1,0 +1,109 @@
+{
+ "issue": "scikit-hep/coffea#1710",
+ "title": "dense_mapped_lookup._evaluate(..., ignore_missing=True) evaluates self._formulas[-1] instead of returning 1.0",
+ "repo": "https://github.com/scikit-hep/coffea",
+ "commit": "e9946b810274a0b43f36458895103fe236fef41b",
+ "commit_date": "2026-12-24",
+ "licence": "BSD-3-Clause",
+ "ran_at": "2026-12-28 UTC",
+ "written_by": "AI (claude-opus-5-6)",
+ "steps": [
+  "clone at depth 1; no tags at that depth, so the version was set by hand to 2026.12.0 for the install",
+  "tests/ moved out of the working copy straight after the clone; put back, unread, only to run the baseline before any project code was read, then moved out again",
+  "bug reproduced; cause found; fix written; the four b-tag csv files in tests/samples were read as data at this point, not the test code",
+  "tests/ put back; regression test written; the same tests run again with the patch",
+  "source and tests reset to the commit, reproduce.py run; patch.diff applied, reproduce.py run again; claims.json run with done_check.py"
+ ],
+ "cause": "Bins without a correction are marked -1. With ignore_missing=True the loop did not raise for them but went on to self._formulas[-1], the last formula, and wrote its value over the default 1.",
+ "patch": {
+  "file": "patch.diff",
+  "source_lines": {
+   "added": 4,
+   "removed": 2
+  },
+  "test_lines": {
+   "added": 22,
+   "removed": 0
+  }
+ },
+ "reproduce": {
+  "command": "python reproduce.py",
+  "before": "exit 1, 8 WRONG lines of 10",
+  "after": "exit 0, 10 ok lines of 10"
+ },
+ "regression_test": {
+  "command": "python -m pytest tests/test_lookup_tools.py -k ignore_missing",
+  "before_fix": "2 failed",
+  "after_fix": "2 passed"
+ },
+ "suites": {
+  "record": "outcomes.json, every test id with its outcome before and after",
+  "near": {
+   "command": "python -m pytest -v -n0 --timeout 300 tests/test_lookup_tools.py tests/test_btag.py",
+   "before": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+   },
+   "after": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_ids_whose_outcome_changed": {},
+   "test_ids_new": {
+    "tests/test_lookup_tools.py::test_dense_mapped_lookup_ignore_missing[9.5]": "passed",
+    "tests/test_lookup_tools.py::test_dense_mapped_lookup_ignore_missing[9.5 + x]": "passed"
+   }
+  },
+  "wide": {
+   "command": "python -m pytest -v -n0 --timeout 180 -m \"not dask_client and not network\" tests/test_jetmet_tools.py tests/test_jetmet_correctionlib_adapters.py tests/test_tracing.py tests/test_util.py tests/test_systematics.py tests/test_lumi_tools.py tests/test_accumulators.py",
+   "before": {
+    "passed": 84,
+    "failed": 0,
+    "skipped": 0
+   },
+   "after": {
+    "passed": 84,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_ids_whose_outcome_changed": {},
+   "test_ids_new": {}
+  }
+ },
+ "totals": {
+  "passed_before": 107,
+  "failed_before": 0,
+  "passed_after": 109,
+  "failed_after": 0
+ },
+ "not_graded": [
+  "the whole test suite: in the coffea_1712 run on this machine it had reached 8% after 9 minutes",
+  "6 tests marked dask_client or network in the wide files",
+  "ignore_missing=True on dask or graphed arrays"
+ ],
+ "claims_check": {
+  "checker": "done_check 0.2",
+  "counts": {
+   "PASS": 4,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  },
+  "tree": "checkout with patch.diff, reproduce.py, claims.json and done_check.py committed locally"
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "numpy": "2.5.5",
+  "numba": "0.68.1",
+  "awkward": "2.16.0",
+  "pandas": "3.1.2",
+  "correctionlib": "2.9.0",
+  "dask": "2025.3.1",
+  "dask-awkward": "2026.2.1",
+  "graphed": "0.0.12",
+  "pytest": "9.2.0"
+ },
+ "sent_upstream": false
+}
