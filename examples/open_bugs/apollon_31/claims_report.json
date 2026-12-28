@@ -1,0 +1,118 @@
+{
+  "ran_at": "2026-12-28T23:56:46+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/apollon_31/claims.json",
+    "sha256": "775bf86621ef6d290997b5f1cf31a19ea7be413d68714a775c3500136900933f"
+  },
+  "tree": "git commit 41d62f3845e1, working files match it",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "APOLLON-31-1",
+      "claim": "At commit 759fa5c0c932 bandpass_filter only multiplies (n, 1) input by b[0] and reaches 3.5e+186 on noise with a 20-60 Hz band; with patch.diff (n, 1) input gives the 1-D result, the output stays below 1 and a 40 Hz tone passes with gain 1",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with numpy==2.6.0 --with scipy==1.18.1 --with matplotlib==3.11.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL (n, 1) noise, 100-1000 Hz: only multiplied by b[0]: True; same as the 1-D result: False",
+        "  FAIL 1-D noise, 20-60 Hz: largest output 3.5e+186 after 1 s",
+        "after the patch: exit 0",
+        "  ok   (n, 1) noise, 100-1000 Hz: only multiplied by b[0]: False; same as the 1-D result: True",
+        "  ok   1-D noise, 20-60 Hz: largest output 0.14 after 1 s",
+        "  ok   40 Hz tone, 20-60 Hz: gain 1"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return _scs.sosfilt(sos, x, axis=0)",
+        "replace": "+    return _scs.sosfilt(sos, x, axis=-1)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after the patch: exit 0\n  ok   (n, 1) noise, 100-1000 Hz: only multiplied by b[0]: False; same as the 1-D result: True\n  ok   1-D noise, 20-60 Hz: largest output 0.14 after 1 s\n  ok   40 Hz tone, 20-60 Hz: gain 1",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    return _scs.sosfilt(sos, x, axis=0)' replaced by '+    return _scs.sosfilt(sos, x, axis=-1)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 27.8
+    },
+    {
+      "id": "APOLLON-31-2",
+      "claim": "The measured frequency response is within 0.001 of the Butterworth formula in 51 of 90 combinations of sample rate, band and order before the patch and in all 90 after it",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with numpy==2.6.0 --with scipy==1.18.1 --with matplotlib==3.11.2 python check_patch.py --more",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  response within 0.001 of the formula: 51 of 90 settings; largest error among them 0.0006",
+        "after the patch: exit 0",
+        "  response within 0.001 of the formula: 90 of 90 settings; largest error among them 1e-10"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return _scs.sosfilt(sos, x, axis=0)",
+        "replace": "+    return _scs.sosfilt(sos[:1], x, axis=0)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  note scalar: ValueError: x must be at least 1-D\n  note band (0, 100): ValueError: filter critical frequencies must be greater than 0\n  note band (100, 22050): ValueError: Digital filter critical frequencies must be 0 < Wn < 1\n  note band (1000, 100): ValueError: Wn[0] must be less than Wn[1]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    return _scs.sosfilt(sos, x, axis=0)' replaced by '+    return _scs.sosfilt(sos[:1], x, axis=0)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 58.4
+    },
+    {
+      "id": "APOLLON-31-3",
+      "claim": "In the recorded runs of the project's test suite with hypothesis' time limit off, no test id changed outcome or disappeared in either environment; with the limit on, one unrelated test ran over it after the patch in one environment (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "python3.11-numpy1.23.5 no deadline",
+        "  before: 82 passed, 9 failed, 0 skipped, 1 error",
+        "  after: 84 passed, 9 failed, 0 skipped, 1 error",
+        "python3.12-numpy2.6.0 no deadline",
+        "  before: 65 passed, 8 failed, 0 skipped, 3 error",
+        "  after: 67 passed, 8 failed, 0 skipped, 3 error",
+        "  ids whose outcome changed: 1 tests.som.test_utilities.TestSamplePca::test_x (passed to failed)"
+      ],
+      "expect_regex": "\\s*ids whose outcome changed: 0",
+      "control": {
+        "file": "outcomes.json",
+        "find": "{\n\"python3.11-numpy1.23.5 no deadline\": {",
+        "replace": "{\n\"python3.11-numpy1.23.5 no deadline\": {\n\"control\": [\n\"passed\",\n\"failed\"\n],"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  after: 66 passed, 9 failed, 0 skipped, 3 error\n  ids whose outcome changed: 0\n  ids that disappeared: 0\n  new ids: tests.signal.test_filter.TestBandpassFilter::test_filters_each_channel_along_time (passed) tests.signal.test_filter.TestBandpassFilter::test_low_cutoffs_pass_band_centre (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'{\\n\"python3.11-numpy1.23.5 no deadline\": {' replaced by '{\\n\"python3.11-numpy1.23.5 no deadline\": {\\n\"control\": [\\n\"passed\",\\n\"failed\"\\n],' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
