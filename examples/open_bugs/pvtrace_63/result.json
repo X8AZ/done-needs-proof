@@ -9,7 +9,7 @@
     "id": "danieljfarrell/pvtrace#63",
     "title": "Distribution: CDF ignores the x spacing, so sampling is wrong on non-uniform grids",
     "opened": "2026-10-30",
-    "source_read": "only the row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue body suggests a fix; that part was not in the row and was not looked up."
+    "source_read": "The author of the patch read only the row in ../candidates_2.jsonl, a page-reading model's summary, which said the issue suggests a fix without giving it. The reviewer looked it up afterwards: np.cumsum(0.5 * (y[:-1] + y[1:]) * np.diff(x)), the same change."
   },
   "is_it_intended": "No. The docstring says y holds 'vertex values at the bin edges', and calling the object interpolates y in straight lines between the points, so the probability of an interval is its area. The code added the mean heights without the widths.",
   "contamination_controls": [
@@ -153,7 +153,8 @@
     "note": "Needs the compiled engine, so it is not in claims.json. The engine takes its emission table from Distribution._cdf (pvtrace/engine/compiler.py) and is fixed by the same line."
   },
   "behaviour_changes": [
-    "Simulations with an uneven emission spectrum, or an uneven spectrum on a light source, will give different results. Evenly spaced spectra agree with the exact answer to about 1e-15 before and after, though the last digit of a seeded draw may differ."
+    "Simulations with an uneven emission spectrum, or an uneven spectrum on a light source, will give different results. Evenly spaced spectra agree with the exact answer to about 1e-15 before and after, though the last digit of a seeded draw may differ.",
+    "Distribution(x, y) with y a pandas Series now raises ValueError when created. Before, it could be created and called for a value, but sample and lookup raised ValueError."
   ],
   "limits": [
     "One platform, one Python version.",
@@ -162,5 +163,72 @@
     "No person has reviewed it."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed"
+  "status": "fixed",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "patch.diff: unchanged.",
+      "NOTE.md said we could not say whether the issue's suggested fix is the same as this one. It is the same line, and NOTE.md now says so and credits the reporter.",
+      "NOTE.md now names a side effect that was missed: y as a pandas Series used to work for reading a value and now raises when the object is created.",
+      "NOTE.md said nobody had checked whether 3.0.0 is released. Checked: PyPI's latest is 2.1.6 and the repository has no 3.0.0 tag."
+    ],
+    "already_fixed_upstream": {
+      "answer": "no",
+      "how": "Issue page and both pages of the pull request list read through a page-reading model: issue open, no comments, nothing linked, 0 open and 27 closed pull requests, none about this by title. In a clone, the default branch is still the recorded commit. No branch or pull request ref contains np.diff(x) or a trapezoid call in distribution.py.",
+      "note": "Git has refs for pull requests 61 and 62 (October 2026) whose pages answer 404 and which the list does not show. They change lsc.py, its test, the README and tutorials, not this file."
+    },
+    "setup": "fresh clone at the recorded commit, fresh Python 3.12 environment with the recorded package versions, wheels only, engine built once and the same binary used in both trees",
+    "reproduce": {
+      "without_patch": "exit 1, 5 FAIL lines of 7",
+      "with_patch": "exit 0, 7 ok lines of 7"
+    },
+    "suite": {
+      "without_engine": {
+        "before": {
+          "passed": 102,
+          "failed": 0,
+          "skipped": 15
+        },
+        "after": {
+          "passed": 103,
+          "failed": 0,
+          "skipped": 15
+        }
+      },
+      "with_engine": {
+        "before": {
+          "passed": 113,
+          "failed": 0,
+          "skipped": 4
+        },
+        "after": {
+          "passed": 114,
+          "failed": 0,
+          "skipped": 4
+        }
+      },
+      "compared_with_outcomes_json": "the same outcome for every test id in all four runs"
+    },
+    "new_test": "fails without the source change, passes with it",
+    "both_engines": "re-run before and after; the four lines match both_engines.txt",
+    "other_inputs": {
+      "file": "review_inputs.py",
+      "claim": "PVTRACE-63-4",
+      "tried": 19,
+      "judged": 18,
+      "wrong_before": 14,
+      "wrong_after": 0,
+      "not_judged": "y as a pandas Series, which fails in a different place after the patch (see behaviour_changes)"
+    },
+    "callers": "All uses of Distribution, lookup, sample and _cdf in the package, tests and example notebooks were listed. Luminophore.emit, SpectrumWavelengthMask, the engine's compiler and its bulk emission all need a true cumulative probability; absorption only reads values and is unaffected. Every caller that sets its own x uses linspace or arange. None compensates for the missing width.",
+    "right_fix_in_right_place": "Yes. The cumulative sum is built in this one place and both tracers read it; the docstring treats y as heights at the edges, so an interval's weight is its area. hist=True takes y as weights and is rightly left alone, as the issue also says.",
+    "not_done": [
+      "No other platform or Python version.",
+      "The three long-running tests the project skips were not run.",
+      "The issue was read through a page-reading model, not word for word."
+    ],
+    "private_details": "none found in the folder"
+  }
 }

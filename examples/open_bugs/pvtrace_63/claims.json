@@ -61,6 +61,24 @@
         "replace": "\"tests/test_distibution.py::TestDistribution::test_sample_range\": [\"passed\", \"failed\", \"passed\", \"passed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PVTRACE-63-4",
+      "claim": "18 further inputs chosen by a reviewer who did not write the patch: 14 are wrong before patch.diff and none after",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'pvtrace @ git+https://github.com/danieljfarrell/pvtrace@788d5fffb13ec479a533e29fa4f0e04b7f293f77' --with numpy==2.5.5 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "14 of 18 wrong",
+        "after the patch: exit 0",
+        "0 of 18 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "* 0.5 * np.diff(x))",
+        "replace": "* 0.5 * np.ones(len(x) - 1))"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
