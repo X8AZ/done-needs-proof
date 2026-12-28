@@ -106,9 +106,40 @@
   "other_inputs": "other_inputs.txt: 22 kinds of lookup, before and after (check_patch.py other_inputs.py)",
   "not_done": [
     "CHANGELOG.md line, which needs a pull request number",
-    "no check for an existing pull request; the reporter offered one",
-    "hdmf-zarr's tests and Zarr files",
-    "no second reviewer yet, agent or person"
+    "hdmf-zarr's own tests",
+    "no person has reviewed it"
   ],
-  "sent_upstream": false
+  "sent_upstream": false,
+  "review": {
+    "by": "a second AI agent (Claude Opus 5.6) that did not write the patch",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right, in the right place, and was not changed. NOTE.md said the changed lookup always raised before, which is false for np.int8(-128) on 128 rows, and left open whether a pull request exists and whether Zarr files work; all three are now answered.",
+    "corrected": [
+      "NOTE.md: the np.int8 exception, the search for pull requests, Zarr files, Units.get_unit_obs_intervals, the changelog and who reviewed it.",
+      "review_inputs.py, review_inputs.txt and claim HDMF-1625-4 added; not_done above updated."
+    ],
+    "already_fixed_upstream": {
+      "answer": "No fix was found. The issue is open with no comment, assignee or linked pull request.",
+      "read_with": "page-reading model summaries of the issue page and of the 25 most recently updated pull requests; git fetch of open pull requests 1492, 1600, 1634, 1636, 1637, 1638, 1642, 1643, 1644, 1645, 1647 and 1648, all of which keep the faulty line, as does every remote branch. dev is still the recorded commit. The source part of the patch also applies on 1634, 1636, 1637, 1645, 1647 and 1648."
+    },
+    "re_run": {
+      "where": "fresh clone at the recorded commit, fresh Python 3.13 environment with the recorded package versions",
+      "reproduce": "exit 1 without the patch, exit 0 with it",
+      "suite": "before 1975 passed, 0 failed, 82 skipped, 1 xfailed; after 1976 passed, 0 failed, 82 skipped, 1 xfailed; every test id has the outcome recorded in outcomes.json",
+      "new_test_without_the_fix": "353 passed, 12 skipped, 1 failed (the new test)",
+      "pynwb_suite": "846 passed, 0 failed, 14 skipped before and after; every test id as in pynwb_outcomes.json. The shell that started the unpatched run was killed, but the run itself finished.",
+      "pynwb_4_2_0": "get_unit_spike_times(-2) on two units: IndexError without the patch, the first unit's times with it",
+      "gallery": "7 tests OK before and after",
+      "style": "ruff check src tests and codespell on the two changed files: nothing reported",
+      "wheel": "hdmf/common/table.py of the 6.3.0 wheel is byte-identical to the recorded commit's",
+      "speed": "index[:] on 20,000 rows, index in an HDF5 file, process time, four each, no script kept: 0.12-0.16 s before, 0.10-0.14 s after, 0.14 s with the length read for every index. Same order as recorded; the absolute times above were not reached.",
+      "other_inputs": "other_inputs.py gave the output in other_inputs.txt again"
+    },
+    "inputs_tried": 22,
+    "inputs": "review_inputs.py, output in review_inputs.txt: 16 of 22 wrong before, 0 after; the other 6 are the same before and after",
+    "callers": "__get_slice is private and called only from __getitem_helper and get in the same class. Slices and boolean masks reach it as non-negative numbers. The one 'except IndexError' in hdmf (DynamicTable row selection) only rewords the message; hdmf-zarr and PyNWB 4.3.0 have none. PyNWB's workaround makes the index positive first, so it is unaffected.",
+    "right_place": "Yes. It is the one function that turns a row number into a start and an end, so every kind of table and file is covered. Adding the length to a negative index, as the report suggests, would also be right with a range check but takes more code; a maintainer may prefer it as a matter of style.",
+    "private_details": "none found in this folder; claims_report.json holds the local folder path of the checker, as in the other examples"
+  }
 }

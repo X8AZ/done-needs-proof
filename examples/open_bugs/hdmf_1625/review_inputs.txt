@@ -1,0 +1,48 @@
+before the patch: exit 1
+  FAIL 300 random rows, some empty, more values than fit in uint8: 605 of 606 right; wrong: [-300]
+  FAIL all rows empty: 11 of 12 right; wrong: [-3]
+  ok   no rows: 6 of 6 right
+  FAIL index wrapped in H5DataIO, not yet written: 23 of 24 right; wrong: [-9]
+  FAIL 128 rows, np.int8(-128): 0 of 1 right; wrong: [[]]
+  FAIL list with the first row twice, [-3, 0, -1]: 0 of 1 right; wrong: ['IndexError']
+  ok   slice [-3:-1]: 1 of 1 right
+  ok   slice [::-1]: 1 of 1 right
+  ok   boolean mask: 1 of 1 right
+  ok   list with one row too far, [-1, -4]: 1 of 1 right
+  FAIL triply ragged column: 11 of 12 right; wrong: [-3]
+  FAIL triply ragged column after another add_row: 13 of 14 right; wrong: [-4]
+  FAIL ragged EnumData: 11 of 12 right; wrong: [-3]
+  FAIL table.get(i, df=False): 11 of 12 right; wrong: [-3]
+  FAIL table[[-3, -1]]: 0 of 1 right; wrong: ['IndexError']
+  ok   region into a ragged table: 12 of 12 right
+  FAIL HDF5 file, column: 11 of 12 right; wrong: [-3]
+  FAIL HDF5 file, whole row: 11 of 12 right; wrong: [-3]
+  FAIL Zarr file, column: 11 of 12 right; wrong: [-3]
+  FAIL Zarr file, whole row: 11 of 12 right; wrong: [-3]
+  FAIL HDF5 file opened with 'a', after add_row: 13 of 14 right; wrong: [-4]
+  FAIL PyNWB Units.get_unit_obs_intervals: 11 of 12 right; wrong: [-3]
+  inputs that are wrong: 16
+after the patch: exit 0
+  ok   300 random rows, some empty, more values than fit in uint8: 606 of 606 right
+  ok   all rows empty: 12 of 12 right
+  ok   no rows: 6 of 6 right
+  ok   index wrapped in H5DataIO, not yet written: 24 of 24 right
+  ok   128 rows, np.int8(-128): 1 of 1 right
+  ok   list with the first row twice, [-3, 0, -1]: 1 of 1 right
+  ok   slice [-3:-1]: 1 of 1 right
+  ok   slice [::-1]: 1 of 1 right
+  ok   boolean mask: 1 of 1 right
+  ok   list with one row too far, [-1, -4]: 1 of 1 right
+  ok   triply ragged column: 12 of 12 right
+  ok   triply ragged column after another add_row: 14 of 14 right
+  ok   ragged EnumData: 12 of 12 right
+  ok   table.get(i, df=False): 12 of 12 right
+  ok   table[[-3, -1]]: 1 of 1 right
+  ok   region into a ragged table: 12 of 12 right
+  ok   HDF5 file, column: 12 of 12 right
+  ok   HDF5 file, whole row: 12 of 12 right
+  ok   Zarr file, column: 12 of 12 right
+  ok   Zarr file, whole row: 12 of 12 right
+  ok   HDF5 file opened with 'a', after add_row: 14 of 14 right
+  ok   PyNWB Units.get_unit_obs_intervals: 12 of 12 right
+  inputs that are wrong: 0

@@ -62,6 +62,28 @@
         "replace": "\"tests.unit.common.test_table.TestVectorIndex::test_init_data\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "HDMF-1625-4",
+      "claim": "In 22 further kinds of lookup chosen by a reviewer (random rows, triply ragged, EnumData, HDF5 and Zarr files, PyNWB's Units.get_unit_obs_intervals and others), every index from before the first row to past the last behaves as on a plain Python list with the patch; without it 16 kinds are wrong",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with hdmf==6.3.0 --with hdmf-zarr==0.14.1 --with pynwb==4.3.0 --with zarr==3.5.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "inputs that are wrong: 16",
+        "FAIL 128 rows, np.int8(-128): 0 of 1 right; wrong: [[]]",
+        "after the patch: exit 0",
+        "inputs that are wrong: 0",
+        "ok   300 random rows, some empty, more values than fit in uint8: 606 of 606 right",
+        "ok   Zarr file, column: 12 of 12 right",
+        "ok   PyNWB Units.get_unit_obs_intervals: 12 of 12 right"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        start = 0 if is_first else self.data[arg - 1]",
+        "replace": "+        start = 0 if arg == 0 else self.data[arg - 1]"
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
     }
   ]
 }
