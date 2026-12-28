@@ -1,0 +1,11 @@
+[('api_error', 'usage_limit'), ('rate_limit', 'usage_limit'), (None, 'usage_limit')] You've hit your Fable limit · resets 12am (UTC). Switch to another model to continue.
+[('api_error', 'usage_limit'), ('rate_limit', 'usage_limit'), (None, 'usage_limit')] You've hit your Sonnet limit · resets 12am (UTC). Switch to another model to continue.
+[('api_error', 'usage_limit'), ('rate_limit', 'usage_limit'), (None, 'usage_limit')] You've hit your Opus limit · resets 12am (UTC). Switch to another model to continue.
+[('api_error', 'usage_limit'), ('rate_limit', 'usage_limit'), (None, 'usage_limit')] You've hit your Haiku limit · resets 12am (UTC). Switch to another model to continue.
+[('api_error', 'usage_limit'), ('rate_limit', 'usage_limit'), (None, 'usage_limit')] You've hit your Claude Sonnet 5.6 limit · resets 12am (UTC). Switch to another model to continue.
+[('api_error', 'usage_limit'), ('rate_limit', 'usage_limit'), (None, 'usage_limit')] You've hit your weekly limit · resets 12am (UTC). Switch to another model to continue.
+[('api_error', 'usage_limit'), ('rate_limit', 'usage_limit'), (None, 'usage_limit')] You've hit your session limit · resets 12am (UTC). Switch to another model to continue.
+[('usage_limit', 'usage_limit'), ('usage_limit', 'usage_limit'), (None, 'usage_limit')] You've hit your limit · resets 3pm (UTC)
+[('api_error', 'usage_limit'), ('rate_limit', 'usage_limit'), (None, 'usage_limit')] You’ve hit your monthly spend limit · /usage-credits to raise it
+[('usage_limit', 'usage_limit'), ('usage_limit', 'usage_limit'), (None, 'usage_limit')] You're out of usage credits. Switch to another model to continue.
+agent answer mentioning a limit -> (None, '')

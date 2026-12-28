@@ -195,6 +195,7 @@ def test_only_bugs_validated_by_the_cut_off_count(tmp_path, monkeypatch):
     assert M.in_time(rows, "held_back") == {"MADEUP__a", "MADEUP__b", "MADEUP__c"}
     monkeypatch.setattr(C, "TASKS", tmp_path)
     monkeypatch.setattr(describe, "pick", lambda *a: {"description_source": "issue"})
+    (tmp_path / "issues.coverage.jsonl").write_text("")
     for repo, used in (("pydata/xarray", {"MADEUP__a", "MADEUP__c"}), ("sympy/sympy", {"MADEUP__a", "MADEUP__b", "MADEUP__c"})):
         (tmp_path / f"{C.recipe_name(repo)}.tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         tasks, left_out = M.eligible([repo], "auto", {MODEL})
@@ -559,7 +560,7 @@ def test_the_whole_search_on_made_up_rows(tmp_path, monkeypatch, capsys, model):
         results.write_text("".join(json.dumps(r) + "\n" for r in made))
         return S.load_results([results], allow_made_up=True)
 
-    monkeypatch.setattr(G, "eligible", lambda split: (tasks, []))
+    monkeypatch.setattr(G, "eligible", lambda split: (tasks, {"left_out": []}))
     assert G.main(["0", "--dir", str(out), "--model", model]) == 0
     data = run(0)
     with pytest.raises(SystemExit, match="made-up"):                   # the builder's command line never takes made-up rows
@@ -603,7 +604,7 @@ def test_final_by_hand(tmp_path):
     by_arm = {"off": [FD] * 10 + [TD] * 10, "on": [FD] * 12 + [TD] * 8, "v_minimal": [FD] + [TD] * 19}
     p, rows = outcomes("all", "f", 1, by_arm)
     rows = [{**r, "split": "held_back", "repo": "sympy/sympy",         # bugs 0-5 have an original report
-             "description_source": "issue" if int(r["task_id"][9:]) < 6 else "model:claude-opus-5-6/describe-v1"} for r in rows]
+             "description_source": "issue" if int(r["task_id"][9:]) < 6 else "model:claude-opus-5-6/describe-v2"} for r in rows]
     rows.append(row("MADEUP__f0", "off", TD, split="held_back", model="claude-haiku-5-5"))      # a secondary run: ignored
     st = stage_of("final", p, ["off", "on", "v_minimal"], candidates=["v_minimal"], controls=["on", "off"])
     st["queue"].append({"task": "MADEUP__f0", "arm": "off", "model": "claude-haiku-5-5", "repeat": 1, "kind": "all"})
