@@ -7,6 +7,7 @@
     python -m trial.describe import FILE.jsonl --source NAME              # rows: {"task_id", "title", "body"}
     python -m trial.describe check CODEBASE                               # re-run the word check on stored reports
     python -m trial.describe judge IN.jsonl OUT.jsonl [--tasks-dir DIR]   # judge finished reports, write nothing else
+    python -m trial.describe summary FILE.jsonl ..                        # count v2 rows: drafts, verdicts, cost, time
 
 Source "issue" (first choice). trial/fetch_issues.py finds the issue each fix closes in the public GH Archive and
 stores its title and body word for word in trial/tasks/CODEBASE.issues.jsonl. `pick` reads that file directly. The
@@ -28,7 +29,8 @@ writer, a fresh session, with the reasons, up to --attempts drafts:
 
 A draft passes with no leak, nothing missing and plausible. If the attempts run out and the last draft's only fault
 is a "hint", it is kept with report_hint true, so results can be split by it. Everything else is left out, with the
-reason in the row's status. Rows go to trial/tasks/CODEBASE.descriptions.jsonl, with the judge's verdict.
+reason in the row's status: not_describable (the writer says so, or the judge rejects a draft and says that no wording
+could be fair), not_a_bug_report, judge_rejected, leak_rejected. Rows go to trial/tasks/CODEBASE.descriptions.jsonl, with the judge's verdict.
 Rows of version 1 (no judge) stay in that file but `pick` never returns them. Writer and judge are shown the fix, so
 a model that works the bugs is refused as either (MODELS_UNDER_TEST).
 """
@@ -483,6 +485,9 @@ def _write_and_judge(row, task, d, bench, model, judge, attempts, out_dir) -> No
             accept(row, last)
             return
         reject("judge" if problems(v) else "example", reasons, verdict=v)
+        if problems(v) and v.get("cannot_be_fair"):            # another wording would only wear the judge down
+            row.update(status="not_describable", detail=f"judge: {v['cannot_be_fair']}"[:500])
+            return
     if last and last["verdict"]["leak"] == "hint" and not last["verdict"]["missing"] and last["verdict"]["plausible"] == "yes":
         rejected.pop()
         accept(row, last)
@@ -621,6 +626,31 @@ def judge_main(argv) -> int:
     return 0
 
 
+def summary(rows: list[dict]) -> dict:
+    """Counts over version 2 rows, the last one per bug."""
+    rows = list({r["task_id"]: r for r in rows if r.get("judge_model")}.values())
+    ok = [r for r in rows if r["status"] == "ok"]
+    drafts, faults = {}, {}
+    for r in rows:
+        for x in r["rejected_drafts"]:
+            v = x.get("verdict") or {}
+            kinds = {"words": x["stage"] == "words", "format": x["stage"] == "format", "leak": v.get("leak", "none") != "none",
+                     "missing": bool(v.get("missing")), "implausible": v.get("plausible") == "no",
+                     "example": any("the example does not show" in q or "no ```python" in q for q in x["reasons"])}
+            for k in (k for k, on in kinds.items() if on):
+                faults[k] = faults.get(k, 0) + 1
+        for n in range(1, r["attempts"] + 1):
+            drafts.setdefault(n, [0, 0])[1] += 1
+            drafts[n][0] += r["status"] == "ok" and n == r["attempts"]
+    n = len(rows) or 1
+    count = lambda key, some: {str(v): sum(1 for r in some if r[key] == v) for v in sorted({r[key] for r in some}, key=str)}
+    return {"bugs": len(rows), "status": count("status", rows), "accepted_of_answers_at_attempt": {k: f"{a} of {b}" for k, (a, b) in sorted(drafts.items())},
+            "faults_in_rejected_drafts": faults, "report_hint": sum(r["report_hint"] for r in ok),
+            "example_shows_problem": count("example_shows_problem", ok), "cost_usd": round(sum(r["cost_usd"] for r in rows), 3),
+            "judge_cost_usd": round(sum(r["judge_cost_usd"] for r in rows), 3), "cost_per_bug": round(sum(r["cost_usd"] for r in rows) / n, 3),
+            "seconds_per_bug": round(sum(r["seconds"] for r in rows) / n, 1)}
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["import"]:
@@ -637,6 +667,10 @@ def main(argv=None) -> int:
                 "title": r.get("title", ""), "body": r["body"], "leak_flags_not_enforced": reasons, "at": C.now()})
             n += 1
         print(f"imported {n} descriptions with source {o.source!r}")
+        return 0
+    if argv[:1] == ["summary"]:
+        for f in argv[1:]:
+            print(f, json.dumps(summary(C.read_jsonl(f)), indent=1))
         return 0
     if argv[:1] == ["judge"]:
         return judge_main(argv[1:])

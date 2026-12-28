@@ -14,12 +14,15 @@ hedged or not? Compare each sentence with the fix. Names need not match: a parap
   isolates the faulty part (such as passing by hand the very value the library gets wrong) although the symptom can be
   shown without it.
 - "gives_it_away": the cause, the place or the repair can be read off the report. This includes a "wish" or "expected
-  behaviour" that is itself the change the fix makes to an internal object or class, stated as a requirement.
+  behaviour" that is itself the change the fix makes to an internal object or class, stated as a requirement, and a
+  report that dictates the maintainers' design: a new helper function with its name and place, or one arbitrary
+  convention among several sensible ones, however politely it is asked for.
 Not a leak: the public function the user called, the input, the wrong output, the exception and its message, the
-correct result, a comparison a user would naturally make (the same call on another common input type, or in a
-similar library), a public argument, function or message wording that the hidden tests themselves
-require and that a user would type or read. If the symptom alone makes the repair obvious, that is not a leak: judge
-what the report adds to the symptom.
+correct result where the inputs, the documentation or plain sense determine it, a comparison a user would naturally
+make (the same call on another common input type, or in a similar library), message wording the hidden tests require,
+a new argument, attribute or method the tests require if it is itself what a user would ask for (an option on a
+function they call, a missing property). If the symptom alone makes the repair obvious, that is not a leak: judge what
+the report adds to the symptom.
 
 (b) MISSING. Suppose an engineer makes everything in the report true, keeps existing documented behaviour, and works
 with ordinary care. Which hidden tests could they still fail, because the report never mentions the behaviour? List
@@ -35,8 +38,9 @@ Also:
 (d) EXAMPLE. From the output below: does the example, run on the unfixed library, show the problem the report
 describes, as the report describes it? "yes", "no", or "not_run" if there is no output. A crash for another reason (a
 missing import, a wrong call, a missing file) or a claimed result that differs from the real one is "no".
-(e) If the hidden tests require something that no report could state without giving the repair away, say what, in
-"cannot_be_fair". Otherwise leave it empty.
+(e) If the hidden tests require something that no report could state without giving the repair away or dictating the
+maintainers' design, say what, in "cannot_be_fair": the bug is then left out of the experiment, whatever the wording.
+Leave it empty if a better report could be fair.
 
 Answer with one JSON object and nothing else:
 

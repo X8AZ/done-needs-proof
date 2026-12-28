@@ -119,6 +119,14 @@ def test_a_bug_that_cannot_be_described_is_left_out_with_the_reason(monkeypatch,
     assert (row["status"], row["detail"], row["title"]) == ("not_describable", "only an internal object changes", "")
 
 
+def test_the_judge_can_end_it_when_no_wording_could_be_fair(monkeypatch, tmp_path):
+    v = verdict(plausible="no", cannot_be_fair="the tests need a helper called evec")
+    row = Script(monkeypatch, tmp_path, [v]).run()
+    assert (row["status"], row["attempts"], row["detail"]) == ("not_describable", 1, "judge: the tests need a helper called evec")
+    row = Script(monkeypatch, tmp_path, [verdict(cannot_be_fair="a remark on a report that passes")]).run()
+    assert row["status"] == "ok"
+
+
 def test_version_1_is_never_given_to_an_agent(tmp_path, monkeypatch):
     monkeypatch.setattr(C, "TASKS", tmp_path)
     old, new = ({"task_id": TID, "description_source": f"model:claude-opus-5-6/describe-{v}", "status": "ok", "title": v, "body": v} for v in ("v1", "v2"))
@@ -135,3 +143,10 @@ def test_models_under_test_may_not_judge():
         for args in (["pint", "--judge", model], ["judge", "a", "b", "--judge", model]):
             with pytest.raises(SystemExit):
                 describe.main(args)
+
+
+def test_summary_counts_the_last_row_of_each_bug(monkeypatch, tmp_path):
+    good = Script(monkeypatch, tmp_path, [verdict(leak="hint", missing=["x"]), verdict()]).run()
+    s = describe.summary([{**good, "status": "judge_rejected"}, good, {**good, "task_id": "b"}, {"task_id": "v1", "status": "ok"}])
+    assert (s["bugs"], s["status"], s["accepted_of_answers_at_attempt"]) == (2, {"ok": 2}, {1: "0 of 2", 2: "2 of 2"})
+    assert s["faults_in_rejected_drafts"] == {"leak": 2, "missing": 2} and s["cost_per_bug"] == 0.04

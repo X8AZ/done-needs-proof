@@ -25,8 +25,10 @@ Write the report so that:
    happens with `max`"); do not turn the tests into a list of requirements. Leave out behaviour that already works or
    that any careful repair would keep.
 4. It names only things a user of the unfixed library could know: public functions, classes, arguments, error
-   messages, documented behaviour. If the tests call a public argument or function that does not exist yet, ask for
-   it by name, as a user requesting a feature would, and say what it should do, not how.
+   messages, documented behaviour. If the tests use a new argument, attribute or method that is itself what a user would
+   ask for (an option on a function they call, a missing property), ask for it by name and say what it should do, not
+   how. A new helper function, or one arbitrary convention among several sensible ones, that the maintainers chose while
+   fixing the problem is their design, not something a user asks for: see NOT_DESCRIBABLE below.
 
 The report must NOT:
 
@@ -50,8 +52,9 @@ Two ways out, instead of a report. Answer with one line and nothing else:
 - `NOT_A_BUG_REPORT: <one-sentence reason>` if the change is not something a user could report as a bug or wish for
   (a pure refactoring with no visible effect, a change to tests or documentation only).
 - `NOT_DESCRIBABLE: <one-sentence reason>` if the tests require something that cannot be stated without giving the
-  repair away, for example the behaviour of an internal object, or a design choice no user would ask for. Do not use
-  this just because the bug is hard to describe.
+  repair away or dictating the maintainers' design: the behaviour of an internal object, a new helper only the
+  maintainers could have named, a convention nobody could guess. Do not use this just because the bug is hard to
+  describe.
 
 Otherwise answer in exactly this format and nothing else:
 
