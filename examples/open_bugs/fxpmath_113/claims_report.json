@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T23:54:33+00:00",
+  "ran_at": "2026-12-28T23:55:00+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/fxpmath_113/claims.json",
-    "sha256": "bcb8ed7612bc4c6d09d0770e123706065f2de0474f973946ec2d4bb6375651f0"
+    "sha256": "21fd6593794c5cfa8f1a6ce641fc6c3f2ac9e5a561087956c08d8fdb9ff72401"
   },
-  "tree": "git commit c91ccdaa86b5, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 0d7e0782b1aa, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 5,
   "counts": {
-    "PASS": 4,
-    "FAIL": 1,
+    "PASS": 5,
+    "FAIL": 0,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -54,7 +54,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 5.4
+      "seconds": 6.0
     },
     {
       "id": "FXPMATH-113-2",
@@ -83,7 +83,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 7.9
+      "seconds": 8.2
     },
     {
       "id": "FXPMATH-113-3",
@@ -111,14 +111,14 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.2
+      "seconds": 0.1
     },
     {
       "id": "FXPMATH-113-4",
       "claim": "With patch.diff, np.greater(x, 1) and np.allclose are right with the default array_op_method and answer on raw values with 'raw', where 8 of 48 plain results differ from NumPy on the real values",
       "cmd": "uv run --quiet --no-project --python 3.13 --with numpy==2.6.0 python check_patch.py --review",
       "expect_all": [
-        "raw: 40 plain results as NumPy gives, 8 not:",
+        "raw: 40 plain results as NumPy gives, 8 not: isin modf divmod frexp unique_i meshgrid histogram broadcast_arrays",
         "int: 48 plain results as NumPy gives, 0 not:",
         "repr: np.greater(x, 1) is ndarray bool array([ True, False, False, False])",
         "raw: np.greater(x, 1) is ndarray bool array([ True, False, False,  True])",
@@ -135,9 +135,14 @@
       "exit": 0,
       "stdout_tail": "repr: np.greater(x, 1) is ndarray bool array([ True, False, False, False])\nrepr: np.allclose(x, its values) is bool  True\nraw: np.greater(x, 1) is ndarray bool array([ True, False, False,  True])\nraw: np.allclose(x, its values) is bool  False",
       "stderr_tail": "",
-      "verdict": "FAIL",
-      "detail": "missing evidence line 'raw: 40 plain results as NumPy gives, 8 not:' (it appears only inside a longer line; evidence must be a whole line)",
-      "seconds": 3.0
+      "control_run": {
+        "broke": "'(tuple, bool)' replaced by '(bool, bool)' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 5.3
     },
     {
       "id": "FXPMATH-113-5",
@@ -165,7 +170,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.2
+      "seconds": 0.1
     }
   ]
 }
