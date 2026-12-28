@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "id": "MATCHMS-1084-1",
+      "claim": "At commit 025630587d91 reduce_to_number_of_peaks(n_max=0) removes every peak of a SpectraCollection, while a single Spectrum raises ValueError; with patch.diff applied both raise the same error, and valid values give the same peak counts as before",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'matchms @ git+https://github.com/matchms/matchms@025630587d917434cd641d1fd2cebf4adb36e368' --with numpy==2.4.6 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL {'n_max': 0}: collection [0, 0], single spectrum ValueError: n_max must be an integer >= 1.",
+        "FAIL peaks in the caller's own collection after n_max=0, clone=False: [0, 0]",
+        "FAIL SpectraProcessor.process_collection with n_max=0: [0, 0]",
+        "after the patch: exit 0",
+        "ok   {'n_max': 0}: collection ValueError: n_max must be an integer >= 1., single spectrum ValueError: n_max must be an integer >= 1.",
+        "ok   {'n_required': -1}: collection ValueError: n_required must be an integer >= 0., single spectrum ValueError: n_required must be an integer >= 0.",
+        "ok   {'n_max': 2}: collection [2, 2], single spectrum [2, 2]",
+        "ok   {}: collection [3, 3], single spectrum [3, 3]",
+        "ok   peaks in the caller's own collection after n_max=0, clone=False: [3, 3]",
+        "ok   SpectraProcessor.process_collection with n_max=0: ValueError: n_max must be an integer >= 1."
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    if n_max < 1:",
+        "replace": "+    if n_max < 0:"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MATCHMS-1084-2",
+      "claim": "In the recorded runs of the project's whole test suite (no network) no test id changed outcome or disappeared; the four new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 4069 passed, 5 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "after: 4073 passed, 5 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_n_max_4[collection]\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_n_max_4[collection]\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

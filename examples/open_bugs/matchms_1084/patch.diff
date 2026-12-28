@@ -1,0 +1,87 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 02051af..a55c110 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ - Corrected wrong order of mz_power and intensity_power in `CosineBlink` [#1060](https://github.com/matchms/matchms/pull/1060).
++- `reduce_to_number_of_peaks` now raises the same `ValueError` for a `SpectraCollection` as for a `Spectrum` when `n_max < 1` or `n_required < 0`. Before, `n_max=0` removed all peaks from a collection [#1084](https://github.com/matchms/matchms/issues/1084).
+ 
+ ## [1.0.0] - 2026-11-19
+ 
+diff --git a/matchms/filtering/peak_processing/reduce_to_number_of_peaks.py b/matchms/filtering/peak_processing/reduce_to_number_of_peaks.py
+index 07c506b..b94d28c 100644
+--- a/matchms/filtering/peak_processing/reduce_to_number_of_peaks.py
++++ b/matchms/filtering/peak_processing/reduce_to_number_of_peaks.py
+@@ -11,6 +11,13 @@ from matchms.typing import SpectrumType
+ logger = logging.getLogger("matchms")
+ 
+ 
++def _validate_number_of_peaks_parameters(n_required: int, n_max: int | float) -> None:
++    if n_required < 0:
++        raise ValueError("n_required must be an integer >= 0.")
++    if n_max < 1:
++        raise ValueError("n_max must be an integer >= 1.")
++
++
+ def _reduce_to_number_of_peaks_spectrum(
+     spectrum_in: SpectrumType,
+     n_required: int = 0,
+@@ -39,11 +46,7 @@ def _reduce_to_number_of_peaks_spectrum(
+         Optionally clone the Spectrum.
+ 
+     """
+-    if n_required < 0:
+-        raise ValueError("n_required must be an integer >= 0.")
+-
+-    if n_max < 1:
+-        raise ValueError("n_max must be an integer >= 1.")
++    _validate_number_of_peaks_parameters(n_required, n_max)
+ 
+     def _set_maximum_number_of_peaks_to_keep():
+         parent_mass = spectrum.get("parent_mass", None)
+@@ -122,6 +125,8 @@ def _reduce_to_number_of_peaks_collection(
+     progress_bar: bool = False,
+ ) -> SpectraCollection | None:
+     """Collection-native implementation of reduce_to_number_of_peaks."""
++    _validate_number_of_peaks_parameters(n_required, n_max)
++
+     peak_counts = collection.fragments.count(axis=1)
+ 
+     keep_rows = peak_counts >= n_required
+diff --git a/tests/filtering/test_reduce_to_number_of_peaks.py b/tests/filtering/test_reduce_to_number_of_peaks.py
+index 2c7c473..2bc56ea 100644
+--- a/tests/filtering/test_reduce_to_number_of_peaks.py
++++ b/tests/filtering/test_reduce_to_number_of_peaks.py
+@@ -291,6 +291,30 @@ def test_reduce_to_number_of_peaks_collection_ratio_desired_missing_parent_mass_
+         reduce_to_number_of_peaks(collection, n_required=1, ratio_desired=0.1)
+ 
+ 
++@pytest.mark.parametrize("as_collection", [False, True], ids=["spectrum", "collection"])
++@pytest.mark.parametrize(
++    "params, expected_msg",
++    [
++        [{"n_max": 0}, "n_max must be an integer >= 1."],
++        [{"n_required": -1}, "n_required must be an integer >= 0."],
++    ],
++    ids=["n_max", "n_required"],
++)
++def test_reduce_to_number_of_peaks_invalid_parameters(params, expected_msg, as_collection):
++    """Invalid peak numbers should raise an exception instead of removing all peaks."""
++    mz = np.array([10, 20, 30, 40], dtype="float")
++    intensities = np.array([0, 1, 10, 100], dtype="float")
++    spectrum_in = SpectrumBuilder().with_mz(mz).with_intensities(intensities).build()
++
++    with pytest.raises(ValueError, match=expected_msg):
++        run_filter_as_spectrum_or_collection(
++            reduce_to_number_of_peaks,
++            spectrum_in,
++            as_collection,
++            **params,
++        )
++
++
+ def test_empty_spectrum():
+     spectrum_in = None
+     spectrum = reduce_to_number_of_peaks(spectrum_in)
