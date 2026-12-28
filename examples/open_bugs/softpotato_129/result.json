@@ -91,9 +91,56 @@
   ],
   "limits": [
     "The report's expected result, as summarised, is a list; the documented dictionary was kept.",
-    "One platform, one Python version.",
+    "The test suite ran on one platform and one Python version.",
     "No person has reviewed this."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed; not yet reviewed by a second agent"
+  "status": "fixed; reviewed by a second agent, which left the patch as it was and corrected NOTE.md",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "patch.diff: unchanged.",
+      "NOTE.md did not say that a function calling a NumPy method on its argument fails for an array though it works for list(array), that masked elements become None, or that datetime64[ns] values become integers. Added.",
+      "NOTE.md did not say what fix the issue suggests, that the CI also runs the notebooks and builds the docs, or that the pull request template asks the sender to confirm a personal check. Added."
+    ],
+    "already_fixed_upstream": "No, as read through a page-reading model on 2026-12-28: the issue is open, with no comments and no linked branch or pull request; the pull request list shows 0 open, and the newest is #132 (merged 1 December). The recorded commit is still the tip of main and no commit message on any branch mentions 129. Only the first of four pages of closed pull requests was read; it goes back to before the issue was opened.",
+    "setup": "fresh clones at the recorded commit, fresh Python 3.13 environment with the recorded package versions",
+    "reproduce": {
+      "without_patch": "exit 1",
+      "with_patch": "exit 0"
+    },
+    "regression_test": {
+      "without_source_change": "fails with the reported TypeError; the other 18 tests in the file pass",
+      "with_patch": "passes"
+    },
+    "suite": {
+      "before": {
+        "passed": 748,
+        "failed": 0,
+        "skipped": 0
+      },
+      "after": {
+        "passed": 749,
+        "failed": 0,
+        "skipped": 0
+      },
+      "compared_with_outcomes_json": "the same outcome for every test id, before and after"
+    },
+    "doctests": "pytest --doctest-modules src: 105 passed before and after",
+    "lint": "ruff check, ruff format --check and mypy src: nothing to report with the patch",
+    "older_versions": "Python 3.10, numpy 1.23.5, scipy 1.8.1, matplotlib 3.5.3: reproduce.py and review_inputs.py behave the same; the suite was not run there",
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "output": "review_inputs.txt",
+      "count": 17
+    },
+    "other_callers": "No code in src calls simulate_sweep. The calls in tests, docs and scripts pass lists, mappings or factories, never something that relied on an array being refused. plot_sweep and analyze_randles_sevcik take its result unchanged.",
+    "right_place": "Yes. The faulty check is in simulate_sweep itself, and techniques/pulse.py already uses tolist() for 1D arrays in two places. One difference: pulse.py raises ValueError for an array that is not 1D, the patch keeps TypeError.",
+    "not_done": [
+      "The tutorial notebooks were not run and the docs were not built.",
+      "The issue was read through a page-reading model, not word for word."
+    ]
+  }
 }

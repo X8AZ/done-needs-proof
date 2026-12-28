@@ -25,7 +25,8 @@ from `outcomes.json`.
 
 `simulate_sweep` checks `isinstance(values, Sequence)`, and a NumPy array is not a `Sequence`.
 
-A 1D array is now turned into a list with `values.tolist()` before that check. The rest of the function is unchanged. The
+A 1D array is now turned into a list with `values.tolist()` before that check, as `techniques/pulse.py` already does for
+its `potentials` and `sample_times`. The rest of the function is unchanged. The
 patch also updates the type hints, one docstring line and the error message, and adds one test and a changelog entry.
 
 A wider check: add `other_inputs.py` to the end of the command above. Integer, `float32`, one-element and strided arrays
@@ -38,15 +39,22 @@ work. An empty array raises `ValueError`, as an empty list does. 2D and 0D array
   dictionary keyed by each value when a function and `values` are given, and an existing test checks that. The patch
   keeps it.
 - **The function and the keys get plain Python numbers**, not NumPy ones, because of `tolist()`. Looking up a result with
-  an element of the array still works.
+  an element of the array still works. A function that calls a NumPy method on its argument (`v.round(2)`) fails with
+  `AttributeError` for an array but works for `list(array)`; a masked element arrives as `None`, and `datetime64[ns]`
+  values arrive as integers (`review_inputs.txt`). `list(values)` in place of `values.tolist()` would keep NumPy types.
 
 ## What this does not show
 
 - An array of *techniques* (the first argument) is still refused. The issue does not ask for it.
 - A pandas `Series` as `values` was not tried. It is not a NumPy array, so the patch does nothing for it.
-- One platform and one Python version. The project also supports 3.10 to 3.12.
-- We read the issue through a page-reading model, not word for word. It contains a suggested fix, which we did not see.
-- No person has reviewed this.
+- The test suite ran on one platform and one Python version (3.13). On Python 3.10 with numpy 1.23.5 only `reproduce.py` and
+  `review_inputs.py` were run; both pass with the patch.
+- We read the issue through a page-reading model, not word for word. The patch was written without seeing the fix the
+  issue suggests. The reviewer saw a summary of it: accept an `np.ndarray` with `ndim == 1` and `size > 0`, or any
+  non-string iterable. The patch does the first; generators and other iterables are still refused.
+- The CI also runs the tutorial notebooks and builds the docs. We did neither.
+- No person has reviewed this. A second AI agent re-ran everything in a fresh clone, tried 17 more inputs
+  (`review_inputs.py`), left the patch as it was and corrected this note.
 
 ## Who wrote it, and the project's rules
 
@@ -57,6 +65,8 @@ An AI (Claude Opus 5.6) wrote the patch, the test and this note. Nothing has bee
 - the person who sends it is the author of record, and must have read, understood and checked every line. **Not done yet**;
 - name the AI tool in the pull request or in an `Assisted-by:` commit trailer;
 - `pytest`, `ruff check .` and `ruff format --check .` pass. They do, and so does `mypy src`, which the CI also runs;
-- a changelog entry under `[Unreleased]`. It is in the patch.
+- a changelog entry under `[Unreleased]`. It is in the patch;
+- the pull request template filled in, including its AI disclosure and the sender's confirmation of having verified every
+  line. **Not done yet**.
 
 The project's owner opened this issue and may fix it at any time, so look at the issue again before sending.

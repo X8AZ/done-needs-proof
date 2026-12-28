@@ -1,0 +1,36 @@
+before the patch: exit 1
+  FAIL read-only array: TypeError
+  FAIL array in falling order: TypeError
+  FAIL subclass of ndarray: TypeError
+  FAIL array of strings: TypeError
+  FAIL object array: TypeError
+  FAIL structured array: TypeError
+  FAIL repeated values collapse, as in a list: TypeError
+  FAIL NaN is refused by the technique, as in a list: TypeError
+  FAIL masked element becomes None: TypeError
+  FAIL datetime64[ns] array gives integers: TypeError
+  FAIL function calling a NumPy method, array: TypeError
+  ok   function calling a NumPy method, list(array): True
+  ok   range: [1, 2]
+  ok   array of values with a list of techniques: ValueError
+  ok   array of values with a mapping: ValueError
+  FAIL step potentials of a chronoamperometry, same currents as a list: False
+  ok   the caller's array is untouched: True
+after the patch: exit 0
+  ok   read-only array: [0.1, 0.2]
+  ok   array in falling order: [1.0, 0.1, 0.01]
+  ok   subclass of ndarray: [0.1, 0.2]
+  ok   array of strings: ['slow', 'fast']
+  ok   object array: ['a', 2, None]
+  ok   structured array: [(0.1, 1)]
+  ok   repeated values collapse, as in a list: [0.1, 0.2]
+  ok   NaN is refused by the technique, as in a list: ValueError
+  ok   masked element becomes None: [0.1, None]
+  ok   datetime64[ns] array gives integers: [5]
+  ok   function calling a NumPy method, array: AttributeError
+  ok   function calling a NumPy method, list(array): True
+  ok   range: [1, 2]
+  ok   array of values with a list of techniques: ValueError
+  ok   array of values with a mapping: ValueError
+  ok   step potentials of a chronoamperometry, same currents as a list: True
+  ok   the caller's array is untouched: True

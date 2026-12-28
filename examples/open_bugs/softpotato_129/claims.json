@@ -58,6 +58,27 @@
         "replace": "\"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_simulate_sweep_modes_and_randles_sevcik_scaling\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SOFTPOTATO-129-4",
+      "claim": "With patch.diff, 17 further inputs chosen by the reviewer behave as review_inputs.py expects, including the cases where tolist() loses the NumPy type",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'softpotato @ git+https://github.com/oliverrdz/softpotato@e67c4dcaf94f8e5ed729c5aef766b660a27e6bc5' --with numpy==2.4.6 --with scipy==1.18.1 --with matplotlib==3.11.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL read-only array: TypeError",
+        "after the patch: exit 0",
+        "ok   read-only array: [0.1, 0.2]",
+        "ok   masked element becomes None: [0.1, None]",
+        "ok   function calling a NumPy method, array: AttributeError",
+        "ok   step potentials of a chronoamperometry, same currents as a list: True"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            values = values.tolist()",
+        "replace": "+            values = values"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
