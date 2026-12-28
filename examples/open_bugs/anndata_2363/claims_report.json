@@ -1,0 +1,118 @@
+{
+  "ran_at": "2026-12-28T10:39:21+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/anndata_2363/claims.json",
+    "sha256": "9b5f344a84f7baf58f083f95b3206ca461bf964d4cc814d4d1d1692f059ba93b"
+  },
+  "tree": "git commit c7f243ef2ac6, working files match it",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "ANNDATA-2363-1",
+      "claim": "At commit 6a610ff24394, the report's data cannot be written as h5ad or zarr; with patch.diff applied it can, and reads back with every value still NaN",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'anndata @ git+https://github.com/scverse/anndata@6a610ff24394ced8cb18bdc06afe27bab75afc89' --with numpy==2.5.5 --with pandas==3.1.2 --with h5py==3.16.0 --with zarr==3.5.0 --with scanpy==1.13.1 python -W ignore check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL h5ad: TypeError: Can't implicitly convert non-string objects to strings",
+        "FAIL zarr: AttributeError: 'float' object has no attribute 'encode'",
+        "after the patch: exit 0",
+        "ok   h5ad: read back 11 rows, fields [('0', '<f8'), ('1', '<f8')], all NaN: True",
+        "ok   zarr: read back 11 rows, fields [('0', '<f8'), ('1', '<f8')], all NaN: True"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return infer_dtype(values.ravel(), skipna=False) == \"floating\"",
+        "replace": "+    return infer_dtype(values.ravel(), skipna=False) == \"never\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after the patch: exit 0\n  'names' has 11 rows, fields (numpy.record, [('0', 'O'), ('1', 'O')]), all NaN: True\n  ok   h5ad: read back 11 rows, fields [('0', '<f8'), ('1', '<f8')], all NaN: True\n  ok   zarr: read back 11 rows, fields [('0', '<f8'), ('1', '<f8')], all NaN: True",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    return infer_dtype(values.ravel(), skipna=False) == \"floating\"' replaced by '+    return infer_dtype(values.ravel(), skipna=False) == \"never\"' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 34.7
+    },
+    {
+      "id": "ANNDATA-2363-2",
+      "claim": "In the recorded test runs no test id changed outcome or disappeared; the two new ids are the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 4222 passed, 4 failed, 0 error, 811 skipped, 14 xfailed, 0 xpassed",
+        "after: 4224 passed, 4 failed, 0 error, 811 skipped, 14 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 2 tests.test_structured_arrays::test_io_all_nan_field[h5ad] (passed) tests.test_structured_arrays::test_io_all_nan_field[zarr] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_structured_arrays::test_io[h5ad]\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_structured_arrays::test_io[h5ad]\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 4224 passed, 4 failed, 0 error, 811 skipped, 14 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: 2 tests.test_structured_arrays::test_io_all_nan_field[h5ad] (passed) tests.test_structured_arrays::test_io_all_nan_field[zarr] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.test_structured_arrays::test_io[h5ad]\": [\"passed\", \"passed\"]' replaced by '\"tests.test_structured_arrays::test_io[h5ad]\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "ANNDATA-2363-3",
+      "claim": "With the patch, a field of NaN beside a field of strings is written, and a field that mixes NaN and strings still fails with the same error as before",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'anndata @ git+https://github.com/scverse/anndata@6a610ff24394ced8cb18bdc06afe27bab75afc89' --with numpy==2.5.5 --with pandas==3.1.2 --with h5py==3.16.0 --with zarr==3.5.0 --with scanpy==1.13.1 python -W ignore check_patch.py other_inputs.py",
+      "expect_all": [
+        "after the patch: exit 0",
+        "all NaN next to strings | h5ad | TypeError: Can't implicitly convert non-string objects to strings",
+        "all NaN next to strings | h5ad | [(nan, 'x'), (nan, '\u00e9')] ['<f8', '|O']",
+        "all NaN next to strings | zarr v2 | [(nan, 'x'), (nan, '\u00e9')] ['<f8', '|O']",
+        "all NaN next to strings | zarr v3 | [(nan, 'x'), (nan, '\u00e9')] ['<f8', '|O']",
+        "the string 'nan' | h5ad | [('nan',), ('x',)] ['|O']",
+        "NaN mixed with strings | h5ad | TypeError: Can't implicitly convert non-string objects to strings",
+        "NaN mixed with strings | zarr v3 | AttributeError: 'float' object has no attribute 'encode'"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return infer_dtype(values.ravel(), skipna=False) == \"floating\"",
+        "replace": "+    return infer_dtype(values.ravel(), skipna=False) == \"never\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  the string 'nan' | zarr v3 | [('nan',), ('x',)] ['|O']\n  no rows | h5ad | [] ['|O']\n  no rows | zarr v2 | ValueError: max() iterable argument is empty\n  no rows | zarr v3 | ValueError: max() iterable argument is empty",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    return infer_dtype(values.ravel(), skipna=False) == \"floating\"' replaced by '+    return infer_dtype(values.ravel(), skipna=False) == \"never\"' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 10.8
+    }
+  ]
+}
