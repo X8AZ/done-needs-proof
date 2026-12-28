@@ -1,0 +1,228 @@
+before the patch: exit 1
+  FAIL nc [179.875] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [179.875] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [179.6] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [180.0] full near ResError (50.130000,180.000000) are outside the boundaries
+  FAIL nc [180.0] full bilinear ResError (50.130000,180.000000) are outside the boundaries
+  FAIL nc [180.0] full cubic ResError (50.130000,180.000000) are outside the boundaries
+  FAIL nc [-180.0] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [-180.0] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [-179.9] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [-179.9] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [-179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [-179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [-179.71, -176.1] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [-179.71, -176.1] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [179.99, 179.76] full near ResError (50.130000,179.990000) are outside the boundaries
+  FAIL nc [179.99, 179.76] full bilinear ResError (50.130000,179.990000) are outside the boundaries
+  FAIL nc [179.99, 179.76] full cubic ResError (50.130000,179.990000) are outside the boundaries
+  FAIL nc [-179.99, 179.99] full near ResError (50.130000,179.990000) are outside the boundaries
+  FAIL nc [-179.99, 179.99] full bilinear ResError (50.130000,179.990000) are outside the boundaries
+  FAIL nc [-179.99, 179.99] full cubic ResError (50.130000,179.990000) are outside the boundaries
+  FAIL nc [179.3, 178.2] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc [-179.99, 0.3, 179.99] full near ResError (50.130000,179.990000) are outside the boundaries
+  FAIL nc [-179.99, 0.3, 179.99] full bilinear ResError (50.130000,179.990000) are outside the boundaries
+  FAIL nc [-179.99, 0.3, 179.99] full cubic ResError (50.130000,179.990000) are outside the boundaries
+  FAIL nc [-180.0, 180.0] full near ResError (50.130000,180.000000) are outside the boundaries
+  FAIL nc [-180.0, 180.0] full bilinear ResError (50.130000,180.000000) are outside the boundaries
+  FAIL nc [-180.0, 180.0] full cubic ResError (50.130000,180.000000) are outside the boundaries
+  FAIL nc1441 [179.875] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [179.6] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [180.0] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [180.0] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-180.0] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-180.0] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.9] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.9] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.71, -176.1] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.71, -176.1] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [179.99, 179.76] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [179.99, 179.76] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.99, 179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.99, 179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.99, 0.3, 179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-179.99, 0.3, 179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-180.0, 180.0] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL nc1441 [-180.0, 180.0] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [179.875] full near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL era5 [179.875] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [179.875] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [179.875] bounded bilinear WRONG VALUE
+  FAIL era5 [179.6] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [180.0] full near ResError Locations are outside the boundaries
+  FAIL era5 [180.0] full bilinear ResError Locations are outside the boundaries
+  FAIL era5 [180.0] full cubic ResError Locations are outside the boundaries
+  FAIL era5 [180.0] bounded near ResError The given bounds do not overlap the data in longitude: bounds are 179.86999 to 180.13001, 
+  FAIL era5 [180.0] bounded bilinear ResError The given bounds do not overlap the data in longitude: bounds are 179.86999 to 180.13001, 
+  FAIL era5 [180.0] bounded cubic ResError The given bounds do not overlap the data in longitude: bounds are 179.86999 to 180.13001, 
+  FAIL era5 [-180.0] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-180.0] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-180.0] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-180.0] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.9] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.9] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.9] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.9] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.71, -176.1] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.71, -176.1] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.71, -176.1] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.71, -176.1] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [179.99, 179.76] full near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL era5 [179.99, 179.76] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [179.99, 179.76] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [179.99, 179.76] bounded near IndexError index 7 is out of bounds for axis 2 with size 7
+  FAIL era5 [179.99, 179.76] bounded bilinear WRONG VALUE
+  FAIL era5 [-179.99, 179.99] full near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL era5 [-179.99, 179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99, 179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99, 179.99] bounded near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL era5 [-179.99, 179.99] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99, 179.99] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [179.3, 178.2] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99, 0.3, 179.99] full near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL era5 [-179.99, 0.3, 179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99, 0.3, 179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99, 0.3, 179.99] bounded near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL era5 [-179.99, 0.3, 179.99] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-179.99, 0.3, 179.99] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL era5 [-180.0, 180.0] full near ResError Locations are outside the boundaries
+  FAIL era5 [-180.0, 180.0] full bilinear ResError Locations are outside the boundaries
+  FAIL era5 [-180.0, 180.0] full cubic ResError Locations are outside the boundaries
+  FAIL era5 [-180.0, 180.0] bounded near ResError Locations are outside the boundaries
+  FAIL era5 [-180.0, 180.0] bounded bilinear ResError Locations are outside the boundaries
+  FAIL era5 [-180.0, 180.0] bounded cubic ResError Locations are outside the boundaries
+  FAIL merra [179.875] full near IndexError index 576 is out of bounds for axis 2 with size 576
+  FAIL merra [179.875] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [179.875] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [179.875] bounded near ResError The given bounds do not overlap the data in longitude: bounds are 179.56249 to 180.18751, 
+  FAIL merra [179.875] bounded bilinear ResError The given bounds do not overlap the data in longitude: bounds are 179.56249 to 180.18751, 
+  FAIL merra [179.875] bounded cubic ResError The given bounds do not overlap the data in longitude: bounds are 179.56249 to 180.18751, 
+  FAIL merra [179.6] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [179.6] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [179.6] bounded bilinear WRONG VALUE
+  FAIL merra [180.0] full near ResError Locations are outside the boundaries
+  FAIL merra [180.0] full bilinear ResError Locations are outside the boundaries
+  FAIL merra [180.0] full cubic ResError Locations are outside the boundaries
+  FAIL merra [180.0] bounded near ResError The given bounds do not overlap the data in longitude: bounds are 179.68749 to 180.31251, 
+  FAIL merra [180.0] bounded bilinear ResError The given bounds do not overlap the data in longitude: bounds are 179.68749 to 180.31251, 
+  FAIL merra [180.0] bounded cubic ResError The given bounds do not overlap the data in longitude: bounds are 179.68749 to 180.31251, 
+  FAIL merra [-180.0] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-180.0] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-180.0] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-180.0] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.9] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.9] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.9] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.9] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.71, -176.1] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.71, -176.1] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.71, -176.1] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.71, -176.1] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [179.99, 179.76] full near IndexError index 576 is out of bounds for axis 2 with size 576
+  FAIL merra [179.99, 179.76] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [179.99, 179.76] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [179.99, 179.76] bounded near ResError The given bounds do not overlap the data in longitude: bounds are 179.44749 to 180.30251, 
+  FAIL merra [179.99, 179.76] bounded bilinear ResError The given bounds do not overlap the data in longitude: bounds are 179.44749 to 180.30251, 
+  FAIL merra [179.99, 179.76] bounded cubic ResError The given bounds do not overlap the data in longitude: bounds are 179.44749 to 180.30251, 
+  FAIL merra [-179.99, 179.99] full near IndexError index 576 is out of bounds for axis 2 with size 576
+  FAIL merra [-179.99, 179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99, 179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99, 179.99] bounded near IndexError index 576 is out of bounds for axis 2 with size 576
+  FAIL merra [-179.99, 179.99] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99, 179.99] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [179.3, 178.2] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [179.3, 178.2] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99, 0.3, 179.99] full near IndexError index 576 is out of bounds for axis 2 with size 576
+  FAIL merra [-179.99, 0.3, 179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99, 0.3, 179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99, 0.3, 179.99] bounded near IndexError index 576 is out of bounds for axis 2 with size 576
+  FAIL merra [-179.99, 0.3, 179.99] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-179.99, 0.3, 179.99] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL merra [-180.0, 180.0] full near ResError Locations are outside the boundaries
+  FAIL merra [-180.0, 180.0] full bilinear ResError Locations are outside the boundaries
+  FAIL merra [-180.0, 180.0] full cubic ResError Locations are outside the boundaries
+  FAIL merra [-180.0, 180.0] bounded near ResError Locations are outside the boundaries
+  FAIL merra [-180.0, 180.0] bounded bilinear ResError Locations are outside the boundaries
+  FAIL merra [-180.0, 180.0] bounded cubic ResError Locations are outside the boundaries
+  FAIL zarr180 [179.875] full near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL zarr180 [179.875] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [179.875] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [179.875] bounded bilinear WRONG VALUE
+  FAIL zarr180 [179.6] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [180.0] full near ResError Locations are outside the boundaries
+  FAIL zarr180 [180.0] full bilinear ResError Locations are outside the boundaries
+  FAIL zarr180 [180.0] full cubic ResError Locations are outside the boundaries
+  FAIL zarr180 [180.0] bounded near ResError The given bounds do not overlap the data in longitude: bounds are 179.99999 to 180.00001, 
+  FAIL zarr180 [180.0] bounded bilinear ResError The given bounds do not overlap the data in longitude: bounds are 179.99999 to 180.00001, 
+  FAIL zarr180 [180.0] bounded cubic ResError The given bounds do not overlap the data in longitude: bounds are 179.99999 to 180.00001, 
+  FAIL zarr180 [-180.0] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-180.0] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-180.0] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-180.0] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.9] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.9] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.9] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.9] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.71, -176.1] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.71, -176.1] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.71, -176.1] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.71, -176.1] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [179.99, 179.76] full near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL zarr180 [179.99, 179.76] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [179.99, 179.76] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [179.99, 179.76] bounded near IndexError index 7 is out of bounds for axis 2 with size 7
+  FAIL zarr180 [179.99, 179.76] bounded bilinear WRONG VALUE
+  FAIL zarr180 [-179.99, 179.99] full near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL zarr180 [-179.99, 179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99, 179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99, 179.99] bounded near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL zarr180 [-179.99, 179.99] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99, 179.99] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [179.3, 178.2] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99, 0.3, 179.99] full near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL zarr180 [-179.99, 0.3, 179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99, 0.3, 179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99, 0.3, 179.99] bounded near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL zarr180 [-179.99, 0.3, 179.99] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-179.99, 0.3, 179.99] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr180 [-180.0, 180.0] full near ResError Locations are outside the boundaries
+  FAIL zarr180 [-180.0, 180.0] full bilinear ResError Locations are outside the boundaries
+  FAIL zarr180 [-180.0, 180.0] full cubic ResError Locations are outside the boundaries
+  FAIL zarr180 [-180.0, 180.0] bounded near ResError Locations are outside the boundaries
+  FAIL zarr180 [-180.0, 180.0] bounded bilinear ResError Locations are outside the boundaries
+  FAIL zarr180 [-180.0, 180.0] bounded cubic ResError Locations are outside the boundaries
+  FAIL zarr360 [0.1] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr360 [0.1] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr360 [0.1] bounded bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr360 [0.1] bounded cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr360 [-0.1, 0.1] full near IndexError index 1440 is out of bounds for axis 2 with size 1440
+  FAIL zarr360 [-0.1, 0.1] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr360 [-0.1, 0.1] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr360 [-0.1, 0.1] bounded near ResError The given bounds do not overlap the data in longitude: bounds are -0.10001 to 0.10001, the
+  FAIL zarr360 [-0.1, 0.1] bounded bilinear ResError The given bounds do not overlap the data in longitude: bounds are -0.10001 to 0.10001, the
+  FAIL zarr360 [-0.1, 0.1] bounded cubic ResError The given bounds do not overlap the data in longitude: bounds are -0.10001 to 0.10001, the
+  FAIL zarr360 [-179.99, 0.3, 179.99] full bilinear ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr360 [-179.99, 0.3, 179.99] full cubic ResError Insufficient data. Try expanding the boundary of the extracted data
+  FAIL zarr360 [-179.99, 0.3, 179.99] bounded near ResError Locations are outside the boundaries
+  FAIL zarr360 [-179.99, 0.3, 179.99] bounded bilinear ResError Locations are outside the boundaries
+  FAIL zarr360 [-179.99, 0.3, 179.99] bounded cubic ResError Locations are outside the boundaries
+  FAIL zarr360 [90.1, -90.1] bounded near ResError The given bounds do not overlap the data in longitude: bounds are -90.10001 to 90.10001, t
+  FAIL zarr360 [90.1, -90.1] bounded bilinear ResError The given bounds do not overlap the data in longitude: bounds are -90.10001 to 90.10001, t
+  FAIL zarr360 [90.1, -90.1] bounded cubic ResError The given bounds do not overlap the data in longitude: bounds are -90.10001 to 90.10001, t
+  224 of 450 reads wrong: 219 stopped with an error, 5 gave a wrong value and are silently wrong
+after the patch: exit 0
+  0 of 450 reads wrong: 0 stopped with an error, 0 gave a wrong value and are silently wrong

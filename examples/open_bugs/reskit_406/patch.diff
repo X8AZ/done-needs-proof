@@ -1,0 +1,341 @@
+diff --git a/reskit/util/input_validation.py b/reskit/util/input_validation.py
+index fee4cc4..0474ae4 100644
+--- a/reskit/util/input_validation.py
++++ b/reskit/util/input_validation.py
+@@ -418,8 +418,8 @@ def _check_coverage(report: ValidationReport, check: str, source: NCSource, mana
+     half_lat = np.abs(np.diff(lats)).max() / 2 if lats.size > 1 else 0
+     half_lon = np.abs(np.diff(lons)).max() / 2 if lons.size > 1 else 0
+     lat = manager.locs.lats
+-    # a source may give longitudes on a [0, 360) grid
+-    lon = manager.locs.lons % 360 if lons.max() > 180 else manager.locs.lons
++    # a source may give longitudes on a [0, 360) grid, or continue them beyond 180 degrees
++    lon = source._align_longitudes(manager.locs.lons)
+     outside = (
+         (lat < lats.min() - half_lat)
+         | (lat > lats.max() + half_lat)
+diff --git a/reskit/weather/era5_source/era5_zarr_source.py b/reskit/weather/era5_source/era5_zarr_source.py
+index c9c2972..aa77b9e 100644
+--- a/reskit/weather/era5_source/era5_zarr_source.py
++++ b/reskit/weather/era5_source/era5_zarr_source.py
+@@ -9,7 +9,7 @@ import pandas as pd
+ import xarray as xr
+ 
+ from ...util import ResError
+-from ..nc_source import NCSource
++from ..nc_source import NCSource, _columns_per_turn
+ from .era5_source import Era5Source
+ 
+ 
+@@ -505,6 +505,8 @@ class Era5ZarrSource(Era5Source):
+             self.bounds = gk.Extent.load(bounds).castTo(4326)
+             x_min = self._wrap_longitudes(np.array([self.bounds.xMin]))[0]
+             x_max = self._wrap_longitudes(np.array([self.bounds.xMax]))[0]
++            # keep the width of the bounds where they cross the end of a [0, 360) grid
++            x_max += 360 * round((self.bounds.xMax - self.bounds.xMin - (x_max - x_min)) / 360)
+ 
+             if abs(x_min - x_max) <= self.MAX_LON_DIFFERENCE:
+                 x_min -= self.MAX_LON_DIFFERENCE / 2
+@@ -519,7 +521,7 @@ class Era5ZarrSource(Era5Source):
+             # Take the first and last cell inside the bounds directly, as NCSource does.
+             # Looking for the first cell outside them instead misses when every cell is
+             # inside, which is what asking for the whole extent of a store does.
+-            inside = np.flatnonzero(np.logical_and(self._allLons >= x_min, self._allLons <= x_max))
++            inside = self._columns_inside(x_min, x_max)
+             if inside.size == 0:
+                 raise ResError(
+                     "The given bounds do not overlap the data in longitude: bounds are "
+@@ -539,8 +541,7 @@ class Era5ZarrSource(Era5Source):
+             self._latStart = inside[0] - 1
+             self._latStop = inside[-1] + 2
+ 
+-            self._lonStart = max(0, self._lonStart - index_pad)
+-            self._lonStop = min(self._allLons.size, self._lonStop + index_pad)
++            self._pad_longitudes(index_pad)
+             self._latStart = max(0, self._latStart - index_pad)
+             self._latStop = min(self._allLats.size, self._latStop + index_pad)
+         else:
+@@ -551,7 +552,7 @@ class Era5ZarrSource(Era5Source):
+             self._latStop = self._allLats.size
+ 
+         self.lats = self._allLats[self._latStart : self._latStop]
+-        self.lons = self._allLons[self._lonStart : self._lonStop]
++        self.lons = self._selected_longitudes()
+ 
+         if self._flip_lat:
+             self.lats = self.lats[::-1]
+@@ -565,9 +566,13 @@ class Era5ZarrSource(Era5Source):
+         to touch small, which is what makes remote stores workable. Afterwards the index
+         bounds refer to the subset dataset and are therefore reset to cover all of it.
+         """
++        longitude = slice(self._lonStart, self._lonStop)
++        if self._lonStart < 0 or self._lonStop > self._lonN:
++            # the selection crosses the end of a global grid
++            longitude = np.arange(self._lonStart, self._lonStop) % _columns_per_turn(self._allLons)
+         self._dataset = self._dataset.isel(
+             latitude=slice(self._latStart, self._latStop),
+-            longitude=slice(self._lonStart, self._lonStop),
++            longitude=longitude,
+         )
+         self._latStart = 0
+         self._latStop = self._dataset.sizes["latitude"]
+diff --git a/reskit/weather/nc_source.py b/reskit/weather/nc_source.py
+index bb1b943..370f567 100644
+--- a/reskit/weather/nc_source.py
++++ b/reskit/weather/nc_source.py
+@@ -46,6 +46,20 @@ def _bilinear_interpolation(window, gridYVals, gridXVals, yInterp, xInterp):
+     return output
+ 
+ 
++def _columns_per_turn(lons):
++    """Number of grid columns in a full turn of longitude, or None if the grid does not cover one."""
++    if np.ndim(lons) != 1 or len(lons) < 2 or lons[-1] <= lons[0]:
++        return None
++    columns = round(360 * (len(lons) - 1) / float(lons[-1] - lons[0]))
++    return columns if len(lons) >= columns else None
++
++
++def _unwrapped_longitudes(lons, start, stop):
++    """Longitudes of the columns start to stop of a global grid, continued beyond both of its ends."""
++    turns, columns = np.divmod(np.arange(start, stop), _columns_per_turn(lons))
++    return lons[columns] + 360 * turns
++
++
+ class NCSource(object):
+     """The NCSource object manages weather data from a generic set of netCDF4 file sources
+ 
+@@ -379,9 +393,7 @@ class NCSource(object):
+                 # Take the first and last cell inside the bounds directly. Looking for
+                 # the first cell outside them instead misses when every cell is inside,
+                 # which is what asking for the whole extent of a dataset does.
+-                inside = np.flatnonzero(
+-                    np.logical_and(self._allLons >= self.bounds.xMin, self._allLons <= self.bounds.xMax)
+-                )
++                inside = self._columns_inside(self.bounds.xMin, self.bounds.xMax)
+                 if inside.size == 0:
+                     raise ResError(
+                         "The given bounds do not overlap the data in longitude: bounds are "
+@@ -403,8 +415,7 @@ class NCSource(object):
+                 self._latStart = inside[0] - 1
+                 self._latStop = inside[-1] + 2
+ 
+-                self._lonStart = max(0, self._lonStart - index_pad)
+-                self._lonStop = min(self._allLons.size, self._lonStop + index_pad)
++                self._pad_longitudes(index_pad)
+                 self._latStart = max(0, self._latStart - index_pad)
+                 self._latStop = min(self._allLats.size, self._latStop + index_pad)
+ 
+@@ -434,7 +445,7 @@ class NCSource(object):
+                 self.lons = self.lons[:, ::-1]
+         else:
+             self.lats = self._allLats[self._latStart : self._latStop]
+-            self.lons = self._allLons[self._lonStart : self._lonStop]
++            self.lons = self._selected_longitudes()
+ 
+             if flip_lat:
+                 self.lats = self.lats[::-1]
+@@ -495,6 +506,38 @@ class NCSource(object):
+         # initialize the data container
+         self.data = OrderedDict()
+ 
++    def _columns_inside(self, lon_min, lon_max):
++        """Indices of the columns between two longitudes, counted on beyond the end of a global grid"""
++        lons = self._allLons
++        columns = _columns_per_turn(lons)
++        if columns is not None:
++            lons = _unwrapped_longitudes(lons, 0, 2 * columns)
++        return np.flatnonzero(np.logical_and(lons >= lon_min, lons <= lon_max))
++
++    def _pad_longitudes(self, index_pad):
++        """Widen the selected columns by index_pad; on a global grid they may reach beyond its ends"""
++        self._lonStart -= index_pad
++        self._lonStop += index_pad
++        columns = _columns_per_turn(self._allLons)
++        if columns is None:
++            self._lonStart = max(0, self._lonStart)
++            self._lonStop = min(self._allLons.size, self._lonStop)
++        elif self._lonStop - self._lonStart >= columns:
++            self._lonStart, self._lonStop = 0, self._allLons.size
++
++    def _selected_longitudes(self):
++        """Longitudes of the selected columns, ascending also where these cross the end of a global grid"""
++        if self._lonStart < 0 or self._lonStop > self._allLons.size:
++            return _unwrapped_longitudes(self._allLons, self._lonStart, self._lonStop)
++        return self._allLons[self._lonStart : self._lonStop]
++
++    def _align_longitudes(self, lons):
++        """Shift longitudes by full turns to where the grid has them, e.g. 179.9 to -180.1 or -179.9 to 180.1"""
++        if self.dependent_coordinates:
++            return lons
++        center = (self.lons[0] + self.lons[-1]) / 2
++        return lons - 360 * np.round((lons - center) / 360)
++
+     def var_info(self, var):
+         """Prints more information about the given variable
+ 
+@@ -680,15 +723,19 @@ class NCSource(object):
+         ds = nc.Dataset(self.variables["path"][variable], keepweakref=True)
+         var = ds[variable]
+ 
+-        def read_rows(rows):
++        def read_columns(rows, start, stop):
+             if height_idx is None:
+-                return var[rows, self._latStart : self._latStop, self._lonStart : self._lonStop]
+-            return var[
+-                rows,
+-                height_idx,
+-                self._latStart : self._latStop,
+-                self._lonStart : self._lonStop,
+-            ]
++                return var[rows, self._latStart : self._latStop, start:stop]
++            return var[rows, height_idx, self._latStart : self._latStop, start:stop]
++
++        def read_rows(rows):
++            start, stop = self._lonStart, self._lonStop
++            if self.dependent_coordinates or (start >= 0 and stop <= self._lonN):
++                return read_columns(rows, start, stop)
++            # the columns cross the end of a global grid: read both sides of it
++            columns = _columns_per_turn(self._allLons)
++            start, stop = start % columns, stop % columns
++            return np.ma.concatenate([read_columns(rows, start, columns), read_columns(rows, 0, stop)], axis=-1)
+ 
+         tmp = read_rows(self._time_rows)
+ 
+@@ -815,7 +862,10 @@ class NCSource(object):
+ 
+             # get closest indices
+             latI = (locations.lats - self.lats[0]) / lat_step
+-            lonI = (locations.lons - self.lons[0]) / lon_step
++            lonI = (self._align_longitudes(locations.lons) - self.lons[0]) / lon_step
++            columns = _columns_per_turn(self.lons)
++            if columns is not None:
++                lonI = lonI % columns
+ 
+             # Check for out of bounds
+             oob = (latI < 0) | (latI >= self._latN) | (lonI < 0) | (lonI >= self._lonN)
+@@ -829,6 +879,8 @@ class NCSource(object):
+             if as_int:
+                 latI = np.round(latI).astype(int)
+                 lonI = np.round(lonI).astype(int)
++                if columns is not None:
++                    lonI = lonI % columns
+ 
+             # Make output
+             if locations.count == 1:
+@@ -893,7 +945,7 @@ class NCSource(object):
+ 
+         # get closest indices
+         idx = []
+-        for lat, lon in zip(locations.lats, locations.lons):
++        for lat, lon in zip(locations.lats, self._align_longitudes(locations.lons)):
+             # Check the distance
+             latDist = lat - self.lats
+             lonDist = lon - self.lons
+@@ -1088,8 +1140,12 @@ class NCSource(object):
+             xiMin = np.round(min([i.xi for i in _indices]) - win).astype(int)
+             xiMax = np.round(max([i.xi for i in _indices]) + win).astype(int)
+ 
++            # on a global grid, the window continues on the other side of the grid's ends
++            columns = _columns_per_turn(self.lons)
++            wraps = columns is not None and (xiMin < 0 or xiMax >= columns)
++
+             # ensure boundaries are okay
+-            if yiMin < 0 or xiMin < 0 or yiMax > self._latN or xiMax > self._lonN:
++            if yiMin < 0 or yiMax > self._latN or (not wraps and (xiMin < 0 or xiMax > self._lonN)):
+                 raise ResError("Insufficient data. Try expanding the boundary of the extracted data")
+ 
+             ##########
+@@ -1111,10 +1167,15 @@ class NCSource(object):
+                 gridXVals = self.lons[xiMin : xiMax + 1]
+ 
+                 yInterp = [loc.lat for loc in locations]
+-                xInterp = [loc.lon for loc in locations]
++                xInterp = self._align_longitudes(locations.lons)
++                if wraps:
++                    gridXVals = _unwrapped_longitudes(self.lons, xiMin, xiMax + 1)
++                    # put each location next to its closest column
++                    xInterp = xInterp - 360 * np.round((xInterp - self.lons[[i.xi for i in indices]]) / 360)
+ 
+             # Do interpolation
+-            window = np.asarray(self.data[variable][:, yiMin : yiMax + 1, xiMin : xiMax + 1])
++            xiWindow = np.arange(xiMin, xiMax + 1) % columns if wraps else slice(xiMin, xiMax + 1)
++            window = np.asarray(self.data[variable][:, yiMin : yiMax + 1, xiWindow])
+ 
+             if interpolation == "bilinear":
+                 # A degree-one RectBivariateSpline is plain bilinear interpolation, whose
+diff --git a/test/02_weather_source/test_longitude_wrap.py b/test/02_weather_source/test_longitude_wrap.py
+new file mode 100644
+index 0000000..55b0203
+--- /dev/null
++++ b/test/02_weather_source/test_longitude_wrap.py
+@@ -0,0 +1,71 @@
++"""Sources whose grid covers the whole globe must have no gap at the first and last longitude (#406)."""
++
++import geokit as gk
++import numpy as np
++import pandas as pd
++import pytest
++import xarray as xr
++
++from reskit.util.input_validation import ValidationReport, _check_coverage
++from reskit.weather import Era5Source, Era5ZarrSource, NCSource
++from reskit.workflow_manager import WorkflowManager
++
++LATITUDE = 54.1
++
++
++def _global_source(source_type, first_longitude, bounds, folder):
++    """Open a global 0.25 degree source whose values are the distance to the 180 degree meridian."""
++    longitudes = first_longitude + 0.25 * np.arange(1440)
++    latitudes = np.arange(60, 48, -0.25)
++    if source_type is NCSource:
++        latitudes = latitudes[::-1]
++    values = np.broadcast_to(180 - np.abs((longitudes + 180) % 360 - 180), (2, latitudes.size, 1440))
++    dataset = xr.Dataset(
++        {"blh": (("time", "latitude", "longitude"), values.astype("float32"))},
++        coords={
++            "time": pd.date_range("2009-01-01", periods=2, freq="h"),
++            "latitude": latitudes,
++            "longitude": longitudes,
++        },
++    )
++    if source_type is Era5ZarrSource:
++        source = Era5ZarrSource(dataset, bounds=bounds, verbose=False)
++    else:
++        path = str(folder / "global.nc")
++        dataset.to_netcdf(path)
++        names = dict(lat_name="latitude", lon_name="longitude") if source_type is NCSource else {}
++        source = source_type(path, bounds=bounds, verbose=False, **names)
++    source.load("blh")
++    return source
++
++
++@pytest.mark.parametrize(
++    "longitudes",
++    [[179.8], [179.875], [179.99], [180.0], [-180.0], [-179.99], [-179.71, -176.1], [-179.99, 0.1, 179.99]],
++)
++@pytest.mark.parametrize(
++    "source_type, first_longitude, bounded",
++    [
++        (NCSource, -180, False),
++        (Era5Source, -180, False),
++        (Era5Source, -180, True),
++        (Era5ZarrSource, -180, True),
++        (Era5ZarrSource, 0, True),
++    ],
++)
++def test_global_source_wraps_around_the_date_line(source_type, first_longitude, bounded, longitudes, tmp_path):
++    manager = WorkflowManager(pd.DataFrame(dict(lon=longitudes, lat=LATITUDE, capacity=1)))
++    source = _global_source(source_type, first_longitude, manager.ext if bounded else None, tmp_path)
++    locations = gk.LocationSet([(longitude, LATITUDE) for longitude in longitudes])
++    distances = 180 - np.abs(longitudes)
++
++    bilinear = source.get("blh", locations, interpolation="bilinear", force_as_data_frame=True)
++    np.testing.assert_allclose(bilinear, [distances] * 2, atol=1e-4)
++    nearest = source.get("blh", locations, interpolation="near", force_as_data_frame=True)
++    np.testing.assert_allclose(nearest, [distances] * 2, atol=0.1251)
++    cubic = source.get("blh", locations, interpolation="cubic", force_as_data_frame=True)
++    np.testing.assert_allclose(cubic, [distances] * 2, atol=0.1)
++
++    report = ValidationReport("test")
++    _check_coverage(report, "source", source, manager)
++    assert not report.errors

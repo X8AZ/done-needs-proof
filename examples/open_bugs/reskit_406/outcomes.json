@@ -1,0 +1,3090 @@
+{
+"test.01_util.economic.test_lcoe::test_levelized_cost_of_electricity": [
+"passed",
+"passed"
+],
+"test.01_util.economic.test_lcoe::test_levelized_cost_of_electricity_simplified": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_collection_without_full_inputs_refuses_the_full_variant": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[air_cooling_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[air_source_heat_pump]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[evaporative_cooling_wortmann2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[ht_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[lt_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[offshore_wind_merra_caglayan2019]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[onshore_wind_merra_ryberg2019_europe]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[openfield_pv_era5]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[openfield_pv_merra_ryberg2019]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[openfield_pv_sarah_unvalidated]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_a_workflow_collection_names_its_handles_after_the_arguments[wind_era5_PenaSanchezDunkelWinklerEtAl2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_fixture_handles_name_what_the_tests_read": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_shipped_file_defines_the_collections_the_code_relies_on": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[air_cooling_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[air_source_heat_pump]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[evaporative_cooling_wortmann2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[example_placements]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[ht_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[lt_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[offshore_siting]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[offshore_wind_merra_caglayan2019]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[onshore_wind_merra_ryberg2019_europe]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[openfield_pv_era5]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[openfield_pv_merra_ryberg2019]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[openfield_pv_sarah_unvalidated]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[test_suite]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_the_test_inputs_are_answered_from_the_bundle_offline[wind_era5_PenaSanchezDunkelWinklerEtAl2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_turbine_library_names_the_licensed_library": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[air_cooling_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[air_source_heat_pump]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[evaporative_cooling_wortmann2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[ht_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[lt_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[offshore_wind_merra_caglayan2019]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[onshore_wind_merra_ryberg2019_europe]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[openfield_pv_era5]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[openfield_pv_merra_ryberg2019]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[openfield_pv_sarah_unvalidated]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_variants_offer_the_same_handles[wind_era5_PenaSanchezDunkelWinklerEtAl2025]": [
+"passed",
+"passed"
+],
+"test.01_util.test_collections_file::test_wind_workflow_collection_is_bundled_and_has_matching_variants": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_bundle.TestTheDeprecatedTestData::test_an_ambiguous_file_name_says_where_it_is": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_bundle.TestTheDeprecatedTestData::test_it_maps_the_old_keys_to_the_bundled_files": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_bundle.TestTheDeprecatedTestData::test_it_warns": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_bundle::test_a_changed_fixture_is_an_error_never_a_download": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_bundle::test_the_bundle_holds_the_whole_fixture_family": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_bundle::test_the_bundle_is_ahead_of_the_catalogue_only_where_expected": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_bundle::test_the_download_switch_reads_the_fixtures_through_the_catalogue": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_bundle::test_the_reskit_catalogue_override_wins_over_the_ethos_data_one": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_bundle::test_the_shipped_bundle_verifies_offline": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_cli::test_a_test_variant_is_shown_and_fetched_from_the_bundle_offline": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_cli::test_help_and_config_work_offline": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_cli::test_shared_maintenance_stays_in_ethos_data[catalog]": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_cli::test_shared_maintenance_stays_in_ethos_data[link]": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_cli::test_shared_maintenance_stays_in_ethos_data[materialize]": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_cli::test_shared_maintenance_stays_in_ethos_data[unlink]": [
+"passed",
+"passed"
+],
+"test.01_util.test_data_cli::test_staging_is_available_without_loading_a_catalogue": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_air_density::test_compute_air_density": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_arg_parser_defaults": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_arg_parser_no_cache_yearly_flag": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_arg_parser_requires_the_core_arguments": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_calculate_DNI_divides_by_the_sine_of_the_elevation_angle": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_calculate_DNI_is_zero_for_the_sun_at_or_below_the_horizon": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_combine_tiles_rejects_tiles_which_disagree_on_the_overlap": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_create_LRA_can_write_netcdf": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_create_LRA_honours_variable_name_output_and_prefix": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_create_LRA_writes_a_geotiff_of_the_long_run_average": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_create_long_run_average_averages_over_years": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_create_long_run_average_caches_and_reuses_yearly_files": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_expand_to_global_coverage_can_write_a_raster": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_expand_to_global_coverage_fills_the_missing_latitude_band": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_expand_to_global_coverage_preserves_the_original_data": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_expand_to_global_coverage_rejects_incomplete_longitude_coverage": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_extract_bbox_from_mosaic_cuts_the_requested_window": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_extract_bbox_from_mosaic_rejects_a_degenerate_bbox": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_find_single_year_nc_file": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_find_single_year_nc_file_raises_when_ambiguous": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_find_single_year_nc_file_raises_when_missing": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_interp_vertical_1d_fills_gaps_between_valid_samples": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_interp_vertical_1d_leaves_unbracketed_nans_alone": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_interp_vertical_1d_needs_two_valid_samples": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_interp_vertical_1d_rejects_non_2d_input": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_interp_vertical_1d_respects_max_gap": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_list_tiled_nc_files_finds_all_tiles_of_a_year": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_list_tiled_nc_files_ignores_other_variables": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_list_tiled_nc_files_returns_empty_for_missing_zoom_level": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_load_era5_year_can_keep_the_time_dimension": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_load_era5_year_merges_overlapping_tiles_into_one_grid": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_load_era5_year_reads_non_tiled_layout": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_mean_over_time_collapses_the_time_dimension": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_mean_over_time_is_a_no_op_without_a_time_dimension": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_pick_data_var_raises_on_ambiguity": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_pick_data_var_raises_on_unknown_name": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_pick_data_var_returns_the_only_variable": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_pick_data_var_selects_by_name": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_snap_to_grid[ceil-12.0]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_snap_to_grid[floor-10.0]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_snap_to_grid[round-10.0]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_snap_to_grid_rejects_unknown_mode": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_world_3x3_wrap_mirrors_the_map_across_the_poles": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_world_3x3_wrap_tiles_the_centre_map_three_by_three": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_world_index_range_brackets_the_targets": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_world_index_range_does_not_invent_indices_outside_the_data": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_world_index_range_handles_a_negative_step": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_write_geotiff_file_is_north_up_regardless_of_input_order": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_write_geotiff_file_raises_without_a_latitude_coordinate": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_write_geotiff_file_rejects_an_irregular_grid": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_write_geotiff_file_writes_a_north_up_raster": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_create_LRA::test_write_geotiff_file_writes_the_correct_bounds": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_both_names_are_importable[CSP_PTR_ERA5-csp_ptr_era5]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_both_names_are_importable[EGSworkflow-egs_workflow]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_both_names_are_importable[TurbineLibrary-turbine_library]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_both_names_are_importable[calculateSpecificOffshoreCapex-calculate_specific_offshore_capex]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_function_warns_and_delegates": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.util.create_LRA-reskit.util.long_run_average]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.CosmoSource-reskit.weather.cosmo_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.CosmoSource.CosmoSource-reskit.weather.cosmo_source.cosmo_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.Era5Source-reskit.weather.era5_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.Era5Source.Era5Prepare-reskit.weather.era5_source.era5_prepare]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.Era5Source.Era5Source-reskit.weather.era5_source.era5_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.Era5Source.Era5ZarrSource-reskit.weather.era5_source.era5_zarr_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.Era5Source.data-reskit.weather.era5_source.data]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.GSA_mean-reskit.weather.gsa_mean]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.GSA_mean.GSAmeanSource-reskit.weather.gsa_mean.gsa_mean_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.GWA_mean-reskit.weather.gwa_mean]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.GWA_mean.GWAmeanSource-reskit.weather.gwa_mean.gwa_mean_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.IconlamSource-reskit.weather.iconlam_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.IconlamSource.IconlamSource-reskit.weather.iconlam_source.iconlam_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.MerraSource-reskit.weather.merra_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.MerraSource.MerraSource-reskit.weather.merra_source.merra_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.MerraSource.data-reskit.weather.merra_source.data]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.NCSource-reskit.weather.nc_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_module_path_delegates_to_the_renamed_module[reskit.weather.SarahSource-reskit.weather.sarah_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_workflow_string_still_resolves[CSP_PTR_ERA5-csp_ptr_era5]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_deprecated_workflow_string_still_resolves[CSP_PTR_ERA5_specific_dataset-csp_ptr_era5_specific_dataset]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_importing_a_deprecated_path_keeps_the_class_on_the_package": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_no_module_or_package_uses_a_camel_case_name": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.util.create_LRA-reskit.util.long_run_average]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.CosmoSource-reskit.weather.cosmo_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.CosmoSource.CosmoSource-reskit.weather.cosmo_source.cosmo_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.Era5Source-reskit.weather.era5_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.Era5Source.Era5Prepare-reskit.weather.era5_source.era5_prepare]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.Era5Source.Era5Source-reskit.weather.era5_source.era5_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.Era5Source.Era5ZarrSource-reskit.weather.era5_source.era5_zarr_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.Era5Source.data-reskit.weather.era5_source.data]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.GSA_mean-reskit.weather.gsa_mean]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.GSA_mean.GSAmeanSource-reskit.weather.gsa_mean.gsa_mean_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.GWA_mean-reskit.weather.gwa_mean]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.GWA_mean.GWAmeanSource-reskit.weather.gwa_mean.gwa_mean_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.IconlamSource-reskit.weather.iconlam_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.IconlamSource.IconlamSource-reskit.weather.iconlam_source.iconlam_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.MerraSource-reskit.weather.merra_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.MerraSource.MerraSource-reskit.weather.merra_source.merra_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.MerraSource.data-reskit.weather.merra_source.data]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.NCSource-reskit.weather.nc_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_renamed_module_path_is_silent[reskit.weather.SarahSource-reskit.weather.sarah_source]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_deprecated_names::test_star_import_from_a_deprecated_module_path_binds_the_names": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_ERA5_NC_TO_TILE_LABEL_has_processed_vars": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_ERA5_NC_TO_TILE_LABEL_has_raw_vars": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_ERA5_NC_TO_TILE_LABEL_ssrd_t_adj_label": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_ERA5_NC_TO_TILE_LABEL_ws100_label": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_cooling_heating_workflows_registered": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_csp_specific_dataset_registered": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_dac_workflows_registered": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_download_and_process_dry_run_downloads_nothing": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_download_and_process_needs_no_cds_key_for_a_downloaded_raw_file": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_download_and_process_raises_all_problems_before_downloading": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[CSP_PTR_ERA5]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[CSP_PTR_ERA5_specific_dataset]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[air_cooling_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[air_source_heat_pump]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[csp_ptr_era5]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[csp_ptr_era5_specific_dataset]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[evaporative_cooling_wortmann2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[ht_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[lt_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[openfield_pv_era5]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_era5_dependencies_cover_the_variables_the_workflow_reads[wind_era5_PenaSanchezDunkelWinklerEtAl2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_downloadable_era5_variable_has_a_name_and_a_tile_label": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[CSP_PTR_ERA5]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[CSP_PTR_ERA5_specific_dataset]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[air_cooling_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[air_source_heat_pump]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[csp_ptr_era5]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[csp_ptr_era5_specific_dataset]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[evaporative_cooling_wortmann2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[ht_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[lt_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[openfield_pv_era5]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_every_era5_dependency_has_a_tile_label[wind_era5_PenaSanchezDunkelWinklerEtAl2025]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_gwa4_preparer_notifies_and_returns_none": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_gwa4_source_registered_as_callable": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_merge_dependencies_deduplicates_preserving_order": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_merge_dependencies_single_workflow": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_merge_dependencies_unions_across_workflows": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_merge_dependencies_unknown_workflow_raises_value_error": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_raw_variables_excludes_preprocessed": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_raw_variables_for_workflow_csp": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_raw_variables_for_workflow_pv": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_raw_variables_for_workflow_wind": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_raw_variables_matches_depends_on": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_raw_variables_solar_excludes_preprocessed": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_solar_workflows_registered": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_input_preparation::test_unknown_workflow_raises_value_error": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_leap_day::test_remove_leap_day": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_local_values::test_a_default_the_catalogue_cannot_provide_says_so": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_local_values::test_both_variants_name_the_same_inputs": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_local_values::test_distance_to_coast_from_a_given_raster": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_local_values::test_the_default_is_resolved_once_per_process": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_local_values::test_the_test_variant_is_the_bundled_fixture_pair": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_local_values::test_water_depth_from_a_given_raster": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_local_values::test_water_depth_searches_a_directory_of_tiles": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_local_values::test_without_a_path_the_collection_is_read": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_loss_factors::test_low_generation_loss": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_as_path_string_gives_a_string[a/raster.tif]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_as_path_string_gives_a_string[value1]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_is_path_like_accepts_both_spellings[a/raster.tif]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_is_path_like_accepts_both_spellings[value1]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_is_path_like_rejects_plain_values[1.0]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_is_path_like_rejects_plain_values[7]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_is_path_like_rejects_plain_values[None]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_is_path_like_rejects_plain_values[value3]": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_solar_workflow_accepts_path_inputs": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_weather_source_reads_a_path_directory": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_paths::test_wind_workflow_accepts_path_inputs": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_topography::test_sample_longitudes_use_the_cosine_of_the_latitude": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_topography::test_sample_points_at_the_equator_are_finite": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_topography::test_visibility_from_topography": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_weather_tilepaths::test_get_location_specific_weather_paths": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_weather_tilepaths::test_get_tile_XY": [
+"passed",
+"passed"
+],
+"test.01_util.util.test_weather_tilepaths::test_weather_tilepaths": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_align_longitudes_to_source_convention_shifts_positive_tile_axis": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_cover_exactly_requested_days[2000-01-01-2000-01-03]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_cover_exactly_requested_days[2000-01-01-2000-12-31]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_cover_exactly_requested_days[2000-01-15-2000-03-10]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_cover_exactly_requested_days[2000-11-01-2001-02-28]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_end_before_start_raises": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_full_month_uses_canonical_day_list": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_full_year_is_single_request": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_multi_year_split_per_year": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_partial_ends_split_into_three": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_download_jobs_submonth_range_uses_exact_days": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_downloader_closes_the_members_of_a_zipped_answer": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_downloader_does_not_ask_for_the_unsupported_legacy_format": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_downloader_leaves_a_legacy_answer_untouched": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_downloader_merges_a_zipped_answer": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_downloader_renames_valid_time_to_time": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_downloader_sends_the_download_format": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_request_problems[-2000-01-31-boundary_box2-start_date: '' is not a date]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_request_problems[1939-12-31-2000-01-31-boundary_box5-ERA5 starts on 1940-01-01]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_request_problems[2000-01-01-2000-01-31-boundary_box0-None]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_request_problems[2000-01-01-2000-01-31-boundary_box4-None]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_request_problems[2000-01-01T00:00Z-2000-01-31T00:00+01:00-boundary_box3-None]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_request_problems[None-2000-01-31-boundary_box1-start_date: None is not a date]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_request_problems_reports_an_incomplete_cdsapirc": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_tiler_accepts_a_cf_compliant_raw_file": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_tiler_creates_tile_directory": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_tiler_no_raw_variables": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_tiler_output_contains_correct_variable": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_tiler_raw_variable_filename": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_tiler_skip_existing": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_era5_tiler_ws100_filename": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_get_source_lon_boxes_keeps_extended_negative_longitudes": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_iter_tile_x_indices_wraps_across_antimeridian": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_nc_years_reads_a_cf_compliant_file": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_normalize_lon_wraps_out_of_range_values": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_open_era5_dataset_closes_the_file": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_prepare_era5_checks_the_request_before_writing": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_preprocess_era5_data_accepts_a_cf_compliant_file": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_preprocess_solar_converts_units_keeps_time_and_preserves_encoding": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_preprocess_wind_speed_matches_sqrt_and_sets_attrs": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_split_lon_boxes_splits_wrapped_interval": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Prepare::test_tile_variable_merges_antimeridian_boxes": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source___init__": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source__sload_wind_speed": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_get": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_loc_to_index": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_reads_a_cf_compliant_file": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_direct_horizontal_irradiance": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_elevated_wind_direction": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_elevated_wind_speed": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_global_horizontal_irradiance": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_snow_albedo": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_snow_density": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_snow_depth_water_equivalent": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_snowfall_water_equivalent": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_surface_air_temperature": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_surface_dew_temperature": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_surface_pressure": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_surface_wind_speed": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_wind_speed_at_100m": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_Era5Source_sload_wind_speed_at_10m": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_a_file_missing_the_last_step_is_forward_filled[None]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_a_file_missing_the_last_step_is_forward_filled[time_slice1]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_bounds_covering_the_whole_extent_keep_the_whole_grid[exactly_the_data_extent]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_bounds_covering_the_whole_extent_keep_the_whole_grid[larger_than_the_data_extent]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_bounds_which_miss_the_data_raise": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_invalid_time_slice_raises[not_a_slice]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_invalid_time_slice_raises[outside_the_data]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_invalid_time_slice_raises[with_a_step]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5Source::test_load_an_absent_variable_raises": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource___init__": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_axis_flipping": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_bounds_covering_the_whole_extent_keep_the_whole_grid[exactly_the_data_extent]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_bounds_covering_the_whole_extent_keep_the_whole_grid[larger_than_the_data_extent]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_bounds_which_miss_the_data_raise[above_the_data]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_bounds_which_miss_the_data_raise[beside_the_data]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_derived_radiation_has_no_missing_first_timestep": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_derives_radiation_without_reading_the_store": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_forward_fills_a_single_missing_last_step": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_get_bilinear": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_get_data_frame_on_360_grid": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_load_defaults_to_the_variable_name": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_load_rejects_unexpected_dimensions[dims0]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_load_rejects_unexpected_dimensions[dims1]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_load_unknown_variable": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_load_with_height_index": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_marks_derived_variables": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_missing_variable_raises": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_open_dataset_passes_datasets_through": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_open_dataset_protocol_defaults[/local/path/era5.zarr-None]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_open_dataset_protocol_defaults[gs://bucket/era5.zarr-expected_storage_options1]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_open_dataset_protocol_defaults[https://edh.example/era5.zarr-expected_storage_options0]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_open_dataset_protocol_defaults[source3-None]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_rejects_flattened_values_grid": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_rejects_larger_time_mismatches": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_rejects_unexpected_kwargs": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_requires_a_datetime_coordinate": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_requires_a_known_time_dimension": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_solar_fallback_follows_the_time_slice": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_solar_fallbacks": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_standard_loaders": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_takes_datetimes_from_the_other_time_name": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_time_index_from_does_not_shift_data[None]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_time_index_from_does_not_shift_data[direct_horizontal_irradiance]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_time_index_from_does_not_shift_data[elevated_wind_speed]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_time_mismatch_without_forward_fill": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_time_slice_as_timestamp_list": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_unknown_time_index_from": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_var_info": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_verbose_output": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_verbose_output_on_empty_time_slice": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_wrap_longitudes": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrSource::test_Era5ZarrSource_wraps_360_longitudes": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_time_step_off_by_one_hour[boundary_layer_height]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_time_step_off_by_one_hour[direct_horizontal_irradiance]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_time_step_off_by_one_hour[elevated_wind_speed]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_time_step_off_by_one_hour[global_horizontal_irradiance]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_time_step_off_by_one_hour[surface_air_temperature]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_time_step_off_by_one_hour[surface_dew_temperature]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_time_step_off_by_one_hour[surface_pressure]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_time_step_off_by_one_hour[surface_wind_speed]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_wrong_unit[global_horizontal_irradiance-<lambda>]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_wrong_unit[surface_air_temperature-<lambda>]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_wrong_unit[surface_dew_temperature-<lambda>]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_the_tolerance_catches_a_wrong_unit[surface_pressure-<lambda>]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_zarr_data_matches_the_netcdf_fixtures[boundary_layer_height]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_zarr_data_matches_the_netcdf_fixtures[direct_horizontal_irradiance]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_zarr_data_matches_the_netcdf_fixtures[elevated_wind_speed]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_zarr_data_matches_the_netcdf_fixtures[global_horizontal_irradiance]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_zarr_data_matches_the_netcdf_fixtures[surface_air_temperature]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_zarr_data_matches_the_netcdf_fixtures[surface_dew_temperature]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_zarr_data_matches_the_netcdf_fixtures[surface_pressure]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_Era5ZarrTestData::test_zarr_data_matches_the_netcdf_fixtures[surface_wind_speed]": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource___init__": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_context_area_at_index": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_get": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_loc_to_index": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_elevated_wind_direction": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_elevated_wind_speed": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_global_horizontal_irradiance": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_surface_air_temperature": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_surface_dew_temperature": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_surface_pressure": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_surface_wind_direction": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_surface_wind_speed": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_wind_direction_at_10m": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_wind_direction_at_2m": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_wind_direction_at_50m": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_wind_speed_at_10m": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_wind_speed_at_2m": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_MerraSource_sload_wind_speed_at_50m": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_MerraSource::test_constants": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_SarahSource::test_SarahSource___init__": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_SarahSource::test_SarahSource_get": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_SarahSource::test_SarahSource_loc_to_index": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_SarahSource::test_SarahSource_sload_direct_normal_irradiance": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_SarahSource::test_SarahSource_sload_global_horizontal_irradiance": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_bilinear_interpolation::test_bilinear_interpolation_matches_a_degree_one_spline": [
+"passed",
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-False-longitudes0]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-False-longitudes1]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-False-longitudes2]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-False-longitudes3]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-False-longitudes4]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-False-longitudes5]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-False-longitudes6]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-False-longitudes7]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-True-longitudes0]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-True-longitudes1]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-True-longitudes2]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-True-longitudes3]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-True-longitudes4]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-True-longitudes5]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-True-longitudes6]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5Source--180-True-longitudes7]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource--180-True-longitudes0]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource--180-True-longitudes1]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource--180-True-longitudes2]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource--180-True-longitudes3]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource--180-True-longitudes4]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource--180-True-longitudes5]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource--180-True-longitudes6]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource--180-True-longitudes7]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource-0-True-longitudes0]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource-0-True-longitudes1]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource-0-True-longitudes2]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource-0-True-longitudes3]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource-0-True-longitudes4]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource-0-True-longitudes5]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource-0-True-longitudes6]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[Era5ZarrSource-0-True-longitudes7]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[NCSource--180-False-longitudes0]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[NCSource--180-False-longitudes1]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[NCSource--180-False-longitudes2]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[NCSource--180-False-longitudes3]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[NCSource--180-False-longitudes4]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[NCSource--180-False-longitudes5]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[NCSource--180-False-longitudes6]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line[NCSource--180-False-longitudes7]": [
+null,
+"passed"
+],
+"test.03_wind.core.test_air_density_adjustment::test_apply_air_density_adjustment": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_design_turbine::test_onshore_turbine_from_avg_wind_speed": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_design_turbine::test_turbine_design_from_avg_wind_speed": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_logarithmic_profile::test_apply_logarithmic_profile_projection": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_logarithmic_profile::test_roughness_from_clc[dataset]": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_logarithmic_profile::test_roughness_from_clc[path]": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_logarithmic_profile::test_roughness_from_clc[str]": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_logarithmic_profile::test_roughness_from_land_cover_classification": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_logarithmic_profile::test_roughness_from_land_cover_source[dataset]": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_logarithmic_profile::test_roughness_from_land_cover_source[path]": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_logarithmic_profile::test_roughness_from_land_cover_source[str]": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_logarithmic_profile::test_roughness_from_levels": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_curve::test_PowerCurve_apply_loss_factor": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_curve::test_PowerCurve_convolute_by_gaussian": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_curve::test_PowerCurve_from_capacity_and_rotor_diam": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_curve::test_PowerCurve_from_specific_power": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_curve::test_PowerCurve_simulate": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_curve::test_compute_specific_power": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_curve::test_expected_capacity_factor_from_distribution": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_curve::test_expected_capacity_factor_from_weibull": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_profile::test_alphaFromLevels": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_power_profile::test_apply_power_profile_projection": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_turbine_library::test_TurbineLibrary": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_turbine_library::test_a_directory_becomes_the_library_in_use": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_turbine_library::test_a_directory_without_turbines_is_an_error": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_turbine_library::test_the_shipped_library_is_read_by_default": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_windspeed_correction::test_ws_bins_lookup_matches_the_per_bin_loop": [
+"passed",
+"passed"
+],
+"test.03_wind.core.test_windspeed_correction::test_ws_bins_rejects_overlapping_bins": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_offshore_cost_model::test_calculateSpecificOffshoreCapex": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_offshore_cost_model::test_getOffshoreTurbineFoundationCost": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_offshore_cost_model::test_getSpecificConverterStationCost": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_offshore_cost_model::test_getSpecificOffshoreCableCost": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_offshore_cost_model::test_getSpecificOffshoreConnectionCost": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_offshore_cost_model::test_getSpecificOffshorePlatformCost": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_offshore_cost_model::test_waterDepthFromLocation_checks_all_matching_files": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_onshore_cost_model::test_onshore_tcc_matches_openmdao_reference[kwargs0]": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_onshore_cost_model::test_onshore_tcc_matches_openmdao_reference[kwargs1]": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_onshore_cost_model::test_onshore_tcc_matches_openmdao_reference[kwargs2]": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_onshore_cost_model::test_onshore_tcc_matches_openmdao_reference[kwargs3]": [
+"passed",
+"passed"
+],
+"test.03_wind.economic.test_onshore_cost_model::test_onshore_turbine_capex": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_clear_sky_regime": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_cloudy_regime": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_lie_between_both_regimes[0.2]": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_lie_between_both_regimes[0.4]": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_lie_between_both_regimes[0.5]": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_lie_between_both_regimes[0.6]": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_lie_between_both_regimes[0.8]": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_low_sun_keeps_the_clear_sky_factor": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_shape": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_frank_correction::test_frank_correction_factors_use_the_month": [
+"passed",
+"passed"
+],
+"test.04_solar.core.test_system_design::test_location_to_tilt_ryberg2020": [
+"passed",
+"passed"
+],
+"test.05_workflows.cooling_heating_workflows.test_cooling_heating_workflow::test_air_cooling_wenzel2025": [
+"passed",
+"passed"
+],
+"test.05_workflows.cooling_heating_workflows.test_cooling_heating_workflow::test_air_source_heat_pump": [
+"passed",
+"passed"
+],
+"test.05_workflows.cooling_heating_workflows.test_cooling_heating_workflow::test_evaporative_cooling_wortmann2025": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_workflows::test_CSP_PTR_ERA5[all_variables]": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_workflows::test_CSP_PTR_ERA5[release_interim_variables]": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_PTRWorkflowManager__init__": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_adjust_variable_to_long_run_average": [
+"skipped",
+"skipped"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_applyHTFHeatLossModel": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_apply_azimuth": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_apply_elevation": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateCapacityFactors": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateCosineLossesParabolicTrough": [
+"skipped",
+"skipped"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateDegradationLosses": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateEconomics_SolarField": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateHeattoHTF": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateIAM": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateParasitics": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateShadowLosses": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateSolarPosition": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateSolarPositionfaster": [
+"skipped",
+"skipped"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculateWindspeedLosses": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculate_LCOE": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_calculate_electrical_output": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_determine_area_from_a_land_area_column[area]": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_determine_area_from_a_land_area_column[area_m2]": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_determine_area_from_a_land_area_column[land_area_m2]": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_determine_area_from_the_aperture_area_column": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_determine_area_keeps_both_given_areas": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_determine_area_warns_for_a_deprecated_area_column[area]": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_determine_area_warns_for_a_deprecated_area_column[area_m2]": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_direct_normal_irradiance_from_trigonometry": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_get_capex": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_get_opex": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_get_timesteps": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_get_totex": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_get_totex_from_self": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_loadPTRdata": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_optimize_plant_size": [
+"passed",
+"passed"
+],
+"test.05_workflows.csp_workflows.test_csp_worklfow_manager::test_read_ERA5": [
+"passed",
+"passed"
+],
+"test.05_workflows.dac_workflows.test_dac_workflows::test_ht_dac_era5_wenzel2025": [
+"passed",
+"passed"
+],
+"test.05_workflows.dac_workflows.test_dac_workflows::test_ht_dac_rejects_an_unknown_model": [
+"passed",
+"passed"
+],
+"test.05_workflows.dac_workflows.test_dac_workflows::test_lt_dac_accepts_the_supported_fill_methods[nearest]": [
+"passed",
+"passed"
+],
+"test.05_workflows.dac_workflows.test_dac_workflows::test_lt_dac_accepts_the_supported_fill_methods[offTmin]": [
+"passed",
+"passed"
+],
+"test.05_workflows.dac_workflows.test_dac_workflows::test_lt_dac_era5_wenzel2025": [
+"passed",
+"passed"
+],
+"test.05_workflows.dac_workflows.test_dac_workflows::test_lt_dac_rejects_an_unknown_fill_method": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager___init__": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_apply_DIRINT_model": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_apply_angle_of_incidence_losses_to_poa": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_apply_elevation": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_apply_inverter_losses": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_cell_temperature_from_sapm": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_configure_cec_module": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_determine_air_mass": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_determine_angle_of_incidence": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_determine_extra_terrestrial_irradiance": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_determine_solar_position": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_determine_solar_position_after_numba_spa": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_determine_solar_position_matches_spa_python": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_determine_solar_position_shares_interleaved_locations": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_determine_solar_position_shares_rounded_locations": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_diffuse_horizontal_irradiance_from_trigonometry": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_direct_normal_irradiance_from_trigonometry": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_estimate_azimuth_from_latitude": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_estimate_plane_of_array_irradiances": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_estimate_tilt_from_latitude": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_filter_positive_solar_elevation": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_irradiance_steps_are_independent_of_the_blocks": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_nan_values_tilt_azimuth_elev___init__": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_permit_single_axis_tracking": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflow_manager::test_SolarWorkflowManager_simulate_with_interpolated_single_diode_approximation": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflows::test_openfield_pv_era5[all_variables]": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflows::test_openfield_pv_era5[release_interim_variables]": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflows::test_openfield_pv_era5_on_zarr_data": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflows::test_openfield_pv_iconlam": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflows::test_openfield_pv_merra_ryberg2019": [
+"passed",
+"passed"
+],
+"test.05_workflows.solar_workflows.test_solar_workflows::test_openfield_pv_sarah_unvalidated": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[air_cooling_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[air_source_heat_pump]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[csp_ptr_era5_specific_dataset]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[evaporative_cooling_wortmann2025]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[ht_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[lt_dac_era5_wenzel2025]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[offshore_wind_merra_caglayan2019]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[onshore_wind_iconlam_2023]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[onshore_wind_merra_ryberg2019_europe]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[openfield_pv_era5]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[openfield_pv_iconlam]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[openfield_pv_merra_ryberg2019]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[openfield_pv_sarah_unvalidated]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[wind_config]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_declared_weather_inputs_match_the_read_calls[wind_era5_PenaSanchezDunkelWinklerEtAl2025]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_placement_problems_names_a_reserved_column_next_to_point_geometries": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_validate_inputs_accepts_valid_inputs": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_validate_inputs_checks_the_weather_of_placements_with_a_reserved_column": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_validate_inputs_names_the_known_source_types_for_an_unknown_one": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_validate_inputs_reports_every_problem": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_validate_inputs_reports_unavailable_weather_variable": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_workflow_manager_rejects_a_column_with_the_name_of_a_result_dimension[location]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_workflow_manager_rejects_a_column_with_the_name_of_a_result_dimension[time]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_workflow_manager_rejects_a_column_with_the_name_of_a_result_dimension[time_days]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_workflow_validates_its_inputs_before_running": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_input_validation::test_workflow_validates_positional_arguments": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_provenance::test_workflow_results_record_their_provenance": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_release_sim_data::test_release_sim_data_keeps_needed_and_requested_variables": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_release_sim_data::test_to_xarray_release_gives_the_same_result[None-None]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_release_sim_data::test_to_xarray_release_gives_the_same_result[None-time_selection1]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_release_sim_data::test_to_xarray_release_gives_the_same_result[output_variables1-None]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_release_sim_data::test_to_xarray_release_gives_the_same_result[output_variables1-time_selection1]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager___init__": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_adjust_variable_to_long_run_average": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_adjust_variable_to_long_run_average_": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_apply_loss_factor": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_get_scalar_values_from_raster_for_a_subset_of_points": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_read": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_read_preloaded_source": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_read_preloaded_source_loads_missing_variables": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_read_preloaded_source_without_sload": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_read_single_variable_from_path": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_read_time_slice_equals_cropped_full_read": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_read_time_slice_rejects_initialized_source": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_read_unknown_source_type": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_read_without_time_index": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_register_workflow_parameter": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_set_time_index": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_spatial_disagregation": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowManager_to_xarray": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_WorkflowQueue": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_distribute_workflow": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_execute_workflow_iteratively": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_execute_workflow_iteratively_invalid_location_specific_args[location_specific_workflow_args0-KeyError-Duplicates: global_arg]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_execute_workflow_iteratively_invalid_location_specific_args[location_specific_workflow_args1-ValueError-first-dimension length 5, expected 6]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_execute_workflow_iteratively_invalid_location_specific_args[location_specific_workflow_args2-TypeError-must be an iterable]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_execute_workflow_iteratively_invalid_location_specific_args[location_specific_workflow_args3-TypeError-set cannot be]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_execute_workflow_iteratively_invalid_location_specific_args[location_specific_workflow_args4-AssertionError-must be a dict]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager::test_execute_workflow_iteratively_location_specific_args": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_distribute_workflow_does_not_change_the_given_placements": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_accepts_a_single_placement_at_the_origin": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_accepts_a_valid_batch": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_accepts_the_coordinate_limits_and_orders_the_extent[-180.0--90.0]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_accepts_the_coordinate_limits_and_orders_the_extent[-7.5--33.2]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_accepts_the_coordinate_limits_and_orders_the_extent[0.0-0.0]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_accepts_the_coordinate_limits_and_orders_the_extent[180.0-90.0]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_error_names_the_offending_row": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_rejects_a_batch_with_one_invalid_latitude": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_rejects_a_batch_with_one_invalid_longitude": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_rejects_nan_and_infinite_coordinates[-inf]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_rejects_nan_and_infinite_coordinates[inf]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_init_rejects_nan_and_infinite_coordinates[nan]": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_load_workflow_result_with_one_file": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_load_workflow_result_with_several_files": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_load_workflow_result_without_any_file": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_load_workflow_result_without_sorting": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_to_xarray_does_not_change_the_given_output_variables": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_to_xarray_keeps_all_days_within_one_year": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_to_xarray_keeps_the_first_day_of_a_cross_year_simulation": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_to_xarray_keeps_the_location_id_column": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_bugfixes::test_to_xarray_writes_the_units_of_the_exported_variables": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_Era5ZarrSource_spatial_chunk_cells": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_Era5ZarrSource_spatial_chunk_cells_differ_per_axis": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_Era5ZarrSource_spatial_chunk_cells_from_dask_chunks": [
+"skipped",
+"skipped"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_WorkflowManager_read_era5_zarr": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_WorkflowManager_read_era5_zarr_applies_time_slice": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_WorkflowManager_reads_placements_far_apart_region_by_region": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_era5_netcdf_and_zarr_read_alike": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_zarr_region_index_spans_whole_chunks": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_zarr_regions_are_counted_from_the_first_grid_point_of_the_store": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_zarr_regions_do_not_split_data_in_memory": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_zarr_regions_span_twice_the_padding_of_the_reads": [
+"passed",
+"passed"
+],
+"test.05_workflows.test_workflow_manager_era5_zarr::test_zarr_regions_wrap_longitudes_around_the_store": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager___init__": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_apply_air_density_correction_to_wind_speeds": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_apply_wake_correction_of_wind_speeds": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_convolute_power_curves": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_estimate_roughness_from_land_cover[dataset]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_estimate_roughness_from_land_cover[path]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_estimate_roughness_from_land_cover[str]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_logarithmic_projection_of_wind_speeds_to_hub_height": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_mixed_values___init___": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_project_windspeeds_to_hub_height": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_set_roughness": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate_accepts_a_batch_size_above_the_placement_count": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate_rejects_a_non_positive_batch_size[-10]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate_rejects_a_non_positive_batch_size[-1]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate_rejects_a_non_positive_batch_size[0]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate_rejects_a_wrong_batch_size_type[1.5]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate_rejects_a_wrong_batch_size_type[3]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate_rejects_a_wrong_batch_size_type[False]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate_rejects_a_wrong_batch_size_type[True]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_simulate_rejects_a_wrong_batch_size_type[max_batch_size4]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_wind_shear_projection_is_independent_of_the_blocks": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_wind_shear_projection_of_wind_speeds_to_hub_height": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_wind_speed_corrections_are_independent_of_the_blocks": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflow_manager::test_WindWorkflowManager_with_ws___init__": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflows::test_offshore_wind_merra_caglayan2019": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflows::test_onshore_wind_iconlam_2023": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflows::test_onshore_wind_merra_ryberg2019_europe": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflows::test_wind_config": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflows::test_wind_era5_PenaSanchezDunkelWinklerEtAl2025[all_variables]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflows::test_wind_era5_PenaSanchezDunkelWinklerEtAl2025[release_interim_variables]": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflows::test_wind_era5_PenaSanchezDunkelWinklerEtAl2025_on_zarr_data": [
+"passed",
+"passed"
+],
+"test.05_workflows.wind_workflows.test_wind_workflows::test_wind_era5_PenaSanchezDunkelWinklerEtAl2025_single_placement": [
+"passed",
+"passed"
+],
+"test.06_parameters.test_parameters::test_OffshoreParameters": [
+"passed",
+"passed"
+],
+"test.06_parameters.test_parameters::test_OnshoreParameters_custom": [
+"passed",
+"passed"
+],
+"test.06_parameters.test_parameters::test_OnshoreParameters_default": [
+"passed",
+"passed"
+],
+"test.06_parameters.test_parameters_validation::test_missing_mandatory_column_raises": [
+"passed",
+"passed"
+],
+"test.06_parameters.test_parameters_validation::test_nameless_index_column_is_ignored": [
+"passed",
+"passed"
+],
+"test.06_parameters.test_parameters_validation::test_remarks_column_is_accepted": [
+"passed",
+"passed"
+],
+"test.06_parameters.test_parameters_validation::test_unit_column_of_an_unknown_parameter_raises": [
+"passed",
+"passed"
+],
+"test.06_parameters.test_parameters_validation::test_unit_columns_of_known_parameters_are_accepted": [
+"passed",
+"passed"
+],
+"test.06_parameters.test_parameters_validation::test_unknown_column_raises": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_egs::test_gr_heat_flow_matches_pumped_flow_triplette": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_egs::test_lcoe_gr": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_egs::test_lcoe_su": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_egs::test_lcoe_triplette": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_egs::test_lcoe_vm": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_egs::test_output_length": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_preprocessing::test_checks_both_output_paths_before_writing": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_preprocessing::test_reconstructs_physical_fields_and_writes_provenance": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_preprocessing::test_rejects_inputs_that_would_silently_change_the_calculation[conductivity]": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_preprocessing::test_rejects_inputs_that_would_silently_change_the_calculation[duplicate_cell]": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_preprocessing::test_rejects_inputs_that_would_silently_change_the_calculation[heat_flow_units]": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_preprocessing::test_rejects_inputs_that_would_silently_change_the_calculation[raster_alignment]": [
+"passed",
+"passed"
+],
+"test.07_geothermal.test_preprocessing::test_rejects_inputs_that_would_silently_change_the_calculation[temperature_units]": [
+"passed",
+"passed"
+],
+"test.08_dependencies.test_no_deprecated_apis::test_no_call_uses_the_pvlib_apparent_azimuth_keyword": [
+"passed",
+"passed"
+],
+"test.08_dependencies.test_no_deprecated_apis::test_pvlib_keeps_the_azimuth_of_singleaxis_in_the_second_position": [
+"passed",
+"passed"
+],
+"test.99_examples.test_example_notebooks::test_the_example_notebooks_are_collected": [
+"passed",
+"passed"
+],
+"test.99_examples.test_example_notebooks::test_the_skip_list_agrees_with_the_documentation_build": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[1_load_input_data/1_1_1_how_to_download_era5_data.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[1_load_input_data/1_1_2_wind_speed_from_vectors_in_era5.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[1_load_input_data/1_1_3_prepare_era5_for_wind_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[1_load_input_data/1_1_4_prepare_era5_for_solar_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[1_load_input_data/1_2_1_reading_merra_weather_data.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[1_load_input_data/1_2_2_vertically_project_wind_speed_from_merra.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[1_load_input_data/1_3_1_process_power_curves_from_thewindpower_net.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[1_load_input_data/1_4_1_how_to_create_LRA_datasets.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[2_economic/2_1_economic_compute_levelized_cost_of_electricity.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_1_wind_workflows_overview.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_2_1_wind_load_power_curve.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_2_2_wind_synthetic_power_curve.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_3_wind_convolute_a_power_curve.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_4_2_wind_design_offshore_turbine.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_4_wind_design_onshore_turbine.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_5_wind_estimate_turbine_capital_cost.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_6_1_wind_basic_turbine_simulation.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_6_2_wind_turbine_simulation_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_6_3_wind_automated_turbine_simulation_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_7_example_ethos_reskit_wind_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[3_wind/3_8_use_workflows_with_zarr.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[4_solar/4_1_solar_workflows_overview.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[4_solar/4_2_check_available_pv_modules.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[4_solar/4_3_solar_automated_simulation_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[5_geothermal/5_run_geothermal_simulations.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[6_direct_air_capture/6_1_direct_air_capture.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_keyword_arguments[6_direct_air_capture/6_2_cooling_heating.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[1_load_input_data/1_1_1_how_to_download_era5_data.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[1_load_input_data/1_1_2_wind_speed_from_vectors_in_era5.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[1_load_input_data/1_1_3_prepare_era5_for_wind_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[1_load_input_data/1_1_4_prepare_era5_for_solar_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[1_load_input_data/1_2_1_reading_merra_weather_data.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[1_load_input_data/1_2_2_vertically_project_wind_speed_from_merra.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[1_load_input_data/1_3_1_process_power_curves_from_thewindpower_net.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[1_load_input_data/1_4_1_how_to_create_LRA_datasets.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[2_economic/2_1_economic_compute_levelized_cost_of_electricity.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_1_wind_workflows_overview.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_2_1_wind_load_power_curve.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_2_2_wind_synthetic_power_curve.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_3_wind_convolute_a_power_curve.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_4_2_wind_design_offshore_turbine.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_4_wind_design_onshore_turbine.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_5_wind_estimate_turbine_capital_cost.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_6_1_wind_basic_turbine_simulation.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_6_2_wind_turbine_simulation_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_6_3_wind_automated_turbine_simulation_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_7_example_ethos_reskit_wind_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[3_wind/3_8_use_workflows_with_zarr.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[4_solar/4_1_solar_workflows_overview.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[4_solar/4_2_check_available_pv_modules.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[4_solar/4_3_solar_automated_simulation_workflow.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[5_geothermal/5_run_geothermal_simulations.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[6_direct_air_capture/6_1_direct_air_capture.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_notebook_api_calls::test_the_notebook_uses_existing_reskit_attributes[6_direct_air_capture/6_2_cooling_heating.ipynb]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_readme::test_readme_block_compiles[0]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_readme::test_readme_block_compiles[1]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_readme::test_readme_block_compiles[2]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_readme::test_readme_block_compiles[3]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_readme::test_readme_block_compiles[4]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_readme::test_readme_block_compiles[5]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_readme::test_readme_block_compiles[6]": [
+"passed",
+"passed"
+],
+"test.99_examples.test_readme::test_readme_calls_match_the_public_signatures": [
+"passed",
+"passed"
+]
+}
