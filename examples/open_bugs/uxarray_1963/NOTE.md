@@ -86,7 +86,8 @@ grids.
 ## Who wrote it, and the project's rules
 
 An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. A second AI agent (same model)
-re-ran it all in a fresh clone, left the code change as it was, and added the user guide line and one test case. No person has reviewed it. Nothing has been sent to the project.
+re-ran it all in a fresh clone, left the code change as it was, and added the user guide line and one test case.
+No person has reviewed it. Nothing has been sent to the project.
 
 The pull request template says "Please specify all AI tools used." It asks for:
 
