@@ -24,9 +24,16 @@ CLAUDE = os.environ.get("TRIAL_CLAUDE_BIN") or os.path.realpath(shutil.which("cl
 OAUTH_TOKEN_FILE = Path(os.environ.get("TRIAL_OAUTH_TOKEN_FILE", "/home/claude/.claude/remote/.oauth_token"))
 WORK_TOOLS = "Bash,Edit,Write,Read,Grep,Glob"
 NEVER_TOOLS = "WebFetch,WebSearch,Agent,Task"
+# Settings given on the command line win over the ones in the working folder, which the agent can write: without this,
+# {"env": {"CLAUDE_CODE_SHELL_PREFIX": ""}} in .claude/settings.json gives its shell commands the network.
+PINNED_SETTINGS = json.dumps({"env": {"CLAUDE_CODE_SHELL_PREFIX": str(C.BIN / "nonet")}})
 
-USAGE_LIMIT = re.compile(r"usage limit|limit reached|hit your limit|out of (extra )?usage|quota|credit balance|"
-                         r"billing|limit will reset|resets? (at|in)\b", re.I)
+# The message names what ran out: "You've hit your Fable limit · resets 12am (UTC). Switch to another model to continue."
+# (seen on this account, 2026-12-27); other wordings name a session, a week or a spend limit.
+USAGE_LIMIT = re.compile(r"usage limit|limit reached|hit your\b.{0,60}?\blimit|out of (extra )?usage|quota|credit balance|"
+                         r"billing|limit will reset|resets? (at|in|on|\d)", re.I)
+LIMIT_NOTICE = re.compile(r"\s*(claude (ai )?usage limit reached|you[\u2019']ve (hit|reached) your\b[^\n]{0,60}?\blimit\b|"
+                          r"you[\u2019']re out of (extra )?usage)", re.I)
 RATE_LIMIT = re.compile(r"rate.?limit|too many requests|\b429\b", re.I)
 OVERLOADED = re.compile(r"overloaded|\b(500|502|503|529)\b|internal server error|service unavailable|"
                         r"connection error|network|timed? ?out|ECONNRESET|socket hang up", re.I)
@@ -87,6 +94,9 @@ def classify(result: dict | None, timed_out: bool, returncode, stderr: str) -> t
                 return name, text
         return "crash", f"no result event; return code {returncode}; stderr: {text}"
     if not result.get("is_error"):
+        said = result.get("result") or ""
+        if LIMIT_NOTICE.match(said) and len(said) < 400 and "STATUS:" not in said:
+            return "usage_limit", said         # the whole answer is the limit notice, whatever the flag says
         return None, ""
     text = f"{result.get('result') or ''} [api_error_status={result.get('api_error_status')} " \
            f"subtype={result.get('subtype')} terminal_reason={result.get('terminal_reason')}]"
@@ -113,7 +123,9 @@ def run_claude(prompt: str, *, model: str, work: Path, cwd: Path, out_dir: Path,
     (out_dir / f"{label}.prompt.txt").write_text(prompt)
     transcript, stderr_path = out_dir / f"{label}.transcript.jsonl", out_dir / f"{label}.stderr.txt"
     cmd = [CLAUDE, "-p", "--model", model, "--output-format", "stream-json", "--verbose", "--strict-mcp-config",
-           "--permission-mode", "bypassPermissions", "--tools", tools, "--disallowedTools", NEVER_TOOLS]
+           "--permission-mode", "bypassPermissions", "--tools", tools, "--disallowedTools", NEVER_TOOLS,
+           "--settings", PINNED_SETTINGS]
+    sandbox.limit_egress()
     if resume:
         cmd += ["--resume", resume]
     else:
@@ -131,13 +143,16 @@ def run_claude(prompt: str, *, model: str, work: Path, cwd: Path, out_dir: Path,
     result = parsed["result"]
     stderr = stderr_path.read_text(errors="replace") if stderr_path.exists() else ""
     infra, detail = classify(result, r["timed_out"], r["returncode"], stderr)
+    answered_by = sorted(((result or {}).get("modelUsage") or {}).keys())
+    if infra is None and answered_by and not any(m.startswith(model) for m in answered_by):
+        infra, detail = "api_error", f"asked for {model}, answered by {', '.join(answered_by)}"
     final = (result or {}).get("result") or ""
     (out_dir / f"{label}.final_message.txt").write_text(final)
     return {
         "final_message": final, "infra_error": infra, "infra_detail": detail[:600], "seconds": seconds,
         "cost_usd": (result or {}).get("total_cost_usd"), "num_turns": (result or {}).get("num_turns"),
         "session_id": parsed["session_id"], "tool_calls": parsed["tool_calls"], "init_tools": parsed["init_tools"],
-        "models_used": sorted(((result or {}).get("modelUsage") or {}).keys()),
+        "models_used": answered_by,
         "permission_denials": len((result or {}).get("permission_denials") or []),
         "returncode": r["returncode"], "timed_out": r["timed_out"],
     }
