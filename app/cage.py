@@ -68,6 +68,8 @@ def drop_root(uid):
     os.setresuid(uid, uid, uid)
     call("prctl", 4, 1, 0, 0, 0)            # PR_SET_DUMPABLE: we must still be able to write our own uid map
     call("prctl", 1, signal.SIGKILL, 0, 0, 0)       # if the app is killed, nothing it started runs on
+    if os.getppid() != int(os.environ.pop("CAGE_APP")):     # and if it was killed before that line, nobody would tell us
+        os._exit(CAGE_FAILED)
 
 
 def enter(show, copies, scratch_mb, network=False, writable=()):

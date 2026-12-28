@@ -33,6 +33,10 @@ class Settings:
     review_vendor: str = ""
     review_model: str = ""
     review_url: str = ""
+    stamp: str = "off"                             # "opentimestamps", or no outside stamp; any other value is off
+    stamp_calendars: str = ""                      # empty: the library's own list of public calendars
+    stamp_hours: float = 6                         # how long new rows may wait for a stamp; 1 to 24
+    stamp_dir: str = ""                            # copies of the stamps; empty: "stamps" in the data folder
     pricing: str = "off"                           # any other value than "on" is off
     plans_file: str = ""
 
@@ -49,6 +53,21 @@ class Settings:
     def missing(self) -> list[str]:
         return ["DONE_CHECK_" + n.upper() for n in ("app_id", "private_key_file", "webhook_secret")
                 if not getattr(self, n)]
+
+    def stamps_folder(self) -> str:
+        return self.stamp_dir or str(Path(self.data_dir) / "stamps")
+
+    def stamper_on(self) -> bool:
+        return self.stamp == "opentimestamps"
+
+    def stamper(self):
+        """None unless the operator switched stamping on by its exact name. StampError if it cannot work as set."""
+        if not self.stamper_on():
+            return None
+        from app.stamp import OpenTimestamps, StampError
+        if not 1 <= self.stamp_hours <= 24:         # less floods a free service; more, and rows come late by the checker's rule
+            raise StampError("DONE_CHECK_STAMP_HOURS must be from 1 to 24")
+        return OpenTimestamps([u.strip() for u in self.stamp_calendars.split(",") if u.strip()])
 
     def runner(self):
         from app import runner

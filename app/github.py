@@ -32,6 +32,13 @@ class CannotCheck(Exception):
     """This pull request cannot be checked, and trying again will not help. The text is shown to its author."""
 
 
+def as_posted(title: str, summary: str, text: str) -> dict:
+    """The report in the form GitHub takes. File names and claims may hold half characters that are not valid text; GitHub
+    would refuse the whole report."""
+    given = {"title": title[:250], "summary": summary[:65000], "text": text[:65000]}
+    return {k: v.encode("utf-8", "replace").decode() for k, v in given.items()}
+
+
 def b64(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
@@ -111,19 +118,25 @@ class GitHub:
                     names.append(login)
         return sorted(names)
 
+    def on_default_branch(self, path: str) -> bytes | None:
+        """A small file of the repository's default branch as it is now; None if there is none, b"" if it is not a small file."""
+        try:
+            got = self.request("GET", f"/repos/{self.repo}/contents/{path}")
+        except GitHubError as exc:
+            if exc.code != 404:
+                raise
+            return None
+        return base64.b64decode(got["content"]) if isinstance(got, dict) and got.get("encoding") == "base64" else b""
+
     def start_check(self, name: str, sha: str, summary: str) -> int:
         return self.request("POST", f"/repos/{self.repo}/check-runs", {
             "name": name, "head_sha": sha, "status": "in_progress",
             "output": {"title": "Re-running the claims", "summary": summary}})["id"]
 
     def finish_check(self, check_id: int, conclusion: str, title: str, summary: str, text: str = "") -> None:
-        output = {"title": title[:250], "summary": summary[:65000]}
-        if text:
-            output["text"] = text[:65000]
-        # File names and claims may hold half characters that are not valid text; GitHub would refuse the whole report.
-        output = {k: v.encode("utf-8", "replace").decode() for k, v in output.items()}
+        output = as_posted(title, summary, text)
         self.request("PATCH", f"/repos/{self.repo}/check-runs/{check_id}",
-                     {"status": "completed", "conclusion": conclusion, "output": output})
+                     {"status": "completed", "conclusion": conclusion, "output": {k: v for k, v in output.items() if v}})
 
 
 class Checkout:

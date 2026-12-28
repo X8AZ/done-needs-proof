@@ -216,6 +216,13 @@ class FakeGitHub:
                 return (200, self.pulls[key]) if key in self.pulls else (404, {"message": "Not Found"})
             page = int(re.search(r"\bpage=(\d+)", query)[1])
             return 200, self.reviews.get(key, [])[(page - 1) * 100:page * 100]
+        if p := re.fullmatch(r"contents/(.+)", rest):       # without a "ref": the default branch
+            if not self.may(token, repo, "contents"):
+                return denied
+            found = subprocess.run(["git", "-C", str(self.folder / "repos" / f"{repo}.git"), "cat-file", "blob", f"HEAD:{p[1]}"],
+                                   capture_output=True, env=GIT_ENV)
+            return (404, {"message": "Not Found"}) if found.returncode else (200, {
+                "type": "file", "encoding": "base64", "content": base64.encodebytes(found.stdout).decode()})
         if p := re.fullmatch(r"collaborators/([^/]+)/permission", rest):
             level = self.permissions.get(p[1], "read")
             return (200, {"permission": level}) if level else (404, {"message": "Not Found"})
@@ -223,7 +230,8 @@ class FakeGitHub:
             if not self.may(token, repo, "checks", "write"):
                 return denied
             if method == "POST":
-                self.checks.append({"id": len(self.checks) + 1, "repo": repo, **data})
+                n = len(self.checks) + 1
+                self.checks.append({"id": n, "repo": repo, "url": f"{self.url}/repos/{repo}/check-runs/{n}", **data})
                 return 201, self.checks[-1]
             run = self.checks[int(rest.split("/")[1]) - 1]
             if data.get("conclusion") not in ("success", "failure", "neutral", "cancelled", "timed_out", "action_required"):
