@@ -1,0 +1,113 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/qiskit-community/qiskit-ionq",
+  "licence": "Apache-2.0",
+  "commit": "03572a838de8eb2fbd21fb979d427b6ee7699aff",
+  "commit_date": "2026-12-16T08:36:56-08:00",
+  "issue": {
+    "id": "qiskit-community/qiskit-ionq#293",
+    "title": "Transpiling U(0, 0, 0) to native drops global phase",
+    "opened": "2026-12-11",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary with the reporter's script; the issue page itself was not opened"
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "test/ was moved out of the working copy before any code was read, and the fix was written before any test content was read. The fix was not changed afterwards.",
+    "The baseline was run after the library code had been read, on an unmodified copy of the commit."
+  ],
+  "cause": "u_gate_equivalence registers U(theta, phi, lambda) as GPI2, GPI, GPI2 without a global phase, but their product is U times exp(-i(phi + lambda - pi)/2).",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "qiskit_ionq/ionq_equivalence_library.py: 5 lines added, 2 removed (4 of the added and 1 of the removed are docstring)",
+    "test": "test/transpile_ionq_gates/test_transpile_ionq_gates.py: 21 lines added, 1 removed (1 test, 4 parameter sets)"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "editable install of the commit, dependencies from wheels; PYTHONPATH selected the copy under test",
+    "packages": [
+      "antlr4-python3-runtime==4.13.2",
+      "ast-serialize==0.13.1",
+      "astroid==4.4.2",
+      "black==26.12.0",
+      "certifi==2026.11.20",
+      "charset-normalizer==3.5.3",
+      "click==8.5.1",
+      "coverage==7.18.1",
+      "decorator==5.3.2",
+      "dill==0.4.1",
+      "idna==3.22",
+      "importlib-metadata==10.2.0",
+      "iniconfig==2.3.1",
+      "isort==9.0.2",
+      "lazy-importer==0.1.0",
+      "librt==0.17.0",
+      "mccabe==0.7.0",
+      "mypy==2.5.0",
+      "mypy-extensions==1.2.0",
+      "numpy==2.6.0",
+      "openqasm3==1.0.2",
+      "packaging==26.4",
+      "pathspec==1.1.1",
+      "platformdirs==4.16.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pylint==4.2.1",
+      "pytest==9.2.0",
+      "pytest-cov==7.1.0",
+      "python-dotenv==1.2.5",
+      "pytokens==0.4.1",
+      "qiskit==2.6.3",
+      "qiskit-qasm3-import==0.6.0",
+      "requests==2.34.2",
+      "requests-mock==1.12.1",
+      "rustworkx==0.18.1",
+      "scipy==1.18.1",
+      "stevedore==5.10.0",
+      "tomlkit==0.15.3",
+      "typing-extensions==4.16.0",
+      "urllib3==2.8.1",
+      "zipp==4.1.2"
+    ]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 python -m pytest -p no:cacheprovider test -o addopts= -q -rfEs --junitxml=OUT",
+    "covers": "the whole suite (test/), one process, on two copies of the commit that differ only by patch.diff; the project's coverage options were switched off",
+    "baseline": {
+      "passed": 519,
+      "failed": 0,
+      "skipped": 0
+    },
+    "after": {
+      "passed": 523,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles0]",
+      "test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles1]",
+      "test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles2]",
+      "test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles3]"
+    ],
+    "regressions": 0
+  },
+  "new_test_without_the_fix": "4 failed; with the fix 4 passed",
+  "reproduce.py": "exit 1 without the patch, exit 0 with it",
+  "style": "ruff 0.8.2 (check and format) and pylint 4.2.1 with the project's settings report nothing on the two changed files; mypy 2.5.0 reports the same three missing-stub messages for the changed library file before and after",
+  "other_inputs": {
+    "script": "other_inputs.py",
+    "output": "other_inputs.txt"
+  },
+  "not_fixed": [
+    "The two registered CX rules also lack a global phase: +pi/4 through MS, -pi/4 through ZZ. CX, CZ and RZZ to native are still off after the patch.",
+    "GPI2TwiceIsGPI in rewrite_rules.py documents that it ignores a global phase; not examined."
+  ],
+  "limits": [
+    "One platform, one Python version, one qiskit version.",
+    "Nothing was run on IonQ's service."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not yet reviewed by a second agent"
+}

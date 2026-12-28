@@ -1,0 +1,63 @@
+diff --git a/qiskit_ionq/ionq_equivalence_library.py b/qiskit_ionq/ionq_equivalence_library.py
+index 482164b..31f194f 100644
+--- a/qiskit_ionq/ionq_equivalence_library.py
++++ b/qiskit_ionq/ionq_equivalence_library.py
+@@ -45,13 +45,16 @@ from .ionq_gates import GPIGate, GPI2Gate, MSGate, ZZGate
+ 
+ 
+ def u_gate_equivalence() -> None:
+-    """U(θ,φ,λ) -> GPI2(1/2 - λ/2π) * GPI(θ/4π + φ/4π - λ/4π) * GPI2(1/2 + φ/2π)."""
++    """U(θ,φ,λ) -> GPI2(1/2 - λ/2π) * GPI(θ/4π + φ/4π - λ/4π) * GPI2(1/2 + φ/2π).
++
++    The global phase (φ + λ - π)/2 makes the two sides equal as matrices.
++    """
+     q = QuantumRegister(1, "q")
+     theta = Parameter("theta_param")
+     phi = Parameter("phi_param")
+     lam = Parameter("lambda_param")
+ 
+-    circ = QuantumCircuit(q)
++    circ = QuantumCircuit(q, global_phase=(phi + lam - np.pi) / 2)
+     circ.append(GPI2Gate(0.5 - lam / (2 * np.pi)), [0])
+     circ.append(
+         GPIGate(theta / (4 * np.pi) + phi / (4 * np.pi) - lam / (4 * np.pi)), [0]
+diff --git a/test/transpile_ionq_gates/test_transpile_ionq_gates.py b/test/transpile_ionq_gates/test_transpile_ionq_gates.py
+index 432f396..a59c14e 100644
+--- a/test/transpile_ionq_gates/test_transpile_ionq_gates.py
++++ b/test/transpile_ionq_gates/test_transpile_ionq_gates.py
+@@ -34,7 +34,7 @@ import pytest
+ from qiskit import QuantumCircuit, QuantumRegister, transpile
+ from qiskit.converters import circuit_to_dag, dag_to_circuit
+ from qiskit.transpiler import TransformationPass
+-from qiskit.quantum_info import Statevector, SparsePauliOp
++from qiskit.quantum_info import Operator, Statevector, SparsePauliOp
+ from qiskit.circuit.library import (
+     HGate,
+     IGate,
+@@ -250,6 +250,26 @@ def test_single_qubit_transpilation(ideal_results, gates):
+     )
+ 
+ 
++@pytest.mark.parametrize(
++    "angles", [(0, 0, 0), (0.25, 0.5, 0.75), (np.pi, -2.0, 0.3), (-1.0, 4.0, 5.0)]
++)
++def test_u_gate_transpilation_keeps_global_phase(angles):
++    """U(θ,φ,λ) and its native sequence are equal as matrices, global phase included."""
++    circuit = QuantumCircuit(1)
++    circuit.u(*angles, 0)
++
++    provider = ionq_provider.IonQProvider()
++    backend = provider.get_backend("ionq_simulator", gateset="native")
++    transpiled_circuit = strip_idle_wires(
++        transpile(circuit, backend, optimization_level=0)
++    )
++
++    assert set(transpiled_circuit.count_ops()) == {"gpi", "gpi2"}
++    np.testing.assert_allclose(
++        Operator(transpiled_circuit).data, Operator(circuit).data, atol=1e-10
++    )
++
++
+ @pytest.mark.parametrize(
+     "ideal_results, gates",
+     [

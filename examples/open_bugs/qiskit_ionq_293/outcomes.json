@@ -1,0 +1,2094 @@
+{
+"test.helpers.test_error_mitigation_settings::test_aggregation_dnl_enum": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_dnl_string": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_enum": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_rejects_disabled_debiasing[response_fields0]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_rejects_disabled_debiasing[response_fields1]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_uses_published_histogram_counts[AggregationMethod.MAJORITY]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_uses_published_histogram_counts[AggregationMethod.VOTING]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_uses_published_probability_artifact[AggregationMethod.AVERAGE-00-00]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_uses_published_probability_artifact[AggregationMethod.DNL-01-10]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_uses_published_probability_artifact[AggregationMethod.MAJORITY-11-11]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_uses_published_probability_artifact[AggregationMethod.VOTING-10-01]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_aggregation_voting_string": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_client_get_results_sharpen_positional_back_compat": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_debiasing_false": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_debiasing_none_produces_no_em_block": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_debiasing_true": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_default_no_aggregation_param": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_flat_kwarg_merges_with_job_settings": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_majority_uses_legacy_endpoint_without_artifact": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_multi_circuit_aggregation_rejects_non_debiased_child": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_multi_circuit_aggregation_uses_each_child_artifact": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_no_em_args_produces_no_em_block": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_run_with_debiasing_true": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_sharpen_false_deprecated_no_aggregation": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_sharpen_true_deprecated_maps_to_majority": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_sharpen_true_uses_majority_artifact": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_simulator_aggregation_warns_and_returns_counts[forte-1]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_simulator_aggregation_warns_and_returns_counts[ideal]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_unknown_aggregation_fails_before_request[banana]": [
+"passed",
+"passed"
+],
+"test.helpers.test_error_mitigation_settings::test_unknown_aggregation_fails_before_request[plurality]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_circuit_with_entangling_ops": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_circuit_with_multiple_registers": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_compiler_directives[barrier]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[ccx-gate_args0-expected_serialization0]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[ch-gate_args1-expected_serialization1]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[cp-gate_args3-expected_serialization3]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[crx-gate_args4-expected_serialization4]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[crx-gate_args5-expected_serialization5]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[cry-gate_args6-expected_serialization6]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[cry-gate_args7-expected_serialization7]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[crz-gate_args8-expected_serialization8]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[crz-gate_args9-expected_serialization9]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[csx-gate_args10-expected_serialization10]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[cx-gate_args11-expected_serialization11]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[cx-gate_args2-expected_serialization2]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[cy-gate_args12-expected_serialization12]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[cz-gate_args13-expected_serialization13]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[h-gate_args14-expected_serialization14]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[id-gate_args15-expected_serialization15]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[mcp-gate_args16-expected_serialization16]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[mcx-gate_args17-expected_serialization17]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[mcx-gate_args18-expected_serialization18]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[mcx-gate_args19-expected_serialization19]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[mcx-gate_args20-expected_serialization20]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[measure-gate_args21-expected_serialization21]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[p-gate_args22-expected_serialization22]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[p-gate_args23-expected_serialization23]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[rx-gate_args24-expected_serialization24]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[rx-gate_args25-expected_serialization25]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[rxx-gate_args26-expected_serialization26]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[rxx-gate_args27-expected_serialization27]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[ry-gate_args28-expected_serialization28]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[ry-gate_args29-expected_serialization29]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[ryy-gate_args30-expected_serialization30]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[ryy-gate_args31-expected_serialization31]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[rz-gate_args32-expected_serialization32]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[rz-gate_args33-expected_serialization33]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[s-gate_args34-expected_serialization34]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[sdg-gate_args35-expected_serialization35]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[swap-gate_args36-expected_serialization36]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[sx-gate_args37-expected_serialization37]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[sxdg-gate_args38-expected_serialization38]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[t-gate_args39-expected_serialization39]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[tdg-gate_args40-expected_serialization40]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[x-gate_args41-expected_serialization41]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[y-gate_args42-expected_serialization42]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_individual_instruction_serialization[z-gate_args43-expected_serialization43]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_measurement_only_circuit": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_multi_control": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_no_mid_circuit_measurement": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_non_commuting_pauliexp_circuit[False]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_non_commuting_pauliexp_circuit[True]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_pauliexp_circuit": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_pauliexp_circuit_sparse_observable": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_pauliexp_sparse_observable_expand": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_rotation_from_instruction_params": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_simple_circuit": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_uncontrolled_multi_target_gates": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_unordered_instructions_are_not_mid_circuit_measurement": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_unsupported_instructions[custom-gate-2]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_unsupported_instructions[custom-gate]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_unsupported_instructions[initialize]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_unsupported_instructions[reset]": [
+"passed",
+"passed"
+],
+"test.helpers.test_gate_serialization::test_unsupported_instructions[u]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_api_backend_id[forte-1-qpu.forte-1]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_api_backend_id[ionq_qpu-qpu]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_api_backend_id[ionq_qpu.forte-1-qpu.forte-1]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_api_backend_id[ionq_simulator-simulator]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_api_backend_id[qpu.aria-1-qpu.aria-1]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_api_backend_id[simulator-simulator]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_get_backends_auth[None-None]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_get_backends_auth[key-headers0]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_get_backends_raises": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_get_backends_success": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_resolve_credentials_strips_trailing_slash[False]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_resolve_credentials_strips_trailing_slash[True]": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_retry": [
+"passed",
+"passed"
+],
+"test.helpers.test_helpers::test_user_agent_header": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test__error_mitigation_settings[False-expected0]": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test__error_mitigation_settings[True-expected1]": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_circuit_incorrect": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_counts_marginalize": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_full_circuit": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_full_native_circuit": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_legacy_enum_merges_with_job_settings_and_warns": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_legacy_error_mitigation_enum_warns[ErrorMitigation.DEBIASING-expected1]": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_legacy_error_mitigation_enum_warns[ErrorMitigation.NO_DEBIASING-expected0]": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_metadata_header__with_multiple_registers": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_multi_circuit_mcm_raises": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_multicircuit_mapping": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_native_circuit_incorrect": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_native_circuit_transpile": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_output_map__with_multiple_measurements_to_different_clbits": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_output_map__with_multiple_measurements_to_same_clbit": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_output_map__with_multiple_registers": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_qasm3_payload_shape": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_qasm3_reserved_creg": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_qasm3_reset_payload": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_qasm3_service_version": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_qasm3_settings_passthrough": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_qasm3_simulator_noise": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_qasm3_strips_layout": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_requires_qasm3_ctrl_flow": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_requires_qasm3_if_else": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_requires_qasm3_mcm": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_requires_qasm3_plain": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_requires_qasm3_reset": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_requires_qasm3_reuse": [
+"passed",
+"passed"
+],
+"test.helpers.test_qiskit_to_ionq::test_v1_settings_merge": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_backend_memory": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_capabilities_from_api[ionq_qpu.aria-1-ms]": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_capabilities_from_api[ionq_qpu.forte-1-zz]": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_capabilities_warn_offline": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_client_property": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_coupling_map_complete": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_coupling_map_fallback": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_coupling_map_restricted": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_create_client_exceptions[creds0-Credentials `token` not present in provider.]": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_create_client_exceptions[creds1-Credentials `token` may not be None!]": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_create_client_exceptions[creds2-Credentials `url` not present in provider.]": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_create_client_exceptions[creds3-Credentials `url` may not be None!]": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_dry_run_via_extra_params": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_forte_rzz_transpiles_to_zz": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_get_cal_data_always_list": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_get_cal_data_no_chars": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_multiexp_job": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_native_sim_target_noise": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_qpu_status_with_real_cal": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_retrieve_job": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_retrieve_jobs": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_run": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_run_catalog_capacity_overrides_backend_qubits": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_run_dry_run_sends_flag": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_run_extras": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_run_no_dry_run_omits_flag": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_run_rejects_too_many_qubits_in_list": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_run_single_element_list": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_sim_skips_connectivity": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_simulator_status_is_true": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_tempo_qpu_target_zz": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_tempo_rzz_transpiles_to_zz": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_unlisted_backend_has_no_width_limit[native]": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_unlisted_backend_has_no_width_limit[qis]": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_user_num_qubits_not_backend_qubit_capacity": [
+"passed",
+"passed"
+],
+"test.ionq_backend.test_base_backend::test_warn_null_mappings": [
+"passed",
+"passed"
+],
+"test.ionq_client.test_artifact::test_get_artifact_by_type[-not json-None-not json]": [
+"passed",
+"passed"
+],
+"test.ionq_client.test_artifact::test_get_artifact_by_type[-{\"a\": 1}-None-expected3]": [
+"passed",
+"passed"
+],
+"test.ionq_client.test_artifact::test_get_artifact_by_type[application/json-{\"qubits\": 2}-None-expected0]": [
+"passed",
+"passed"
+],
+"test.ionq_client.test_artifact::test_get_artifact_by_type[application/octet-stream-None-\\x08\\x01-\\x08\\x01]": [
+"passed",
+"passed"
+],
+"test.ionq_client.test_artifact::test_get_artifact_by_type[text/plain; charset=utf-8-OPENQASM 3.0;-None-OPENQASM 3.0;]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_definition[-0.25]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_definition[-0.5]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_definition[0.1]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_definition[0.25]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_definition[0.5]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_definition[0.75]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_definition[0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_definition[1.0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_equivalences[gate0-1]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_equivalences[gate1-0.25]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_inverse[0.1]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_inverse[0.4]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_inverse[0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_inverse[1.5707963267948966]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_inverse[3.141592653589793]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi2_inverse[6.283185307179586]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_definition[-0.25]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_definition[-0.5]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_definition[0.1]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_definition[0.25]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_definition[0.5]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_definition[0.75]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_definition[0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_definition[1.0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_equivalences[gate0-0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_equivalences[gate1-0.25]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_inverse[0.1]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_inverse[0.4]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_inverse[0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_inverse[1.5707963267948966]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_inverse[3.141592653589793]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_gpi_inverse[6.283185307179586]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_hadamard_equivalence[0--0.125-0.5]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_ms_definition[params0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_ms_definition[params1]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_ms_definition[params2]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_ms_inverse[params0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_ms_inverse[params1]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_ms_inverse[params2]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_ms_inverse[params3]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_ms_inverse[params4]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_ms_inverse[params5]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_qasm3_export": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_qasm_export_transpiled": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_definition[-0.25]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_definition[-0.5]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_definition[0.1]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_definition[0.25]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_definition[0.5]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_definition[0.75]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_definition[0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_definition[1.0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_inverse[0.1]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_inverse[0.4]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_inverse[0]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_inverse[1.5707963267948966]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_inverse[3.141592653589793]": [
+"passed",
+"passed"
+],
+"test.ionq_gates.test_gates::test_zz_inverse[6.283185307179586]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_build_counts": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_build_counts__bad_input": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_build_counts__empty_histogram": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_build_counts__with_int": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_build_memory_3q_format": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_cancel": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_compiled_artifact_error": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_compiled_mir_bytes": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_compiled_unavailable[<lambda>-mir]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_compiled_unavailable[<lambda>-native]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_compiled_unavailable[_strip_native_id-native]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_counts": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_counts__simulator_probs": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_counts_and_probs_from_job": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_dry_run_compiled_native": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_dry_run_compiled_ore": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_dry_run_no_results_urls": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_dry_run_property_false": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_dry_run_result_raises": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_dry_run_set_before_poll": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_get_memory_raises_when_off": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_ideal_sim_skips_shots": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[2-histogram0-clbits0-mapped_histogram0]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[2-histogram1-clbits1-mapped_histogram1]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[2-histogram10-clbits10-mapped_histogram10]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[2-histogram11-clbits11-mapped_histogram11]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[2-histogram2-clbits2-mapped_histogram2]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[2-histogram3-clbits3-mapped_histogram3]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[2-histogram4-clbits4-mapped_histogram4]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[2-histogram7-clbits7-mapped_histogram7]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[3-histogram6-clbits6-mapped_histogram6]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[4-histogram5-clbits5-mapped_histogram5]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[4-histogram8-clbits8-mapped_histogram8]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_map_output[4-histogram9-clbits9-mapped_histogram9]": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_memory_from_counts_rescales_to_shots": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_multi_circuit_clbit_map": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_multi_mem_partial": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_multi_mem_per_child": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_multi_null_meta_result": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_no_memory_skips_shots": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_no_shots_url_uses_counts": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_noise_model_in_job_metada_fetches_shots": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_per_run_noise_model_fetches_shots": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_probabilities": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_qasm3_high_bit": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_qasm3_ideal_sim_no_shots": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_qasm3_leaked_shots_excluded": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_qasm3_memory_false": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_qasm3_missing_reg_warns": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_qasm3_result_counts": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_result": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_result__bad_sharpen": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_result__cancelled": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_result__failed_from_api": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_result__from_circuit": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_result__meas_mapped": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_result__timeout": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_result__with_extra_payload": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_result__with_sharpen": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_results_meta": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_shots_fetch_warns_on_error": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_single_circuit_clbit_map": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_status__already_final_state": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_status__no_job_id": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_status_with_detailed": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_submit": [
+"passed",
+"passed"
+],
+"test.ionq_job.test_job::test_submit__without_circuit": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_all_rewrite_rules[[('HGate', None, [0]), ('HGate', None, [1]), ('HGate', None, [2]), ('CHGate', None, [0, 2]), ('XGate', None, [0]), ('XGate', None, [1]), ('XGate', None, [2]), ('HGate', None, [0]), ('SGate', None, [1]), ('HGate', None, [2]), ('CXGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_all_rewrite_rules[[('HGate', None, [0]), ('XGate', None, [1]), ('CHGate', None, [1, 0]), ('HGate', None, [1]), ('XGate', None, [2]), ('CXGate', None, [2, 0]), ('CHGate', None, [1, 2]), ('HGate', None, [0]), ('XGate', None, [1]), ('CHGate', None, [2, 1]), ('YGate', None, [2]), ('HGate', None, [0]), ('XGate', None, [1]), ('XGate', None, [2]), ('CYGate', None, [0, 1]), ('HGate', None, [0]), ('XGate', None, [1]), ('HGate', None, [2]), ('CXGate', None, [0, 2]), ('XGate', None, [0]), ('HGate', None, [1]), ('YGate', None, [2]), ('CXGate', None, [0, 1]), ('CXGate', None, [1, 2]), ('CXGate', None, [0, 2])]]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_all_rewrite_rules[[('SGate', None, [0]), ('HGate', None, [1]), ('TGate', None, [2]), ('CSGate', None, [0, 2]), ('SwapGate', None, [0, 1]), ('CHGate', None, [1, 2]), ('TGate', None, [0]), ('XGate', None, [1]), ('SGate', None, [2]), ('HGate', None, [0]), ('SGate', None, [1]), ('XGate', None, [2]), ('CU3Gate', [1, 2, 3], [0, 1]), ('HGate', None, [0]), ('HGate', None, [1]), ('HGate', None, [2]), ('SwapGate', None, [2, 1])]]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_all_rewrite_rules[[('TGate', None, [0]), ('XGate', None, [1]), ('SwapGate', None, [0, 1]), ('HGate', None, [1]), ('XGate', None, [2]), ('CSGate', None, [0, 2]), ('CHGate', None, [1, 2]), ('TGate', None, [0]), ('XGate', None, [1]), ('SwapGate', None, [2, 1]), ('SGate', None, [2]), ('HGate', None, [0]), ('SGate', None, [1]), ('XGate', None, [2]), ('HGate', None, [0]), ('HGate', None, [1]), ('HGate', None, [2]), ('SwapGate', None, [0, 2]), ('TGate', None, [0]), ('TGate', None, [1]), ('TGate', None, [2]), ('SwapGate', None, [0, 1]), ('SwapGate', None, [1, 2]), ('SwapGate', None, [0, 2])]]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPI2Gate', [-0.5], [0]), ('MSGate', [0, 0, 0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPI2Gate', [-0.5], [2]), ('MSGate', [0, 0, 0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPI2Gate', [0.5], [0]), ('MSGate', [0, 0, 0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPI2Gate', [0.5], [2]), ('MSGate', [0, 0, 0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPI2Gate', [0], [0]), ('MSGate', [0, 0, 0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPI2Gate', [0], [2]), ('MSGate', [0, 0, 0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPIGate', [-0.5], [0]), ('MSGate', [0, 0, 0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPIGate', [-0.5], [1]), ('MSGate', [0, 0, 0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPIGate', [0.5], [0]), ('MSGate', [0, 0, 0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPIGate', [0.5], [1]), ('MSGate', [0, 0, 0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPIGate', [0], [0]), ('MSGate', [0, 0, 0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('GPIGate', [0], [1]), ('MSGate', [0, 0, 0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [-0.5], [0]), ('MSGate', [0, 0, 0.25], [0, 1])]-5]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [-0.5], [1]), ('MSGate', [0, 0, 0.25], [0, 1])]-5]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [0.5], [0]), ('MSGate', [0, 0, 0.25], [0, 1])]-5]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [0.5], [1]), ('MSGate', [0, 0, 0.25], [0, 1])]-5]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [0], [0]), ('MSGate', [0, 0, 0.25], [0, 1])]-5]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [0], [1]), ('MSGate', [0, 0, 0.25], [0, 1])]-5]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [-0.5], [0]), ('MSGate', [0, 0, 0.25], [0, 2])]-6]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [-0.5], [2]), ('MSGate', [0, 0, 0.25], [0, 2])]-7]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [0.5], [0]), ('MSGate', [0, 0, 0.25], [0, 2])]-6]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [0.5], [2]), ('MSGate', [0, 0, 0.25], [0, 2])]-7]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [0], [0]), ('MSGate', [0, 0, 0.25], [0, 2])]-6]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_ms[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [0], [2]), ('MSGate', [0, 0, 0.25], [0, 2])]-7]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPI2Gate', [-0.5], [0]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPI2Gate', [-0.5], [2]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPI2Gate', [0.5], [0]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPI2Gate', [0.5], [2]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPI2Gate', [0], [0]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPI2Gate', [0], [2]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPIGate', [-0.5], [0]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPIGate', [-0.5], [1]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPIGate', [0.5], [0]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPIGate', [0.5], [1]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPIGate', [0], [0]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('GPIGate', [0], [1]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [-0.5], [0]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [-0.5], [1]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [0.5], [0]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [0.5], [1]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [0], [0]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('HGate', None, [1]), ('GPIGate', [0], [1]), ('ZZGate', [0.25], [0, 1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [-0.5], [0]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [-0.5], [2]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [0.5], [0]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [0.5], [2]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [0], [0]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_commute_gpis_through_zz[[('HGate', None, [0]), ('XGate', None, [2]), ('GPI2Gate', [0], [2]), ('ZZGate', [0.25], [0, 2])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('GPI2Gate', [0.2], [0]), ('GPIGate', [0.7], [0]), ('GPI2Gate', [1.5], [0]), ('GPIGate', [2.8], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('GPI2Gate', [0.2], [0]), ('GPIGate', [0.7], [1]), ('GPI2Gate', [1.5], [0]), ('GPIGate', [2.8], [1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('GPI2Gate', [1.8], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [1.1], [0]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [2.7], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('GPI2Gate', [1.8], [0]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [0.1], [0]), ('GPI2Gate', [2.7], [0]), ('GPI2Gate', [2.7], [0]), ('GPI2Gate', [1.7], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('GPIGate', [0.8], [0]), ('GPIGate', [2.7], [0]), ('GPIGate', [0.1], [0]), ('GPIGate', [2.7], [0]), ('GPIGate', [0.7], [0]), ('GPIGate', [1.7], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('GPIGate', [1.8], [0]), ('GPI2Gate', [1.7], [1]), ('GPI2Gate', [0.1], [0]), ('GPI2Gate', [2.7], [1]), ('GPI2Gate', [2.7], [0]), ('GPIGate', [1.7], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('GPIGate', [2.2], [0]), ('GPIGate', [0.7], [0]), ('GPIGate', [1.7], [0]), ('GPIGate', [1.7], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('MSGate', [0.2, 0.3, 0.25], [0, 1]), ('GPIGate', [0.2], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [1.5], [0]), ('GPIGate', [2.8], [0]), ('MSGate', [1.2, 1.3, 1.25], [0, 1]), ('GPIGate', [0.2], [0]), ('GPIGate', [0.7], [0]), ('GPI2Gate', [1.5], [1]), ('GPI2Gate', [0.8], [1]), ('GPI2Gate', [0.75], [2]), ('GPI2Gate', [0.7], [2])]-7]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('MSGate', [0.2, 0.3, 0.25], [0, 1]), ('GPIGate', [0.2], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [1.5], [0]), ('GPIGate', [2.8], [0]), ('MSGate', [1.2, 1.3, 1.25], [0, 1]), ('GPIGate', [0.2], [1]), ('GPIGate', [0.7], [1]), ('GPI2Gate', [1.5], [1]), ('GPI2Gate', [0.8], [1]), ('GPI2Gate', [0.7], [1])]-8]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('MSGate', [0.2, 0.3, 0.25], [0, 2]), ('GPIGate', [0.2], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [1.5], [0]), ('GPIGate', [2.8], [0]), ('MSGate', [1.2, 1.3, 1.25], [0, 2]), ('GPIGate', [0.2], [1]), ('GPIGate', [0.7], [1]), ('GPI2Gate', [1.5], [1]), ('GPI2Gate', [0.8], [1]), ('GPI2Gate', [0.7], [1])]-5]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('MSGate', [0.2, 0.3, 0.25], [0, 2]), ('GPIGate', [3.2], [1]), ('GPI2Gate', [0.1], [1]), ('GPI2Gate', [1.5], [1]), ('GPIGate', [2.4], [1]), ('GPI2Gate', [0.2], [1]), ('MSGate', [1.2, 1.3, 1.25], [0, 1]), ('GPIGate', [1.2], [1]), ('GPIGate', [2.7], [1]), ('GPI2Gate', [0.5], [1]), ('GPI2Gate', [1.8], [1]), ('GPI2Gate', [1.75], [1]), ('GPI2Gate', [1.7], [1])]-7]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('MSGate', [0.2, 0.3, 0.25], [0, 2]), ('GPIGate', [3.2], [1]), ('GPI2Gate', [0.1], [1]), ('GPI2Gate', [1.5], [1]), ('GPIGate', [2.4], [1]), ('MSGate', [1.2, 1.3, 1.25], [0, 2]), ('GPIGate', [1.2], [1]), ('GPIGate', [2.7], [1]), ('GPI2Gate', [0.5], [1]), ('GPI2Gate', [1.8], [1]), ('GPI2Gate', [1.75], [1]), ('GPI2Gate', [1.7], [1])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('ZZGate', [0.25], [0, 1]), ('GPIGate', [0.2], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [1.5], [0]), ('GPIGate', [2.8], [0]), ('ZZGate', [0.25], [0, 1]), ('GPIGate', [0.2], [0]), ('GPIGate', [0.7], [0]), ('GPI2Gate', [1.5], [1]), ('GPI2Gate', [0.8], [1]), ('GPI2Gate', [0.75], [2]), ('GPI2Gate', [0.7], [2])]-7]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('ZZGate', [0.25], [0, 1]), ('GPIGate', [0.2], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [1.5], [0]), ('GPIGate', [2.8], [0]), ('ZZGate', [0.25], [0, 1]), ('GPIGate', [0.2], [1]), ('GPIGate', [0.7], [1]), ('GPI2Gate', [1.5], [1]), ('GPI2Gate', [0.8], [1]), ('GPI2Gate', [0.7], [1])]-8]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_compact_more_than_three_gates[[('ZZGate', [0.25], [0, 2]), ('GPIGate', [0.2], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [1.5], [0]), ('GPIGate', [2.8], [0]), ('ZZGate', [0.25], [0, 2]), ('GPIGate', [0.2], [1]), ('GPIGate', [0.7], [1]), ('GPI2Gate', [1.5], [1]), ('GPI2Gate', [0.8], [1]), ('GPI2Gate', [0.7], [1])]-5]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [0.19], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [1], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [0.2], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [1], [0])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [0.701], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.699], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.701], [0])]-5]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [0.701], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.699], [0]), ('GPI2Gate', [0.7], [0])]-4]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.7], [0])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.7], [0])]-0]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.7], [0]), ('GPI2Gate', [0.7], [2]), ('GPI2Gate', [0.7], [0])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [0], [0]), ('GPI2Gate', [0.501], [0])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.1], [0]), ('GPI2Gate', [1.101], [0]), ('GPIGate', [1.1], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.701], [0]), ('GPI2Gate', [1.2], [0])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.701], [0]), ('GPI2Gate', [1.7], [0])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.2], [0])]-0]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [0])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [0])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [1])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.7], [0]), ('MSGate', [0.2, 0.3, 0.25], [0, 1]), ('GPI2Gate', [1.7], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.7], [0]), ('MSGate', [0.2, 0.3, 0.25], [2, 1]), ('GPI2Gate', [1.7], [0])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.7], [1]), ('GPI2Gate', [1.7], [1]), ('GPIGate', [1.7], [1])]-0]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1.7], [1]), ('GPI2Gate', [1.7], [2]), ('GPIGate', [1.7], [1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1], [0]), ('GPI2Gate', [1.5], [0])]-0]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1], [0]), ('GPI2Gate', [1.5], [2])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1], [0]), ('MSGate', [0.2, 0.3, 0.25], [0, 2]), ('GPI2Gate', [1.5], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1], [1]), ('GPI2Gate', [1.5], [2])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [1], [1]), ('MSGate', [0.2, 0.3, 0.25], [0, 2]), ('GPI2Gate', [1.5], [1])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPI2Gate', [2.2], [1]), ('GPIGate', [1.7], [1]), ('GPI2Gate', [1.7], [1]), ('GPI2Gate', [1.7], [1]), ('GPI2Gate', [1.7], [1])]-0]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1.7], [0]), ('GPI2Gate', [1.701], [0]), ('GPI2Gate', [1.7], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1.7], [0]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.2], [0])]-0]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1.7], [0]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [0])]-0]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1.7], [0]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1.7], [0]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [2]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.2], [1])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1.7], [1]), ('GPI2Gate', [1.7], [0]), ('GPI2Gate', [1.7], [1])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1], [0]), ('GPIGate', [1.01], [0]), ('GPIGate', [1], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1], [0]), ('GPIGate', [1.01], [0])]-2]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1], [0]), ('GPIGate', [1], [0]), ('GPIGate', [1], [0])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1], [0]), ('GPIGate', [1], [0])]-0]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1], [0]), ('GPIGate', [1], [1])]-1_0]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1], [0]), ('GPIGate', [1], [1])]-1_1]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1], [0]), ('MSGate', [0.2, 0.3, 0.25], [0, 1]), ('GPIGate', [1], [0])]-3]": [
+"passed",
+"passed"
+],
+"test.ionq_optimizer_plugin.test_ionq_optimizer_plugin::test_ionq_optimizer_plugin_simple_one_qubit_rules[[('GPIGate', [1], [1]), ('MSGate', [0.2, 0.3, 0.25], [0, 2]), ('GPIGate', [1], [1])]-1]": [
+"passed",
+"passed"
+],
+"test.ionq_provider.test_backend_service::test_backend_config_lookup": [
+"passed",
+"passed"
+],
+"test.ionq_provider.test_backend_service::test_backend_config_silent_defaults[ionq_qpu-catalog0]": [
+"passed",
+"passed"
+],
+"test.ionq_provider.test_backend_service::test_backend_config_silent_defaults[ionq_qpu.aria-1-catalog1]": [
+"passed",
+"passed"
+],
+"test.ionq_provider.test_backend_service::test_backend_config_unknown_warns": [
+"passed",
+"passed"
+],
+"test.ionq_provider.test_backend_service::test_backend_eq": [
+"passed",
+"passed"
+],
+"test.ionq_provider.test_backend_service::test_catalog_fetch_failure_warns_and_caches": [
+"passed",
+"passed"
+],
+"test.ionq_provider.test_backend_service::test_catalog_fetched_on_get_backend_not_init": [
+"passed",
+"passed"
+],
+"test.ionq_provider.test_backend_service::test_provider_autocomplete": [
+"passed",
+"passed"
+],
+"test.ionq_provider.test_backend_service::test_provider_getbackend": [
+"passed",
+"passed"
+],
+"test.ionq_session.test_session::test_backend_run_uses_session_id": [
+"passed",
+"passed"
+],
+"test.ionq_session.test_session::test_cancel_queued_jobs": [
+"passed",
+"passed"
+],
+"test.ionq_session.test_session::test_context_manager_closes_on_exception": [
+"passed",
+"passed"
+],
+"test.ionq_session.test_session::test_create_session_payload": [
+"passed",
+"passed"
+],
+"test.ionq_session.test_session::test_invalid_init_raises[False-None]": [
+"passed",
+"passed"
+],
+"test.ionq_session.test_session::test_invalid_init_raises[False-]": [
+"passed",
+"passed"
+],
+"test.ionq_session.test_session::test_session_run_uses_session_id": [
+"passed",
+"passed"
+],
+"test.ionq_session.test_session::test_status_and_usage": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_api_error": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_api_error_from_response": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_api_error_raise_for_status": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_api_error_str_and_repr": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_base_str_and_repr": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_error_format__code_message": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_error_format__default": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_error_format__nested_error": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_error_format_bad_request": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_gate_error_str_and_repr": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_retriable_raise_for_status": [
+"passed",
+"passed"
+],
+"test.test_exceptions::test_serializing_error": [
+"passed",
+"passed"
+],
+"test.test_mock.TestUnittestCompatibility::test_another_method_mock": [
+"passed",
+"passed"
+],
+"test.test_mock.TestUnittestCompatibility::test_class_mock": [
+"passed",
+"passed"
+],
+"test.test_mock.TestUnittestCompatibility::test_method_mock": [
+"passed",
+"passed"
+],
+"test.test_mock::test_fixture_mock": [
+"passed",
+"passed"
+],
+"test.test_mock::test_global_mock": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_backend_seed_repeats_sampler_runs[ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_cancel_cancels_ionq_job": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_estimator_job_id_is_retrievable[ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_estimator_job_id_is_retrievable[noisy_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_estimator_job_id_is_retrievable[qpu]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_estimator_seed_precedence[options0-7-ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_estimator_seed_precedence[options1-42-ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_estimator_v2[ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_estimator_v2[noisy_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_estimator_v2[qpu]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_failed_job_status_is_error": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_memory_matches_counts[ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_memory_matches_counts[noisy_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_memory_matches_counts[qpu]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_native_estimator_measures_x_and_y": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_pubs_must_share_shots": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_job_id_is_retrievable[ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_job_id_is_retrievable[noisy_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_job_id_is_retrievable[qpu]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_reruns_are_independent[ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_seed_precedence[options0-7-ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_seed_precedence[options1-42-ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_seed_precedence[options2-5-ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_seed_precedence[options3-5-ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_v2[ideal_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_v2[noisy_simulator]": [
+"passed",
+"passed"
+],
+"test.test_primitives::test_sampler_v2[qpu]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.008, 0.492, 0.008, 0.492]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('ECRGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.012, 0.619, 0.35, 0.019]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CHGate', None, [0, 1]), ('CPhaseGate', 0.25, [0, 1]), ('CRXGate', 0.25, [0, 1]), ('RXXGate', 0.25, [0, 1]), ('CRYGate', 0.25, [0, 1]), ('RYYGate', 0.25, [0, 1]), ('CRZGate', 0.25, [0, 1]), ('RZZGate', 0.25, [0, 1]), ('RZXGate', 0.25, [0, 1]), ('XXMinusYYGate', 0.25, [0, 1]), ('XXPlusYYGate', 0.25, [0, 1]), ('ECRGate', None, [0, 1]), ('CSGate', None, [0, 1]), ('CSdgGate', None, [0, 1]), ('SwapGate', None, [0, 1]), ('iSwapGate', None, [0, 1]), ('DCXGate', None, [0, 1]), ('CUGate', [0.25, 0.5, 0.75, 1], [0, 1]), ('CU1Gate', 0.25, [0, 1]), ('CU3Gate', [0.25, 0.5, 0.75], [0, 1]), ('CXGate', None, [0, 1]), ('CYGate', None, [0, 1]), ('CZGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.969, 0.015, 0, 0.015]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('RXXGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.969, 0.015, 0, 0.015]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('RYYGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.969, 0.015, 0.015, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('RZXGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.969, 0.016, 0, 0.015]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('XXMinusYYGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0, 0, 0.016]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CXGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0, 0, 0.016]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CYGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0, 0.016, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('DCXGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0, 0.016, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('SwapGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0, 0.016, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('iSwapGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.008, 0, 0.008]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CHGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CPhaseGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CRXGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CRYGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CRZGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CSGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CSdgGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CU1Gate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CU3Gate', [0.25, 0.5, 0.75], [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CUGate', [0.25, 0.5, 0.75, 1], [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('CZGate', None, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('RZZGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_multi_qubit_transpilation[[0.984, 0.016, 0, 0]-[('U3Gate', [0.25, 0.5, 0.75], [0]), ('XXPlusYYGate', 0.25, [0, 1])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_pauliexp_transpilation": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_qis_gate_count_regression": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0, 1]-[('XGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0, 1]-[('YGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.5, 0.5]-[('HGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.5, 0.5]-[('SXGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.5, 0.5]-[('SXdgGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.5, 0.5]-[('U2Gate', [0.25, 0.5])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.966, 0.034]-[('HGate', None), ('IGate', None), ('PhaseGate', 0.25), ('RGate', [0.25, 0.5]), ('RXGate', 0.25), ('RYGate', 0.25), ('RZGate', 0.25), ('SGate', None), ('SdgGate', None), ('SXGate', None), ('SXdgGate', None), ('TGate', None), ('TdgGate', None), ('UGate', [0.25, 0.5, 0.75]), ('U1Gate', 0.25), ('U2Gate', [0.25, 0.5]), ('U3Gate', [0.25, 0.5, 0.75]), ('XGate', None), ('YGate', None), ('ZGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.984, 0.016]-[('RGate', [0.25, 0.5])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.984, 0.016]-[('RXGate', 0.25)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.984, 0.016]-[('RYGate', 0.25)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.984, 0.016]-[('U3Gate', [0.25, 0.5, 0.75])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[0.984, 0.016]-[('UGate', [0.25, 0.5, 0.75])]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[1, 0]-[('IGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[1, 0]-[('PhaseGate', 0.25)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[1, 0]-[('RZGate', 0.25)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[1, 0]-[('SGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[1, 0]-[('SdgGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[1, 0]-[('TGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[1, 0]-[('TdgGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[1, 0]-[('U1Gate', 0.25)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_single_qubit_transpilation[[1, 0]-[('ZGate', None)]]": [
+"passed",
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles0]": [
+null,
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles1]": [
+null,
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles2]": [
+null,
+"passed"
+],
+"test.transpile_ionq_gates.test_transpile_ionq_gates::test_u_gate_transpilation_keeps_global_phase[angles3]": [
+null,
+"passed"
+]
+}

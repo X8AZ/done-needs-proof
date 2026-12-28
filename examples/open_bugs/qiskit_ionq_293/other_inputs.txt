@@ -1,0 +1,90 @@
+== before the patch
+u [0.0, 0.0, 0.0] level 0: +0.5000
+u [0.0, 0.0, 0.0] level 1: +0.5000
+u [0.0, 0.0, 0.0] level 2: +0.0000
+u [0.0, 0.0, 0.0] level 3: +0.0000
+h [] level 0: +0.0000
+h [] level 1: +0.0000
+h [] level 2: +0.0000
+h [] level 3: +0.0000
+x [] level 0: +0.0000
+x [] level 1: +0.0000
+x [] level 2: +0.0000
+x [] level 3: +0.0000
+s [] level 0: +0.2500
+s [] level 1: +0.2500
+s [] level 2: +0.2500
+s [] level 3: +0.2500
+rz [0.3] level 0: +0.4523
+rz [0.3] level 1: +0.4523
+rz [0.3] level 2: +0.4523
+rz [0.3] level 3: +0.4523
+rx [0.3] level 0: +0.5000
+rx [0.3] level 1: +0.5000
+rx [0.3] level 2: +0.5000
+rx [0.3] level 3: +0.5000
+p [0.4] level 0: +0.4363
+p [0.4] level 1: +0.4363
+p [0.4] level 2: +0.4363
+p [0.4] level 3: +0.4363
+cx [] level 0: +0.2500
+cx [] level 1: +0.2500
+cx [] level 2: +0.2500
+cx [] level 3: +0.2500
+cz [] level 0: +0.2500
+cz [] level 1: +0.2500
+cz [] level 2: +0.2500
+cz [] level 3: +0.2500
+rzz [0.3] level 0: +0.9523
+rzz [0.3] level 1: +0.9523
+rzz [0.3] level 2: +0.9523
+rzz [0.3] level 3: +0.9523
+cx_gate_equivalence_via_ms: +0.2500
+cx_gate_equivalence_via_zz: -0.2500
+two U gates, compiled: +0.0053
+two U gates, compiled, then TrappedIonOptimizerPlugin level 1: +0.0053
+== after the patch
+u [0.0, 0.0, 0.0] level 0: +0.0000
+u [0.0, 0.0, 0.0] level 1: +0.0000
+u [0.0, 0.0, 0.0] level 2: +0.0000
+u [0.0, 0.0, 0.0] level 3: +0.0000
+h [] level 0: +0.0000
+h [] level 1: +0.0000
+h [] level 2: +0.0000
+h [] level 3: +0.0000
+x [] level 0: +0.0000
+x [] level 1: +0.0000
+x [] level 2: +0.0000
+x [] level 3: +0.0000
+s [] level 0: +0.0000
+s [] level 1: +0.0000
+s [] level 2: +0.0000
+s [] level 3: +0.0000
+rz [0.3] level 0: +0.0000
+rz [0.3] level 1: +0.0000
+rz [0.3] level 2: +0.0000
+rz [0.3] level 3: +0.0000
+rx [0.3] level 0: +0.0000
+rx [0.3] level 1: +0.0000
+rx [0.3] level 2: +0.0000
+rx [0.3] level 3: +0.0000
+p [0.4] level 0: +0.0000
+p [0.4] level 1: +0.0000
+p [0.4] level 2: +0.0000
+p [0.4] level 3: +0.0000
+cx [] level 0: +0.2500
+cx [] level 1: +0.2500
+cx [] level 2: +0.2500
+cx [] level 3: +0.2500
+cz [] level 0: +0.2500
+cz [] level 1: +0.2500
+cz [] level 2: +0.2500
+cz [] level 3: +0.2500
+rzz [0.3] level 0: +0.5000
+rzz [0.3] level 1: +0.5000
+rzz [0.3] level 2: +0.5000
+rzz [0.3] level 3: +0.5000
+cx_gate_equivalence_via_ms: +0.2500
+cx_gate_equivalence_via_zz: -0.2500
+two U gates, compiled: +0.0000
+two U gates, compiled, then TrappedIonOptimizerPlugin level 1: +0.0000
