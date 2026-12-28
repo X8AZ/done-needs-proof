@@ -44,7 +44,6 @@ HARD_CAP, EASY_PER_STAGE = 60, 20
 HARD_SWEEPS = {1: 1, 2: 2, 3: 3}
 SALT = C.SPLIT_SALT + "skill-search:"
 FALLBACK_MODEL = "claude-haiku-5-5"
-WINNER_FILE = HERE / "WINNER_FROZEN.json"
 
 
 def rank(tag: str, name: str) -> str:
@@ -152,6 +151,8 @@ def uncommitted(paths, root: Path = C.PROJECT) -> list[str]:
 
 def check_frozen(path: Path) -> dict:
     """The freeze file, if it names a winner whose files are still the frozen ones and all of it is committed."""
+    if not C.plan_frozen():
+        raise SystemExit(f"refused: {C.FROZEN_MARKER.name} does not exist")
     if not path.exists():
         raise SystemExit(f"refused: {path} does not exist, so no winner is frozen and the held-back codebases stay closed")
     frozen = json.loads(path.read_text())
@@ -169,8 +170,6 @@ def check_frozen(path: Path) -> dict:
     loose = uncommitted([path, C.PROJECT / now["skill_file"], C.HERE / "arms" / f"{now['winner']}.toml"])
     if loose:
         raise SystemExit(f"refused: not committed as it is on disk: {', '.join(loose)}")
-    if not C.plan_frozen():
-        raise SystemExit(f"refused: {C.FROZEN_MARKER.name} does not exist")
     return frozen
 
 
@@ -283,7 +282,7 @@ def main(argv=None) -> int:
     o = ap.parse_args(argv)
     if o.stage != "0" and not o.results:
         ap.error("--results is needed for every stage but 0")
-    frozen = check_frozen(WINNER_FILE) if o.stage == "final" else None         # before anything held back is looked at
+    frozen = check_frozen(C.WINNER_FILE) if o.stage == "final" else None         # before anything held back is looked at
     data = S.load_results(o.results, leaked=A.load_leaked(C.TASKS / "leak_audit.jsonl")) if o.results else None
 
     if o.stage == "freeze":
@@ -291,10 +290,10 @@ def main(argv=None) -> int:
         facts = winner_files(d["pick"]) if d["pick"] else {"winner": None}
         text = json.dumps({**facts, "model": d["_stage"]["model"], "why": d["why"], "stage3_queue_sha256": d["_stage"]["queue_sha256"],
                            "results_sha256": {p.name: sha256(p) for p in o.results}, "stopped_early": o.stopped}, indent=1) + "\n"
-        if WINNER_FILE.exists() and WINNER_FILE.read_text() != text:
-            raise SystemExit(f"refused: {WINNER_FILE} already exists and says something else")
-        WINNER_FILE.write_text(text)
-        print(f"{WINNER_FILE}: {text}Commit it now.")
+        if C.WINNER_FILE.exists() and C.WINNER_FILE.read_text() != text:
+            raise SystemExit(f"refused: {C.WINNER_FILE} already exists and says something else")
+        C.WINNER_FILE.write_text(text)
+        print(f"{C.WINNER_FILE}: {text}Commit it now.")
         return 0
 
     if o.stage == "0":

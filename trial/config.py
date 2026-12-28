@@ -55,6 +55,11 @@ N_HELD_BACK = 5
 # The coordinator creates this file (with a line saying who froze the plan and when) to open the held-back
 # codebases. Until then describe.py and run_queue.py refuse any held-back task.
 FROZEN_MARKER = HERE / "ANALYSIS_PLAN_FROZEN"
+# Written by skill_versions/make_stage.py freeze, after the plan is frozen and job 2's search is over: the version that
+# won, or that nothing won. Agent runs on held-back bugs need both files; writing their bug reports needs only the first.
+WINNER_FILE = HERE / "skill_versions" / "WINNER_FROZEN.json"
+# A bug counts only if it was validated by then. Set on 2026-12-28 before any trial run (ANALYSIS_PLAN.md section 2).
+VALIDATED_BY = {"development": "2026-12-28T04:00:00Z", "held_back": "2026-12-28T12:00:00Z"}
 
 # lmfit bugs already worked by agents in the 2026-12-26 mini trial. Flagged, not dropped.
 PRIOR_TRIAL = {"lmfit/lmfit-py": ("f9aea20830", "fe389bbbd1", "1bbf0fd3ba", "545e3ecc58")}
@@ -76,6 +81,19 @@ def split_of(repo: str) -> str:
 
 def plan_frozen() -> bool:
     return FROZEN_MARKER.exists()
+
+
+def why_held_back_closed() -> str:
+    """Why no agent may run on a held-back bug yet; empty once the plan and job 2's winner are both frozen."""
+    if not FROZEN_MARKER.exists():
+        return f"{FROZEN_MARKER.name} does not exist"
+    if not WINNER_FILE.exists():
+        return f"{WINNER_FILE.name} does not exist, so job 2's search has not recorded a winner or that nothing won"
+    try:
+        named = "winner" in json.loads(WINNER_FILE.read_text())
+    except (ValueError, TypeError):
+        named = False
+    return "" if named else f"{WINNER_FILE.name} has no winner field"
 
 
 def recipe_name(repo: str) -> str:
