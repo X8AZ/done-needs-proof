@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T22:57:26+00:00",
+  "ran_at": "2026-12-28T23:20:16+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -9,7 +9,7 @@
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/ipsuite_476/claims.json",
     "sha256": "01f2332f159bba811e5b5673a8a74b6923f8704c1856d1adef9df6f9f4703bb2"
   },
-  "tree": "git commit 95e803d24748, working files match it",
+  "tree": "git commit 432deecc6fe7, working files match it",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
@@ -48,7 +48,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 93.0
+      "seconds": 66.9
     },
     {
       "id": "IPSUITE-476-2",
@@ -109,7 +109,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 3.4
+      "seconds": 3.1
     }
   ]
 }
