@@ -898,11 +898,11 @@ def test_compiled_files_that_came_with_the_change_are_not_used(tmp_path, options
 
 
 def test_two_controls_on_one_file_do_not_share_compiled_files(tmp_path):
-    """Both broken files have the same size and time; the second must not be served the first one's compiled form.
-    (The first claim ends at its control, so no later run of the whole file has replaced that compiled form.)"""
-    either = {"expect": None, "expect_regex": "total [34]"}
-    rc, r = run(tmp_path, [claim(id="a", **either), claim(id="b", **either, control=dict(CONTROL, replace="return 5"))])
-    assert rc == 1 and (r["a"]["verdict"], r["b"]["verdict"]) == ("FAIL", "PASS")
+    """Both edited files have the same size and time. The first claim ends at its control, and python -B in the second
+    replaces no compiled file; served the first one's compiled form, its harmless control would look red."""
+    harmless = dict(CONTROL, replace="return+3")
+    rc, r = run(tmp_path, [claim(id="a", expect=None, expect_regex="total [34]"), claim(id="b", cmd="python -B check.py", control=harmless)])
+    assert rc == 1 and (r["a"]["verdict"], r["b"]["verdict"]) == ("FAIL", "FAIL")
 
 
 def test_a_red_run_that_has_nothing_to_do_with_the_control_is_not_enough(tmp_path):

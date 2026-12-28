@@ -472,6 +472,7 @@ def run_program(words: list[str], cwd: Path, env: dict, timeout: float, wrap: li
     if PYTHON.match(program_name(words[0])) and env.get("PYTHONPYCACHEPREFIX"):
         # Said on the command line as well, because python -E and -I do not listen to the environment.
         words[1:1] = ["-X", "pycache_prefix=" + env["PYTHONPYCACHEPREFIX"]]
+        words[1:1] = ["-B"] if "PYTHONDONTWRITEBYTECODE" in env else []
     if words[0] in ("python", "python3"):
         words[0] = sys.executable          # P11: "python" means the Python that is running this checker
     elif "/" in words[0] or os.sep in words[0]:
@@ -584,6 +585,8 @@ def command_environment(pass_env=()) -> tuple[dict, dict]:
     secret = {k: v for k, v in os.environ.items() if SECRET_NAME.search(k) and not NOT_SECRET.fullmatch(k)}
     env = {k: v for k, v in os.environ.items() if k not in secret or k in pass_env}
     env.pop("PYTHONOPTIMIZE", None)        # it would switch the assertions of every test off (P6)
+    for name in ("PYTHONDONTWRITEBYTECODE", "PYTHONPYCACHEPREFIX"):                   # ours to set, see run_all
+        env.pop(name, None)
     return env, secret
 
 
@@ -828,7 +831,8 @@ def check_claim(claim: dict, root: Path, env: dict, secret: dict, wrap=(), why_r
         return done("UNVERIFIED", 'reproduces, but has no control: nothing shows this check can fail (add "control")')
     try:
         with broken(root, claim["control"]):
-            status, code, out, err = run_program(words, root, env, timeout, wrap)
+            # Nothing compiled from the broken file may be kept: a later control could be taken for it.
+            status, code, out, err = run_program(words, root, {**env, "PYTHONDONTWRITEBYTECODE": "1"}, timeout, wrap)
     except (ControlError, OSError) as exc:
         return done("UNVERIFIED", f"control could not be applied: {exc}")
     result["control_run"] = {"broke": describe(claim["control"]), "status": status, "exit": code}

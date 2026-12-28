@@ -220,6 +220,8 @@ EXTRA = [
     ("y_repeat_not_graded", "after the control the claim need not pass again", edit(D, 'if again != "PASS":', "if False:")),
     ("y_old_compiled_files_used", "compiled files that came with the change are used",
      edit(D, 'env["PYTHONPYCACHEPREFIX"] = cache', "pass")),
+    ("y_compiled_control_kept", "the compiled form of a broken file is kept for the next control",
+     edit(D, '{**env, "PYTHONDONTWRITEBYTECODE": "1"}', "env")),
     ("y_optimize_inherited", "PYTHONOPTIMIZE reaches the commands", edit(D, 'env.pop("PYTHONOPTIMIZE", None)', "pass")),
     ("y_committed_leaves_files_out", "--committed lets the change leave files out",
      edit(D, 'git(top, "checkout-index", "--all",', 'git(top, "checkout-index", "work.py", "tests/test_ok.py", "claims.json",')),

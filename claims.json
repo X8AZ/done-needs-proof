@@ -123,7 +123,7 @@
       "claim": "Every planted break of this repository (the 27 from 2026-12-26 and the extra ones for 0.2) turns a simulated CI run red, and the unbroken repository stays green",
       "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_mutants.py",
       "expect_tests": {
-        "passed": 81
+        "passed": 82
       },
       "tier": "slow",
       "timeout": 7200,
