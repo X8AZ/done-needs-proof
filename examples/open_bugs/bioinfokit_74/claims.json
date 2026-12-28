@@ -1,0 +1,59 @@
+{
+  "claims": [
+    {
+      "id": "BIOINFOKIT-74-1",
+      "claim": "In released bioinfokit 2.1.4 the paired t-test counts incomplete pairs in the sample size, df and confidence interval; with patch.diff applied all three match SciPy, and data without gaps keeps its result",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with bioinfokit==2.1.4 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report: n = 12, df = 11, p = 0.0756, interval 0.0078 to 0.9922; scipy: n = 6, df = 5, p = 0.0756, interval -0.0748 to 1.0748",
+        "after the patch: exit 0",
+        "ok   the report: n = 6, df = 5, p = 0.0756, interval -0.0748 to 1.0748",
+        "ok   the report, 90% interval: n = 6, df = 5, p = 0.0756, interval 0.0494 to 0.9506",
+        "ok   gaps in both columns: n = 9, df = 8, p = 0.4186, interval -0.5680 to 1.2347",
+        "ok   the report, complete pairs only: n = 6, df = 5, p = 0.0756, interval -0.0748 to 1.0748"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            a_val = df['diff_betw_res'].dropna().to_numpy()",
+        "replace": "+            a_val = df['diff_betw_res'].to_numpy()"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "BIOINFOKIT-74-2",
+      "claim": "In the recorded runs of bioinfokit's test file as it is, all 4 existing tests fail before and after because their download host was blocked, and only the new test passes (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py outcomes.json",
+      "expect_all": [
+        "before: 0 passed, 4 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 1 passed, 4 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_ttest_paired_missing\": [null, \"passed\"]",
+        "replace": "test_ttest_paired_missing\": [null, \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "BIOINFOKIT-74-3",
+      "claim": "In the recorded runs with one table served from a local copy, 3 of the 4 existing tests pass before and after, and no outcome changed (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py outcomes_with_table.json",
+      "expect_all": [
+        "before: 3 passed, 1 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 4 passed, 1 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes_with_table.json",
+        "find": "::test_cpm\": [\"passed\", \"passed\"]",
+        "replace": "::test_cpm\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

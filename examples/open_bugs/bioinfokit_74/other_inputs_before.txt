@@ -1,0 +1,13 @@
+complete, float: Sample size 20; Difference Mean 0.754532; t 2.993; Df 19; p value (one-tail) 0.00373838; p value (two-tail) 0.00747676; Lower 95.0% 0.226882; Upper 95.0% 1.28218
+complete, integer: Sample size 4; Difference Mean 1.75; t 3.65563; Df 3; p value (one-tail) 0.0176764; p value (two-tail) 0.0353528; Lower 95.0% 0.22652; Upper 95.0% 3.27348
+complete, two rows: Sample size 2; Difference Mean 0.377848; t 0.431129; Df 1; p value (one-tail) 0.370432; p value (two-tail) 0.740864; Lower 95.0% -10.7581; Upper 95.0% 11.5138
+complete, constant difference: Sample size 3; Difference Mean 1; t inf; Df 2; p value (one-tail) 0; p value (two-tail) 0; Lower 95.0% 1; Upper 95.0% 1
+complete, Int64: Sample size 4; Difference Mean 1.75; t 3.65563; Df 3; p value (one-tail) 0.0176764; p value (two-tail) 0.0353528; Lower 95.0% 0.22652; Upper 95.0% 3.27348
+complete, column diff_betw_res already there: ValueError: one or all of res columns are not in dataframe
+gaps, float: Sample size 20; Difference Mean 0.640204; t 2.46318; Df 19; p value (one-tail) 0.0157502; p value (two-tail) 0.0315004; Lower 95.0% 0.0962072; Upper 95.0% 1.1842
+gaps, float32: Sample size 20; Difference Mean 0.640204; t 2.46318; Df 19; p value (one-tail) 0.0157502; p value (two-tail) 0.0315005; Lower 95.0% 0.0962071; Upper 95.0% 1.1842
+gaps, repeated index labels: Sample size 20; Difference Mean 0.640204; t 2.46318; Df 19; p value (one-tail) 0.0157502; p value (two-tail) 0.0315004; Lower 95.0% 0.0962072; Upper 95.0% 1.1842
+gaps, Int64: Sample size 4; Difference Mean 1.66667; t 2.5; Df 3; p value (one-tail) 0.0648059; p value (two-tail) 0.129612; Lower 95.0% -0.454964; Upper 95.0% 3.7883
+gaps, None in object columns: TypeError: ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+one complete pair: Sample size 3; Difference Mean 0.5; t nan; Df 2; p value (one-tail) nan; p value (two-tail) nan; Lower 95.0% nan; Upper 95.0% nan
+no complete pair: Sample size 3; Difference Mean nan; t nan; Df 2; p value (one-tail) nan; p value (two-tail) nan; Lower 95.0% nan; Upper 95.0% nan

@@ -1,0 +1,114 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes*.json with compare.py.",
+  "run_dates_utc": "2026-12-28",
+  "repo": "https://github.com/reneshbedre/bioinfokit",
+  "licence": "MIT",
+  "commit": "d7df2c9c10cd52b8a338c93f368d78f7643ec963",
+  "commit_date": "2024-05-24T14:50:09-07:00",
+  "issue": {
+    "id": "reneshbedre/bioinfokit#74",
+    "title": "BUG: paired t-test with missing pairs reports incorrect df and confidence interval",
+    "opened": "2026-11-09",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The row says the issue suggests a fix; that suggestion is not in the row and was not seen."
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "bioinfokit/tests/ was moved out of the working copy before any code was read. The baseline was run from a separate copy. The test file was read only after the fix was written, to add the regression test in its style. Its names and network errors were visible in the baseline output.",
+    "Before and after ran in the same copy and environment; only patch.diff differs."
+  ],
+  "cause": "For test_type=3, stat.ttest takes the sample size and df from len() of the differences with the missing ones still in. t, p, the mean and the standard error already skip missing values, so only the sample size, df and the interval were wrong. The one-sample branch already drops them first.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "bioinfokit/analys.py: 1 line changed",
+    "test": "bioinfokit/tests/test_analys.py: 8 lines added, 1 new test (7 lines and a blank)"
+  },
+  "environment": {
+    "python": "3.12.3, Linux x86_64",
+    "install": "wheels only, plus the clone on PYTHONPATH; numpy, pandas, scipy and statsmodels at the versions in the report",
+    "packages": [
+      "adjusttext==1.4.0",
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "fonttools==4.69.1",
+      "formulaic==1.2.2",
+      "iniconfig==2.3.1",
+      "interface-meta==2.0.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "matplotlib==3.11.2",
+      "matplotlib-venn==0.11.10",
+      "narwhals==2.31.0",
+      "numpy==2.5.4",
+      "packaging==26.4",
+      "pandas==3.1.1",
+      "patsy==1.0.3",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "scikit-learn==1.10.0",
+      "scipy==1.18.1",
+      "seaborn==0.13.2",
+      "statsmodels==0.15.0",
+      "tabulate==0.10.0",
+      "textwrap3==0.9.2",
+      "threadpoolctl==3.8.0",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6",
+      "wrapt==2.5.2"
+    ],
+    "check_patch.py": "ran on the bioinfokit 2.1.4 release from PyPI, whose analys.py is identical to the commit's, with numpy 2.5.5, pandas 3.1.2, scipy 1.18.1"
+  },
+  "suite": {
+    "scope": "the project's only test file (4 tests). None of them covers ttest.",
+    "as_it_is": {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg PYTHONPATH=. python -m pytest -p no:cacheprovider -q --junitxml=FILE",
+      "baseline": {
+        "passed": 0,
+        "failed": 4,
+        "skipped": 0
+      },
+      "after": {
+        "passed": 1,
+        "failed": 4,
+        "skipped": 0
+      },
+      "why_they_fail": "they download data from reneshbedre.github.io, which this machine's network settings block (URLError, HTTP 403 from our proxy); not a fault of the project"
+    },
+    "with_table": {
+      "command": "the same with -p sc_exp_plugin and SC_EXP_CSV set, see sc_exp_plugin.py",
+      "table": "df_sc.csv from raw.githubusercontent.com/reneshbedre/reneshbedre.github.io, branch master",
+      "table_sha256": "8f44adbed17eda0d13b11c51486940ad866109747ebf754d2a1246cc9da49e84",
+      "baseline": {
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0
+      },
+      "after": {
+        "passed": 4,
+        "failed": 1,
+        "skipped": 0
+      },
+      "still_failing": "test_genfam: its data was not fetched (it also needs Google Drive). It was never graded."
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "TestNormalization::test_ttest_paired_missing"
+    ],
+    "regressions": 0
+  },
+  "new_test_without_the_fix": "1 failed (sample size 8 instead of 5)",
+  "outputs_before_and_after": "13 shapes of data (other_inputs.py, other_inputs_before.txt, other_inputs_after.txt). The 6 without gaps are unchanged. The 7 with gaps changed: 4 only in sample size, df and interval; one or no complete pair now shows df 0 or -1 instead of 2, still with NaN results; None in object columns raises an error before and after, a different one.",
+  "limits": [
+    "test_genfam was not graded.",
+    "With no complete pair the table shows df -1. The one-sample branch computes df the same way.",
+    "ztest(test_type=1) has a related fault, not changed here: it counts only rows complete in every column, so a gap in an unrelated column changes n, Z, p and the interval.",
+    "One platform, one Python version.",
+    "No second agent has reviewed this patch yet."
+  ],
+  "nothing_sent_upstream": true
+}

@@ -1,0 +1,7 @@
+{
+"bioinfokit.tests.test_analys.TestNormalization::test_cpm": ["failed", "failed"],
+"bioinfokit.tests.test_analys.TestNormalization::test_genfam": ["failed", "failed"],
+"bioinfokit.tests.test_analys.TestNormalization::test_rpkm": ["failed", "failed"],
+"bioinfokit.tests.test_analys.TestNormalization::test_tpm": ["failed", "failed"],
+"bioinfokit.tests.test_analys.TestNormalization::test_ttest_paired_missing": [null, "passed"]
+}
