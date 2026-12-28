@@ -83,7 +83,7 @@ KEPT = ["commit 888cb7b0c1d2e3f405162738495a6b7c8d9e0f11", "token = next(tokens)
         "src/components/UserProfileCard2/ProfileHeaderView.test.tsx", "https://example.com:8080/a@b", "author: jane smith", "The password must be long.",
         base64.b64encode(b"Hello world, this is a plain text.").decode(), "ssh-ed25519 " + "AAAAC3NzaC1lZDI1NTE5" + r(48), "tokenizer: cl100k_base",
         "secret_name: db-prod", "password_file: /run/secrets/db",
-        "DNP-001   PASS        uncertainties fail", "x = total / widths**2 and 1.0 / 10.0**exp2", "usage: tool [--pass-env NAME] [--key-file x1y2z3a4b5]",
+        "DNP-001   PASS        uncertainties fail", "7 PASS, 0 FAIL, 2 SKIPPED, with DNP-001 last", "spec-0000\nspec-0001\nspec-0002\nspec-0003\n", "x = total / widths**2 and 1.0 / 10.0**exp2", "usage: tool [--pass-env NAME] [--key-file x1y2z3a4b5]",
         "PASSWORD_MIN_LENGTH = 12", "JWT_SECRET=generate-with-openssl-rand-hex-32", "GIT_SHA=" + "ec4d75ab60" * 4, "STRIPE_PK=pk_" + "live_" + r(60)]
 
 

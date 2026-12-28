@@ -243,7 +243,7 @@ def worth(v: str, strong: bool, quoted: bool, after: str = "", name: str = "") -
     if not strong:
         return " " not in v and tokenish(v)
     if quoted:
-        return len(v) >= 4
+        return len(v) >= 4 and v.count(" ") < 9
     if after[:1] in ("(", "[") or v.startswith(("/", "./", "~/", "--")) and not random_looking(v, 16):
         return False
     if re.fullmatch(r"[A-Za-z_]+", v):                        # a plain word: a value in a settings file, a variable in code
@@ -310,8 +310,8 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
         v = m[part].rstrip(".,;:!?)")
         weak = m["strong"].lower() in ("token", "key", "login", "secret", "cred", "creds", "credential", "credentials")
         mixed = re.search(r"\d", v) and re.search(r"[A-Za-z]", v) or re.search(r"\w[!@#$%^&*+?]+\w|\w[!#$%^*?]$", m[part])
-        if m["strong"].lower() != "pin" and re.fullmatch(r"[0-9a-f]{7,12}|[0-9a-f]{40}", v) and "password" not in m[0].lower():
-            continue                                            # a commit id, or the short name of something in a cache
+        if m["strong"].lower() != "pin" and re.fullmatch(r"[0-9a-f]{7,12}|[0-9a-f]{40}|[A-Z]{2,8}-\d+", v) and "password" not in m[0].lower():
+            continue                                            # a commit id, the short name of something in a cache, a ticket
         if m["strong"].lower() == "pin" and re.fullmatch(r"\d{4,8}", v):
             add(*m.span(part), "PIN in a sentence")
         elif len(v) >= 6 and not dull(v) and not re.search(r"^\W|://|^[\d.,:/%-]+$|[()]", v) and \
@@ -322,7 +322,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
             add(*m.span("bare"), "password in a sentence")
     for m in CODE_LIST.finditer(text):
         codes = m[0].split("\n")
-        if sum(bool(re.search(r"\d", c)) for c in codes) * 2 > len(codes):
+        if sum(bool(re.search(r"\d", c)) for c in codes) * 2 > len(codes) and len({c.split("-")[0] for c in codes}) * 2 > len(codes):
             for c in re.finditer(r"[a-z0-9]{4,6}-[a-z0-9]{4,6}", m[0]):
                 add(m.start() + c.start(), m.start() + c.end(), "recovery code")
     for m in FOREIGN.finditer(text):
@@ -481,6 +481,8 @@ UUID = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
 
 def spreads(v: str) -> bool:
     """Whether to remove this value everywhere else as well. A password that is an ordinary word would take half the log with it."""
+    if UUID.fullmatch(v):
+        return False                                # far more often the id of something than a key
     return len(v) >= 7 and any(c.isdigit() for c in v) and any(not c.isdigit() for c in v) or len(v) >= 12 and changes(v) > 0.3 and not v.islower()
 
 
@@ -603,7 +605,7 @@ class Cleaner:
             if isinstance(thing, list):
                 return [deep(v) for v in thing]
             if isinstance(thing, dict):
-                return {deep(k): v if k in ID_KEYS and isinstance(v, str) and UUID.fullmatch(v) else deep(v) for k, v in thing.items()}
+                return {deep(k): deep(v) for k, v in thing.items()}
             return thing
         if isinstance(draft, str):
             return deep(draft)
