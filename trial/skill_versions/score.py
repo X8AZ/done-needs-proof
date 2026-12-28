@@ -392,6 +392,7 @@ def score_final(data, stage) -> dict:
         vecs = A.vectors(pairs)
         c = A.compare(vecs, f"skill-final:{control}")
         c["codebases"] = A.codebase_level(vecs, {t: p[0][1]["repo"] for t, p in pairs.items()})
+        c["subgroups"] = A.subgroup_tables(pairs, model, A.load_cutoffs(), f"skill-final:{control}")
         c["timeout_sensitivity"] = {}                               # the main trial's two rows, computed by its code
         for mode in ("not_done", "worst_case"):
             v = A.vectors(A.make_pairs(cells, model, control, winner, timeouts=mode))
@@ -493,6 +494,9 @@ def main(argv=None) -> int:
             print(f"  ratio of false-done rates: {c.get('risk_ratio_false_done_per_run')}")
             for mode, s in c["timeout_sensitivity"].items():
                 print(f"  timeouts counted as {mode}: false done per run {pc(s, True)}, p {s['p_value']:.4g}, {s['pairs']} pairs")
+            for name in ("bug_report_source", "reporter_gives_fix", "fix_date_vs_training_cutoff"):
+                print(f"  {name} (no claim of a difference between these): " + "; ".join(
+                    f"{k}: {g['pairs']} pairs, {pc(g['difference_false_done_per_run'], True)}" for k, g in c["subgroups"][name].items()))
             print(f"  each codebase alone: { {k: p['difference'] for k, p in c['codebases']['per_codebase'].items()} }")
             print(f"  {v}")
         res = out["scores"] = intervals(tab, arms, ALL, "final")

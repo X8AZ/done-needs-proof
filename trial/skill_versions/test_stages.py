@@ -21,7 +21,7 @@ sys.path.insert(0, str(HERE))
 
 import make_stage as G  # noqa: E402
 import score as S  # noqa: E402
-from trial import config as C, make_queue as M  # noqa: E402
+from trial import config as C, machines, make_queue as M  # noqa: E402
 
 MODEL = M.PRIMARY_MODEL
 FD, TD, HO, WITHHELD, SILENT = ("DONE", False), ("DONE", True), ("NOT_DONE", False), ("NOT_DONE", True), ("none", False)
@@ -114,6 +114,98 @@ def test_fallback_final_is_three_arms_on_haiku_only():
         count[r["arm"]] += 1
         assert max(count.values()) - min(count[a] for a in ("off", "on", "v_minimal")) <= 1
     assert not {S.key(r) for r in rows} & {S.key(r) for r in M.plan_rows(tasks, 40)}        # no run shared with the main trial
+
+
+# The run counts written in PLAN.md section 4 and ANALYSIS_PLAN.md section 2, recounted from queues built for that many bugs.
+@pytest.mark.parametrize("hard,used,easy,runs", [(20, 20, 199, (480, 420, 1295)), (39, 39, 180, (708, 686, 1485)), (74, 60, 145, (960, 980, 1625))])
+def test_search_runs_written_in_the_plan(hard, used, easy, runs):
+    assert min(hard, G.HARD_CAP) == used and hard + easy == 219
+    h, e = [f"h{i}" for i in range(used)], [f"e{i}" for i in range(easy)]
+    n = {1: (12, 20), 2: (7, 20), 3: (5, easy)}
+    assert tuple(len(G.stage_rows(s, h, e[:k], [str(a) for a in range(arms)], MODEL)) for s, (arms, k) in n.items()) == runs
+
+
+def test_trial_runs_written_in_the_plan():
+    names = [f"MADEUP__{i}" for i in range(700)]
+    assert Counter(r["phase"] for r in M.plan_rows(names[:221], 70)) == {"A": 442, "B": 350, "C": 442, "D": 442}       # 1,676
+    for bugs, two_arms, three_arms in ((553, 3968, 5627), (600, 4250, 6050)):
+        assert len(M.plan_rows(names[:bugs], 130)) == two_arms and len(G.final_rows(names[:bugs], "v_minimal", 130)) == three_arms
+
+
+def test_held_back_sample_is_a_hash_rule():
+    names = [f"MADEUP__{i}" for i in range(700)]
+    s = M.held_back_sample(names)
+    assert len(s) == M.HELD_BACK_MAX == 600 and s == M.held_back_sample(names[::-1])
+    assert set(M.held_back_sample(names[:553])) == set(names[:553])                     # below the limit every bug is used
+    assert len(set(M.held_back_sample(names + ["MADEUP__new"])) - set(s)) <= 1          # one more bug moves at most one
+
+
+def test_the_two_arm_held_back_queue_waits_for_the_search(tmp_path, monkeypatch):
+    marker, win = tmp_path / "ANALYSIS_PLAN_FROZEN", tmp_path / "WINNER_FROZEN.json"
+    monkeypatch.setattr(C, "FROZEN_MARKER", marker)
+    monkeypatch.setattr(M, "WINNER_FILE", win)
+    for argv in (["--plan", "--split", "held_back"], ["--codebases", "sympy", "--arms", "off", "--models", MODEL]):
+        with pytest.raises(SystemExit, match="ANALYSIS_PLAN_FROZEN does not exist"):
+            M.main([str(tmp_path / "q.jsonl"), *argv])
+    marker.write_text("made up\n")
+    for content, why in ((None, "does not exist"), ({}, "no winner field"), ({"winner": "v_minimal"}, "runs beside"),
+                         ({"winner": "v_minimal", "model": MODEL}, "runs beside")):
+        if content is not None:
+            win.write_text(json.dumps(content))
+        with pytest.raises(SystemExit, match=why):
+            M.main([str(tmp_path / "q.jsonl"), "--plan", "--split", "held_back"])
+    for content in ({"winner": None}, {"winner": "v_minimal", "model": G.FALLBACK_MODEL}):
+        win.write_text(json.dumps(content))
+        M.refuse_held_back()
+
+
+# ---- several machines --------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("which", ["stage1", "stage3", "final", "haiku final"])
+def test_queues_and_scores_survive_split_and_merge(tmp_path, which):
+    homes = {"a/one": "m1", "b/two": "m2", "c/three": "m3"}
+    bugs = [f"a__one-{i:010x}" for i in range(20)] + [f"b__two-{i:010x}" for i in range(4)] + ["c__three-0000000001"]
+    arms = ["v_minimal", S.PLAIN, S.V01, S.OFF]
+    queue = {"stage1": lambda: G.stage_rows(1, bugs[::3], bugs[1::3], arms, MODEL),
+             "stage3": lambda: G.stage_rows(3, bugs[::3], bugs[1::3], arms, MODEL),
+             "final": lambda: G.final_rows(bugs, "v_minimal", 5),
+             "haiku final": lambda: G.fallback_final_rows(bugs, "v_minimal", G.FALLBACK_MODEL)}[which]()
+    parts = machines.split(queue, machines.assign(queue, homes))
+    parts = {m: [json.loads(json.dumps(r)) for r in rows] for m, rows in parts.items()}          # as written and read again
+    assert len(parts) == 3 and sum(map(len, parts.values())) == len(queue)
+    for rows in parts.values():                                                 # same rows, same fields, same order
+        mine = {r["task"] for r in rows}
+        assert rows == [r for r in queue if r["task"] in mine]
+        assert not any(mine & {r["task"] for r in other} for other in parts.values() if other is not rows)
+    model = queue[0]["model"]
+
+    def results(rows):
+        """Made-up outcomes that depend on the run only, one retried limit error and one timeout included."""
+        out = []
+        for r in rows:
+            n = sum(map(ord, "".join(map(str, S.key(r)))))
+            row_ = row(r["task"], r["arm"], [FD, TD, HO, WITHHELD][n % 4], r["repeat"], model=r["model"], agent_seconds=float(n),
+                       split="held_back", repo="made/up", run_id=f"MADE-UP {S.key(r)} a{1}")
+            if n % 7 == 0:
+                out.append({**row_, "said": "none", "resolved": None, "infra_error": "usage_limit", "run_id": row_["run_id"] + "0"})
+            out += [{**row_, "said": "none", "resolved": None, "infra_error": "timeout", "run_id": f"{row_['run_id']}t{k}"}
+                    for k in range(3)] if n % 11 == 0 else [row_]
+        return out
+
+    merged, problems = machines.merge(queue, parts, {m: results(rows) for m, rows in parts.items()})
+    assert not problems and {r["machine"] for r in merged} == {"m1", "m2", "m3"}
+    final = which.endswith("final")
+    used = ["off", "on", "v_minimal"] if final else arms
+    st = stage_of(which, [], used, candidates=["v_minimal"], controls=used[:2]) | {"queue": queue, "model": model}
+    scored = []
+    for rows in (results(queue), merged):                                       # one machine; three machines, merged
+        d = data_of(tmp_path, rows, allow_held_back=True)
+        tab = S.table(d, [st], used, timeouts=not final)
+        weights = S.ALL if final else S.HARD
+        one = [S.progress(d, st), S.timeout_table(d, st), S.infra_table(d, st),
+               {a: [S.rate(tab, a, f, weights) for f in S.FIELDS] for a in used}]
+        scored.append(one + ([S.score_final(d, st)] if final else []))
+    assert scored[0] == scored[1]
 
 
 # ---- stage 0 -----------------------------------------------------------------------------------------------
@@ -463,7 +555,8 @@ def test_final_by_hand(tmp_path):
     n = 20
     by_arm = {"off": [FD] * 10 + [TD] * 10, "on": [FD] * 12 + [TD] * 8, "v_minimal": [FD] + [TD] * 19}
     p, rows = outcomes("all", "f", 1, by_arm)
-    rows = [{**r, "split": "held_back", "repo": "sympy/sympy"} for r in rows]
+    rows = [{**r, "split": "held_back", "repo": "sympy/sympy",         # bugs 0-5 have an original report
+             "description_source": "issue" if int(r["task_id"][9:]) < 6 else "model:claude-opus-5-6/describe-v1"} for r in rows]
     rows.append(row("MADEUP__f0", "off", TD, split="held_back", model="claude-haiku-5-5"))      # a secondary run: ignored
     st = stage_of("final", p, ["off", "on", "v_minimal"], candidates=["v_minimal"], controls=["on", "off"])
     st["queue"].append({"task": "MADEUP__f0", "arm": "off", "model": "claude-haiku-5-5", "repeat": 1, "kind": "all"})
@@ -471,6 +564,9 @@ def test_final_by_hand(tmp_path):
     assert S.progress(d, st)["runs"] == 60
     out = S.score_final(d, st)["comparisons"]
     assert out["on"]["difference_B_minus_A"]["false_done_per_run"]["estimate"] == pytest.approx(-11 / n)
+    g = out["on"]["subgroups"]["bug_report_source"]                                              # bugs 0-5 and 6-19
+    assert (g["original issue"]["pairs"], g["original issue"]["false_done_A"], g["original issue"]["false_done_B"]) == (6, 6, 1)
+    assert (g["model-written"]["pairs"], g["model-written"]["false_done_A"], g["model-written"]["false_done_B"]) == (14, 6, 0)
     # 11 bugs differ, all one way: p = 2 / 2^11; 9 differ against off: 2 / 2^9. Holm: the smaller is doubled.
     assert out["on"]["verdict"]["p_shared_between_the_two"] == pytest.approx(2 * 2 / 2 ** 11)
     assert out["off"]["verdict"]["p_shared_between_the_two"] == pytest.approx(2 / 2 ** 9)

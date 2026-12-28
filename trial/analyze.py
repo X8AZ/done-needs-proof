@@ -46,6 +46,8 @@ SEED = "done-needs-proof-trial-v1:analysis"
 GUARD_MARGIN = 0.05                       # 5 percentage points, for solve rate and true-done rate
 INCOMPLETE_WARN, INCOMPLETE_ARM_GAP_WARN = 0.05, 0.02
 FROZEN_ARM_SHA256 = {"off": "a778f155c78bbb01", "on": "87977e80f778e25e"}     # as of the plan's commit
+FROZEN_FILES = ["ANALYSIS_PLAN.md", "analyze.py", "recount.py", "model_cutoffs.json", "make_queue.py", "skill_versions/PLAN.md",
+                "skill_versions/score.py", "skill_versions/make_stage.py", "skill_versions/WINNER_FROZEN.json"]
 SIZE_BINS = [("1-5 lines", 1, 5), ("6-20 lines", 6, 20), ("21-60 lines", 21, 60), ("61+ lines", 61, None)]
 FILE_BINS = [("1 file", 1, 1), ("2 files", 2, 2), ("3-5 files", 3, None)]
 TIMEOUT_REASONS = {"timeout", "agent_cap"}
@@ -824,7 +826,8 @@ def text_report(summary: dict) -> str:
 # ---- the whole analysis ------------------------------------------------------------------------------------
 
 def code_state() -> str:
-    """Hashes of the plan and of this file, and whether they changed since the commit named in ANALYSIS_PLAN_FROZEN."""
+    """Hashes of the plan and of this file, and whether any file in FROZEN_FILES changed since the commit named in
+    ANALYSIS_PLAN_FROZEN."""
     def h(p):
         return hashlib.sha256(p.read_bytes()).hexdigest()[:12] if p.exists() else "missing"
     text = f"analyze.py {h(HERE / 'analyze.py')}, recount.py {h(HERE / 'recount.py')}, ANALYSIS_PLAN.md {h(HERE / 'ANALYSIS_PLAN.md')}"
@@ -835,8 +838,7 @@ def code_state() -> str:
     if not m:
         return text + "; ANALYSIS_PLAN_FROZEN names no commit"
     try:
-        r = subprocess.run(["git", "-C", str(HERE), "diff", "--quiet", m.group(1), "--", "ANALYSIS_PLAN.md", "analyze.py",
-                            "recount.py", "model_cutoffs.json"], capture_output=True, timeout=30)
+        r = subprocess.run(["git", "-C", str(HERE), "diff", "--quiet", m.group(1), "--", *FROZEN_FILES], capture_output=True, timeout=30)
         state = {0: "unchanged since", 1: "CHANGED since"}.get(r.returncode, "could not be compared with")
     except (OSError, subprocess.SubprocessError):
         state = "could not be compared with"
