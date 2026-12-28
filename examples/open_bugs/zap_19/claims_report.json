@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T10:29:54+00:00",
+  "ran_at": "2026-12-28T10:33:48+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/zap_19/claims.json",
-    "sha256": "e5fe2f106453634c0e5e5c1d06ca3d07ec510fef349e3974a632981df5b7e83c"
+    "sha256": "df5e0109d3141ba0e43abe7f4f5697c8868e04bb64bb2880ada3897622ff44a1"
   },
-  "tree": "git commit 19e4277d6779, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit bfacd2ec06f1, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 3,
   "counts": {
-    "PASS": 2,
-    "FAIL": 1,
+    "PASS": 3,
+    "FAIL": 0,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -57,7 +57,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 73.7
+      "seconds": 59.1
     },
     {
       "id": "ZAP-19-2",
@@ -95,7 +95,7 @@
       "expect_all": [
         "before the patch: exit 1",
         "17 of 19 wrong",
-        "FAIL past, one to two slices after it, 5967.3 A: 0 slices lost, 699 others off by more than 0.01",
+        "FAIL past, one to two slices after it, 5967.3 A: 0 slices lost, 699 others off by more than 0.01, not the same bytes",
         "info whole cube inside, 5850 A, 60 slices: runs, 36 slices blank",
         "after the patch: exit 0",
         "0 of 19 wrong",
@@ -114,9 +114,14 @@
       "exit": 0,
       "stdout_tail": "  ok   starts inside, 5900 A, contsubfits: 52 slices of zero continuum, 52 expected (as for a full cube, the region's last slice is filtered with what follows)\n  info whole cube inside, 5850 A, 30 slices: ValueError: Input X contains NaN.\n  info whole cube inside, 5850 A, 60 slices: ValueError: Input X contains NaN.\n  0 of 19 wrong",
       "stderr_tail": "",
-      "verdict": "FAIL",
-      "detail": "missing evidence line 'FAIL past, one to two slices after it, 5967.3 A: 0 slices lost, 699 others off by more than 0.01' (it appears only inside a longer line; evidence must be a whole line)",
-      "seconds": 92.2
+      "control_run": {
+        "broke": "'np.floor(limits).astype(int)' replaced by 'limits.astype(int)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 165.5
     }
   ]
 }
