@@ -80,25 +80,39 @@ def test_1_a_signature_is_checked_with_the_one_key_that_was_looked_up(vault, cla
 # -- 2 and 8: one lock for the whole vault --------------------------------------------------------------------------------------------------------
 
 def test_2_nothing_is_locked_after_the_record_that_says_it_was_all(vault, log):
-    """As in the attack: the watch has looked whether the session is open, and a close comes in between."""
-    s = vault.start(log)
+    """A watch wakes up at the worst moment: when `close` has locked the last piece and has not yet written that this was all."""
+    s, a, b = vault.start(log), Vault(vault.folder), Vault(vault.folder)
+    vault.add(s)
+    out, last = [], a.add
+
+    def watch():
+        try:
+            out.append(b.add(s))
+        except VaultError as exc:
+            out.append(str(exc))
+    woken = threading.Thread(target=watch)
+
+    def add(*x):
+        added = last(*x)
+        log.open("a").write(line("the agent goes on writing"))
+        woken.start()
+        woken.join(2)
+        return added
+    a.add = add
+    a.close(s)
+    woken.join()
+    kinds = [r.kind for r in vault.chain(s).records()]
+    assert kinds[-1] == "closed" and vault.verify(s).code == 0 and out == [f"session {s} is closed"]
+
+
+def test_2_not_even_from_within(vault, log):
+    s, b, real = vault.start(log), Vault(vault.folder), Vault.add_now
     vault.add(s)
     log.open("a").write(line("one more"))
-    a, b, inside, out = Vault(vault.folder), Vault(vault.folder), threading.Event(), []
-    real = b.add_now
-
-    def slow(*x):
-        inside.set()
-        time.sleep(1)
-        return real(*x)
-    b.add_now = slow
-    watch = threading.Thread(target=lambda: out.append(b.add(s)))
-    watch.start()
-    inside.wait()
-    a.close(s)
-    watch.join()
-    kinds = [r.kind for r in vault.chain(s).records()]
-    assert kinds[-1] == "closed" and kinds.count("closed") == 1 and vault.verify(s).code == 0
+    b.add_now = lambda *x: (vault.chain(s).append("closed", {"pieces": 1}), real(b, *x))
+    with pytest.raises(VaultError, match="is closed"):
+        b.add(s)
+    assert vault.verify(s).code == 0
 
 
 def test_2_a_close_is_one_step(vault, log, monkeypatch):
@@ -172,6 +186,9 @@ STRESS = 20          # seconds
 
 def test_everything_at_once_never_ends_in_changed(vault, tmp_path):
     """watch, close, done, seal, list, verify and memory save side by side, as programs of their own."""
+    chain = Claims(vault).chain
+    for _ in range(300):                                    # a look takes longer than a step then, so that they meet
+        chain.append("done", {"words": "0" * 64, "session": {}, "repository": "", "commit": "", "author": "my-agent", "replaces": 0})
     stop, bad, ran, lock = threading.Event(), [], {}, threading.Lock()
 
     def run(*args):
@@ -210,7 +227,7 @@ def test_everything_at_once_never_ends_in_changed(vault, tmp_path):
             (tmp_path / f"added{n}.txt").write_text("one\ntwo\n")
             run("add", tmp_path / f"added{n}.txt")
     jobs = [watched, added, lambda: often("done", "Step # is done and tested", "--author", "my-agent"), lambda: often("seal"), lambda: often("list"),
-            lambda: often("claim", "list"), lambda: often("memory", "save", "Lesson # about the build", "--evidence", "https://example.org/#", "--author", "my-agent#")]
+            lambda: often("claim", "verify", 1), lambda: often("memory", "load"), lambda: often("memory", "save", "Lesson # about the build", "--evidence", "https://example.org/#", "--author", "my-agent#")]
     threads = [threading.Thread(target=j) for j in jobs]
     [t.start() for t in threads]
     time.sleep(STRESS)
@@ -220,7 +237,7 @@ def test_everything_at_once_never_ends_in_changed(vault, tmp_path):
     assert set(ran) == {"close", "verify", "add", "done", "seal", "list", "claim", "memory"}
     v = Vault(vault.folder)
     marks = [row["body"]["fingerprint"] for row in map(history.read_row, v.sealer.load())]
-    assert len(marks) == len(set(marks)) and not v.left_over().changed and not Claims(v).list()[1].changed
+    assert len(marks) == len(set(marks)) and not v.left_over().changed and not Claims(v).verify(1)[1].changed and not Memory(v.folder, v.sealer).verify().changed
     for i, s in enumerate(v.sessions()):
         assert not v.verify(s).changed
         if i < 5:
@@ -317,6 +334,18 @@ def test_5_no_text_can_choose_what_stands_at_the_start_of_a_line(vault, claims, 
         assert not [x for x in shown for f in forged[:4] if x.startswith(f)] and [x for x in shown if x.startswith("  | ")]
 
 
+def test_5_nor_can_the_name_of_a_file(vault, claims, tmp_path, monkeypatch):
+    monkeypatch.setenv("COLUMNS", "80")
+    for pad in range(80):
+        name = "x " * 5 + "." * pad + "Verdict: PASSED."
+        for data, ok in ((None, 2), ("{}", 1)) if pad % 8 == 0 else ():
+            if data:
+                (tmp_path / name).write_text(data)
+            assert not [x for x in on_screen(cli(vault, "claim", "check", tmp_path / name, ok=ok)) if x.startswith("Verdict")]
+        for text in (f"the shared session: {name * 3} is not one", f"{name * 3} is longer"):
+            assert not [x for x in on_screen(plain(f"CHANGED  {text}") + "\n" + plain(text, always=True)) if x.startswith("Verdict")]
+
+
 def test_5_breaking_lines_loses_nothing_and_is_done_once(monkeypatch):
     monkeypatch.setenv("COLUMNS", "50")
     text = 'one "' + "word " * 30 + "y" * 120 + ' \u4e2d\u6587"\nno quotation here: ' + "z" * 90
@@ -344,7 +373,7 @@ def test_5_nothing_is_printed_around_the_one_function():
     assert sorted(set(out)) == [("__main__.py", "builtins.print"), ("__main__.py", "sys.stdout.buffer"), ("__main__.py", "sys.stdout.buffer.write"),
                                 ("__main__.py", "sys.stdout.isatty")]           # the bytes of a session, for a file or another program
     source = (ROOT / "vault/connector.py").read_text()
-    assert "return plain(f(*args, **kwargs))" in source and "raise ToolError(plain(exc))" in source
+    assert "return plain(f(*args, **kwargs))" in source and "raise ToolError(plain(exc, always=True))" in source
 
 
 # -- 6: a claim that failed, said again --------------------------------------------------------------------------------------------------------------

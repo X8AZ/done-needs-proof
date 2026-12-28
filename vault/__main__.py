@@ -380,7 +380,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return run(a)
     except (VaultError, OSError) as exc:
-        print(f"{'' if isinstance(exc, VaultError) else 'could not do it: '}{exc}", file=sys.stderr)
+        print(plain(f"{'' if isinstance(exc, VaultError) else 'could not do it: '}{exc}", always=True), file=sys.stderr)
         return 1 if isinstance(exc, Changed) else 2
 
 

@@ -549,7 +549,7 @@ def check_file(path: str | Path, sealer, trusted=(), session: str | Path = "") -
             raise ValueError
     except (VaultError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
         found.changed.append((1, "this is not a claim file as this tool writes it: it was changed or damaged"))
-        return f"{one_line(path, 300)} cannot be read as a claim.", found
+        return f"{quoted(path, 300)} cannot be read as a claim.", found
     worth, s = None, r.body["session"]
     for record, proof in records:
         this, aside = sealer.check(record.fingerprint, proof), Findings()

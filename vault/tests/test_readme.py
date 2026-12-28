@@ -12,7 +12,7 @@ README = (ROOT / "vault/README.md").read_text()
 def test_the_five_minutes_work(tmp_path):
     part = README.split("## Try it in five minutes")[1].split("For a real session")[0]
     script = "\n".join(re.findall(r"```\n(.*?)```", part, re.S)).replace("/tmp/try", str(tmp_path))
-    env = {k: v for k, v in os.environ.items() if k != "DONE_VAULT"}
+    env = {k: v for k, v in os.environ.items() if k not in ("DONE_VAULT", "COLUMNS")}        # as in a pipe that nobody has set a width for
     if tools := env.get("DONE_VAULT_TOOLS"):
         env["PATH"] += os.pathsep + tools
     p = subprocess.run(["bash", "-c", script], cwd=ROOT, env=env, capture_output=True, text=True, timeout=110)

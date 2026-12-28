@@ -40,7 +40,7 @@ def server(vault: Vault, author: str, limit: int = LIMIT):
             try:
                 return plain(f(*args, **kwargs))
             except VaultError as exc:
-                raise ToolError(plain(exc)) from None
+                raise ToolError(plain(exc, always=True)) from None
         safe.__name__, safe.__doc__, safe.__annotations__, safe.__wrapped__ = f.__name__, f.__doc__, f.__annotations__, f
         app.add_tool(safe, structured_output=False)
         return safe

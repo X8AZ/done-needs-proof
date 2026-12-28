@@ -429,6 +429,8 @@ class Vault:
         return out
 
     def add_now(self, session: str, source: dict, last: bool, known: tuple[str, ...], piece: int) -> Added:
+        if not self.is_open(session):                       # looked at once more where it is written: no piece may ever stand after the end
+            raise VaultError(f"session {session} is closed")
         chain, notes, out = self.chain(session), self.notes(session), Added()
         n, at, folder = len(self.pieces(session)), notes["pieces"], self.folder / "sessions" / session
         if n and n not in at:

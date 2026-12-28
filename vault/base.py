@@ -144,7 +144,8 @@ def still(f):
 
 BLANK = "\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0\U0001d159"       # letters and signs by their class, and nothing to see on a screen
 HIDDEN = ("Cc", "Cf", "Cs", "Co", "Cn")
-GOES_ON = "  | "                     # begins each further line of a line with a quotation in it
+MAY_BE_THEIRS = re.compile('"|(?:CHANGED|DATE   |NOT YET|note   ) ')      # a line with a quotation, or a finding: it may name a file, and others choose names too
+GOES_ON = "  | "                     # begins each further line of one that was broken
 
 
 def visible(text: str) -> str:
@@ -170,12 +171,12 @@ def one_line(text: str, most: int) -> str:
     return text if len(text) <= most else text[:most - 3] + "..."
 
 
-def plain(text) -> str:
-    """The last step before a screen. Lines stay lines, with nothing hidden in them. A line with a quotation in it is broken here, at the width of the
+def plain(text, always: bool = False) -> str:
+    """The last step before a screen. Lines stay lines, with nothing hidden in them. A line with text of others in it (`always`: every line) is broken here, at the width of the
     screen (COLUMNS, or the terminal's own, or 80), and each further line begins with a mark. If the screen broke it, whoever wrote the text could
     choose what stands at the start of a line, and make it look like one of ours. Doing it twice changes nothing."""
     width = max(shutil.get_terminal_size((80, 24)).columns, 20) - 1
-    return "\n".join(part for line in map(visible, str(text).split("\n")) for part in (broken(line, width) if '"' in line else [line]))
+    return "\n".join(part for line in map(visible, str(text).split("\n")) for part in (broken(line, width) if always or MAY_BE_THEIRS.search(line) else [line]))
 
 
 def broken(line: str, width: int) -> list[str]:

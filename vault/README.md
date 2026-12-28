@@ -52,15 +52,22 @@ python3 -m vault tour
 - **Someone who controls your account** can read the owner key and the logs themselves, rewrite the sealed history, and add a trusted checker.
   **An agent with a shell on your account can do that too (known as M6, and open):** it makes a key, trusts it, and passes its own lessons and claims. Keeping your
   checkers' keys elsewhere does not stop this. What does: run the agent under another account that cannot write to the vault folder.
-  Without that, look at who is trusted: `memory load` names every checker with the date and marks new ones, and
-  `memory checkers` lists the keys. `memory distrust NAME` takes one back, and lessons that only NAME had passed stop loading.
-- **An agent can hold up a true lesson.** Anyone may object, so a lesson that says it replaces a fact stops that fact at once.
+  Without that, look at who is trusted: `memory load` names the checkers with the date, new ones first, and says how many it left out.
+  `memory checkers` lists the keys. If the list has a line in it that this tool does not write, no verdict is looked at until it is gone. `memory distrust NAME` takes one back, and lessons that only NAME had passed stop loading.
+- **An agent can hold up a true lesson.** Anyone may object (but not in the name of a trusted checker, and it is marked as not signed), so a lesson that says it replaces a fact stops that fact at once.
   Only a checker can cancel it for good. `memory load` says which checked lessons are held up.
+- **Words that look alike.** If the words of a claim look the same as those of an earlier one, you are told, also if a letter was swapped for one of
+  another alphabet. Words that were changed so that the eye sees it, such as "all tests are fine" for "all tests pass", count as others.
+- **Long lines on a screen.** Text that somebody wrote stands in quotation marks. A line with such text is broken at the width of your screen, and each further line
+  begins with `  | `, so nobody can make their text look like a line of ours. In a pipe or a file the width is 80, or what `COLUMNS` says; in a window
+  narrower than that, look for the mark. Signs that look like a blank are shown as a blank.
 - **Two names, one person.** An author who also has a trusted checker's key under another name is not noticed.
 - **Two different claims with one number.** Somebody with a shell can seal two claims under one number and give each to another person. The owner's
   `claim list` shows it. A reader with one file cannot see it, and `claim check` says so. Readers can compare the fingerprints.
 - **What has no seal yet can vanish.** If a seal cannot be made, for example because the disk is full, the command says NOT YET SEALED and gives
   exit code 3. Until `python3 -m vault seal` has worked, that record can be taken out and nobody would notice.
+- **Evidence is only compared while it can be read.** If the file of a lesson is gone, nothing is said against the lesson. If it is there but too big (over
+  256 MB), not readable or no ordinary file, the lesson does not load.
 - **What you shared is out.** A shared key cannot be called back, and `destroy` does not reach copies or backups.
 - **Text in memory is marked as data, not orders.** A model may still be swayed by it. Checkers should read a lesson with that in mind.
 - Without a key one can see how many pieces a session has, how big they are, and the times in the records, also after `destroy`. The row
@@ -165,7 +172,8 @@ If you know some secrets of yours, put them in a file, one on each line or as `N
 HTML or JSON. It is not found if the log broke it over two lines or turned it into something else, such as base64 with other text. The session
 remembers where that file is, so the connector and `done` use it too; the values themselves are never written into the vault. If the file is
 gone, nothing is locked until you name it again or say `--known none`. The values named for any session are also taken out of every claim, verdict
-and lesson; there you get a warning if the file is gone.
+and lesson, also after that session was destroyed; there you get a warning if the file is gone. (A version before this one forgot the file when a session was
+destroyed. If you destroyed one with it, name the file again for another session.)
 
 A password that is a short plain word, a bare number or an id is removed next to its name but left elsewhere, because it would take half the
 log with it. You get a warning with the lines. Put such a value in the `--known` file.
@@ -202,13 +210,16 @@ in `done/words/`, with likely secrets taken out. A corrected claim is a new reco
 - The **commit** is its full id, 40 or 64 characters (`git rev-parse HEAD`). For 7 characters, another commit that fits was made in under a minute.
 - The **repository** is a name or an address without spaces, such as `owner/name` or `git@example.org:owner/name.git`. An address with a `?`, or with
   anything but `git` before the `@`, is refused, because access tokens stand there. A token elsewhere in the path is only found if it looks like one.
-- If the claim **replaces** another one, or says the same words as an earlier one, you are told what became of that one, and so is the checker.
+- If the claim **replaces** another one, or its words are or look the same as those of an earlier one, you are told what became of that one, and so is the
+  checker. Those that failed come first. At most 20 are named, and the rest is counted.
+- The words are 8 to 2,000 characters, and all of them are always shown. How a verdict was reached is said in at most 300. Longer text is refused, not cut.
 
 A **verdict** is a record too. It repeats what the claim's record says and is signed with the checker's key, so it fits no other claim. Its
 checker must be trusted (`memory trust`, the same list as for lessons) and must not be the author. `claim list` shows for each claim `NONE YET`,
 `PASSED`, `FAILED`, or `CHANGED` if anything about it is not what was sealed. It looks as closely as `claim verify`. A verdict on a changed claim is
 refused before anything is signed. A checker's last word counts, and one failure outweighs a pass by somebody else. With `--evidence` you can name a file,
-whose fingerprint is kept. If that file is a verdict row of the app (`python3 -m app receipt`), it must name the claim's commit and repository and say the same
+whose fingerprint is kept, made with a salt, because the contents of a short file could be found by guessing. The salt stays in `done/evidence/`; you are told how somebody can
+compare if you give it to them. If that file is a verdict row of the app (`python3 -m app receipt`), it must name the claim's commit and repository and say the same
 as you. The row's own proof is not checked there; use `python3 -m app.verify row` for that.
 
 **What the output means.**
@@ -218,7 +229,10 @@ as you. The row's own proof is not checked there; use `python3 -m app.verify row
 | "by the clock of the machine that sealed it" | to you: this claim has not changed since it was sealed on your machine | anything to anyone else |
 | "its outside stamp is only promised so far" | the same: anybody can type such a promise | |
 | "Bitcoin block N", with a date | to anyone: this claim existed by that date and has not changed since | that the claim is true, or that it was not made earlier |
-| "its number was not looked up" | the same. The block was in a file of headers, which does not say what number it has | |
+| "its number was not looked up" | the same. The block is known from an earlier look, but only an explorer that you name now can say which number it has | |
+| "signs in them that nobody would see" | the words hold blank-looking or invisible signs; they are shown without them | that you read all that was sealed |
+| "(cut short)" behind the quotation marks | only the beginning is shown here, as in `claim list` | the rest: `claim verify` shows it |
+| "more than one alphabet" | letters of two alphabets stand in one word, so one may look like another | that anything is wrong |
 | "a SHORT id" | an older version of this tool took a commit id that is not in full | which commit is meant: another one can be made that fits |
 | "the kept stamps end before it" | the copy of the stamps you laid beside it is older than this record | that this is the first claim with its number |
 | "does not count" | somebody signed a verdict, and it is not from a checker whom you trust | |
@@ -229,14 +243,19 @@ protected, not sealed or not there, or a date has no support, 0 unchanged, 2 it 
 empty `claim list` gives 3, because a list that somebody emptied looks the same. The codes say nothing about the verdict: a claim that FAILED its
 check and is unchanged gives 0.
 
-**Claims sealed by the first version** still hold, with the same exit codes. Three things read differently now: a short commit id is called short, a
+**Claims sealed by earlier versions** still hold, with the same exit codes. Some things read differently now: a short commit id is called short, a
 repository with spaces stands in quotation marks, and a claim made when nothing new was locked says that an earlier claim covered that piece already.
+Words with invisible signs in them give 3. A date shows the block's hash, and its number only when you name an explorer. The evidence of older verdicts was kept as a plain SHA-256,
+which can be guessed if the file was short. A reader with an older version sees a new verdict with evidence as CHANGED: they need this version.
+
+**One false CHANGED cannot be mended.** Before this version, a `close` while `watch` was still running could lock one more piece after the end. Such a session says so
+for ever, because nobody can tell it from a cheat any more. Now all commands on a vault wait for each other. Stop a `watch` of an older version before you go on with this one.
 
 **Giving one away.** `claim give N FILE` writes one file with the claim, its words, the session's record it names, its verdicts and all proofs.
 If another claim replaces it, the record of that one is in the file too, with its repository and commit; you are told.
 The reader runs `claim check FILE --explorer URL`, and needs neither your vault nor you. A reader cannot tell what you left out, such as a failed
 verdict, and the output says so. The reader names the checkers they trust with `--checker KEY.pub`. Only those keys count, under the reader's own names
-for them, which are the names of the key files. What the file says about keys and names is shown, not believed. With `--session FOLDER` the whole shared session is
+for them, which are the names of the key files. A name or comment inside a key file is not used. What the claim file says about keys and names is shown, not believed. With `--session FOLDER` the whole shared session is
 checked too. A file with anything in it that this tool does not write there counts as changed.
 
 ### Breaking it on purpose
@@ -264,7 +283,8 @@ Off by default. Look first; this sends nothing and shows every byte that would g
 python3 -m vault stamp
 ```
 
-If you agree, this sends exactly what was shown, and nothing that was written since:
+If you agree, this sends exactly what was shown, and nothing that was written since. What was shown once stays the same until it is sent, also if somebody runs
+`stamp` again in between:
 
 ```
 DONE_VAULT_STAMP=opentimestamps python3 -m vault stamp --send
@@ -275,7 +295,8 @@ DONE_VAULT_STAMP=opentimestamps python3 -m vault stamp --send
 - It costs nothing and needs no account, wallet or key.
 - It takes some hours. Run the second command again later: it asks for the finished proof. If there is none after a day, it sends the same 32 bytes again.
 - Then name a block explorer once: `claim verify N --explorer https://blockstream.info/api`. It is asked for a Bitcoin block by its number and
-  told nothing else. The block's header is kept in the vault, so later looks need no network.
+  told nothing else. The block's header is kept in the vault, so later looks need no network. They give the date and the block's hash; only an explorer
+  that you name each time gives its number.
 - **Give somebody else a copy of `history/stamps/`** in the vault. It names nothing of yours. Against you, only a copy you cannot reach counts.
   `--stamps FOLDER` lays it beside the vault or beside a claim file. Copy it again after each new stamp: a copy says nothing about what came later.
 
@@ -294,8 +315,8 @@ A lesson loads as a fact only if all of this holds:
 2. A trusted checker who is not the author has passed it, and no trusted checker has it as failed.
 3. It is not cancelled, and nobody has objected since it was passed. Anyone may object; only a trusted checker can end the matter.
 4. Everything it builds on is a fact too.
-5. Its evidence, if it was a file on this machine when it was saved or checked, has not changed since. If the file is not there now, nothing is
-   said against the lesson. Web addresses are not looked at. You are told when nobody watches the evidence.
+5. Its evidence, if it was a file on this machine when it was saved or checked, has not changed since, and can still be read. If the file is not there now,
+   nothing is said against the lesson. Web addresses are not looked at. You are told when nobody watches the evidence.
 
 **For the checker.** `memory show NUMBER` tells what else you should know: what the lesson builds on, what it is meant to replace, whether the same
 words were rejected before. If it is meant to replace another lesson, you have to say what happens to that one: `--cancels NUMBER` ends
@@ -354,9 +375,13 @@ measured. Checking and loading those 100 lessons took 1.9 seconds.
 **The sealed history.** Sealing takes about 5 ms for each record. One "done" with its session takes 0.2 seconds in a vault with 1,000 sealed records
 and 0.9 seconds with 10,000, because the whole history is checked first. This was on a busy machine.
 
-**An attack.** Another AI agent, which had not written this code, attacked the claims and wrote down 22 findings, 4 of them blocking. For
-example, whole lines of a report could be forged, and a damaged sealed history hid deletions. For each finding there is now a test that was red
-before it was mended (`tests/test_attacks.py`). The repairs were made by the side that wrote the code, and nobody else has attacked them yet.
+**Two attacks.** Another AI agent, which had not written this code, attacked the claims and wrote down 22 findings, 4 of them blocking. For
+example, whole lines of a report could be forged, and a damaged sealed history hid deletions. After the repairs a second one attacked everything again and found 19 more,
+2 of them blocking: a second key for a checker that no list showed, and honest sessions that became CHANGED for good. For each finding there is now a test that was red
+before it was mended (`tests/test_attacks.py`, `tests/test_attacks_2.py`). The repairs were made by the side that wrote the code, and nobody else has attacked the
+second ones yet. Two rounds found about 20 each, so expect that a third would find some as well.
+
+To leave less to attack, some things were taken out: names and comments inside key files, `--headers FILE`, block numbers kept in the vault, and text that is longer than what is shown.
 
 **The tests of the claims.** 73 checks in the code were switched off, one at a time (`results/claim_mutants.json`). The tests missed
 6 when there were 35 of these, and 6 again after the repairs, when there were 73. Tests for those were written, and now each of the 73 turns a test red.
