@@ -44,6 +44,28 @@ def is_test(path: str) -> bool:
     return bool(_TEST_PATH.search(path))
 
 
+_TEST_MODULE = re.compile(r"(^|/)(test_[^/]*|[^/]*_test)\.py$")
+
+
+def test_targets(ctx, changed: list[str]) -> list[str]:
+    """The changed test files, as by default. A fix that changed only a shared base file (xarray/tests/backends/
+    base.py holds test classes that pytest runs through the backend test files) has none, so then: the test files
+    beside it that import one of its ...Base classes, as they are at the fix commit."""
+    direct = [p for p in changed if _TEST_MODULE.search(p)]
+    if direct:
+        return direct
+    out, rev = set(), ctx.task["fix_sha"]
+    for path in changed:
+        if not path.endswith("/base.py"):
+            continue
+        folder = path.rsplit("/", 1)[0]
+        imports = re.compile(rf"^from {re.escape(path[:-3].replace('/', '.'))} import (\([^)]*\)|[^\n]*)", re.M)
+        for name in ctx.git("ls-tree", "--name-only", rev, folder + "/").split():
+            if _TEST_MODULE.search(name) and any(re.search(r"\w+Base\b", m) for m in imports.findall(ctx.show(name, rev) or "")):
+                out.add(name)
+    return sorted(out)
+
+
 # Left out on purpose; the tests that need them are recorded as skipped (see skip_reasons_at_fix):
 #   scitools-iris  pins numpy/dask upper bounds that would hold the whole environment back
 #   rasterio, jax, cupy, polars, aiobotocore/boto3, pydap-server, dask-array
