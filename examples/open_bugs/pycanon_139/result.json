@@ -25,7 +25,7 @@
     "code": "10 lines added, 0 removed, in 4 files: 'data = data.reset_index(drop=True)' at the start of the 10 functions that select rows with .iloc",
     "tests": "25 lines in 2 files: 1 parametrised test (18 ids) over every function of pycanon.anonymity, and 1 for classification_metric"
   },
-  "first_version_dropped": "The first fix, 2 changed lines, made get_equiv_class return positions. anjana 1.2.4, by the same authors, passes the result to DataFrame.drop, which needs labels. Its k_anonymity then gave other results on shuffled and filtered tables (anjana_check.py), so the fix was moved into the callers before the tests were put back.",
+  "first_version_dropped": "The first fix (shorter_fix.diff, 2 changed lines and a docstring) made get_equiv_class return positions. anjana 1.2.4, by the same authors, passes the result to DataFrame.drop, which needs labels. Its k_anonymity then gave other results on shuffled and filtered tables (anjana_check.py), so the fix was moved into the callers before the tests were put back.",
   "reproduce": {
     "command": "PYTHONPATH=<clone> python reproduce.py",
     "without_patch": "exit 1, 9 FAIL of 9",

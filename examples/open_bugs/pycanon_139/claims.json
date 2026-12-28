@@ -68,9 +68,9 @@
       ],
       "timeout": 600,
       "control": {
-        "file": "anjana_check.py",
-        "find": "    return labels(data.reset_index(drop=True), quasi_ident)",
-        "replace": "    return labels(data, quasi_ident)"
+        "file": "shorter_fix.diff",
+        "find": "+    df_grouped = data.reset_index(drop=True).groupby(by=quasi_ident)",
+        "replace": "+    df_grouped = data.copy().groupby(by=quasi_ident)"
       },
       "author": "Claude Opus 5.6"
     },

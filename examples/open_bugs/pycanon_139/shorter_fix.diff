@@ -1,0 +1,31 @@
+diff --git a/pycanon/anonymity/_l_diversity.py b/pycanon/anonymity/_l_diversity.py
+index 1482670..1a30713 100644
+--- a/pycanon/anonymity/_l_diversity.py
++++ b/pycanon/anonymity/_l_diversity.py
+@@ -248,6 +248,6 @@ def _achieve_l_diversity(
+     ec_elim = np.concatenate(
+         [aux_functions.convert(x) for x in data_ec_l.equiv_class.values]
+     )
+-    data_new = data.drop(ec_elim).reset_index()
++    data_new = data.reset_index(drop=True).drop(ec_elim).reset_index()
+     data_new.drop("index", inplace=True, axis=1)
+     return data_new
+diff --git a/pycanon/anonymity/utils/aux_anonymity.py b/pycanon/anonymity/utils/aux_anonymity.py
+index 8f16e0b..e05e0fd 100644
+--- a/pycanon/anonymity/utils/aux_anonymity.py
++++ b/pycanon/anonymity/utils/aux_anonymity.py
+@@ -39,12 +39,12 @@ def get_equiv_class(data: pd.DataFrame, quasi_ident: Union[list, np.ndarray]) ->
+         that are the quasi-identifiers.
+     :type quasi_ident: is a list of strings
+ 
+-    :return: equivalence classes.
++    :return: equivalence classes, as row positions (not index labels).
+     :rtype: list.
+     """
+     if isinstance(quasi_ident, np.ndarray):
+         quasi_ident = quasi_ident.tolist()
+-    df_grouped = data.groupby(by=quasi_ident)
++    df_grouped = data.reset_index(drop=True).groupby(by=quasi_ident)
+     equiv_class = []
+     for ec in df_grouped.groups.values():
+         equiv_class.append(np.array(ec.tolist()))

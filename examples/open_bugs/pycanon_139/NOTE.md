@@ -44,7 +44,7 @@ adds two tests: one runs every function in `pycanon.anonymity` on a shuffled ind
 
 ## What to know before merging
 
-- **A shorter fix would change anjana's results.** Changing `get_equiv_class` to return positions takes 2 lines. But anjana
+- **A shorter fix would change anjana's results.** Changing `get_equiv_class` to return positions (`shorter_fix.diff`) takes 2 lines. But anjana
   1.2.4 passes its result to `DataFrame.drop`, which needs labels. With that fix anjana's `k_anonymity` gave a different
   answer on a shuffled table: it blanked the whole `age` column where it now only drops 3 of 60 rows. To see it:
   `uv run --no-project --python 3.12 --with anjana==1.2.4 python anjana_check.py`. So `get_equiv_class` stays as it is.
