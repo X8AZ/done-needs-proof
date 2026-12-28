@@ -50,8 +50,9 @@ times epsilon away. C runs over the 24 Clifford gates.
 | C times Rz(angle), angle 0.001 to 0.01 | **46** of 120 | 0 of 120 |
 | C times Rz(angle), any angle | **37** of 120 | 0 of 120 |
 
-So the trigger is a Clifford gate times a Z rotation of any size, not closeness to a Clifford gate as the issue title
-suggests. The first two groups were tried first; the last two were added when those found nothing.
+So in these samples only a Clifford gate times a Z rotation was hit, whatever the angle; being close to a Clifford gate,
+as the issue title puts it, was not enough. The first two groups were tried first; the last two were added when those
+found nothing.
 
 The released 2.0.0 has the same `normal_form.py`, so it has the bug too.
 

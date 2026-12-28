@@ -1,0 +1,91 @@
+{
+  "ran_at": "2026-12-28T08:59:08+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/pygridsynth_33/claims.json",
+    "sha256": "6e1f8f9d62a61e791ceddfd5540ba3cd488a683d6faad2c22b1655903b441516"
+  },
+  "tree": "git commit 8695a9cc64f0, plus 2 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "PYGRIDSYNTH-33-1",
+      "claim": "At commit 65f6dd065386 the normal form of X T is a different unitary and a one-qubit target H S Rz(0.001) gets a wrong circuit; with patch.diff applied both are right, and so are all 1364 H/S/T/X sequences of length 1 to 5",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'pygridsynth @ git+https://github.com/quantum-programming/pygridsynth@65f6dd06538675d63a239009574dea5c636668b1' --with mpmath==1.4.1 --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL X T has normal form TX, overlap 0.7071, expected 1.0000",
+        "FAIL target H S Rz(0.001): 107 gates, overlap 0.7071, expected 1.0000",
+        "FAIL length 5: 153 of 1024 sequences change, expected 0",
+        "after the patch: exit 0",
+        "ok   target H S Rz(0.001): 107 gates, overlap 1.0000, expected 1.0000",
+        "ok   length 5: 0 of 1024 sequences change, expected 0"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                    self.c = new_c",
+        "replace": "+                    self.c = self.c"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   length 2: 0 of 16 sequences change, expected 0\n  ok   length 3: 0 of 64 sequences change, expected 0\n  ok   length 4: 0 of 256 sequences change, expected 0\n  ok   length 5: 0 of 1024 sequences change, expected 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+                    self.c = new_c' replaced by '+                    self.c = self.c' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 19.8
+    },
+    {
+      "id": "PYGRIDSYNTH-33-2",
+      "claim": "In the recorded runs of the project's whole pytest suite, with mpmath 1.3.0 and with 1.4.1, no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "mpmath 1.3.0 before: 20 passed, 0 failed, 0 skipped",
+        "mpmath 1.3.0 after: 21 passed, 0 failed, 0 skipped",
+        "mpmath 1.3.0 ids whose outcome changed: 0",
+        "mpmath 1.3.0 ids that disappeared: 0",
+        "mpmath 1.3.0 new ids: tests.test_normal_form::test_normal_form_preserves_unitary (passed)",
+        "mpmath 1.4.1 before: 15 passed, 5 failed, 0 skipped",
+        "mpmath 1.4.1 after: 16 passed, 5 failed, 0 skipped",
+        "mpmath 1.4.1 ids whose outcome changed: 0",
+        "mpmath 1.4.1 ids that disappeared: 0",
+        "mpmath 1.4.1 new ids: tests.test_normal_form::test_normal_form_preserves_unitary (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_approximate_two_qubit_unitary\": [\"passed\", \"passed\"]",
+        "replace": "test_approximate_two_qubit_unitary\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "mpmath 1.4.1 after: 16 passed, 5 failed, 0 skipped\nmpmath 1.4.1 ids whose outcome changed: 0\nmpmath 1.4.1 ids that disappeared: 0\nmpmath 1.4.1 new ids: tests.test_normal_form::test_normal_form_preserves_unitary (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'test_approximate_two_qubit_unitary\": [\"passed\", \"passed\"]' replaced by 'test_approximate_two_qubit_unitary\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
