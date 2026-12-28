@@ -125,16 +125,122 @@
   "new_test_without_the_fix": "fails in the graded build at the first check: total weight is 2.0 times the particle mass; passes once patched",
   "other_unyt": "check_patch.py gives the same exit codes with unyt 3.2.0",
   "plots": "ParticlePhasePlot with two z fields and a weight: the second field is 0.5 times the same field plotted alone before the patch, 1.0 after. The script was not kept, so this cannot be re-counted from here.",
-  "with_the_yt_5608_patch": "the two patches touch the same function; git apply refuses the second one. With git apply --3way profiles.py merges cleanly and only the end of test_profiles.py conflicts (both add a test there). The merged code was not run.",
+  "with_the_yt_5608_patch": "the two patches touch the same function; git apply refuses the second one. With git apply --3way profiles.py merges cleanly and only the end of test_profiles.py conflicts (both add a test there). See review for a run of the merged code.",
   "style": "ruff check and ruff format on the two changed files: nothing reported. Other pre-commit hooks not run.",
   "not_done": [
     "the rest of the test suite",
     "image comparison (--mpl not used)",
     "sample-data tests",
-    "a real MPI run (three ranks were simulated in other_inputs.py)",
     "other Python, NumPy or platform versions",
     "no check for an existing pull request",
-    "no review by a person or a second agent"
+    "MPI on a real simulation or a cluster (review_mpi.py is made-up data, 2 and 3 processes on one machine)",
+    "no review by a person"
   ],
-  "sent_upstream": false
+  "sent_upstream": false,
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "patch.diff: nothing changed.",
+      "NOTE.md said zero-weight bins give NaN. It did not say that with MPI one process with only zero-weight particles in a bin turns the whole bin into NaN. Old behaviour, unchanged by the patch; added.",
+      "NOTE.md said the first field was right 'apart from the chunk case', known only from regions handed over by hand. A snapshot in several files is read in chunks and shows it. Reworded.",
+      "NOTE.md and this file said MPI was only simulated. A real run on 2 and 3 processes was added (review_mpi.py).",
+      "NOTE.md did not mention the cost of the extra deposit. Added."
+    ],
+    "setup": "fresh clone at the recorded commit, built in place with -O1, fresh Python 3.13 environment with the recorded package versions. The review was interrupted once after the runs without the patch; every run counted here, with and without the patch, was made after the restart in that same clone and environment.",
+    "upstream": "the default branch was still at the recorded commit at review time",
+    "reproduce": {
+      "without_patch": "exit 1, 3 FAIL lines of 4",
+      "with_patch": "exit 0, 4 ok lines of 4",
+      "note": "in the source build and on the 4.4.4 wheel"
+    },
+    "regression_test": {
+      "without_source_change": "fails",
+      "with_patch": "passes"
+    },
+    "suite": {
+      "profile_files": {
+        "before": "175 passed, 0 failed, 19 skipped",
+        "after": "176 passed, 0 failed, 19 skipped"
+      },
+      "five_packages": {
+        "before": "551 passed, 0 failed, 56 skipped",
+        "after": "552 passed, 0 failed, 56 skipped"
+      },
+      "compared_with_the_records": "the same outcome as outcomes.json and outcomes_wide.json for every test id, before and after"
+    },
+    "extra_inputs": {
+      "count": 29,
+      "scripts": [
+        "review_inputs.py (25: 24 wrong before, 25 right after)",
+        "review_mpi.py (4: all wrong before, right after)"
+      ]
+    },
+    "also_seen": [
+      "values near 1e160 overflow when squared and give no usable spread; Profile2D fails there too. 1e100 is fine. Script not kept.",
+      "weights of both signs can give a bin with a negative variance: the patch reports a spread of 0 there, Profile2D NaN",
+      "profiles without a weight, and the mean and weight of one weighted field, are the same byte for byte before and after (300,000 particles, ngp and cic). Script not kept."
+    ],
+    "time_seconds": {
+      "what": "best of 5, 300,000 particles, 800 x 800 bins, three rounds on a machine busy with other jobs; script not kept",
+      "ngp_1_field": {
+        "before": [
+          0.62,
+          0.85,
+          1.28
+        ],
+        "after": [
+          1.26,
+          1.21,
+          1.5
+        ]
+      },
+      "ngp_2_fields": {
+        "before": [
+          1.25,
+          1.91,
+          2.86
+        ],
+        "after": [
+          2.05,
+          2.85,
+          3.57
+        ]
+      },
+      "cic_1_field": {
+        "before": [
+          0.24,
+          0.29,
+          0.51
+        ],
+        "after": [
+          0.19,
+          0.29,
+          0.42
+        ]
+      },
+      "cic_2_fields": {
+        "before": [
+          0.37,
+          0.54,
+          0.92
+        ],
+        "after": [
+          0.35,
+          0.56,
+          0.88
+        ]
+      }
+    },
+    "other_callers": "Found by searching yt for the class name, create_profile and standard_deviation: create_profile makes the class, and it reaches users through data_source.profile, ParticlePhasePlot, PhasePlot and save_as_dataset. None divides by the field count or makes up for the zero spread, so none relied on the old behaviour. Other packages were not searched.",
+    "right_place": "Yes. The weights belong outside the loop over fields, and that alone also mends the first field's mean over several chunks. The sum of squares becomes a variance once, after all chunks and before the processes are combined, which is what the shared parent method expects. The formula is the one yt uses for the spread in weighted projections. The other choice, the running method of Profile2D, needs changes in the compiled deposit functions.",
+    "with_the_yt_5608_patch": "merged with git apply --3way, keeping both tests: test_profiles.py 16 passed, reproduce.py of both bugs exits 0",
+    "not_checked": [
+      "the rest of yt's test suite",
+      "image comparison",
+      "sample data",
+      "an existing pull request (not looked for)"
+    ]
+  }
 }
