@@ -75,8 +75,8 @@ has. Nothing has been sent to the project.
 
 **By the project's rules this should not be sent on its own.** `docs/contributing.rst` accepts only changes
 rated P1 or P2, and says of P3 and P4: "Do not open issues or pull requests". Its P3 is "only for rare edge cases",
-which is how the maintainer rated this bug. A P3 fix may go along with a P1 or P2 change to the same code. The person who reported #591 also
-has a fix of their own and has offered it, so they come first.
+which is how the maintainer rated this bug. A P3 fix may go along with a P1 or P2 change to the same code. The person
+who reported #591 also has a fix of their own and has offered it, so they come first.
 
 If the maintainer ever does want it, the guide says "AI tools are welcome" and asks for:
 
