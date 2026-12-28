@@ -1,0 +1,219 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/ifsm/apollon",
+ "licence": "BSD-3-Clause",
+ "commit": "759fa5c0c9321849025f0eae725c11993a450af4",
+ "commit_date": "2024-10-17T09:23:12+02:00",
+ "issue": {
+  "id": "ifsm/apollon#31",
+  "title": "`filter.bandpass_filter` filters along the wrong axis and is unstable at low cutoffs",
+  "opened": "2026-09-22",
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary, with the report's script; the issue page was not opened. The summary says the report proposes a fix but does not describe it."
+ },
+ "contamination_controls": [
+  "No pull request page or comment was opened and no search for a fix was made. The names of the repository's branches were listed; none was opened.",
+  "tests/ was moved out of the working copy before any package code was read; its file names were listed. Tracebacks and names of failing tests were seen in the baseline run. The style of test_tools.py and test_utilities.py was read after the fix was written.",
+  "The baseline ran on a separate copy of the unchanged code."
+ ],
+ "cause": "lfilter works along the last axis by default, but apollon's audio arrays are (n_frames, n_channels). And the (b, a) polynomials of a narrow low band lose their precision to rounding: for 20-60 Hz at 44.1 kHz the largest pole is at 1.0174, outside the unit circle.",
+ "patch": {
+  "diff": "patch.diff",
+  "source": "src/apollon/signal/filter.py: 6 lines added, 5 removed",
+  "test": "tests/signal/test_filter.py: new, 32 lines, 2 tests (both fail without the fix)"
+ },
+ "environments": [
+  {
+   "name": "python3.11-numpy1.23.5",
+   "python": "3.11.18, Linux x86_64",
+   "install": "uv pip install -e repo pytest hypothesis 'setuptools<81' numpy==1.23.5",
+   "packages": [
+    "attrs==26.1.0",
+    "cffi==2.1.1",
+    "chainsaddiction==0.2.4",
+    "contourpy==1.3.2",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "hypothesis==6.179.0",
+    "iniconfig==2.3.1",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "kiwisolver==1.5.1",
+    "matplotlib==3.10.9",
+    "numpy==1.23.5",
+    "packaging==26.4",
+    "pandas==2.3.3",
+    "pillow==13.0.0",
+    "pluggy==1.7.0",
+    "pycparser==3.12",
+    "pygments==2.21.1",
+    "pyparsing==3.3.4",
+    "pytest==9.2.0",
+    "python-dateutil==4.0.0",
+    "pytz==2026.6",
+    "referencing==0.37.0",
+    "rpds-py==2026.9.1",
+    "scipy==1.15.3",
+    "setuptools==80.10.2",
+    "sortedcontainers==2.4.0",
+    "soundfile==0.14.0",
+    "typing-extensions==4.16.0",
+    "tzdata==2026.6"
+   ]
+  },
+  {
+   "name": "python3.12-numpy2.6.0",
+   "python": "3.12.3, Linux x86_64",
+   "install": "uv pip install -e repo pytest hypothesis 'setuptools<81'",
+   "packages": [
+    "attrs==26.1.0",
+    "cffi==2.1.1",
+    "chainsaddiction==0.2.4",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "hypothesis==6.179.0",
+    "iniconfig==2.3.1",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "kiwisolver==1.5.1",
+    "matplotlib==3.11.2",
+    "numpy==2.6.0",
+    "packaging==26.4",
+    "pandas==3.1.2",
+    "pillow==13.0.0",
+    "pluggy==1.7.0",
+    "pycparser==3.12",
+    "pygments==2.21.1",
+    "pyparsing==3.3.4",
+    "pytest==9.2.0",
+    "python-dateutil==4.0.0",
+    "referencing==0.37.0",
+    "rpds-py==2026.12.2",
+    "scipy==1.18.1",
+    "setuptools==80.10.2",
+    "sortedcontainers==2.4.0",
+    "soundfile==0.14.0",
+    "typing-extensions==4.16.0",
+    "tzdata==2026.6"
+   ]
+  }
+ ],
+ "environment_notes": "setuptools<81 because apollon imports pkg_resources. numpy 1.23.5 because tests/signal/test_features.py and test_spectral.py use np.float, removed in numpy 1.24.",
+ "suite": {
+  "command": "PYTHONPATH=src:. python -m pytest -q -p no:cacheprovider -p nodeadline --hypothesis-seed=0 --continue-on-collection-errors --junitxml=FILE tests   (from each copy, nodeadline.py importable; the runs 'as shipped' leave out -p nodeadline)",
+  "scope": "The whole suite (tests/), one process.",
+  "runs": {
+   "python3.11-numpy1.23.5 no deadline": {
+    "before": {
+     "failed": 9,
+     "passed": 82,
+     "error": 1
+    },
+    "after": {
+     "failed": 9,
+     "passed": 84,
+     "error": 1
+    },
+    "not_passing_ids_after": [
+     "tests.hmm.test_hmm.TestHMM_utilities::test_success",
+     "tests.signal.test_features.TestSpl::test_spl_lower_bound",
+     "tests.signal.test_tools.TestAmp::test_amp_lower_bound",
+     "tests.signal.test_tools.TestAmp::test_amp_range",
+     "tests.signal.test_tools.TestSinusoid::test_returns_2darray_on_scalar_frq",
+     "tests.som.test_neighbours",
+     "tests.som.test_som.TestSomBase::test_match",
+     "tests.som.test_som.TestSomBase::test_umatrix_has_map_shape",
+     "tests.som.test_som.TestSomBase::test_umatrix_norm",
+     "tests.test_segment.TestSegments::test_bounds_idx0_negative"
+    ]
+   },
+   "python3.11-numpy1.23.5 as shipped": {
+    "before": {
+     "failed": 9,
+     "passed": 82,
+     "error": 1
+    },
+    "after": {
+     "failed": 10,
+     "passed": 83,
+     "error": 1
+    },
+    "not_passing_ids_after": [
+     "tests.hmm.test_hmm.TestHMM_utilities::test_success",
+     "tests.signal.test_features.TestSpl::test_spl_lower_bound",
+     "tests.signal.test_tools.TestAmp::test_amp_lower_bound",
+     "tests.signal.test_tools.TestAmp::test_amp_range",
+     "tests.signal.test_tools.TestSinusoid::test_returns_2darray_on_scalar_frq",
+     "tests.som.test_neighbours",
+     "tests.som.test_som.TestSomBase::test_match",
+     "tests.som.test_som.TestSomBase::test_umatrix_has_map_shape",
+     "tests.som.test_som.TestSomBase::test_umatrix_norm",
+     "tests.som.test_utilities.TestSamplePca::test_x",
+     "tests.test_segment.TestSegments::test_bounds_idx0_negative"
+    ]
+   },
+   "python3.12-numpy2.6.0 no deadline": {
+    "before": {
+     "failed": 8,
+     "passed": 65,
+     "error": 3
+    },
+    "after": {
+     "failed": 8,
+     "passed": 67,
+     "error": 3
+    },
+    "not_passing_ids_after": [
+     "tests.hmm.test_hmm.TestHMM_utilities::test_success",
+     "tests.signal.test_features",
+     "tests.signal.test_spectral",
+     "tests.signal.test_tools.TestAmp::test_amp_lower_bound",
+     "tests.signal.test_tools.TestAmp::test_amp_range",
+     "tests.signal.test_tools.TestSinusoid::test_returns_2darray_on_scalar_frq",
+     "tests.som.test_neighbours",
+     "tests.som.test_som.TestSomBase::test_match",
+     "tests.som.test_som.TestSomBase::test_umatrix_has_map_shape",
+     "tests.som.test_som.TestSomBase::test_umatrix_norm",
+     "tests.test_segment.TestSegments::test_bounds_idx0_negative"
+    ]
+   },
+   "python3.12-numpy2.6.0 as shipped": {
+    "before": {
+     "failed": 9,
+     "passed": 64,
+     "error": 3
+    },
+    "after": {
+     "failed": 9,
+     "passed": 66,
+     "error": 3
+    },
+    "not_passing_ids_after": [
+     "tests.hmm.test_hmm.TestHMM_utilities::test_success",
+     "tests.signal.test_features",
+     "tests.signal.test_spectral",
+     "tests.signal.test_tools.TestAmp::test_amp_lower_bound",
+     "tests.signal.test_tools.TestAmp::test_amp_range",
+     "tests.signal.test_tools.TestSinusoid::test_returns_2darray_on_scalar_frq",
+     "tests.som.test_neighbours",
+     "tests.som.test_som.TestSomBase::test_match",
+     "tests.som.test_som.TestSomBase::test_umatrix_has_map_shape",
+     "tests.som.test_som.TestSomBase::test_umatrix_norm",
+     "tests.som.test_utilities.TestSamplePca::test_x",
+     "tests.test_segment.TestSegments::test_bounds_idx0_negative"
+    ]
+   }
+  },
+  "deadline": "The first graded runs used the suite as shipped. After the patch som TestSamplePca::test_x failed on Python 3.11: hypothesis stopped it for taking 371 ms, limit 200 ms, on a machine with load above 10. It does not use the filter. Run alone six times on each copy it failed 2 of 6 without the patch and 1 of 6 with it (seen on screen, not saved). Both copies were then run again with nodeadline.py. A second 'as shipped' baseline run gave the same outcomes as the first in both environments."
+ },
+ "behaviour_changes": [
+  "2-D input is filtered along axis 0. Input of shape (n_channels, n_frames) worked before and is now filtered across channels.",
+  "A 1-D input of length 0 now raises ValueError inside scipy's sosfilt; before it returned an empty array."
+ ],
+ "not_done": [
+  "mypy was not run.",
+  "Only Python 3.11 and 3.12 (suite) and 3.13 (check_patch.py) of the project's 3.9 to 3.13.",
+  "No second agent has reviewed this patch yet."
+ ]
+}

@@ -1,0 +1,1386 @@
+{
+"python3.11-numpy1.23.5 no deadline": {
+"tests.hmm.test_hmm.TestHMM_utilities::test_success": [
+"failed",
+"failed"
+],
+"tests.io.test_json.TestLoadSchema::test_load": [
+"passed",
+"passed"
+],
+"tests.signal.test_features.TestEnergy::test_energy_positive": [
+"passed",
+"passed"
+],
+"tests.signal.test_features.TestSpectralCentroid::test_centroid": [
+"passed",
+"passed"
+],
+"tests.signal.test_features.TestSpectralSpread::test_spread": [
+"passed",
+"passed"
+],
+"tests.signal.test_features.TestSpl::test_spl_lower_bound": [
+"failed",
+"failed"
+],
+"tests.signal.test_features.TestSpl::test_spl_range": [
+"passed",
+"passed"
+],
+"tests.signal.test_filter.TestBandpassFilter::test_filters_each_channel_along_time": [
+null,
+"passed"
+],
+"tests.signal.test_filter.TestBandpassFilter::test_low_cutoffs_pass_band_centre": [
+null,
+"passed"
+],
+"tests.signal.test_spectral.TestFft::test_input_shape": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestFft::test_nfft": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestFft::test_transform": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestFft::test_window_exists": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrogram::test_frqs_and_bins_have_same_first_dim": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrogram::test_times": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_abs_ge_zero": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_abs_is_real": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_d_frq_is_positive_float": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_frqs_is_positive_array": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_n_fft": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_phase_within_pi": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_power_is_positive_array": [
+"passed",
+"passed"
+],
+"tests.signal.test_tools.TestAmp::test_amp_lower_bound": [
+"failed",
+"failed"
+],
+"tests.signal.test_tools.TestAmp::test_amp_range": [
+"failed",
+"failed"
+],
+"tests.signal.test_tools.TestSinusoid::test_returns_2darray_on_scalar_frq": [
+"failed",
+"failed"
+],
+"tests.som.test_distance.TestHellinger::test_unit_distance": [
+"passed",
+"passed"
+],
+"tests.som.test_distance.TestHellinger_stm::test_zero_dist_on_eq_dist": [
+"passed",
+"passed"
+],
+"tests.som.test_neighbours": [
+"error",
+"error"
+],
+"tests.som.test_som.TestSomBase::test_dims": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dw": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dx": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dy": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_grid": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_match": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_n_units": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_shape": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_has_map_shape": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_norm": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_scale": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_weights": [
+"passed",
+"passed"
+],
+"tests.som.test_utilities.TestSampleHist::test_rows_are_stochastic": [
+"passed",
+"passed"
+],
+"tests.som.test_utilities.TestSamplePca::test_x": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFile::test_hash": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFile::test_path_is_sting": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_norm_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_norm_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_raw_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_raw_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_norm_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_norm_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_raw_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_raw_multi": [
+"passed",
+"passed"
+],
+"tests.test_container.TestDumpJSON::test_dump": [
+"passed",
+"passed"
+],
+"tests.test_container.TestParams::test_dict": [
+"passed",
+"passed"
+],
+"tests.test_io.TestDecodeNdarray::test_arrays": [
+"passed",
+"passed"
+],
+"tests.test_io.TestEncodeNdarray::test_encode": [
+"passed",
+"passed"
+],
+"tests.test_io.TestWavFileAccessControl::test_invalid_file_names": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestEntropyOnsetDetector::test_detect": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestEntropyOnsetDetector::test_odf": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestFluxOnsetDetector::test_detect": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestFluxOnsetDetector::test_odf": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_init": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_csv": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_json": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_pickle": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestPeakPicking::test_peaks": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCdimParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCdimParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_fails_on_total_is_not_bool": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestDftParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestDftParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_fails_on_addition_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_fails_on_data_is_not_array": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_pass_on_array": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_valid_schema": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestStftParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestStftParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_inp2d_only_one_col": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_inp_lt_three": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nol_gt_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nol_lt_nps": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nps_gt_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nps_lteq_nframes": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx0_negative": [
+"failed",
+"failed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx_gteq_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx_lt_nsegs": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_center_idx_gteq_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_center_idx_lt_nsegs": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_data": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_extend_false": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_extend_true": [
+"passed",
+"passed"
+],
+"tests.test_tools.TestPca::test_output_is_tuple": [
+"passed",
+"passed"
+]
+},
+"python3.11-numpy1.23.5 as shipped": {
+"tests.hmm.test_hmm.TestHMM_utilities::test_success": [
+"failed",
+"failed"
+],
+"tests.io.test_json.TestLoadSchema::test_load": [
+"passed",
+"passed"
+],
+"tests.signal.test_features.TestEnergy::test_energy_positive": [
+"passed",
+"passed"
+],
+"tests.signal.test_features.TestSpectralCentroid::test_centroid": [
+"passed",
+"passed"
+],
+"tests.signal.test_features.TestSpectralSpread::test_spread": [
+"passed",
+"passed"
+],
+"tests.signal.test_features.TestSpl::test_spl_lower_bound": [
+"failed",
+"failed"
+],
+"tests.signal.test_features.TestSpl::test_spl_range": [
+"passed",
+"passed"
+],
+"tests.signal.test_filter.TestBandpassFilter::test_filters_each_channel_along_time": [
+null,
+"passed"
+],
+"tests.signal.test_filter.TestBandpassFilter::test_low_cutoffs_pass_band_centre": [
+null,
+"passed"
+],
+"tests.signal.test_spectral.TestFft::test_input_shape": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestFft::test_nfft": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestFft::test_transform": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestFft::test_window_exists": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrogram::test_frqs_and_bins_have_same_first_dim": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrogram::test_times": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_abs_ge_zero": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_abs_is_real": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_d_frq_is_positive_float": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_frqs_is_positive_array": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_n_fft": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_phase_within_pi": [
+"passed",
+"passed"
+],
+"tests.signal.test_spectral.TestSpectrum::test_power_is_positive_array": [
+"passed",
+"passed"
+],
+"tests.signal.test_tools.TestAmp::test_amp_lower_bound": [
+"failed",
+"failed"
+],
+"tests.signal.test_tools.TestAmp::test_amp_range": [
+"failed",
+"failed"
+],
+"tests.signal.test_tools.TestSinusoid::test_returns_2darray_on_scalar_frq": [
+"failed",
+"failed"
+],
+"tests.som.test_distance.TestHellinger::test_unit_distance": [
+"passed",
+"passed"
+],
+"tests.som.test_distance.TestHellinger_stm::test_zero_dist_on_eq_dist": [
+"passed",
+"passed"
+],
+"tests.som.test_neighbours": [
+"error",
+"error"
+],
+"tests.som.test_som.TestSomBase::test_dims": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dw": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dx": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dy": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_grid": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_match": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_n_units": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_shape": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_has_map_shape": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_norm": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_scale": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_weights": [
+"passed",
+"passed"
+],
+"tests.som.test_utilities.TestSampleHist::test_rows_are_stochastic": [
+"passed",
+"passed"
+],
+"tests.som.test_utilities.TestSamplePca::test_x": [
+"passed",
+"failed"
+],
+"tests.test_audio.TestAudioFile::test_hash": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFile::test_path_is_sting": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_norm_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_norm_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_raw_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_raw_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_norm_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_norm_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_raw_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_raw_multi": [
+"passed",
+"passed"
+],
+"tests.test_container.TestDumpJSON::test_dump": [
+"passed",
+"passed"
+],
+"tests.test_container.TestParams::test_dict": [
+"passed",
+"passed"
+],
+"tests.test_io.TestDecodeNdarray::test_arrays": [
+"passed",
+"passed"
+],
+"tests.test_io.TestEncodeNdarray::test_encode": [
+"passed",
+"passed"
+],
+"tests.test_io.TestWavFileAccessControl::test_invalid_file_names": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestEntropyOnsetDetector::test_detect": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestEntropyOnsetDetector::test_odf": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestFluxOnsetDetector::test_detect": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestFluxOnsetDetector::test_odf": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_init": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_csv": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_json": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_pickle": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestPeakPicking::test_peaks": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCdimParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCdimParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_fails_on_total_is_not_bool": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestDftParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestDftParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_fails_on_addition_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_fails_on_data_is_not_array": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_pass_on_array": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_valid_schema": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestStftParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestStftParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_inp2d_only_one_col": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_inp_lt_three": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nol_gt_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nol_lt_nps": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nps_gt_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nps_lteq_nframes": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx0_negative": [
+"failed",
+"failed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx_gteq_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx_lt_nsegs": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_center_idx_gteq_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_center_idx_lt_nsegs": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_data": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_extend_false": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_extend_true": [
+"passed",
+"passed"
+],
+"tests.test_tools.TestPca::test_output_is_tuple": [
+"passed",
+"passed"
+]
+},
+"python3.12-numpy2.6.0 no deadline": {
+"tests.hmm.test_hmm.TestHMM_utilities::test_success": [
+"failed",
+"failed"
+],
+"tests.io.test_json.TestLoadSchema::test_load": [
+"passed",
+"passed"
+],
+"tests.signal.test_features": [
+"error",
+"error"
+],
+"tests.signal.test_filter.TestBandpassFilter::test_filters_each_channel_along_time": [
+null,
+"passed"
+],
+"tests.signal.test_filter.TestBandpassFilter::test_low_cutoffs_pass_band_centre": [
+null,
+"passed"
+],
+"tests.signal.test_spectral": [
+"error",
+"error"
+],
+"tests.signal.test_tools.TestAmp::test_amp_lower_bound": [
+"failed",
+"failed"
+],
+"tests.signal.test_tools.TestAmp::test_amp_range": [
+"failed",
+"failed"
+],
+"tests.signal.test_tools.TestSinusoid::test_returns_2darray_on_scalar_frq": [
+"failed",
+"failed"
+],
+"tests.som.test_distance.TestHellinger::test_unit_distance": [
+"passed",
+"passed"
+],
+"tests.som.test_distance.TestHellinger_stm::test_zero_dist_on_eq_dist": [
+"passed",
+"passed"
+],
+"tests.som.test_neighbours": [
+"error",
+"error"
+],
+"tests.som.test_som.TestSomBase::test_dims": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dw": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dx": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dy": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_grid": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_match": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_n_units": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_shape": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_has_map_shape": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_norm": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_scale": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_weights": [
+"passed",
+"passed"
+],
+"tests.som.test_utilities.TestSampleHist::test_rows_are_stochastic": [
+"passed",
+"passed"
+],
+"tests.som.test_utilities.TestSamplePca::test_x": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFile::test_hash": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFile::test_path_is_sting": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_norm_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_norm_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_raw_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_raw_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_norm_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_norm_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_raw_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_raw_multi": [
+"passed",
+"passed"
+],
+"tests.test_container.TestDumpJSON::test_dump": [
+"passed",
+"passed"
+],
+"tests.test_container.TestParams::test_dict": [
+"passed",
+"passed"
+],
+"tests.test_io.TestDecodeNdarray::test_arrays": [
+"passed",
+"passed"
+],
+"tests.test_io.TestEncodeNdarray::test_encode": [
+"passed",
+"passed"
+],
+"tests.test_io.TestWavFileAccessControl::test_invalid_file_names": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestEntropyOnsetDetector::test_detect": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestEntropyOnsetDetector::test_odf": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestFluxOnsetDetector::test_detect": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestFluxOnsetDetector::test_odf": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_init": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_csv": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_json": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_pickle": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestPeakPicking::test_peaks": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCdimParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCdimParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_fails_on_total_is_not_bool": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestDftParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestDftParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_fails_on_addition_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_fails_on_data_is_not_array": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_pass_on_array": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_valid_schema": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestStftParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestStftParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_inp2d_only_one_col": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_inp_lt_three": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nol_gt_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nol_lt_nps": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nps_gt_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nps_lteq_nframes": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx0_negative": [
+"failed",
+"failed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx_gteq_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx_lt_nsegs": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_center_idx_gteq_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_center_idx_lt_nsegs": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_data": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_extend_false": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_extend_true": [
+"passed",
+"passed"
+],
+"tests.test_tools.TestPca::test_output_is_tuple": [
+"passed",
+"passed"
+]
+},
+"python3.12-numpy2.6.0 as shipped": {
+"tests.hmm.test_hmm.TestHMM_utilities::test_success": [
+"failed",
+"failed"
+],
+"tests.io.test_json.TestLoadSchema::test_load": [
+"passed",
+"passed"
+],
+"tests.signal.test_features": [
+"error",
+"error"
+],
+"tests.signal.test_filter.TestBandpassFilter::test_filters_each_channel_along_time": [
+null,
+"passed"
+],
+"tests.signal.test_filter.TestBandpassFilter::test_low_cutoffs_pass_band_centre": [
+null,
+"passed"
+],
+"tests.signal.test_spectral": [
+"error",
+"error"
+],
+"tests.signal.test_tools.TestAmp::test_amp_lower_bound": [
+"failed",
+"failed"
+],
+"tests.signal.test_tools.TestAmp::test_amp_range": [
+"failed",
+"failed"
+],
+"tests.signal.test_tools.TestSinusoid::test_returns_2darray_on_scalar_frq": [
+"failed",
+"failed"
+],
+"tests.som.test_distance.TestHellinger::test_unit_distance": [
+"passed",
+"passed"
+],
+"tests.som.test_distance.TestHellinger_stm::test_zero_dist_on_eq_dist": [
+"passed",
+"passed"
+],
+"tests.som.test_neighbours": [
+"error",
+"error"
+],
+"tests.som.test_som.TestSomBase::test_dims": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dw": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dx": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_dy": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_grid": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_match": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_n_units": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_shape": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_has_map_shape": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_norm": [
+"failed",
+"failed"
+],
+"tests.som.test_som.TestSomBase::test_umatrix_scale": [
+"passed",
+"passed"
+],
+"tests.som.test_som.TestSomBase::test_weights": [
+"passed",
+"passed"
+],
+"tests.som.test_utilities.TestSampleHist::test_rows_are_stochastic": [
+"passed",
+"passed"
+],
+"tests.som.test_utilities.TestSamplePca::test_x": [
+"failed",
+"failed"
+],
+"tests.test_audio.TestAudioFile::test_hash": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFile::test_path_is_sting": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_norm_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_norm_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_raw_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMono::test_read_raw_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_norm_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_norm_multi": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_raw_mono": [
+"passed",
+"passed"
+],
+"tests.test_audio.TestAudioFileReadMultiChannel::test_read_raw_multi": [
+"passed",
+"passed"
+],
+"tests.test_container.TestDumpJSON::test_dump": [
+"passed",
+"passed"
+],
+"tests.test_container.TestParams::test_dict": [
+"passed",
+"passed"
+],
+"tests.test_io.TestDecodeNdarray::test_arrays": [
+"passed",
+"passed"
+],
+"tests.test_io.TestEncodeNdarray::test_encode": [
+"passed",
+"passed"
+],
+"tests.test_io.TestWavFileAccessControl::test_invalid_file_names": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestEntropyOnsetDetector::test_detect": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestEntropyOnsetDetector::test_odf": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestFluxOnsetDetector::test_detect": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestFluxOnsetDetector::test_odf": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_init": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_csv": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_json": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestOnsetDetector::test_to_pickle": [
+"passed",
+"passed"
+],
+"tests.test_onsets.TestPeakPicking::test_peaks": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCdimParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCdimParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_fails_on_total_is_not_bool": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestCorrGramParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestDftParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestDftParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_fails_on_addition_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_fails_on_data_is_not_array": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_pass_on_array": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestNdarray::test_valid_schema": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestStftParams::test_fails_on_additional_property": [
+"passed",
+"passed"
+],
+"tests.test_schema.TestStftParams::test_schema_is_valid": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_inp2d_only_one_col": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_inp_lt_three": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nol_gt_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nol_lt_nps": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nps_gt_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegmentation::test_nps_lteq_nframes": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx0_negative": [
+"failed",
+"failed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx_gteq_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_bounds_idx_lt_nsegs": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_center_idx_gteq_zero": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_center_idx_lt_nsegs": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_data": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_extend_false": [
+"passed",
+"passed"
+],
+"tests.test_segment.TestSegments::test_extend_true": [
+"passed",
+"passed"
+],
+"tests.test_tools.TestPca::test_output_is_tuple": [
+"passed",
+"passed"
+]
+}
+}
