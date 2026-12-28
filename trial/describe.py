@@ -27,10 +27,12 @@ writer, a fresh session, with the reasons, up to --attempts drafts:
    the example's output, and says whether the report leaks the cause, place or design of the fix (none / hint /
    gives_it_away), which tested behaviours it leaves out, and whether a user would have written it.
 
-A draft passes with no leak, nothing missing and plausible. If the attempts run out and the last draft's only fault
-is a "hint", it is kept with report_hint true, so results can be split by it. Everything else is left out, with the
-reason in the row's status: not_describable (the writer says so, or the judge rejects a draft and says that no wording
-could be fair), not_a_bug_report, judge_rejected, leak_rejected. Rows go to trial/tasks/CODEBASE.descriptions.jsonl, with the judge's verdict.
+A draft passes with no leak, nothing missing and plausible; nothing else is ever given to an agent, not even a report
+that only hints at the fix. A bug without such a report is left out, for every arm, with the reason in the row's
+status: not_describable, not_a_bug_report, judge_rejected (the last draft left something out or no user would have
+written it) or leak_rejected (the last draft failed the word check). For not_describable, `left_out_because` says why:
+"writer" (the writer declined), "no_fair_wording" (the judge rejected a draft and says no wording could be fair), or
+"hint" / "gives_it_away" (what the judge still said of the last draft when the attempts ran out). Rows go to trial/tasks/CODEBASE.descriptions.jsonl, with the judge's verdict.
 Rows of version 1 (no judge) stay in that file but `pick` never returns them. Writer and judge are shown the fix, so
 a model that works the bugs is refused as either (MODELS_UNDER_TEST).
 """
@@ -428,7 +430,7 @@ def describe_one(task_id: str, model: str, judge: str, attempts: int) -> dict:
     sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()[:16]
     row = {"task_id": task_id, "repo": task["repo"], "description_source": source, "describer_model": model, "judge_model": judge,
            "prompt_file": "trial/prompts/describe.md", "prompt_sha256": sha(PROMPT_FILE), "judge_prompt_sha256": sha(JUDGE_FILE),
-           "status": "error", "title": "", "body": "", "attempts": 0, "rejected_drafts": [], "report_hint": False, "verdict": None,
+           "status": "error", "title": "", "body": "", "attempts": 0, "rejected_drafts": [], "left_out_because": "", "verdict": None,
            "example": None, "example_shows_problem": None, "cost_usd": 0.0, "judge_cost_usd": 0.0, "seconds": 0.0, "at": C.now()}
     t0, bench = time.time(), Bench(task)
     try:
@@ -453,7 +455,7 @@ def _write_and_judge(row, task, d, bench, model, judge, attempts, out_dir) -> No
             return
         kind, title, body = parse_answer(r["final_message"])
         if kind in ("not_a_bug_report", "not_describable"):
-            row.update(status=kind, detail=body)
+            row.update(status=kind, detail=body, left_out_because="writer" if kind == "not_describable" else "")
             return
 
         def reject(stage, reasons, **more):
@@ -486,13 +488,11 @@ def _write_and_judge(row, task, d, bench, model, judge, attempts, out_dir) -> No
             return
         reject("judge" if problems(v) else "example", reasons, verdict=v)
         if problems(v) and v.get("cannot_be_fair"):            # another wording would only wear the judge down
-            row.update(status="not_describable", detail=f"judge: {v['cannot_be_fair']}"[:500])
+            row.update(status="not_describable", left_out_because="no_fair_wording", detail=f"judge: {v['cannot_be_fair']}"[:500])
             return
-    if last and last["verdict"]["leak"] == "hint" and not last["verdict"]["missing"] and last["verdict"]["plausible"] == "yes":
-        rejected.pop()
-        accept(row, last)
-        return
-    row.update(status="judge_rejected" if last else "leak_rejected",
+    leak = last["verdict"]["leak"] if last else "none"
+    row.update(status="not_describable" if leak != "none" else "judge_rejected" if last else "leak_rejected",
+               left_out_because=leak if leak != "none" else "",
                detail=(rejected[-1]["reasons"][0] if rejected else "")[:500])
 
 
@@ -500,7 +500,7 @@ def accept(row: dict, draft: dict) -> None:
     x = draft["example"]
     short = lambda r: {**r, "stdout": r["stdout"][-1500:], "stderr": r["stderr"][-1500:]}
     row.update(status="ok", title=draft["title"], body=draft["body"], verdict=draft["verdict"],
-               report_hint=draft["verdict"]["leak"] != "none", example={**x, **{k: short(x[k]) for k in ("unfixed", "fixed") if k in x}},
+               example={**x, **{k: short(x[k]) for k in ("unfixed", "fixed") if k in x}},
                example_shows_problem=(not draft["fault"]) if x["ran"] else None)
 
 
@@ -645,7 +645,8 @@ def summary(rows: list[dict]) -> dict:
     n = len(rows) or 1
     count = lambda key, some: {str(v): sum(1 for r in some if r[key] == v) for v in sorted({r[key] for r in some}, key=str)}
     return {"bugs": len(rows), "status": count("status", rows), "accepted_of_answers_at_attempt": {k: f"{a} of {b}" for k, (a, b) in sorted(drafts.items())},
-            "faults_in_rejected_drafts": faults, "report_hint": sum(r["report_hint"] for r in ok),
+            "faults_in_rejected_drafts": faults,
+            "not_describable_because": count("left_out_because", [{"left_out_because": "writer", **r} for r in rows if r["status"] == "not_describable"]),
             "example_shows_problem": count("example_shows_problem", ok), "cost_usd": round(sum(r["cost_usd"] for r in rows), 3),
             "judge_cost_usd": round(sum(r["judge_cost_usd"] for r in rows), 3), "cost_per_bug": round(sum(r["cost_usd"] for r in rows) / n, 3),
             "seconds_per_bug": round(sum(r["seconds"] for r in rows) / n, 1)}
@@ -735,7 +736,7 @@ def main(argv=None) -> int:
             cost += row["cost_usd"]
             counts[row["status"]] = counts.get(row["status"], 0) + 1
             print(f"  {row['status']:<17} {row['task_id']}  drafts {row['attempts']}  ${row['cost_usd']:.3f}  "
-                  f"{row['seconds']}s  {'[hint] ' if row['report_hint'] else ''}{row.get('title') or row.get('detail', '')[:90]}", flush=True)
+                  f"{row['seconds']}s  {row.get('title') or row.get('detail', '')[:90]}", flush=True)
     print(f"done in {time.time() - t0:.0f}s, ${cost:.3f}: {counts}")
     return 0
 

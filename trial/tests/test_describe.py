@@ -90,18 +90,21 @@ class Script:
 def test_a_failed_draft_goes_back_with_the_judges_reasons(monkeypatch, tmp_path):
     s = Script(monkeypatch, tmp_path, [verdict(leak="gives_it_away", leak_why="names the cause"), verdict()])
     row = s.run()
-    assert (row["status"], row["attempts"], row["report_hint"], row["example_shows_problem"]) == ("ok", 2, False, True)
+    assert (row["status"], row["attempts"], row["left_out_because"], row["example_shows_problem"]) == ("ok", 2, "", True)
     assert "names the cause" in s.prompts[2] and "names the cause" not in s.prompts[0]
     assert row["verdict"] == verdict() and row["judge_model"] == "claude-opus-5-6" and row["cost_usd"] == 0.04
 
 
-def test_a_hint_is_kept_only_as_the_last_draft_and_flagged(monkeypatch, tmp_path):
+def test_a_report_that_still_leaks_at_the_last_draft_is_left_out_and_counted(monkeypatch, tmp_path):
     hint = verdict(leak="hint")
-    row = Script(monkeypatch, tmp_path, [hint] * 3).run()
-    assert (row["status"], row["attempts"], row["report_hint"], len(row["rejected_drafts"])) == ("ok", 3, True, 2)
-    for last in (verdict(leak="gives_it_away"), verdict(leak="hint", missing=["z"]), verdict(leak="hint", plausible="no"), verdict(missing=["z"])):
+    rows = []
+    for last, status, why in ((hint, "not_describable", "hint"), (verdict(leak="gives_it_away"), "not_describable", "gives_it_away"),
+                              (verdict(missing=["z"]), "judge_rejected", ""), (verdict(plausible="no"), "judge_rejected", "")):
         row = Script(monkeypatch, tmp_path, [hint, hint, last]).run()
-        assert (row["status"], row["body"]) == ("judge_rejected", "")
+        assert (row["status"], row["left_out_because"], row["title"], row["body"], len(row["rejected_drafts"])) == (status, why, "", "", 3)
+        assert row["detail"]
+        rows.append({**row, "task_id": f"{status}{why}{len(rows)}"})
+    assert describe.summary(rows)["not_describable_because"] == {"gives_it_away": 1, "hint": 1}
 
 
 def test_an_example_that_shows_nothing_goes_back_once(monkeypatch, tmp_path):
@@ -116,13 +119,14 @@ def test_an_example_that_shows_nothing_goes_back_once(monkeypatch, tmp_path):
 
 def test_a_bug_that_cannot_be_described_is_left_out_with_the_reason(monkeypatch, tmp_path):
     row = Script(monkeypatch, tmp_path, [], answers=["NOT_DESCRIBABLE: only an internal object changes"]).run()
-    assert (row["status"], row["detail"], row["title"]) == ("not_describable", "only an internal object changes", "")
+    assert (row["status"], row["detail"], row["left_out_because"]) == ("not_describable", "only an internal object changes", "writer")
 
 
 def test_the_judge_can_end_it_when_no_wording_could_be_fair(monkeypatch, tmp_path):
     v = verdict(plausible="no", cannot_be_fair="the tests need a helper called evec")
     row = Script(monkeypatch, tmp_path, [v]).run()
     assert (row["status"], row["attempts"], row["detail"]) == ("not_describable", 1, "judge: the tests need a helper called evec")
+    assert row["left_out_because"] == "no_fair_wording"
     row = Script(monkeypatch, tmp_path, [verdict(cannot_be_fair="a remark on a report that passes")]).run()
     assert row["status"] == "ok"
 
