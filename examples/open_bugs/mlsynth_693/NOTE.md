@@ -29,6 +29,10 @@ module in `mlsynth/estimators` has a branch for a dict. The patch gives `GEOX` t
 `SPOTSYNTH` have: build the `GEOXConfig`, and turn pydantic's `ValidationError` into `MlsynthConfigError`. In
 `mlsynth/estimators/geox.py` it adds 15 lines and removes 3. It also adds one test and a changelog entry.
 
+The project's own rule asks for this: `agents/agents_estimators.md` lets an estimator take "a compatible dictionary" and
+says "Dictionary inputs should immediately be converted into typed config models." It is also the first of the two fixes
+the issue proposes; the other is to refuse a dict at construction with `MlsynthConfigError`.
+
 This repairs `load_spec` for `GEOX` too. It hands every estimator a dict, so a `GEOX` read from a file failed in the same
 way. The existing test of `load_spec` for every estimator did not notice, because it does not call `fit()`.
 
@@ -36,6 +40,10 @@ A wider check: add `other_inputs.py` to the end of the command above. Five bad d
 missing field, wrong type, value out of range, column not in the panel) were accepted before; now each is refused when
 `GEOX` is built, with `MlsynthConfigError`, or `MlsynthDataError` for the missing column. A dict and a `GEOXConfig` give
 the same design and power table with the default engine and with `augsynth`. The caller's dict is not changed.
+
+A second AI agent, which did not write the patch, added `review_inputs.py` (run it the same way): 22 more checks, among
+them several region sizes, clusters, adjacency, a post period, unsorted rows, integer market names, two processes and a
+YAML file. All 22 fail before the patch and pass after it.
 
 ## What changes for users
 
@@ -49,12 +57,14 @@ the same design and power table with the default engine and with `augsynth`. The
 - Of the 16 skipped tests, 9 need `numpyro` and 5 the SCIP solver, which were not installed; 2 do not apply to their
   parameter. A skipped test is not a passed test. So `GEOX` with the `mvbbsc` engine was not tested.
 - One platform and one Python version (3.12). The project's CI uses 3.11 and also runs 3.10 and 3.13.
-- Other wrong types, such as `GEOX(None)`, are still accepted when built and fail in `fit()`. `TBR` refuses them; the
-  issue is about dicts, so this patch does not.
+- Other wrong types, such as `GEOX(None)` or a mapping that is not a `dict`, are still accepted when built and fail in
+  `fit()`. `TBR` refuses them; the issue is about dicts, so this patch does not.
+- A dict with a key that is not text raises Python's own `TypeError` when built, as in `PANGEO`.
 - `save_spec` refuses a `GEOX` instance, before and after the patch. That is a separate matter and was left alone.
-- We read the issue only as a page-reading model's summary. It says the issue suggests a fix but not what it is, so this
-  one was written without seeing it and may differ.
-- No second agent and no person has reviewed this.
+- We read the issue only as a page-reading model's summary. The patch was written before we knew what the issue
+  suggests.
+- The second agent re-ran the example and the tests above in a fresh copy, with the same counts. No person has reviewed
+  this.
 
 ## Who wrote it, and the project's rules
 
