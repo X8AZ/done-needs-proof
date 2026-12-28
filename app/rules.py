@@ -31,7 +31,7 @@ class BadConfig(Exception):
 
 def read_config(raw: bytes | None) -> dict:
     """`.done-check.json` of the BASE branch. Every key is optional; a mistake stops the run rather than being guessed."""
-    config = {"setup": [], "require_review": False, "minutes": None, "ai_review": "off"}
+    config = {"setup": [], "require_review": False, "minutes": None, "ai_review": "off", "stamp_history": None}
     if raw is None:
         return config
     try:
@@ -45,6 +45,7 @@ def read_config(raw: bytes | None) -> dict:
         "require_review": lambda v: isinstance(v, bool),
         "minutes": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and 0 < v < 10_000,
         "ai_review": lambda v: v in ("off", "advisory", "blocking"),
+        "stamp_history": lambda v: isinstance(v, bool),
     }
     if not isinstance(given, dict):
         raise BadConfig(f"{CONFIG} on the base branch must be an object")

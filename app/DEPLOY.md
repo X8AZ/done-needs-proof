@@ -129,11 +129,12 @@ to let people merge, take the required check out of the ruleset from step 9.
 A `claims.json` in its top folder (the format is this project's, see `../README.md`), and optionally `.done-check.json`:
 
 ```json
-{"setup": ["python -m pip install -r requirements.txt"], "require_review": false, "minutes": 20, "ai_review": "off"}
+{"setup": ["python -m pip install -r requirements.txt"], "require_review": false, "minutes": 20, "ai_review": "off", "stamp_history": false}
 ```
 
 `setup` runs before the claims, on the **base branch's** files, never the pull request's. `ai_review` is `off`,
-`advisory` or `blocking`. Merge `.done-check.json` first: like the checker, it counts only once it is on the base branch.
+`advisory` or `blocking`. `stamp_history` says whether this repository's rows may be covered by the outside stamp, where the operator has
+one; left out, it is yes for a public repository and no for a private one. It counts from the next check on. Merge `.done-check.json` first: like the checker, it counts only once it is on the base branch.
 
 ## Every setting
 
@@ -151,12 +152,47 @@ A `claims.json` in its top folder (the format is this project's, see `../README.
 | `DONE_CHECK_CONTAINER_IMAGE`, `DONE_CHECK_CONTAINER_RUNTIME` | `done-check-runner`, `runsc` | do not use `runc` for strangers' code |
 | `DONE_CHECK_SETUP_DOCKER_NETWORK`, `DONE_CHECK_SETUP_PROXY` | none | see below |
 | `DONE_CHECK_REVIEW_KEY`, `DONE_CHECK_REVIEW_VENDOR`, `DONE_CHECK_REVIEW_MODEL`, `DONE_CHECK_REVIEW_URL` | none | second-vendor review; all four or none. The URL is the vendor's "chat completions" address, for example `https://api.openai.com/v1/chat/completions` |
+| `DONE_CHECK_STAMP` | `off` | `opentimestamps` stamps the history outside; any other value is off. See the next section |
+| `DONE_CHECK_STAMP_HOURS` | 6 | how long new rows may wait for a stamp |
+| `DONE_CHECK_STAMP_CALENDARS` | the library's public list | other OpenTimestamps servers, separated by commas |
+| `DONE_CHECK_STAMP_DIR` | `stamps` in the data folder | copies of the stamps; the systemd unit lets the app write only inside the data folder |
 | `DONE_CHECK_PRICING`, `DONE_CHECK_PLANS_FILE` | `off` | `on` serves private repositories only if their owner is in the plans file |
 
 **Set-up commands have no network unless you give them one**, so `pip install` fails until you do. Create an internal
 Docker network whose only way out is a proxy that allows `pypi.org` and `files.pythonhosted.org`, and name both here. Do
 not name Docker's ordinary `bridge` network: from there a set-up command can reach your cloud's metadata address and
 whatever else the machine can. Claims never have a network, whatever is set here.
+
+## The outside stamp (off until you turn it on)
+
+The history of checks (`README.md`, *The sealed history*) is always kept. Without an outside stamp you, who run the machine, could still
+rewrite it, and nobody has to believe you did not. **Decide first:** turning it on sends one fingerprint every six hours to public
+servers and from there into the Bitcoin chain for ever (`PRIVACY.md` says what is in it). It costs nothing and needs no account. This has
+been tried only against a stand-in for those servers.
+
+1. Install the library: `sudo apt-get install -y python3-pip && sudo python3 -m pip install --target /opt/done-check-lib -r app/requirements-stamp.txt`
+2. Add two lines to `/etc/done-check/settings.env`, then `sudo systemctl restart done-check`:
+
+   ```
+   DONE_CHECK_STAMP=opentimestamps
+   PYTHONPATH=/opt/done-check-lib
+   ```
+   The machine must be able to reach `*.opentimestamps.org`, `*.eternitywall.com` and `*.catallaxy.com` by HTTPS.
+3. **Have someone else keep a copy of the stamps.** `/var/lib/done-check/stamps` holds two small files per stamp and names no
+   repository (only how many rows there were, and when). Copy it regularly to a place that you cannot change afterwards: a colleague's
+   machine, or a public page. Without that, the stamps show much less; the table in `README.md` says how much.
+4. A day later, and then once a month, check everything against such a copy:
+
+   ```
+   cd /opt/done-needs-proof
+   sudo -u done-check env PYTHONPATH=/opt/done-check-lib python3 -m app.verify history --stamps COPY --explorer https://blockstream.info/api
+   ```
+   The explorer is asked for block numbers only. Instead of it, `--headers FILE` takes block headers you got elsewhere. The newest rows
+   are always "NOT YET"; that is normal. "LATE" after an outage of a few days is honest too. "CHANGED" never is, except after you put back
+   a backup: then say so to your users, because it cannot be told apart from a cheat.
+5. When a team asks for its proof, a day after the check: `python3 -m app receipt FOLDER ROW ROW`, with the two row numbers from the last
+   lines of its check. Send all four files. They contain only what concerns that check. The report on GitHub is the evidence, and GitHub
+   does not promise to keep it for ever: a team that wants to prove it later must save it.
 
 ## Permissions, and why each is the least that works
 

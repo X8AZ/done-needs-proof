@@ -2,3 +2,10 @@ python3 -m pytest -q -p no:cacheprovider app/tests   (2026-12-28, commit 585c347
 ........................................................................ [ 64%]
 .......................................                                  [100%]
 111 passed in 424.91s (0:07:04)
+
+With the sealed history (2026-12-28, shared busy machine, opentimestamps 0.5.0 on PYTHONPATH; 111 earlier tests and 20 in test_history.py):
+python3 -m pytest -q -p no:cacheprovider app/tests
+........................................................................ [ 54%]
+...........................................................              [100%]
+131 passed in 465.13s (0:07:45)
+Afterwards only the message for a missing library in __main__.py was changed; test_history.py and test_parts.py run again: 68 passed.

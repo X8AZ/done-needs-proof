@@ -11,13 +11,14 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from app import pricing, rules
-from app.github import CannotCheck, Checkout, GitHub, GitHubError
+from app import history, pricing, rules
+from app.github import CannotCheck, Checkout, GitHub, GitHubError, as_posted
 from app.review import Review, review
 from app.runner import Job, Ran
 from app.store import MAX_TRIES
 
 log = logging.getLogger("done-check")
+MOST_LOGS = 100
 
 
 @dataclass
@@ -62,7 +63,21 @@ def decide(ran: Ran, refused: list, unapproved: list, opinion: Review, wanted: s
     return "success", f"{report['total']} of {report['total']} claims were re-run and passed", report
 
 
-def check(settings, github: GitHub, pull: dict, runner, client, work: Path) -> Outcome:
+def session_logs(co: Checkout, base: str, head: str) -> tuple[list[str], str]:
+    """The fingerprints the team gave of its agents' session logs, in `Session-Log:` lines of the commit messages, newest
+    first, and what to say about them. The logs themselves are never asked for."""
+    given = co.git("log", "--format=%(trailers:key=Session-Log,valueonly)", f"{base}..{head}", network=True, most=1 << 20,
+                   cut=True).decode("utf-8", "replace").split("\n")
+    given = [g.strip().lower() for g in given if g.strip()]
+    good = [g for g in given if re.fullmatch("[0-9a-f]{64}", g)][:MOST_LOGS]
+    if not given:
+        return [], ""
+    return good, (f"Session logs: {len(good)} fingerprint(s) given in the commit messages are kept in the history; nobody here has "
+                  "seen the logs." + f" {len(given) - len(good)} more were not usable or too many." * (len(given) > len(good)))
+
+
+def check(settings, github: GitHub, pull: dict, runner, client, work: Path, facts: dict) -> Outcome:
+    """`facts` is filled in on the way, so that the history has what is known even when this ends early."""
     base_ref, number = pull["base"]["ref"], pull["number"]
     if not pricing.allowed(settings, github.repo, bool(pull["base"]["repo"].get("private"))):
         return Outcome("neutral", "Not checked: no plan covers this private repository",
@@ -71,10 +86,12 @@ def check(settings, github: GitHub, pull: dict, runner, client, work: Path) -> O
     base, head = co.fetch(base_ref, number)
     if head != pull["head"]["sha"]:
         raise GitHubError("the pull request moved while it was being fetched")
-    tree = co.merge(base, head)
+    facts["base_commit"] = base
+    facts["logs"], about_logs = session_logs(co, base, head)
+    tree = facts["tree"] = co.merge(base, head)
     old_files, new_files = co.files(base), co.files(tree)
     lines = [f"Graded: the result of merging {head[:12]} into {base_ref} at {base[:12]} (tree {tree[:12]}). "
-             "Checker, previous claims and configuration come from the base branch."]
+             "Checker, previous claims and configuration come from the base branch."] + [about_logs] * bool(about_logs)
     if rules.CLAIMS not in new_files and rules.CLAIMS not in old_files:
         return Outcome("neutral", "This repository makes no claims yet",
                        [f"There is no {rules.CLAIMS} on {base_ref} or in this pull request. Nothing was run. This is not a pass."])
@@ -82,6 +99,7 @@ def check(settings, github: GitHub, pull: dict, runner, client, work: Path) -> O
         config = rules.read_config(co.read(old_files, rules.CONFIG))
     except rules.BadConfig as exc:
         raise CannotCheck(str(exc)) from None
+    facts["stamp_history"] = config["stamp_history"]
 
     raw_old, raw_new = co.read(old_files, rules.CLAIMS), co.read(new_files, rules.CLAIMS)
     approvers = github.approvers(pull)
@@ -165,32 +183,48 @@ def render(o: Outcome) -> tuple[str, str]:
         "check is a good test of its sentence: that is still review.", fenced("\n\n".join(details)) if details else ""
 
 
+def history_note(settings, row: dict, mark: str) -> str:
+    """The last paragraph of a check. Whoever keeps it can later show that the row was changed or taken out."""
+    n, book = row["seq"], row["book"]
+    what = f"row {n} (started)" if row["kind"] == "started" else f"row {n} ({row['body']['conclusion']}; started in row {row['body']['run']})"
+    if book == "private":
+        after = "This private repository has not asked for outside stamps, so its rows get none."
+    elif settings.stamper_on():
+        after = "It is not stamped yet: until a later stamp is in a Bitcoin block, only this line protects it."
+    else:
+        after = "This history has no outside stamp, so only this line protects it."
+    return f"{history.NOTE}{what} of the app's {book} history, fingerprint `{book}:{n}:{mark}`. {after}"
+
+
 def process(settings, store, job: dict, runner, client) -> Outcome | None:
     """Do one job and post its result. Every way out either posts a finished check or puts the job back."""
     github = GitHub(settings, job["installation"], job["repo"])
     work = Path(tempfile.mkdtemp(dir=store.work))
-    pull, t0 = None, time.monotonic()
+    pull, t0, facts = None, time.monotonic(), {}
     try:
         pull = github.pull(job["pr"])
         if pull["state"] != "open":
             store.done(job)
             return None
         head, base_ref = pull["head"]["sha"], pull["base"]["ref"]
+        # Before anything is fetched or run: from here on this try cannot end without leaving a second row.
+        note = history_note(settings, *store.started(job, pull["base"]["repo"].get("private") is False, head=head, base=base_ref))
         if job.get("head") != head:
             # The base branch is part of the name. Check runs belong to a commit, not a pull request, so without it a
             # pass earned against a branch with no claims would count for the same commit against the main one.
-            store.note_check(job, github.start_check(f"done-check ({base_ref})", head, "Fetching and re-running."), head)
+            store.note_check(job, github.start_check(f"done-check ({base_ref})", head,
+                                                      "Fetching and re-running." + note), head)
         try:
-            outcome = check(settings, github, pull, runner, client, work)
+            outcome = check(settings, github, pull, runner, client, work, facts)
         except CannotCheck as exc:
             outcome = Outcome("cancelled", "Could not be checked", [str(exc)])
     except Exception as exc:
         log.exception("job %s#%s, try %s", job["repo"], job["pr"], job["tries"])
         if job["tries"] < MAX_TRIES:
-            store.retry(job, 20 * job["tries"])
+            store.retry(job, 20 * job["tries"], type(exc).__name__)
             return None
         if not job.get("check_id"):
-            store.done(job)
+            store.done(job, type(exc).__name__)
             return None
         # The reason stays in our log: it may describe our machine, and the check run may be public.
         outcome = Outcome("cancelled", "Could not be checked: a problem on our side",
@@ -198,19 +232,28 @@ def process(settings, store, job: dict, runner, client) -> Outcome | None:
                            "Use Re-run to try again."])
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    summary, text = render(outcome)
+    if "stamp_history" in facts:
+        store.wish(job["repo"], facts["stamp_history"])
+    counts = {"total": outcome.report.get("total"), **outcome.report.get("counts", {})}
+    counts = {k: v if type(v) is int and 0 <= v < 1 << 31 else 0 for k, v in counts.items()}    # the base branch's checker wrote them
+    tally = dict(conclusion=outcome.conclusion, claims=counts["total"], failed=counts.get("FAIL", 0),
+                 unverified=counts.get("UNVERIFIED", 0))
+    posted = as_posted(outcome.title, *render(outcome))
+    # The verdict is in the history before anyone sees it. Without a started row (the last try never got that far) there is
+    # nothing to record: nothing was fetched or run.
+    row = store.verdict(job, history.evidence(outcome.conclusion, **posted), facts.get("logs", []), **tally,
+                        **{k: facts[k] for k in ("base_commit", "tree") if k in facts})
     try:
-        github.finish_check(job["check_id"], outcome.conclusion, outcome.title, summary, text)
+        github.finish_check(job["check_id"], outcome.conclusion, outcome.title,
+                            posted["summary"] + (history_note(settings, *row) if row else ""), posted["text"])
     except GitHubError:
         log.exception("could not post the result of %s#%s", job["repo"], job["pr"])
+        store.not_posted(row[0]) if row else None
         store.retry(job, 60) if job["tries"] < MAX_TRIES else store.done(job)
         return outcome
-    counts = outcome.report.get("counts", {})
     r = outcome.review or Review("off")
     store.record(at=time.time(), repo=job["repo"], pr=job["pr"], head=job["head"],
-                 base=(pull or {}).get("base", {}).get("ref", ""), conclusion=outcome.conclusion,
-                 seconds=round(time.monotonic() - t0, 1), claims=outcome.report.get("total", 0),
-                 failed=counts.get("FAIL", 0), unverified=counts.get("UNVERIFIED", 0), review=r.status,
+                 base=(pull or {}).get("base", {}).get("ref", ""), seconds=round(time.monotonic() - t0, 1), **tally, review=r.status,
                  review_vendor=r.vendor, review_model=r.model_answered or r.model_asked)
     store.done(job)
     return outcome
@@ -225,6 +268,7 @@ def loop(settings, store, runner, client, wake, stop) -> None:
         else:
             try:
                 process(settings, store, job, runner, client)
-            except Exception:                       # one strange pull request must not end the checking of all others
+            except Exception as exc:                # one strange pull request must not end the checking of all others
                 log.exception("job %s#%s ended badly", job["repo"], job["pr"])
-                store.retry(job, 60) if job["tries"] < MAX_TRIES else store.done(job)
+                why = type(exc).__name__
+                store.retry(job, 60, why) if job["tries"] < MAX_TRIES else store.done(job, why)
