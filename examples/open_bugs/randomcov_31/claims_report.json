@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T17:47:22+00:00",
+  "ran_at": "2026-12-28T17:47:54+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -9,15 +9,15 @@
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/randomcov_31/claims.json",
     "sha256": "1bdeb42dd4f1d8e09e21582d08bf90dd316a6c48a84e8bc31f5a081e5f485ae3"
   },
-  "tree": "git commit 2f6a8ed51724, plus 9 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit f3326315bffa, plus 5 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 3,
   "counts": {
-    "PASS": 2,
+    "PASS": 3,
     "FAIL": 0,
-    "UNVERIFIED": 1
+    "UNVERIFIED": 0
   },
   "skipped_ids": [],
   "results": [
@@ -55,7 +55,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 12.4
+      "seconds": 14.2
     },
     {
       "id": "RANDOMCOV-31-2",
@@ -84,7 +84,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.2
+      "seconds": 0.1
     },
     {
       "id": "RANDOMCOV-31-3",
@@ -116,9 +116,9 @@
         "status": "ran",
         "exit": 1
       },
-      "verdict": "UNVERIFIED",
-      "detail": "passes here, but review_inputs.py is not committed (untracked or git-ignored), so nobody else can re-run this",
-      "seconds": 14.0
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 13.0
     }
   ]
 }
