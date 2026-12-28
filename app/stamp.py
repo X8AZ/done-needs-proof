@@ -28,6 +28,8 @@ WHERE = "pip install -r app/requirements-stamp.txt"
 # below this line, real blocks are refused here (loudly), and the number has to be lowered.
 LEAST_WORK = 5e13
 MAX_PROOF = 1 << 20
+# A proof from a stranger may be made to keep a reader busy. An honest one has a few hundred steps and one block or promise for each calendar.
+MOST_STEPS, MOST_ENDS, MOST_BLOCKS = 2000, 100, 20
 DEEPEST = 160               # the library reads 256 steps in a row, and a row's own proof puts up to 90 more in front
 RESEND = 86400              # a stamp that is in no block after this long is given to the calendars again
 LEAST_WAIT = 60             # seconds between two rounds, whatever is set: the calendars are a free public service
@@ -160,11 +162,24 @@ def read(proof: bytes, of: bytes | None = None):
         if len(proof) > MAX_PROOF:
             raise ValueError("too long")
         file = timestamp.DetachedTimestampFile.deserialize(serialize.StreamDeserializationContext(io.BytesIO(proof)))
+        measure(file.timestamp)
     except Exception as exc:
         raise ValueError(f"not a readable .ots proof ({type(exc).__name__})") from None
     if file.file_hash_op != op.OpSHA256() or (of is not None and file.file_digest != sha(of)):
         raise ValueError("the proof is about something else")
     return file.timestamp
+
+
+def measure(stamp) -> None:
+    """ValueError if the proof has more in it than any honest one."""
+    left, steps, ends, named = [stamp], 0, 0, 0
+    while left:
+        node = left.pop()
+        left += node.ops.values()
+        steps, ends = steps + 1, ends + len(node.attestations)
+        named += sum(type(a).__name__ == "BitcoinBlockHeaderAttestation" for a in node.attestations)
+        if steps > MOST_STEPS or ends > MOST_ENDS or named > MOST_BLOCKS:
+            raise ValueError(f"more than {MOST_STEPS} steps, {MOST_ENDS} promises or {MOST_BLOCKS} blocks")
 
 
 def depth(stamp) -> int:
@@ -274,27 +289,48 @@ def header_time(header: bytes, merkle_root: bytes, least_work: float) -> int:
 
 
 class Headers:
-    """Where block headers come from: a file with one header per line (160 hex digits), or a block explorer with the
-    Esplora interface. An explorer is told a block number and nothing else, and only when the user names one."""
+    """Where block headers come from: a file with one header per line (160 hex digits, and the block's number behind it if it is known),
+    or a block explorer with the Esplora interface. An explorer is told a block number and nothing else, only when the user names one, once for
+    each question, and at most `most` times."""
 
-    def __init__(self, file: str = "", explorer: str = "", timeout: float = 20):
-        self.explorer, self.timeout, self.known = explorer.rstrip("/"), timeout, {}
+    def __init__(self, file: str = "", explorer: str = "", timeout: float = 20, most: int = 1000):
+        self.explorer, self.timeout, self.known, self.most = explorer.rstrip("/"), timeout, {}, most
+        self.heights: dict[bytes, int] = {}             # a header does not hold its number: only somebody who has the chain can say it
+        self.asked: dict[tuple[bytes, int], bytes | OSError] = {}
         if explorer and urllib.parse.urlparse(explorer).scheme not in ("http", "https"):
             raise ValueError("the explorer must be an http(s) address")
-        for line in open(file).read().split() if file else []:
-            header = bytes.fromhex(line)
-            self.known[header[36:68]] = header
+        header = b""
+        for word in open(file).read().split() if file else []:
+            if header and len(word) < 20:
+                self.heights[header[36:68]] = int(word)
+            else:
+                header = bytes.fromhex(word)
+                self.known[header[36:68]] = header
 
     def get(self, merkle_root: bytes, height: int) -> bytes | None:
-        if merkle_root in self.known or not self.explorer:
+        if merkle_root in self.heights or not self.explorer:
             return self.known.get(merkle_root)
+        if (about := (merkle_root, height)) not in self.asked:
+            try:
+                if len(self.asked) >= self.most:
+                    raise OSError(f"it was asked for {self.most} blocks already, and is not asked for more")
+                self.asked[about] = self.fetch(merkle_root, height)
+            except OSError as exc:
+                self.asked[about] = exc
+        if isinstance(got := self.asked[about], OSError):
+            if merkle_root in self.known:               # only its number could not be looked up
+                return self.known[merkle_root]
+            raise got
+        return got
+
+    def fetch(self, merkle_root: bytes, height: int) -> bytes:
         name = self.ask(f"block-height/{int(height)}")
         try:
             header = bytes.fromhex(self.ask(f"block/{bytes.fromhex(name).hex()}/header"))
         except ValueError:
             raise OSError("it gave something that is not a block") from None
         if header[36:68] == merkle_root:
-            self.known[merkle_root] = header
+            self.known[merkle_root], self.heights[merkle_root] = header, int(height)
         return header
 
     def ask(self, what: str) -> str:
@@ -312,24 +348,30 @@ class Standing:
 
 def standing(stamp, headers: Headers, least_work: float | None = None) -> Standing:
     good, trouble, unseen = [], [], []
+
+    def some(texts: list[str]) -> str:
+        return "; ".join(texts[:3]) + (f"; and {len(texts) - 3} more" if len(texts) > 3 else "")
     for merkle_root, height in blocks(stamp):
         try:
-            header = headers.get(merkle_root, height)
-            if header is None:
+            header, number = headers.get(merkle_root, height), headers.heights.get(merkle_root)
+            if number not in (None, height):
+                trouble.append(f"block {height}: it leads to block {number}, not to that one")
+            elif header is None:
                 unseen.append(f"block {height}, whose Merkle root must be {merkle_root[::-1].hex()}")
             else:
-                good.append((header_time(header, merkle_root, LEAST_WORK if least_work is None else least_work), height,
-                             sha(sha(header))[::-1].hex()))
+                good.append((header_time(header, merkle_root, LEAST_WORK if least_work is None else least_work), number is None,
+                             height, sha(sha(header))[::-1].hex()))
         except OSError as exc:
             unseen.append(f"block {height} (the explorer did not answer: {exc})")
         except ValueError as exc:
             trouble.append(f"block {height}: {exc}")
     if good:
-        time, height, name = min(good)
-        return Standing("final", f"Bitcoin block {height}, {name}", time)
+        time, unsure, height, name = min(good)
+        return Standing("final", f"the Bitcoin block {name} (its number was not looked up; the proof says {height})" if unsure
+                        else f"Bitcoin block {height}, {name}", time)
     if trouble:
-        return Standing("wrong", "; ".join(trouble))
+        return Standing("wrong", some(trouble))
     if unseen:
-        return Standing("unchecked", "it names Bitcoin " + "; ".join(unseen))
+        return Standing("unchecked", "it names Bitcoin " + some(unseen))
     asked = sorted({uri for _, uri in waiting(stamp)})
-    return Standing("pending", f"only promised so far, by {', '.join(asked) or 'nobody'}")
+    return Standing("pending", f"only promised so far, by {', '.join(asked[:5]) or 'nobody'}")

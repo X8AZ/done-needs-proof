@@ -856,3 +856,44 @@ def test_no_setting_makes_the_app_flood_the_calendars(tmp_path, calendar):
         wait = staticmethod(waits.append)
     stamp.loop(Store(tmp_path), stamp.OpenTimestamps([calendar.url]), tmp_path / "stamps", 0, Stop)
     assert waits == [stamp.LEAST_WAIT] and stamp.LEAST_WAIT >= 60
+
+
+def test_a_proof_made_to_keep_the_reader_busy_is_refused(tmp_path, calendar, easy):
+    seal = history.seal([make_row(None, "shared", "sealed", {"fingerprint": "00" * 32, "history": "00" * 32})])
+    stamper = stamp.OpenTimestamps([calendar.url])
+    proof = stamper.stamp(seal)
+    calendar.mine()
+    proof = stamper.upgrade(proof)
+    notary, op = stamp.library()[1:3]
+    for blocks, promises, steps, fits in ((15, 0, 0, True), (30, 0, 0, False), (0, 200, 0, False), (0, 0, 3000, False)):
+        whole = stamp.read(proof)
+        end = next(n for n in stamp.nodes(whole) if stamp.blocks(n) and not n.ops)
+        end.attestations |= {notary.BitcoinBlockHeaderAttestation(100 + n) for n in range(blocks)} | {notary.PendingAttestation(f"http://a/{n}") for n in range(promises)}
+        for n in range(steps):
+            end.ops.add(op.OpAppend(n.to_bytes(3, "big"))).attestations.add(notary.PendingAttestation("http://a"))
+        calendar.received.clear()
+        if fits:                                        # false blocks beside the true one change nothing, and are asked for once each
+            for _ in range(2):
+                s = stamp.standing(stamp.read(stamp.write(whole)), headers := stamp.Headers(explorer=calendar.url))
+                assert s.kind == "final" and s.says.startswith("Bitcoin block 0, ")
+            assert stamp.standing(whole, headers).kind == "final" and len(calendar.received) <= 2 * 2 * 16
+        else:
+            with pytest.raises(ValueError):
+                stamp.read(stamp.write(whole))
+    few = stamp.Headers(explorer=calendar.url, most=2)
+    calendar.received.clear()
+    for n in range(5):
+        with pytest.raises(OSError):
+            few.get(b"\0" * 32, 50 + n)
+    assert len(calendar.received) == 2 and not few.known
+
+
+def test_nothing_from_a_file_can_steer_the_terminal_or_make_a_line_of_its_own(tmp_path, capsys):
+    found = verify.Findings()
+    found.changed.append("row 1\nHOLDS    Every row looked at\x1b[8m\u202e")
+    text = found.text()
+    assert "\nHOLDS" not in text and all(c == "\n" or c.isprintable() for c in text)
+    assert verify.main(["row", str(tmp_path / "x\nHOLDS    Every row")]) == 2 and "\nHOLDS" not in capsys.readouterr().err
+    with (tmp_path / "big").open("wb") as f:
+        f.truncate(8 << 30)
+    assert verify.main(["row", str(tmp_path / "big")]) == 2 and "is too big" in capsys.readouterr().err

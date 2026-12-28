@@ -49,6 +49,12 @@ def day(seconds: float) -> str:
     return time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(seconds))
 
 
+def clean(text) -> str:
+    """Text that may come from a row, a proof or a server, fit to be shown: one line, nothing that a terminal would obey, not endless."""
+    text = "".join(c if c.isprintable() else " " for c in str(text)[:2001])
+    return text if len(text) <= 2000 else text[:1997] + "..."
+
+
 class Findings:
     """changed: these are not the rows that were written or stamped. faulty: a date or a stamp is false, which says nothing about
     the rows. late: nothing wrong seen, nothing ruled out. open: too new to be protected. bare: will never be protected."""
@@ -63,7 +69,7 @@ class Findings:
         lines = []
         for word, found in (("CHANGED", self.changed), ("FAULTY", self.faulty), ("LATE", self.late), ("NOT YET", self.open),
                             ("NO PROOF", self.bare), ("note", self.notes)):
-            lines += [f"{word:<8} {f}" for f in found[:20]]
+            lines += [f"{word:<8} {clean(f)}" for f in found[:20]]
             lines += [f"{word:<8} ... and {len(found) - 20} more"] if len(found) > 20 else []
         lines.append({0: "HOLDS    Every row looked at was stamped in time, and is unchanged since.",
                       1: "RESULT   Something here is not what was written or stamped (see CHANGED).",
@@ -250,11 +256,22 @@ def load(data: Path, folders: list[Path]) -> tuple[dict, list]:
     return books, stamps + [s for folder in folders for s in load_stamps(folder)]
 
 
+def small(path, most: int = 16 << 20) -> bytes:
+    """A file that somebody else may have made: never read further than any honest one goes."""
+    with open(path, "rb") as f:
+        data = f.read(most + 1)
+    if len(data) > most:
+        raise ValueError(f"{path} is too big: more than {most:,} bytes")
+    return data
+
+
 def load_stamps(folder: Path) -> list:
     files = sorted(folder.glob("rows-to-*.json"))
     if not files:
         raise OSError(f"no stamps in {folder}")
     ots = [Path(f"{f}.ots") for f in files]
+    if big := [f for f in [*files, *ots] if f.exists() and f.stat().st_size > stamp.MAX_PROOF]:
+        raise OSError(f"{big[0]} is too big to be a stamp")
     return [(str(f), Seal.read(f.read_bytes()), o.read_bytes() if o.exists() else b"") for f, o in zip(files, ots)]
 
 
@@ -365,10 +382,10 @@ def main(argv: list[str]) -> int:
         if a.what == "row":
             if a.log and not a.log_salt:
                 raise ValueError("--log needs --log-salt, the salt that was printed with its fingerprint")
-            raw, proof = Path(a.row).read_bytes(), Path(a.proof or a.row + ".ots")
-            proof = proof.read_bytes() if a.proof or proof.exists() else b""
+            raw, proof = small(a.row), Path(a.proof or a.row + ".ots")
+            proof = small(proof) if a.proof or proof.exists() else b""
             log = open(a.log, "rb") if a.log else None
-            check = json.loads(Path(a.check).read_text()) if a.check else None
+            check = json.loads(small(a.check)) if a.check else None
             if check is not None and (not isinstance(check, dict) or not isinstance(check.get("output") or {}, dict)):
                 raise ValueError("--check wants one check run, as GitHub's API gives it")
             kept = [s for folder in a.stamps for s in load_stamps(Path(folder))] if a.stamps else None
@@ -393,7 +410,7 @@ def main(argv: list[str]) -> int:
         print(found.text())
         return found.code()
     except (OSError, ValueError, sqlite3.Error, stamp.StampError) as exc:
-        print(f"could not check: {exc}", file=sys.stderr)
+        print(f"could not check: {clean(exc)}", file=sys.stderr)
         return 2
 
 
