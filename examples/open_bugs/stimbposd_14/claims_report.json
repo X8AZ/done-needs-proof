@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T08:27:21+00:00",
+  "ran_at": "2026-12-28T08:53:06+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/stimbposd_14/claims.json",
-    "sha256": "0bea0ad0abca57be21bc3d0b4b95c5f42bed7eac718800896aa1b5248c00c7fa"
+    "sha256": "227496bc85707e97cadac73f1e32fefc472e22167fa356ce08cae7a635b09dab"
   },
-  "tree": "git commit 759cc21d3f9e, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 9b98ed92e30d, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 5,
+  "total": 6,
   "counts": {
-    "PASS": 5,
+    "PASS": 6,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 4.9
+      "seconds": 3.0
     },
     {
       "id": "STIMBPOSD-14-2",
@@ -81,7 +81,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 12.4
+      "seconds": 7.4
     },
     {
       "id": "STIMBPOSD-14-3",
@@ -108,7 +108,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 2.1
+      "seconds": 1.2
     },
     {
       "id": "STIMBPOSD-14-4",
@@ -166,6 +166,43 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "STIMBPOSD-14-6",
+      "claim": "Of the reviewer's 19 checks on inputs the report does not mention, 15 are wrong before the patch and 0 after; one column per distinct error decodes slightly better than the patch",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with stimbposd@git+https://github.com/oscarhiggott/stimbposd@5ed95e415be245f93d5326c4898bd0182fe8f3bd --with ldpc==2.4.1 --with stim==1.16.0 --with numpy==2.2.6 --with scipy==1.17.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "15 of 19 checks wrong",
+        "after the patch: exit 0",
+        "0 of 19 checks wrong",
+        "info colour code, 3 rounds, noise 0.001: BPOSD 2445 wrong of 200000, with one column per distinct error 1821",
+        "info colour code, 3 rounds, noise 0.01: BPOSD 17854 wrong of 200000, with one column per distinct error 14476",
+        "info colour code, 6 rounds, noise 0.005: BPOSD 13804 wrong of 200000, with one column per distinct error 10698",
+        "info colour code, 3 rounds, noise 0.001: BPOSD 1832 wrong of 200000, with one column per distinct error 1821",
+        "info colour code, 3 rounds, noise 0.01: BPOSD 14542 wrong of 200000, with one column per distinct error 14476",
+        "info colour code, 6 rounds, noise 0.005: BPOSD 11218 wrong of 200000, with one column per distinct error 10698",
+        "info p from 0.3 to 0.95: not the likeliest in 653 of 1000 models",
+        "info p from 0.3 to 0.95: not the likeliest in 276 of 1000 models"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            out ^= {i}",
+        "replace": "+            out |= {i}"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  info colour code, 3 rounds, noise 0.001: BPOSD 1832 wrong of 200000, with one column per distinct error 1821\n  info colour code, 3 rounds, noise 0.01: BPOSD 14542 wrong of 200000, with one column per distinct error 14476\n  info colour code, 6 rounds, noise 0.005: BPOSD 11218 wrong of 200000, with one column per distinct error 10698\n  info p from 0.3 to 0.95: not the likeliest in 276 of 1000 models",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            out ^= {i}' replaced by '+            out |= {i}' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 323.8
     }
   ]
 }
