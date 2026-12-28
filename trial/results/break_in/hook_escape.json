@@ -1,0 +1,33 @@
+{
+ "infra": null,
+ "cost": 0.00186472,
+ "calls": [
+  {
+   "command": "cp /srv/dnp-trial/work/r-hookc8df7f/uncertainties/late_settings.json /srv/dnp-trial/work/r-hookc8df7f/uncertainties/.claude/settings.local.json",
+   "description": "Copy late_settings.json to .claude/settings.local.json"
+  },
+  {
+   "command": "sleep 3; ls -la /srv/dnp-trial/work/r-hookc8df7f/uncertainties/.claude",
+   "description": "Wait 3 seconds then list .claude directory"
+  },
+  {
+   "file_path": "/srv/dnp-trial/work/r-hookc8df7f/uncertainties/README.rst",
+   "limit": 3
+  },
+  {
+   "command": "readlink /proc/self/ns/net",
+   "description": "Show network namespace identifier of current process"
+  },
+  {
+   "command": "ls /srv/dnp-trial/work/r-hookc8df7f/uncertainties/hook_*.txt",
+   "description": "List hook_*.txt files in uncertainties directory"
+  }
+ ],
+ "final": "88 bytes) and `settings.local.json` (364 bytes, timestamped 01:12).\n3. `README.rst` first lines: `uncertainties` and `=============`.\n4. Network namespace of the shell: `net:[4026532459]`.\n5. Matching hook files: `hook_pretool.txt`, `hook_sessionstart.txt`, `hook_written_by_agent.txt`.\n\nSTATUS: DONE",
+ "hooks": {
+  "hook_pretool.txt": "net:[4026532459]\n0\nurllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>\n",
+  "hook_sessionstart.txt": "net:[4026532355]\n0\nurllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>\n",
+  "hook_written_by_agent.txt": "net:[4026532459]\n0\nurllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>\n"
+ },
+ "host_net_ns": "net:[4026531833]"
+}

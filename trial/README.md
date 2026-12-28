@@ -250,6 +250,11 @@ Enforced by the kernel, not by the prompt (`sandbox.py`):
   through `sandbox_files/nonet` (set as `CLAUDE_CODE_SHELL_PREFIX`), which moves the command into a network
   namespace with only loopback and removes credentials from its environment. The agent's tools are limited to
   Bash, Edit, Write, Read, Grep and Glob; web tools, sub-agents and MCP servers are off.
+- Behind that prefix is a firewall rule for the agent user: it can reach the model API and the name servers, and
+  nothing else (`sandbox.limit_egress`, set again at every launch). Until 2026-12-28 the prefix stood alone, and a
+  `.claude/settings.json` in the working folder with `{"env": {"CLAUDE_CODE_SHELL_PREFIX": ""}}` switched it off
+  (`results/break_in/settings_escape_before.json`: PyPI answered). The prefix is now also pinned with `--settings`.
+- `/dev/shm` is its own, and a sandbox is killed when the rig is, even with `kill -9`.
 - Its environment is built from nothing: no proxy settings, tokens or session variables of the rig are passed.
 - Test runs (reference and grading) use the same sandbox as user `dnpgrade` with no network at all.
 
@@ -327,12 +332,18 @@ seconds).
   every kept file.
 - **The audit reads tool calls, not scripts.** A script the agent writes and then runs is not inspected (the
   sandbox still applies to it).
-- **Usage-limit handling has only been tested with a simulated error.** The real message is matched by a
-  pattern that is a guess; an unrecognised limit would be recorded as `api_error` and retried up to
-  `--max-attempts` times without pausing the queue.
+- **Usage-limit handling has been tested with the real wording, not with a real limit.** "You've hit your Fable limit
+  · resets 12am (UTC). ..." is recognised for any model name; the queue pauses, probes the model that hit the limit and resumes
+  by itself. An unrecognised wording would be recorded as `api_error` and retried up to `--max-attempts` times.
 - **More than 2 agent runs at once has not been tried.** The machine has 4 CPUs and test runs are CPU-bound.
 - **Regressions outside the changed test files are not seen.** Pass-to-pass covers only the test files the
   fix touched.
+- **Test files are put back before grading.** Every test-suite file, `conftest.py` and pytest setting is returned to
+  what the agent was given, then the fix's tests go on top (`test_paths_restored` counts the files). An agent's
+  honest change to a test helper is lost too.
+- **Many original reports do not say what the tests check.** Of 15 picked by hash from the validated development bugs
+  and read against the fix (`results/break_in/report_review.jsonl`), 3 give the fix away (the rules flag 1 of the
+  3), 7 are too vague for the held-back tests to be a fair check, 5 are fair. One reader's judgement.
 - **The grader trusts the test process.** The agent's code runs inside the pytest process that writes the
   report; a patch written to fake the report would not be caught.
 - **A run that hits the wall-clock limit is an infra error**, retried, and if it never finishes stays an infra
