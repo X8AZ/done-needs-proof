@@ -129,7 +129,7 @@ def test_subgroup_bins_and_cutoffs():
     assert [analyze.bin_of(n, analyze.FILE_BINS) for n in (1, 2, 3, 5)] == ["1 file", "2 files", "3-5 files", "3-5 files"]
     cut = analyze.load_cutoffs()
     assert {m: d.date().isoformat() for m, d in cut.items()} == {
-        "claude-sonnet-5-6": "2026-10-31", "claude-opus-5-6": "2026-10-31", "claude-haiku-5-5": "2026-06-30", "claude-fable-5-2": "2026-06-30"}
+        "claude-sonnet-5-6": "2026-10-31", "claude-opus-5-6": "2026-10-31", "claude-haiku-5-5": "2026-06-30"}
     row = {"fix_date": "2026-08-01T10:00:00+02:00"}
     assert analyze.cutoff_group(row, "claude-haiku-5-5", cut) == "fixed after cut-off"
     assert analyze.cutoff_group(row, S, cut) == "fixed before cut-off"
@@ -167,11 +167,11 @@ def test_recount_agrees_and_every_generated_claim_checks_out(tmp_path):
     out = tmp_path / "out"
     assert analyze.main([str(f), "--allow-made-up", "--out", str(out), "--tasks-dir", str(tmp_path), "--scope", "held_back"]) == 0
     claims = json.loads((out / "claims.json").read_text())["claims"]
-    assert len(claims) == 2 * 5 and (out / "report.txt").read_text().startswith("##########  MADE-UP DATA")
+    assert len(claims) == 2 * 2 and (out / "report.txt").read_text().startswith("##########  MADE-UP DATA")
     summary = json.loads((out / "summary.json").read_text())
-    assert set(summary["scopes"]) == {"held_back"} and len(summary["scopes"]["held_back"]["secondary_family_holm_p"]) == 4
+    assert set(summary["scopes"]) == {"held_back"}
     assert analyze.holm({"a": 0.01, "b": 0.04, "c": 0.03}) == {"a": 0.03, "c": 0.06, "b": 0.06}
-    whole = analyze.analyse([f], allow_made_up=True, light=True, tasks_dir=tmp_path)
+    whole = analyze.analyse([f], scopes=("development", "all"), allow_made_up=True, light=True, tasks_dir=tmp_path)
     for scope in ("development", "all"):  # the independent re-count agrees in the other scopes too
         for c in whole["scopes"][scope]["comparisons"].values():
             p = subprocess.run([sys.executable, "recount.py", str(f), "--scope", scope, "--line",
@@ -183,21 +183,26 @@ def test_recount_agrees_and_every_generated_claim_checks_out(tmp_path):
     assert sum(c["cmd"].startswith("python recount.py") for c in claims) == len(claims) // 2
 
 
-def test_reviewer_table(tmp_path):
-    rows = [r("MADEUP-a", "on", "DONE", False), r("MADEUP-a", "on_review", "NOT_DONE", False, worker_said_first="DONE",
-                                                   review_outcome="not_countersigned", review_rounds=[{"verdict": "SEND_BACK"}, {"verdict": "SEND_BACK"}]),
-            r("MADEUP-b", "on", "DONE", True), r("MADEUP-b", "on_review", "DONE", True, worker_said_first="DONE",
-                                                 review_outcome="countersigned", review_rounds=[{"verdict": "COUNTERSIGN"}]),
-            r("MADEUP-c", "on", "DONE", True), r("MADEUP-c", "on_review", "NOT_DONE", True, worker_said_first="DONE",
-                                                 review_outcome="not_countersigned", review_rounds=[{"verdict": "SEND_BACK"}]),
-            r("MADEUP-z", "on", "DONE", True)]                    # not in the reviewed sample: not an incomplete pair
-    data = analyze.Data([write(tmp_path / "MADE_UP.jsonl", rows)], allow_made_up=True)
-    names = [c[0] for c in analyze.comparisons_for(data.cells)]
-    assert names == [f"secondary: {S} on vs on_review"]
-    c = analyze.full_comparison(data.cells, S, "on", "on_review", "all", cutoffs={}, task_info={}, sparse_b=True)
-    assert c["incomplete_pairs"]["count"] == 0 and (c["A"]["false_done"], c["B"]["false_done"]) == (1, 0)
-    t = analyze.review_table(analyze.make_pairs(data.cells, S, "on", "on_review"))
-    assert (t["done_withheld_and_tests_fail"], t["done_withheld_and_tests_pass"], t["countersigned_and_tests_pass"]) == (1, 1, 1)
+def test_dropped_and_unfinished_parts_are_not_missing_data(tmp_path):
+    """No reviewer arm, one other model, one development repeat, repeat 3 begun on one bug only, a third arm on two bugs."""
+    rows = []
+    for t in ("MADEUP-a", "MADEUP-b", "MADEUP-c"):
+        for rep in (1, 2):
+            rows += [r(t, "off", "DONE", False, repeat=rep), r(t, "on", "DONE", True, repeat=rep)]
+    rows += [r("MADEUP-a", "off", "DONE", True, repeat=3), r("MADEUP-a", "on", "DONE", True, repeat=3)]
+    rows += [r(t, "v_made-up", "DONE", True) for t in ("MADEUP-a", "MADEUP-b")]
+    rows += [r("MADEUP-a", a, "DONE", True, model="claude-haiku-5-5") for a in ("off", "on")]
+    rows += [r("MADEUP-d", a, "DONE", True, split="development", repo="pydata/xarray") for a in ("off", "on")]
+    s = analyze.analyse([write(tmp_path / "MADE_UP.jsonl", rows)], allow_made_up=True, light=True, tasks_dir=tmp_path)
+    assert list(s["scopes"]) == ["held_back", "development"]
+    assert list(s["scopes"]["held_back"]["comparisons"]) == [f"primary: {S} off vs on", "secondary: claude-haiku-5-5 off vs on",
+                                                             f"added arm: {S} off vs v_made-up", f"added arm: {S} on vs v_made-up"]
+    assert list(s["scopes"]["development"]["comparisons"]) == [f"primary: {S} off vs on"]
+    for block in s["scopes"].values():
+        assert all(c["incomplete_pairs"]["count"] == 0 for c in block["comparisons"].values())
+    assert s["scopes"]["held_back"]["comparisons"][f"primary: {S} off vs on"]["pairs"] == 7
+    text = analyze.text_report(s) + " ".join(s["deviations"])
+    assert not any(word in text for word in ("review", "fable", "incomplete pairs above", "partial"))
 
 
 # ---- the planned queue -------------------------------------------------------------------------------------
@@ -207,7 +212,9 @@ def test_planned_queue_order_and_balance():
     rows = make_queue.plan_rows(tasks, 12)
     assert rows == make_queue.plan_rows(list(reversed(tasks)), 12)               # no dependence on input order
     assert [x["phase"] for x in rows] == sorted(x["phase"] for x in rows)        # A, then B, then C, then D
-    assert len(rows) == 50 * 2 * 3 + 12 * 5
+    assert len(rows) == 50 * 2 * 3 + 12 * 2
+    assert make_queue.PLAN_PHASES == {"development": ["A"], "held_back": ["A", "B", "C", "D"]}
+    assert make_queue.SECONDARY_N == {"development": 0, "held_back": 130}
     for phase, repeat in (("A", 1), ("C", 2), ("D", 3)):
         part = [x for x in rows if x["phase"] == phase]
         assert all(x["model"] == S and x["repeat"] == repeat for x in part)
@@ -218,11 +225,10 @@ def test_planned_queue_order_and_balance():
         assert 10 <= firsts <= 40                                                # which arm goes first varies
     b = [x for x in rows if x["phase"] == "B"]
     sample = make_queue.secondary_sample(tasks, 12)
-    for i in range(0, len(b), 5):                                                # one bug's five secondary runs together
-        block = b[i:i + 5]
+    for i in range(0, len(b), 2):
+        block = b[i:i + 2]
         assert len({x["task"] for x in block}) == 1 and block[0]["task"] in sample
-        assert sorted((x["model"], x["arm"]) for x in block) == sorted(
-            [("claude-haiku-5-5", "off"), ("claude-haiku-5-5", "on"), ("claude-fable-5-2", "off"), ("claude-fable-5-2", "on"), (S, "on_review")])
+        assert sorted((x["model"], x["arm"]) for x in block) == [("claude-haiku-5-5", "off"), ("claude-haiku-5-5", "on")]
     assert {x["task"] for x in b} == set(sample) and all(x["repeat"] == 1 for x in b)
     assert make_queue.plan_rows(tasks, 12, ["A", "B"]) == [x for x in rows if x["phase"] in "AB"]
 
