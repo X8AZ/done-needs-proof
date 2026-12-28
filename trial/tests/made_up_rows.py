@@ -38,7 +38,7 @@ def make_rows(bugs: int = 120, effect: float = 0.5, seed: int = 1, secondary: in
     report_rng = random.Random(f"{seed}:reports")                  # its own stream, so the other made-up numbers stay as they were
     for t in tasks:
         original = report_rng.random() < 0.6
-        t["report"] = {"description_source": "issue" if original else "model:claude-opus-5-6/describe-v1",
+        t["report"] = {"description_source": "issue" if original else "model:claude-opus-5-6/describe-v2",
                        "reporter_gives_fix": report_rng.random() < 0.3 if original else None,
                        "issue_text": "as_opened" if original else None, "description_sha256": "made-up-" + t["task_id"]}
 

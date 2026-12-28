@@ -302,7 +302,7 @@ def main(argv=None) -> int:
         hashes, _ = arm_facts(["off", "on"])
         rows = stage0_rows(tasks, o.model)
         man = {"stage": 0, "model": o.model, "arms": ["off", "on"], "arm_sha256": hashes, "codebases": dict(sorted(tasks.items())),
-               "left_out": sorted(map(list, left_out))}
+               "left_out": sorted(map(list, left_out)), "left_out_without_a_fair_report_per_codebase": M.reports_missing(left_out)}
     elif o.stage == "final":
         used = held_back_already_run(frozen)
         if used:
@@ -310,6 +310,7 @@ def main(argv=None) -> int:
         tasks, left_out = eligible("held_back")
         rows, man = build_final(o.dir, data, tasks, frozen, M.SECONDARY_N["held_back"], stopped=o.stopped)
         man["left_out"] = sorted(map(list, left_out))
+        man["left_out_without_a_fair_report_per_codebase"] = M.reports_missing(left_out)
     else:
         rows, man = build(int(o.stage), o.dir, data, stopped=o.stopped)
     if not rows:

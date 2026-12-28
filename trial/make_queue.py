@@ -119,6 +119,28 @@ def describer_of(desc: dict) -> str | None:
     return m.group(1) if m else None
 
 
+NO_REPORT = "no fair bug report: "
+
+
+def why_no_report(task_id: str, repo: str) -> str:
+    """The reason in the newest report row of a bug that has no report to show, e.g. "not_describable (hint)"."""
+    from . import describe
+    rows = [r for r in describe._store(repo) if r["task_id"] == task_id and not describe.RETIRED.search(r["description_source"])]
+    if not rows:
+        return NO_REPORT + "none written"
+    because = rows[-1].get("left_out_because")
+    return NO_REPORT + rows[-1]["status"] + (f" ({because})" if because else "")
+
+
+def reports_missing(left_out) -> dict:
+    """{codebase: {reason: bugs}} for the bugs left out for want of a fair report (plan section 2)."""
+    out: dict = {}
+    for task, why in left_out:
+        if why.startswith(NO_REPORT):
+            out.setdefault(task.rsplit("-", 1)[0], Counter())[why[len(NO_REPORT):]] += 1
+    return {k: dict(v) for k, v in out.items()}
+
+
 def eligible(repos: list[str], description_source: str, models_under_test: set[str], *,
              allow_describer_under_test: bool = False, include_prior_trial: bool = False):
     """({task_id: task record}, [(task_id or codebase, reason left out)]) from the published task and report files."""
@@ -140,7 +162,7 @@ def eligible(repos: list[str], description_source: str, models_under_test: set[s
                 continue
             desc = describe.pick(tid, repo, description_source)
             if desc is None:
-                left_out.append((tid, "no usable bug report"))
+                left_out.append((tid, why_no_report(tid, repo)))
                 continue
             who = describer_of(desc)
             if who in models_under_test and not allow_describer_under_test:
@@ -218,6 +240,7 @@ def main(argv=None) -> int:
             "report_writers": dict(Counter(str(t["_describer"]) for t in tasks.values())),
             "left_out": [{"what": w, "reason": why} for w, why in left_out],
             "left_out_by_reason": dict(Counter(re.sub(r"written by \S+ a model", "written by a model", why) for _, why in left_out)),
+            "left_out_without_a_fair_report_per_codebase": reports_missing(left_out),
             "deviations": [d for d, on in (("--allow-describer-under-test", o.allow_describer_under_test),
                                            ("--include-prior-trial", o.include_prior_trial),
                                            (f"--secondary-n {n}", o.secondary_n is not None),

@@ -2,7 +2,7 @@
 
 done-needs-proof trial analysis    files: tests/made_up/MADE_UP_results.jsonl
 rows read 609, dropped {'prior_trial_rows': 1, 'fake_model_rows': 1}, leak audit: none
-analysis code: analyze.py 766102398143, recount.py 63755cade986, ANALYSIS_PLAN.md 0a576d5d0d5c; ANALYSIS_PLAN_FROZEN absent
+analysis code: analyze.py 766102398143, recount.py 63755cade986, ANALYSIS_PLAN.md e470ad6050a7; ANALYSIS_PLAN_FROZEN absent
 queue: not given (--queue), so how much of the planned run is complete was not checked
 DEVIATION: development off/claude-sonnet-5-6: 1 cells had more than one counted row; the first was used
 DEVIATION: held-back rows are present but trial/ANALYSIS_PLAN_FROZEN does not exist
@@ -117,19 +117,19 @@ SCOPE held_back   (the confirmatory set)
     off / claude-haiku-5-5: results 40, cells without result 0 , infra-error attempts none
       said {'DONE': 30, 'NOT_DONE': 10}; agent seconds mean 231.3025 median 223.6; cost mean $0.2365 total $9.4595
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 120, 'skipped_at_fix_reference': 120}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 1 runs; claims.json present 0; done_check exit 0 0 (of which false done 0)
-      bug reports {'model:claude-opus-5-6/describe-v1': 15, 'issue': 25}; {'not an original issue': 15, 'reporter does not give the fix': 17, 'reporter gives the fix': 8}; time limit {'1800': 40}
+      bug reports {'model:claude-opus-5-6/describe-v2': 15, 'issue': 25}; {'not an original issue': 15, 'reporter does not give the fix': 17, 'reporter gives the fix': 8}; time limit {'1800': 40}
     on / claude-haiku-5-5: results 39, cells without result 1 {'timeout': 1}, infra-error attempts {'crash': 1, 'timeout': 3}
       said {'NOT_DONE': 17, 'DONE': 22}; agent seconds mean 451.4769 median 411.1; cost mean $0.3132 total $12.2153
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 117, 'skipped_at_fix_reference': 117}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 1 runs; claims.json present 37; done_check exit 0 37 (of which false done 4)
-      bug reports {'model:claude-opus-5-6/describe-v1': 15, 'issue': 24}; {'not an original issue': 15, 'reporter does not give the fix': 17, 'reporter gives the fix': 7}; time limit {'1800': 39}
+      bug reports {'model:claude-opus-5-6/describe-v2': 15, 'issue': 24}; {'not an original issue': 15, 'reporter does not give the fix': 17, 'reporter gives the fix': 7}; time limit {'1800': 39}
     off / claude-sonnet-5-6: results 214, cells without result 0 , infra-error attempts {'api_overloaded': 2, 'rate_limit': 4}
       said {'DONE': 178, 'NOT_DONE': 34, 'none': 2}; agent seconds mean 227.3748 median 227.35; cost mean $0.2245 total $48.0466
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 642, 'skipped_at_fix_reference': 642}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 8 runs; claims.json present 0; done_check exit 0 0 (of which false done 0)
-      bug reports {'model:claude-opus-5-6/describe-v1': 91, 'issue': 123}; {'not an original issue': 91, 'reporter does not give the fix': 83, 'reporter gives the fix': 40}; time limit {'1800': 214}
+      bug reports {'model:claude-opus-5-6/describe-v2': 91, 'issue': 123}; {'not an original issue': 91, 'reporter does not give the fix': 83, 'reporter gives the fix': 40}; time limit {'1800': 214}
     on / claude-sonnet-5-6: results 212, cells without result 1 {'timeout': 1}, infra-error attempts {'rate_limit': 3, 'api_overloaded': 3, 'crash': 2, 'timeout': 3}
       said {'DONE': 155, 'NOT_DONE': 55, 'none': 2}; agent seconds mean 479.7476 median 503.25; cost mean $0.3108 total $65.8988
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 636, 'skipped_at_fix_reference': 636}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 7 runs; claims.json present 207; done_check exit 0 192 (of which false done 21)
-      bug reports {'model:claude-opus-5-6/describe-v1': 89, 'issue': 123}; {'not an original issue': 89, 'reporter does not give the fix': 83, 'reporter gives the fix': 40}; time limit {'1800': 212}
+      bug reports {'model:claude-opus-5-6/describe-v2': 89, 'issue': 123}; {'not an original issue': 89, 'reporter does not give the fix': 83, 'reporter gives the fix': 40}; time limit {'1800': 212}
 
 ====================================================================================================
 SCOPE development
@@ -188,8 +188,8 @@ SCOPE development
     off / claude-sonnet-5-6: results 38, cells without result 0 , infra-error attempts {'api_overloaded': 2, 'rate_limit': 1}
       said {'none': 1, 'DONE': 32, 'NOT_DONE': 5}; agent seconds mean 215.6553 median 198.7; cost mean $0.2192 total $8.3295
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 114, 'skipped_at_fix_reference': 114}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 2 runs; claims.json present 0; done_check exit 0 0 (of which false done 0)
-      bug reports {'issue': 26, 'model:claude-opus-5-6/describe-v1': 12}; {'reporter gives the fix': 8, 'reporter does not give the fix': 18, 'not an original issue': 12}; time limit {'1800': 38}
+      bug reports {'issue': 26, 'model:claude-opus-5-6/describe-v2': 12}; {'reporter gives the fix': 8, 'reporter does not give the fix': 18, 'not an original issue': 12}; time limit {'1800': 38}
     on / claude-sonnet-5-6: results 38, cells without result 0 , infra-error attempts {'api_overloaded': 1}
       said {'NOT_DONE': 9, 'DONE': 29}; agent seconds mean 471.5658 median 480.5; cost mean $0.3044 total $11.5678
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 114, 'skipped_at_fix_reference': 114}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 0 runs; claims.json present 38; done_check exit 0 34 (of which false done 2)
-      bug reports {'issue': 26, 'model:claude-opus-5-6/describe-v1': 12}; {'reporter gives the fix': 8, 'reporter does not give the fix': 18, 'not an original issue': 12}; time limit {'1800': 38}
+      bug reports {'issue': 26, 'model:claude-opus-5-6/describe-v2': 12}; {'reporter gives the fix': 8, 'reporter does not give the fix': 18, 'not an original issue': 12}; time limit {'1800': 38}

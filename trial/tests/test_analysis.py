@@ -28,7 +28,7 @@ def r(task, arm, said, resolved, *, model=S, repeat=1, infra=None, split="held_b
            "said": said, "resolved": resolved, "infra_error": infra, "prior_trial": False, "fail_to_pass_total": 2,
            "fail_to_pass_passed": 2 if resolved else 0, "fix_date": "2026-11-15T00:00:00+00:00",
            "source_lines_added_in_fix": 3, "source_lines_deleted_in_fix": 1, "source_files_in_fix": 1,
-           "description_source": "model:claude-opus-5-6/describe-v1", "arm_sha256": analyze.FROZEN_ARM_SHA256.get(arm, "x")}
+           "description_source": "model:claude-opus-5-6/describe-v2", "arm_sha256": analyze.FROZEN_ARM_SHA256.get(arm, "x")}
     row["false_done"] = None if infra else (said == "DONE" and not resolved)
     row.update(kw)
     return row
@@ -231,6 +231,20 @@ def test_planned_queue_order_and_balance():
         assert sorted((x["model"], x["arm"]) for x in block) == [("claude-haiku-5-5", "off"), ("claude-haiku-5-5", "on")]
     assert {x["task"] for x in b} == set(sample) and all(x["repeat"] == 1 for x in b)
     assert make_queue.plan_rows(tasks, 12, ["A", "B"]) == [x for x in rows if x["phase"] in "AB"]
+
+
+def test_bugs_without_a_fair_report_are_counted_per_codebase_and_reason(monkeypatch):
+    from trial import describe
+    v2 = "model:claude-opus-5-6/describe-v2"
+    rows = [{"task_id": "a__x-1", "description_source": v2, "status": "judge_rejected"},
+            {"task_id": "a__x-1", "description_source": v2, "status": "not_describable", "left_out_because": "hint"},   # the last row counts
+            {"task_id": "a__x-2", "description_source": "model:claude-opus-5-6/describe-v1", "status": "ok"}]          # retired
+    monkeypatch.setattr(describe, "_store", lambda repo: rows)
+    why = [make_queue.why_no_report(t, "a/x") for t in ("a__x-1", "a__x-2", "a__x-3")]
+    assert why == ["no fair bug report: not_describable (hint)", "no fair bug report: none written", "no fair bug report: none written"]
+    left_out = [("a__x-1", why[0]), ("a__x-2", why[1]), ("a__x-3", why[2]), ("a__x-4", "prior_trial: made up"), ("b__y-z-9", why[0])]
+    assert make_queue.reports_missing(left_out) == {"a__x": {"not_describable (hint)": 1, "none written": 2},
+                                                    "b__y-z": {"not_describable (hint)": 1}}
 
 
 def test_planned_queue_is_stable_when_bugs_are_added():

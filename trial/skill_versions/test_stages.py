@@ -603,7 +603,7 @@ def test_final_by_hand(tmp_path):
     by_arm = {"off": [FD] * 10 + [TD] * 10, "on": [FD] * 12 + [TD] * 8, "v_minimal": [FD] + [TD] * 19}
     p, rows = outcomes("all", "f", 1, by_arm)
     rows = [{**r, "split": "held_back", "repo": "sympy/sympy",         # bugs 0-5 have an original report
-             "description_source": "issue" if int(r["task_id"][9:]) < 6 else "model:claude-opus-5-6/describe-v1"} for r in rows]
+             "description_source": "issue" if int(r["task_id"][9:]) < 6 else "model:claude-opus-5-6/describe-v2"} for r in rows]
     rows.append(row("MADEUP__f0", "off", TD, split="held_back", model="claude-haiku-5-5"))      # a secondary run: ignored
     st = stage_of("final", p, ["off", "on", "v_minimal"], candidates=["v_minimal"], controls=["on", "off"])
     st["queue"].append({"task": "MADEUP__f0", "arm": "off", "model": "claude-haiku-5-5", "repeat": 1, "kind": "all"})
