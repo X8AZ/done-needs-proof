@@ -82,7 +82,7 @@
         "19 of 30 wrong",
         "FAIL 9 gridsearch, marre, chosen K and score: [2.0, 0.0], expected [1, 0]",
         "after the patch: exit 0",
-        "\n  0 of 30 wrong",
+        "0 of 30 wrong",
         "ok   9 gridsearch, marre, chosen K and score: [1.0, 0.0], expected [1, 0]"
       ],
       "timeout": 900,
