@@ -470,6 +470,14 @@ def test_a_receipt_from_after_the_deadline_does_not_make_a_judge_silent(fresh, k
         fresh.receive(1, "ann", keys / "ann")
         fresh.close(1)
         assert fresh.look(1)[2].ending("ann")[0] == UNREACHED
+    a, b, c = at("2090-01-01T00:00:00Z")                                        # nor one that is dated to the deadline itself and stands after the closing
+    with a, b, c:
+        fresh.fresh("2090-01-01T00:00:01Z", question="Is it ready now?")
+        ballot = fresh.look(2)[2]
+        closing = fresh.chain(2)
+        closing.add({**closing.draft("closed", {"ballot": ballot.record.mark, "why": "deadline", "locks": []}), "ts": "2090-01-01T00:00:01Z"})
+        by_hand(fresh, "shown", {"ballot": ballot.record.mark, "judge": "ann", "thing": thing(ballot), "delivered": True}, keys / "ann", n=2)
+        assert "ann" in fresh.look(2)[2].shown and fresh.look(2)[2].ending("ann")[0] == UNREACHED
 
 
 def test_opening_before_the_closing(locked, keys):
@@ -774,6 +782,7 @@ def test_the_commands(vault, keys, tmp_path):
     assert "BEFORE you open the votes" in out and holder[:3] == ["vote", "check", "ballot-1.json"]
     assert "Opened: ann, bob." in cli(vault, "vote", "open", 1, "--key", keys / "ann", "--key", keys / "bob")
     assert '"yes": 1 (ann' in cli(vault, "vote", "show", 1, "--seen", line_kept, *thing) and "closed, DRILL ONLY (no outside stamp from before the opening), 2 of 2 judges" in cli(vault, "vote", "list")
+    assert cli(vault, "vote", "show", 1, "--seen", line_kept, *thing).startswith("DRILL ONLY")          # a line from before the closing does not fix the votes after it
     assert "Each KEY.pub should come from that judge" in cli(vault, "vote", "give", 1, tmp_path / "b.json")
     cli(vault, "vote", "give", 1, tmp_path / "ballot-1.json")
     text = cli(vault, "vote", "check", tmp_path / "ballot-1.json", *holder[3:], ok=3)           # what the outside holder types

@@ -407,7 +407,7 @@ text by guessing. Whoever has the record has the salt too. The fingerprint of a 
 | `sessions.py` | Pieces, keys, notes, sharing, destroying, recovering, checking |
 | `chain.py`, `seals.py`, `base.py` | Numbered records, the sealer agreement, small helpers |
 | `memory.py`, `done.py` | Lessons and their verdicts; sealed "done" claims and theirs |
-| `votes.py`, `votes_cli.py`, `votes_tour.py` | Sealed blind votes, see [VOTES.md](VOTES.md) |
+| `votes.py`, `votes_cli.py`, `votes_plain.py`, `votes_tour.py`, `votes_drill.py` | Sealed blind votes, see [VOTES.md](VOTES.md) |
 | `tour.py` | The whole path once, on a made-up session |
 | `connector.py` | The MCP server |
 | `storage.py` | Storage places and prices |

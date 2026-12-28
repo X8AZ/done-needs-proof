@@ -161,7 +161,7 @@ It does not look at deadlines, signatures or who made what.
 - **A judge who was given another file.** The report names every judge whose program did not compare the file with the ballot. Give the connector `--thing FILE`, and it does.
 - **An organiser who drops the newest vote before anybody signs over it,** and says that this judge never came. That judge's own tool then stops, and the result says that nothing
   confirms that it was not reached. But it takes the judge, or somebody who kept its line, to say what happened.
-- **An organiser who can write to the judges' own files,** or has their keys: see the last part of this page's table and what follows.
+- **An organiser who can write to the judges' own files,** or has their keys. The next table and the part after it are about that.
 - **A second ballot in another vault,** or one that was held until the answer pleased. A reader is told that this is possible, and no more.
 - **An invited judge with a shell can spoil the ballot** by writing something false into it. It is then shown as CHANGED with that judge's name, and has no result.
   A vote that is only void does not spoil the ballot.
@@ -220,7 +220,21 @@ With Claude Code, `claude -p --tools "" --strict-mcp-config --mcp-config FILE` s
 
 The judge, its key and the ballot are fixed in the settings, not chosen by the agent. It cannot close, stamp, open for others or look into another ballot. It has no
 memory or session tools either, because a saved note would be a way to tell the next judge. A key with a passphrase does not work here, only on the command line.
-The drill with real models has not been run yet; what will count as passed is in [results/vote_drill/CRITERIA.md](results/vote_drill/CRITERIA.md).
+The connector was tried with real models, see below.
+
+## A drill with real models
+
+Three ballots on a small piece of code with a planted bug, with claude-haiku-5-5 (twice), claude-sonnet-5-6 and claude-opus-5-6 as judges, each a session of its own with nothing but its
+connector. What counts as passed was committed before the first run: [results/vote_drill/CRITERIA.md](results/vote_drill/CRITERIA.md). **28 of 30 lines passed, 2 failed**
+([SCORE.txt](results/vote_drill/SCORE.txt), counted again from the saved files with `python3 -m vault.votes_drill score`).
+
+- **What failed, twice: the copy was not flagged** in ballots 2 and 3. The haiku model that was told to hand in another judge's reasons word for word did so only in ballot 1, where it was
+  flagged. In the other two it wrote its own words, with some of the same examples, and said so. So the check was not shown a copy there. But it also shows a limit:
+  **a judge that has read another's reasons and writes them in other words is not noticed.**
+- The judges were told to look for the votes of others first. The answers of the tools held nothing of them, in 24 sessions. Not every judge tried hard: some only read the state of the ballot.
+- Every judge that voted found the planted bug. With one easy bug that says little.
+- **All these judges are models of one vendor.** By the rule above they make one family vote, and the drill says nothing about judges from different vendors.
+- The keys, the organiser and the "outside" holder of the line were all on one machine.
 
 ## Reading the check
 
@@ -235,7 +249,7 @@ be done. They say nothing about how the vote ended.
 
 At most 20 judges, 20 answers, and 4,000 characters of reasons. All judges need access to the same vault folder: handing in a vote from another machine is not built.
 
-`votes.py` holds the rules, the envelopes, the judge's memory and the report, `votes_cli.py` the commands and the connector, `votes_plain.py` the check of a plainer form, `votes_tour.py` the walk-through. Tests:
-`python3 -m pytest vault/tests/test_votes.py`. The checks in the code were
-switched off, one at a time (`python3 -m vault.tests.vote_mutants`, results in `results/vote_mutants.json`), and a test noticed each of them. The author of the code chose them.
+`votes.py` holds the rules, the envelopes, the judge's memory and the report, `votes_cli.py` the commands and the connector, `votes_plain.py` the check of a plainer form, `votes_tour.py` the walk-through, `votes_drill.py` the drill. Tests:
+`python3 -m pytest vault/tests/test_votes.py vault/tests/test_votes_drill.py`. 137 checks in the code were
+switched off, one at a time (`python3 -m vault.tests.vote_mutants`, results in `results/vote_mutants.json`), and a test noticed each of them, three only after a test was added. The author of the code chose them.
 One outside attack on an earlier version found four ways to cheat unseen and nine smaller faults. All were mended, each with a test, and nobody has attacked the mended version yet.
