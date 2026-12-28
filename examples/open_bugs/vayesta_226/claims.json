@@ -2,15 +2,15 @@
   "claims": [
     {
       "id": "VAYESTA-226-1",
-      "claim": "At commit 75bcb19 compress_low_rank changes the product it should preserve, and through ssRIRPA with compress above 0 gives a wrong moment or a TypeError even for plain dRPA; with patch.diff applied every case equals the dense result",
+      "claim": "At commit 75bcb19 compress_low_rank changes the product it should preserve, and through ssRIRPA with compress above 0 stops with a TypeError in the energy even for plain dRPA; with patch.diff applied every case equals the dense result",
       "cmd": "uv run --quiet --no-project --python 3.12 --with pyscf==2.15.1 --with numpy==2.4.6 --with scipy==1.18.1 --with h5py==3.16.0 --with cvxpy==1.8.1 --with threadpoolctl==3.8.0 python check_patch.py",
       "expect_all": [
         "before the patch: exit 1",
         "before: the report's random L, R: WRONG, largest difference 9.7 (rank kept 5 of 5, complex128)",
-        "before: L = 1, R = diag(1, -1): WRONG, largest difference 1 (rank kept 1 of 2",
-        "before: HF, plain dRPA, compress=1, moments 0 to 2: WRONG",
-        "before: HF, plain dRPA, compress=1, trace of the root (energy): UFuncTypeError",
-        "before: HF, low-rank kernel, compress=1, moments 0 to 2: UFuncTypeError",
+        "before: L = 1, R = diag(1, -1): WRONG, largest difference 1 (rank kept 1 of 2, float64)",
+        "before: HF, plain dRPA, compress=1, trace of the root (energy): UFuncTypeError: Cannot cast ufunc 'add' output from dtype('complex128') to dtype('float64') with casting rule 'same_kind'",
+        "before: HF, low-rank kernel, compress=1, moments 0 to 2: UFuncTypeError: Cannot cast ufunc 'add' output from dtype('complex128') to dtype('float64') with casting rule 'same_kind'",
+        "before: HF, negative CDERIs, compress=0, trace of the root (energy): WRONG, largest difference 0.018",
         "after the patch: exit 0",
         "after: the report's random L, R: ok (rank kept 5 of 5, float64)",
         "after: HF, plain dRPA, compress=1, moments 0 to 2: ok",

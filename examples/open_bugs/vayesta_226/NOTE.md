@@ -10,7 +10,7 @@ the same A-B and A+B.
 | | Before | After |
 |---|---|---|
 | The report's random L and R | product off by 9.7, complex | right, real |
-| HF, plain dRPA, `compress=1`, moments 0 to 2 | second moment **wrong**, no error | right |
+| HF, plain dRPA, `compress=1`, moments 0 to 2 | second moment **wrong** by 0.14 (0.02 with NumPy 2.6), no error | right |
 | The same, energy; and all of `compress=4` | **TypeError** (complex numbers) | right |
 | With a low-rank kernel or negative CDERIs, `compress=1` or 4 | **TypeError** | right |
 | The same, `compress=0`, energy | **wrong** by 0.4 and 0.009 Hartree (made-up inputs) | right |
