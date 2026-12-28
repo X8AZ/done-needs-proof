@@ -1,0 +1,2434 @@
+{
+"yt.data_objects.tests.test_add_field::test_add_field_arbitrary_callable": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_add_field_flipped_signature": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_add_field_keyword_only": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_add_field_lambda": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_add_field_partial": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_add_field_quick": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_add_field_quick_syntax2": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_add_field_quick_syntax_warnings": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_add_field_signature_v2": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_add_field_uncallable": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_derived_field": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_dimensionless_field[add_field_kwargs0]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_dimensionless_field[add_field_kwargs1]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_dimensionless_field[add_field_kwargs2]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_dimensionless_field[add_field_kwargs3]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_dimensionless_field[add_field_kwargs4]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_dimensionless_field[add_field_kwargs5]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_add_field::test_dimensionless_field[add_field_kwargs6]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_bbox::test_covering_grid_bbox": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_bbox::test_intersection_bbox": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_bbox::test_object_bbox": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_cylinders_no_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_cylinders_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_ellipsoids_no_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_ellipsoids_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_mix_periodicity": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_ray_region_no_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_ray_region_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_ray_slice_no_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_ray_slice_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_rays_no_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_rays_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_regions_no_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_regions_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_slices_no_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_slices_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_spheres_no_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_boolean_regions::test_boolean_spheres_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_center_squeeze::test_center_squeeze": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_chunking::test_chunking": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_chunking::test_ds_hold": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_clone::test_clone_cut_region": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_clone::test_clone_sphere": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_compose::test_compose_max_level_min_level": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_compose::test_compose_no_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_compose::test_compose_overlap": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_covering_grid::test_arbitrary_field_parameters": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_covering_grid::test_arbitrary_grid": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_covering_grid::test_arbitrary_grid_derived_field": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_covering_grid::test_arbitrary_grid_edge": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_covering_grid::test_covering_grid": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_covering_grid::test_covering_grid_data_source": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_covering_grid::test_octree_cg": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_covering_grid::test_smoothed_covering_grid": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_covering_grid::test_smoothed_covering_grid_2d_dataset": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_covering_grid::test_xarray_export": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_cut_region_chaining::test_chained_cut_region_with_locals": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_cutting_plane::test_cutting_plane": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_collection::test_data_collection": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_containers::test_derived_field": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_containers::test_extract_isocontours": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_containers::test_invalid_write_out": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_containers::test_std": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_containers::test_to_astropy_table": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_containers::test_to_dataframe": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_containers::test_to_frb": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_containers::test_write_out": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_data_containers::test_yt_data_container": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_average": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_derived_quantities_with_particle_types": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_extrema": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_extrema_with_nan": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_in_memory_sph_derived_quantities": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_max_location": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_min_location": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_sample_at_max_field_values": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_sample_at_min_field_values": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_derived_quantities::test_sph_datasets_derived_quantities": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_derived_quantities::test_standard_deviation": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_disks::test_bad_disk_input": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_ellipsoid::test_ellipsoid": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_exclude_functions::test_equal": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_exclude_functions::test_exclude_above": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_exclude_functions::test_exclude_below": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_exclude_functions::test_exclude_nan": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_exclude_functions::test_inside_outside": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_extract_regions::test_chained_cut_region": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_extract_regions::test_cut_region": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_extract_regions::test_cut_region_simple_syntax": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_extract_regions::test_region_and_particles": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_extract_regions::test_region_chunked_read": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_common_string_specification": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_empty_specification[None-None]": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_empty_specification[fields_to_include1-fields_units1]": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_invalid_specification[fields_to_include0-fields_units0-YTFieldNotFound]": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_invalid_specification[fields_to_include1-fields_units1-ValueError]": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_invalid_specification[fields_to_include2-fields_units2-YTFieldNotFound]": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_mixed_specification": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_tuple_specification[fields_to_include0-fields_units0]": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_tuple_specification[fields_to_include1-fields_units1]": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_tuple_specification[fields_to_include2-fields_units2]": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_field_unique_string_specification": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_firefly_JSON_string": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_firefly::test_firefly_write_to_disk": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_fluxes.ExporterTests::test_export_obj": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_fluxes.ExporterTests::test_export_ply": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_fluxes::test_correct_output_unit_fake_ds": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_fluxes::test_flux_calculation": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_fluxes::test_radius_surface": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_fluxes::test_sampling": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_image_array.TestImageArray::test_clipping_value": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_image_array.TestImageArray::test_image_array_background": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_image_array.TestImageArray::test_image_array_hdf5": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_image_array.TestImageArray::test_image_array_rgb_png": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_image_array.TestImageArray::test_image_array_rgba_png": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_image_array.TestImageArray::test_image_arry_units": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_image_array.TestImageArray::test_write_image": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_image_array::test_rgba_rescale": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_io_geometry::test_default_to_cartesian": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_io_geometry::test_preserve_geometric_properties": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_numpy_ops::test_argmax": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_numpy_ops::test_argmin": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_numpy_ops::test_mean_sum_integrate": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_numpy_ops::test_min_max": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_octree::test_building_tree": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_octree::test_fill_index_nonuniform_num_zones": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_octree::test_num_zones_tuple": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_octree::test_octcellindex_neighbours_num_zones": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_octree::test_octree_properties": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_octree::test_sph_interpolation_gather": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_octree::test_sph_interpolation_scatter": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_ortho_rays::test_ortho_ray": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_particle_trajectories_pytest::test_default_field_tuple[None]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_particle_trajectories_pytest::test_default_field_tuple[io]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_particle_trajectories_pytest::test_ptype": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_particle_trajectories_pytest::test_time_and_index[None]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_particle_trajectories_pytest::test_time_and_index[io]": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_particle_trajectories_pytest::test_uniqueness": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_points::test_domain_point": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_points::test_fast_find_field_values_at_points": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_points::test_find_field_values_at_points_octree": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_points::test_find_field_values_at_points_sph": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_points::test_point_creation": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_print_stats::test_no_print_stats": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_print_stats::test_print_stats": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles.TestBadProfiles::test_set_linear_scaling_for_none_extrema": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles.TestBadProfiles::test_unequal_bin_field_profile": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles.TestBadProfiles::test_unequal_data_shape_profile": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_export_astropy": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_export_pandas": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_index_field_units": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_mixed_particle_mesh_profiles": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_particle_profile_negative_field": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_particle_profiles": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_preserve_source_parameters_restores_field_parameters_on_exception": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_profile_override_limits": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_profile_sph_data": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_profile_zero_weight": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_profiles": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_profiles::test_weighted_particle_profile_statistics": [
+null,
+"passed"
+],
+"yt.data_objects.tests.test_projection::test_max_level": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_projection::test_min_level": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_projection::test_projection": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_rays::test_ray": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_rays::test_ray_particle": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_rays::test_ray_particle2": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_refinement::test_refine_by": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_registration::test_reregistration_warning": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_slice::test_slice": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_slice::test_slice_over_edges": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_slice::test_slice_over_outer_boundary": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_arbitrary_grid": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_boolean_selection": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_chained_selection": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_compare_arbitrary_grid_slice": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_covering_grid_derived_fields": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_covering_grid_gather": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_covering_grid_scatter": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_cutting": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_disk": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_gather_grid": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_gather_slice": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_periodic_region": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_point": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_ray": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_region": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_slice": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_slice_to_frb": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_sph_data_objects::test_sphere": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_spheres::test_center_error": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_spheres::test_domain_sphere": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_spheres::test_minimal_sphere": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_spheres::test_minimal_sphere_bad_inputs": [
+"skipped",
+"skipped"
+],
+"yt.data_objects.tests.test_spheres::test_sphere_center": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_time_series::test_get_by_key": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_time_series::test_init_fake_dataseries": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_time_series::test_init_fake_dataseries2": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_time_series::test_no_match_pattern": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_time_series::test_pattern_expansion": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_units_override::test_dimensionality_error_detection": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_units_override::test_invalid_schema_detection": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_units_override::test_schema_validation": [
+"passed",
+"passed"
+],
+"yt.data_objects.tests.test_units_override::test_typing_error_detection": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_ambiguous_fields::test_ambiguous_fails": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_ambiguous_fields::test_nameonly_field_with_all_aliases_candidates": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_angular_momentum::test_AM_value": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_field_access::test_field_access": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_field_access_pytest::test_unexisting_field_access": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_field_name_container::test_field_name_container": [
+"skipped",
+"skipped"
+],
+"yt.fields.tests.test_field_name_container::test_vertex_fields_only_in_unstructured_ds": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_add_deposited_particle_field": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_add_field_from_lambda": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_add_field_string": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_add_field_string_aliasing": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_add_field_unit_semantics": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_add_gradient_fields": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_add_gradient_fields_by_fname": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_add_gradient_fields_curvilinear": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_add_gradient_multiple_fields": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_all_fields": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_array_like_field": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_array_like_field_output_units": [
+"skipped",
+"skipped"
+],
+"yt.fields.tests.test_fields::test_default_fluid_type_None": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_deposit_amr": [
+"skipped",
+"skipped"
+],
+"yt.fields.tests.test_fields::test_ion_field_labels": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields::test_morton_index": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_plugins.TestPluginFile::testCustomField": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[data-field-extra_kw]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[data-field_kwargs]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[data-field_varargs]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[data_kw-field_kw-extra_kw]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[data_pos-field]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[field-data-extra_nodefault]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[field-data_kwargs]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[field-data_varargs]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[field_pos-data]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[field_pos-data_pos]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[no-data]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_invalidate_field_function[no_args]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_validate_field_function[data-field-extra_default]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_validate_field_function[data-field]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_validate_field_function[data-field_kw]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_validate_field_function[data_kw-field_kw]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_validate_field_function[field-data]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_validate_field_function[field-data_kw]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_validate_field_function_default[data-field_default]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_fields_pytest::test_validate_field_function_default[field-data_default]": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_magnetic_fields::test_magnetic_fields": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_species_fields::test_default_species_fields": [
+"passed",
+"passed"
+],
+"yt.fields.tests.test_sph_fields::test_sph_field_semantics": [
+"skipped",
+"skipped"
+],
+"yt.frontends.stream.tests.test_callable_grids::test_load_callable": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_callable_grids::test_load_hdf5_file": [
+"skipped",
+"skipped"
+],
+"yt.frontends.stream.tests.test_callable_grids::test_load_uniform_grid_callable": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_outputs::test_dimensionless_field_units": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_outputs::test_inconsistent_field_shape": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_outputs::test_parameters": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_amrgrids::test_qt_overflow": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_amrgrids::test_refine_by": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_amrgrids::test_validation": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_hexahedral::test_stream_hexahedral": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_octree::test_octree": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_add_sph_fields": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_load_particles_sph_types": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_load_particles_types": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_load_particles_with_data_source": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_particles_outside_domain": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_stream_non_cartesian_particles[load_amr_grids]": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_stream_non_cartesian_particles[load_uniform_grid]": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_stream_non_cartesian_particles_amr": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_stream_particles": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_particles::test_stream_sph_projection": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_species::test_stream_species": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_stretched::test_cell_width_dimensionality": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_stretched::test_cell_width_type": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_stretched::test_cell_width_with_nproc": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_stretched::test_variable_dx": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_unstructured::test_multi_field": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_unstructured::test_multi_mesh": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_stream_unstructured::test_units": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_update_data::test_update_data_grid": [
+"passed",
+"passed"
+],
+"yt.frontends.stream.tests.test_update_data::test_update_data_particle": [
+"passed",
+"passed"
+],
+"yt.frontends.ytdata.tests.test_data_reload::test_save_as_data_chunk": [
+"passed",
+"passed"
+],
+"yt.frontends.ytdata.tests.test_data_reload::test_save_as_data_unit_system": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[agg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[gtk3agg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[gtk3cairo]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[macosx]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[nbagg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[qt5agg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[qtagg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[tkagg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[webagg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[wx]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_base_plot_types::test_backend_specs[wxagg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_callbacks_geographic::test_geoquiver_answer": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_callbacks_geographic::test_quiver_callback_geographic[geographic]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_callbacks_geographic::test_quiver_callback_geographic[internal_geographic]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[noext-.png-noext.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[noext-None-noext.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[nothing.pdf-.pdf-nothing.pdf]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[nothing.pdf-.png-nothing.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[nothing.pdf-None-nothing.pdf]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[nothing.png-.pdf-nothing.pdf]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[nothing.png-.png-nothing.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[nothing.png-None-nothing.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[version.1.2.3-.pdf-version.1.2.3.pdf]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[version.1.2.3-.png-version.1.2.3.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_custom_valid_ext[version.1.2.3-None-version.1.2.3.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_default[noext-noext.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_default[nothing.pdf-nothing.pdf]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_default[nothing.png-nothing.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_default[version.1.2.3-version.1.2.3.png]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_extent_swap": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_commons::test_swap_arg_pair_order": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_eps_writer::test_eps_writer": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_export_frb::test_export_frb": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_filters::test_filter_wiring": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_filters::test_gauss_beam_filter": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_filters::test_white_noise_filter": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_fits_image::test_fits_cosmo": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_fits_image::test_fits_image": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_cylindrical_z_linear[noise0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_cylindrical_z_linear[noise1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_cylindrical_z_linear[noise2]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_cylindrical_z_linear[noise3]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_cylindrical_z_log[noise0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_cylindrical_z_log[noise1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_cylindrical_z_log[noise2]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_cylindrical_z_log[noise3]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_exclude_pixels_with_partial_bbox_intersection[full_azimuthal_domain]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestCylindricalZSlicePlot::test_exclude_pixels_with_partial_bbox_intersection[restricted_sector]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestMultipanelPlot::test_multipanelplot_colorbar_orientation_simple[bottom]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestMultipanelPlot::test_multipanelplot_colorbar_orientation_simple[left]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestMultipanelPlot::test_multipanelplot_colorbar_orientation_simple[right]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestMultipanelPlot::test_multipanelplot_colorbar_orientation_simple[top]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestMultipanelPlot::test_multipanelplot_colorbar_orientation_warning[bottom]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestMultipanelPlot::test_multipanelplot_colorbar_orientation_warning[top]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax0-yax0-zax0-0-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax0-yax0-zax0-0-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax0-yax0-zax0-0-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax0-yax0-zax0-1-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax0-yax0-zax0-1-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax0-yax0-zax0-1-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax1-yax1-zax1-0-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax1-yax1-zax1-0-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax1-yax1-zax1-0-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax1-yax1-zax1-1-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax1-yax1-zax1-1-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax1-yax1-zax1-1-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax2-yax2-zax2-0-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax2-yax2-zax2-0-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax2-yax2-zax2-0-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax2-yax2-zax2-1-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax2-yax2-zax2-1-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlot::test_phaseplot[xax2-yax2-zax2-1-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlotSetZlim::test_phaseplot_set_zlim_with_explicit_units": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestPhasePlotSetZlim::test_phaseplot_set_zlim_with_implicit_units": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_from_multiple_profiles_0": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_from_multiple_profiles_1": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax0-yax0-0-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax0-yax0-0-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax0-yax0-0-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax0-yax0-1-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax0-yax0-1-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax0-yax0-1-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax1-yax1-0-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax1-yax1-0-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax1-yax1-0-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax1-yax1-1-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax1-yax1-1-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax1-yax1-1-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax2-yax2-0-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax2-yax2-0-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax2-yax2-0-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax2-yax2-1-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax2-yax2-1-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax2-yax2-1-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax3-yax3-0-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax3-yax3-0-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax3-yax3-0-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax3-yax3-1-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax3-yax3-1-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax3-yax3-1-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax4-yax4-0-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax4-yax4-0-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax4-yax4-0-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax4-yax4-1-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax4-yax4-1-fractional_accumulation]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestProfilePlot::test_profileplot_simple[xax4-yax4-1-from_profiles]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSetBackgroundColor::test_sliceplot_set_background_color_and_bad_value": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSetBackgroundColor::test_sliceplot_set_background_color_linear": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSetBackgroundColor::test_sliceplot_set_background_color_log": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSphericalPhiSlicePlot::test_spherical_phi_log[noise0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSphericalPhiSlicePlot::test_spherical_phi_log[noise1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSphericalPhiSlicePlot::test_spherical_phi_log[noise2]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSphericalPhiSlicePlot::test_spherical_phi_log[noise3]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSphericalThetaSlicePlot::test_spherical_theta_log[noise0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSphericalThetaSlicePlot::test_spherical_theta_log[noise1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSphericalThetaSlicePlot::test_spherical_theta_log[noise2]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots.TestSphericalThetaSlicePlot::test_spherical_theta_log[noise3]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots::test_annotation_parse_h": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots::test_inf_and_finite_values_set_zlim": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots::test_lineplot_set_axis_properties": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots::test_particleprojectionplot_set_colorbar_properties": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots::test_profileplot_set_axis_properties": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots::test_sliceplot_custom_norm": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots::test_sliceplot_custom_norm_symlog_int_base": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_2D_plots::test_sliceplot_set_unit_and_zlim_order": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[AlbersEqualArea]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[AzimuthalEquidistant]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[EuroPP]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[Geostationary]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[Gnomonic]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[InterruptedGoodeHomolosine]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[LambertAzimuthalEqualArea]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[LambertConformal]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[LambertCylindrical]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[Mercator]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[Miller]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[Mollweide]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[NearsidePerspective]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[NorthPolarStereo]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[OSGB]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[Orthographic]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[PlateCarree]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[Robinson]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[RotatedPole]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[Sinusoidal]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[SouthPolarStereo]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[Stereographic]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_comp_geo.TestGeoTransform::test_geo_tranform[TransverseMercator]": [
+"skipped",
+"skipped"
+],
+"yt.visualization.tests.test_image_writer_pytestonly::test_annotate_grids_single_level_dataset": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_writer_pytestonly::test_apply_colormap_degenerate_bounds[image0-color_bounds0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_writer_pytestonly::test_apply_colormap_degenerate_bounds[image1-color_bounds1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_writer_pytestonly::test_apply_colormap_degenerate_bounds[image2-color_bounds2]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_writer_pytestonly::test_apply_colormap_degenerate_bounds[image3-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_image_writer_pytestonly::test_apply_colormap_degenerate_bounds[image4-None]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_type[origin0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_type[origin1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[ONE-TWO-THREE-FOUR-msg11]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[ONE-TWO-THREE-msg4]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[ONE-TWO-msg1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[ONE-TWO-window-msg5]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[ONE-left-THREE-msg7]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[ONE-left-window-msg6]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[ONE-msg0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[ONE-window-msg2]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[left-TWO-msg3]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[lower-left-THREE-msg8]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[origin10-msg10]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_invalid_origin::test_invalidate_origin_value[origin9-msg9]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_line_annotation_unit::test_ds_arr_invariance_under_projection_plot": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_error_with_missing_fields_and_normal[ProjectionPlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_error_with_missing_fields_and_normal[SlicePlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_error_with_missing_fields_with_normal_kwarg[ProjectionPlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_error_with_missing_fields_with_normal_kwarg[SlicePlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_error_with_missing_fields_with_positional[ProjectionPlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_error_with_missing_fields_with_positional[SlicePlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_all_positional_args[ProjectionPlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_all_positional_args[SlicePlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_normal_array[ProjectionPlot-normal3]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_normal_array[ProjectionPlot-normal4]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_normal_array[ProjectionPlot-normal5]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_normal_array[SlicePlot-normal0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_normal_array[SlicePlot-normal1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_normal_array[SlicePlot-normal2]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_normal_kwarg[ProjectionPlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_normal_plot_api::test_normalplot_normal_kwarg[SlicePlot]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection.TestOffAxisProjection::test_oap": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection::test_field_cut_off_axis_octree": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection::test_off_axis_octree": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection::test_offaxis_moment": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection::test_two_offaxis": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_offaxisprojection_depth[0.5773502691896257-domain_left_edge-0.28867513459481287]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_offaxisprojection_depth[3.4641016151377544-domain_left_edge-1.7320508075688772]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_offaxisprojection_depth[6.928203230275509-domain_left_edge-1.7320508075688772]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_offaxisprojection_depth[None-domain_center-1.7320508075688772]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_offaxisprojection_sph_defaultdepth[normal_vec0-27]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_offaxisprojection_sph_defaultdepth[normal_vec1-19]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_offaxisprojection_sph_defaultdepth[normal_vec2-9]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-None-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-None-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-None-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-None-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-depth1-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-depth1-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-depth1-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-depth1-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-depth2-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-depth2-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-depth2-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-False-depth2-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-None-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-None-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-None-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-None-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-depth1-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-depth1-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-depth1-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-depth1-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-depth2-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-depth2-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-depth2-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[None-True-depth2-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-None-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-None-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-None-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-None-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-depth1-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-depth1-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-depth1-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-depth1-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-depth2-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-depth2-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-depth2-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-False-depth2-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-None-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-None-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-None-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-None-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-depth1-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-depth1-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-depth1-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-depth1-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-depth2-False-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-depth2-False-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-depth2-True-False]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_offaxisprojection_pytestonly::test_sph_proj_general_offaxis[northvector1-True-depth2-True-True]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestAnnotations::test_annotations": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestAnnotations::test_annotations_wrong_fields": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotAPI::test_phaseplot_annotate_text[kwargs0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotAPI::test_phaseplot_annotate_text[kwargs1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotAPI::test_phaseplot_set_log": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotAPI::test_phaseplot_set_title": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotAPI::test_phaseplot_set_unit": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotAPI::test_phaseplot_set_xlim": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotAPI::test_phaseplot_set_ylim": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotParticleAPI::test_phaseplot_annotate_text[kwargs0]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotParticleAPI::test_phaseplot_annotate_text[kwargs1]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotParticleAPI::test_phaseplot_set_log": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotParticleAPI::test_phaseplot_set_title": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotParticleAPI::test_phaseplot_set_unit": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotParticleAPI::test_phaseplot_set_xlim": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots.TestPhasePlotParticleAPI::test_phaseplot_set_ylim": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots::test_create_from_dataset": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots::test_phaseplot_set_log": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots::test_phaseplot_showhide_colorbar_axes": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots::test_set_labels": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_profile_plots::test_set_units": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_invalid_format_from_filename": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_invalid_format_from_suffix": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_metadata": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_save_to_missing_path": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_save_to_missing_path_with_file_prefix": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_save_to_path": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_suffix_clashing[.eps]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_suffix_clashing[.pdf]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_suffix_clashing[.svg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_suffix_from_filename[.eps]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_suffix_from_filename[.pdf]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_save::test_suffix_from_filename[.svg]": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_set_zlim::test_float_vmin_then_set_unit": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_set_zlim::test_reset_zlim": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_set_zlim::test_set_dynamic_range_with_None": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_set_zlim::test_set_dynamic_range_with_min": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_set_zlim::test_set_dynamic_range_with_vmax": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_set_zlim::test_set_dynamic_range_with_vmin": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_set_zlim::test_set_unit_then_float_vmin": [
+"passed",
+"passed"
+],
+"yt.visualization.tests.test_splat::test_splat": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_camera_attributes::test_scene_and_camera_attributes": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_composite.CompositeVRTest::test_composite_vr": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_lenses.LensTest::test_fisheye_lens": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_lenses.LensTest::test_perspective_lens": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_lenses.LensTest::test_plane_lens": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_lenses.LensTest::test_spherical_lens": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_lenses.LensTest::test_stereoperspective_lens": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_lenses.LensTest::test_stereospherical_lens": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_off_axis_SPH::test_basic_rotation_1": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_off_axis_SPH::test_basic_rotation_2": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_off_axis_SPH::test_basic_rotation_3": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_off_axis_SPH::test_basic_rotation_4": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_off_axis_SPH::test_center_1": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_off_axis_SPH::test_center_2": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_off_axis_SPH::test_center_3": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_off_axis_SPH::test_no_rotation": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_points.PointsVRTest::test_points_vr": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_save_render.SaveRenderTest::test_save_render": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_scene.RotationTest::test_rotation": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_scene::test_annotations": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_sigma_clip.SigmaClipTest::test_sigma_clip": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_simple_vr.SimpleVRTest::test_simple_vr": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_varia.VariousVRTests::test_lazy_volume_source_construction": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_varia.VariousVRTests::test_modify_transfer_function": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_varia.VariousVRTests::test_multiple_fields": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_varia.VariousVRTests::test_rotation_volume_rendering": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_varia.VariousVRTests::test_simple_scene_creation": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_varia.VariousVRTests::test_simple_volume_rendering": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_vr_cameras.CameraTest::test_camera": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_vr_cameras.CameraTest::test_camera_movement": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_vr_cameras.CameraTest::test_data_source_camera": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_vr_cameras.CameraTest::test_fisheye": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_vr_cameras.CameraTest::test_interactive_camera": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_vr_cameras.CameraTest::test_perspective_camera": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_vr_cameras.CameraTest::test_projection_camera": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_vr_cameras.CameraTest::test_stereo_camera": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_zbuff.ZBufferTest::test_composite_vr": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_zbuff.ZBufferTest::test_nonrectangular_add": [
+"passed",
+"passed"
+],
+"yt.visualization.volume_rendering.tests.test_zbuff.ZBufferTest::test_rectangular_add": [
+"passed",
+"passed"
+]
+}

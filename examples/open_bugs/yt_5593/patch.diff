@@ -1,0 +1,117 @@
+diff --git a/yt/data_objects/profiles.py b/yt/data_objects/profiles.py
+index f68af22..f487aa4 100644
+--- a/yt/data_objects/profiles.py
++++ b/yt/data_objects/profiles.py
+@@ -951,6 +951,18 @@ class ParticleProfile(Profile2D):
+         elif self.deposition == "cic":
+             func = CICDeposit_2
+ 
++        if self.weight_field is not None:
++            func(
++                bf_x,
++                bf_y,
++                wdata,
++                wdata.size,
++                storage.weight_values,
++                np.zeros(self.size, dtype="uint8"),
++                self.x_bins,
++                self.y_bins,
++            )
++
+         for fi, _field in enumerate(fields):
+             if self.weight_field is None:
+                 deposit_vals = fdata[:, fi]
+@@ -977,9 +989,9 @@ class ParticleProfile(Profile2D):
+                 func(
+                     bf_x,
+                     bf_y,
+-                    wdata,
++                    deposit_vals * fdata[:, fi],
+                     fdata[:, fi].size,
+-                    storage.weight_values,
++                    storage.qvalues[:, :, fi],
+                     field_mask,
+                     self.x_bins,
+                     self.y_bins,
+@@ -991,6 +1003,16 @@ class ParticleProfile(Profile2D):
+             )
+         # We've binned it!
+ 
++    def _finalize_storage(self, fields, temp_storage):
++        if self.weight_field is not None:
++            # _bin_chunk leaves the sum of weight * value**2 in qvalues, but
++            # the parent class expects weight * variance
++            qvalues = temp_storage.qvalues
++            qvalues -= temp_storage.values * temp_storage.mvalues
++            # round-off can make a vanishing variance slightly negative
++            qvalues[qvalues * temp_storage.weight_values[..., None] < 0.0] = 0.0
++        super()._finalize_storage(fields, temp_storage)
++
+ 
+ class Profile3D(ProfileND):
+     """An object that represents a 2D profile.
+diff --git a/yt/data_objects/tests/test_profiles.py b/yt/data_objects/tests/test_profiles.py
+index cdb1558..d3401c0 100644
+--- a/yt/data_objects/tests/test_profiles.py
++++ b/yt/data_objects/tests/test_profiles.py
+@@ -4,7 +4,7 @@ import tempfile
+ import unittest
+ 
+ import numpy as np
+-from numpy.testing import assert_equal, assert_raises
++from numpy.testing import assert_allclose, assert_equal, assert_raises
+ 
+ import yt
+ from yt.data_objects.particle_filters import add_particle_filter
+@@ -780,3 +780,51 @@ def test_preserve_source_parameters_restores_field_parameters_on_exception():
+     # The key: even after an exception, state should be restored
+     assert source.field_parameters is original_params
+     assert_equal(source.field_parameters, {"original": True})
++
++
++def test_weighted_particle_profile_statistics():
++    # see https://github.com/yt-project/yt/issues/5593
++    ds = fake_random_ds(16, particles=500)
++    ad = ds.all_data()
++
++    x, y = ("all", "particle_position_x"), ("all", "particle_position_y")
++    fields = [("all", "particle_velocity_x"), ("all", "particle_velocity_y")]
++    weight_field = ("all", "particle_mass")
++    weight = ad[weight_field]
++
++    for deposition in ["ngp", "cic"]:
++        # leave room around the particles so that cic does not lose any weight
++        prof = create_profile(
++            ad,
++            [x, y],
++            fields,
++            n_bins=8,
++            extrema={x: (-0.5, 1.5), y: (-0.5, 1.5)},
++            logs={x: False, y: False},
++            weight_field=weight_field,
++            deposition=deposition,
++        )
++        assert_rel_equal(prof.weight.sum(), weight.sum(), 10)
++        for field in fields:
++            mean, std = prof[field], prof.standard_deviation[field]
++            assert_rel_equal((prof.weight * mean).sum(), (weight * ad[field]).sum(), 10)
++            assert_rel_equal(
++                (prof.weight * (mean**2 + std**2)).sum(),
++                (weight * ad[field] ** 2).sum(),
++                10,
++            )
++
++        if deposition == "ngp":
++            # this is a plain 2D histogram
++            hist = Profile2D(
++                ad, x, 8, -0.5, 1.5, False, y, 8, -0.5, 1.5, False, weight_field
++            )
++            hist.add_fields(fields)
++            assert_allclose(prof.weight.d, hist.weight.d)
++            for field in fields:
++                assert_allclose(prof[field].d, hist[field].d, atol=1e-12)
++                assert_allclose(
++                    prof.standard_deviation[field].d,
++                    hist.standard_deviation[field].d,
++                    atol=1e-6,
++                )
