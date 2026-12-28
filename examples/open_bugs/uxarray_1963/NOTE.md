@@ -94,5 +94,5 @@ The pull request template says "Please specify all AI tools used." It asks for:
   **Only the person sending it can tick that**;
 - a linked issue (#1963), an overview, and a word on scope: here, that `grid.bounds` was already repaired;
 - adequate tests, updated docstrings, and ASV benchmarks if speed could change. None was run. In a rough timing on three
-  test grids a call took 0.34 to 0.59 microseconds before and 0.36 to 0.65 after (5 to 18% slower);
+  test grids a call took 0.34 to 0.59 microseconds before and 0.36 to 0.65 after, 5 to 18% slower (`review_timing.py`);
 - draft status until it is ready for review.

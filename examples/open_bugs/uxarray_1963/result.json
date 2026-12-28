@@ -172,7 +172,7 @@
     },
     "other_callers": "pole_point_inside_polygon is called only by _construct_face_bounds (bounds.py) and the wrapper _pole_point_inside_polygon_cartesian, which only tests call. _construct_face_bounds is reached only through _populate_face_bounds with is_latlonface or is_face_GCA_list set; Grid.bounds sets neither. The removed helpers have no other user in the package, tests, docs or benchmarks.",
     "right_place": "Yes. The two pole tests disagreed, and grid.bounds had already moved to the point-in-face code on 2026-12-24; this moves the last caller to it.",
-    "timing": "CPU time per call, best of 30 passes, before and after: ICON R02B04 344 and 361 ns, outCSne30 412 and 485 ns, MPAS QU480 591 and 647 ns, on a busy machine; the script was not kept",
+    "timing": "CPU time per call, best of 30 passes, before and after: ICON R02B04 344 and 361 ns, outCSne30 412 and 485 ns, MPAS QU480 591 and 647 ns, on a busy machine (review_timing.py)",
     "upstream": "Read on 2026-12-28 through a page-reading model's summaries: issue open, no comments, no linked pull request; the titles of the 29 open pull requests name no fix. #1790 (open since 2026-09-25) edits the same function and conflicts with main without this patch. The patch applies on top of #1806, which edits point_in_face.py. main was still the recorded commit.",
     "note_checked": "No private detail found in the folder. The timing line was replaced by a new measurement.",
     "not_done": "No other platform or library versions; test_plot.py, test_optional_deps/, docstring examples, the notebook and the ASV benchmarks were not run."
