@@ -131,9 +131,59 @@
   "style": "black (26.12.0, line length 120) reports the same pre-existing differences in lifelines/utils/__init__.py with and without the patch. The version the project pins, 22.8.0, was not run.",
   "limits": [
     "The answer is the first time the predicted curve is at or under q. The curve itself still rises, which a true survival function cannot do; the patch does not change it.",
-    "AalenAdditiveFitter percentiles were checked on one data set (rossi).",
+    "AalenAdditiveFitter percentiles were checked on five data sets that ship with lifelines: rossi, lung, larynx, gbsg2, kidney transplant.",
     "One platform, one Python version; numpy 2.5.5 and, for reproduce.py only, 2.3.2.",
     "The patch shares lines with open pull request #1715, so one of the two may need a rebase."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right, in the right place, and was not changed. NOTE.md undersold the bug (one data set, 2.5% of percentiles; it is up to 11% on others) and missed a type-dependent change for curves with gaps.",
+    "corrected": [
+      "NOTE.md: four more data sets, the running-minimum comparison, pandas Float64 curves with a missing value, the second check.",
+      "review_inputs.py and claim LIFELINES-1766-5 were added."
+    ],
+    "re_run": {
+      "where": "a fresh clone at the recorded commit (still the default branch's head) and a fresh Python 3.13 environment with the recorded package versions",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 537,
+        "failed": 0,
+        "skipped": 76,
+        "xfailed": 11,
+        "xpassed": 1
+      },
+      "tests_after": {
+        "passed": 538,
+        "failed": 0,
+        "skipped": 76,
+        "xfailed": 11,
+        "xpassed": 1
+      },
+      "display_before": {
+        "passed": 73,
+        "failed": 4
+      },
+      "display_after": {
+        "passed": 73,
+        "failed": 4
+      },
+      "against_record": "the same 702 ids before and 703 after, with the same outcomes as outcomes.json (junit writes the one unexpected pass as a pass)",
+      "new_test_without_the_fix": "the only failure of 10 with -k 'qth or median'"
+    },
+    "extra_inputs": {
+      "tried": 22,
+      "file": "review_inputs.py",
+      "counts": "claim LIFELINES-1766-5 holds the printed lines"
+    },
+    "other_callers": "All callers of qth_survival_time(s) were read: the percentile methods of the univariate, Aalen additive, Cox and parametric regression fitters, the Kaplan-Meier median, conditional_time_to_event_ and qq_plot. None relied on the binary search; those tried in review_inputs.py are right with the patch.",
+    "right_place": "Yes. The binary search in the shared helper is the cause, so every caller is fixed at once. The answer equals the one on the curve held level where it rises (0 of 8208 differ), so a maintainer who would rather make the curve non-increasing gets the same percentiles.",
+    "not_done": [
+      "Pull request #1715 was not opened.",
+      "The issue page itself was not opened.",
+      "The project's pinned black and the docstring examples were not run."
+    ]
+  }
 }

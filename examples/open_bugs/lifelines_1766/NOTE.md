@@ -41,9 +41,14 @@ adds one test.
 
 - Curves that never rise give the same answer as before: no difference on 20000 random ones, nor on Kaplan-Meier, Cox and
   Weibull AFT curves (`other_inputs.py`).
-- For the additive model, about 2.5% of percentiles change: 206 of 8208 at the report's setting.
+- For the additive model, percentiles other than the median were wrong too: 206 of 8208 (2.5%) at the report's setting.
+  On four other data sets that ship with lifelines, 0.3% to 11% were wrong before and none after: lung 95 of 835,
+  larynx 18 of 450, gbsg2 241 of 3430, kidney transplant 15 of 4315 (`review_inputs.py`).
 - Curves with NaN can change. A NaN is no longer counted as reached: `[1, 0.9, nan]` gave the time of the NaN and now
   gives `inf`. An empty curve gave an `IndexError` and now gives `inf`.
+  A curve of pandas' `Float64` type with a missing value now gives a `TypeError`; before, it gave an error or `inf`,
+  depending on where the gap was. No curve that lifelines made in `review_inputs.py` had a NaN.
+- Holding the curve level where it rises (a running minimum) gives the same answers: 0 of 8208 differ.
 - A short curve takes about 26 microseconds instead of 11.
 - Open pull request #1715 is listed as changing the same lines for another reason. We did not open it, so we cannot say
   whether the two fit together.
@@ -52,14 +57,14 @@ adds one test.
 
 - That a rising curve is a good estimate. The patch gives the right answer for the curve lifelines predicts; it does not
   change the curve.
-- Anything for the additive model beyond this one data set, or on other platforms and Python versions.
+- Anything on other platforms and Python versions.
 - That the docstring examples still pass. They were not run; the project's CI does not run them either.
 - We worked from a summary of the issue page, not its own text. Person 241 is not in that summary.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. No person has reviewed it. Nothing has
-been sent to the project.
+An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. A second AI agent tried to break the
+patch and left it unchanged. No person has reviewed it. Nothing has been sent to the project.
 
 - **The reporter offered to send a fix themselves, so they come first.**
 - `.github/CONTRIBUTING.md` and `docs/Contributing.rst` say nothing about AI-written patches. The sender should still

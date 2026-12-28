@@ -82,6 +82,45 @@
         "replace": "\"lifelines.tests.utils.test_utils::test_qth_survival_time_returns_inf\": [\n\"passed\",\n\"failed\"\n]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "LIFELINES-1766-5",
+      "claim": "On four other data sets the additive model's percentiles were wrong 95, 18, 241 and 15 times without the patch and never with it; the other models, shapes and callers in review_inputs.py are right with it",
+      "cmd": "uv run --isolated --quiet --no-project --python 3.13 --with lifelines==0.30.3 --with numpy==2.5.5 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  1 lung, Aalen additive: 95 of 835 wrong (167 of 167 curves rise, 0 have NaN)",
+        "  2 larynx, Aalen additive: 18 of 450 wrong (90 of 90 curves rise, 0 have NaN)",
+        "  3 gbsg2, Aalen additive: 241 of 3430 wrong (686 of 686 curves rise, 0 have NaN)",
+        "  4 kidney transplant, Aalen additive: 15 of 4315 wrong (863 of 863 curves rise, 0 have NaN)",
+        "after the patch: exit 0",
+        "  1 lung, Aalen additive: 0 of 835 wrong (167 of 167 curves rise, 0 have NaN)",
+        "  2 larynx, Aalen additive: 0 of 450 wrong (90 of 90 curves rise, 0 have NaN)",
+        "  3 gbsg2, Aalen additive: 0 of 3430 wrong (686 of 686 curves rise, 0 have NaN)",
+        "  4 kidney transplant, Aalen additive: 0 of 4315 wrong (863 of 863 curves rise, 0 have NaN)",
+        "  5 predict_median, one row at a time, persons 40-44 and 186-190: 0 of 10 wrong",
+        "  6 Cox with strata: 0 of 2160 wrong (0 of 432 curves rise, 0 have NaN)",
+        "  7 Cox, conditional_after=20: 0 of 2160 wrong (0 of 432 curves rise, 0 have NaN)",
+        "  8 Cox with a spline baseline: 0 of 2160 wrong (0 of 432 curves rise, 0 have NaN)",
+        "  11 CRC spline regression: 0 of 2160 wrong (0 of 432 curves rise, 0 have NaN)",
+        "  9 Breslow-Fleming-Harrington: 0 of 5 wrong (0 of 1 curves rise, 0 have NaN)",
+        "  10 Kaplan-Meier, left censored: 0 of 5 wrong (0 of 1 curves rise, 0 have NaN)",
+        "  12a interval, everyone dies: 0 of 2 wrong, 0 NaN",
+        "  12b interval, curve stays high: 0 of 2 wrong, 0 NaN",
+        "  13 conditional_time_to_event_: 0 of 33 wrong",
+        "  15 several levels, one repeated: 0 of 5 wrong",
+        "  16 dates as index: 0 of 1 wrong",
+        "  18 list and numpy array: 0 of 2 wrong",
+        "  19 one time point: 0 of 2 wrong",
+        "  22 same answers as with a running minimum: 0 of 8208 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "index[reached.argmax()]",
+        "replace": "index[-1 - reached[::-1].argmax()]"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
