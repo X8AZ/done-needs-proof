@@ -49,7 +49,8 @@ DROP_REQUIREMENTS = ["pre-commit", "tox", "ipywidgets", "ipykernel", "ipydatagri
 # fix is installed (except the IERS tables below). About one a month, so neighbouring bugs share an environment. Fixed
 # days instead of even windows because two pins of astropy's were younger than the start of their window:
 # setuptools 77 (needed from 2025-04-08; uncompresspy 0.4 from 2025-04-18 adds a second April day) and numpy-quaddtype 1.0 (needed from 2026-01-31).
-ENV_DAYS = ["2025-01-09", "2025-02-11", "2025-03-13", "2025-04-07", "2025-04-12", "2025-05-12", "2025-06-11", "2025-07-11",
+# 2025-07-07 is there for asdf-astropy 0.8: with 0.7 pytest cannot start once astropy deprecated its TestRunner class.
+ENV_DAYS = ["2025-01-09", "2025-02-11", "2025-03-13", "2025-04-07", "2025-04-12", "2025-05-12", "2025-06-11", "2025-07-07", "2025-07-11",
             "2025-08-10", "2025-09-09", "2025-10-09", "2025-11-08", "2025-12-08", "2026-01-07", "2026-01-31",
             "2026-03-08", "2026-04-07", "2026-05-07", "2026-06-06", "2026-07-06", "2026-08-05", "2026-09-04",
             "2026-10-04", "2026-11-03", "2026-12-03"]
