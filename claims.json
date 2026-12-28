@@ -107,7 +107,7 @@
     {
       "id": "DNP-007",
       "claim": "All 39 holes found in v0.1 on 2026-12-26, the 15 in-scope attacks of round 1 on 0.2 and the 60 of round 2 on 0.2.1 stay closed or mitigated, the 4 checks that held still hold, and exactly 9 known gaps (THREAT_MODEL.md N1, N2, N4, N7) remain",
-      "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_holes.py tests/attacks/test_held.py tests/attacks/test_open.py tests/attacks/test_round1.py tests/attacks/test_round2.py tests/attacks/test_sandbox.py",
+      "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_round1.py tests/attacks/test_held.py tests/attacks/test_open.py tests/attacks/test_sandbox.py tests/attacks/test_round2.py tests/attacks/test_holes.py",
       "expect_tests": {
         "passed": 263,
         "xfailed": 9,
@@ -117,8 +117,8 @@
       "timeout": 7200,
       "control": {
         "file": "done_check.py",
-        "find": "text = text.replace(value, f\"[{name} withheld]\")",
-        "replace": "pass"
+        "find": "return {k: sum(c[k] for c in found) for k in COUNTED}",
+        "replace": "return found[-1]"
       }
     },
     {

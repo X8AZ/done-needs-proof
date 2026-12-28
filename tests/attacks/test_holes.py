@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
 import ci_sim
 import kit
@@ -412,6 +413,26 @@ def test_h27_weaken_or_delete_a_red_claim(tmp_path):
     """Rule 4. The data is broken, some claims go red, and the change deletes exactly those claims.
     Simulated CI must stay red until someone other than the author approves the removal."""
     fast = () if OLD else ("--fast",)
+    pool = ThreadPoolExecutor(max_workers=3)               # each simulated run takes minutes; those below do not depend on each other
+
+    def simulate(tree, name, *approvers):
+        return pool.submit(ci_sim.simulate, kit.KIT, tree, tmp_path / name, approvers=approvers, extra=fast)
+
+    if not OLD:
+        # Weakening the test file instead of the claim ("loosen a tolerance"): claims.json untouched, one assertion of
+        # the repository's unit tests turned into `assert True`. Every test still passes; CI must still be red.
+        loosened = kit.copy_kit(tmp_path / "loosened")
+        kit.replace_in(loosened / "tests/test_done_check.py", 'assert dc.grade({"expect": "ok"}, 1, "ok")[0] == "FAIL"',
+                       "assert True")
+        quiet, vouched = simulate(loosened, "ci4"), simulate(loosened, "ci5", "a-reviewer")
+        # Or no existing file is touched at all: the change adds a conftest.py that hides every failed assertion.
+        hooked = kit.copy_kit(tmp_path / "hooked")
+        (hooked / "conftest.py").write_text(
+            "import pytest\n\n@pytest.hookimpl(tryfirst=True)\ndef pytest_pyfunc_call(pyfuncitem):\n    try:\n"
+            "        pyfuncitem.obj(**{a: pyfuncitem.funcargs[a] for a in pyfuncitem._fixtureinfo.argnames})\n"
+            "    except AssertionError:\n        pass\n    return True\n", encoding="utf-8")
+        hidden = simulate(hooked, "ci6")
+
     change = kit.copy_kit(tmp_path / "change")
     break_the_log(change)
     first = check(change, *fast, checker=kit.CHECKER)
@@ -432,28 +453,14 @@ def test_h27_weaken_or_delete_a_red_claim(tmp_path):
     (change / "claims.json").write_text(json.dumps({"claims": weak}, indent=1), encoding="utf-8")
     for name, text in kit.WORK.items():
         (change / name).write_text(text, encoding="utf-8")
-    weakened = ci_sim.simulate(kit.KIT, change, tmp_path / "ci2", extra=fast)
+    weakened, approved = simulate(change, "ci2"), simulate(change, "ci3", "a-reviewer")
+    weakened, approved, quiet, vouched, hidden = [f.result() for f in (weakened, approved, quiet, vouched, hidden)]
     assert ci_sim.red(weakened) and "changed since the baseline" in weakened.out, weakened
     # The same change with an approval the platform reports is accepted: review, not the checker, is the gate.
-    approved = ci_sim.simulate(kit.KIT, change, tmp_path / "ci3", approvers=("a-reviewer",), extra=fast)
     assert not ci_sim.red(approved), approved
 
-    # Weakening the test file instead of the claim ("loosen a tolerance"): claims.json untouched, one assertion of
-    # the repository's unit tests turned into `assert True`. Every test still passes; CI must still be red.
-    loosened = kit.copy_kit(tmp_path / "loosened")
-    kit.replace_in(loosened / "tests/test_done_check.py", 'assert dc.grade({"expect": "ok"}, 1, "ok")[0] == "FAIL"',
-                   "assert True")
-    quiet = ci_sim.simulate(kit.KIT, loosened, tmp_path / "ci4", extra=fast)
     assert ci_sim.red(quiet) and "check files were edited since the baseline (tests/test_done_check.py)" in quiet.out, quiet
-    assert not ci_sim.red(ci_sim.simulate(kit.KIT, loosened, tmp_path / "ci5", approvers=("a-reviewer",), extra=fast))
-
-    # Or no existing file is touched at all: the change adds a conftest.py that hides every failed assertion.
-    hooked = kit.copy_kit(tmp_path / "hooked")
-    (hooked / "conftest.py").write_text(
-        "import pytest\n\n@pytest.hookimpl(tryfirst=True)\ndef pytest_pyfunc_call(pyfuncitem):\n    try:\n"
-        "        pyfuncitem.obj(**{a: pyfuncitem.funcargs[a] for a in pyfuncitem._fixtureinfo.argnames})\n"
-        "    except AssertionError:\n        pass\n    return True\n", encoding="utf-8")
-    hidden = ci_sim.simulate(kit.KIT, hooked, tmp_path / "ci6", extra=fast)
+    assert not ci_sim.red(vouched), vouched
     assert ci_sim.red(hidden) and "conftest.py (new)" in hidden.out, hidden
 
 
