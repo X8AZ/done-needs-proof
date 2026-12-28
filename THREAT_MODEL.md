@@ -1,4 +1,4 @@
-# Threat model for `done_check.py` (version 0.3.0)
+# Threat model for `done_check.py` (version 0.4.0)
 
 This file says who the checker defends, what it promises, and what it cannot promise. Every attack in
 `tests/attacks/` is either refused by a promise below (P-lines) or declared out of scope by a limit below (N-lines).
@@ -39,9 +39,16 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   `git -c alias...`, `npx -c`, `make --eval`, and program text for Python, Perl, Ruby, Node, awk and others that starts
   another program. **What is shown is what runs:** names that only a shell would fill in (`src/*.py`, `$HOME`, `~`) are
   refused, because the program would get them as written (a linter given `src/*.py` finds nothing and reports no
-  problems); `env` may set variables but not unset them, and not those that change what runs unseen.
+  problems); `env` may set variables but not unset them, and not those that change what runs unseen; a
+  `sitecustomize.py` on a `PYTHONPATH` that the command sets stops the grading. Programs that end with 0 whatever the
+  program they start said (`python -i`, `-m cProfile`, `make -i`, `find -exec ... ;`) are refused. A launcher in front
+  (`timeout 100`, `uv run`, `coverage run`) is seen through: the rules are about the program behind it. In `--list`, two
+  commands that differ look different: letters that only look Latin are escaped, and a real backslash is doubled.
+  **These are lists of names**, of launchers, options and variables that somebody thought of; a program that is on none
+  of them can still hide something, and is there to be read.
 - **P4. Evidence is a whole line of standard output.** Not a fragment of a line, not standard error, not a traceback.
-  A run that ends in an uncaught Python traceback never passes.
+  A run that ends in an uncaught Python traceback never passes, also if something swallowed its exit code. An expected
+  exit code other than 0 is repeated on the line of the PASS.
 - **P5. Evidence cannot be empty or mistyped, and the reader sees what was claimed.** `"expect": ""`,
   `"expect_empty": false`, `"expect_all": []`, a string where a list belongs, a pattern that matches the empty line, or
   two evidence keys that contradict each other are refused before anything runs. So is anything else the checker would
@@ -58,8 +65,14 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   failure unmentioned. A command that runs several suites is graded on all their summaries together; one that starts
   pytest or unittest itself is graded on the last, because the earlier ones were printed by tests. Failures that were
   there before are declared by name (`"failed": ["tests/test_a.py::test_x"]`), not by number. Options that leave tests
-  out without the runner saying so (`--ignore`, `--lf`, `-o python_files=...`, `unittest -k`) must be admitted with
-  `"deselected"`. A pattern loose enough to accept "0 passed" or "1 passed, 6 skipped" is refused, and so is a command
+  out without the runner saying so (`--ignore`, `--lf`, `-p no:unittest`, `-o python_files=...`, `unittest -k`), also
+  in a settings file that the command chooses, must be admitted with `"deselected"`; what the project's own pytest settings
+  leave out is shown on the line of the PASS. Options kept in a file (`@args.txt`) and tests named or run more than once are
+  refused. The summaries of node, mocha, rspec, go (`-v`), prove (`-v`), ctest, maven, phpunit and dotnet are read too; only
+  node, prove and go were tried with the real program. pytest's word is taken from standard output and unittest's from
+  standard error, where they write. **With a checkout as baseline, a failed or skipped test that the claim allows must
+  have failed or been skipped in the previous version too, by name**, or it needs approval (P8); this is done for pytest,
+  and any other runner's allowance needs approval. A pattern loose enough to accept "0 passed" or "1 passed, 6 skipped" is refused, and so is a command
   that switches Python's assertions off (`-O`, `PYTHONOPTIMIZE`), under which a test with a false assertion "passes".
 - **P7. Every PASS has been seen red, and green again.** Each claim names a control: a file belonging to the work, and
   optionally one edit to it. The checker breaks that file, re-runs the command, and requires the claim to go red; then
@@ -71,7 +84,11 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   **The red must come from what the work does.** If under the control the program merely ended early (the file could not
   be loaded or built, or the edit raises an error), the checker goes on to breaks of its own: functions that do nothing,
   other values, other numbers. The claim must go red under one of those without a crash in the broken file itself; and
-  if a test runner's summary is in the output, red means that a test ran and failed. The control must break the work, not the check: it
+  if a test runner's summary is in the output, red means that a test ran and failed. A program that catches the error and
+  quietly prints something else is no better: the checker then loads the broken Python or JavaScript file by itself, and
+  one that cannot be loaded has shown nothing. Edits to comments and docstrings do not count (examples that the command
+  runs do), nor does source code searched by `grep`, `cat` and the like, nor a check that goes red when the file is only
+  written with other quotes and spacing. The control must break the work, not the check: it
   may not be the script, module or test files the command runs, nor test configuration, nor the claims file, and it may
   not edit an assertion. The line of a PASS names the file that turned it red; that this file is what the sentence is
   about is for the reader to see (N1).
@@ -81,8 +98,9 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   one the previous version of the claim named, or the one the runner names (`--author`). With `--require-review` a claim
   whose author nobody names does not pass. The shipped workflow tells the checker who opened the pull request, and asks
   the platform who approved the exact commit: each reviewer's last decision, and only owners, members and collaborators
-  of the project. Names are compared ignoring case, spacing, accents, invisible characters and letters that look alike,
-  and a name that mixes alphabets is refused.
+  of the project. Names are compared ignoring case, spacing, accents, invisible characters and letters that look alike
+  in either case, and a name that mixes alphabets, or has no letter in it, is refused. "Smith, Alice" is one approver, who
+  does not count if either part is an author; "ann,bob" is two. The report names only approvers whose word counted.
 - **P9. The checker remembers.** Given the previous claims file (`--baseline`), a claim that was removed, or whose
   sentence, command, evidence, control, author or reviewer changed, is listed in plain words and needs approval (P8)
   before the run can exit 0. Given a checkout of the previous version instead of just its claims file, the same goes for
@@ -92,19 +110,27 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   submodules; and every file those mention by name, directly or through one another, wherever it is and whatever it is
   called (a helper that holds the assertion, a file of expected values). It also goes for added test configuration, for
   an added file with the name of something the check loads, and for an added module that Python would load instead of an
-  installed or existing one. **Free of approval** are the work, meaning the file the claim names as its control and
-  whatever only that file uses, and other new files. New test files are free if the claim also passes without them: the
-  checker runs it once more with them taken away. Names are found by reading imports and quoted text, not by running the
+  installed or existing one (also a compiled file, a linked folder, one on `PYTHONPATH`, or a stub for a type checker);
+  for a compiled file that may not match its source; and for work that starts to change the test tools or the check from
+  inside (`pytest.approx = ...`). A new claim is held to the same: its check may be an old one, loosened in this change. **Free of approval** are the work, meaning the file the claim names as its control and
+  whatever only that file uses, and other new files. New test files, new files that the test runner loads by itself, and new data beside data the check
+  reads are free if the claim also passes without them: the checker runs it once more with them taken away. Names are found by reading imports and quoted text, not by running the
   code: a file that a check reaches only through a name put together at run time is not seen, and a file that a check
   merely mentions may be listed for no good reason. Where tests import most of a package, most of that package counts as
   part of the check. **The files graded are the files that were there at the start:** if a claim's command changes one of
   them, or adds test configuration, that claim is not a pass and the ones after it are not graded.
 - **P10. Evidence must be committed.** In a git checkout, a claim whose command or control names a file that is
   untracked or git-ignored is not a pass, whether it is named as a path, as a module (`-m tools.check`) or by its folder
-  (source code and test configuration; not other data in the folder, which tests often write themselves). Python's
+  (source code and test configuration; not other data in the folder, which tests often write themselves). That includes the
+  program itself (`./verify`), names with spaces, files in submodules, and results that an earlier claim of the same run
+  left behind if the claim names them. git settings that hide files (`status.showUntrackedFiles`, assume-unchanged,
+  skip-worktree) do not count, nor do the variables a git hook sets. A file outside the repository, named or reached
+  through a committed link, is evidence nobody else has: not a pass. Python's
   compiled files (`__pycache__`) that came with the change are never used, since they need not match the source. The
   report says how many other git-ignored files are present; `--committed` grades a clean copy of the last commit, which
-  has none, and gives every claim a copy of its own.
+  has none, gives every claim a copy of its own, and loads a project installed with `pip install -e` from that copy.
+  Compiled files in the commit (`solver.o` beside `solver.c`) are mentioned in the report, and are the oldest files of a
+  clean copy, so that build tools make them again.
 - **P11. Honest work is not graded wrong for the checker's own reasons.** A program that really exits 127 is graded
   on its evidence; `python` in a command means the Python running the checker; harmless text on standard error does
   not break a claim; non-ASCII text prints on any console; tools that decide by file times whether to build again (make,
@@ -128,14 +154,21 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   the file it depends on and only a reader can see that they do not belong together; and **a check script written
   against this checker**, which counts its runs or looks at the control file and fails on purpose at the right moment. A
   check script that uses the work and throws the result away is caught only as far as P7 goes: one that calls the work,
-  does arithmetic with the answer and then prints a fixed sentence goes red with functions that return nothing.
+  does arithmetic with the answer and then prints a fixed sentence goes red with functions that return nothing. A script
+  that reads the text of the source for a number (`open("work.py").read()`) tests what is written, not what it does; only
+  `grep` and its like are recognised. A hook that prints a false summary as the very last line of a test runner's output is
+  the runner's last word (in new or edited configuration P9 reports it). Whether work *can* be loaded is asked only for
+  Python and JavaScript.
 - **N2. Containment.** Re-running a claim runs the author's program with the runner's rights on the runner's
   machine. The checker is not a sandbox and cannot stop a command from writing files, using the network or reading
   what the user can read. What it offers: `--list` prints every command and runs nothing; `--wrap` puts a sandbox
   command of the runner's choice in front of every claim; secret-looking environment variables are withheld (P12).
-  The checker's own writes stay inside the claims folder and the system's temporary folder, and follow no links. The
+  The checker's own writes stay inside the claims folder, the system's temporary folder, and a folder
+  `done_check_originals` in the checkout's `.git` (without a checkout: in `~/.cache`) that exists while a file is broken on
+  purpose; they follow no links. The
   author also chooses how many claims there are and how long each may run (`timeout`; a claim usually runs three times,
-  and up to eight if its control shows too little or test files were added): give the whole job a time limit.
+  up to eight if its control shows too little or test files were added, and once more in the previous version if it allows
+  failed or skipped tests): give the whole job a time limit.
   The shipped workflow runs with a read-only token and no secrets. Use a throwaway machine or container for changes
   from people you do not know.
 - **N3. The author's own run, or any pasted output.** A verdict is evidence only to the person who ran it. Reports

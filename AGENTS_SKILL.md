@@ -1,6 +1,6 @@
 # Skill: "done" needs proof (verification for AI coding agents in research software)
 
-Version 0.3. Paste this section into your repository's AGENTS.md, CLAUDE.md or SKILL.md. Any coding agent that reads
+Version 0.4. Paste this section into your repository's AGENTS.md, CLAUDE.md or SKILL.md. Any coding agent that reads
 those files will follow it. Licence: CC BY 4.0.
 
 ## Rules for the agent

@@ -62,6 +62,25 @@ Added in 0.3.0, after a third set of attacks (`CHECKER_RESULTS.md`, "Round 2"). 
 - The workflow file changed: it merges the base branch before grading, counts each reviewer's last decision, and only
   those of owners, members and collaborators. Copy it again if you use it.
 
+Added in 0.4.0, after a fourth set of attacks (`CHECKER_RESULTS.md`, "Round 3"). What may need a change in your files:
+
+| If a claim ... | then |
+|---|---|
+| runs `python -i`, `python -m cProfile`, `make -i` or `find ... -exec ... ;` | run the program itself, or `find ... -exec ... +`: these lose the exit code. |
+| sets `PYTHONSTARTUP`, `PYTEST_ADDOPTS`, `HOME`, `PATH` or the like with `env` | set it in a committed script. `PYTHONPATH`, `PYTHONHASHSEED` and ordinary names are still fine. |
+| gives pytest `@file`, or a settings file (`-c`) that leaves tests out | write the options out; admit what is left out with `"deselected"`. |
+| names a test twice, or uses `--count` | name it once. |
+| allows `skipped` or `failed` tests, and the reviewer gives a checkout as `--baseline` | tests that were not skipped or failing before need approval. |
+| runs tests with `go test` or `prove` | add `-v`, or skipped tests cannot be seen. |
+| checks source code with `grep`, `cat`, `diff` | it is UNVERIFIED; run the code. Searching data, settings and documents is fine. |
+| has a control that only edits a comment or a docstring | edit something the program does. |
+| uses a git command other than `show`, `log`, `grep`, `ls-files` and a few more that read commits | the message lists them. |
+| names a file outside the repository, or the repository has a link that leads out of it | commit the file. |
+
+- `--approved-by "Smith, Alice"` is one person now; `--approved-by ann,bob` is still two.
+- While a file is broken on purpose its original is also in `.git/done_check_originals`. After a run that was killed, put
+  it back and delete both folders; the message names the one it found.
+
 Other behaviour that changed in 0.2:
 
 - Environment variables whose names look secret (TOKEN, SECRET, PASSWORD, KEY, AUTH, ...) are not passed to commands
