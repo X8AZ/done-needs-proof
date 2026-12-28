@@ -43,6 +43,21 @@ def _wanted(ctx, rev) -> list[str]:
     return _base.requirements(c)
 
 
+def _new_in_fix(ctx) -> list[str]:
+    """Requirements on packages that only the fix's own list names (1d3e5ba5de starts to need ndcube). The rig
+    builds one environment per bug from the parent's list; without these the fix itself could not be imported."""
+    have = {_base._norm(r) for r in _wanted(ctx, ctx.task["parent_sha"])}
+    return [r for r in _wanted(ctx, ctx.task["fix_sha"]) if _base._norm(r) not in have]
+
+
+def requirements(ctx) -> list[str]:
+    reqs = _base.requirements(ctx) + _new_in_fix(ctx)
+    # For a few commits in May 2026 the colour tables import cmcrameri, which no requirement list names.
+    if "import cmcrameri" in (ctx.show("sunpy/visualization/colormaps/color_tables.py") or ""):
+        reqs.append("cmcrameri")
+    return sorted(set(reqs))
+
+
 def exclude_newer(ctx) -> str:
     """The later of (a) the commit time at which the parent's present requirement list was adopted and (b) the
     start of the fix's ENV_STEP_DAYS window; never later than the fix. sunpy raises its minimum versions every
@@ -57,6 +72,8 @@ def exclude_newer(ctx) -> str:
                 break
             when = date
         fix = datetime.datetime.fromisoformat(ctx.task["date"])
+        if _new_in_fix(ctx):
+            when = None                  # the added package may be as new as the fix: resolve as of the fix
         adopted = datetime.datetime.fromisoformat(when) if when else fix
         step = ENV_STEP_DAYS * 86400
         window = datetime.datetime.fromtimestamp(int(fix.timestamp()) // step * step, datetime.timezone.utc)
