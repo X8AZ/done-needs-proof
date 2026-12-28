@@ -1,0 +1,42 @@
+{
+  "claims": [
+    {
+      "id": "SQUIDPY-1400-1",
+      "claim": "At commit 9a25c6687c19, ripley modes F and G with n_neigh=2 put random points far outside squidpy's own simulations; with patch.diff applied they agree",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'squidpy @ git+https://github.com/scverse/squidpy@9a25c6687c19be800b69658afa3a03de4423b234' --with numpy==2.5.5 --with scipy==1.18.1 --with scikit-learn==1.10.0 python -W ignore check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL F n_neigh=2: at r=1 observed 0.150, simulated 0.228 to 0.295; bins outside: 5 of 7; largest gap to the simulated mean 0.169",
+        "FAIL G n_neigh=2: at r=1 observed 0.165, simulated 0.241 to 0.287; bins outside: 4 of 7; largest gap to the simulated mean 0.163",
+        "after the patch: exit 0",
+        "ok   F n_neigh=2: at r=1 observed 0.150, simulated 0.131 to 0.171; bins outside: 0 of 7; largest gap to the simulated mean 0.013",
+        "ok   G n_neigh=2: at r=1 observed 0.165, simulated 0.138 to 0.167; bins outside: 0 of 7; largest gap to the simulated mean 0.016"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=n_neigh)",
+        "replace": "+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=1)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SQUIDPY-1400-2",
+      "claim": "In the recorded runs of the graph, ripley-plotting, utils and validator tests no test id changed outcome or disappeared; the four new ids are the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 620 passed, 0 failed, 5 error, 0 skipped, 1 xfailed, 0 xpassed",
+        "after: 624 passed, 0 failed, 5 error, 0 skipped, 1 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 4 tests.graph.test_ripley::test_ripley_random_points_match_simulations[1-F] (passed) tests.graph.test_ripley::test_ripley_random_points_match_simulations[1-G] (passed) tests.graph.test_ripley::test_ripley_random_points_match_simulations[2-F] (passed) tests.graph.test_ripley::test_ripley_random_points_match_simulations[2-G] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.graph.test_ripley::test_ripley_modes[F]\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.graph.test_ripley::test_ripley_modes[F]\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

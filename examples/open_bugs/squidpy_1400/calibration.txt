@@ -1,0 +1,18 @@
+== before the patch
+squidpy from (unpatched copy)/squidpy; 40 datasets, 5 bins each; bins outside the simulated range
+F n_neigh=1 random points:    0 of 200
+F n_neigh=2 random points:  128 of 200
+F n_neigh=2 clumped points:  141 of 200
+G n_neigh=1 random points:   14 of 200
+G n_neigh=2 random points:  141 of 200
+G n_neigh=2 clumped points:  137 of 200
+F n_neigh=1 random points, n_observations=400:  151 of 200
+== after the patch
+squidpy from (patched copy)/squidpy; 40 datasets, 5 bins each; bins outside the simulated range
+F n_neigh=1 random points:    0 of 200
+F n_neigh=2 random points:    1 of 200
+F n_neigh=2 clumped points:  115 of 200
+G n_neigh=1 random points:   14 of 200
+G n_neigh=2 random points:   12 of 200
+G n_neigh=2 clumped points:  109 of 200
+F n_neigh=1 random points, n_observations=400:  151 of 200

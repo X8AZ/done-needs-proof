@@ -1,0 +1,64 @@
+diff --git a/src/squidpy/gr/_ripley.py b/src/squidpy/gr/_ripley.py
+index d5df333..d2ca254 100644
+--- a/src/squidpy/gr/_ripley.py
++++ b/src/squidpy/gr/_ripley.py
+@@ -173,11 +173,11 @@ def ripley(
+         random_i = _ppp(hull, n_simulations=1, n_observations=n_observations, rng=sim_rngs[i])
+         if mode == "F":
+             tree_i = NearestNeighbors(metric=metric, n_neighbors=n_neigh).fit(random_i)
+-            distances_i, _ = tree_i.kneighbors(random, n_neighbors=1)
++            distances_i, _ = tree_i.kneighbors(random, n_neighbors=n_neigh)
+             _, stats_i = _f_g_function(distances_i.squeeze(), support)
+         elif mode == "G":
+             tree_i = NearestNeighbors(metric=metric, n_neighbors=n_neigh).fit(random_i)
+-            distances_i, _ = tree_i.kneighbors(coordinates, n_neighbors=1)
++            distances_i, _ = tree_i.kneighbors(coordinates, n_neighbors=n_neigh)
+             _, stats_i = _f_g_function(distances_i.squeeze(), support)
+         else:
+             _, stats_i = _l_function(random_i, support, N, area, metric)
+diff --git a/tests/graph/test_ripley.py b/tests/graph/test_ripley.py
+index 4d09387..85e0e27 100644
+--- a/tests/graph/test_ripley.py
++++ b/tests/graph/test_ripley.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import numpy as np
++import pandas as pd
+ import pytest
+ from anndata import AnnData
+ 
+@@ -118,3 +119,33 @@ def test_ripley_rng(adata_ripley: AnnData, mode: str):
+     # regression: simulations must not all be identical to each other
+     # (previously every simulation reused the same seed and produced the same point pattern)
+     assert not np.allclose(sims1, sims1[:, [0]])
++
++
++@pytest.mark.parametrize("mode", ["F", "G"])
++@pytest.mark.parametrize("n_neigh", [1, 2])
++def test_ripley_random_points_match_simulations(mode: str, n_neigh: int):
++    """Observed and simulated statistics use the same neighbors, so random points agree with the simulations."""
++    rng = np.random.default_rng(0)
++    adata = AnnData(
++        np.zeros((1000, 1)),
++        obs={CLUSTER_KEY: pd.Categorical(["a", "b"] * 500)},
++        obsm={"spatial": rng.uniform(0, 100, (1000, 2))},
++    )
++
++    res = ripley(
++        adata,
++        cluster_key=CLUSTER_KEY,
++        mode=mode,
++        n_neigh=n_neigh,
++        n_simulations=20,
++        n_observations=500,
++        max_dist=10,
++        n_steps=11,
++        rng=0,
++        copy=True,
++    )
++
++    obs = res[f"{mode}_stat"].pivot(index="bins", columns=CLUSTER_KEY, values="stats")
++    sims = res["sims_stat"].groupby("bins")["stats"].mean()
++    # with mismatched neighbors the gap is about 0.2
++    np.testing.assert_allclose(obs, np.stack([sims, sims], axis=1), atol=0.1)
