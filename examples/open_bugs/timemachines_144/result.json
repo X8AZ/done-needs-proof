@@ -20,7 +20,7 @@
  "cause": "The gate in mahalanobis (src/timemachines/heads/mahalanobis.py) accepts a tick only if isinstance(y, (int, float)). np.float64 subclasses float; np.float32, the numpy integers and 0-d arrays subclass neither, so each tick counts as missing.",
  "patch": {
   "diff": "patch.diff",
-  "code": "src/timemachines/heads/mahalanobis.py: 9 lines added, 2 removed (4 of these are comment lines)",
+  "code": "src/timemachines/heads/mahalanobis.py: 9 lines added, 2 removed (3 of the added lines are comments)",
   "test": "tests/test_hardening.py: 27 lines added (1 test)"
  },
  "reproduction": {
