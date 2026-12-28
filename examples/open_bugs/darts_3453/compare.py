@@ -14,4 +14,7 @@ for label, run in (("before", before), ("after", after)):
 changed = sorted(k for k in before.keys() & after.keys() if before[k] != after[k])
 print(f"ids whose outcome changed: {len(changed)}", *changed)
 print(f"ids that disappeared: {len(before.keys() - after.keys())}")
-print("new ids:", *(f"{k} ({after[k]})" for k in sorted(after.keys() - before.keys())))
+new = sorted(after.keys() - before.keys())
+print(f"new ids: {len(new)}")
+for k in new:
+    print(f"{k} ({after[k]})")

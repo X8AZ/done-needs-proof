@@ -61,9 +61,10 @@
         "after: 3197 passed, 0 failed, 27 skipped, 0 xfailed, 0 xpassed",
         "ids whose outcome changed: 0",
         "ids that disappeared: 0",
-        "test_zero_division_some_exact_time_steps[config0] (passed)",
-        "test_zero_division_some_exact_time_steps[config1] (passed)",
-        "test_zero_division_some_exact_time_steps[config2] (passed)"
+        "new ids: 3",
+        "darts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config0] (passed)",
+        "darts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config1] (passed)",
+        "darts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config2] (passed)"
       ],
       "control": {
         "file": "outcomes.json",
