@@ -65,7 +65,7 @@ python -m trial.run_queue  trial/results/development.queue.jsonl trial/results/d
 python -m trial.analyze    trial/results/development.jsonl --queue trial/results/development.queue.jsonl --out trial/results/development_analysis
 ```
 
-`trial/ANALYSIS_PLAN_FROZEN` (it must name the plan's commit) is created before the first of these runs. It is one repeat of
+`trial/ANALYSIS_PLAN_FROZEN` (it must name the plan's commit) is created before the first of these runs. The development queue is one repeat of
 `off` and `on` on each development bug. The held-back
 queue comes last, after job 2's search (`skill_versions/PLAN.md`) has frozen its winner in
 `skill_versions/WINNER_FROZEN.json`. Bugs count only if validated by the cut-offs in `config.py`.

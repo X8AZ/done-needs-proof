@@ -41,7 +41,9 @@ the history (commit `dae25d8`). It was never run. The simulation was redone for 
   bugs, 105 of them in xarray, and still rising; 219 are usable here (see "left out"). Bugs validated after 28 December
   04:00 UTC are not used (12:00 UTC for the closed codebases). Both times were set before any trial run.
 - **Bug reports** are the main trial's: the reporter's own issue where one was found (178 of the 493 development candidates,
-  36%; 219 of the 915 held-back ones, 24%), otherwise written by `claude-opus-5-6` from the fix.
+  36%; 219 of the 915 held-back ones, 24%), otherwise written by `claude-opus-5-6` from the fix
+  and checked by a second call of it (version 2, `trial/ANALYSIS_PLAN.md` section 2). Bugs without a fair report are dropped, so fewer
+  than the counts below may be usable.
 - **Closed until the winner is frozen:** networkx, astropy, sympy, sunpy, lmfit-py. No agent runs on them before that, for
   this job or for the main trial, so nobody choosing a version can have seen a result from them. (The exception is the 8 mini-trial runs above, on four
   lmfit-py bugs that are left out of the trial. The other bugs are
@@ -196,7 +198,7 @@ The best of nine noisy scores looks better than it is, even if all nine are the 
   by bug, 5% shared between the two (Holm). The main trial's own test keeps its separate 5%, so the chance of a
   false alarm somewhere in the two jobs can reach 10%. 95% intervals resample bugs. Each codebase is also shown alone,
   because astropy and sympy make up two thirds of the closed bugs validated so far. So are the bugs with an original and with
-  a model-written report (false done and true fix in each group, with intervals and no test), and those fixed before and after the training cut-off. These two splits largely overlap
+  a model-written report (false done and true fix in each group, with intervals and no test), and those fixed before and after the training cut-off. The splits by source and by date largely overlap
   (original reports are rare for recent fixes), so neither can be read alone.
 - **"False done fell"** needs p below 0.05 after sharing.
   **"Halved against v0.1"** also needs the measured rate to be at most half.
