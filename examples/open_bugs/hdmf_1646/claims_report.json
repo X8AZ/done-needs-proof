@@ -1,0 +1,116 @@
+{
+  "ran_at": "2026-12-28T04:16:03+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/hdmf_1646/claims.json",
+    "sha256": "bba534e9c8cf3a083e1345dd11e575dabb790c790b345f9405af0b554d8fa79a"
+  },
+  "tree": "git commit 44343a4ed275, plus 1 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "HDMF-1646-1",
+      "claim": "Released hdmf 6.3.0 stores the mixed lists of the report with the type of their first element and changes values; with patch.diff applied mixed numbers keep their values and a mix of numbers and strings raises an error",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with hdmf==6.3.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL [1, 2.7] stored as [1, 2] (int64)",
+        "FAIL [True, 1.5] stored as [True, True] (bool)",
+        "FAIL [True, 'yes', False, 'no'] stored as [True, True, False, True] (bool)",
+        "after the patch: exit 0",
+        "ok   [1, 2.7] stored as [1.0, 2.7] (float64)",
+        "ok   [True, 1.5] stored as [1.0, 1.5] (float64)",
+        "ok   [1, 2] stored as [1, 2] (int64)",
+        "ok   [True, 'yes', False, 'no'] error: could not resolve dtype for VectorData 'reaction_time': Cannot infer dtype of list or tuple that contains both numbers and strings."
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        return ret_dtype.type",
+        "replace": "+        return first_dtype"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   [2.7, 1] stored as [2.7, 1.0] (float64)\n  ok   [True, 1.5] stored as [1.0, 1.5] (float64)\n  ok   [1, 2] stored as [1, 2] (int64)\n  ok   [True, 'yes', False, 'no'] error: could not resolve dtype for VectorData 'reaction_time': Cannot infer dtype of list or tuple that contains both numbers and strings.",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        return ret_dtype.type' replaced by '+        return first_dtype' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 5.6
+    },
+    {
+      "id": "HDMF-1646-2",
+      "claim": "In the recorded runs of the project's whole tests folder no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "outcomes.json before: 1975 passed, 0 failed, 82 skipped, 1 xfailed, 0 xpassed",
+        "outcomes.json after: 1976 passed, 0 failed, 82 skipped, 1 xfailed, 0 xpassed",
+        "outcomes.json ids whose outcome changed: 0",
+        "outcomes.json ids that disappeared: 0",
+        "outcomes.json new ids: tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec_mixed_list (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "downstream_outcomes.json after: 1469 passed, 0 failed, 26 skipped, 0 xfailed, 0 xpassed\ndownstream_outcomes.json ids whose outcome changed: 0\ndownstream_outcomes.json ids that disappeared: 0\ndownstream_outcomes.json new ids:",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "HDMF-1646-3",
+      "claim": "In the recorded runs of the test suites of PyNWB (unit and integration) and hdmf-zarr on unpatched and patched hdmf no test id changed outcome (this recounts the record, it does not re-run the suites)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "downstream_outcomes.json before: 1469 passed, 0 failed, 26 skipped, 0 xfailed, 0 xpassed",
+        "downstream_outcomes.json after: 1469 passed, 0 failed, 26 skipped, 0 xfailed, 0 xpassed",
+        "downstream_outcomes.json ids whose outcome changed: 0",
+        "downstream_outcomes.json ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "downstream_outcomes.json",
+        "find": "\"pynwb:tests.unit.test_base.TestProcessingModule::test_getitem\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"pynwb:tests.unit.test_base.TestProcessingModule::test_getitem\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6 (second agent)",
+      "exit": 0,
+      "stdout_tail": "downstream_outcomes.json after: 1469 passed, 0 failed, 26 skipped, 0 xfailed, 0 xpassed\ndownstream_outcomes.json ids whose outcome changed: 0\ndownstream_outcomes.json ids that disappeared: 0\ndownstream_outcomes.json new ids:",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"pynwb:tests.unit.test_base.TestProcessingModule::test_getitem\": [\\n\"passed\",\\n\"passed\"' replaced by '\"pynwb:tests.unit.test_base.TestProcessingModule::test_getitem\": [\\n\"passed\",\\n\"failed\"' in downstream_outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
