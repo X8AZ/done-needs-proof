@@ -80,8 +80,7 @@
  },
  "not_graded": [
   "the whole test suite: in the coffea_1712 run on this machine it had reached 8% after 9 minutes",
-  "6 tests marked dask_client or network in the wide files",
-  "ignore_missing=True on dask or graphed arrays"
+  "6 tests marked dask_client or network in the wide files"
  ],
  "claims_check": {
   "checker": "done_check 0.2",
@@ -90,7 +89,8 @@
    "FAIL": 0,
    "UNVERIFIED": 0
   },
-  "tree": "checkout with patch.diff, reproduce.py, claims.json and done_check.py committed locally"
+  "tree": "checkout with patch.diff, reproduce.py, claims.json and done_check.py committed locally",
+  "reviewed_run": "5 PASS, 0 FAIL, 0 UNVERIFIED, after claim 5 was added"
  },
  "environment": {
   "python": "3.12.3",
@@ -105,5 +105,64 @@
   "graphed": "0.0.12",
   "pytest": "9.2.0"
  },
- "sent_upstream": false
+ "sent_upstream": false,
+ "review": {
+  "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+  "ran_at": "2026-12-28 UTC",
+  "verdict": "corrected",
+  "patch_changed": false,
+  "corrected": [
+   "NOTE.md named only the dask and dask-awkward extras. With those alone two existing tests skip (21 passed, 2 skipped before; 23 passed, 2 skipped after), so its 'nothing was skipped' could not be repeated. The graphed extra is now named.",
+   "NOTE.md and result.json said dask and graphed arrays were not tried. Both now are, in review_inputs.py.",
+   "NOTE.md now says that the reshaping tables are affected too.",
+   "review_inputs.py and claim COFFEA-1710-5 added."
+  ],
+  "setup": "fresh clone at the recorded commit (still the head of the default branch), fresh Python 3.12 environment; numpy, numba, awkward, pandas, correctionlib, dask, dask-awkward, graphed and pytest at the recorded versions",
+  "reproduce": {
+   "without_patch": "exit 1, 8 WRONG lines of 10",
+   "with_patch": "exit 0, 10 ok lines of 10"
+  },
+  "regression_test": {
+   "without_source_change": "2 failed",
+   "with_patch": "2 passed"
+  },
+  "suite": {
+   "near": {
+    "before": {
+     "passed": 23,
+     "failed": 0,
+     "skipped": 0
+    },
+    "after": {
+     "passed": 25,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "wide": {
+    "before": {
+     "passed": 84,
+     "failed": 0,
+     "skipped": 0
+    },
+    "after": {
+     "passed": 84,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "compared_with_outcomes_json": "the same test ids with the same outcomes, before and after"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py",
+   "count": 19,
+   "wrong_before": 17,
+   "wrong_after": 0
+  },
+  "other_callers": "BTagScaleFactor is the only user of the lookup in src/, and it hands ignore_missing straight through. Nothing in the clone's tests, docs or notebooks used ignore_missing, so nothing there relied on the old values.",
+  "right_place": "Yes. The output already starts as ones and the docstring of BTagScaleFactor.eval promises 1; only the skip was missing, in the one loop that reads the -1 marker. In the reshaping tables of the sample files the central factor for the c jet tried is 1 as well. Whether a missing shift should equal the central factor instead is a separate choice, and NOTE.md says so.",
+  "style": "ruff check, ruff format --check (0.17.6) and codespell (2.4.3): nothing reported for the two changed files",
+  "claims": "done_check.py 0.2: 5 of 5 PASS, controls included",
+  "not_done": "The issue page was not opened: in this batch a separate screening agent does that. Its record is in ../candidates.jsonl."
+ }
 }

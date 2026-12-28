@@ -69,6 +69,22 @@
         "replace": "                    raise ValueError(\"No correction was available for some items\")\n"
       },
       "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1710-5",
+      "claim": "For 19 further inputs chosen by the reviewing agent (among them dask and graphed arrays, float32 and integer values, and eight b-tag tables from the project's own four sample files compared with a row-by-row reading of the csv) bins without a correction give 1 and all others keep their value",
+      "cmd": "python review_inputs.py",
+      "expect_all": [
+        "inputs: 19, wrong: 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/lookup_tools/dense_mapped_lookup.py",
+        "find": "                    raise ValueError(\"No correction was available for some items\")\n                continue\n",
+        "replace": "                    raise ValueError(\"No correction was available for some items\")\n"
+      },
+      "timeout": 600,
+      "author": "claude-opus-5-6 (reviewing agent)"
     }
   ]
 }
