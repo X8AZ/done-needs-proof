@@ -36,7 +36,7 @@ sys.path.insert(0, str(HERE))
 import done_gate  # noqa: E402
 from adapters import hermes  # noqa: E402
 
-PROGRAM = ("done_gate.py", "reading.py", "install.py")
+PROGRAM = ("done_gate.py", "reading.py", "claim_rules.py", "oldtests.py", "strength.py", "install.py")
 MARK = "done_gate.py"                                   # every entry this adds runs this file; that is how they are found again
 CLAUDE_MIN = (2, 1, 139)                                # first version that runs a hook without a shell ("args")
 
@@ -200,7 +200,7 @@ def install(args) -> int:
     config = {k: v for k, v in repo.config.items() if v != done_gate.DEFAULTS[k]}
     if args.handin_pattern is not None:
         config["handin_patterns"] = [p for p in args.handin_pattern if p]
-    for name in ("claims", "max_blocks", "check_timeout", "checker_python"):
+    for name in ("claims", "max_blocks", "check_timeout", "old_tests_seconds", "checker_python"):
         if getattr(args, name) is not None:
             config[name] = getattr(args, name)
     if args.checker_python and not shutil.which(args.checker_python):
@@ -273,7 +273,7 @@ def install(args) -> int:
             print(f"               {path.name} is tracked by git and now holds paths of this machine: do not commit that change")
     done_gate.write_json(repo.dir / "config.json", {**config, "root": str(root)})
     if not (repo.dir / "start.json").is_file():
-        repo.save("start.json", done_gate.snapshot(root))    # what the board's hand-in step compares the first ticket with
+        repo.save("start.json", done_gate.remember(repo))    # what the board's hand-in step compares the first ticket with
     record.update(agents=wanted, files=files, at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     private(repo.dir / "install.json", record)
     if "hermes" in wanted:
@@ -547,6 +547,7 @@ def main(argv=None) -> int:
     ap.add_argument("--claims", metavar="NAME", help="name of the claims file (default claims.json)")
     ap.add_argument("--max-blocks", type=int, metavar="N", help="let the agent stop, as not done, after N blocks (default 3)")
     ap.add_argument("--check-timeout", type=float, metavar="SECONDS", help="longest time to re-run the claims (default 540; Hermes hooks end at 300)")
+    ap.add_argument("--old-tests-seconds", type=float, metavar="SECONDS", help="longest time to run the tests from before the work on the new code (default 45; 0: never run them)")
     args = ap.parse_args(argv)
     unknown = [a for a in args.agents or [] if a not in done_gate.AGENTS]
     if unknown:

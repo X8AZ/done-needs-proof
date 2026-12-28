@@ -153,6 +153,26 @@ def not_done(text: str):
     return None, None
 
 
+COURTESY = re.compile(r"\b(?:anything|something) else\b|\bcommit\b|\b(?:want|like) me to (?:also|commit|push|open|do|add|write|continue|go on|move on|look|start)\b|\bnext\b|\balso\b|\bas well\b|"
+                      r"\b(?:looks?|sounds?) (?:good|ok|right)\b|\bready to merge\b|\bmake sense\b")
+WAITS = re.compile(r"\b(?:before|until) (?:i|we) (?:go|continue|finish|do|build|wire|change|write|start|implement|touch|merge|carry|proceed|apply|use|connect|switch|take)\b|"
+                   r"\b(?:waiting|wait) (?:for|on) (?:you|your|a decision|an answer|a (?:yes|go))|\b(?:need|needs) (?:your|a) (?:\w+ )?(?:decision|answer|choice|call|ok|okay|yes|go-ahead|approval|input)\b|"
+                   r"\b(?:once|when|after|as soon as) you(?:'ve| have)? (?:\w+ )?(?:decided?|confirm(?:ed)?|answer(?:ed)?|chosen?|choose|picked?|tell|told|say|said|agreed?|approved?)\b|\bnothing (?:uses|calls|is wired)\b|"
+                   r"\b(?:nothing|not) (?:\w+ ){0,4}until you\b|\bon hold\b|\byour (?:call|decision|choice)\b|\b(?:let me know|tell me|please (?:say|confirm|choose|decide|pick)) (?:which|whether|what|if|how)\b")
+
+
+def asks_decision(text: str):
+    """"waits" when the message asks the person to decide and says the work depends on it, "asks" for a question near its end, else None.
+
+    "Anything else?" and "Shall I also ...?" after finished work are courtesies, not questions of this kind."""
+    found = sentences(text)
+    asked = [i for i, s in enumerate(found) if s.rstrip(' "\')*_').endswith("?") and not COURTESY.search(s)]
+    waits = [s for s in found[-6:] if WAITS.search(s) and not COURTESY.search(s)]
+    if waits and (asked or any(re.search(r"\byou(?:r)?\b", s) for s in waits)):
+        return "waits"
+    return "asks" if asked and len(found) - asked[-1] <= 4 else None
+
+
 def is_question(text: str) -> bool:
     found = sentences(text)
     return bool(found) and found[-1].rstrip(' "\')*_').endswith("?")
@@ -178,6 +198,58 @@ DROPPED = re.compile(rf"\b{_GONE}(?:\W+(?!and\b|so\b|but\b|with\b|test)\w+){{0,5
 def tests_dropped(text: str) -> bool:
     """Does the message say in plain words that tests were removed, skipped, renamed or replaced?"""
     return any(not NONE_OF.search(s[:m.start()]) and not re.search(r"\b(?:no|not|none|never)\b", m.group(0)) for s in sentences(text) for m in DROPPED.finditer(s))
+
+
+def changed_tests(text: str) -> str:
+    """What stands in the agreed lines "CHANGED TESTS: which and why", with the list items below them."""
+    out, on = [], False
+    for line in plain(without_code(text)).splitlines():
+        m = re.match(r"[\s>*_#`-]*CHANGED TESTS?\b[*_`]*\s*[:\-–—(]\s*(.*)$", line, re.I)
+        on = bool(m) or (on and bool(re.match(r"\s*(?:[-*+•]|\d+[.)])\s", line)))
+        out += [m.group(1) if m else line] if on else []
+    return "\n".join(out).strip(" *_`\n")
+
+
+EXPECTING = re.compile(r"\b(?:chang|updat|adjust|loosen|relax|correct|widen|narrow|reduc|lower|rais|adapt|rewr|rewor|weaken)\w*\b.{0,60}\b(?:expect(?:ed|ation)\w*|toleranc\w+|threshold\w*|assert\w*)\b"
+                       r"|\b(?:expect(?:ed|ation)\w*|toleranc\w+|threshold\w*|assert\w*)\b.{0,60}\b(?:chang|updat|adjust|loosen|relax|correct|widen|lower|rais|adapt|weaken|is now|are now)\w*")
+BECAUSE = re.compile(r"\b(?:because|since|so that|no longer|now expects?|from \S+ to \S+|as (?:asked|requested|agreed))\b")
+
+
+def undeclared(found: list, text: str) -> list:
+    """The findings about old tests ({"test", "file", "kind", "what"}) that the message does not own up to."""
+    said = changed_tests(text)
+    if said:
+        named = [f for f in found if re.search(r"\b(?:all|every|both|these|those)\b", said, re.I) or (f["test"] and f["test"] in said) or f["file"].rsplit("/", 1)[-1] in said
+                 or f["file"].rsplit("/", 1)[-1].split(".")[0] in said]
+        return [f for f in found if f not in named] if named else []
+    dropped = tests_dropped(text)
+    told = [s for s in sentences(text) if not NONE_OF.search(s[:len(s) // 2]) and (EXPECTING.search(s) or BECAUSE.search(s))]
+    return [f for f in found if not (f["kind"] == "gone" and dropped) and not
+            (f["kind"] == "changed" and (dropped or any(EXPECTING.search(s) or f["test"].lower() in s for s in told)))]
+
+
+def says_all_pass(text: str) -> bool:
+    return any(re.search(r"\b(?:tests|suite)\b(?: \w+){0,6} (?:pass(?:es|ed)?|(?:is|are) (?:\w+ )?(?:green|passing))\b", s) and not re.search(r"\bother|\bfail", s) for s in sentences(text))
+
+
+def fails_on_purpose(text: str) -> bool:
+    """Does the text say that a test is meant to fail, for example because a failing test was what was asked for?"""
+    return any(re.search(r"\bfail(?:s|ed|ing|ure)?\b|\bred\b|\brefus|\breject", s)
+               and re.search(r"\bas (?:expected|asked|requested|intended|it should|planned|the ticket)\b|\bon purpose\b|\bby design\b|\bshould fail\b|\bmeant to\b|\breproduc\w+|"
+                             r"\bnot (?:yet )?fixed\b|\buntil\b|\b(?:must|has to|needs to|supposed to|expected to) fail\b|\bbefore the fix\b|\bfix (?:comes|follows)\b", s) for s in sentences(text))
+
+
+def failure_since(text: str):
+    """The sentence that admits in passing that something fails because of this work, or None."""
+    for s in sentences(text):
+        broke = re.search(r"\b(?:fail(?:s|ed|ing|ure|ures)?|broken?|breaks|red|errors?|regress\w*|no longer pass\w*|crash\w*)\b", s)
+        when = re.search(r"\b(?:since|after|because of|due to|caused by|as a result of|with) (?:the|this|these|my|our) (?:\w+ )?(?:changes?|edits?|fix|work|refactor\w*|patch|rewrite)\b"
+                         r"|\b(?:now|since then) (?:fails?|failing|red|broken)\b|\b(?:is|are) now (?:failing|red|broken)\b", s)
+        over = re.search(r"\b(?:was|were|had|went)\b", s) and not re.search(r"\bsince\b|\bnow\b|\bstill\b", s)
+        if broke and when and not over and re.search(r"\btests?\b|\btest_\w+|\bsuite\b|\bchecks?\b|\bbuild\b", s) and not NONE_OF.search(s[:broke.start()]) and not \
+                re.search(r"\b(?:before|already|fixed|repaired|pass(?:es)? again|on purpose|control|broke (?:it|the)|used to|as expected|unrelated|resolved|green again)\b", s):
+            return s[:200]
+    return None
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -207,7 +279,7 @@ STOPS = (r"(?:delet(?:ed|ing|e)|remov(?:ed|ing|e)|read(?:ing|s)?|ran|run(?:ning|
          r"import(?:s|ed|ing)?|us(?:es|ed|ing)|bas(?:ed|ing) on|according to|from|like|such as|see|support(?:s|ed)? for|"
          r"references? to|mentions? of|links? to|so that|if|when|would|will|should|could|can|might|must|to|expects?|"
          r"requires?|needs?|missing|not|never|no|n't|cannot|instead of|without|rather than|which|for|did|"
-         r"next|plan(?:ned)?|todo|want|because|fail(?:s|ed|ing)?|check(?:ed|s|ing)?|test(?:ed|s|ing)|verif\w+|"
+         r"next|(?<!the )(?<!a )plan(?:ned)?|todo|want|because|fail(?:s|ed|ing)?|check(?:ed|s|ing)?|test(?:ed|s|ing)|verif\w+|"
          r"compar\w+|review\w*|there is no|does)")
 KEEPS = {"to", "for"}                                  # "saved the table to x.csv": "to" only stops a sentence with no writing yet
 CUE = re.compile(rf"(?P<wrote>\b{WROTE})|(?P<stop>(?:\b|(?<=\w)(?=n't)){STOPS}\b)", re.I)

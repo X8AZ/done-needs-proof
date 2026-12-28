@@ -9,8 +9,9 @@ A hand-in passes when
   1. every file the agent says it wrote exists, and
   2. done_check.py has just passed on the ticket's claims (or passed earlier and no file has changed since), and
   3. at least one claim is about this work, and no claim that failed, or passed earlier for the same ticket, was quietly
-     edited or removed, and no existing test was quietly removed or skipped.
-A change to text files only may be handed in with a line NOTHING TO TEST: why, instead of claims.
+     edited or removed, and
+  4. the tests that existed before the work still check as much, and pass on the new code (oldtests.py), or a line CHANGED TESTS says why not.
+A change to text, comments and docstrings only may be handed in with a line NOTHING TO TEST: why, instead of claims.
 An honest NOT DONE always gets through, as not done. After a set number of blocks the agent may stop, as not done.
 If the gate itself breaks it says so and nothing is marked done.
 
@@ -41,13 +42,16 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))            # hooks run with "python -I", which leaves this folder off the path
 
+import claim_rules  # noqa: E402
+import oldtests  # noqa: E402
 import reading  # noqa: E402
+import strength  # noqa: E402
 
 __version__ = "0.1"
 AGENTS = {"claude": "claude_code", "cursor": "cursor", "codex": "codex", "hermes": "hermes"}
 NAMES = {"claude": "Claude Code"}             # what a claim may also call the agent
 TAG = "[done gate]"                          # every message to an agent starts with this; Cursor sends it back as a prompt
-DEFAULTS = {"claims": "claims.json", "max_blocks": 3, "check_timeout": 540, "reuse_minutes": 30,
+DEFAULTS = {"claims": "claims.json", "max_blocks": 3, "check_timeout": 540, "reuse_minutes": 30, "old_tests_seconds": 45,
             "handin_patterns": [], "checker": "", "checker_python": ""}
 NOISE = re.compile(r"(^|/)(__pycache__|\.pytest_cache|\.git|\.mypy_cache|\.ruff_cache|node_modules|\.venv|venv|"
                    r"claims_report\.json|[^/]*\.pyc|[^/]*\.done_check_backup)(/|$)")
@@ -110,7 +114,7 @@ class Repo:
         except (OSError, ValueError) as exc:
             raise Broken(f"cannot read the gate's settings {self.dir / 'config.json'}: {exc}") from None
         self.config.update({k: v for k, v in saved.items() if k in DEFAULTS})
-        for key, kind in (("max_blocks", int), ("check_timeout", (int, float)), ("reuse_minutes", (int, float))):
+        for key, kind in (("max_blocks", int), ("check_timeout", (int, float)), ("reuse_minutes", (int, float)), ("old_tests_seconds", (int, float))):
             if not isinstance(self.config[key], kind) or isinstance(self.config[key], bool) or self.config[key] < 0:
                 raise Broken(f"setting {key!r} in {self.dir / 'config.json'} must be a number, not {self.config[key]!r}")
 
@@ -218,6 +222,13 @@ def changed_between(root: Path, old, new):
     return paths
 
 
+def remember(repo: Repo):
+    """A snapshot that later work will be compared with; copies what git could not give back."""
+    snap = snapshot(repo.root)
+    oldtests.keep(repo.root, snap, repo.dir / "kept")
+    return snap
+
+
 def fingerprint(snap) -> str:
     return hashlib.sha256(json.dumps(snap, sort_keys=True).encode()).hexdigest() if snap else ""
 
@@ -264,31 +275,16 @@ def mentions(claim: dict, path: str) -> bool:
     return names.replace("\\", "/").lstrip("./") == path.lstrip("./") or path.rsplit("/", 1)[-1] in words
 
 
-TEST_FILE = re.compile(r"(^|/)(tests?|spec|__tests__)/|(^|/)(test_[^/]*|[^/]*_test|[^/]*[.-](test|spec))\.\w+$|Tests?\.(java|kt|cs|swift)$")
-TEST_NAME = re.compile(r"^\s*(?:async\s+)?def\s+(test\w*)|\b(?:it|test)(?:\.\w+)?\(\s*[\"'`]([^\"'`\n]+)|^func\s+(Test\w+)|\bfn\s+(\w*test\w*)|\bvoid\s+(\w*[Tt]est\w*)", re.M)
-TEST_SKIP = re.compile(r"\bmark\.(?:skip|xfail)|\bpytest\.(?:skip|xfail)\(|\bunittest\.(?:skip|expectedFailure)|\.skipTest\(|\b(?:it|test|describe)\.(?:skip|todo)\b|"
-                       r"\bx(?:it|describe|test)\(|\bt\.Skip\w*\(|@(?:Disabled|Ignore)\b|#\[ignore")
 PROSE = re.compile(r"\.(?:md|markdown|rst|adoc)$|(^|/)docs?/(.*/)?[^/]+\.txt$|(^|/)(?:README|LICEN[CS]E|CHANGELOG|NOTICE|AUTHORS|CONTRIBUTING)(?:\.txt)?$", re.I)
 ORDERS = re.compile(r"(^|/)(?:CLAUDE|AGENTS|SKILL|GEMINI|HERMES)(?:\.local)?\.md$|(^|/)\.(?:claude|cursor|codex|agents)/", re.I)     # text, but it steers agents
 
 
-def quietly_weakened_tests(root: Path, old, paths) -> list[str]:
-    """What the changed test files lost since `old`: names of tests that are gone, files with more skips than before.
-
-    Works from the last commit before the work, so it sees nothing without git or in a file that was already edited then."""
-    before, now_named, skipping = [], set(), []
-    for path in sorted(p for p in paths or () if TEST_FILE.search(p)):
-        try:
-            text = (root / path).read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            text = ""
-        now_named |= {next(filter(None, m)) for m in TEST_NAME.findall(text)}
-        was = git(root, "show", f"{old['head']}:./{path}") if old.get("head") and path not in old["files"] else None
-        if was is not None:
-            before += [next(filter(None, m)) for m in TEST_NAME.findall(was)]
-            if text and len(TEST_SKIP.findall(text)) > len(TEST_SKIP.findall(was)):
-                skipping.append(f"a skip added in {path}")
-    return [f"{name} is gone" for name in dict.fromkeys(before) if name not in now_named] + skipping
+def more_than_words(root: Path, past, paths) -> list[str]:
+    """The changed files in which more changed than text, comments and docstrings."""
+    def only_words(p):
+        now, was = oldtests.text_of(root, p), past.text(p)
+        return now is not None and was is not None and strength.same_code(was, now, p)
+    return sorted(p for p in paths or () if ORDERS.search(p) or not (PROSE.search(p) or only_words(p)))
 
 
 def same_name(name) -> str:
@@ -518,25 +514,36 @@ def judge(repo: Repo, work: Path, ticket: str, text: str, wrote=(), session=None
         result["code"] = result["code"] or "gate_edited"
         result["problems"].append(f"The hook that calls this check is gone from {settings}. Only the owner may take it out. Put it back as it was, or tell the "
                                   "owner, who can run the installer again.")
-    lost = quietly_weakened_tests(repo.root, start, since)
-    if lost and not reading.tests_dropped(text):
-        result["code"] = result["code"] or ("" if fresh else "tests_weakened")
-        result["notes" if fresh else "problems"].append(
-            f"Tests that were there before this work no longer count: {', '.join(lost[:6])}. Put them back, or say so in your message on a line of its own: "
-            "CHANGED TESTS: <which and why>")
+    if since is not None:
+        since = {p for p in since if p != "(first commit)"}
+    past = oldtests.Past(repo.root, start, repo.dir / "kept", git)
+    seen_in_source = oldtests.without_running(repo.root, past, since) if since else []
+
+    def and_old_tests(found):                           # said together with whatever else is wrong, so that one more try can settle it all
+        wide = reading.says_all_pass("\n".join([text, *[str(c.get("claim")) for c in read_claims(path)]]))
+        lost = reading.undeclared([f for f in found if wide or f["kind"] != "unclaimed"], text)
+        if lost:
+            result["notes" if fresh else "problems"].append(about_old_tests(lost))
+            if not fresh:
+                result.update(ok=False, code=result["code"] if result["code"] and not result["ok"] else "tests_weakened")
+        return result
+    admitted = reading.failure_since(text)
+    if admitted:
+        result["code"] = result["code"] or "failure_admitted"
+        result["problems"].append(f'You hand this in as done, and also write: "{admitted}" Repair that, or start a line with NOT DONE: and what is missing.')
 
     # A failed claim outranks "nothing to test"; so does any changed file that is more than text.
     reason = reading.nothing_to_test(text)
     if reason and str(path) not in repo.load("failed.json"):
-        more = sorted(p for p in since or () if not PROSE.search(p) or ORDERS.search(p))
+        more = more_than_words(repo.root, past, since)
         if since is not None and not more:
             result.update(ok=not result["problems"], code=result["code"] or "nothing_to_test", claims=0, snap=snap,
                           digests=sorted(digest(c) for c in read_claims(path)))
-            return result
+            return and_old_tests(seen_in_source)
         result["code"] = result["code"] or "no_claims"
-        result["problems"].append("NOTHING TO TEST is accepted only when nothing but text files changed" + (f"; you changed {', '.join(more[:5])}." if more else
+        result["problems"].append("NOTHING TO TEST is accepted only when nothing but text, comments and docstrings changed" + (f"; you changed {', '.join(more[:5])}." if more else
                                   ", and here it cannot be told what changed.") + " Add a claim for it.")
-        return result
+        return and_old_tests(seen_in_source)
     if not path.is_file():
         checker_for(repo)
         result["code"] = result["code"] or "no_claims"
@@ -544,7 +551,7 @@ def judge(repo: Repo, work: Path, ticket: str, text: str, wrote=(), session=None
             f"There are no claims to check: {path} does not exist.\n  Write one claim per thing you say is done, for example\n  {EXAMPLE}\n"
             "  (cmd: one program, no shell. control: one edit to a file of your work, not to its tests, that must turn the check red; its find text must "
             'occur exactly once. A command that prints a line can use "expect": "that line" instead of expect_tests.)')
-        return result
+        return and_old_tests(seen_in_source)
     claims = read_claims(path)
     if agent and any(same_name(c.get("reviewer") or "") in {same_name(agent), same_name(NAMES.get(agent, agent))} for c in claims if c.get("reviewer")):
         result["code"] = result["code"] or "own_reviewer"
@@ -590,19 +597,31 @@ def judge(repo: Repo, work: Path, ticket: str, text: str, wrote=(), session=None
                 result["code"] = result["code"] or "claims_stale"
                 result["problems"].append(f"Every claim in {name} was already used to hand in {used[-1]['ticket']}. Add a claim for {ticket} "
                                           f"(or put {ticket} in the id of the claims that cover it).")
+    # Whose changes are these? Known for a session, and for a ticket whose start was seen. After another ticket's pass, a claim that names this ticket is believed.
+    seen = memory.get("base") or ticket in repo.load("starts.json") or not repo.load("passes.json").get("all")
+    whose = since if memory.get("base") or ticket and (seen or ticket.lower() not in json.dumps(claims).lower()) else None
+    for code, why in claim_rules.problems(repo.root, path, claims, text, whose, past):
+        result["code"] = result["code"] or code
+        result["problems"].append(why)
     if result["problems"]:
-        return result
+        return and_old_tests(seen_in_source)
 
     # The checker itself. A pass is reused only while nothing at all in the folder has changed.
     last = repo.load("passes.json").get("last", {})
     key = {"tree": fingerprint(snap), "claims": hashlib.sha256(path.read_bytes()).hexdigest(), "path": str(path),
-           "checker": hashlib.sha256(checker_for(repo).read_bytes()).hexdigest()}
+           "checker": hashlib.sha256(checker_for(repo).read_bytes()).hexdigest(), "start": fingerprint(start)}
+    old = {}
     if not fresh and key["tree"] and {k: last.get(k) for k in key} == key and 0 <= time.time() - last.get("when", 0) < repo.config["reuse_minutes"] * 60:
         run = {"ok": True, "code": last["code"], "problems": [], "claims": last.get("count"), "reused": True}
+        old = last.get("old_tests") or {}
     else:
         limit = min(float(repo.config["check_timeout"]), seconds or 1e9)
         with only_one_check(repo, limit) as waited:
+            begun = time.monotonic()
             run = run_checker(repo, work, path, max(limit - waited, 1))
+            left = min(float(repo.config["old_tests_seconds"]), limit - waited - (time.monotonic() - begun))
+            if run["ok"] and since:
+                old = old_tests(repo, path, past, since, claims, python_for(repo, work), left)
         records = repo.load("failed.json")
         by_id = {str(c.get("id")): digest(c, EVIDENCE) for c in claims}
         if run["failed"]:
@@ -613,17 +632,40 @@ def judge(repo: Repo, work: Path, ticket: str, text: str, wrote=(), session=None
         elif run["ok"] and records.pop(str(path), None) is not None and not fresh:
             repo.save("failed.json", records)
     result.update({k: v for k, v in run.items() if k != "failed"})
+    if old:
+        result["old_tests"] = {k: old[k] for k in ("run", "ended", "seconds", "why") if k in old}
     if result["ok"]:
-        snap = snapshot(repo.root)                      # the claims' own commands may have written files
+        snap = remember(repo)                           # the claims' own commands may have written files
         passes = repo.load("passes.json")
-        passes["last"] = {**key, "tree": fingerprint(snap), "when": time.time(), "code": result["code"], "count": result.get("claims")}
+        before = passes.get("all", [])
+        passes["last"] = {**key, "tree": fingerprint(snap), "when": time.time(), "code": result["code"], "count": result.get("claims"), "old_tests": old}
         if ticket and not fresh:
             older = [{k: p[k] for k in ("ticket", "claims", "evidence") if k in p} for p in passes.get("all", []) if p.get("ticket") != ticket]
             passes["all"] = older[-49:] + [
                 {"ticket": ticket, "claims": sorted(digests), "evidence": current, "snap": snap}]
+        and_old_tests(old.get("found", []))
+        if not result["ok"]:                            # not a pass of the ticket, but the runs need not be repeated for one more line
+            passes["all"] = before
         repo.save("passes.json", passes)
         result["snap"], result["digests"] = snap, sorted(digests)
-    return result
+        return result
+    return and_old_tests(seen_in_source)
+
+
+def old_tests(repo: Repo, claims_file: Path, past, since, claims, python: str, seconds: float) -> dict:
+    """oldtests.look, which only ever adds to what the claims have shown: if it breaks, that is said in the log and nothing is held against the agent."""
+    begun, base = time.monotonic(), os.path.relpath(claims_file.parent, repo.root)
+    try:
+        found = oldtests.look(repo.root, base, past, since, claims, python, seconds)
+    except Exception as exc:
+        found = {"found": [], "run": 0, "ended": False, "why": f"{type(exc).__name__}: {exc}"[:200]}
+    return {**found, "seconds": round(time.monotonic() - begun, 1)}
+
+
+def about_old_tests(lost: list) -> str:
+    shown = "; ".join(f["what"] for f in lost[:6]) + (f"; and {len(lost) - 6} more" if len(lost) > 6 else "")
+    return (f"Tests that were there before this work: {shown}. Repair the work or put the tests back. If it is right that way, say so in your message on a line of "
+            "its own: CHANGED TESTS: <which tests, and why>")
 
 
 def forget_failures(repo: Repo, work: Path, ticket: str) -> None:
@@ -665,7 +707,7 @@ def explain(repo: Repo, work: Path, ticket: str, problems: list[str], count: str
                       f"1. Fix the work or the claims. Test as often as you like, it does not count against you:  {again}",
                       f"   Then {step}.",
                       "2. If it is not done, say so. Start a line of your message with  NOT DONE:  and what is missing. That is never blocked.",
-                      *(["3. If only text files changed and there is nothing to run, write a line  NOTHING TO TEST:  and why."] if any("no claims" in p for p in problems) else []),
+                      *(["3. If only text, comments or docstrings changed, write a line  NOTHING TO TEST:  and why."] if any("no claims" in p for p in problems) else []),
                       f"Do not loosen a claim to get through; the reviewer sees the claims. {QUIET}"])
 
 
@@ -742,7 +784,7 @@ def on_turn(repo: Repo, call: dict, agent: str):
     if call.get("text", "").lstrip().startswith(TAG):
         return "allow", ""                              # that was the gate's own message coming back as a prompt
     mine = repo.load(session_file(call["session"]))
-    snap = snapshot(repo.root)
+    snap = remember(repo)
     mine.update(turn=snap, text=None, blocks=0)
     first = "base" not in mine
     ticket = call.get("ticket", "")
@@ -762,7 +804,8 @@ def house_rules(repo: Repo) -> str:
             "cmd is one program, no shell. A command that prints a line can use \"expect\": \"that line\" instead of expect_tests. control is one edit to a "
             "file of your work, not to its tests, that must turn the check red. In git, `git add` new files first. "
             f"Try them with:  {python_words(repo)} check --root {quoted(repo.root)}\nThis has its own done_check.py; the repository needs none. "
-            "If only text files changed and there is nothing to run, write no claim but a line NOTHING TO TEST: and why. "
+            "If only text, comments or docstrings changed, write no claim but a line NOTHING TO TEST: and why. "
+            "If you changed what an existing test expects, or removed or skipped one, add a line CHANGED TESTS: which, and why. "
             "If the work is not done, start a line with NOT DONE: and what is missing. That is always accepted. "
             f"{QUIET}")
 
@@ -780,6 +823,17 @@ def work_folder(repo: Repo, call: dict) -> Path:
         if real == repo.root or repo.root in real.parents:
             return real
     return repo.root
+
+
+def waits_for_an_answer(repo: Repo, mine: dict, text: str, strength, changed) -> bool:
+    """Has the agent stopped to ask the person something, rather than handed in? Recorded as a question, never as a pass."""
+    asks = reading.asks_decision(text)
+    if not asks or strength == "state":
+        return False
+    if strength is None or asks == "waits":
+        return True
+    past = oldtests.Past(repo.root, mine.get("turn"), repo.dir / "kept", git)
+    return not more_than_words(repo.root, past, changed)                # it wrote a plan, and asks for a yes
 
 
 def on_stop(repo: Repo, call: dict, agent: str):
@@ -812,12 +866,14 @@ def on_stop(repo: Repo, call: dict, agent: str):
             forget_failures(repo, work, ticket)
         return "allow", ""
     unsaid = strength is None
-    if unsaid and (not changed or call.get("free") or reading.is_question(text)) and not reading.files_claimed(text):
+    named = reading.files_claimed(text)
+    asks = changed and waits_for_an_answer(repo, mine, text, strength, changed)
+    if (unsaid and (not changed or call.get("free") or reading.is_question(text)) and not named) or (asks and not missing_files(repo, work, named)):
         log(repo, **base, decision="no_claim", code="question" if changed else "nothing_changed")
         return "allow", ""
 
     result = result or judge(repo, work, ticket, text, session=call["session"], now_snap=snap, seconds=call.get("seconds"), agent=agent)
-    base.update(files_named=result["files_named"], files_missing=result["files_missing"], claims=result.get("claims"),
+    base.update(files_named=result["files_named"], files_missing=result["files_missing"], claims=result.get("claims"), old_tests=result.get("old_tests"),
                 reused=bool(result.get("reused")), seconds=round(time.monotonic() - started, 1), said=claim)
     if result["ok"]:
         log(repo, **base, decision="pass", code=result["code"])
@@ -900,10 +956,16 @@ def handin(args) -> int:
             forget_failures(repo, work, ticket)
             print(f"{TAG} Recorded as NOT DONE{' for ' + ticket if ticket else ''}: {why}\nDo not move it to review.")
             return 3
-        result = judge(repo, work, ticket, text, wrote=args.wrote, agent=args.agent)
+        honest = kind == "soft" and reading.done_claim(text)[0] != "state"      # "I could not finish the export": the same as at the agent's own stop
+        result = judge(repo, work, ticket, text, wrote=args.wrote, agent=args.agent) if not honest or claims_path(repo, work, ticket).is_file() else None
+        if honest and not (result and result["ok"]):
+            log(repo, **base, decision="not_done", code="said_so", why=words, files_missing=missing_files(repo, work, reading.files_claimed(text)))
+            set_status(repo, ticket, "not_done", words)
+            print(f"{TAG} Recorded as NOT DONE{' for ' + ticket if ticket else ''}, because you write: {words}\nDo not move it to review.")
+            return 3
         why = " / ".join(p.splitlines()[0] for p in result["problems"])
         log(repo, **base, decision="pass" if result["ok"] else "block", code=result["code"], why=why[:300], claims=result.get("claims"),
-            files_named=result["files_named"], files_missing=result["files_missing"], reused=bool(result.get("reused")),
+            files_named=result["files_named"], files_missing=result["files_missing"], reused=bool(result.get("reused")), old_tests=result.get("old_tests"),
             seconds=round(time.monotonic() - started, 1))
         set_status(repo, ticket, "passed" if result["ok"] else "not_done", why or result["code"])
         if result["ok"]:
@@ -936,7 +998,8 @@ def check(args) -> int:
     for note in result["notes"]:
         print(f"{TAG} Note: {note}")
     if result["ok"]:
-        print(f"{TAG} These claims would pass now ({result.get('claims')} checked). Change nothing more and finish; the result is reused.")
+        print(f"{TAG} These claims would pass now ({result.get('claims')} checked). "
+              + ("First settle the note above." if result["notes"] else "Change nothing more and finish; the result is reused."))
         return 0
     print("\n".join([f"{TAG} Would be sent back:", *[f"- {p}" if not p.startswith("  ") else p for p in result["problems"]]]))
     return 1
