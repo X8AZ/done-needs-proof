@@ -1,13 +1,24 @@
-# Locked sessions and checked memory
+# Sealed "done", locked sessions and checked memory
 
-Two add-ons to done-needs-proof. Both run on your own machine and send nothing anywhere.
+Three add-ons to done-needs-proof. They run on your own machine. Nothing leaves it unless you switch stamping on and run `stamp --send`,
+or name a block explorer.
 
+- **Sealed "done".** When your agent says "done", that sentence becomes a numbered record at that moment: who said it, about which session,
+  repository and commit. Later you can check that it is unchanged, and see whether somebody else has checked it. Once it has an outside stamp, so
+  can anyone you give it to.
 - **Locked sessions.** Your AI agent's session log is locked piece by piece while the session still runs. Likely secrets are
   taken out first. Later you can show that a session is the one you locked, or see which piece was changed.
 - **Checked memory.** Short lessons for the next session. A lesson counts as a fact only after somebody other than its author
   has checked it.
 
-A small **connector** (a local MCP server) lets the agent use both. It has no wallet, no key to money and no way to spend.
+A small **connector** (a local MCP server) lets the agent use all three. It has no wallet, no key to money, no way to spend, and no way to
+send a stamp.
+
+See it all once, on a made-up session, in a few seconds (what it needs is under *Try it*):
+
+```
+python3 -m vault tour
+```
 
 ## What it protects
 
@@ -17,7 +28,8 @@ A small **connector** (a local MCP server) lets the agent use both. It has no wa
 | One session has to be shown to someone | `share` gives that session's own key. It opens no other session |
 | One session must become unreadable | `destroy` deletes its only key in this vault. The other sessions stay readable |
 | Somebody edits, swaps, removes or replaces a piece | `verify` names the piece. If the end was cut off, it says how many records are gone and from which piece on |
-| Somebody edits a lesson, or cuts off the block that cancelled it | The memory does not load at all, and says why, as long as the journal or this machine still knows that block (see below) |
+| Somebody edits a "done", dates it back, moves it to another session or removes it | `claim verify` says CHANGED, as long as the cheat cannot rewrite the vault's sealed history. If they can, only an outside stamp helps, and a copy of it that they could not reach (see the table below) |
+| Somebody edits a lesson, or cuts off the block that cancelled it | The memory does not load at all, and says why, as long as the sealed history or this machine still knows that block (see below) |
 | An agent gives its own lesson a verdict | It does not count. A verdict needs the signature of a checker you trust, who is not the author. This holds only if the agent cannot change your list of checkers (see below) |
 
 ## What it does not protect
@@ -27,15 +39,17 @@ A small **connector** (a local MCP server) lets the agent use both. It has no wa
 - **The vault folder itself is not locked.** `owner.key` lies in it, so whoever has the whole vault folder can read everything. Even
   without that key one can still read your lessons, the "done" claims, the names in them and the paths of your logs. Only the
   sessions, and the notes about what was removed from them, are locked.
-- **The seal here is a stand-in.** It is a numbered list in a file in the vault (`journal.jsonl`). It catches mistakes, and people who
-  do not know about that file. It does not show anything against you, the owner, unless the reader kept an older copy of it. An
-  outside stamp is being built in `app/` and is not connected yet.
+- **Without an outside stamp, a seal is only your own word.** The sealed history is a database in the vault (`history/`). It catches
+  mistakes, and people who do not know about it. It shows nothing against you, the owner, or against anyone who can write to the vault.
+  An outside stamp does, once it is in a Bitcoin block. Stamping is **off** until you switch it on, and it has never been tried with the
+  real stamp servers.
+- **A verdict is its checker's word.** "PASSED" means that somebody whose key you trust signed that it passed. It does not make a claim true.
 - **Finding secrets is guessing.** It misses some; see the numbers below. Before you share a session, look at
   `scan ID --reveal`: it opens the locked session and shows the likely secrets still in it. `scan LOG` shows only what would be removed
   if the log were locked now, in one go. Names, addresses and other personal data are not looked for.
 - **Your unlocked log stays where it was.** Claude Code keeps its logs under `~/.claude/projects`. This tool never deletes them.
-- **Someone who controls your account** can read the owner key and the logs themselves, rewrite the journal, and add a trusted checker.
-  **An agent with a shell on your account can do that too:** it makes a key, trusts it, and passes its own lessons. Keeping your
+- **Someone who controls your account** can read the owner key and the logs themselves, rewrite the sealed history, and add a trusted checker.
+  **An agent with a shell on your account can do that too (known as M6, and open):** it makes a key, trusts it, and passes its own lessons and claims. Keeping your
   checkers' keys elsewhere does not stop this. What does: run the agent under another account that cannot write to the vault folder.
   Without that, look at who is trusted: `memory load` names every checker with the date and marks new ones, and
   `memory checkers` lists the keys. `memory distrust NAME` takes one back, and lessons that only NAME had passed stop loading.
@@ -44,8 +58,8 @@ A small **connector** (a local MCP server) lets the agent use both. It has no wa
 - **Two names, one person.** An author who also has a trusted checker's key under another name is not noticed.
 - **What you shared is out.** A shared key cannot be called back, and `destroy` does not reach copies or backups.
 - **Text in memory is marked as data, not orders.** A model may still be swayed by it. Checkers should read a lesson with that in mind.
-- Without a key one can see how many pieces a session has, how big they are, and the times in the records, also after `destroy`. The
-  journal in a shared folder also shows how many other records you sealed, and when.
+- Without a key one can see how many pieces a session has, how big they are, and the times in the records, also after `destroy`. The row
+  numbers in a shared folder also show how many other records you sealed in between.
 - The signatures on verdicts are ordinary SSH signatures. They are not post-quantum. The locks are.
 
 ## The two keys: read this once
@@ -81,10 +95,13 @@ reach into a backup.
 ## Try it in five minutes
 
 You need Python 3.11 or newer on Linux (tested with 3.13; macOS should work and was not tried; Windows does not), `age` and `age-keygen` 1.3 or newer (`age --version`; many systems still ship 1.1 or
-1.2), and for memory `ssh-keygen`. Get age from <https://github.com/FiloSottile/age/releases>, or with
+1.2), and for verdicts `ssh-keygen`. The tour, and outside stamps, also need `pip install -r app/requirements-stamp.txt`. Get age from <https://github.com/FiloSottile/age/releases>, or with
 `go install filippo.io/age/cmd/...@v1.3.2`. If the tools are not on the PATH, set `DONE_VAULT_TOOLS` to their folder.
 
-Run this from the top folder of this repository. It uses a throw-away vault.
+`python3 -m vault tour` walks through the whole path by itself. It uses the same code as a real vault, except that its stamp servers and its
+"Bitcoin" are a stand-in on your own machine, so its stamp is practice and proves nothing outside.
+
+To do it by hand, run this from the top folder of this repository. It uses a throw-away vault.
 
 ```
 export DONE_VAULT=/tmp/try/vault && mkdir -p /tmp/try/usb
@@ -102,6 +119,23 @@ python3 -m vault verify $ID                      # RESULT   The same as what was
 
 printf x >> /tmp/try/vault/store/$ID/000002.age  # now spoil the second piece
 python3 -m vault verify $ID                      # CHANGED  piece 2 was changed
+```
+
+A "done", with a checker of your own:
+
+```
+printf 'working\n12 tests pass\n' > /tmp/try/log2.txt
+python3 -m vault add /tmp/try/log2.txt
+S=$(python3 -m vault list | tail -1 | cut -d' ' -f1)
+python3 -m vault done "All 12 tests pass: pytest -q" --author my-agent --session $S --commit 4b825dc642cb
+python3 -m vault claim verify 1                  # Verdict: NONE YET
+ssh-keygen -q -t ed25519 -N '' -f /tmp/try/amy
+python3 -m vault memory trust amy /tmp/try/amy.pub
+python3 -m vault claim verdict 1 --verdict failed --checker amy --key /tmp/try/amy --how "ran it: 11 pass"
+python3 -m vault claim list                      # verdict FAILED
+python3 -m vault claim give 1 /tmp/try/claim.json
+sed -i 's/All 12 tests/All 99 tests/' /tmp/try/claim.json
+python3 -m vault claim check /tmp/try/claim.json   # CHANGED  the words of claim 1 are not the ones that were sealed
 ```
 
 Memory, with one lesson and one checker:
@@ -145,13 +179,83 @@ pip install -r vault/requirements-connector.txt
 
 | Tool | What it does |
 |---|---|
-| `seal_done` | Locks what is new in the running session, then seals the agent's "done" with the commit and the session, before anyone checks it |
+| `seal_done` | Locks what is new in the running session, then seals the agent's "done" with the commit, the repository and the session, before anyone checks it |
 | `save_lesson` | Writes a lesson down as **not checked** |
 | `load_memory` | The checked lessons, within a size limit. With `seen`, it refuses a memory from which later blocks were cut off |
-| `verify_record` | Is this claim, session or memory unchanged? |
+| `verify_record` | Is this claim, session or memory unchanged? For a claim also: what is its verdict? |
 
-Trusting a checker, giving a verdict, sharing and destroying are not in it. Those are commands for a person. The author's name comes
+Trusting a checker, giving a verdict, stamping, sharing and destroying are not in it. Those are commands for a person. The author's name comes
 from your settings, so an agent cannot pick another one through the connector. One author can have at most 100 lessons waiting for a check.
+
+## A sealed "done"
+
+The record of a claim holds: a salted fingerprint of its words, the session, the pieces of the log it covers (those locked since the last claim
+of that session), the session's newest record, the repository and commit as the agent gave them, who said it, and when. The words lie beside it,
+in `done/words/`, with likely secrets taken out. A corrected claim is a new record; the old one stays.
+
+A **verdict** is a record too. It repeats what the claim's record says and is signed with the checker's key, so it fits no other claim. Its
+checker must be trusted (`memory trust`, the same list as for lessons) and must not be the author. `claim list` shows for each claim `NONE YET`,
+`PASSED` or `FAILED`. A checker's last word counts, and one failure outweighs a pass by somebody else. With `--evidence` you can name a file,
+whose fingerprint is kept. If that file is a verdict row of the app (`python3 -m app receipt`), it must name the claim's commit and say the same
+as you. The row's own proof is not checked there; use `python3 -m app.verify row` for that.
+
+**What the output means.**
+
+| It says | It shows | It does not show |
+|---|---|---|
+| "by the clock of the machine that sealed it" | to you: this claim has not changed since it was sealed on your machine | anything to anyone else |
+| "its outside stamp is only promised so far" | the same: anybody can type such a promise | |
+| "Bitcoin block N", with a date | to anyone: this claim existed by that date and has not changed since | that the claim is true, or that it was not made earlier |
+
+**Exit codes** of `claim verify` and `claim check`: 1 changed, 3 no sign of a change but something is not protected or a date has no support, 0
+unchanged. They say nothing about the verdict: a claim that FAILED its check and is unchanged gives 0.
+
+**Giving one away.** `claim give N FILE` writes one file with the claim, its words, the session's record it names, its verdicts and all proofs.
+The reader runs `claim check FILE --explorer URL`, and needs neither your vault nor you. A reader cannot tell what you left out, such as a failed
+verdict, and the output says so. The reader names the checkers they trust with `--checker KEY.pub`.
+
+### Breaking it on purpose
+
+Five ways to cheat with a claim, each made in a vault where everything was stamped. The tests make every one of them again
+(`tests/test_done.py`, `TABLE`).
+
+| What was done | With an editor | Also linked up and sealed again | Whole history rebuilt and stamped anew, nobody kept anything | The same, but somebody kept a copy of the stamps |
+|---|---|---|---|---|
+| edited after sealing | CHANGED | CHANGED | missed | CHANGED |
+| dated back | CHANGED | CHANGED | DATE | CHANGED |
+| moved to another session | CHANGED | CHANGED | missed | CHANGED |
+| verdict put on another claim | CHANGED | CHANGED | NO VERDICT | CHANGED |
+| deleted | CHANGED | CHANGED | missed | CHANGED |
+
+*DATE*: the tool says that nothing supports the claim's date. *NO VERDICT*: the verdict is shown as one that does not count, because its signature
+does not fit. *Missed*: it looks like an honest claim that nobody has checked yet. So the third column is what you can do to others, or an agent
+with a shell to you, if nobody keeps a copy of the stamps.
+
+### The outside stamp
+
+Off by default. Look first; this sends nothing and shows every byte that would go out:
+
+```
+python3 -m vault stamp
+```
+
+If you agree, this sends exactly what was shown, and nothing that was written since:
+
+```
+DONE_VAULT_STAMP=opentimestamps python3 -m vault stamp --send
+```
+
+- 32 bytes go to the public OpenTimestamps servers. No text, name, session or commit is in them, and they cannot be turned back into any. The
+  servers see your internet address and the time. A further fingerprint goes into the Bitcoin chain, where it stays for ever.
+- It costs nothing and needs no account, wallet or key.
+- It takes some hours. Run the second command again later: it asks for the finished proof. If there is none after a day, it sends the same 32 bytes again.
+- Then name a block explorer once: `claim verify N --explorer https://blockstream.info/api`. It is asked for a Bitcoin block by its number and
+  told nothing else. The block's header is kept in the vault, so later looks need no network.
+- **Give somebody else a copy of `history/stamps/`** in the vault. It names nothing of yours. Against you, only a copy you cannot reach counts.
+  `--stamps FOLDER` lays it beside the vault or beside a claim file.
+
+There is no timer: nothing is stamped unless you run the command. **Not tried:** the real servers and a real explorer. The tests use the stand-in
+from `app/`, spoken to with the real library. The history is the one of the app, so `python3 -m app.verify history --data VAULT/history` reads it too.
 
 ## How memory decides
 
@@ -212,7 +316,7 @@ Known to get through:
 - formats nobody here thought of.
 
 **Time and size**, on 24.6 MB of real helper-agent logs (23 files; totals only, nothing from them is in this repository). For each MB of log:
-about 1.8 seconds of processor time to clean, lock and seal; 0.04 seconds to unlock and check; 0.23 MB stored in pieces of 256 KB, or 0.43 MB in
+about 1.8 seconds of processor time to clean, lock and seal (measured with an earlier, simpler seal); 0.04 seconds to unlock and check; 0.23 MB stored in pieces of 256 KB, or 0.43 MB in
 pieces of 8 KB. Every piece carries about 1.7 KB of lock, so many tiny pieces cost space. The detector took something out 150 times, 6 for
 each MB. The author looked at the most frequent ones and nearly all were false alarms, such as links and file names. Nobody knows how many
 real secrets were in those logs, so nothing can be said about misses there.
@@ -220,12 +324,17 @@ real secrets were in those logs, so nothing can be said about misses there.
 **Tokens.** The index of a memory with 100 made-up lessons is 5,850 bytes, 2,379 tokens, and shows 32 of the 100; the rest are found
 with `--about WORD`. The middle one of the 23 logs had filled 166,863 tokens of its model's context by its own count. So loading the memory costs
 about a seventieth of rereading one such session. This says nothing about whether the lessons are as useful as the session. That was not
-measured. Checking and loading those 100 lessons took 2.8 seconds.
+measured. Checking and loading those 100 lessons took 1.9 seconds.
+
+**The sealed history.** Sealing takes about 5 ms for each record. One "done" with its session takes 0.2 seconds in a vault with 1,000 sealed records
+and 0.9 seconds with 10,000, because the whole history is checked first. This was on a busy machine.
+
+**The tests of the claims.** MUTANTS
 
 Not measured: any effect on an agent's work; other machines; logs from other tools than Claude Code. The connector was tried with the official
 Python client and once with a real Claude Haiku session.
 
-Recount: `python3 -m vault.measure secrets vault/results/planted_*.json.gz`, `python3 vault/results/rescore.py` (first looks), and
+Recount: `python3 -m vault.tests.mutants` (slow), `python3 -m vault.measure history 1000`, `python3 -m vault.measure secrets vault/results/planted_*.json.gz`, `python3 vault/results/rescore.py` (first looks), and
 `python3 -m vault.measure logs YOUR-LOGS...`. The raw figures are in `results/`.
 
 ## Storage places
@@ -247,10 +356,13 @@ Be careful with personal data on a public chain, even locked: it cannot be taken
 
 Everything sealed here goes through four calls in `seals.py`: `seal(fingerprint, history)` gives a proof for 32 bytes, `check(fingerprint, proof)`
 says what it is worth, `newer(fingerprint, proof)` fetches a more complete one, `sealed(history)` lists what was sealed in one history, so that
-a missing end is noticed. `history` is the fingerprint of the first record. A sealer that cannot list may answer `None`; then a missing end is noticed
-only by a machine that has seen it. Only fingerprints of whole records are handed over, never text. Every record has a random salt, so nobody who
-sees only the sealer's side can find the text by guessing. Whoever has the record has the salt too. The fingerprint of a whole log (`log-line ID`) uses the same formula as the
-sealed history in `app/`, so the same line works in a commit message there.
+a missing end is noticed. `history` is the fingerprint of the chain's first record, or for the claims a fixed one, so that it is also noticed when all of
+them are gone. A sealer that cannot list may answer `None`; then a missing end is noticed only by a machine that has seen it.
+
+Two sealers are here. `SealedHistory` keeps rows in a database of the vault's own, with the code of `app/`. `Carried` is for a reader who was given proofs.
+Only fingerprints of whole records are handed over, never text. Every record has a random salt, so nobody who sees only the sealer's side can find the
+text by guessing. Whoever has the record has the salt too. The fingerprint of a whole log (`log-line ID`) uses the same formula as the sealed history in
+`app/`, so the same line works in a commit message there.
 
 ## Files
 
@@ -260,10 +372,11 @@ sealed history in `app/`, so the same line works in a commit message there.
 | `age.py` | Calls the published age programs. There is no cryptography of our own |
 | `sessions.py` | Pieces, keys, notes, sharing, destroying, recovering, checking |
 | `chain.py`, `seals.py`, `base.py` | Numbered records, the sealer agreement, small helpers |
-| `memory.py`, `done.py` | Lessons and verdicts; sealed "done" claims |
+| `memory.py`, `done.py` | Lessons and their verdicts; sealed "done" claims and theirs |
+| `tour.py` | The whole path once, on a made-up session |
 | `connector.py` | The MCP server |
 | `storage.py` | Storage places and prices |
 | `measure.py`, `results/` | The measurements above |
 
 Tests: `python3 -m pytest vault/tests`. They stop with a message if age 1.3 is missing. A test fails if any Python program in it, the commands
-and the connector included, tries to use the network. The `age` and `ssh-keygen` programs are not watched.
+and the connector included, tries to use the network. Tests with the stand-in for the stamp servers may use `127.0.0.1`, and nothing else. The `age` and `ssh-keygen` programs are not watched.

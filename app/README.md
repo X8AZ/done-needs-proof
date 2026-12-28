@@ -40,6 +40,7 @@ found by reading the change. After fixes it was 24 of 26, no longer blind. `resu
 4. `rules.py` adds what the checker does not look at: a changed checker or configuration, edited files of expected answers,
    files that would replace a real module, claims whose answer is already written down or that are only seen to depend on a data file the change brings.
 5. `history.py` (rows, links, Merkle tree), `stamp.py` (the outside stamp) and `verify.py` (the checker) are the sealed history.
+   `vault/` uses the same code for a history of its own, in another database, with rows of the kind "sealed".
 6. `review.py` may add a second vendor's objection. `worker.decide` looks at the claims first; no opinion can turn a
    failure around or count as an approval.
 

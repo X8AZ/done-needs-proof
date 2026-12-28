@@ -4,6 +4,7 @@
     python3 -m vault.measure pack FOLDER OUT.json.gz
     python3 -m vault.measure logs FILE...        [--piece=BYTES] time and size on real logs; prints totals only, never their content
     python3 -m vault.measure memory OUT.txt      make a memory of 100 made-up checked lessons, time it, write its index to OUT.txt
+    python3 -m vault.measure history [N]         what the sealed history costs: N rows (1,000), one "done" on top, and a look at it
     python3 -m vault.measure words LOG           print what was said and shown in a session, without the log's own bookkeeping
 """
 
@@ -195,6 +196,31 @@ def memory(out: str, n: int = 100) -> dict:
                 "everything, bytes": len(m.load(10**7).encode())}
 
 
+def history(n: int = 1000) -> dict:
+    from vault.base import sha                              # here, because rescore.py runs this file beside an old copy that has no such parts
+    from vault.done import Claims
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["DONE_VAULT_STATE"] = f"{tmp}/state"
+        vault, times = Vault(Path(tmp) / "v"), []
+        vault.init(Path(tmp) / "recovery.key")
+        for i in range(n):
+            at = time.perf_counter()
+            vault.sealer.seal(sha(str(i).encode()), sha(b"one"))
+            times.append(time.perf_counter() - at)
+        log = Path(tmp) / "log.txt"
+        log.write_text("working\n" * 100)
+        vault = Vault(vault.folder)                         # as a new program would
+        session = vault.start(log)
+        vault.add(session)
+        out, claims = {"rows": n, "ms to seal one record, median": round(1000 * statistics.median(times), 1)}, Claims(Vault(vault.folder))
+        for what, step in (("ms for one done, with its session", lambda: claims.seal("The work is done now", "", "ann", session)),
+                           ("ms to check it, in a new program", lambda: Claims(Vault(vault.folder)).verify(1))):
+            at = time.perf_counter()
+            step()
+            out[what] = round(1000 * (time.perf_counter() - at))
+        return out
+
+
 def main(argv: list[str]) -> int:
     what, rest = argv[0] if argv else "", argv[1:]
     if what == "secrets" and rest:
@@ -207,6 +233,8 @@ def main(argv: list[str]) -> int:
         print(json.dumps(logs(rest, size), indent=1))
     elif what == "memory" and rest:
         print(json.dumps(memory(rest[0]), indent=1))
+    elif what == "history":
+        print(json.dumps(history(*map(int, rest)), indent=1))
     elif what == "words" and rest:
         print(words(Path(rest[0]).read_bytes()))
     else:

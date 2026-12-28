@@ -10,9 +10,12 @@ import secrets
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from app.history import moment
+from app.verify import DRIFT, LATE, day
 from vault.base import FIRST, VaultError, append_line, canonical, now, sha, write
-from vault.seals import Sealer, SealError
+from vault.seals import Sealer, SealError, Standing
 
+SLACK = 600             # seconds between a record and its seal, or by which a clock may be set back, that nobody is told about
 PARTS = {"v", "chain", "n", "ts", "kind", "body", "salt", "prev"}
 
 
@@ -50,23 +53,54 @@ def read(raw: bytes) -> Record:
 
 @dataclass
 class Findings:
-    """changed: [(record number, what)]: proof of a change or a loss. open: not protected yet. notes: worth knowing."""
+    """changed: [(record number, what)]: proof of a change or a loss. open: not protected yet. dates: dates that are false, or that nothing
+    supports. notes: worth knowing."""
     changed: list[tuple[int, str]] = field(default_factory=list)
     open: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    dates: list[str] = field(default_factory=list)
     gone: int = 0                       # how many sealed records are missing
 
     @property
     def code(self) -> int:
-        return 1 if self.changed else 3 if self.open else 0
+        return 1 if self.changed else 3 if self.open or self.dates else 0
 
     def text(self) -> str:
         lines = [f"CHANGED  {what}" for _, what in sorted(self.changed)[:20]]
         if len(self.changed) > 20:
             lines.append(f"CHANGED  ... and {len(self.changed) - 20} more")
-        lines += [f"NOT YET  {o}" for o in self.open[:20]] + [f"note     {n}" for n in self.notes[:20]]
+        lines += [f"{word:<8} {x}" for word, found in (("DATE", self.dates), ("NOT YET", self.open), ("note", self.notes)) for x in found[:20]]
         return "\n".join([*lines, {0: "RESULT   The same as what was sealed.", 1: "RESULT   NOT the same as what was sealed.",
-                                   3: "RESULT   No sign of a change, but not all of it is protected (see NOT YET)."}[self.code]])
+                                   3: "RESULT   No sign of a change, but not all of it is protected (see NOT YET and DATE)."}[self.code]])
+
+
+def set_back(earlier: str, later: str) -> bool:
+    try:
+        return moment(later) < moment(earlier) - SLACK
+    except ValueError:
+        return False                                    # said by weigh()
+
+
+def weigh(found: Findings, r: Record, s: Standing) -> bool:
+    """Write down what the seal says about a record, and whether the record's own date fits. False if it is the seal of something else."""
+    if s.kind == "wrong":
+        found.changed.append((r.n, f"record {r.n} is not the one that was sealed: {s.says}"))
+        return False
+    if s.kind != "sealed":
+        found.open.append(f"record {r.n}: {s.says}")
+    try:
+        own = moment(r.ts)
+    except ValueError:
+        found.dates.append(f"record {r.n} has no readable date")
+        return True
+    if s.row and own > s.row + SLACK or s.block and own > s.block + DRIFT:
+        found.dates.append(f"record {r.n} is dated {r.ts}, but was there already on {day(s.block or s.row)}: its date is false")
+    elif s.row and own < s.row - SLACK:
+        found.dates.append(f"record {r.n} is dated {r.ts}, but was sealed only on {day(s.row)}: it was dated back, or sealed late, or a clock was wrong. "
+                           "Go by the later date")
+    elif s.block and own < s.block - LATE:
+        found.dates.append(f"record {r.n} is dated {r.ts}, but nothing outside shows that it was there before {day(s.block)}. Go by the later date")
+    return True
 
 
 def pin(text: str) -> tuple[int, str]:
@@ -81,8 +115,11 @@ def pin(text: str) -> tuple[int, str]:
 
 
 class Chain:
-    def __init__(self, folder: Path, name: str, sealer: Sealer):
-        self.folder, self.name, self.sealer = Path(folder), name, sealer
+    """`only`: there is one chain of this name in a vault. Its history is then named after it and not after its first record, so that it
+    is noticed also when the whole chain was thrown away or started over."""
+
+    def __init__(self, folder: Path, name: str, sealer: Sealer, only: bool = False):
+        self.folder, self.name, self.sealer, self.only = Path(folder), name, sealer, only
         self.file = self.folder / "records.jsonl"
 
     def raws(self) -> list[bytes]:
@@ -98,6 +135,10 @@ class Chain:
             except VaultError:
                 raise VaultError(f"record {i} of {self.name} was changed or is damaged") from None
         return out
+
+    def history(self) -> bytes:
+        raws = [] if self.only else self.raws()
+        return sha(self.name.encode()) if self.only else sha(raws[0]) if raws else b""
 
     def draft(self, kind: str, body: dict) -> dict:
         records = self.records()
@@ -127,14 +168,13 @@ class Chain:
 
     def seal(self) -> list[str]:
         """Hand over what has no proof yet, and fetch better proofs. Returns what went wrong: the records are kept either way."""
-        problems, raws = [], self.raws()
-        first = sha(raws[0]) if raws else b""
+        problems, raws, of = [], self.raws(), self.history()
         for n, raw in enumerate(raws, 1):
             old, mark = self.proof(n), sha(raw)
             try:
                 if old and self.sealer.check(mark, old).kind != "waiting":
                     continue
-                new = self.sealer.newer(mark, old) if old else self.sealer.seal(mark, first)
+                new = self.sealer.newer(mark, old) if old else self.sealer.seal(mark, of)
                 if new:
                     write(self.proof_file(n), new)
             except (SealError, OSError) as exc:
@@ -144,14 +184,14 @@ class Chain:
 
     def missing(self) -> set[str]:
         """Fingerprints that were sealed in this history and belong to no record here."""
-        raws = self.raws()
-        return set(self.sealer.sealed(sha(raws[0])) or ()) - {sha(raw).hex() for raw in raws} if raws else set()
+        of = self.history()
+        return set(self.sealer.sealed(of) or ()) - {sha(raw).hex() for raw in self.raws()} if of else set()
 
     def check(self, seen: tuple[int, str] | None = None, given_up: frozenset[str] = frozenset()) -> tuple[list[Record | None], Findings]:
         """Every record's own form, number and link, and its seal; and whether the sealer sealed records of this history that are not
         here. `given_up`: missing ones that the owner has accepted as gone."""
         found, out, before, wrong, broken = Findings(), [], FIRST, 0, False
-        raws, seals = self.raws(), set()
+        raws, blocks, damaged, sealed = self.raws(), [], False, 0
         for n, raw in enumerate(raws, 1):
             try:
                 r = read(raw)
@@ -166,19 +206,21 @@ class Chain:
             if r.prev != before:
                 broken = True
                 found.changed.append((n, f"record {n} does not follow from the one before it: one of the two was changed, or one is missing"))
+            if (last := next((x for x in reversed(out) if x), None)) and r.ts < last.ts and set_back(last.ts, r.ts):
+                found.dates.append(f"record {n} is dated {r.ts}, before the one above it ({last.ts}): it was dated back, or a clock was wrong")
             before = r.mark
             proof = self.proof(n)
             if not proof:
                 found.open.append(f"record {n} has no seal")
-            else:
-                s = self.sealer.check(r.fingerprint, proof)
-                if s.kind == "wrong":
-                    wrong += 1
-                    found.changed.append((n, f"record {n} is not the one that was sealed: {s.says}"))
-                elif s.kind != "sealed":
-                    found.open.append(f"record {n}: {s.says}")
-                else:
-                    seals.add(self.sealer.name)
+            elif not damaged:
+                try:
+                    s = self.sealer.check(r.fingerprint, proof)
+                    wrong += not weigh(found, r, s)
+                    sealed += s.kind == "sealed"
+                    blocks += [s.block] if s.block else []
+                except SealError as exc:                # said once, and no seal is worth anything then
+                    damaged = True
+                    found.changed.append((n, str(exc)))
             out.append(r)
         missing = self.missing() - given_up
         if len(missing) > wrong:                        # a changed record is missing in its old form too, and is named above
@@ -195,5 +237,7 @@ class Chain:
                 found.changed.append((n, f"record {n} was seen before and is gone: the history now ends at {len(raws)}"))
             elif n < 1 or sha(raws[n - 1]).hex() != mark:
                 found.changed.append((n, f"record {n} is not the one that was seen before"))
-        found.notes += [f"sealed by the {s}" for s in seals]
+        if sealed:
+            found.notes.append(f"{sealed} of {len(raws)} records are in the {self.sealer.name}, and {len(blocks) or 'none'} of them in a Bitcoin block"
+                               + (f", the last since {day(max(blocks))}" if blocks else ": their dates are only that machine's own word"))
         return out, found

@@ -64,3 +64,16 @@ def three(vault, log):
         vault.add(s)
     vault.close(s)
     return s
+
+
+@pytest.fixture
+def calendar(monkeypatch):
+    """The stand-in for the stamp servers, for Bitcoin and for a block explorer, on 127.0.0.1 and nowhere else."""
+    pytest.importorskip("opentimestamps", reason="pip install -r app/requirements-stamp.txt")
+    monkeypatch.setenv("NETWORK_LOOPBACK", "1")
+    from app import stamp
+    from app.tests.fake_calendar import FakeCalendar
+    monkeypatch.setattr(stamp, "LEAST_WORK", 0)                 # its blocks have next to no work in them
+    c = FakeCalendar()
+    yield c
+    c.http.shutdown()

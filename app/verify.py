@@ -110,6 +110,8 @@ def check_chain(found: Findings, book: str, raws: list[bytes], now: float) -> li
         run = run if type(run) is int else 0
         if row["kind"] == "started":
             open_runs[n] = row
+        elif row["kind"] == "sealed" and set(row["body"]) == {"fingerprint", "history"}:
+            pass                                    # a record that is kept elsewhere (vault/): it is no run and needs no ending
         elif row["kind"] in history.ENDS and run in open_runs:
             began = open_runs.pop(run)["body"]
             verdicts |= {run} if row["kind"] == "verdict" else set()
@@ -239,10 +241,12 @@ def load(data: Path, folders: list[Path]) -> tuple[dict, list]:
         kept = db.execute("select seal, proof from stamps").fetchall()
     finally:
         db.close()
-    books = {b: [bytes(r) for book, _, r in rows if book == b] for b in {book for book, _, _ in rows}}
+    def raw(cell) -> bytes:                         # someone who edits the database by hand may leave text or a number
+        return cell if isinstance(cell, bytes) else str(cell).encode()
+    books = {b: [raw(r) for book, _, r in rows if book == b] for b in {book for book, _, _ in rows}}
     if strange := set(books) - set(history.BOOKS):
         raise ValueError(f"unknown history {', '.join(map(str, strange))}")
-    stamps = [("database", Seal.read(bytes(seal)), bytes(proof)) for seal, proof in kept]
+    stamps = [("database", Seal.read(raw(seal)), raw(proof)) for seal, proof in kept]
     return books, stamps + [s for folder in folders for s in load_stamps(folder)]
 
 

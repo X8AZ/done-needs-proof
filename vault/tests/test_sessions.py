@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import signal
+import sqlite3
 import subprocess
 import sys
 import time
@@ -14,7 +15,7 @@ import pytest
 
 from vault import age, storage
 from vault.base import VaultError, canonical, sha
-from vault.seals import Journal, SealError, Standing
+from vault.seals import Carried, SealError, SealedHistory, Standing
 from vault.sessions import Shared, Vault, pack, salted, unpack
 from vault.tests.conftest import line
 
@@ -191,7 +192,7 @@ def test_cut_off_tail(vault, three):
     assert "the last records are gone" in said(vault.verify(three))
     for n in (3, 4):
         (folder / "proofs" / f"{n:06}").unlink()
-    found = vault.verify(three)                                                  # the journal knows that there were more
+    found = vault.verify(three)                                                  # the history knows that there were more
     assert found.code == 1 and "the last records are gone: 2 more were sealed" in said(found) and "piece 3" in said(found)
     vault.sealer.sealed = lambda history: None                                   # a sealer that cannot tell
     found = vault.verify(three)
@@ -199,18 +200,19 @@ def test_cut_off_tail(vault, three):
     assert "was seen before and is gone" in said(vault.verify(three, seen=(seen.n, seen.mark)))
 
 
-def test_a_rewritten_journal_is_caught_with_an_older_copy(vault, three, tmp_path):
-    shutil.copy(vault.folder / "journal.jsonl", tmp_path / "mine.jsonl")
-    vault.share(three, tmp_path / "out")
-    out = tmp_path / "out"
+def test_a_rewritten_history_is_caught_with_an_older_copy(vault, three, tmp_path):
+    vault.share(three, out := tmp_path / "out")
+    shutil.copy(out / "history.jsonl", tmp_path / "mine.jsonl")
     rewrite(out, lambda rows: rows[0].update(ts="2020-01-01T00:00:00Z"))
-    (out / "journal.jsonl").unlink()
-    forged = Journal(out / "journal.jsonl")
+    forged = SealedHistory(tmp_path / "forged")
     for n, raw in enumerate((out / "records.jsonl").read_bytes().splitlines(), 1):
         first = first if n > 1 else sha(raw)
         (out / "proofs" / f"{n:06}").write_bytes(forged.seal(sha(raw), first))
-    assert Shared(out, out / "key.txt").verify().code == 0                       # the sender's own journal shows nothing against the sender
-    assert Shared(out, out / "key.txt", Journal(tmp_path / "mine.jsonl")).verify().code == 1
+    (out / "history.jsonl").write_bytes(b"".join(r + b"\n" for r in forged.rows))
+    found = Shared(out, out / "key.txt").verify()                                # the sender's own history shows nothing against the sender, and that is said
+    assert found.code == 3 and not found.changed and "no outside stamp" in found.text() and "2020" in " ".join(found.dates)
+    assert Shared(out, out / "key.txt", Carried(tmp_path / "mine.jsonl")).verify().code == 1
+    assert "not in the copy of the history" in cli(vault, "verify", out, "--key", out / "key.txt", "--history", tmp_path / "mine.jsonl", ok=1)
 
 
 def test_a_readable_copy_is_compared_piece_by_piece(vault, three):
@@ -242,7 +244,9 @@ def test_share_one_session_and_no_other(vault, three, tmp_path):
     out = tmp_path / "out"
     assert "NOT locked" in vault.share(three, out)
     reader = Shared(out, out / "key.txt")
-    assert reader.verify().code == 0 and reader.read() == vault.read(three)
+    assert reader.verify().code == 3 and reader.read() == vault.read(three)       # nothing was changed, but it is only the sender's word:
+    assert not reader.verify().changed and all("no outside stamp" in x for x in reader.verify().open)
+    assert s2 not in (out / "history.jsonl").read_text() and len((out / "history.jsonl").read_bytes().splitlines()) == 4        # only this session's rows
     assert str(tmp_path) not in "".join(p.read_text("latin-1") for p in out.rglob("*") if p.is_file())      # no paths of this machine
     with pytest.raises(VaultError):
         age.unlock(piece(vault, s2, 1).read_bytes(), age.read_secret(out / "key.txt"))
@@ -381,18 +385,26 @@ def test_a_sealer_that_fails_or_takes_its_time(vault, log):
     assert all(type(f) is bytes and len(f) == 32 for f in slow.given)           # fingerprints are all that is ever handed over
 
 
-def test_the_journal_takes_fingerprints_only_and_notices_edits(tmp_path):
-    j = Journal(tmp_path / "j")
+def test_the_history_takes_fingerprints_only_and_notices_edits(tmp_path):
+    h = SealedHistory(tmp_path / "h")
     for bad in ((b"the text itself", sha(b"h")), (sha(b"a"), b"the name of it")):
         with pytest.raises(TypeError):
-            j.seal(*bad)
-    a, b = j.seal(sha(b"a"), sha(b"h")), j.seal(sha(b"b"), sha(b"h"))
-    assert j.seal(sha(b"a"), sha(b"h")) == a and len(j.rows()) == 2 and j.sealed(sha(b"h")) == [sha(b"a").hex(), sha(b"b").hex()]
-    assert j.check(sha(b"a"), a).kind == "sealed" and j.check(sha(b"b"), a).kind == "wrong"
-    for bad in (b"", b"[]", b"{}", b'{"is":"x","journal line":99}', b'{"is":"x","journal line":0}', b'{"is":"x","journal line":true}'):
-        assert j.check(sha(b"a"), bad).kind == "wrong"
-    (tmp_path / "j").write_bytes((tmp_path / "j").read_bytes().replace(sha(b"a").hex().encode(), sha(b"c").hex().encode()))
-    assert j.check(sha(b"b"), b).kind == "wrong"
+            h.seal(*bad)
+    a, b = h.seal(sha(b"a"), sha(b"h")), h.seal(sha(b"b"), sha(b"h"))
+    assert h.seal(sha(b"a"), sha(b"h")) == a and len(h.load()) == 2 and h.sealed(sha(b"h")) == [sha(b"a").hex(), sha(b"b").hex()]
+    assert SealedHistory(tmp_path / "h").load() == h.rows                        # what was kept in mind while writing is what is on the disk
+    assert h.check(sha(b"a"), a).kind == "sealed" and h.check(sha(b"b"), a).kind == "wrong"
+    row = json.loads(json.loads(a)["row"])
+    for bad in (b"", b"[]", b"{}", a[:-3], a.replace(b'"stamp":""', b'"stamp":"%"'), canonical({"row": canonical({**row, "seq": 99}).decode(), "stamp": ""}),
+                canonical({"row": canonical({**row, "seq": 0}).decode(), "stamp": ""}), canonical({"row": canonical({**row, "body": {}}).decode(), "stamp": ""})):
+        assert h.check(sha(b"a"), bad).kind == "wrong", bad
+    db = sqlite3.connect(h.file)
+    with db:
+        db.execute("update history set row = replace(cast(row as text), ?, ?) where seq = 1", (sha(b"a").hex(), sha(b"c").hex()))
+    db.close()
+    with pytest.raises(SealError, match="does not follow from the row before"):
+        h.check(sha(b"b"), b)
+    assert h.sealed(sha(b"h")) is None
 
 
 def test_planned_storage_is_off(three, vault):
@@ -447,7 +459,7 @@ def test_command_line(vault, log, tmp_path):
     assert WORD not in cli(vault, "read", s)
     cli(vault, "verify", s)
     cli(vault, "share", s, tmp_path / "o")
-    cli(vault, "verify", tmp_path / "o", "--key", tmp_path / "o/key.txt")
+    cli(vault, "verify", tmp_path / "o", "--key", tmp_path / "o/key.txt", ok=3)
     assert "[NOT BUILT]" in cli(vault, "prices", s)
     assert "Session-Log: " in cli(vault, "log-line", s)
     cli(vault, "drill", "--recovery", tmp_path / "usb/recovery.key")

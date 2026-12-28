@@ -15,10 +15,17 @@
     python3 -m vault recover --with FILE --new-recovery FILE    after losing one of the two keys
     python3 -m vault log-line ID                   the Session-Log line for a commit message
     python3 -m vault prices [ID]                   what outside storage would cost (none of it is built)
-    python3 -m vault done CLAIM --author NAME [--commit ID] [--session ID]
+    python3 -m vault tour                          the whole path once, on a made-up session, in a folder that is thrown away
+    python3 -m vault done CLAIM --author NAME [--commit ID] [--repository NAME] [--session ID]
+    python3 -m vault claim list | verify N         the claims with their verdicts; one of them: is it what was sealed, since when, who checked it
+    python3 -m vault claim verdict N --verdict passed|failed --checker NAME --key KEY --how WORDS [--evidence FILE]
+    python3 -m vault claim give N FILE             one claim with its proofs in one file, for somebody else
+    python3 -m vault claim check FILE [--explorer URL] [--stamps FOLDER] [--checker KEY.pub] [--session FOLDER]     what that person runs
+    python3 -m vault stamp [--send]                show what an outside stamp would send; --send sends exactly that (off unless switched on)
     python3 -m vault memory save | show | check | cancel | load | verify | trust | checkers | distrust | accept-older     (each has --help)
     python3 -m vault connector --author NAME       the MCP server
 
+verify and claim verify also take --explorer URL (asked for Bitcoin blocks by number, nothing else), --headers FILE and --stamps FOLDER.
 The vault is ~/.done-vault, or --vault FOLDER before the command, or DONE_VAULT.
 Exit code: 0 good; 1 something was changed; 2 it could not be done; 3 no sign of a change, but not all of it is protected.
 """
@@ -29,16 +36,20 @@ import argparse
 import os
 import sys
 import time
+from dataclasses import replace
 from pathlib import Path
 
+from app.history import sha
+from app.settings import Settings
+from app.stamp import StampError
 from vault import storage
 from vault.base import VaultError
 from vault.chain import pin
-from vault.done import Claims
+from vault.done import Claims, check_file
 from vault.memory import LIMIT, Memory, quoted
 from vault.redact import Cleaner, summary
-from vault.seals import Journal
-from vault.sessions import Shared, Vault, encode, known_values, lines_of
+from vault.seals import Carried, SealedHistory
+from vault.sessions import Shared, Vault, came_with, encode, known_values, lines_of
 
 
 def parser() -> argparse.ArgumentParser:
@@ -62,8 +73,11 @@ def parser() -> argparse.ArgumentParser:
     cmd("add", "log", known=known, form=form)
     cmd("close", "session", known=known)
     cmd("list"), cmd("removed", "session")
+    look = {"explorer": {"default": "", "help": "an Esplora block explorer, for example https://blockstream.info/api"},
+            "headers": {"default": "", "help": "a file with Bitcoin block headers, 160 hex digits each"},
+            "stamps": {"action": "append", "default": [], "help": "a folder with a copy of the stamps that was kept somewhere else"}}
     for name in ("verify", "read"):
-        cmd(name, "session", key=text, journal={"default": "", "help": "your own older copy of the sender's journal"},
+        cmd(name, "session", key=text, history={"default": "", "help": "your own older copy of the sender's history.jsonl"}, **look,
             seen={"default": "", "help": "a record you saw before: NUMBER:FINGERPRINT"}, text={"default": "", "help": "a readable copy to compare with"})
     cmd("share", "session", "folder", to={"default": "", "help": "the reader's public key, or a file with it"})
     cmd("destroy", "session", yes=flag)
@@ -71,7 +85,18 @@ def parser() -> argparse.ArgumentParser:
     cmd("recover", with_={"required": True, "dest": "left"}, new_recovery=needed)
     cmd("log-line", "session")
     cmd("prices").add_argument("session", nargs="?")
-    cmd("done", "claim", author=needed, commit=text, session=text, replaces={"type": int, "default": 0})
+    cmd("tour")
+    cmd("stamp", send=flag)
+    cmd("done", "claim", author=needed, commit=text, repository=text, session=text, replaces={"type": int, "default": 0})
+    claim, number = sub.add_parser("claim").add_subparsers(dest="claim", required=True), {"type": int}
+    cmd("list", under=claim)
+    cmd("verify", under=claim, **look).add_argument("n", **number)
+    cmd("verdict", under=claim, verdict={"required": True, "choices": ["passed", "failed"]}, checker=needed, key=needed, how=needed,
+        evidence={"default": "", "help": "a file that shows it; a verdict row of the app is compared with the claim"}).add_argument("n", **number)
+    give = cmd("give", under=claim)
+    give.add_argument("n", **number), give.add_argument("file")
+    cmd("check", "file", under=claim, checker={"action": "append", "default": [], "help": "the public key of a checker you trust"},
+        session={"default": "", "help": "the shared session that belongs to it"}, **look)
     cmd("connector", author=needed, limit={"type": int, "default": LIMIT})
     mem = sub.add_parser("memory").add_subparsers(dest="memory", required=True)
     cmd("save", "lesson", under=mem, evidence=needed, author=needed, builds_on=many, replaces=text)
@@ -159,14 +184,68 @@ def memory(vault: Vault, a) -> int:
     return 0
 
 
+def claim(vault: Vault, a) -> int:
+    claims = Claims(vault)
+    if a.claim == "verdict":
+        r = claims.judge(a.n, a.verdict, a.checker, a.key, a.how, a.evidence)
+        print(f"Record {r.n}: {a.checker} says {a.verdict}.\n{claims.verify(a.n)[0]}")
+    elif a.claim == "give":
+        print(claims.give(a.n, a.file))
+    else:
+        text, found = claims.list() if a.claim == "list" else claims.verify(a.n)
+        print(text if a.claim == "list" else f"{text}\n{found.text()}")
+        return found.code
+    return 0
+
+
+def outside(vault: Vault, a) -> int:
+    """The only command that can send a stamp. It never sends anything that it has not shown first."""
+    on = Settings(stamp=os.environ.get("DONE_VAULT_STAMP", "off"), stamp_calendars=os.environ.get("DONE_VAULT_CALENDARS", ""))
+    try:
+        if not a.send:
+            seal, to = vault.sealer.prepare(), replace(on, stamp="opentimestamps").stamper().calendars
+            if not seal:
+                print("There is nothing new to stamp." + (" --send asks after the stamps that are still waiting." if vault.sealer.stamps else ""))
+                return 0
+            print(f"NOTHING WAS SENT. This is all that would go out, for rows {seal.first} to {seal.seq} of the sealed history:\n  {sha(seal.written()).hex()}\n"
+                  f"It is the SHA-256 of these four fields, which stay here:\n  {seal.written().decode()}\nIt would go to:\n  " + "\n  ".join(to) + "\n"
+                  "These are public servers. They see that number, this machine's internet address and the time. They put a further fingerprint into the "
+                  "Bitcoin chain, where it stays for ever. It costs nothing, and needs no account, wallet or key.\n"
+                  "To send exactly this: DONE_VAULT_STAMP=opentimestamps python3 -m vault stamp --send")
+            return 0
+        stamper = on.stamper()
+        if not stamper:
+            raise VaultError("outside stamping is off, and nothing was sent. DONE_VAULT_STAMP=opentimestamps turns it on for one command; look first at what "
+                             "would go out: python3 -m vault stamp")
+        print("\n".join([*(vault.sealer.send(stamper) or ["Nothing was prepared and nothing is waiting. Look first: python3 -m vault stamp"]),
+                         f"Copies of all stamps are in {vault.sealer.copies}. Give one to somebody else to keep: against you, only a copy that you cannot reach counts."]))
+    except StampError as exc:
+        raise VaultError(str(exc)) from None
+    return 0
+
+
 def run(a) -> int:
-    vault = Vault(a.vault)
+    if a.what == "tour":
+        from vault.tour import tour
+        try:
+            return tour()
+        except StampError as exc:
+            raise VaultError(str(exc)) from None
+    vault, look = Vault(a.vault), {}
+    if hasattr(a, "explorer"):
+        look = {"explorer": a.explorer, "headers": a.headers, "kept": a.stamps}
+        if a.what == "claim" and a.claim == "check":
+            text, found = check_file(a.file, Carried(**look), a.checker, a.session)
+            print(f"{text}\n{found.text()}")
+            return found.code
+        if a.what == "claim" or not Path(a.session).is_dir():
+            vault.sealer = SealedHistory(vault.folder / "history", **look)
     if a.what == "scan":
         return scan(vault, a)
     if a.what == "init":
         print(vault.init(a.recovery))
     elif a.what in ("verify", "read"):
-        shared = Shared(a.session, a.key, Journal(a.journal) if a.journal else None) if Path(a.session).is_dir() else None
+        shared = Shared(a.session, a.key, Carried(a.history or came_with(a.session), **look)) if Path(a.session).is_dir() else None
         if a.what == "read":
             sys.stdout.buffer.write(shared.read() if shared else vault.read(a.session, a.key or None))
             return 0
@@ -184,6 +263,10 @@ def run(a) -> int:
             return watch(vault, a)
         if a.what == "memory":
             return memory(vault, a)
+        if a.what == "claim":
+            return claim(vault, a)
+        if a.what == "stamp":
+            return outside(vault, a)
         if a.what == "connector":
             from vault.connector import server
             server(vault, a.author, a.limit).run()
@@ -216,8 +299,10 @@ def run(a) -> int:
         elif a.what == "log-line":
             print(vault.log_line(a.session))
         elif a.what == "done":
-            r, warnings = Claims(vault).seal(a.claim, a.commit, a.author, a.session, a.replaces)
-            print("\n".join([f"Claim {r.n}, fingerprint {r.mark}", *warnings]))
+            claims = Claims(vault)
+            r, warnings = claims.seal(a.claim, a.commit, a.author, a.session, a.replaces, a.repository)
+            print("\n".join([f"Claim {r.n}, fingerprint {r.mark}", *([] if claims.chain.proof(r.n) else ["Written down, but NOT YET SEALED"]), *warnings,
+                             f"Who has checked it, and since when it is shown to exist: python3 -m vault claim verify {r.n}"]))
     return 0
 
 

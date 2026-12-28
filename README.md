@@ -43,7 +43,7 @@ so a wider count gives a different number for a reason you can see rather than a
 | `tests/test_done_check.py` | Tests for the checker |
 | `tests/attacks/` | Every cheat found so far, as a regression suite, plus the ones known to still work |
 | `app/` | A GitHub App that does the same from outside the repository, in a box the author cannot reach (tested only against a stand-in for GitHub) |
-| `vault/` | Two add-ons for your own machine: session logs locked piece by piece while they run, and a memory that loads only independently checked lessons. Needs `age` 1.3 |
+| `vault/` | Three add-ons for your own machine: an agent's "done" sealed as a record of its own that others can check later, session logs locked piece by piece while they run, and a memory that loads only independently checked lessons. Needs `age` 1.3. Its outside stamp is off, and was never tried with the real servers |
 | `CHECKER_RESULTS.md`, `MIGRATION.md` | Before and after the 0.2 rebuild, with commands; how to move a 0.1 claims file over |
 | `examples/lmfit_1072/` | Worked example: the method run once on a public research codebase, with its limits |
 | `examples/board_review_log.json` | The review log behind the numbers above, stripped to ticket ids and verdicts |

@@ -181,6 +181,11 @@ class Store:
             return self._end(db, job, "verdict", salt, evidence=history.salted(salt, "evidence", evidence),
                              logs=[history.salted(salt, "log", bytes.fromhex(f)) for f in logs], **body)
 
+    def seal(self, fingerprint: str, of: str) -> bytes:
+        """A row for a record that is kept elsewhere, as in vault/: its fingerprint and that of the chain it belongs to. The row as stored."""
+        with self.db() as db:
+            return history.canonical(self._add(db, "shared", "sealed", {"fingerprint": fingerprint, "history": of})[0])
+
     def not_posted(self, verdict: dict) -> None:
         with self.db() as db:
             self._add(db, verdict["book"], "not posted", {"run": verdict["body"]["run"]})

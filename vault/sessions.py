@@ -32,7 +32,7 @@ from vault import age
 from vault.base import Busy, VaultError, append_line, canonical, sha, sync_folder, write
 from vault.chain import Chain, Findings, Record
 from vault.redact import Cleaner, forms, places, spreads, summary
-from vault.seals import Journal, Sealer
+from vault.seals import Carried, SealedHistory, Sealer
 from vault.storage import LocalFolder, Storage
 
 NAMED = "a value you named"
@@ -136,7 +136,7 @@ def known_values(path: str | Path) -> tuple[tuple[str, ...], list[str]]:
 class Vault:
     def __init__(self, folder: str | Path, sealer: Sealer | None = None, storage: Storage | None = None):
         self.folder = Path(folder).expanduser().absolute()
-        self.sealer = sealer or Journal(self.folder / "journal.jsonl")
+        self.sealer = sealer or SealedHistory(self.folder / "history")
         self.storage = storage or LocalFolder(self.folder / "store")
         self.cleaners: dict[str, tuple[int, str, Cleaner]] = {}     # so that a running watch does not read the log from the start each time
         self.secrets: dict[str, str] = {}
@@ -486,7 +486,9 @@ class Vault:
                 found.notes += self.doubts(session)
             except VaultError:                          # opened with another key than the owner's, or the notes are damaged
                 found.notes.append("this machine's own notes about what was removed could not be read")
-        return found if not why else Findings(found.changed, [*found.open, f"only the locked form was checked: {why}"], found.notes)
+        if why:
+            found.open.append(f"only the locked form was checked: {why}")
+        return found
 
     # -- giving one away, taking one away --
 
@@ -507,12 +509,12 @@ class Vault:
             out.mkdir(parents=True, mode=0o700)
             write(out / "records.jsonl", b"".join(r + b"\n" for r in chain.raws()))
             for r in chain.records():
-                if chain.proof(r.n):
-                    write(out / "proofs" / f"{r.n:06}", chain.proof(r.n))
+                if proof := chain.proof(r.n):           # with the way to the outside stamp, if there is one: the reader does not have our history
+                    write(out / "proofs" / f"{r.n:06}", self.sealer.newer(r.fingerprint, proof) or proof)
             for r in self.pieces(session):
                 write(out / "pieces" / f"{r.body['n']:06}.age", self.storage.get(self.address(session, r.body["n"])))
-            if isinstance(self.sealer, Journal):
-                shutil.copy(self.sealer.path, out / "journal.jsonl")
+            if isinstance(self.sealer, SealedHistory):
+                write(out / "history.jsonl", b"".join(raw + b"\n" for raw in self.sealer.rows_of(chain.history())))
         write(out / ("key.age" if to else "key.txt"), age.lock(secret.encode() + b"\n", to) if to else secret.encode() + b"\n")
         write(out / "README.txt", SHARED.format(session=session, key="key.age, locked to your own key" if to else "key.txt",
                                                first="age -d -i YOUR-KEY key.age > key.txt\n  " if to else "", name="IDENTITY" if to else "key.txt").encode())
@@ -559,9 +561,11 @@ Check it and read it:
 Or read a piece with the standard tools alone (age 1.3 or newer, xz):
   {first}age -d -i key.txt pieces/000001.age | xz -d
 
-The proofs show that the session has not changed since it was sealed. They do not show that what it says is true, or that it
-was complete or honest when it was sealed. Likely secrets were removed before locking; some may have been missed.
-journal.jsonl, if present, is a copy made by the sender. It shows nothing against the sender unless you have your own older copy.
+If a proof has an outside stamp in it, name a block explorer to have it looked at: --explorer https://blockstream.info/api
+A final stamp shows that the session existed by the date of a Bitcoin block and has not changed since. Without one, the proofs are only the
+sender's own word: they show nothing against the sender. Neither shows that what the session says is true, or that it was complete
+or honest when it was sealed. Likely secrets were removed before locking; some may have been missed.
+history.jsonl holds the rows of the sender's sealed history that are about this session. Keep a copy: a later one must fit it.
 """
 
 
@@ -656,6 +660,12 @@ def compare(found: Findings, opened: dict[int, bytes], text: bytes) -> None:
         found.changed.append((1, "the readable copy has text in it that is not in the sealed session"))
 
 
+def came_with(folder: str | Path) -> str:
+    """The rows of the sender's history that lie in a shared folder, if they do."""
+    f = Path(folder) / "history.jsonl"
+    return str(f) if f.exists() else ""
+
+
 class Shared:
     """A folder made by Vault.share, on the reader's machine."""
 
@@ -668,7 +678,7 @@ class Shared:
             name = json.loads(records.read_bytes().split(b"\n")[0])["chain"]
         except (ValueError, KeyError, TypeError):
             raise VaultError("record 1 was changed: it is no longer readable") from None
-        self.chain = Chain(self.folder, name, sealer or Journal(self.folder / "journal.jsonl"))
+        self.chain = Chain(self.folder, name, sealer or Carried(came_with(folder)))
         self.secret = ""
         if key:
             self.secret = age.read_secret(key)

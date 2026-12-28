@@ -200,7 +200,7 @@ def test_a_cancellation_cut_off_is_noticed_by_a_machine_that_has_seen_it(mem):
     assert mem.load(seen=f"3:{'ab' * 32}").startswith("MEMORY NOT LOADED")       # unless the last session handed the number on
 
 
-def test_a_memory_rewritten_with_its_journal_still_lacks_the_signatures(mem, vault):
+def test_a_memory_rewritten_with_its_history_still_lacks_the_signatures(mem, vault):
     r = passed(mem, "Lesson that the forger changes.")
     folder = mem.chain.folder
 
@@ -212,8 +212,9 @@ def test_a_memory_rewritten_with_its_journal_still_lacks_the_signatures(mem, vau
     second = json.loads(rows[1])
     second["body"]["about"] = sha(rows[0]).hex()
     mem.chain.file.write_bytes(rows[0] + b"\n" + canonical(second) + b"\n")
-    for f in [*(folder / "proofs").iterdir(), vault.folder / "journal.jsonl", mem.seen]:
+    for f in [*(folder / "proofs").iterdir(), mem.seen]:
         f.unlink(missing_ok=True)
+    shutil.rmtree(vault.folder / "history")
     mem.chain.seal()
     assert mem.check().code == 0 and r.mark not in mem.state()
     assert {x.status for x in mem.state().values()} == {UNCHECKED} and "Forged" not in mem.load()
@@ -276,8 +277,8 @@ def test_command_line(vault, keys, tmp_path):
 
 
 def test_two_writers_at_once(mem, vault):
-    code = ("import sys; from vault.memory import Memory; from vault.seals import Journal; f = sys.argv[1]\n"
-            "m = Memory(f, Journal(f + '/journal.jsonl'))\n"
+    code = ("import sys; from vault.memory import Memory; from vault.seals import SealedHistory; f = sys.argv[1]\n"
+            "m = Memory(f, SealedHistory(f + '/history'))\n"
             "for i in range(8): m.save(f'Lesson {i} of writer {sys.argv[2]}.', 'x', 'ann')")
     root = Path(__file__).parents[2]
     ps = [subprocess.Popen([sys.executable, "-c", code, str(vault.folder), str(i)], cwd=root) for i in range(3)]
@@ -299,9 +300,9 @@ def test_a_cancellation_that_was_never_loaded_cannot_be_cut_off(mem, vault, monk
     a = passed(mem, "Lesson that gets cancelled.")
     mem.cancel(a.n, "wrong", "bob", mem.key / "bob")
     cut(mem, 2, proofs)
-    assert "the last records are gone: 1 more" in refused(mem)                   # by the journal and by what this machine has seen
+    assert "the last records are gone: 1 more" in refused(mem)                   # by the history and by what this machine has seen
     mem.seen.unlink()
-    assert "the last records are gone: 1 more" in refused(mem)                   # by the journal alone
+    assert "the last records are gone: 1 more" in refused(mem)                   # by the history alone
     assert "NOT the same" in cli(vault, "memory", "verify", ok=1) and mem.chain.records()[-1].n == 2
 
 
@@ -311,7 +312,7 @@ def test_an_older_copy_of_the_whole_vault_is_noticed(mem, vault, keys, tmp_path)
     mem.cancel(a.n, "wrong", "bob", mem.key / "bob")                             # never loaded after this
     shutil.rmtree(vault.folder)
     shutil.copytree(tmp_path / "backup", vault.folder)
-    old = Memory(vault.folder, type(vault.sealer)(vault.folder / "journal.jsonl"))
+    old = Memory(vault.folder, type(vault.sealer)(vault.folder / "history"))
     assert "was seen before and is gone" in refused(old)
     cli(vault, "memory", "accept-older", ok=2)
     cli(vault, "memory", "accept-older", "--yes")                                # on purpose, and only then
