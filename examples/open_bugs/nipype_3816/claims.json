@@ -1,0 +1,43 @@
+{
+  "claims": [
+    {
+      "id": "NIPYPE-3816-1",
+      "claim": "safe_encode and ProvStore.add_results fail with TypeError on tuples of float32 in released nipype 1.12.0, and record [1.5, 2.0] with patch.diff applied",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with nipype==1.12.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL float32 tuple (the report): TypeError: Object of type float32 is not JSON serializable",
+        "FAIL ProvStore.add_results, float32 tuple output: TypeError: Object of type float32 is not JSON serializable",
+        "after the patch: exit 0",
+        "ok   float32 tuple (the report): [1.5, 2.0]",
+        "ok   list of arrays: [[0, 1], [0, 1]]",
+        "ok   ProvStore.add_results, float32 tuple output: [1.5, 2.0]"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    if isinstance(obj, np.floating):",
+        "replace": "+    if isinstance(obj, np.complexfloating):"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "NIPYPE-3816-2",
+      "claim": "In the recorded runs of nipype's whole suite no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 2823 passed, 0 failed, 272 skipped, 5 xfailed, 0 xpassed",
+        "after: 2824 passed, 0 failed, 272 skipped, 5 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: utils.tests.test_provenance::test_safe_encode_numpy_in_list (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"utils.tests.test_provenance::test_safe_encode\": [\"passed\", \"passed\"]",
+        "replace": "\"utils.tests.test_provenance::test_safe_encode\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

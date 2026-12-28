@@ -1,0 +1,55 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-28",
+  "repo": "https://github.com/nipy/nipype",
+  "licence": "Apache-2.0",
+  "commit": "d58efc612122c436a0f91dca4f8b31767c193d65",
+  "commit_date": "2026-12-18T15:12:28-05:00",
+  "issue": {
+    "id": "nipy/nipype#3816",
+    "title": "provenance: safe_encode raises TypeError for lists/tuples of NumPy scalars (other than float64) or arrays",
+    "opened": "2026-11-14",
+    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened"
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "All 56 tests/ folders were moved out of the working copy before any code was read. The nearest test file was read only after the fix was written, to add the regression test in its style.",
+    "Both graded runs used the same copy and environment; only provenance.py and the one new test differ."
+  ],
+  "cause": "safe_encode hands the list to simplejson as it is unless NumPy would store the list as an object array. simplejson writes np.float64, a subclass of Python's float, but not other NumPy numbers or arrays.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "nipype/utils/provenance.py: 10 lines added, 1 removed",
+    "test": "nipype/utils/tests/test_provenance.py: 17 lines added (1 test)"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "pip install -e .[tests], with SETUPTOOLS_SCM_PRETEND_VERSION=1.12.1.dev0 because a depth-1 clone has no version tag",
+    "packages": ["acres==0.5.0", "alabaster==1.0.0", "babel==2.19.0", "certifi==2026.11.20", "charset-normalizer==3.5.3", "ci-info==0.4.0", "click==8.5.1", "coverage==7.18.1", "docutils==0.23.2", "etelemetry==0.3.1", "execnet==2.1.2", "filelock==4.7.0", "idna==3.22", "imagesize==2.0.2", "iniconfig==2.3.1", "jinja2==3.1.6", "looseversion==1.3.0", "lxml==6.2.1", "markupsafe==3.0.4", "networkx==3.7", "nibabel==5.5.0", "numpy==2.5.5", "packaging==26.4", "pandas==3.1.2", "pluggy==1.7.0", "prov==3.3.1", "puremagic==2.3.1", "pydot==4.0.1", "pygments==2.21.1", "pyparsing==3.3.4", "pytest==9.2.0", "pytest-cov==7.1.0", "pytest-doctestplus==1.7.1", "pytest-env==1.11.2", "pytest-timeout==2.4.0", "pytest-xdist==3.9.0", "python-dateutil==4.0.0", "python-dotenv==1.2.5", "rdflib==7.6.0", "requests==2.34.2", "roman-numerals==4.1.0", "scipy==1.18.1", "simplejson==4.3.0", "snowballstemmer==3.2.1", "sphinx==9.2.0", "sphinxcontrib-applehelp==2.0.0", "sphinxcontrib-devhelp==2.0.0", "sphinxcontrib-htmlhelp==2.1.0", "sphinxcontrib-jsmath==2.0.0", "sphinxcontrib-qthelp==2.0.0", "sphinxcontrib-serializinghtml==2.0.0", "traits==7.3.0", "tzdata==2026.6", "urllib3==2.8.1"]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NO_ET=1 NIPYPE_NO_ET=1 python -m pytest -n0 --no-cov -p no:cacheprovider -q -rfE --junitxml=FILE nipype",
+    "scope": "the whole package, tests and docstring examples, collected as the project's CI does; coverage off, one process",
+    "baseline": {"passed": 2823, "failed": 0, "skipped": 272, "xfailed": 5, "seconds": 160},
+    "after": {"passed": 2824, "failed": 0, "skipped": 272, "xfailed": 5, "seconds": 176},
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": ["nipype/utils/tests/test_provenance.py::test_safe_encode_numpy_in_list"],
+    "regressions": 0,
+    "discarded_first_pair": "2822 passed, 1 failed before and 2823 passed, 1 failed after. The same test failed in both, interfaces/base/tests/test_specs.py::test_deprecation: my clone had no tags, so nipype reported version 0.1.dev1. I set a version and re-ran both; it passes in both."
+  },
+  "new_test_without_the_fix": "nipype/utils/tests/test_provenance.py: 1 failed (the new test, TypeError), 4 passed. With the fix: 5 passed.",
+  "style": "black 26.10.0, the version the project pins, reports nothing on the two files",
+  "outputs_before_and_after": "The hook runs only on a value simplejson cannot write by itself, so a list that was encoded before is encoded the same way now. About 30 input shapes were compared by hand; only ones that raised TypeError changed.",
+  "limits": [
+    "[np.float32(1), None], arrays of unequal length in one list, and a dict holding a bare NumPy value did not raise and still do not: they are recorded as 'Could not encode ...' with a warning, as before.",
+    "A NumPy value on its own is still recorded as a pickle, as before.",
+    "NaN or infinity in a list raises ValueError with simplejson 4.3.0, for plain Python floats too. A list of float32 with a NaN therefore still fails, now with that error instead of TypeError.",
+    "Complex and datetime64 scalars in a list still raise TypeError.",
+    "float32 values are written as the equivalent Python float, so 0.1 appears as 0.10000000149011612. longdouble loses its extra digits.",
+    "272 skipped tests are not passes; most need programs or packages that were not installed (170 need FSL).",
+    "One platform and one Python version.",
+    "No reviewer other than the author has checked this yet."
+  ],
+  "nothing_sent_upstream": true
+}
