@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T17:01:18+00:00",
+  "ran_at": "2026-12-28T17:29:26+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/dynamics_lib_359/claims.json",
-    "sha256": "e5103943bf064950611f4721f5040981ca5737e6be68e6ee6bffae7c651e84b8"
+    "sha256": "0026a51dfbe1ad9bf0c0ea90e4f59d792963ae09f46f90f3473a994025b705dc"
   },
-  "tree": "git commit 7e8b57b85352, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit ebb20d6fb62b, plus 2 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 4,
+  "total": 5,
   "counts": {
-    "PASS": 4,
+    "PASS": 5,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -48,7 +48,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 22.4
+      "seconds": 27.1
     },
     {
       "id": "DYNAMICS-359-2",
@@ -79,15 +79,15 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 26.0
+      "seconds": 25.1
     },
     {
       "id": "DYNAMICS-359-3",
-      "claim": "In the recorded runs of the project's whole tests/ folder on the default branch (df75b40e3ce8) no test id changed outcome or disappeared; the four new ids are the cases of the added regression test (this recounts the record, it does not re-run the tests)",
+      "claim": "In the recorded runs of the project's whole tests/ folder on the default branch (df75b40e3ce8) no test id changed outcome or disappeared; the seven new ids are the cases of the two added regression tests (this recounts the record, it does not re-run the tests)",
       "cmd": "python compare.py",
       "expect_all": [
         "default branch, before: 2598 passed, 0 failed, 0 skipped",
-        "default branch, after: 2602 passed, 0 failed, 0 skipped",
+        "default branch, after: 2605 passed, 0 failed, 0 skipped",
         "default branch, ids whose outcome changed: 0",
         "default branch, ids that disappeared: 0"
       ],
@@ -107,15 +107,15 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.2
+      "seconds": 0.1
     },
     {
       "id": "DYNAMICS-359-4",
-      "claim": "In the recorded runs of the project's whole tests/ folder on develop (cbdf50b6b5f9) no test id changed outcome or disappeared; the four new ids are the cases of the added regression test (this recounts the record, it does not re-run the tests)",
+      "claim": "In the recorded runs of the project's whole tests/ folder on develop (cbdf50b6b5f9) no test id changed outcome or disappeared; the seven new ids are the cases of the two added regression tests (this recounts the record, it does not re-run the tests)",
       "cmd": "python compare.py",
       "expect_all": [
         "develop, before: 2600 passed, 0 failed, 0 skipped",
-        "develop, after: 2604 passed, 0 failed, 0 skipped",
+        "develop, after: 2607 passed, 0 failed, 0 skipped",
         "develop, ids whose outcome changed: 0",
         "develop, ids that disappeared: 0"
       ],
@@ -136,6 +136,36 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.2
+    },
+    {
+      "id": "DYNAMICS-359-5",
+      "claim": "Of 26 further checks written by the reviewer, 22 fail before patch.diff and none after it; the control, which leaves Convolution reading bare numbers, breaks two that passed before",
+      "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with easyscience==3.0.2 --with numpy==2.5.5 --with scipy==1.18.1 --with scipp==26.11.0 --with plopp==26.11.0 --with matplotlib==3.11.2 --with h5py==3.16.0 --with sympy==1.14.0 --with ipython==9.19.1 --with ipywidgets==8.1.9 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "checks failed: 22 of 26",
+        "after the patch: exit 0",
+        "checks failed: 0 of 26",
+        "ok   [guard] Convolution, DHO height / Lorentzian height 0.5457, y_unit 1/ueV, nothing converted"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        return convert_value_unit(parameter.value, parameter.unit, unit)",
+        "replace": "+        return parameter.value"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)",
+      "exit": 0,
+      "stdout_tail": "  ok   [guard] Convolution, DHO height / Lorentzian height 0.5457, y_unit 1/ueV, nothing converted\n  ok   [guard] Convolution, DHO height / Lorentzian height 0.5457, every area in ueV\n  ok   Convolution at 100 K (detailed balance), all parameters in ueV\n  checks failed: 0 of 26",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        return convert_value_unit(parameter.value, parameter.unit, unit)' replaced by '+        return parameter.value' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 19.2
     }
   ]
 }
