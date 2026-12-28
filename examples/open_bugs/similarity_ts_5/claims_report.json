@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T13:21:22+00:00",
+  "ran_at": "2026-12-28T13:28:36+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/similarity_ts_5/claims.json",
-    "sha256": "81f6bee9bee94f9249cf920f6be86abef9864dd73fbccca8dad9d8440466038f"
+    "sha256": "5ebb2c1de89faf3c9b6aae35a38a060ff99297b21982777d87999efc3f84e02a"
   },
-  "tree": "git commit 013dcc30bb26, working files match it",
+  "tree": "git commit ff7aa845b856, working files match it",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 3.8
+      "seconds": 2.0
     },
     {
       "id": "SIMILARITYTS-5-2",
@@ -62,6 +62,7 @@
         "no duplicates: 2000 same value",
         "rounded to a grid: 447 not finite before, finite after, 1553 same value",
         "mostly flat: 606 changed, was negative / negative, 136 not finite before, finite after, 1258 same value",
+        "mostly flat, largest change of a finite value: 0.6648",
         "whole tool before: AssertionError: Both samples must be consistent in shape.",
         "whole tool after: kl 8.537155"
       ],
@@ -73,7 +74,7 @@
       },
       "author": "Claude Opus 5.6",
       "exit": 0,
-      "stdout_tail": "rounded to a grid: 447 not finite before, finite after, 1553 same value\nmostly flat: 606 changed, was negative / negative, 136 not finite before, finite after, 1258 same value\nwhole tool before: AssertionError: Both samples must be consistent in shape.\nwhole tool after: kl 8.537155",
+      "stdout_tail": "mostly flat: 606 changed, was negative / negative, 136 not finite before, finite after, 1258 same value\nmostly flat, largest change of a finite value: 0.6648\nwhole tool before: AssertionError: Both samples must be consistent in shape.\nwhole tool after: kl 8.537155",
       "stderr_tail": "",
       "control_run": {
         "broke": "'lambda s_i: s_i - ps if s_i > ps else eps' replaced by 'lambda s_i: s_i - ps if s_i > ps else 2 * eps' in patch.diff",
@@ -82,7 +83,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 28.3
+      "seconds": 21.2
     },
     {
       "id": "SIMILARITYTS-5-3",
@@ -110,6 +111,36 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "SIMILARITYTS-5-4",
+      "claim": "On a second agent's 16 inputs patch.diff changes only the five that gave nan or inf; choosing a window by kl for a nearly flat ts2, the unpatched tool silently skips 11 of 31 windows and picks a wavy one, the patched tool picks a flat one",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'similarity_ts @ git+https://github.com/alejandrofdez-us/similarity-ts@8db2ac4f726be5d02c461c09212cb5bd6018d05f' --with numpy==2.5.5 --with scipy==1.18.1 python review_inputs.py",
+      "expect_all": [
+        "nearly flat, two columns: kl nan, js nan -> kl 18.9426, js 12.5259",
+        "two equal, one exactly at the discount: kl inf, js inf -> kl 12.2196, js 5.8242",
+        "two equal, one a rounding step above it: unchanged, kl 24.0189, js 11.7238",
+        "window chosen by kl: starts at 110, spread 0.25795, nan windows 11 of 31 -> starts at 10, spread 0.00003, nan windows 0 of 31",
+        "window chosen by js: the tool stops: Both samples must be consistent in shape. -> starts at 0, spread 0.00002, nan windows 0 of 31"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "r_i - pr if r_i > pr else eps",
+        "replace": "r_i - pr if r_i >= pr else eps"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "two equal, one at twice the discount: unchanged, kl 11.9886, js 5.7087\none sample in x: unchanged, ZeroDivisionError\nwindow chosen by kl: starts at 110, spread 0.25795, nan windows 11 of 31 -> starts at 10, spread 0.00003, nan windows 0 of 31\nwindow chosen by js: the tool stops: Both samples must be consistent in shape. -> starts at 0, spread 0.00002, nan windows 0 of 31",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'r_i - pr if r_i > pr else eps' replaced by 'r_i - pr if r_i >= pr else eps' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 7.3
     }
   ]
 }
