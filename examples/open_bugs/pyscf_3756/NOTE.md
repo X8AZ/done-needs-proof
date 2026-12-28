@@ -1,5 +1,11 @@
 # PySCF #3756: FFTDF Gamma-point integrals crash when memory is short
 
+**The one-line fix is the reporter's.** The issue proposes this same line, `blksize = max(blksize, nmoi, nmok)`, offers a
+clear `MemoryError` as the alternative, and offers a pull request for whichever the maintainers prefer. The agent that
+wrote the patch worked from a summary that did not mention this. What this folder adds is a regression test and evidence
+that the line is right. So it should go to the reporter or support their pull request, not compete with it. On 28 December
+2026 the issue was open with no visible comment or linked pull request, and none of the pull request branches from #3743 to #3766 changed the file.
+
 **Check it in two minutes** (needs `uv` and `git`; downloads the PySCF 2.15.1 wheel; nothing is compiled):
 
     uv run --no-project --python 3.13 --with pyscf==2.15.1 --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py
@@ -16,7 +22,11 @@ ample memory, to 1e-10.
 | `FFTDF.get_eri`, cubic cell, 70 MB to spare | right | right |
 | The same crystal and memory, skewed lattice vectors | **TypeError**, as above | right |
 
-The two cells describe the same crystal, and with ample memory their integrals agree to 1e-13. The skewed one needs a
+A second agent's 17 inputs, none of them above: add `review_inputs.py` to the end of the command. They are every block size
+in a small cell, unequal bra and ket, MO integrals, one orbital, a 2D cell, cartesian functions, RHF and CASCI energies, a
+comparison with AFTDF, and the reporter's two cells on a coarse mesh. All 17 crash before the patch and are right after it.
+
+Our two cells describe the same crystal, and with ample memory their integrals agree to 1e-13. The skewed one needs a
 mesh about three times larger, so the same memory holds fewer orbital pairs.
 
 **The project's own tests** at that commit: all of `pyscf/pbc/df/test`, `pbc/mp/test` and `pbc/ci/test`, plus
@@ -46,6 +56,9 @@ row, `blksize` is what it was, so nothing changes for calls that worked.
   have accepted a clear memory error, and your review template prefers a clear failure to a silent fallback; if you want
   that here, raise an error or log a warning in place of the new line. Splitting rows would keep to the limit, but is a
   larger change.
+- How far above: on a small cell (`nao` 8) the peak was about 7 times `nao * ngrids` doubles, temporary arrays included.
+  That is the same peak as a call with memory for exactly `nao` pairs, which already ran before the patch. The existing
+  formula counts only 2 times, so calls that worked could already exceed `max_memory`.
 - `_contract_plain`, next to it, has a related weakness that the patch leaves alone: with no memory left it stops at a
   bare `assert blksize > 0`. It does not overrun its buffer.
 
@@ -56,13 +69,15 @@ row, `blksize` is what it was, so nothing changes for calls that worked.
   `libsolvent.so` came from the 2.15.1 wheel.
 - `reproduce.py` cuts the report's mesh from 63 to 21 points a side to save time. The report's script as we have it, with
   the full mesh, was also run at the commit: it fails without the patch and passes with it.
-- The lattice pair is ours; the report's own pair was not in the summary we worked from. We did not open the issue page.
-- Peak memory was not measured. No second agent and no person has reviewed this.
+- The lattice pair in the table is ours. The report's own pair was run only with its mesh cut to a fifth a side; the full
+  mesh was not tried, because by our estimate it needs over 10 GB.
+- A second AI agent, which did not write the patch, re-ran the tests both ways in a fresh clone (same outcome for every test
+  id), added `review_inputs.py` and corrected this note. No person has reviewed this.
 
 ## Who wrote it, and the project's rules
 
 An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test, the scripts and this note. Nothing has been sent to the
-project. The reporter said they may send a fix of their own, so check the issue first.
+project. The reporter has offered a pull request with the same line, so check the issue first.
 
 `AI_POLICY.md` allows AI-assisted patches if the use is disclosed, with the tool and how it was used, and if a person has
 reviewed the code, can explain it, and submits it themselves. An agent may not open the pull request. The policy also asks

@@ -107,8 +107,46 @@
  "not_fixed": "_contract_plain stops at 'assert blksize > 0' when max_memory is about zero or negative (seen for 1e-9, -1 and -100 MB); at 0.1 MB it gives the right integrals.",
  "limits": [
   "One platform and one Python version.",
-  "Peak memory was not measured; the patch lets it exceed max_memory in the cases that used to crash.",
-  "No second agent and no person has reviewed this."
+  "Peak memory was measured only on a small cell (review_inputs.py); the patch lets it exceed max_memory in the cases that used to crash.",
+  "The reporter's own cells were run only on a coarse mesh.",
+  "No person has reviewed this."
  ],
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "why": "The patch is right, in the right place, and was not changed. NOTE.md did not say that the reporter had already proposed the identical line and offered a pull request, which decides what this folder is useful for.",
+  "corrected": [
+   "NOTE.md: the reporter's authorship of the line is now stated first, with the advice not to send a competing pull request; peak memory, the reporter's cells and who reviewed it were updated.",
+   "review_inputs.py and claim PYSCF-3756-3 were added; check_patch.py now accepts the name of a script."
+  ],
+  "upstream": "Read through a page summary: issue open, no visible comment, no linked pull request, the same line suggested. master is still the recorded commit. Of the pull request branches from #3743 up that git still serves (highest #3766), none changes fft_ao2mo.py.",
+  "re_run": {
+   "where": "a fresh clone at the recorded commit and a fresh environment; PySCF's own C code compiled from the commit, the other libraries from the 2.15.1 wheel; one test process",
+   "reproduce.py": "exit 1 without the patch, exit 0 with it (2.15.1 wheel, whose fft_ao2mo.py is byte-identical)",
+   "tests_before": {
+    "passed": 352,
+    "failed": 0,
+    "skipped": 3
+   },
+   "tests_after": {
+    "passed": 353,
+    "failed": 0,
+    "skipped": 3
+   },
+   "against_record": "every test id has the outcome in outcomes.json, in both runs; the 23 existing tests listed as reaching the function are the same",
+   "new_test_without_the_fix": "fails with the reported TypeError"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py",
+   "count": 17,
+   "wrong_before": 17,
+   "wrong_after": 0,
+   "changed_after_a_first_run": "The first version compared CASCI(4,4) energies and differed by 4.7e-08 with the patch. That active space split a pair of degenerate orbitals. With identical orbitals the two memory settings gave the same energy to the last digit, and at conv_tol 1e-12 the RHF energies agreed to all 12 printed decimals. The input was changed to CASCI(6,6), which keeps the pair together, and conv_tol to 1e-12; the limit stayed 1e-8. The diagnosis script was not kept.",
+   "not_graded": "four different MO sets go to _contract_plain, which still stops at its assert with no memory left; peak memory in the unit of one grid row: 57.7 with none left, 57.7 with memory for exactly nao (8) pairs, 218.0 with ample memory"
+  },
+  "callers": "Only get_eri and general, in the same file, call _contract_compact, and neither relied on the exception. The other users of prange_tril are in pyscf/cc and were not examined.",
+  "right_place": "Yes. The buffer and its size are set there, and FFTDF's own aoR_loop has a floor on memory (max(2000, ...)). An error or a warning is the maintainers' choice, and NOTE.md says so."
+ }
 }

@@ -1,4 +1,5 @@
-"""Run reproduce.py twice: on a copy of the installed PySCF as released, then with patch.diff applied to the copy.
+"""Run reproduce.py, or the script named on the command line, twice: on a copy of the installed PySCF as released,
+then with patch.diff applied to the copy.
 
 Needs git and PySCF 2.15.1 from PyPI. The patch was made on the default branch; the file it changes is identical in
 2.15.1 (checked below by hash), so nothing has to be compiled. The command is in NOTE.md and claims.json.
@@ -14,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SCRIPT = HERE / (sys.argv[1] if len(sys.argv) > 1 else "reproduce.py")
 AT_COMMIT = "f71862bcd5e9c43453d3632928191f5e64383d95d52a7009e882ba2a03478e70"  # sha256 of pyscf/pbc/df/fft_ao2mo.py at d01fdccd6cf0
 installed = Path(importlib.util.find_spec("pyscf").origin).parent
 
@@ -28,7 +30,7 @@ with tempfile.TemporaryDirectory() as tmp:
         if label == "after":
             # the released package has no test folders
             subprocess.run(["git", "apply", "--exclude=*/test/*", str(HERE / "patch.diff")], cwd=tmp, env=env, check=True)
-        run = subprocess.run([sys.executable, str(HERE / "reproduce.py")], env=env, capture_output=True, text=True)
+        run = subprocess.run([sys.executable, str(SCRIPT)], env=env, capture_output=True, text=True)
         if f"pyscf from {tmp}" not in run.stdout:
             sys.exit("the copy was not the one tested\n" + run.stdout + run.stderr)
         codes.append(run.returncode)

@@ -41,6 +41,28 @@
         "replace": "\"pyscf.pbc.df.test.test_fft.KnownValues::test_get_eri_gamma\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYSCF-3756-3",
+      "claim": "17 more inputs chosen by a second agent (every block size, unequal bra and ket, MO integrals, one orbital, a 2D cell, cartesian functions, whole energies, the reporter's two cells on a coarse mesh) all crash without patch.diff and agree with the ample-memory result with it; _contract_plain, which the patch leaves alone, still stops at its assert when no memory is left",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with pyscf==2.15.1 --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "before: 1 every block size from 1 to 37 pairs, nao 8: TypeError: buffer is too small for requested array",
+        "after the patch: exit 0",
+        "after: 1 every block size from 1 to 37 pairs, nao 8: ok",
+        "after: 4b low-memory FFTDF against AFTDF (another code path), 1e-6: ok",
+        "after: 8 RHF and CASCI(6,6) energies, FFTDF max_memory 0: ok",
+        "after: 9 the reporter's equivalent cell (nao 26), max_memory 0: ok",
+        "after: not graded: four different MO sets, max_memory 0 (_contract_plain, not patched): AssertionError"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    blksize = max(blksize, nmoi, nmok)",
+        "replace": "+    blksize = max(blksize, 1)"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
