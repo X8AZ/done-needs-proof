@@ -1,0 +1,118 @@
+{
+  "ran_at": "2026-12-28T23:35:38+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/fdsvismap_80/claims.json",
+    "sha256": "408591cd353de9f7d036d571ca26a2db3dc5c075820a4bb4931f2ef18adbb6eb"
+  },
+  "tree": "git commit d8d93469777d, working files match it",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "FDSVISMAP-80-1",
+      "claim": "At commit aabacebe890d the report's sign on the north face of a wall is visible from 0 of 400 cells in clear air; with patch.diff it is visible from 188, and the sign on the south face keeps its 168",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL sign at y = 5.0, alpha = 0: visible from 0 of 400 cells; observer at (5.25, 7.25), 2.25 m in front: False",
+        "after the patch: exit 0",
+        "ok   sign at y = 5.0, alpha = 0: visible from 188 of 400 cells; observer at (5.25, 7.25), 2.25 m in front: True",
+        "ok   sign at y = 4.5, alpha = 180: visible from 168 of 400 cells; observer at (5.25, 2.25), 2.25 m in front: True"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        if not self.obstructions_array[y_id, x_id]:",
+        "replace": "+        if True:  # control: never look for a free cell"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   sign at y = 4.5, alpha = 180: visible from 168 of 400 cells; observer at (5.25, 2.25), 2.25 m in front: True\nafter the patch: exit 0\n  ok   sign at y = 5.0, alpha = 0: visible from 188 of 400 cells; observer at (5.25, 7.25), 2.25 m in front: True\n  ok   sign at y = 4.5, alpha = 180: visible from 168 of 400 cells; observer at (5.25, 2.25), 2.25 m in front: True",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        if not self.obstructions_array[y_id, x_id]:' replaced by '+        if True:  # control: never look for a free cell' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 11.2
+    },
+    {
+      "id": "FDSVISMAP-80-2",
+      "claim": "With patch.diff 560 signs on wall faces have the same cells in line of sight as the same sign moved a tenth of a cell off the wall; the project's room_fire layout, rebuilt without its FDS data, goes from 0 to 4400 cells for sign 1 and keeps signs 2 and 3; the maps of 200 other signs have the same hash before and after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py --more",
+      "expect_all": [
+        "before the patch: exit 1",
+        "note room_fire rebuilt: signs 1, 2, 3 are visible from [0, 1383, 9671] of 20000 cells",
+        "after the patch: exit 0",
+        "ok   faces, 0.100 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "ok   faces, 0.200 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "ok   faces, 0.250 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "ok   faces, 0.333 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "ok   faces, 0.500 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "note room_fire rebuilt: signs 1, 2, 3 are visible from [4400, 1383, 9671] of 20000 cells",
+        "maps of 200 signs that are not on a wall face: 983f03a2ccc9f6d6"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        if not self.obstructions_array[y_id, x_id]:",
+        "replace": "+        if True:  # control: never look for a free cell"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  note corner, wall to the right: visible from 94 of 400 cells\n  note room_fire rebuilt: signs 1, 2, 3 are visible from [4400, 1383, 9671] of 20000 cells\n  note sign inside the wall, not on its face: visible from 0 of 400 cells\n  maps of 200 signs that are not on a wall face: 983f03a2ccc9f6d6",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        if not self.obstructions_array[y_id, x_id]:' replaced by '+        if True:  # control: never look for a free cell' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 38.1
+    },
+    {
+      "id": "FDSVISMAP-80-3",
+      "claim": "In the recorded runs of the project's test suite no test id changed outcome or disappeared; the four new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 50 passed, 14 failed, 0 skipped, 40 error",
+        "after: 54 passed, 14 failed, 0 skipped, 40 error",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "[sign0-0-front0-behind0]\": [\nnull,\n\"passed\"",
+        "replace": "[sign0-0-front0-behind0]\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 54 passed, 14 failed, 0 skipped, 40 error\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.test_synthetic_scene.TestSignOnAWallFace::test_sign_is_visible_from_the_free_side[sign0-0-front0-behind0] (passed) tests.test_synthetic_scene.TestSignOnAWallFace::test_sign_is_visible_from_the_free_side[sign1-90-front1-behind1] (passed) tests.test_synthetic_scene.TestSignOnAWallFace::test_sign_is_visible_from_the_free_side[sign2-180-front2-behind2] (passed) tests.test_synthetic_scene.TestSignOnAWallFace::test_sign_is_visible_from_the_free_side[sign3-270-front3-behind3] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'[sign0-0-front0-behind0]\": [\\nnull,\\n\"passed\"' replaced by '[sign0-0-front0-behind0]\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
+    }
+  ]
+}
