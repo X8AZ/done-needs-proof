@@ -30,7 +30,8 @@ for kind in ("evenly spaced", "unevenly spaced"):
         largest = max(largest, error)
         wrong += not error < 1e-9
     wrong_total += wrong
-    print(f"{kind}: {wrong} of 500 wrong, largest error in the probability {largest:.1g}")
+    print(f"{kind}: {wrong} of 500 wrong")
+    print(f"largest error in the probability: {largest:.1g}")
 
 print("pvtrace from", pvtrace.__file__)
 sys.exit(0 if wrong_total == 0 else 1)

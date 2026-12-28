@@ -28,6 +28,7 @@
       "cmd": "uv run --quiet --no-project --python 3.12 --with 'pvtrace @ git+https://github.com/danieljfarrell/pvtrace@788d5fffb13ec479a533e29fa4f0e04b7f293f77' --with numpy==2.5.5 python check_patch.py other_inputs.py",
       "expect_all": [
         "before the patch: exit 1",
+        "evenly spaced: 0 of 500 wrong",
         "unevenly spaced: 500 of 500 wrong",
         "after the patch: exit 0",
         "unevenly spaced: 0 of 500 wrong"
