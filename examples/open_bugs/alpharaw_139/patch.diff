@@ -1,0 +1,60 @@
+diff --git a/alpharaw/feature/hills.py b/alpharaw/feature/hills.py
+index 7268dd4..b244877 100644
+--- a/alpharaw/feature/hills.py
++++ b/alpharaw/feature/hills.py
+@@ -447,13 +447,14 @@ def filter_hills(
+         hill_data,
+         int_data,
+         to_remove,
+-        window,
++        window=window,
+     )
+ 
+     idx_ = np.ones(len(hill_data), dtype=np.int32)
+     keep = np.ones(len(hill_ptrs) - 1, dtype=np.int32)
+ 
+-    to_remove = to_remove.nonzero()[0]
++    # `to_remove` is indexed by position in `large_peaks`, map back to hill indices
++    to_remove = large_peaks[to_remove.nonzero()[0]]
+ 
+     for _ in to_remove:
+         idx_[hill_ptrs[_] : hill_ptrs[_ + 1]] = 0
+diff --git a/tests/unit/test_hills.py b/tests/unit/test_hills.py
+new file mode 100644
+index 0000000..bd38fd5
+--- /dev/null
++++ b/tests/unit/test_hills.py
+@@ -0,0 +1,33 @@
++import numpy as np
++import pytest
++
++from alpharaw.feature.hills import filter_hills
++
++
++@pytest.mark.parametrize(
++    "window, expected_kept",
++    [
++        (1, [0, 1, 2, 3]),
++        (3, [0, 1, 2, 3, 4]),  # smooths the high start of hill 4
++    ],
++)
++def test_filter_hills_removes_flagged_hills(window, expected_kept):
++    """Test that the large hills without a peak shape are removed, and no others"""
++    short = np.full(5, 1e4)  # too short to be checked
++    peak = 1e6 * np.exp(-0.5 * ((np.arange(50) - 25) / 6) ** 2) + 1e3
++    peak_high_start = peak.copy()
++    peak_high_start[:2] = peak.max()
++    flat = np.full(50, 1e5)
++    hills = [short, short, peak, short, peak_high_start, flat]
++
++    int_data = np.concatenate(hills)
++    hill_data = np.arange(len(int_data))
++    hill_ptrs = np.cumsum([0] + [len(hill) for hill in hills])
++
++    filtered_data, filtered_ptrs = filter_hills(
++        hill_data, hill_ptrs, int_data, hill_check_large=40, window=window
++    )
++
++    expected = [hill_data[hill_ptrs[i] : hill_ptrs[i + 1]] for i in expected_kept]
++    assert np.array_equal(filtered_data, np.concatenate(expected))
++    assert np.array_equal(np.diff(filtered_ptrs), [len(hill) for hill in expected])
