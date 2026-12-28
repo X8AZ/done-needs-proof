@@ -1,0 +1,141 @@
+diff --git a/cclib/io/cjsonwriter.py b/cclib/io/cjsonwriter.py
+index 9833819..268ccbe 100644
+--- a/cclib/io/cjsonwriter.py
++++ b/cclib/io/cjsonwriter.py
+@@ -85,7 +85,7 @@ class CJSON(filewriter.Writer):
+                 else:
+                     cjson_dict["atoms"]["coords"] = dict()
+                     cjson_dict["atoms"]["coords"]["3d"] = (
+-                        self.ccdata.atomcoords[-1].flatten().tolist()
++                        self.ccdata.atomcoords[self._geometry_index()].flatten().tolist()
+                     )
+                 continue
+ 
+diff --git a/cclib/io/cmlwriter.py b/cclib/io/cmlwriter.py
+index 9841308..0858438 100644
+--- a/cclib/io/cmlwriter.py
++++ b/cclib/io/cmlwriter.py
+@@ -47,9 +47,10 @@ class CML(filewriter.Writer):
+         atomArray = ET.SubElement(molecule, "atomArray")
+         if hasattr(self.ccdata, "atomcoords") and hasattr(self.ccdata, "atomnos"):
+             elements = [self.pt.element[Z] for Z in self.ccdata.atomnos]
++            atomcoords = self.ccdata.atomcoords[self._geometry_index()]
+             for atomid in range(self.ccdata.natom):
+                 atom = ET.SubElement(atomArray, "atom")
+-                x, y, z = self.ccdata.atomcoords[-1][atomid].tolist()
++                x, y, z = atomcoords[atomid].tolist()
+                 d = {
+                     "id": f"a{atomid + 1}",
+                     "elementType": elements[atomid],
+diff --git a/cclib/io/filewriter.py b/cclib/io/filewriter.py
+index cf077e7..d79bf76 100644
+--- a/cclib/io/filewriter.py
++++ b/cclib/io/filewriter.py
+@@ -83,6 +83,12 @@ class Writer(ABC):
+ 
+         self._check_required_attributes()
+ 
++        if hasattr(self.ccdata, "atomcoords"):
++            lencoords = len(self.ccdata.atomcoords)
++        else:
++            lencoords = None
++        self.indices = _fix_indices(indices, lencoords)
++
+         # Open Babel isn't necessarily present.
+         if _has_openbabel:
+             # Generate the Open Babel/Pybel representation of the molecule.
+@@ -90,12 +96,6 @@ class Writer(ABC):
+             self.obmol, self.pbmol = self._make_openbabel_from_ccdata()
+             self.bond_connectivities = self._make_bond_connectivity_from_openbabel(self.obmol)
+ 
+-        if hasattr(self.ccdata, "atomcoords"):
+-            lencoords = len(self.ccdata.atomcoords)
+-        else:
+-            lencoords = None
+-        self.indices = _fix_indices(indices, lencoords)
+-
+     @abstractmethod
+     def generate_repr(self) -> str:
+         """Generate the written representation of the logfile data."""
+@@ -116,6 +116,17 @@ class Writer(ABC):
+                 f"Could not parse required attributes to write file: {missing}"
+             )
+ 
++    def _geometry_index(self) -> int:
++        """Find which geometry to write in formats that only hold one.
++
++        This is the last of the selected geometries, or the final geometry if
++        none were selected.
++        """
++        index = max(self.indices, default=len(self.ccdata.atomcoords) - 1)
++        if index < 0:
++            raise ValueError("_geometry_index: can't use wrap around index")
++        return index
++
+     def _make_openbabel_from_ccdata(self):
+         """Create Open Babel and Pybel molecules from ccData."""
+         logger = logging.getLogger("cclib")
+@@ -123,7 +134,7 @@ class Writer(ABC):
+             logger.warning("ccdata object does not have atomic coordinates, setting to None")
+             _atomcoords = None
+         else:
+-            _atomcoords = self.ccdata.atomcoords
++            _atomcoords = self.ccdata.atomcoords[[self._geometry_index()]]
+         if not hasattr(self.ccdata, "atomnos"):
+             logger.warning("ccdata object does not have atomic numbers, setting to None")
+             _atomnos = None
+diff --git a/test/io/testfilewriter.py b/test/io/testfilewriter.py
+index 1ebbac9..bd1872d 100644
+--- a/test/io/testfilewriter.py
++++ b/test/io/testfilewriter.py
+@@ -5,10 +5,13 @@
+ 
+ """Unit tests for general file writer."""
+ 
++import json
+ import os
++import xml.etree.ElementTree as ET
+ 
+ import cclib
+ 
++import numpy as np
+ import pytest
+ 
+ 
+@@ -42,3 +45,36 @@ class FileWriterTest:
+         assert fix_indices([3, 4], 10) == {3, 4}
+         with pytest.raises(RuntimeError):
+             fix_indices([-1], None)
++
++    @pytest.mark.parametrize(
++        "indices, distance, bonds",
++        [
++            (None, 5.0, []),
++            (0, 4.0, []),
++            ([1], 0.74, [0, 1]),
++            (-2, 0.74, [0, 1]),
++            ([0, 1], 0.74, [0, 1]),
++        ],
++    )
++    def test_single_geometry_indices(self, indices, distance, bonds) -> None:
++        """Do formats that hold one geometry write the selected one?
++
++        The atoms are only close enough for a bond in the second geometry.
++        """
++        data = cclib.parser.data.ccData(
++            {
++                "natom": 2,
++                "atomnos": np.array([1, 1]),
++                "atomcoords": np.array(
++                    [[[0.0, 0.0, 0.0], [x, 0.0, 0.0]] for x in (4.0, 0.74, 5.0)]
++                ),
++            }
++        )
++
++        cjson = json.loads(cclib.io.ccwrite(data, "cjson", indices=indices))
++        assert cjson["atoms"]["coords"]["3d"] == [0.0, 0.0, 0.0, distance, 0.0, 0.0]
++        assert cjson["bonds"]["connections"]["index"] == bonds
++
++        cml = ET.fromstring(cclib.io.ccwrite(data, "cml", indices=indices))
++        assert [float(atom.get("x3")) for atom in cml.iterfind(".//{*}atom")] == [0.0, distance]
++        assert len(cml.findall(".//{*}bond")) == len(bonds) // 2

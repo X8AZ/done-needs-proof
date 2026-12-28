@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "id": "CCLIB-1955-1",
+      "claim": "CML and CJSON output with indices=[1] holds geometry 1, and its bonds, as in the issue's example",
+      "cmd": "python reproduce.py",
+      "expect_all": [
+        "ok    cml, indices=[1], x: got [1.0], wanted [1.0]",
+        "ok    cjson, indices=[1], x: got [1.0], wanted [1.0]",
+        "ok    cjson, indices=[1], bonded pair: got [0, 1], wanted [0, 1]",
+        "ok    cml, indices=[1], bonds: got 1, wanted 1"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "cclib/io/cjsonwriter.py",
+        "find": "self.ccdata.atomcoords[self._geometry_index()]",
+        "replace": "self.ccdata.atomcoords[-1]"
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "CCLIB-1955-2",
+      "claim": "The new regression test passes, and fails if the CML writer goes back to the last geometry",
+      "cmd": "python -m pytest -q test/io/testfilewriter.py",
+      "expect_tests": {
+        "passed": 7
+      },
+      "control": {
+        "file": "cclib/io/cmlwriter.py",
+        "find": "self.ccdata.atomcoords[self._geometry_index()]",
+        "replace": "self.ccdata.atomcoords[-1]"
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "CCLIB-1955-3",
+      "claim": "The new regression test also fails if only the bonds are taken from the last geometry",
+      "cmd": "python -m pytest -q test/io/testfilewriter.py",
+      "expect_tests": {
+        "passed": 7
+      },
+      "control": {
+        "file": "cclib/io/filewriter.py",
+        "find": "self.ccdata.atomcoords[[self._geometry_index()]]",
+        "replace": "self.ccdata.atomcoords"
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "CCLIB-1955-4",
+      "claim": "The existing CJSON, XYZ, Molden and WFX writer tests still pass (they cover the default geometry, not indices)",
+      "cmd": "python -m pytest -q test/io/testcjsonwriter.py test/io/testxyzwriter.py test/io/testmoldenwriter.py test/io/testwfxwriter.py",
+      "expect_tests": {
+        "passed": 28
+      },
+      "control": {
+        "file": "cclib/io/filewriter.py",
+        "find": "default=len(self.ccdata.atomcoords) - 1)",
+        "replace": "default=len(self.ccdata.atomcoords))"
+      },
+      "author": "claude-opus-5-6"
+    }
+  ]
+}
