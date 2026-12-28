@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T07:14:50+00:00",
+  "ran_at": "2026-12-28T07:53:46+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/harpy_302/claims.json",
-    "sha256": "10693fe1b6a2dd426354be36eeb7966225ffd04cc0151021d72d31770ca8415c"
+    "sha256": "158fe36d1262e294381f1b168b924c59cd8c5ffd2717c335541359971c186178"
   },
-  "tree": "git commit d8df2df04b20, plus 2 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit dd6d0ac95917, plus 5 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
-    "PASS": 2,
+    "PASS": 3,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -54,7 +54,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 100.3
+      "seconds": 56.1
     },
     {
       "id": "HARPY-302-2",
@@ -84,6 +84,37 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "HARPY-302-3",
+      "claim": "On 18 judged inputs chosen by a second agent, 15 fail without patch.diff and none with it: 8-bit labels give the same ids, counts and centres as the same labels in 32 or 64 bits, on disk and appended too",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'harpy-analysis @ git+https://github.com/saeyslab/harpy@5759046d8edecf1813c06a9512380940ca1f8e02' --with numpy==2.5.5 --with anndata==0.13.5 --with spatialdata==0.9.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "15 of 18 judged cases fail; 6 more recorded",
+        "after the patch: exit 0",
+        "ok   uint8 labels, ids 1 to 255: 255 ids up to 255 as uint16, equal to the wide table",
+        "ok   store on disk, two uint8 elements in one table, read back: 510 ids as uint16",
+        "0 of 18 judged cases fail; 6 more recorded"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "astype(np.uint16 if",
+        "replace": "astype(np.uint8 if"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  note int8 then uint64: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... pe for instance_key column in obs. Dtype found to be float64\n  note uint64 then int8: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... pe for instance_key column in obs. Dtype found to be float64\n  note hp.tb.concat of a uint8 and a uint32 labels' table: ValueError: obs column 'cell_ID' is uint16 in tables[0] and uint32 in ta ... int16'). Categorical columns may differ in their categories.\n  0 of 18 judged cases fail; 6 more recorded",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'astype(np.uint16 if' replaced by 'astype(np.uint8 if' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 142.3
     }
   ]
 }
