@@ -1,0 +1,85 @@
+{
+  "ran_at": "2026-12-28T02:48:03+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/pyfeng_237/claims.json",
+    "sha256": "5513fe30be60f6f88da8502e36b731b15223967d4fef23995648e28ce69f7c8f"
+  },
+  "tree": "git commit ced0ebe26eff, plus 2 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "PYFENG-237-1",
+      "claim": "At commit c3e2e21fdcb0 BsmDisp.theta has the wrong sign and size in both cases of the report; with patch.diff applied it equals minus the slope in time of an independently written price",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'pyfeng @ git+https://github.com/quants-net/PyFENG@c3e2e21fdcb0a54e2f82186524a98321f1802b5c' --with numpy==2.3.5 --with scipy==1.16.3 --with mathpf==0.7.9 --with statsmodels==0.15.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL call: theta 1.262386, expected -1.202253, slope of PyFENG's own price -1.202253",
+        "FAIL put: theta 4.082243, expected -2.166017, slope of PyFENG's own price -2.166017",
+        "after the patch: exit 0",
+        "ok   call: theta -1.202253, expected -1.202253, slope of PyFENG's own price -1.202253",
+        "ok   put: theta -2.166017, expected -2.166017, slope of PyFENG's own price -2.166017"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+               - drift * cp * strike",
+        "replace": "+               + drift * cp * strike"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  FAIL put: theta 4.082243, expected -2.166017, slope of PyFENG's own price -2.166017\nafter the patch: exit 0\n  ok   call: theta -1.202253, expected -1.202253, slope of PyFENG's own price -1.202253\n  ok   put: theta -2.166017, expected -2.166017, slope of PyFENG's own price -2.166017",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+               - drift * cp * strike' replaced by '+               + drift * cp * strike' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 17.0
+    },
+    {
+      "id": "PYFENG-237-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 135 passed, 6 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 136 passed, 6 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.test_bsm_norm.TestBsmMethods::test_BsmDisp_theta (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_bsm_norm.TestBsmMethods::test_BsmDisp\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_bsm_norm.TestBsmMethods::test_BsmDisp\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 136 passed, 6 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.test_bsm_norm.TestBsmMethods::test_BsmDisp_theta (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.test_bsm_norm.TestBsmMethods::test_BsmDisp\": [\"passed\", \"passed\"]' replaced by '\"tests.test_bsm_norm.TestBsmMethods::test_BsmDisp\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
+    }
+  ]
+}
