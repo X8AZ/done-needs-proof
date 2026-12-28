@@ -1,0 +1,53 @@
+diff --git a/ipsuite/calculators/integrators.py b/ipsuite/calculators/integrators.py
+index 8af229a..45ba889 100644
+--- a/ipsuite/calculators/integrators.py
++++ b/ipsuite/calculators/integrators.py
+@@ -111,7 +111,6 @@ class StochasticVelocityCellRescaling(MolecularDynamics):
+ 
+         volume = self.atoms.cell.volume
+         pint = -stress.trace() / 3
+-        pint += 2.0 / 3.0 * self.atoms.get_kinetic_energy() / volume
+ 
+         dW = self.rng.standard_normal(size=1)
+         deterministic = -self.betaT / self.taup * (self.pressure - pint) * self.dt
+diff --git a/tests/unit_tests/calculators/test_u_integrators.py b/tests/unit_tests/calculators/test_u_integrators.py
+new file mode 100644
+index 0000000..22ef133
+--- /dev/null
++++ b/tests/unit_tests/calculators/test_u_integrators.py
+@@ -0,0 +1,35 @@
++import numpy as np
++import numpy.testing as npt
++from ase import units
++from ase.calculators.emt import EMT
++from ase.md.velocitydistribution import MaxwellBoltzmannDistribution
++
++from ipsuite.calculators.integrators import StochasticVelocityCellRescaling
++
++
++class NoNoise:
++    def standard_normal(self, size=None):
++        return np.zeros(size)
++
++
++def test_svcr_kinetic_pressure_counted_once(cu_box):
++    """At the target pressure and without noise, the barostat keeps the volume."""
++    atoms = cu_box[0]
++    atoms.calc = EMT()
++    MaxwellBoltzmannDistribution(
++        atoms, temperature_K=300, rng=np.random.default_rng(42)
++    )
++    volume = atoms.get_volume()
++    pressure = -atoms.get_stress()[:3].mean()
++    pressure += 2 / 3 * atoms.get_kinetic_energy() / volume
++
++    dyn = StochasticVelocityCellRescaling(
++        atoms,
++        timestep=1 * units.fs,
++        temperature_K=300,
++        pressure_au=pressure,
++        rng=NoNoise(),
++    )
++    dyn.scale_positions_and_cell()
++
++    npt.assert_allclose(atoms.get_volume(), volume, rtol=1e-12)

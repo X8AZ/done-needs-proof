@@ -1,0 +1,390 @@
+{
+"ipsuite.analysis.forces::ipsuite.analysis.forces.AnalyseStructureMeanForce": [
+"failed",
+"failed"
+],
+"ipsuite.analysis.model.predict::ipsuite.analysis.model.predict.PredictionMetrics": [
+"failed",
+"failed"
+],
+"ipsuite.bootstrap.random_displacements::ipsuite.bootstrap.random_displacements.RattleAtoms": [
+"passed",
+"passed"
+],
+"ipsuite.bootstrap.random_displacements::ipsuite.bootstrap.random_displacements.RotateMolecules": [
+"passed",
+"passed"
+],
+"ipsuite.bootstrap.random_displacements::ipsuite.bootstrap.random_displacements.TranslateMolecules": [
+"passed",
+"passed"
+],
+"ipsuite.calc.apply::ipsuite.calc.apply.ApplyCalculator": [
+"failed",
+"failed"
+],
+"ipsuite.calculators.ase_geoopt::ipsuite.calculators.ase_geoopt.ASEGeoOpt": [
+"failed",
+"failed"
+],
+"ipsuite.configuration_generation.packmol::ipsuite.configuration_generation.packmol.MultiPackmol": [
+"passed",
+"passed"
+],
+"ipsuite.configuration_generation.smiles_to_atoms::ipsuite.configuration_generation.smiles_to_atoms.Smiles2Conformers": [
+"passed",
+"passed"
+],
+"ipsuite.configuration_selection.index::ipsuite.configuration_selection.index.IndexSelection": [
+"passed",
+"passed"
+],
+"ipsuite.configuration_selection.random::ipsuite.configuration_selection.random.RandomSelection": [
+"passed",
+"passed"
+],
+"ipsuite.configuration_selection.split::ipsuite.configuration_selection.split.SplitSelection": [
+"passed",
+"passed"
+],
+"ipsuite.configuration_selection.uniform_arange::ipsuite.configuration_selection.uniform_arange.UniformArangeSelection": [
+"passed",
+"passed"
+],
+"ipsuite.configuration_selection.uniform_temporal::ipsuite.configuration_selection.uniform_temporal.UniformTemporalSelection": [
+"passed",
+"passed"
+],
+"ipsuite.data_loading.add_data_ase::ipsuite.data_loading.add_data_ase.AddData": [
+"passed",
+"passed"
+],
+"ipsuite.dynamics.md_nodes::ipsuite.dynamics.md_nodes.ASEMD": [
+"passed",
+"passed"
+],
+"ipsuite.dynamics.md_nodes::ipsuite.dynamics.md_nodes.ASEMDSafeSampling": [
+"passed",
+"passed"
+],
+"ipsuite.models.torch_d3": [
+"error",
+"error"
+],
+"ipsuite.utils.combine::ipsuite.utils.combine.get_flat_data_from_dict": [
+"passed",
+"passed"
+],
+"ipsuite.utils.combine::ipsuite.utils.combine.get_ids_per_key": [
+"passed",
+"passed"
+],
+"tests.integration.analysis.model.test_i_predict::test_calibration": [
+"skipped",
+"skipped"
+],
+"tests.integration.calculators.test_ase_md::test_ase_md_FixedBondLengthConstraint": [
+"passed",
+"passed"
+],
+"tests.integration.calculators.test_ase_md::test_ase_md_box_ramp": [
+"passed",
+"passed"
+],
+"tests.integration.calculators.test_ase_md::test_ase_md_debug_check": [
+"passed",
+"passed"
+],
+"tests.integration.calculators.test_ase_md::test_ase_md_fixed_sphere": [
+"passed",
+"passed"
+],
+"tests.integration.calculators.test_ase_md::test_ase_md_safe_reset_modifier": [
+"passed",
+"passed"
+],
+"tests.integration.calculators.test_ase_md::test_ase_md_target_density": [
+"passed",
+"passed"
+],
+"tests.integration.calculators.test_ase_md::test_ase_npt": [
+"passed",
+"passed"
+],
+"tests.integration.calculators.test_ase_md::test_ase_run_md": [
+"passed",
+"passed"
+],
+"tests.integration.calculators.test_ase_md::test_locality_test": [
+"passed",
+"passed"
+],
+"tests.integration.calculators.test_mix::test_mix_calculators": [
+"passed",
+"passed"
+],
+"tests.integration.configuration_selection.test_index::test_filter_outlier": [
+"passed",
+"passed"
+],
+"tests.integration.configuration_selection.test_index::test_index_chained": [
+"passed",
+"passed"
+],
+"tests.integration.test_AddData::test_AddData": [
+"passed",
+"passed"
+],
+"tests.integration.test_AddData::test_AddDataH5MD": [
+"passed",
+"passed"
+],
+"tests.integration.test_apply_calculator::test_apply_calculator": [
+"failed",
+"failed"
+],
+"tests.integration.test_apply_calculator::test_apply_calculator_additive_mode": [
+"passed",
+"passed"
+],
+"tests.integration.test_apply_calculator::test_apply_calculator_replace_mode": [
+"passed",
+"passed"
+],
+"tests.integration.test_configuration_selection::test_SplitSelection": [
+"passed",
+"passed"
+],
+"tests.integration.test_configuration_selection::test_UniformArangeSelection": [
+"passed",
+"passed"
+],
+"tests.integration.test_configuration_selection::test_configuration_selection[RandomSelection-selected_ids0]": [
+"passed",
+"passed"
+],
+"tests.integration.test_configuration_selection::test_configuration_selection[UniformEnergeticSelection-selected_ids1]": [
+"passed",
+"passed"
+],
+"tests.integration.test_configuration_selection::test_configuration_selection[UniformTemporalSelection-selected_ids2]": [
+"passed",
+"passed"
+],
+"tests.integration.test_cp2k_model::test_cp2k_output": [
+"passed",
+"passed"
+],
+"tests.integration.test_i_bin_property::test_ips_bin_property": [
+"skipped",
+"skipped"
+],
+"tests.integration.test_i_datasets::test_md22": [
+"failed",
+"failed"
+],
+"tests.integration.test_i_geometry::test_ips_BarycenterMapping": [
+"skipped",
+"skipped"
+],
+"tests.integration.test_i_model_analysis::test_AnalyseForceAngles": [
+"failed",
+"failed"
+],
+"tests.integration.test_i_model_analysis::test_AnalysePrediction": [
+"failed",
+"failed"
+],
+"tests.integration.test_i_model_analysis::test_BoxScaleAnalysis": [
+"failed",
+"failed"
+],
+"tests.integration.test_i_model_analysis::test_MDStabilityAnalysis": [
+"failed",
+"failed"
+],
+"tests.integration.test_i_model_analysis::test_PredictWithModel": [
+"failed",
+"failed"
+],
+"tests.integration.test_i_model_analysis::test_RattleAnalysis": [
+"failed",
+"failed"
+],
+"tests.integration.test_list_flatten::test_ase_md": [
+"passed",
+"passed"
+],
+"tests.integration.test_smiles_to_atoms::test_Smiles2Atoms": [
+"passed",
+"passed"
+],
+"tests.integration.test_smiles_to_atoms::test_Smiles2Conformers": [
+"passed",
+"passed"
+],
+"tests.integration.test_torch_dftd::test_torch_dft3_and_mp0": [
+"failed",
+"failed"
+],
+"tests.integration.test_torch_dftd::test_torch_dftd3": [
+"failed",
+"failed"
+],
+"tests.integration.test_torch_dftd_consistency": [
+"error",
+"error"
+],
+"tests.test_ipsuite::test_node_imports": [
+"failed",
+"failed"
+],
+"tests.unit_tests.analysis.test_u_model::test_force_decomposition": [
+"passed",
+"passed"
+],
+"tests.unit_tests.bootstrap.test_u_rattle::test_rattle_atoms[False]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.bootstrap.test_u_rattle::test_rattle_atoms[True]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.bootstrap.test_u_rattle::test_rotate_molecules[False]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.bootstrap.test_u_rattle::test_rotate_molecules[True]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.bootstrap.test_u_rattle::test_translate_molecules[False]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.bootstrap.test_u_rattle::test_translate_molecules[True]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.bootstrap.test_u_surface_mods::test_rattle_atoms[False-0.1-cell_fraction1]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.bootstrap.test_u_surface_mods::test_rattle_atoms[True-None-cell_fraction0]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.calculators.test_u_ase_geoopt::test_ase_geoopt": [
+"failed",
+"failed"
+],
+"tests.unit_tests.calculators.test_u_integrators::test_svcr_kinetic_pressure_counted_once": [
+null,
+"passed"
+],
+"tests.unit_tests.calculators.test_u_lj::test_lj_single_point": [
+"passed",
+"passed"
+],
+"tests.unit_tests.configuration_selection.test_random::test_get_selected_atoms": [
+"passed",
+"passed"
+],
+"tests.unit_tests.configuration_selection.test_threshold::test_get_selected_atoms[energy_uncertainty-energy-None-reduction_axis0]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.configuration_selection.test_threshold::test_get_selected_atoms[forces_uncertainty-forces-None-reduction_axis3]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.configuration_selection.test_threshold::test_get_selected_atoms[forces_uncertainty-forces-max-reduction_axis1]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.configuration_selection.test_threshold::test_get_selected_atoms[forces_uncertainty-forces-mean-reduction_axis2]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.configuration_selection.test_uniform_arange::test_get_selected_atoms": [
+"passed",
+"passed"
+],
+"tests.unit_tests.configuration_selection.test_uniform_energetic::test_get_selected_atoms": [
+"passed",
+"passed"
+],
+"tests.unit_tests.configuration_selection.test_uniform_temporal::test_get_selected_atoms": [
+"passed",
+"passed"
+],
+"tests.unit_tests.geometry.test_graphs::test_split_molecule": [
+"passed",
+"passed"
+],
+"tests.unit_tests.geometry.test_mapping::test_unwrapping": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_metrics::test_get_angles": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_metrics::test_get_u_vecs": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_metrics::test_lp_norm": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_metrics::test_mae": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_metrics::test_maximum_error": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_metrics::test_rmse": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_utils_combine::test_ExcludeIds_dict": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_utils_combine::test_ExcludeIds_dict_multi[ids0]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_utils_combine::test_ExcludeIds_dict_multi[ids1]": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_utils_combine::test_ExcludeIds_list": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_utils_combine::test_get_flat_data_from_dict": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_utils_combine::test_get_ids_per_key": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_utils_combine::test_ids_as_list": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_utils_sim::test_get_box": [
+"passed",
+"passed"
+],
+"tests.unit_tests.test_utils_sim::test_lower_dict": [
+"passed",
+"passed"
+]
+}

@@ -1,0 +1,61 @@
+{
+  "claims": [
+    {
+      "id": "IPSUITE-476-1",
+      "claim": "At commit 236f4acb1f40 an ideal gas at constant pressure gets a mean volume 1.96 times the exact one; with patch.diff the ratio is 1.00 (the report's system, 50000 steps, seed 1)",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with ase==3.29.0 --with numpy==2.6.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL <V>/exact = 1.962 +- 0.020, Var(V)/exact = 2.30 (50000 steps, seed 1)",
+        "after the patch: exit 0",
+        "ok   <V>/exact = 0.997 +- 0.013, Var(V)/exact = 1.04 (50000 steps, seed 1)"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "@@ -111,7 +111,6 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\n \n         volume = self.atoms.cell.volume\n         pint = -stress.trace() / 3\n-        pint",
+        "replace": "@@ -111,7 +111,7 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\n \n         volume = self.atoms.cell.volume\n         pint = -stress.trace() / 3\n         pint"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "IPSUITE-476-2",
+      "claim": "In the recorded runs of the project's test suite no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 75 passed, 16 failed, 3 skipped, 2 error",
+        "after: 76 passed, 16 failed, 3 skipped, 2 error",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.unit_tests.calculators.test_u_integrators::test_svcr_kinetic_pressure_counted_once (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_svcr_kinetic_pressure_counted_once\": [\nnull,\n\"passed\"",
+        "replace": "test_svcr_kinetic_pressure_counted_once\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "IPSUITE-476-3",
+      "claim": "Read back from one step without noise, the barostat counts the kinetic term twice before the patch and once after, for five other systems with real forces",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with ase==3.29.0 --with numpy==2.6.0 python check_patch.py --more",
+      "expect_all": [
+        "FAIL copper, cubic cell: kinetic term counted 2.0000 times",
+        "after the patch: exit 0",
+        "ok   copper, cubic cell: kinetic term counted 1.0000 times",
+        "ok   copper, slanted cell: kinetic term counted 1.0000 times",
+        "ok   copper, 3x3 stress: kinetic term counted 1.0000 times",
+        "ok   copper, 3 atoms fixed: kinetic term counted 1.0000 times",
+        "ok   argon, Lennard-Jones: kinetic term counted 1.0000 times"
+      ],
+      "timeout": 300,
+      "control": {
+        "file": "patch.diff",
+        "find": "@@ -111,7 +111,6 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\n \n         volume = self.atoms.cell.volume\n         pint = -stress.trace() / 3\n-        pint",
+        "replace": "@@ -111,7 +111,7 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\n \n         volume = self.atoms.cell.volume\n         pint = -stress.trace() / 3\n         pint"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
