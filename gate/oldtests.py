@@ -243,7 +243,8 @@ def run(argv, cwd, env, seconds):
     except subprocess.TimeoutExpired:
         with contextlib.suppress(OSError):
             p.kill() if os.name == "nt" else os.killpg(p.pid, signal.SIGKILL)
-        p.communicate()
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            p.communicate(timeout=3)                    # something it started may live on and hold the pipe: do not wait for that
         return None, ""
 
 

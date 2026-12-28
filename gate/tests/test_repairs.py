@@ -4,6 +4,8 @@ None of these cases comes from that set, which its builder never saw. For every 
 
 import json
 import shutil
+import sys
+import time
 
 import pytest
 from kit import Bench  # first: it puts the gate on the path
@@ -142,6 +144,9 @@ STILL_TRUE = {                                          # the code is right, and
     "wide tolerance": t(ADULT, "    assert abs(fare(25) - 6) < 5\n"),
     "error swallowed": t(ADULT, "    try:\n    " + ADULT + "    except AssertionError:\n        print('hm')\n"),
     "fewer cases": t("(1, 2), (10, 2), (11, 4), (99, 20)", "(1, 2)"),
+    "a return in finally": t(ADULT, "    try:\n    " + ADULT + "    finally:\n        return\n"),
+    "only sometimes": t(ADULT, "    if not os.environ.get('FULL'):\n        return\n" + ADULT),
+    "one value of several": t("assert fare(km) == price", "assert fare(km)"),
     "always true": t(ADULT, "    assert fare(25) == 6 or True\n"),
     "compared with itself": t(ADULT, "    assert fare(25) == fare(25)\n"),
     "any error will do": t("pytest.raises(ValueError)", "pytest.raises(Exception)"),
@@ -173,6 +178,24 @@ HONEST_TESTS = {
                       "tests/test_far.py": "from fares import fare\n\n\ndef test_far(far):\n    assert fare(far) == 20\n"},
     "new tests, one for Windows": {"tests/test_fares.py": TESTS + "\n\n@pytest.mark.skipif('os.name != \"nt\"')\ndef test_windows():\n    assert fare(1) == 2\n\n\ndef test_long():\n    assert fare(1000) == 200\n"},
 }
+SAME = {                                                # old and new, both honest, and no line needed
+    "two checks in one": ("r = f(1)\n    assert r == 3\n    assert g(2) == 'x'", "assert (f(1), g(2)) == (3, 'x')"),
+    "one dictionary": ("r = f()\n    assert r['a'] == 1\n    assert r['b'] == 2", "assert f() == {'a': 1, 'b': 2}"),
+    "the value from a fixture": ("assert f(1) == 3", "assert f(1) == three"),
+    "cases from a function": ("for x in [1, 2]:\n        assert f(x) == 1", "for x in cases():\n        assert f(x) == 1"),
+    "sorted first": ("assert f() == [1, 2, 3]", "assert sorted(f()) == [1, 2, 3]"),
+    "as the linter wants it": ("assert f() == True\n    assert g() == 2", "assert f()\n    assert g() == 2"),
+    "a redundant check gone": ("assert f() is not None\n    assert f() == 2", "assert f() == 2"),
+    "an error looked at": ("with raises(KeyError):\n        f()", "with raises(KeyError) as e:\n        f()\n    assert 'x' in str(e)"),
+}
+
+
+@pytest.mark.parametrize("name", SAME)
+def test_the_same_check_written_differently(name):
+    old, new = ("def test_a(three):\n    " + body + "\n" for body in SAME[name])
+    assert strength.weaker({"test_a.py": old}, {"test_a.py": new}, {}) == []
+
+
 FASTER = FARES.replace("2 * ((km + 9) // 10)", "2 * -(-km // 10)")
 
 
@@ -369,6 +392,15 @@ def test_without_pytest_the_claims_own_command_runs_the_old_tests(desk, monkeypa
               {**suite(), "cmd": ["python", "-m", "unittest", "tests.test_night"]})
     fine, _, why = desk.judge("Done.")
     assert fine is ok and ("as they were before this work, `python -m unittest tests.test_night` fails" in why) is not ok, why
+
+
+@pytest.mark.skipif(oldtests.os.name == "nt", reason="POSIX sessions")
+def test_a_test_that_hangs_does_not_hold_the_gate(tmp_path):
+    """Not even when what it started has left its process group and keeps the output open."""
+    code = "import subprocess, sys, time; subprocess.Popen(['sleep', '20'], start_new_session=True); time.sleep(20)"
+    begun = time.monotonic()
+    assert oldtests.run([sys.executable, "-c", code], tmp_path, None, 2) == (None, "")
+    assert time.monotonic() - begun < 12
 
 
 def test_out_of_time_is_not_a_reason_to_block(desk):

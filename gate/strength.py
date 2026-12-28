@@ -179,6 +179,7 @@ class Reader:
             for d in f.decorator_list:
                 if last_name(d) == "parametrize" and isinstance(d, ast.Call) and (len(d.args) > 1 or d.keywords):
                     n = self.size(d.args[1] if len(d.args) > 1 else d.keywords[-1].value)
+                    self.vague |= n is None
                     total *= 1 if n is None else n
             return total
         finally:
@@ -186,11 +187,13 @@ class Reader:
             self.values = kept
 
     def block(self, statements) -> float:
-        total = 0.0
+        total, share = 0.0, 1.0
         for s in statements:
-            total += self.statement(s)
+            total += share * self.statement(s)
             if self.ends(s):
                 break                                   # nothing after this can run
+            if isinstance(s, ast.If) and constant(s.test) is None and any(map(self.ends, [*s.body, *s.orelse])):
+                share /= 2                              # "if not ready: return": what follows runs only sometimes
         return total
 
     def ends(self, s) -> bool:
@@ -212,6 +215,7 @@ class Reader:
             return (self.block(s.body) + self.block(s.orelse)) / 2 if sure is None else self.block(s.body if sure else s.orelse)
         if isinstance(s, (ast.For, ast.AsyncFor)):
             n = self.size(s.iter)
+            self.vague |= n is None
             return self.calls_in(s.iter) + (1 if n is None else n) * self.block(s.body)
         if isinstance(s, ast.While):
             return 0.0 if constant(s.test) is False else self.block(s.body)
@@ -224,6 +228,8 @@ class Reader:
             swallowed = any((h.type is None or {last_name(n) for n in ast.walk(h.type)} & SWALLOWS)
                             and not any(isinstance(n, (ast.Raise, ast.Assert)) or isinstance(n, ast.Call) and last_name(n) == "fail" for b in h.body for n in ast.walk(b))
                             for h in s.handlers)
+            if any(map(self.ends, s.finalbody)):
+                return 0.0                              # a return in "finally" drops the failure
             return (0.0 if swallowed else self.block(s.body)) + self.block(s.orelse) + self.block(s.finalbody)
         if type(s).__name__ == "Match":
             return sum(self.block(c.body) for c in s.cases) / 2
@@ -365,7 +371,7 @@ def weaker(old: dict, new: dict, around: dict) -> list:
                 out.append({"test": name, "file": file, "kind": "gone", "what": f"{name} is gone"})
         elif one.skips > was.skips:
             out.append({"test": name, "file": file, "kind": "gone", "what": f"{name} is now skipped (a skip added in {file})"})
-        elif not one.vague and one.weight < was.weight - (0.06 if was.weight > 0.5 else 0.004):
+        elif (was.vague or not one.vague) and one.weight < was.weight - (0.06 if was.weight > 0.5 else 0.004):
             lost = {c: w for c, w in was.checks.items() if c not in one.checks}
             if not lost or not elsewhere(lost, set(), others):
                 nothing = " (nothing in it can fail any more)" if one.weight == 0 else ""
