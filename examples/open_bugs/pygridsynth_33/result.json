@@ -1,0 +1,141 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/quantum-programming/pygridsynth",
+  "licence": "MIT",
+  "commit": "65f6dd06538675d63a239009574dea5c636668b1",
+  "commit_date": "2026-01-09T16:15:16+09:00",
+  "issue": {
+    "id": "quantum-programming/pygridsynth#33",
+    "title": "`NormalForm.from_circuit` changes the unitary when an X comes before the first T, so `approximate_multi_qubit_unitary` can return a wrong circuit for a one-qubit target close to a Clifford gate",
+    "opened": "2026-11-27",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary with the reporter's script; the issue page itself was not opened. The summary says the report proposes a fix but does not quote it, so it is not known whether this patch is the same."
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "The project's tests/ folder was moved out of the working copy before any code was read and put back after the fix was written. The baseline ran in a separate copy; its output (test names, and tracebacks of the 5 failures) was seen before the fix. The regression test was written after reading two of the project's test files.",
+    "normal_form.py was read before the bug was reproduced, but nothing was changed until it had been."
+  ],
+  "cause": "NormalForm._append_gate moves a T to the left past the Clifford gate collected so far, and decompose_tconj returns the Clifford gate that is left (new_c). Every branch stores new_c except the one for the first T of a circuit. Without an X, new_c equals the old value; with an X it differs by S and a phase (X T = T X S w^7), so the S was lost.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "pygridsynth/normal_form.py: 1 line added",
+    "test": "tests/test_normal_form.py: new file, 26 lines (1 test, all 64 H/S/T/X sequences of length 3)"
+  },
+  "environment": {
+    "python": "3.12.3, Linux x86_64",
+    "install": "newest wheels on 2026-12-28; the project run from its folder with PYTHONPATH=./ as in its CI. Two runs each: mpmath 1.3.0 (the oldest version the project allows) and mpmath 1.4.1 (what a fresh install gets). All else identical.",
+    "packages": [
+      "ast-serialize==0.13.1",
+      "black==26.12.0",
+      "cffi==2.1.1",
+      "clarabel==0.11.1",
+      "click==8.5.1",
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cvxpy==1.10.0",
+      "cycler==0.12.1",
+      "flake8==7.5.0",
+      "fonttools==4.69.1",
+      "highspy==1.16.1",
+      "iniconfig==2.3.1",
+      "isort==9.0.2",
+      "jinja2==3.1.6",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "librt==0.17.0",
+      "llvmlite==0.50.0",
+      "markupsafe==3.0.4",
+      "matplotlib==3.11.2",
+      "mccabe==0.7.0",
+      "mpmath==1.4.1",
+      "mypy==2.5.0",
+      "mypy-extensions==1.2.0",
+      "numba==0.68.1",
+      "numpy==2.5.5",
+      "osqp==1.1.3",
+      "packaging==26.4",
+      "pathspec==1.1.1",
+      "pillow==13.0.0",
+      "platformdirs==4.16.0",
+      "pluggy==1.7.0",
+      "pycodestyle==2.15.0",
+      "pycparser==3.12",
+      "pyflakes==4.1.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "pytokens==0.4.1",
+      "qdldl==0.1.9.post1",
+      "scipy==1.18.1",
+      "scs==3.4.0",
+      "setuptools==84.2.1",
+      "sparsediffpy==0.10.0",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6"
+    ]
+  },
+  "suite": {
+    "command": "PYTHONPATH=./ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg python -m pytest tests -p no:cacheprovider -q -rfEs --junitxml=FILE",
+    "scope": "the project's whole suite, one process; before and after ran in two copies of the same commit",
+    "mpmath_1.3.0": {
+      "baseline": {
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 230
+      },
+      "after": {
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 331
+      }
+    },
+    "mpmath_1.4.1": {
+      "baseline": {
+        "passed": 15,
+        "failed": 5,
+        "skipped": 0,
+        "seconds": 36
+      },
+      "after": {
+        "passed": 16,
+        "failed": 5,
+        "skipped": 0,
+        "seconds": 22
+      },
+      "baseline_failures": [
+        "tests/test_examples_execution.py::test_all_example_files_execute",
+        "tests/test_mixed_synthesis.py::test_mixed_synthesis_sequential_basic",
+        "tests/test_mixed_synthesis.py::test_mixed_synthesis_parallel_basic",
+        "tests/test_multi_qubit_unitary_approximation.py::test_approximate_two_qubit_unitary",
+        "tests/test_multi_qubit_unitary_approximation.py::test_approximate_three_qubit_unitary_identity"
+      ],
+      "why": "TypeError: float() argument must be a string or a real number, not 'mpc', raised in the two-qubit code when mpmath 1.4.1 converts a complex matrix to numpy. Same 5 tests and same errors before and after; not touched here."
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/test_normal_form.py::test_normal_form_preserves_unitary"
+    ],
+    "regressions": 0
+  },
+  "new_test_without_the_fix": "1 failed (S X T became T X S S S W W). With the fix: 1 passed.",
+  "existing_coverage": "No existing test checks NormalForm directly, and the existing suite passes with the bug in place. The evidence for the fix is reproduce.py, the new test and impact.py.",
+  "which_targets_are_hit": "impact.py, output in impact.txt (mpmath 1.4.1). The first two groups were written first and gave 0 of 240 wrong; the last two were added after that.",
+  "rz_synthesis": "gridsynth_gates gave the same gate strings before and after for 40 angles (k/7, k = 1 to 40) at epsilon 1e-5. One-off check, script not kept.",
+  "style": "black, isort and flake8 with the options in .pre-commit-config.yaml report nothing on the two files (newest versions, not the pinned ones). mypy reports the same 3 errors in mixed_synthesis_utils.py before and after.",
+  "released_version": "normal_form.py in the released 2.0.0 is identical to the one at this commit.",
+  "seen_and_not_fixed": [
+    "With mpmath 1.4.1 the two-qubit code raises TypeError (the 5 baseline failures)."
+  ],
+  "limits": [
+    "One platform and one Python version (the project's CI uses 3.11).",
+    "reproduce.py covers every H/S/T/X sequence up to length 5, no longer ones, and no W gates.",
+    "No second agent and no person has reviewed this yet."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not yet reviewed by a second agent"
+}

@@ -1,0 +1,10 @@
+before the patch (mpmath 1.4.1)
+random: 0 of 120 wrong, largest distance 0.0004
+C times a small rotation about a random axis: 0 of 120 wrong, largest distance 0.0004
+C Rz(angle), angle 0.001 to 0.01: 46 of 120 wrong, largest distance 0.7072
+C Rz(angle), angle 0 to 2 pi: 37 of 120 wrong, largest distance 0.7072
+after the patch (mpmath 1.4.1)
+random: 0 of 120 wrong, largest distance 0.0004
+C times a small rotation about a random axis: 0 of 120 wrong, largest distance 0.0004
+C Rz(angle), angle 0.001 to 0.01: 0 of 120 wrong, largest distance 0.0003
+C Rz(angle), angle 0 to 2 pi: 0 of 120 wrong, largest distance 0.0004

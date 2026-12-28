@@ -1,0 +1,44 @@
+diff --git a/pygridsynth/normal_form.py b/pygridsynth/normal_form.py
+index 7389d29..1032eeb 100644
+--- a/pygridsynth/normal_form.py
++++ b/pygridsynth/normal_form.py
+@@ -259,6 +259,7 @@ class NormalForm:
+             if axis == Axis.I:
+                 if len(self._syllables) == 0:
+                     self._syllables.append(Syllable.T)
++                    self.c = new_c
+                 elif self._syllables[-1] == Syllable.T:
+                     self._syllables.pop()
+                     self.c = CLIFFORD_S * new_c
+diff --git a/tests/test_normal_form.py b/tests/test_normal_form.py
+new file mode 100644
+index 0000000..30511e9
+--- /dev/null
++++ b/tests/test_normal_form.py
+@@ -0,0 +1,26 @@
++from itertools import product
++
++import pytest
++
++from pygridsynth.mymath import all_close
++from pygridsynth.normal_form import NormalForm
++from pygridsynth.quantum_circuit import QuantumCircuit
++from pygridsynth.quantum_gate import HGate, SGate, SXGate, TGate
++
++
++def test_normal_form_preserves_unitary():
++    """Test that the normal form implements the same unitary as the input circuit"""
++    gates = [HGate(0), SGate(0), TGate(0), SXGate(0)]
++
++    for args in product(gates, repeat=3):
++        circuit = QuantumCircuit.from_list(list(args))
++        normal_circuit = NormalForm.from_circuit(circuit).to_circuit(wires=[0])
++
++        assert all_close(
++            normal_circuit.to_complex_matrix(1), circuit.to_complex_matrix(1)
++        ), f"{circuit.to_simple_str()} became {normal_circuit.to_simple_str()}"
++
++
++if __name__ == "__main__":
++    pytest.main([__file__, "-v"])
++    print("All tests passed successfully!")
