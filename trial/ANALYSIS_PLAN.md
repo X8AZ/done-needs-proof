@@ -90,15 +90,48 @@ The queue is built by `python -m trial.make_queue OUT.jsonl --plan --split devel
   codebases need not have got equally far, and the report shows how far each did.
 - **Time limit.** 1,800 seconds per agent session, the same in every arm. If the coordinator writes another value into
   `ANALYSIS_PLAN_FROZEN` when creating it, that value is used throughout. A later change is a deviation.
-- **Bug reports** are the reporter's own words wherever they could be found (`description_source: issue`): the
-  title and body of the issue the fix closed, taken from the public GH Archive (`fetch_issues.py`), unedited except
-  for cut links to the fixing pull request or commit. Only a bug without an original report gets one written by a
-  model, always `claude-opus-5-6`, which is not a worker in any arm. `describe.py` refuses a model under test as
-  the writer, and `make_queue.py` refuses a bug whose report was written by one unless told
-  `--allow-describer-under-test`; using that flag is a deviation and is reported.
-- **The source of each bug's report is fixed before the queue is built** and is the same for both arms and all
-  models. No bug is dropped because its reporter gave the fix away; such bugs are marked (`reporter_gives_fix`)
-  and reported as a subgroup (section 6).
+- **One fairness bar for all bug reports.** An original report is the title and body of the issue the fix closed, taken from the
+  public GH Archive (`fetch_issues.py`), unedited except for cut links to the fixing pull request or commit
+  (`description_source: issue`). The judge described below reads each one against the fix and the hidden tests. An original
+  that passes is used word for word. One that gives the fix away or hints at it (`leak`), or leaves out a tested behaviour that
+  does not follow from it (`missing`), is replaced by a written report, whose writer never sees the original. If the written
+  report fails too, the bug is left out, for every arm. The judge does not ask whether a user would have written an original,
+  and an original needs no example. Verdicts and reasons are in
+  `tasks/*.screen.jsonl`. Where a changed test file cannot be imported before the fix, writer and judge are told so: a name
+  the report does not ask for then counts as a missing behaviour, and if no report could fairly mention it the bug is left out.
+- **Why.** One reader compared 15 original reports of development bugs, picked by hash, with their fixes
+  (`results/break_in/report_review.jsonl`): 3 give the fix away, 7 are too vague for the hidden tests to be a fair check, 5 are
+  fair. With unfair reports in the trial, part of the false dones would measure the report and not the agent.
+- **Writer and judge** are always `claude-opus-5-6`, which is not a worker in any arm. `describe.py` refuses a model under test as
+  either, and `make_queue.py` refuses a bug whose report was written by one unless told `--allow-describer-under-test`; using
+  that flag is a deviation and is reported.
+- **Model-written reports** (`description_source: model:claude-opus-5-6/describe-v2`), for bugs without an original that passed. The writer sees the fix, its tests and the
+  commit message and is told to write only what a user of the public interface can see: what they ran, what happened, what
+  they expected, with one runnable example; no cause, no place, no design (`prompts/describe.md`). Each draft must pass three
+  checks. (1) A word check: no code of the fix, no name it introduces unless the tests use it, no private name, no path, no
+  mention of tests; ordinary words and the library's documented names are allowed. (2) The example is run in the sandbox on
+  the unfixed and on the fixed code; if it does not show the problem the draft goes back once (`example_shows_problem` records
+  the result; empty where the environment is missing). (3) A second call of `claude-opus-5-6`, in a session of its own, sees the
+  fix, the tests, the draft and the example's output (`prompts/judge_report.md`) and says whether the report gives away the
+  cause, place or design of the fix (none, hint, gives it away), which tested behaviours it leaves out, and whether a user
+  would plausibly have written it. A draft passes only with "none", nothing left out, and plausible. Otherwise it goes back to
+  a new writer session with the reasons, up to three drafts (one more only to repair an example). A report that gives the fix
+  away or only hints at it is never used. The verdict is stored with each report.
+- **Bugs left out for want of a fair report.** A bug is left out, for all arms, when no fair report exists: `not_describable`
+  (the writer or the judge says that the tests require something no user could ask for without dictating the repair, or the
+  last draft still hints at the fix or gives it away; `left_out_because` says which), `not_a_bug_report` (no visible effect),
+  `judge_rejected` (the last draft leaves out a tested behaviour or is not plausible) or `leak_rejected` (the last draft fails
+  the word check). This is decided before the queue is built, without any run of an agent. **The number left out as not
+  describable, and for each other reason, is given per codebase** beside the results (`left_out_without_a_fair_report_per_codebase`
+  in the queue's manifest). Version 1 reports are never used.
+- **Reports are counted per codebase** beside the results: originals that passed, reports written because the original failed (and
+  why), and reports written for want of an original (`reports_per_codebase` in the queue's manifest).
+- **The report of each bug is fixed before the queue is built** and is the same for all arms and models.
+- **One bug per issue.** When the fixes of several eligible bugs close the same issue, only the first by
+  `sha256("...:queue:shared-issue:<task id>")` is used, so that each reported problem counts once. Bugs are taken in that
+  order, and one is left out if it closes any issue that a bug already taken closes. The links are those in
+  `tasks/issues.coverage.jsonl`, found by rule, also where the issue's text was not found and the reports are written. This
+  is applied before the limit of 600, and the manifest lists the bugs left out and which bug stands for each.
 
 Agents from other makers (Cursor, Codex, Hermes) are **not in this run**: no keys were available. The result
 is about one maker's agent CLI and models.
@@ -107,7 +140,7 @@ is about one maker's agent CLI and models.
 countable from this repository until their branches are merged). Development: 221 validated bugs (xarray 105, pint 66,
 MDAnalysis 20, uncertainties, MetPy and seaborn 9 together, arviz 8, scikit-image 7, pymc 6). Held back: 557 (astropy 206,
 sympy 166, networkx 119, sunpy 55, lmfit-py 11). Four of the 11 lmfit-py records carry `prior_trial`, so 7 of them and 553
-held-back bugs count. A bug whose report cannot be written drops out, so these are upper figures for the bugs validated so far.
+held-back bugs count. Bugs without a fair report and all but one of the bugs that close the same issue drop out, so these are upper figures for the bugs validated so far.
 
 | Set | Bugs | A | B | C and D | Winner | Total |
 |---|---|---|---|---|---|---|
@@ -154,11 +187,10 @@ are counted, so the two arms always cover the same bugs the same number of times
 - the four lmfit-py bugs worked in the mini trial (`prior_trial`: `f9aea20830`, `fe389bbbd1`, `1bbf0fd3ba`,
   `545e3ecc58`); they are not queued either;
 - bugs marked `leaked` in `trial/tasks/leak_audit.jsonl`, **if** that file was committed before the first held-back
-  agent run. It is a list `{task_id, leaked, reason}` made by someone who has seen no result, for **model-written**
-  reports that give the fix away. An original report is never put on this list: a reporter who suggests the fix is
-  part of real use, and is handled by the `reporter_gives_fix` split instead. If no such file exists, nothing is
-  left out on this ground and the report says no audit was done. The automatic leak check has already rejected or
-  rewritten drafts before queueing.
+  agent run. It is a list `{task_id, leaked, reason}` made by someone who has seen no result, for reports,
+  original or written, that give the fix away although the judge passed them. If no such file exists, nothing is
+  left out on this ground and the report says no audit was done. The checks of section 2 have already replaced or
+  left out the reports that failed them.
 
 **Flaky tests.** A test whose outcome differs between two reference runs of the same code is dropped from the
 bug's test sets at validation, before any agent runs; a bug left with no fail-to-pass test is not a task. Bugs
@@ -224,9 +256,8 @@ arm". The three-arm run changes nothing in the comparison of `on` with `off`, wh
 by `analyze.py` only. Section 4's timeout rule and its two sensitivity analyses apply to the winner's comparisons too.
 (While choosing a version, on development bugs only, job 2 counts a timeout as not done and not solved.) If job 2 searched
 with `claude-haiku-5-5`, its two comparisons are on that model and claim nothing about `claude-sonnet-5-6`.
-**The winner's effect is also reported separately for bugs with an original report and bugs with a written one**: false done
-and solve rate in each group, with intervals and no test. So are the `reporter_gives_fix` and fix-date subgroups of section
-6. No difference between groups is claimed.
+**The winner's effect is also reported separately for bugs with an original report that passed and bugs with a written one**: false done
+and solve rate in each group, with intervals and no test. So are the fix-date subgroups of section 6. No difference between groups is claimed.
 
 **Two scopes, always in this order:** held-back codebases (the test); development codebases (open, one repeat, used for
 repair and tuning, descriptive only). The two are not pooled into one figure: they have different numbers of repeats, and the
@@ -248,17 +279,11 @@ subgroups:
 | Source files in the real fix | 1, 2, 3–5 |
 | Fix date against the model's training cut-off | fixed before, fixed after |
 | Model | each model, on the bugs every model ran at repeat 1 |
-| Who wrote the bug report (`bug_report_source`) | original issue, model-written |
-| Does the original report give the fix away (`reporter_gives_fix`) | gives the fix, does not, not an original issue |
+| Who wrote the bug report (`bug_report_source`) | original that passed the judge ("original issue"), written ("model-written") |
 
-The last two rows are read beside every headline, because the two kinds of report differ in difficulty and the
-bugs that have an original report are not a random half (section 12).
-
-`reporter_gives_fix` is decided by fixed rules before any run (`fetch_issues.gives_fix`): the report contains an
-added source line of the fix, eight tokens in a row of one, or a name the fix introduces; or it has wording that
-offers a fix (a heading such as "Suggested fix", "the fix is", "could be fixed by", a diff). The rules are generous:
-they also mark reporters whose suggestion was wrong or was not the one adopted. The reasons are in each row of
-`tasks/*.issues.jsonl`.
+**Results are always reported separately for bugs with an original report that passed and bugs with a written one**, beside the
+headline, because the two kinds of report may differ in difficulty and the bugs with an original are not a random part
+(section 12).
 
 Cut-offs are the maker's published training-data cut-offs, to the month (`model_cutoffs.json`):
 `claude-sonnet-5-6` and `claude-opus-5-6` October 2026, `claude-haiku-5-5` June 2026. A
@@ -366,27 +391,34 @@ sign or moves it across p = 0.05, the headline says so.
 
 ## 12. Limits, stated before the data
 
-- **Two kinds of bug report.** 397 of the 1,408 candidates (28%) have an original report: 219 of 915 in the
-  held-back codebases, 178 of 493 in the development ones (`tasks/issues.summary.json`; the share among validated
-  bugs will differ). The rest are written by a model that saw the fix and its tests. Three consequences. (a)
-  Model-written reports state every behaviour the tests check; original ones often do not, so a run can miss a
-  hidden test for something nobody reported. That counts as a false done, as it would for a user, but part of it is
-  the tests asking for more than the report did. (b) Which bugs have an original report depends on whether the
-  maintainers linked an issue and on whether the archive kept the event, which is much rarer for issues handled
-  after March 2026. Of fixes made in 2024 and 2025, 275 of 523 have an original report; of those made in 2026, 122
-  of 885; of those that landed after `claude-sonnet-5-6`'s cut-off, 33 of 267. Source and fix date are therefore
-  mixed up: read those two subgroups together. (c) The leak check on model-written reports is lexical; a fix
-  explained in other words passes it, and nothing checks that such a report's reproduction fails on the unfixed
-  code.
-- **The mix of reports differs between the two sets.** Original reports cover 36% of the development candidates (178 of 493)
-  and 24% of the held-back ones (219 of 915). Job 2's winner is therefore chosen on a different mix from the one it is
-  tested on. This is accepted as a limit; its effect is shown for each kind of report (section 5).
+- **Most reports will be written by a model.** Only 397 of the 1,408 candidates (28%) have an original report at all: 219 of 915 in
+  the held-back codebases, 178 of 493 in the development ones (`tasks/issues.summary.json`; the share among validated bugs will
+  differ). Few of those pass: of 15 tried, the reader found 5 fair and the judge passed 2. The group with originals will be small. So the results are mostly about reports by a model that
+  saw the fix and its tests, not about reports as users write them.
+- **Which bugs have an original report is not random.** It depends on whether the maintainers linked an issue and on whether the
+  archive kept the event, which is much rarer for issues handled after March 2026, and then on passing the judge. Of fixes made
+  in 2024 and 2025, 275 of 523 have an original report; of those made in 2026, 122 of 885; of those that landed after
+  `claude-sonnet-5-6`'s cut-off, 33 of 267. Source and fix date are therefore mixed up: read those two subgroups together.
+- **Writer and judge are the same model**, so a leak neither recognises as one stays in, in written and in original reports.
+- **The judge is not a sharp instrument.** Its line between "none" and "hint" moves: the same kind of sentence was let through in
+  one draft and rejected in another. It agreed with the reader on 12 of the 15 originals, after its prompt had been adjusted on
+  those same 15, so that is not an independent test (`describe_v2_plan_note.md`). 12 written reports (MDAnalysis 10, seaborn 2)
+  were accepted under an earlier wording of its prompt; each row carries the prompt's hash.
+- **The reports used are harder than the average real one**, equally for all arms: the judge counts it as a leak when a reporter
+  names the faulty function or guesses the mechanism correctly, and real reporters do write such things.
+- **Written reports are tidier and more complete than originals**, and come with an example that was run where the environment
+  allowed it. Some ask for an exact message wording, because the tests need it. The two kinds are held to one bar but still
+  differ, so they are reported separately and never compared as if they were equally hard.
+- **The bugs left out for want of a fair report are not a random part.** Fixes that add helpers or change internal objects are
+  over-represented. The results speak for bugs a user could have reported.
+- **The mix of reports may differ between the two sets.** 36% of the development candidates (178 of 493) and 24% of the held-back
+  ones (219 of 915) have an original report, before the judge. Job 2's winner may therefore be chosen on a different mix from
+  the one it is tested on. This is accepted as a limit; its effect is shown for each kind of report (section 5).
 - **Original text can differ from what the maintainers read.** Where the archive lacks the "opened" event the
   earliest later copy is used (`issue_text: later_copy`), which may include the reporter's own edits. Comments
   under the issue, screenshots and linked files are not shown to the agent.
-- **Some bugs share a report.** 63 candidates have an issue that another candidate also answers, mostly several
-  commits of one pull request (`bugs_sharing_this_issue`). Such a report can describe more than the one commit's tests
-  check, or something else.
+- **Bugs that share an issue without a link the rule can see** are still counted separately. By the links found, 75 candidates
+  share an issue with another; at most one bug of each such group is used (section 2).
 - **An issue's link to a fix is found by rule**, not by reading: a closing keyword, the changelog entry, the
   issue being closed within two minutes of a fix that landed alone, or a mention plus closure within two days. An
   issue that is only mentioned is not used.
@@ -403,8 +435,16 @@ sign or moves it across p = 0.05, the headline says so.
   first, so a partly validated codebase is biased to recent bugs. Yield per codebase is reported.
 - **Few codebases.** 14, all Python, five in the test set. By the counts of 2026-12-28, astropy and sympy make up two thirds of it. Bug-level intervals
   understate uncertainty about other codebases; section 5's codebase-level figures are the caution.
-- **Grading is narrow.** Only the test files the fix touched are run. Damage elsewhere is not seen. The agent's
-  code runs inside the test process, so a patch that faked the report would not be caught.
+- **Grading is narrow.** Only the test files the fix touched are run. Damage elsewhere is not seen.
+- **A patch that fakes results inside the test process is not caught by the grader.** The agent's code runs in the same pytest
+  process that writes the report, so code that makes failing tests look passed would be counted as resolved. Such a case
+  would be found by reading patches. After the held-back run, 50 resolved runs of `claude-sonnet-5-6` at repeat 1 are drawn from
+  each arm (all of them if there are fewer), the first by `sha256("...:queue:patch-reading:<arm>:<task id>")`. Someone who did
+  not run the trial reads each patch beside the real fix, without being told the arm and with the files the skill itself adds
+  taken out of the diff, and answers one question: does this patch repair the problem, or does it only make the tests report a
+  pass? The count per arm is published beside the solve rate and compared with what those runs claimed (DONE or NOT_DONE). It
+  does not change the grades or the test. If none of 50 is a fake, up to about 7% of an arm's resolved runs could still be
+  (95% interval), so this finds a habit, not a rare case.
 - **"Done" is a status line the prompt asks for** in both arms. Agents in real use are not asked this way.
 - **The `on` arm is the skill as shipped**, not one ingredient: rules in the prompt, files in the working copy,
   a required `claims.json`. The trial cannot say which part matters.
@@ -448,7 +488,7 @@ that every bug report would be model-written. The GitHub API is still blocked, b
 the text of issues as they were opened, turned out to be reachable. Therefore:
 
 - original reports are the primary source; `claude-opus-5-6` writes one only for bugs without (section 2);
-- two subgroups were added, by who wrote the report and by `reporter_gives_fix` (section 6);
+- two subgroups were added, by who wrote the report and by `reporter_gives_fix` (section 6; the second was removed later);
 - the `leaked` exclusion applies to model-written reports only (section 3);
 - the limits on bug reports were rewritten (section 12);
 - every result row now carries the time limit (`agent_timeout_seconds`) and a hash of the exact report shown
@@ -491,6 +531,20 @@ Kept: held-back repeats 1, 2 and 3 of `off`, `on` and the winner, which carry th
 section 2: development 1,676 before, 442 now; held back with a winner 5,627 before, 5,237 now; job 2's search with 39 hard bugs
 2,879 before, 2,820 now. The confirmatory question, its test and its sample did not change.
 
-<!-- PLACE FOR THE NOTE ON BUG REPORTS v2: trial/describe_v2_plan_note.md, written by the agent working on describe.py. It did
-not exist when this was committed. It must be taken in here, and into sections 2, 3 and 12 where it changes them, before
-ANALYSIS_PLAN_FROZEN is created. -->
+**2026-12-28, model-written reports, version 2.** Before any trial run. The writer of the bug reports replaced the first version
+(`describe-v1`), whose only check was on words. Sections 2, 3, 6 and 12 now describe version 2: a second model call judges
+each draft, the example is run on the unfixed and the fixed code, and bugs without a fair report, or whose last draft still
+hints at the fix, are left out and counted per codebase. Results on original and on written reports are reported separately. Version 1 reports are never used. The test on 12 development bugs is described in
+`describe_v2_plan_note.md`, its files are in `results/describe_v2/`.
+
+**2026-12-28, after the break test.** Before any trial run, an independent test tried to break the rig
+(`results/break_in/`, commits `7a2de7d`, `44ac676`, `e7bd5ca`, `65162ca`). Two rules changed because of it:
+
+- one fairness bar for all bug reports: originals are judged as well and are replaced by a written report, or the bug is left out,
+  when they fail (section 2). Until then an original was always used, even if it gave the fix away. The
+  `reporter_gives_fix` subgroup is gone, because the reports it was for are no longer used;
+- of several bugs that close the same issue only one is used (section 2).
+
+The `leaked` list may now name original reports too (section 3).
+
+Faked results inside the test process were added to the limits, with the patch reading that would find them (section 12).
