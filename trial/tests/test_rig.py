@@ -136,7 +136,7 @@ def _issue(n, title="crash", body="it crashes", **kw):
             "edits_title": [], "edits_body": [], **kw}
 
 
-MODEL_ROW = {"task_id": "hgrecco__pint-aaaaaaaaaa", "description_source": "model:claude-opus-5-6/describe-v1", "status": "ok",
+MODEL_ROW = {"task_id": "hgrecco__pint-aaaaaaaaaa", "description_source": "model:claude-opus-5-6/describe-v2", "status": "ok",
              "title": "m", "body": "model text"}
 
 
@@ -153,7 +153,7 @@ def test_the_original_report_comes_first_and_word_for_word(tmp_path, monkeypatch
     d = describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint")
     assert (d["description_source"], d["title"], d["issues"], d["reporter_gives_fix"]) == ("issue", "first", [7, 9], True)
     assert d["body"] == body + describe.RELATED + "second\n\nb2"
-    assert describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint", "model:claude-opus-5-6/describe-v1")["body"] == "model text"
+    assert describe.pick("hgrecco__pint-aaaaaaaaaa", "hgrecco/pint", "model:claude-opus-5-6/describe-v2")["body"] == "model text"
     assert describe.pick("hgrecco__pint-bbbbbbbbbb", "hgrecco/pint") is None
     edited = _issue(7, "first", body, edits_body=[{"find": "#12", "replace": "[link removed]", "why": "points to the fix"}])
     _write_issue(tmp_path, monkeypatch, [edited])

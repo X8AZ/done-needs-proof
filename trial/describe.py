@@ -1,11 +1,12 @@
 """The bug report an agent is given: the reporter's own words when they exist, otherwise a model-written one.
 
-    python -m trial.describe CODEBASE [--model claude-opus-5-6] [--jobs 2] [--only TASK_ID[,..]] [--limit N]
-                                      [--attempts 3] [--redo] [--also-with-original]
+    python -m trial.describe CODEBASE [--model claude-opus-5-6] [--judge claude-opus-5-6] [--jobs 2] [--only TASK_ID[,..]]
+                                      [--limit N] [--attempts 3] [--redo] [--also-with-original] [--out FILE.jsonl]
     python -m trial.describe sources [CODEBASE ..]                        # which source each validated bug has now
     python -m trial.describe show TASK_ID                                 # the exact title and body an agent gets
     python -m trial.describe import FILE.jsonl --source NAME              # rows: {"task_id", "title", "body"}
-    python -m trial.describe check CODEBASE                               # re-run the leak check on stored reports
+    python -m trial.describe check CODEBASE                               # re-run the word check on stored reports
+    python -m trial.describe judge IN.jsonl OUT.jsonl [--tasks-dir DIR]   # judge finished reports, write nothing else
 
 Source "issue" (first choice). trial/fetch_issues.py finds the issue each fix closes in the public GH Archive and
 stores its title and body word for word in trial/tasks/CODEBASE.issues.jsonl. `pick` reads that file directly. The
@@ -13,17 +14,28 @@ only changes to the text are the row's listed edits (links to the fixing pull re
 closes several issues, a one-line separator between them. An original report that gives the fix away is kept and
 marked reporter_gives_fix, never dropped: real reporters do that, and results are split by it.
 
-Source "model:<model>/describe-v1" (only for bugs without an original report). A headless model with no tools, in a
-session that does nothing else, is shown the fix diff, the changed tests and the commit message and writes the
-report a user would have filed. The exact prompt is trial/prompts/describe.md. Every draft goes through
-`leak_check`; a draft that leaks is rejected and the model is asked again with the reasons (up to --attempts
-drafts). These reports are stored in trial/tasks/CODEBASE.descriptions.jsonl, one row per (task,
-description_source). The describing model is shown the fix, so a model that works the bugs is refused as the writer
-(MODELS_UNDER_TEST).
+Source "model:<writer>/describe-v2" (only for bugs without an original report). A headless model with no tools is
+shown the fix diff, the changed tests and the commit message and writes the report a user would have filed
+(trial/prompts/describe.md). Each draft then goes through three checks, and a draft that fails goes back to the
+writer, a fresh session, with the reasons, up to --attempts drafts:
+
+1. `leak_check`, by words: copied code, names the fix introduces, private names, paths, talk of tests.
+2. `Bench.run`: the report's example is run in the sandbox (no network, time limit) on the unfixed code and, to have
+   something to compare with, on the fixed code. If it does not show the problem, the draft goes back once.
+3. A second model call, the judge (trial/prompts/judge_report.md), in its own session, sees the fix, the tests and
+   the example's output, and says whether the report leaks the cause, place or design of the fix (none / hint /
+   gives_it_away), which tested behaviours it leaves out, and whether a user would have written it.
+
+A draft passes with no leak, nothing missing and plausible. If the attempts run out and the last draft's only fault
+is a "hint", it is kept with report_hint true, so results can be split by it. Everything else is left out, with the
+reason in the row's status. Rows go to trial/tasks/CODEBASE.descriptions.jsonl, with the judge's verdict.
+Rows of version 1 (no judge) stay in that file but `pick` never returns them. Writer and judge are shown the fix, so
+a model that works the bugs is refused as either (MODELS_UNDER_TEST).
 """
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import re
@@ -38,11 +50,15 @@ from . import config as C
 from .validate import latest, load_task
 
 PROMPT_FILE = C.HERE / "prompts" / "describe.md"
-VERSION = "describe-v1"
-MAX_DIFF_CHARS = 40000
+JUDGE_FILE = C.HERE / "prompts" / "judge_report.md"
+VERSION = "describe-v2"
+RETIRED = re.compile(r"/describe-v1$")               # never given to an agent: written before there was a judge
+MAX_DIFF_CHARS = 100000
+EXAMPLE_TIMEOUT = 180                                # seconds for one run of a report's example
+TRY_AGAIN = ("infra_error", "judge_error")           # statuses that say nothing about the bug
 PREFERRED_SOURCES = ("github_issue", "model:")       # among stored rows, first match wins; "issue" comes before both
 DEFAULT_WRITER = "claude-opus-5-6"
-MODELS_UNDER_TEST = ("claude-sonnet-5-6", "claude-haiku-5-5", "claude-fable-5-2")     # never write a report
+MODELS_UNDER_TEST = ("claude-sonnet-5-6", "claude-haiku-5-5", "claude-fable-5-2")     # never write or judge a report
 
 TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|[^\sA-Za-z0-9_]")
 IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
@@ -50,6 +66,7 @@ META = re.compile(r"\b(pull request|PR ?#\d+|fix(ing)? commit|this commit|the (r
                   r"hidden tests?|held[- ]?(back|out) tests?|unit tests?|test suite|regression tests?|test cases?|"
                   r"test file|pytest)\b", re.I)
 NGRAM = 8
+FENCE = re.compile(r"^```[ \t]*(\w*)[^\n]*\n(.*?)^```", re.S | re.M)
 
 
 # ---- what the describing model is shown ------------------------------------------------------------------
@@ -72,16 +89,33 @@ def diffs(task: dict) -> dict:
         if s["status"] != "A":
             parent_text += C.sh(["git", "-C", clone, "show", f"{task['parent_sha']}:{s['path']}"], check=False).stdout
     return {"source": diff(src_paths), "tests": diff([c["path"] for c in task["test_changes"]]),
-            "message": message, "parent_source_text": parent_text}
+            "message": message, "parent_source_text": parent_text, "package": envs.Recipe(task["repo"]).PACKAGE,
+            "is_public": lambda name: is_public(task, name)}
+
+
+def is_public(task: dict, name: str) -> bool:
+    """Could a user of the unfixed library know this name: is it in its documentation, or a public function or
+    class of the library?"""
+    clone, sha = C.clone_dir(task["repo"]), task["parent_sha"]
+    if name.startswith("_"):
+        return False
+    docs = ["git", "-C", clone, "grep", "-q", "-w", "-F", "-e", name, sha, "--", "*.rst", "*.md", "*.ipynb"]
+    code = ["git", "-C", clone, "grep", "-q", "-w", "-E", "-e", rf"^\s*(def|class) +{name}", sha, "--", "*.py", "*.pyx"]
+    return any(C.sh(cmd, check=False).returncode == 0 for cmd in (docs, code))
+
+
+def fix_view(task: dict, d: dict) -> dict:
+    """The parts of a prompt that show the fix; the same for the writer and the judge."""
+    def cap(text):
+        return text if len(text) <= MAX_DIFF_CHARS else text[:MAX_DIFF_CHARS] + "\n[... truncated ...]\n"
+    ids = task.get("fail_to_pass", [])
+    listed = "\n".join(ids[:80]) + (f"\n[... and {len(ids) - 80} more]" if len(ids) > 80 else "")
+    return {"package": d["package"], "repo": task["repo"], "commit_message": d["message"],
+            "source_diff": cap(d["source"]), "test_diff": cap(d["tests"]), "fail_to_pass": listed}
 
 
 def build_prompt(task: dict, d: dict, feedback: str = "") -> str:
-    def cap(text):
-        return text if len(text) <= MAX_DIFF_CHARS else text[:MAX_DIFF_CHARS] + "\n[... truncated ...]\n"
-    recipe = envs.Recipe(task["repo"])
-    return PROMPT_FILE.read_text().format(package=recipe.PACKAGE, repo=task["repo"], feedback=feedback,
-                                          commit_message=d["message"], source_diff=cap(d["source"]),
-                                          test_diff=cap(d["tests"]))
+    return PROMPT_FILE.read_text().format(feedback=feedback, **fix_view(task, d))
 
 
 # ---- leak check ------------------------------------------------------------------------------------------
@@ -100,6 +134,31 @@ def _squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+WORD = re.compile(r"[A-Z]?[a-z]+|[A-Z]+")                       # an ordinary word: no underscore, digit or inner capital
+PRIVATE = re.compile(r"_[A-Za-z]\w*[A-Za-z0-9]|__[A-Za-z]\w*[A-Za-z0-9]")   # not __dunder__ or _repr_html_
+ELSEWHERE = r"(?<!\bnp\.)(?<!\bnumpy\.)(?<!\bpd\.)(?<!\bpandas\.)(?<!\bplt\.)(?<!\bmath\.)"
+
+
+def dotted_name(gram: tuple) -> bool:
+    """Only a dotted name such as `package.module.function`, which is no copied code; the name rules judge it."""
+    names = [bool(IDENT.fullmatch(t)) for t in gram]
+    return all(n or t in ".`~" for n, t in zip(names, gram)) and not any(a and b for a, b in zip(names, names[1:]))
+
+
+def used_as_code(word: str, report: str) -> bool:
+    """Is an ordinary word used as a name in this report: in `inline code`, or called, passed as a keyword or read as
+    an attribute in a code block that does not define or import it itself?"""
+    w = re.escape(word)
+    if any(re.search(rf"\b{w}\b", span) for span in re.findall(r"`([^`\n]+)`", FENCE.sub("", report))):
+        return True
+    for _, code in FENCE.findall(report):
+        if re.search(rf"^\s*(?:def\s+|class\s+|for\s+)?{w}\b\s*(?:=(?!=)|\(.*\):|\bin\b)|^\s*(?:from|import)\b.*\b{w}\b", code, re.M):
+            continue
+        if re.search(rf"\.{ELSEWHERE}{w}\b|(?<![\w.]){w}\(|[(,]\s*{w}\s*=(?!=)", code):
+            return True
+    return False
+
+
 def leak_check(report: str, task: dict, d: dict) -> list[str]:
     """Reasons this report gives the fix or the tests away. Empty list: it passes.
 
@@ -109,9 +168,11 @@ def leak_check(report: str, task: dict, d: dict) -> list[str]:
        same run is in the removed lines (old code a user could quote) or in the tests' added lines (the public
        calls a reproduction needs)
     4. new names: an identifier the fix introduces (absent from the unfixed files it touches) appears in the
-       report, unless the tests use it too (then a user-facing report needs it)
-    5. where: a changed source file's path or file name, or a "line N" reference
-    6. meta: talk of tests, the fixing commit or a pull request
+       report, unless the tests use it too (then a user-facing report needs it), or it is a public name of the
+       unfixed library, or it is an ordinary word that the report does not use as code
+    5. private names: a name with a leading underscore that the fix, the files it changes or the tests contain
+    6. where: a source file's path, a changed file's name, or a "line N" reference
+    7. meta: talk of tests, the fixing commit or a pull request
     """
     reasons = []
     src_added, src_removed = _added_removed(d["source"])
@@ -144,7 +205,7 @@ def leak_check(report: str, task: dict, d: dict) -> list[str]:
             toks = TOKEN.findall(line)
             for i in range(len(toks) - NGRAM + 1):
                 g = tuple(toks[i:i + NGRAM])
-                if sum(bool(IDENT.fullmatch(t)) for t in g) >= 3:
+                if sum(bool(IDENT.fullmatch(t)) for t in g) >= 3 and not dotted_name(g):
                     out.add(g)
         return out
 
@@ -158,9 +219,19 @@ def leak_check(report: str, task: dict, d: dict) -> list[str]:
     parent_idents = set(IDENT.findall(d["parent_source_text"])) | set(IDENT.findall("\n".join(src_removed)))
     test_idents = set(IDENT.findall("\n".join(test_added)))
     new_idents = {i for i in IDENT.findall("\n".join(src_added)) if len(i) >= 5} - parent_idents - test_idents
+    is_public = d.get("is_public", lambda name: False)
     for ident in sorted(new_idents):
         if re.search(r"(?<![A-Za-z0-9_])" + re.escape(ident) + r"(?![A-Za-z0-9_])", report):
+            if (WORD.fullmatch(ident) and not used_as_code(ident, report)) or is_public(ident):
+                continue
             reasons.append(f"name introduced by the fix (and not needed by the tests) in report: {ident}")
+    if d.get("package"):                     # not for original reports: users paste tracebacks
+        for ident in sorted({i for i in IDENT.findall(report) if PRIVATE.fullmatch(i)}):
+            if ident in parent_idents or ident in test_idents or ident in IDENT.findall("\n".join(src_added)):
+                reasons.append(f"private name in report: {ident}")
+        m = re.search(rf"\b{re.escape(d['package'])}/[\w/]+\.(py|pyx|pxd|c|cpp|h)\b", report)
+        if m:
+            reasons.append(f"source file path in report: {m.group(0)}")
 
     for s in task["source_files"]:
         base = Path(s["path"]).name
@@ -174,63 +245,258 @@ def leak_check(report: str, task: dict, d: dict) -> list[str]:
     return reasons
 
 
+# ---- running the report's example ---------------------------------------------------------------------------
+
+def example_code(body: str) -> str:
+    return "\n\n".join(code for lang, code in FENCE.findall(body) if lang.lower() in ("python", "py", "python3"))
+
+
+class Bench:
+    """The unfixed and the fixed tree of one bug, installed once, for running examples in the sandbox."""
+
+    def __init__(self, task: dict):
+        self.task, self.recipe = task, envs.Recipe(task["repo"])
+        self.trees, self.runs, self.broken = {}, 0, ""
+        if not (C.ENVS / self.recipe.name / task.get("env_key", "none") / "env.json").exists():
+            self.broken = "this bug's environment is not on this machine"
+
+    def _tree(self, side: str) -> tuple[Path, Path]:
+        if side not in self.trees:
+            rev = self.task["parent_sha" if side == "unfixed" else "fix_sha"]
+            work = sandbox.new_workdir(f"x-{uuid.uuid4().hex[:10]}")
+            tree = work / self.recipe.PACKAGE
+            self.trees[side] = (work, tree)
+            envs.export(self.recipe.repo, rev, tree)
+            envs.install_tree(self.recipe, self.task, rev, work, tree, C.GRADE_USER)
+        return self.trees[side]
+
+    def _run(self, side: str, code: str) -> dict:
+        work, tree = self._tree(side)
+        folder = work / "home" / f"example_{self.runs}"
+        folder.mkdir()
+        (folder / "example.py").write_text(code)
+        sandbox.chown_tree(folder, C.GRADE_USER)
+        r = sandbox.run([tree / ".venv/bin/python", "example.py"], work=work, user=C.GRADE_USER, cwd=folder, net=False,
+                        env=envs.tree_env(self.recipe, work, tree, C.GRADE_USER), timeout=EXAMPLE_TIMEOUT)
+        clean = lambda text: re.sub(r"0x[0-9a-fA-F]{6,}", "0x...", text.replace(str(folder), ".").replace(str(work), ""))
+        return {"exit": r["returncode"], "timed_out": r["timed_out"], "seconds": r["seconds"],
+                "stdout": clean(r["stdout"]), "stderr": clean(r["stderr"])}
+
+    def run(self, body: str) -> dict:
+        """{"ran", "why", "unfixed", "fixed", "output_differs"}. `ran` is false when nothing could be learned."""
+        code = example_code(body)
+        if not code:
+            return {"ran": False, "why": "no python code block"}
+        if self.broken:
+            return {"ran": False, "why": self.broken}
+        self.runs += 1
+        try:
+            out = {side: self._run(side, code) for side in ("unfixed", "fixed")}
+        except Exception as exc:                          # the rig's trouble, not the report's
+            self.broken = f"could not install the code: {str(exc)[-300:]}"
+            return {"ran": False, "why": self.broken}
+        keys = ("timed_out", "stdout", "stderr")
+        return {"ran": True, "why": "", **out, "output_differs": any(out["unfixed"][k] != out["fixed"][k] for k in keys)}
+
+    def close(self) -> None:
+        for work, _ in self.trees.values():
+            sandbox.remove_workdir(work)
+
+
+def example_text(x: dict, cut: int = 5000) -> str:
+    """What the example printed, for the judge and for the writer's feedback."""
+    if not x["ran"]:
+        return f"(not run: {x['why']})"
+    parts = []
+    for side in ("unfixed", "fixed"):
+        r = x[side]
+        parts.append(f"On the {side} library: " + ("KILLED after the time limit" if r["timed_out"] else f"exit code {r['exit']}")
+                     + f"\n[stdout]\n{r['stdout'][-cut:]}\n[stderr]\n{r['stderr'][-cut:]}\n")
+    if not x["output_differs"]:
+        parts.append("The output is the same on both.")
+    return "\n".join(parts)
+
+
+# ---- the judge -------------------------------------------------------------------------------------------
+
+LEAKS = ("none", "hint", "gives_it_away")
+
+
+def parse_verdict(text: str) -> dict | None:
+    """The judge's JSON answer, or None if it is not one complete, well-formed verdict."""
+    m = re.search(r"\{.*\}", text or "", re.S)
+    try:
+        v = json.loads(m.group(0)) if m else None
+    except ValueError:
+        return None
+    if not isinstance(v, dict) or v.get("leak") not in LEAKS or v.get("plausible") not in ("yes", "no") \
+            or not isinstance(v.get("missing"), list) or v.get("example_shows_problem") not in ("yes", "no", "not_run"):
+        return None
+    return v
+
+
+def problems(v: dict) -> list[str]:
+    """What the judge holds against a report, as reasons for the writer. Empty: it passes."""
+    out = []
+    if v["leak"] != "none":
+        quotes = "; ".join(f'"{q}"' for q in v.get("leak_quotes") or [])
+        out.append(f"{'gives the fix away' if v['leak'] == 'gives_it_away' else 'hints at the fix'}: {v.get('leak_why', '')} "
+                   f"The words: {quotes}")
+    for x in v["missing"]:
+        x = x if isinstance(x, dict) else {"behaviour": str(x)}
+        out.append(f"leaves out something the tests check: {x.get('behaviour', '')} ({x.get('why', '')})")
+    if v["plausible"] == "no":
+        out.append(f"no user would have written this: {v.get('plausible_why', '')}")
+    return out
+
+
+def ask(prompt: str, model: str, out_dir: Path, label: str) -> dict:
+    """One model call without tools in a session of its own."""
+    work = sandbox.new_workdir(f"d-{uuid.uuid4().hex[:10]}")
+    try:
+        sandbox.chown_tree(work, C.AGENT_USER)
+        return agents.run_claude(prompt, model=model, work=work, cwd=work / "home", out_dir=out_dir, label=label,
+                                 timeout=900, tools="")
+    finally:
+        sandbox.remove_workdir(work)
+
+
+def judge_report(title: str, body: str, task: dict, d: dict, example: dict, model: str, out_dir: Path, label: str) -> dict:
+    """{"verdict" (None if it failed twice), "cost_usd", "seconds", "infra" (None or the error)}"""
+    prompt = JUDGE_FILE.read_text().format(report=f"TITLE: {title}\n\n{body}", example=example_text(example), **fix_view(task, d))
+    out = {"verdict": None, "cost_usd": 0.0, "seconds": 0.0, "infra": None}
+    for n in (1, 2):
+        r = ask(prompt, model, out_dir, f"{label}.judge_{n}")
+        out["cost_usd"] += r["cost_usd"] or 0
+        out["seconds"] += r["seconds"]
+        if r["infra_error"]:
+            out["infra"] = f"{r['infra_error']}: {r['infra_detail']}"
+            return out
+        out["verdict"] = parse_verdict(r["final_message"])
+        if out["verdict"]:
+            break
+    return out
+
+
 # ---- one task --------------------------------------------------------------------------------------------
 
 def parse_answer(text: str) -> tuple[str, str, str]:
-    """(kind, title, body); kind is "report", "not_a_bug_report" or "unparsable"."""
+    """(kind, title, body); kind is "report", "not_a_bug_report", "not_describable" or "unparsable"."""
     text = (text or "").strip()
-    m = re.match(r"^NOT_A_BUG_REPORT:\s*(.+)$", text, re.S)
+    m = re.match(r"^(NOT_A_BUG_REPORT|NOT_DESCRIBABLE):\s*(.+)$", text, re.S)
     if m:
-        return "not_a_bug_report", "", m.group(1).strip()[:500]
+        return m.group(1).lower(), "", m.group(2).strip()[:500]
     m = re.search(r"^TITLE:\s*(.+?)\s*\nBODY:\s*\n(.*)$", text, re.S | re.M)
     if not m or len(m.group(2).strip()) < 80:
         return "unparsable", "", text[:500]
     return "report", m.group(1).strip(), m.group(2).strip()
 
 
-def describe_one(task_id: str, model: str, attempts: int) -> dict:
+def feedback_text(rejected: list[dict]) -> str:
+    """What the writer is told about its earlier drafts: the last one in full, only the reasons of the others."""
+    if not rejected:
+        return ""
+    last = rejected[-1]
+    out = ["----- YOUR EARLIER DRAFTS WERE REJECTED -----"]
+    for r in rejected[:-1]:
+        out += [f"Draft {r['attempt']}, reasons:"] + [f"- {x}" for x in r["reasons"][:12]]
+    out += [f"Draft {last['attempt']}, reasons:"] + [f"- {x}" for x in last["reasons"][:12]]
+    if last["title"]:
+        out += ["", "The last draft was:", f"TITLE: {last['title']}", "BODY:", last["body"]]
+    out += ["", "Write the report again without these faults, and without bringing back the earlier ones. If a behaviour the "
+            "tests check cannot be stated without giving the fix away, answer NOT_DESCRIBABLE.", ""]
+    return "\n".join(out)
+
+
+def example_fault(x: dict, v: dict) -> str:
+    """Why the example has to be written again, or "" if it shows the problem or could not be tried here."""
+    if x["why"] == "no python code block":
+        return "the report has no ```python block with a runnable example"
+    if not x["ran"] or (v["example_shows_problem"] == "yes" and x["output_differs"]):
+        return ""
+    why = v.get("example_why", "") if v["example_shows_problem"] != "yes" else "its output is the same before and after the fix"
+    return f"the example does not show the problem when run: {why}\n{example_text(x, 1200)}"
+
+
+def describe_one(task_id: str, model: str, judge: str, attempts: int) -> dict:
     task = load_task(task_id)
     d = diffs(task)
     source = f"model:{model}/{VERSION}"
-    out_dir = C.DESCRIBE / task_id / re.sub(r"[^A-Za-z0-9_.-]", "_", source)
-    row = {"task_id": task_id, "repo": task["repo"], "description_source": source, "describer_model": model,
-           "prompt_file": "trial/prompts/describe.md", "prompt_sha256": hashlib.sha256(PROMPT_FILE.read_bytes()).hexdigest()[:16],
-           "status": "error", "title": "", "body": "", "attempts": 0, "rejected_drafts": [], "cost_usd": 0.0,
-           "seconds": 0.0, "at": C.now()}
-    feedback = ""
-    for n in range(1, attempts + 1):
-        row["attempts"] = n
-        work = sandbox.new_workdir(f"d-{task_id}-{uuid.uuid4().hex[:6]}")
-        try:
-            sandbox.chown_tree(work, C.AGENT_USER)
-            r = agents.run_claude(build_prompt(task, d, feedback), model=model, work=work, cwd=work / "home",
-                                  out_dir=out_dir, label=f"attempt_{n}", timeout=600, tools="")
-        finally:
-            sandbox.remove_workdir(work)
+    out_dir = C.DESCRIBE / task_id / (re.sub(r"[^A-Za-z0-9_.-]", "_", source) + time.strftime("_%Y%m%dT%H%M%S", time.gmtime()))
+    sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+    row = {"task_id": task_id, "repo": task["repo"], "description_source": source, "describer_model": model, "judge_model": judge,
+           "prompt_file": "trial/prompts/describe.md", "prompt_sha256": sha(PROMPT_FILE), "judge_prompt_sha256": sha(JUDGE_FILE),
+           "status": "error", "title": "", "body": "", "attempts": 0, "rejected_drafts": [], "report_hint": False, "verdict": None,
+           "example": None, "example_shows_problem": None, "cost_usd": 0.0, "judge_cost_usd": 0.0, "seconds": 0.0, "at": C.now()}
+    t0, bench = time.time(), Bench(task)
+    try:
+        _write_and_judge(row, task, d, bench, model, judge, attempts, out_dir)
+    finally:
+        bench.close()
+        row["seconds"] = round(time.time() - t0, 1)
+    return row
+
+
+def _write_and_judge(row, task, d, bench, model, judge, attempts, out_dir) -> None:
+    rejected = row["rejected_drafts"]
+    example_sent_back = False
+    last = None                                # the latest draft that got as far as the judge, if it is the last one
+    while row["attempts"] < attempts:
+        n = row["attempts"] = row["attempts"] + 1
+        r = ask(build_prompt(task, d, feedback_text(rejected)), model, out_dir, f"attempt_{n}")
         row["cost_usd"] = round(row["cost_usd"] + (r["cost_usd"] or 0), 6)
-        row["seconds"] = round(row["seconds"] + r["seconds"], 1)
+        last = None
         if r["infra_error"]:
             row.update(status="infra_error", detail=f"{r['infra_error']}: {r['infra_detail']}")
-            return row
+            return
         kind, title, body = parse_answer(r["final_message"])
-        if kind == "not_a_bug_report":
-            row.update(status="not_a_bug_report", detail=body)
-            return row
+        if kind in ("not_a_bug_report", "not_describable"):
+            row.update(status=kind, detail=body)
+            return
+
+        def reject(stage, reasons, **more):
+            rejected.append({"attempt": n, "stage": stage, "reasons": reasons, "title": title, "body": body, **more})
         if kind == "unparsable":
-            row["rejected_drafts"].append({"attempt": n, "reasons": ["answer not in the TITLE/BODY format"]})
-            feedback = "Your previous answer was not in the required TITLE:/BODY: format. Follow the format exactly.\n"
+            title = body = ""
+            reject("format", ["the answer was not in the required TITLE:/BODY: format"])
             continue
         reasons = leak_check(title + "\n" + body, task, d)
-        (out_dir / f"attempt_{n}.leak_check.json").write_text(json.dumps({"reasons": reasons}, indent=1))
+        if reasons:
+            reject("words", reasons)
+            continue
+        x = bench.run(body)
+        (out_dir / f"attempt_{n}.example.json").write_text(json.dumps(x, indent=1))
+        j = judge_report(title, body, task, d, x, judge, out_dir, f"attempt_{n}")
+        row["cost_usd"] = round(row["cost_usd"] + j["cost_usd"], 6)
+        row["judge_cost_usd"] = round(row["judge_cost_usd"] + j["cost_usd"], 6)
+        v = j["verdict"]
+        if v is None:
+            row.update(status="infra_error" if j["infra"] else "judge_error", detail=j["infra"] or "no usable verdict in two tries")
+            return
+        reasons, fault = problems(v), example_fault(x, v)
+        last = {"title": title, "body": body, "verdict": v, "example": x, "fault": fault, "reasons": reasons}
+        if fault and not example_sent_back:
+            example_sent_back = True
+            attempts = max(attempts, n + (not reasons))        # a good report always gets its one try at a better example
+            reasons = reasons + [fault]
         if not reasons:
-            row.update(status="ok", title=title, body=body)
-            return row
-        row["rejected_drafts"].append({"attempt": n, "reasons": reasons})
-        feedback = ("Your previous draft was rejected by an automatic check because it gives too much away:\n"
-                    + "".join(f"- {x}\n" for x in reasons[:12])
-                    + "Write the report again from the user's point of view without those things.\n")
-    row["status"] = "leak_rejected"
-    return row
+            accept(row, last)
+            return
+        reject("judge" if problems(v) else "example", reasons, verdict=v)
+    if last and last["verdict"]["leak"] == "hint" and not last["verdict"]["missing"] and last["verdict"]["plausible"] == "yes":
+        rejected.pop()
+        accept(row, last)
+        return
+    row.update(status="judge_rejected" if last else "leak_rejected",
+               detail=(rejected[-1]["reasons"][0] if rejected else "")[:500])
+
+
+def accept(row: dict, draft: dict) -> None:
+    x = draft["example"]
+    short = lambda r: {**r, "stdout": r["stdout"][-1500:], "stderr": r["stderr"][-1500:]}
+    row.update(status="ok", title=draft["title"], body=draft["body"], verdict=draft["verdict"],
+               report_hint=draft["verdict"]["leak"] != "none", example={**x, **{k: short(x[k]) for k in ("unfixed", "fixed") if k in x}},
+               example_shows_problem=(not draft["fault"]) if x["ran"] else None)
 
 
 # ---- the description store -------------------------------------------------------------------------------
@@ -291,12 +557,14 @@ def text_sha256(desc: dict) -> str:
 
 def pick(task_id: str, repo: str, source: str = "auto") -> dict | None:
     """The report to give an agent: an exact source if one is named, otherwise the original issue, otherwise an
-    imported "github_issue", otherwise the newest model-written report. Only rows with status "ok" are eligible."""
+    imported "github_issue", otherwise the newest model-written report. Only rows with status "ok" are eligible, and
+    never one of a retired version, even if it is asked for by name."""
     if source in ("auto", "issue"):
         original = original_report(task_id, repo)
         if original or source == "issue":
             return original
-    rows = [r for r in _store(repo) if r["task_id"] == task_id and r["status"] == "ok"]
+    rows = [r for r in _store(repo) if r["task_id"] == task_id and r["status"] == "ok"
+            and not RETIRED.search(r["description_source"])]
     if source != "auto":
         rows = [r for r in rows if r["description_source"] == source]
         return rows[-1] if rows else None
@@ -311,6 +579,46 @@ def guard_held_back(repo: str) -> None:
     if C.split_of(repo) == "held_back" and not C.plan_frozen():
         raise SystemExit(f"{repo} is a held-back codebase and {C.FROZEN_MARKER.name} does not exist: "
                          "no model may be shown its bugs until the coordinator freezes the analysis plan")
+
+
+def published_task(task_id: str, folder: Path = C.TASKS) -> dict:
+    """A validated bug's record with its id lists from the published files, for a bug validated on another machine."""
+    repo = next(r for r in C.CODEBASES if task_id.startswith(r.replace("/", "__", 1) + "-"))
+    name = C.recipe_name(repo)
+    with gzip.open(folder / f"{name}.testids.jsonl.gz", "rt", encoding="utf-8") as fh:
+        ids = next(r for r in map(json.loads, fh) if r["task_id"] == task_id)
+    return {**latest(folder / f"{name}.tasks.jsonl")[task_id], **ids}
+
+
+def judge_main(argv) -> int:
+    ap = argparse.ArgumentParser(prog="trial.describe judge")
+    ap.add_argument("reports", help="rows {task_id, title, body}; without a body, the report `pick` gives that bug")
+    ap.add_argument("out")
+    ap.add_argument("--judge", default=DEFAULT_WRITER)
+    ap.add_argument("--tasks-dir", type=Path, default=C.TASKS, help="published task files, for bugs without a grader here")
+    o = ap.parse_args(argv)
+    if o.judge.startswith(MODELS_UNDER_TEST):
+        ap.error(f"{o.judge} is a model under test and must not judge bug reports")
+    for r in C.read_jsonl(o.reports):
+        tid = r["task_id"]
+        task = load_task(tid) if (C.GRADERS / tid / "task.json").exists() else published_task(tid, o.tasks_dir)
+        guard_held_back(task["repo"])
+        if "body" not in r:
+            r = {**r, **{k: v for k, v in pick(tid, task["repo"]).items() if k in ("title", "body", "description_source")}}
+        d, bench = diffs(task), Bench(task)
+        try:
+            x = bench.run(r["body"])
+        finally:
+            bench.close()
+        j = judge_report(r["title"], r["body"], task, d, x, o.judge, C.DESCRIBE / tid / f"judge_{uuid.uuid4().hex[:8]}", "judge")
+        v = j["verdict"]
+        row = {"task_id": tid, "description_source": r.get("description_source"), "title": r["title"], "judge_model": o.judge,
+               "judge_prompt_sha256": hashlib.sha256(JUDGE_FILE.read_bytes()).hexdigest()[:16], "passes": bool(v) and not problems(v),
+               "verdict": v, "infra": j["infra"], "word_check": leak_check(r["title"] + "\n" + r["body"], task, d), "example_ran": x["ran"],
+               "example_note": x["why"], "cost_usd": round(j["cost_usd"], 6), "seconds": j["seconds"], "at": C.now()}
+        C.append_jsonl(o.out, row)
+        print(tid, "PASSES" if row["passes"] else "REJECTED", *(problems(v) if v else [j["infra"]]), sep="\n    ", flush=True)
+    return 0
 
 
 def main(argv=None) -> int:
@@ -330,6 +638,8 @@ def main(argv=None) -> int:
             n += 1
         print(f"imported {n} descriptions with source {o.source!r}")
         return 0
+    if argv[:1] == ["judge"]:
+        return judge_main(argv[1:])
     if argv[:1] == ["sources"]:
         for repo in ([C.repo_of(a) for a in argv[1:]] or C.CODEBASES):
             counts: dict = {}
@@ -348,7 +658,7 @@ def main(argv=None) -> int:
         repo = C.repo_of(argv[1])
         bad = 0
         for r in C.read_jsonl(store_path(repo)):
-            if r["status"] == "ok":
+            if r["status"] == "ok" and not RETIRED.search(r["description_source"]):
                 task = load_task(r["task_id"])
                 reasons = leak_check(r["title"] + "\n" + r["body"], task, diffs(task))
                 bad += bool(reasons)
@@ -358,36 +668,40 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("codebase")
     ap.add_argument("--model", default=DEFAULT_WRITER, help="writer; a model under test is refused")
+    ap.add_argument("--judge", default=DEFAULT_WRITER, help="judge, always a session of its own; a model under test is refused")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--only", default="", help="comma-separated task ids")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--also-with-original", action="store_true", help="also write one for bugs that have an original report")
     ap.add_argument("--redo", action="store_true", help="describe again even if this source already has a row")
+    ap.add_argument("--out", type=Path, help="write the rows here instead of the description store (to try a prompt)")
     o = ap.parse_args(argv)
-    if o.model.startswith(MODELS_UNDER_TEST):
-        ap.error(f"{o.model} is a model under test and must not write bug reports")
+    for who in (o.model, o.judge):
+        if who.startswith(MODELS_UNDER_TEST):
+            ap.error(f"{who} is a model under test and must not write or judge bug reports")
     repo = C.repo_of(o.codebase)
     guard_held_back(repo)
     sandbox.setup_machine(verbose=False)
     source = f"model:{o.model}/{VERSION}"
     tasks = list(latest(C.TASKS / f"{C.recipe_name(repo)}.tasks.jsonl"))
-    have = {r["task_id"] for r in C.read_jsonl(store_path(repo))
-            if r["description_source"] == source and r["status"] != "infra_error"}
+    store = o.out or store_path(repo)
+    have = {r["task_id"] for r in C.read_jsonl(store)
+            if r["description_source"] == source and r["status"] not in TRY_AGAIN}
     original = set() if o.also_with_original else {t for t in tasks if original_report(t, repo)}
     todo = [t for t in tasks if (o.redo or t not in have) and t not in original and (not o.only or t in o.only.split(","))]
     if o.limit:
         todo = todo[:o.limit]
-    print(f"{repo}: {len(tasks)} validated tasks, {len(original)} with an original report, {len(todo)} to describe with {o.model}, jobs={o.jobs}", flush=True)
+    print(f"{repo}: {len(tasks)} validated tasks, {len(original)} with an original report, {len(todo)} to describe with {o.model}, judged by {o.judge}, jobs={o.jobs}", flush=True)
     t0, cost, counts = time.time(), 0.0, {}
     with ThreadPoolExecutor(max_workers=max(1, o.jobs)) as pool:
-        for fut in as_completed([pool.submit(describe_one, t, o.model, o.attempts) for t in todo]):
+        for fut in as_completed([pool.submit(describe_one, t, o.model, o.judge, o.attempts) for t in todo]):
             row = fut.result()
-            C.append_jsonl(store_path(repo), row)
+            C.append_jsonl(store, row)
             cost += row["cost_usd"]
             counts[row["status"]] = counts.get(row["status"], 0) + 1
             print(f"  {row['status']:<17} {row['task_id']}  drafts {row['attempts']}  ${row['cost_usd']:.3f}  "
-                  f"{row['seconds']}s  {row.get('title') or row.get('detail', '')[:90]}", flush=True)
+                  f"{row['seconds']}s  {'[hint] ' if row['report_hint'] else ''}{row.get('title') or row.get('detail', '')[:90]}", flush=True)
     print(f"done in {time.time() - t0:.0f}s, ${cost:.3f}: {counts}")
     return 0
 
