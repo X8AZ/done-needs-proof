@@ -41,23 +41,32 @@ simulation, which the patch does not touch (`other_inputs.py`).
 ## What to decide before merging
 
 - **Is this the fix you want?** The other way is to document `M` as a field in nT. According to our summary of the
-  issue, the reporter is waiting for that choice and offered a pull request.
+  issue, the reporter is waiting for that choice and offered a pull request. The report also says that issue #1804, on a
+  separate magnetization simulation, may bear on it; we did not read #1804.
 - **Workarounds will break.** Since 0.18.0, code that passes `M` in nT got the right answer. With the patch its result
   is too large by the field strength.
 - **`M` reads back in nT.** Setting `M` to a value read from `M` multiplies it by the field strength.
-- The gallery example's synthetic data will change by the same factor. We did not run it.
+- **`M` must be set after the survey.** Setting it on a simulation that has no survey yet now raises `AttributeError`;
+  before, it was accepted. The `model_type="vector"` branch of the setter already raises there. If the survey is replaced
+  after setting `M`, the old field strength is kept, as already happens when `M` is left at its default and has been used.
+- **The gallery example changes, for the better.** Its synthetic data peak at 98.6 nT with the patch and 0.002 nT without,
+  under 5 nT of added noise. It runs to the end both ways; the recovered model's correlation with the true block goes from
+  0.01 to 0.41 (one noise seed, `review_gallery.py`).
 
 ## What this does not show
 
 - **`engine="choclo"` ignores `M` completely**, before and after this patch, with no warning. That is a separate
   problem.
+- **`M` set after data have been computed once is ignored**, also with no warning, before and after this patch.
 - Only the magnetic and shared potential-field tests were run, plus one dask test. Our machine was too busy for the rest:
   the equivalent-source, gravity and differential-equation tests, two dask magnetic tests, and everything outside
   `tests/pf` and `tests/dask`. `result.json` lists them. Of the tests in `tests/pf` and `tests/dask`, only the two named
   `test_mag_nonLinear_Amplitude` set `M`, and both were run.
 - Those two tests passed even with the bug, so their passing says little about the fix.
 - Skipped tests are not passes. One Python version on one platform.
-- The fix was written from a summary of the issue, not the page itself. No second agent or person has reviewed it.
+- The fix was written from a summary of the issue, not the page itself.
+- A second AI agent (same model) re-ran the 13 files in a fresh clone, got the same outcome for every test, tried 18 more
+  inputs (`review_inputs.py`) and left the patch unchanged. No person has reviewed it.
 
 ## Who wrote it, and the project's rules
 

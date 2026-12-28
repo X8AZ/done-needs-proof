@@ -150,16 +150,144 @@
   "behaviour_changes_to_know": [
     "Code that works around the bug by giving M in nT will get results too large by the field strength.",
     "M reads back in nT, so setting M to a value read from M now multiplies it by the field strength.",
-    "The gallery example examples/03-magnetics/plot_inv_mag_nonLinear_Amplitude.py sets unit vectors, so its synthetic data grow by the field strength. The example was not run."
+    "The gallery example examples/03-magnetics/plot_inv_mag_nonLinear_Amplitude.py sets unit vectors, so its synthetic data grow by the field strength. The author of the fix did not run it; the reviewer did, see review.gallery_example.",
+    "Setting M before the simulation has a survey now raises AttributeError; before, it was accepted. The vector branch of the setter already raises there."
   ],
   "limits": [
     "With engine='choclo' M is ignored completely, before and after. That is a separate problem and is not fixed.",
-    "Setting M after the sensitivity matrix has been computed was not looked at.",
+    "M set after data were computed once is ignored with no warning, before and after (found in the review). Not fixed.",
     "Not the full suite; see not_run_to_a_before_and_after_pair.",
     "One platform and one Python version.",
     "The maintainers may prefer to document M in nT instead. The row says the reporter offered a pull request once they choose."
   ],
   "time": "about 90 minutes against a budget of 45, mostly waiting for tests on the overloaded machine",
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed by a second agent or a person"
+  "status": "fixed, reviewed by a second agent (corrected: note only)",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right and in the right place and was not changed. NOTE.md left out that setting M before the survey now raises an error, that M is ignored once data have been computed, and what happens to the gallery example, which had not been run.",
+    "corrected": [
+      "NOTE.md and the limits here: the three points above, the reporter's pointer to issue #1804, and the line on who has reviewed it."
+    ],
+    "issue_page": "Read on 2026-12-28 through a page-reading model's summary: open, no maintainer comment, no linked pull request. The pull request list was not searched. The default branch was still at the recorded commit.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one test process at a time",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": "620 passed, 0 failed, 4 skipped, 104 xfailed",
+      "tests_after": "623 passed, 0 failed, 4 skipped, 104 xfailed",
+      "against_record": "the same 13 files; every test id has the outcome in outcomes.json, in both runs",
+      "new_test_without_the_fix": "3 failed, 75 of 75 values differ in each",
+      "other_inputs.py": "the same lines as recorded above, both ways",
+      "style": "black 26.10.1 and ruff 0.16.6 report nothing on the two files; flake8 was not re-run"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "count": 18,
+      "reading": "With the patch, every case that sets unit vectors on a simulation with a survey gives the right data. Case 13 is the known workaround. Case 14 is a new error. Cases 15 and 17 are wrong before and after; case 16 shows that 15 is how the default M already behaves.",
+      "results": {
+        "1 gradient component tmi_x": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "1 gradient component tmi_y": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "1 gradient component tmi_z": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "1 gradient component bxx": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "1 gradient component bxy": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "1 gradient component byz": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "2 amplitude data": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "3 tree mesh with inactive cells": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "4 whole-number M": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "5 float32 M": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "6 vectors of length 0 to 3 (mixed strengths)": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "7 field strength given in T, not nT": {
+          "unpatched": "20000 x right",
+          "this_patch": "1 x right"
+        },
+        "8 field strength of 1": {
+          "unpatched": "1 x right",
+          "this_patch": "1 x right"
+        },
+        "9 two worker processes": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "10 sensitivities on disk": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "11 Jvec, Jtvec and getJtJdiag agree with the data": {
+          "unpatched": "True",
+          "this_patch": "True"
+        },
+        "12 equivalent source layer (a subclass)": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "1 x right"
+        },
+        "13 the workaround, M already in nT": {
+          "unpatched": "1 x right",
+          "this_patch": "50000 x right"
+        },
+        "14 M set before the survey": {
+          "unpatched": "2e-05 x right",
+          "this_patch": "AttributeError: 'BaseSurvey' object has no attribute 'source_field'"
+        },
+        "15 M set, then a survey with half the strength": {
+          "unpatched": "4e-05 x right",
+          "this_patch": "2 x right"
+        },
+        "16 default M read, then a survey with half the strength": {
+          "unpatched": "2 x right",
+          "this_patch": "2 x right"
+        },
+        "17 M set after data were computed once": {
+          "unpatched": "ignored, no warning",
+          "this_patch": "ignored, no warning"
+        },
+        "18 one vector for all 27 cells": {
+          "unpatched": "ValueError: cannot reshape array of size 3 into shape (27,3)",
+          "this_patch": "ValueError: cannot reshape array of size 3 into shape (27,3)"
+        }
+      }
+    },
+    "gallery_example": {
+      "script": "review_gallery.py",
+      "unpatched": "peak 0.001973 nT before 5 nT of noise; runs to the end; correlation of recovered and true model 0.01",
+      "this_patch": "peak 98.63 nT; runs to the end; correlation 0.41",
+      "limit": "one noise seed; the pictures were not looked at"
+    },
+    "other_callers": "In simpeg only evaluate_integral reads M, and only the gallery example and the two test_mag_nonLinear_Amplitude tests set it, all with unit vectors. No code sets M on a magnetic simulation in the PyPI wheels of geoapps 0.11.1, simpeg-drivers 0.4.0, mira-simpeg 0.23.0.2 and simpeg-archive 0.11.0.1, nor in the current public repositories simpeg/user-tutorials, simpeg/transform-2020-simpeg, simpeg/transform-2021-simpeg, simpeg/agrogeo24, geoscixyz/geosci-labs and MiraGeoscience/simpeg-drivers (searched .py and .ipynb for '.M ='). mira-simpeg has the same setter and so the same bug. Private code using the workaround cannot be ruled out.",
+    "right_place": "Yes. The commit that dropped the factor (502d6f00a, August 2022) moved it from the setter into the default M (b0) and left it out for M given by the user. Multiplying in evaluate_integral instead would also cover cases 14 and 15 but would mean changing the default M and what M reads back. Whether to change the code or the documentation is still the maintainers' choice."
+  }
 }
