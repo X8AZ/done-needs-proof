@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "id": "LSDB-RUBIN-103-1",
+      "claim": "In released lsdb-rubin 0.1.2 a tract or patch search across RA=0 returns points on the other side of the sky and misses its own; with patch.diff applied the issue's example and all 120 tracts and 1232 patches of the LSST sky map with corners over 180 degrees apart in RA are found, and no other tract's or patch's RA range changes",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with lsdb-rubin==0.1.2 --with lsdb==0.12.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL issue example, ids in tract 1236: [2], expected [0, 1]",
+        "FAIL tracts across RA=0, middle found: 0, expected 120",
+        "after the patch: exit 0",
+        "ok   issue example, ids in tract 1236: [0, 1], expected [0, 1]",
+        "ok   the same, small partitions: [0, 1], expected [0, 1]",
+        "ok   ids in tract 1236, patch 54: [1], expected [1]",
+        "ok   tracts across RA=0, middle found: 120, expected 120",
+        "ok   tracts across RA=0, opposite side found: 0, expected 0",
+        "ok   patches, corners over 180 apart, not at the poles, middle found: 1220, expected 1220",
+        "ok   patches, corners over 180 apart, not at the poles, opposite side found: 0, expected 0",
+        "tracts: 18938, corners over 180 apart: 120, range changed: 120, changed but not over 180 apart: 0",
+        "patches: 1893800, corners over 180 apart: 1232, range changed: 1232, changed but not over 180 apart: 0"
+      ],
+      "timeout": 1500,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            ra=_get_ra_range(ra_values),",
+        "replace": "+            ra=(min(ra_values), max(ra_values)),"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "LSDB-RUBIN-103-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared, and two new ids pass (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 87 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 89 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"passed\"]",
+        "replace": "test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

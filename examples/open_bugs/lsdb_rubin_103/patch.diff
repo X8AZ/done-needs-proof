@@ -1,0 +1,77 @@
+diff --git a/src/lsdb_rubin/tract_patch_search.py b/src/lsdb_rubin/tract_patch_search.py
+index 880a193..6ef806e 100644
+--- a/src/lsdb_rubin/tract_patch_search.py
++++ b/src/lsdb_rubin/tract_patch_search.py
+@@ -1,5 +1,6 @@
+ from typing import TYPE_CHECKING
+ 
++import numpy as np
+ from lsdb.core.search.abstract_search import AbstractSearch
+ from lsdb.core.search.region_search import box_filter
+ from lsdb.types import HCCatalogTypeVar
+@@ -43,6 +44,17 @@ def tract_patch_search(
+     return self.search(TractPatchSearch(skymap_reader, tract, patch, fine))
+ 
+ 
++def _get_ra_range(ra_values: list[float]) -> tuple[float, float]:
++    """Get the right ascension range, in degrees, that encloses the given vertices.
++
++    If the vertices lie on both sides of RA=0, the range starts at the larger value, e.g. (359, 1).
++    """
++    # The vertices split the ra circle into gaps. The range is everything but the largest gap.
++    ra = np.sort(np.asarray(ra_values) % 360)
++    start = np.argmax(np.diff(ra, prepend=ra[-1] - 360))
++    return ra[start], ra[start - 1]
++
++
+ class TractPatchSearch(AbstractSearch):
+     """Perform a spatial search to filter the catalog based on tract and patch.
+ 
+@@ -81,7 +93,7 @@ class TractPatchSearch(AbstractSearch):
+         # Get the ra and dec ranges from the vertices.
+         ra_values = [v[0] for v in ra_dec_vertices]
+         dec_values = [v[1] for v in ra_dec_vertices]
+-        ra_range = (min(ra_values), max(ra_values))
++        ra_range = _get_ra_range(ra_values)
+         dec_range = (min(dec_values), max(dec_values))
+ 
+         # Pass the vertices to the filter_by_box method.
+@@ -110,7 +122,7 @@ class TractPatchSearch(AbstractSearch):
+         # Search the frame using the polygon filter.
+         return box_filter(
+             frame,
+-            ra=(min(ra_values), max(ra_values)),
++            ra=_get_ra_range(ra_values),
+             dec=(min(dec_values), max(dec_values)),
+             metadata=metadata,
+         )
+diff --git a/tests/lsdb_rubin/test_tract_patch_search.py b/tests/lsdb_rubin/test_tract_patch_search.py
+index f92362b..42a947d 100644
+--- a/tests/lsdb_rubin/test_tract_patch_search.py
++++ b/tests/lsdb_rubin/test_tract_patch_search.py
+@@ -1,3 +1,6 @@
++import lsdb
++import pandas as pd
++import pytest
+ from lsdb.catalog import Catalog
+ 
+ from lsdb_rubin.tract_patch_search import tract_patch_search
+@@ -63,3 +66,18 @@ def test_tract_patch_search_patch_empty(lsst_skymap_reader, small_sky_catalog):
+ 
+     # Verify the result is length 0, as the patch does not overlap with any data
+     assert len(result.compute()) == 0
++
++
++@pytest.mark.parametrize("patch, expected_ids", [(None, [0, 1]), (54, [1])])
++def test_tract_patch_search_crosses_ra_zero(lsst_skymap_reader, patch, expected_ids):
++    """Test that a tract, or a patch, on both sides of RA=0 returns the points inside it."""
++    # Tract 1236 covers RA 358.54 to 1.46, and its patch 54 covers RA 359.99994 to 0.34.
++    points = pd.DataFrame({"id": [0, 1, 2], "ra": [359.5, 0.2, 180.0], "dec": [-60.2, -60.2, -60.2]})
++    # Partitions smaller than the tract, so that the partition filter is tested too.
++    catalog = lsdb.from_dataframe(points, lowest_order=6)
++    result = catalog.tract_patch_search(
++        skymap_reader=lsst_skymap_reader,
++        tract=1236,
++        patch=patch,
++    )
++    assert sorted(result.compute()["id"]) == expected_ids
