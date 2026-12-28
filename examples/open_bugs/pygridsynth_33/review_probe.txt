@@ -1,0 +1,56 @@
+before the patch: exit 1
+  1 every H/S/T/X/W word of length 1 to 6: 2686 wrong of 19530 
+  2 random words of length 300: 214 wrong of 500 
+  3 all 192 Clifford values after 5 beginnings, then one T: 32 wrong of 960 
+  4 unitaries with more than one normal form, words up to length 6: 136 wrong of 573 
+  5 words with no X gate, length 1 to 8: 216 wrong of 9840 shortest: HSSHT
+  6 phase 0.7 on wire 3: 32 wrong of 256 
+  7 decompose_domega_unitary on exact words: 0 wrong of 300 
+  8 gridsynth_gates: 0 wrong of 60 
+  9 one-qubit targets, default options, epsilon 1e-3: 3 wrong of 9 H Rz(1.1), H S Rz(.001), S H Rz(2)
+  9 one-qubit targets, default options, epsilon 1e-6: 1 wrong of 9 H Rz(1.1)
+  9 one-qubit targets, {'up_to_phase': True}, epsilon 1e-3: 2 wrong of 9 H S Rz(.001), S H Rz(2)
+  9 one-qubit targets, {'up_to_phase': True}, epsilon 1e-6: 1 wrong of 9 H Rz(1.1)
+  9 one-qubit targets, {'decompose_partially': True}, epsilon 1e-3: 0 wrong of 9 
+  9 one-qubit targets, {'decompose_partially': True}, epsilon 1e-6: 0 wrong of 9 
+  10 two-qubit target (H S Rz(.001)) x (H S Rz(1.1)), epsilon 1e-3: 1 wrong of 1 distance 0.7
+  10 two-qubit target (X Rz(.3)) x (S H Rz(2)), epsilon 1e-3: 1 wrong of 1 distance 0.7
+  10 two-qubit target (H x H S) CX (Rz(.7) x Rz(.002)), epsilon 1e-3: 0 wrong of 1 distance 6e-05
+  10 two-qubit target CZ, epsilon 1e-3: 0 wrong of 1 distance 5e-05
+  10 two-qubit target CX, epsilon 1e-3: 0 wrong of 1 distance 1e-08
+  10 two-qubit target random 0, epsilon 1e-3: 0 wrong of 1 distance 6e-05
+  10 two-qubit target random 1, epsilon 1e-3: 0 wrong of 1 distance 8e-05
+  10 two-qubit target random 2, epsilon 1e-3: 0 wrong of 1 distance 8e-05
+  10 two-qubit target random 3, epsilon 1e-3: 0 wrong of 1 distance 0.0001
+  10 two-qubit target random 4, epsilon 1e-3: 0 wrong of 1 distance 8e-05
+  11 mixed_synthesis_sequential, H S Rz(.001), circuits: 0 wrong of 16 
+  11 mixed_synthesis_sequential, S H Rz(2), circuits: 1 wrong of 16 
+  11 mixed_synthesis_sequential, H Rz(1.1), circuits: 0 wrong of 16 
+after the patch: exit 0
+  1 every H/S/T/X/W word of length 1 to 6: 0 wrong of 19530 
+  2 random words of length 300: 0 wrong of 500 
+  3 all 192 Clifford values after 5 beginnings, then one T: 0 wrong of 960 
+  4 unitaries with more than one normal form, words up to length 6: 0 wrong of 573 
+  5 words with no X gate, length 1 to 8: 0 wrong of 9840 
+  6 phase 0.7 on wire 3: 0 wrong of 256 
+  7 decompose_domega_unitary on exact words: 0 wrong of 300 
+  8 gridsynth_gates: 0 wrong of 60 
+  9 one-qubit targets, default options, epsilon 1e-3: 0 wrong of 9 
+  9 one-qubit targets, default options, epsilon 1e-6: 0 wrong of 9 
+  9 one-qubit targets, {'up_to_phase': True}, epsilon 1e-3: 0 wrong of 9 
+  9 one-qubit targets, {'up_to_phase': True}, epsilon 1e-6: 0 wrong of 9 
+  9 one-qubit targets, {'decompose_partially': True}, epsilon 1e-3: 0 wrong of 9 
+  9 one-qubit targets, {'decompose_partially': True}, epsilon 1e-6: 0 wrong of 9 
+  10 two-qubit target (H S Rz(.001)) x (H S Rz(1.1)), epsilon 1e-3: 0 wrong of 1 distance 6e-05
+  10 two-qubit target (X Rz(.3)) x (S H Rz(2)), epsilon 1e-3: 0 wrong of 1 distance 4e-05
+  10 two-qubit target (H x H S) CX (Rz(.7) x Rz(.002)), epsilon 1e-3: 0 wrong of 1 distance 6e-05
+  10 two-qubit target CZ, epsilon 1e-3: 0 wrong of 1 distance 5e-05
+  10 two-qubit target CX, epsilon 1e-3: 0 wrong of 1 distance 1e-08
+  10 two-qubit target random 0, epsilon 1e-3: 0 wrong of 1 distance 6e-05
+  10 two-qubit target random 1, epsilon 1e-3: 0 wrong of 1 distance 8e-05
+  10 two-qubit target random 2, epsilon 1e-3: 0 wrong of 1 distance 8e-05
+  10 two-qubit target random 3, epsilon 1e-3: 0 wrong of 1 distance 0.0001
+  10 two-qubit target random 4, epsilon 1e-3: 0 wrong of 1 distance 8e-05
+  11 mixed_synthesis_sequential, H S Rz(.001), circuits: 0 wrong of 16 
+  11 mixed_synthesis_sequential, S H Rz(2), circuits: 0 wrong of 16 
+  11 mixed_synthesis_sequential, H Rz(1.1), circuits: 0 wrong of 16 

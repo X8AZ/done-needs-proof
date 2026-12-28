@@ -9,7 +9,7 @@
     "id": "quantum-programming/pygridsynth#33",
     "title": "`NormalForm.from_circuit` changes the unitary when an X comes before the first T, so `approximate_multi_qubit_unitary` can return a wrong circuit for a one-qubit target close to a Clifford gate",
     "opened": "2026-11-27",
-    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary with the reporter's script; the issue page itself was not opened. The summary says the report proposes a fix but does not quote it, so it is not known whether this patch is the same."
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary with the reporter's script; the author of the patch did not open the issue page. The reviewer read the page through a page-reading model: the report names the same line, self.c = new_c in the same branch, tried in memory on all H/S/T/X sequences of length 1 to 7."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
@@ -133,9 +133,67 @@
   ],
   "limits": [
     "One platform and one Python version (the project's CI uses 3.11).",
-    "reproduce.py covers every H/S/T/X sequence up to length 5, no longer ones, and no W gates.",
-    "No second agent and no person has reviewed this yet."
+    "No person has reviewed this."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed by a second agent"
+  "status": "fixed, reviewed by a second agent (corrected: note and claims only)",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "NOTE.md said it was not known whether the reporter had suggested the same line. The report does name it: self.c = new_c in the same branch. The note now says so near the top.",
+      "NOTE.md said nothing goes wrong without an X. The X can come from other gates: H S S H T was wrong too. Now stated.",
+      "NOTE.md spoke of one-qubit targets only. Two-qubit tensor products and mixed synthesis are hit as well. Now stated.",
+      "The patch was not changed. review_probe.py, review_probe.txt and claim PYGRIDSYNTH-33-3 were added; check_patch.py can now run a named script."
+    ],
+    "already_fixed_upstream": "No. On 2026-12-28 the issue was open with no comments and no linked branch or pull request; the pull request list held 0 open and 20 closed, none with this in its title. main is still at the recorded commit. The pages were read through a page-reading model.",
+    "setup": "fresh clone at the recorded commit, fresh Python 3.12.3 environment, wheels only, numpy 2.5.5, mpmath 1.4.1 then 1.3.0",
+    "reproduce": {
+      "without_patch": "exit 1",
+      "with_patch": "exit 0"
+    },
+    "regression_test_without_the_fix": "1 failed",
+    "suite": {
+      "mpmath_1.3.0": {
+        "before": {
+          "passed": 20,
+          "failed": 0,
+          "skipped": 0
+        },
+        "after": {
+          "passed": 21,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "mpmath_1.4.1": {
+        "before": {
+          "passed": 15,
+          "failed": 5,
+          "skipped": 0
+        },
+        "after": {
+          "passed": 16,
+          "failed": 5,
+          "skipped": 0
+        }
+      },
+      "compared_with_outcomes.json": "the same outcome for every test id, before and after, in both"
+    },
+    "impact": "impact.py run again with mpmath 1.3.0: the same counts, 83 of 240 before and 0 after, and 0 of 240 for the first two groups",
+    "extra_inputs": {
+      "script": "review_probe.py, run by check_patch.py; output in review_probe.txt",
+      "checks": 27,
+      "wrong_before": 13,
+      "wrong_after": 0,
+      "note": "One check is one printed line; several cover hundreds or thousands of inputs. The line numbers go to 11 because some kinds of input have several lines."
+    },
+    "other_callers": "NormalForm is used in three places: twice in approximate_one_qubit_unitary and once in decompose_domega_unitary. None depends on the old value. In 300 exact words given to decompose_domega_unitary, 60 Rz syntheses and 18 runs with decompose_partially nothing was wrong before or after.",
+    "right_place": "Yes. Every other branch for a T gate stores new_c or a product with it; this one did not. The error is in this branch, not in a caller or a table: with the line added, every Clifford value (192) followed by a T is exact, global phase included.",
+    "worth_sending": "Yes, but small: the reporter had already found the line, so the test and the wider check are what is new.",
+    "not_done": [
+      "No Python other than 3.12, no other platform."
+    ]
+  }
 }

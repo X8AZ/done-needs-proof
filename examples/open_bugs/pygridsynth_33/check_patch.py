@@ -1,4 +1,4 @@
-"""Run reproduce.py twice: on pygridsynth as installed, then on a copy with patch.diff applied.
+"""Run reproduce.py, or the script named as argument, on pygridsynth as installed and on a copy with patch.diff applied.
 
 Needs git and an environment with pygridsynth at the commit the patch was made on (pure Python, nothing is compiled).
 The command is in NOTE.md and claims.json.
@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+script = HERE / (sys.argv[1] if len(sys.argv) > 1 else "reproduce.py")
 installed = Path(importlib.util.find_spec("pygridsynth").origin).parent
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -23,7 +24,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for label in ("before", "after"):
         if label == "after":
             subprocess.run(["git", "apply", "--include=pygridsynth/*", str(HERE / "patch.diff")], cwd=tmp, env=env, check=True)
-        run = subprocess.run([sys.executable, str(HERE / "reproduce.py")], env=env, capture_output=True, text=True)
+        run = subprocess.run([sys.executable, str(script)], env=env, capture_output=True, text=True)
         if f"pygridsynth from {tmp}" not in run.stdout:
             sys.exit("the copy was not the one tested\n" + run.stdout + run.stderr)
         codes.append(run.returncode)

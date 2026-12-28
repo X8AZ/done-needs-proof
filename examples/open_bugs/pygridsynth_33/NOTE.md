@@ -14,7 +14,8 @@ on a copy with `patch.diff` applied. Overlap is `|tr(U†V)| / 2`, where 1 means
 | Sequences of length 2 whose matrix changes | **1** of 16 | 0 |
 | Sequences of length 5 whose matrix changes | **153** of 1024 | 0 |
 
-1 of 16 and 153 of 1024 are the counts in the report.
+1 of 16 and 153 of 1024 are the counts in the report. **The report also names this fix**: the same line in the same
+branch, tried in memory on sequences up to length 7. What this adds is the patch, a regression test and the runs below.
 
 **The project's own tests** (all of `tests`, Python 3.12, Linux), with the oldest mpmath the project allows and the newest:
 
@@ -32,8 +33,10 @@ existing tests pass with the bug in place, so they show that nothing else broke,
 ## Cause and fix
 
 `NormalForm._append_gate` moves each T to the left, past the Clifford gate collected so far. `decompose_tconj` returns
-the Clifford gate that remains, `new_c`. Every branch stores it except the one for the first T of a circuit. Without an X
-nothing changes there, so the omission is harmless. With an X, `X T` equals `T X S` up to a phase, and the S was lost.
+the Clifford gate that remains, `new_c`. Every branch uses it except the one for a T with no T left before it (the first T, or one
+after earlier pairs have merged). If the Clifford gate so far contains no X, nothing changes there and the omission is
+harmless. With an X, `X T` equals `T X S` up to a phase, and the S was lost. The X need not be written out: `H S S H T`
+was wrong too, because `H S S H` is an X.
 
 The fix is one line in that branch, `self.c = new_c`. The patch also adds one test, `tests/test_normal_form.py`, which
 compares the matrices of all 64 sequences of length 3, global phase included.
@@ -54,17 +57,27 @@ So in these samples only a Clifford gate times a Z rotation was hit, whatever th
 as the issue title puts it, was not enough. The first two groups were tried first; the last two were added when those
 found nothing.
 
+A second AI agent then tried more inputs (`review_probe.py`, output for both versions in `review_probe.txt`, mpmath 1.3.0):
+
+- **Two-qubit targets can be hit too**, which the report left open. Two tensor products of such one-qubit targets came
+  out at distance 0.7 for epsilon 1e-3; with the patch, below 1e-4. Five random targets, CZ, CX and one with a CX
+  between rotations were right before and after.
+- Mixed synthesis of `S H Rz(2)` had 1 wrong circuit of 16 before, 0 after.
+- Every H/S/T/X/W sequence of length 1 to 6: 2,686 of 19,530 wrong before, 0 after. 500 random ones of length 300: 214
+  before, 0 after. All 192 Clifford values after each of 5 beginnings, followed by a T: 32 of 960 before, 0 after.
+- Equal unitaries now get equal normal forms: 136 of 573 had more than one before, 0 after.
+- Plain Rz synthesis (`gridsynth_gates`, 60 runs) was right before and after.
+
 The released 2.0.0 has the same `normal_form.py`, so it has the bug too.
 
 ## What this does not show
 
 - One Python version (3.12; the project's CI uses 3.11) on one platform.
-- Sequences longer than 5 were not enumerated, and W gates were not included.
 - **A separate problem, not fixed here:** with mpmath 1.4.1, which a fresh install now gets, two-qubit synthesis stops
   with `TypeError: float() argument must be a string or a real number, not 'mpc'`. That is the 5 failures above.
-- The issue was read only through a page-reading model's summary. That summary says the report proposes a fix but does
-  not quote it, so this may be the same line the reporter suggested.
-- Nobody else, person or AI, has reviewed the patch yet.
+- The issue was read only through a page-reading model, not word for word.
+- A second AI agent, which did not write the patch, re-ran the examples, the tests with both mpmath versions and
+  `impact.py`, with the same results. No person has reviewed this.
 
 ## Who wrote it, and the project's rules
 
