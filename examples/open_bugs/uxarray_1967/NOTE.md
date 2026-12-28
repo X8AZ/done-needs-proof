@@ -27,6 +27,11 @@ latitude, so its flat triangle has no area and the error appears. With other lat
 
 None of the 1500 raised before the patch. The expected polygon is built in the script from how each face was made.
 
+A second reviewer's faces (`python check_patch.py review_inputs.py`, output in `review_inputs.txt`): a cubed sphere tilted
+so that cube edges cross the poles, turned by 100 random angles, had 0 of its 400 faces over a pole right before and 400
+after; 300 large faces, many across the equator, went from 0 to 300. Meshes with 3, 4 and 6 nodes per face, the
+`spatialpandas` engine and `project=False` with a projection also come out right.
+
 **The project's own tests** (all of `test/`, Python 3.13, Linux):
 
 | | Passed | Failed | Skipped |
@@ -53,12 +58,17 @@ node order does not matter to it. It is called in the two places that call `fix_
 - **A clockwise face still fails in `to_polycollection(periodic_elements="split")`**, and the report's own triangle is
   clockwise: it still raises there. That method turns every clockwise face, anywhere, into a rectangle covering the
   whole globe. That is a separate fault, not touched. `to_geodataframe`, the method in the report, handles both orders.
+- **Edges that only pass close to a pole are not improved.** Take the report's triangle with its long edge spanning
+  179.99 degrees instead of 180: before and after, the result is a polygon of zero area, with no error, where the great
+  circle edge would give 381. Every edge has this straight-line error, and it is largest here. Mending it means adding
+  points along great circles in general, which this patch does not try.
 - The test is for exactly 180 degrees. uxarray rounds these coordinates to float32, and in 200000 random pairs of
-  longitudes 180 apart the rounded difference was always exactly 180. Edges that pass close to a pole go the old way.
+  longitudes 180 apart the rounded difference was always exactly 180.
 - Edges with a node *on* the pole are left as they were.
-- If the edge runs from longitude 0 to a node stored as -180, and the face lies on the +180 side, the result has a
-  second part of zero width at -180, so shapely calls it invalid. Any face with an edge along 180 stored that way does
-  this already.
+- **If the edge runs along longitudes 0 and 180, the result can be right in area but invalid for shapely**: it has a
+  second part of zero width. This happens when the node at 180 is stored with the sign of the other side: as +180 with
+  the face at negative longitudes, or as -180 with the face at positive ones. Any face with an edge along 180 stored that
+  way does this already. Before the patch these pole faces came out valid but wrong.
 - `periodic_elements="exclude"` and `"ignore"` behave as before.
 - On 19 of the project's sample grids (184361 faces) every split polygon is byte for byte the same before and after
   (`sample_grids.py` and its two outputs; `to_polycollection` only for the 15 grids up to 12000 faces). None of them has
@@ -69,13 +79,17 @@ node order does not matter to it. It is called in the two places that call `fix_
 - One platform and one main set of library versions. With `antimeridian` 0.4.4 and 0.4.5 the random faces (200 per
   method) also came out right. With 0.3.0, the oldest version allowed, none raised or was invalid, but it places
   crossings of longitude 180 differently, so that check could not grade it.
-- Faces with two edges through poles, or with nodes exactly opposite each other on the sphere, are not handled.
-- `test_optional_deps/`, the docstring examples and the ASV benchmarks were not run.
-- We read the issue only through a page-reading model's summary, and did not look for other people's fixes.
+- Faces with two edges through poles are not handled. An edge between two points exactly opposite each other on the
+  sphere has no defined path; the patch sends it over the north pole, where the old code raised for the one face tried.
+- `test_optional_deps/`, the docstring examples and the ASV benchmarks were not run. The helper itself took about 8
+  microseconds per face on 9600 faces, where splitting a face for `to_polycollection` takes about 180.
+- We read the issue only through a page-reading model's summary. On 28 December 2026 that summary said: open, no
+  comments, no linked pull request. The list of open pull requests was not searched.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. No person has reviewed it. Nothing has
+An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note; a second agent of the same model re-ran
+the checks, tried more inputs and corrected this note, not the patch. No person has reviewed it. Nothing has
 been sent to the project.
 
 The pull request template says "Please specify all AI tools used." It asks for:
@@ -86,5 +100,5 @@ The pull request template says "Please specify all AI tools used." It asks for:
 - adequate tests, docstrings, and ASV benchmarks if speed could change. No benchmark was run;
 - draft status until it is ready for review.
 
-We also have a patch for #1963 in the same file. This one applies on top of it. They should be sent one at a
-time.
+We also have a patch for #1963 in the same file. This one applies on top of it, and with both applied
+the `reproduce.py` of each passes. They should be sent one at a time.

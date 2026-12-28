@@ -63,6 +63,30 @@
         "replace": "\"test.grid.geometry.test_geometry::test_antimeridian_crossing\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "UXARRAY-1967-4",
+      "claim": "A second reviewer's inputs: none of 400 faces over a pole on a tilted cubed sphere and none of 300 large faces are right at commit 161dbdcb8b09, all are with patch.diff applied; meshes with rows of different length raise before and are right after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'uxarray[geo] @ https://github.com/UXARRAY/uxarray/archive/161dbdcb8b09202821be81c5ed35837cdeb76a1f.zip' --with antimeridian==0.5.0 --with numba==0.68.1 --with numpy==2.5.5 --with shapely==2.2.0 --with xarray==2026.12.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "1 tilted cubed sphere, 150 faces, 100 turns: 0 of 400 faces over a pole right",
+        "2 mesh with 3, 4 and 6 nodes per face: ValueError: Fixed polygon is invalid",
+        "2 the same, engine spatialpandas: ValueError: Fixed polygon is invalid",
+        "3 large faces, many across the equator: 0 of 300 right",
+        "after the patch: exit 0",
+        "1 tilted cubed sphere, 150 faces, 100 turns: 400 of 400 faces over a pole right",
+        "2 mesh with 3, 4 and 6 nodes per face: 4 of 4 right",
+        "2 the same, engine spatialpandas: 4 of 4 right",
+        "3 large faces, many across the equator: 300 of 300 right"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    pole_lon = [lon[i], lon[i] - covered / 2, lon[i + 1]]",
+        "replace": "+    pole_lon = [lon[i], lon[i] + covered / 2, lon[i + 1]]"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

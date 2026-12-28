@@ -1,0 +1,50 @@
+before the patch: exit 1
+  1 tilted cubed sphere, 150 faces, 100 turns: 0 of 400 faces over a pole right
+  2 mesh with 3, 4 and 6 nodes per face: ValueError: Fixed polygon is invalid
+  2 the same, engine spatialpandas: ValueError: Fixed polygon is invalid
+  3 large faces, many across the equator: 0 of 300 right
+  4 project=False, central longitude 0: ValueError: Fixed polygon is invalid
+  4 project=False, central longitude 30.3: 0 of 1 right
+  5 the edge runs along longitudes 0 and 180 (right area: 1800)
+    180 stored as 180, third node at 90: ValueError: Fixed polygon is invalid
+    180 stored as 180, third node at -90: area 61200.0, latitudes -90.00 to 80.00, valid: True
+    180 stored as -180, third node at 90: area 3600.0, latitudes 80.00 to 90.00, valid: True
+    180 stored as -180, third node at -90: ValueError: Fixed polygon is invalid
+  6 the edge misses the pole: longitudes slightly less than 180 apart (area with the great circle edge: 381, last one 368)
+    1e-06 degrees less: ValueError: Fixed polygon is invalid
+    0.0001 degrees less: area 0.0, latitudes 87.88 to 87.88, valid: False
+    0.01 degrees less: area 0.0, latitudes 87.88 to 87.88, valid: False
+    1 degrees less: area 0.0, latitudes 87.88 to 87.88, valid: False
+  7 a face with an edge along longitude 180, nowhere near a pole (right area: 100)
+    180 stored as 180, the other nodes at 170: area 100.0, latitudes 10.00 to 20.00, valid: True
+    180 stored as 180, the other nodes at -170: area 100.0, latitudes 10.00 to 20.00, valid: False
+    180 stored as -180, the other nodes at 170: area 100.0, latitudes 10.00 to 20.00, valid: False
+    180 stored as -180, the other nodes at -170: area 100.0, latitudes 10.00 to 20.00, valid: True
+  8 not defined or not handled
+    the edge joins opposite points of the sphere: ValueError: Fixed polygon is invalid
+    one edge over each pole: area 21600.0, latitudes -60.00 to 60.00, valid: True
+after the patch: exit 0
+  1 tilted cubed sphere, 150 faces, 100 turns: 400 of 400 faces over a pole right
+  2 mesh with 3, 4 and 6 nodes per face: 4 of 4 right
+  2 the same, engine spatialpandas: 4 of 4 right
+  3 large faces, many across the equator: 300 of 300 right
+  4 project=False, central longitude 0: 1 of 1 right
+  4 project=False, central longitude 30.3: 1 of 1 right
+  5 the edge runs along longitudes 0 and 180 (right area: 1800)
+    180 stored as 180, third node at 90: area 1800.0, latitudes 80.00 to 90.00, valid: True
+    180 stored as 180, third node at -90: area 1800.0, latitudes 80.00 to 90.00, valid: False
+    180 stored as -180, third node at 90: area 1800.0, latitudes 80.00 to 90.00, valid: False
+    180 stored as -180, third node at -90: area 1800.0, latitudes 80.00 to 90.00, valid: True
+  6 the edge misses the pole: longitudes slightly less than 180 apart (area with the great circle edge: 381, last one 368)
+    1e-06 degrees less: area 381.6, latitudes 87.88 to 90.00, valid: True
+    0.0001 degrees less: area 0.0, latitudes 87.88 to 87.88, valid: False
+    0.01 degrees less: area 0.0, latitudes 87.88 to 87.88, valid: False
+    1 degrees less: area 0.0, latitudes 87.88 to 87.88, valid: False
+  7 a face with an edge along longitude 180, nowhere near a pole (right area: 100)
+    180 stored as 180, the other nodes at 170: area 100.0, latitudes 10.00 to 20.00, valid: True
+    180 stored as 180, the other nodes at -170: area 100.0, latitudes 10.00 to 20.00, valid: False
+    180 stored as -180, the other nodes at 170: area 100.0, latitudes 10.00 to 20.00, valid: False
+    180 stored as -180, the other nodes at -170: area 100.0, latitudes 10.00 to 20.00, valid: True
+  8 not defined or not handled
+    the edge joins opposite points of the sphere: area 16200.0, latitudes -30.00 to 90.00, valid: True
+    one edge over each pole: area 21600.0, latitudes -60.00 to 60.00, valid: True

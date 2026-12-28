@@ -147,14 +147,54 @@
     "sample_grids": "sample_grids.py: 19 grids, 184361 faces, the two outputs are identical",
     "older_antimeridian": "an earlier form of other_inputs.py, 200 faces each for to_geodataframe and to_polycollection: all right with 0.4.4 and 0.4.5; with 0.3.0 none raised or was invalid, 119 and 107 matched (0.3.0 has no great-circle crossings of longitude 180, which the expected polygon uses). Not re-runnable from this folder.",
     "float32": "200000 random pairs of longitudes 180 apart: the float32 difference was exactly 180 every time. Not re-runnable from this folder.",
-    "with_the_1963_patch": "patch.diff applies on top of ../uxarray_1963/patch.diff; the two were not tested together"
+    "with_the_1963_patch": "patch.diff applies on top of ../uxarray_1963/patch.diff; the reviewer ran both reproduce.py scripts with both applied, and both pass. The suite was not run with both."
   },
   "style": "ruff 0.17.8, the version the project pins: geometry.py passes check and format. The project excludes test/.",
   "limits": [
     "to_polycollection(periodic_elements=\"split\") still raises for the report's own triangle, because it is clockwise; that method turns every clockwise face into a rectangle covering the globe, before and after.",
-    "An edge from longitude 0 to a node stored as -180, with the face on the +180 side, gives an extra part of zero width, which shapely calls invalid. Faces with an edge along 180 stored that way already do this.",
+    "An edge along longitudes 0 and 180, with the node at 180 stored with the sign of the other side, gives an extra part of zero width, which shapely calls invalid. Faces with an edge along 180 stored that way already do this.",
     "Edges with a node on the pole, faces with two edges through poles, and antipodal nodes are left as they were or not handled.",
     "One platform, one main set of library versions."
   ],
-  "review": "none yet: no second agent and no person has checked this"
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The code and the test hold and were not changed. NOTE.md named only one of the two cases where a right polygon is invalid for shapely, did not say how wrong edges that nearly touch a pole stay, and did not say what now happens to opposite points.",
+    "corrected": [
+      "NOTE.md: the zero-width part also appears for +180 with the face at negative longitudes, not only for -180 with the face at positive ones; edges that pass close to a pole can still give zero area with no error; an edge between opposite points now goes over the north pole; helper cost; issue state; who reviewed it; both uxarray patches together.",
+      "review_inputs.py, its output review_inputs.txt and claim UXARRAY-1967-4 were added."
+    ],
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one test process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "other_inputs.py": "0 of 1500 right before, 1500 after",
+      "tests_before": {
+        "passed": 1490,
+        "failed": 7,
+        "skipped": 1
+      },
+      "tests_after": {
+        "passed": 1493,
+        "failed": 7,
+        "skipped": 1
+      },
+      "against_record": "every test id has the outcome in outcomes.json, in both runs",
+      "new_test_without_the_fix": "3 failed",
+      "sample_grids.py": "both outputs identical to the recorded files",
+      "style": "ruff 0.17.8 check and format report nothing on geometry.py"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, output of both versions in review_inputs.txt",
+      "count": 8,
+      "graded": "items 1 to 4: a tilted cubed sphere at 100 angles (0 of 400 faces over a pole right before, 400 after), mixed-size meshes with both engines, 300 large faces across the equator (0 before, 300 after), project=False with a shifted central longitude",
+      "not_graded": "items 5 to 8: edges along longitudes 0 and 180, near misses, faces along 180 away from the poles, opposite points and two pole edges. These show the limits in NOTE.md.",
+      "not_re_runnable_from_this_folder": "reproduce.py, other_inputs.py and review_inputs.py also pass with antimeridian 0.4.4 and 0.4.5. With ../uxarray_1963/patch.diff applied first, both reproduce.py scripts pass; the suite was not run with both. Helper cost: 0.076 to 0.079 s for 9600 faces, against 1.5 to 2.0 s for the whole split before the patch, on a busy machine."
+    },
+    "other_callers": "The two changed functions are called only for periodic_elements='split', from to_geodataframe, to_polycollection and to_linecollection. Grid.antimeridian_face_indices, 'exclude' and 'ignore' do not use the helper.",
+    "right_place": "Yes for exact pole edges: only uxarray knows that its edges are great circles, and the face is mended just before the package that needs the pole points. It is not a general cure for straight edges near a pole; a maintainer may ask for one, and NOTE.md now says so.",
+    "upstream": "On 2026-12-28, through a page-reading model's summary: issue open, no comments, no linked pull request. main was still the recorded commit. Open pull requests were not searched.",
+    "note_checked": "No private detail found in the folder.",
+    "not_done": "No other platform; test_optional_deps/, docstring examples and ASV benchmarks were not run."
+  }
 }
