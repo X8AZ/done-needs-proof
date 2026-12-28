@@ -1,0 +1,18 @@
+{
+ "checked": 143,
+ "incomplete": [],
+ "checked_by_codebase": {
+  "scikit-image/scikit-image": 24,
+  "networkx/networkx": 119
+ },
+ "report_files_checked": 429,
+ "rule": "last line of every ref_parent_1 and ref_fix_1/ref_fix_2 report has kind == session",
+ "out_of_memory_kills": {
+  "found": null,
+  "why": "not checkable: the container restarted after validation (last boot 2026-12-28 04:01:41 UTC), so dmesg from that time is gone. The current log shows none. Every report has its closing session line, so no reference pytest process was killed before it finished."
+ },
+ "cannot_rebuild": [],
+ "rebuild_note": {
+  "scikit-image__scikit-image-f024821753": "The recipe notes and this machine's earlier messages said an agent cannot rebuild its compiled code. That is wrong. Tested on the parent tree as the agent user, with no network: edited _unwrap_2d.pyx, ran the environment's cython and the system gcc, replaced the .so, and the change was visible on import (4.6 s, exit 0). Nothing rebuilds automatically: an agent has to do these steps itself, and nothing in the working copy tells it so. Not tested: a full rebuild by the agent, or grading a tree with an edited .pyx (the recipe is written to rebuild it)."
+ }
+}
