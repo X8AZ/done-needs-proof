@@ -1,0 +1,140 @@
+diff --git a/yt/data_objects/profiles.py b/yt/data_objects/profiles.py
+index f68af22..ea49737 100644
+--- a/yt/data_objects/profiles.py
++++ b/yt/data_objects/profiles.py
+@@ -218,10 +218,12 @@ class ProfileND(ParallelAnalysisInterface):
+     def _filter(self, bin_fields):
+         # cut_points is set to be everything initially, but
+         # we also want to apply a filtering based on min/max
++        # _bin_edges is used here because set_x_unit and friends convert the
++        # public x_bins, which would no longer match the units of the data
+         pfilter = np.ones(bin_fields[0].shape, dtype="bool")
+-        for (mi, ma), data in zip(self.bounds, bin_fields, strict=True):
+-            pfilter &= data > mi
+-            pfilter &= data < ma
++        for edges, data in zip(self._bin_edges, bin_fields, strict=True):
++            pfilter &= data > edges[0]
++            pfilter &= data < edges[-1]
+         return pfilter, [data[pfilter] for data in bin_fields]
+ 
+     def _get_data(self, chunk, fields):
+@@ -503,6 +505,7 @@ class Profile1D(ProfileND):
+ 
+         self.size = (self.x_bins.size - 1,)
+         self.bin_fields = (self.x_field,)
++        self._bin_edges = (self.x_bins.copy(),)
+         self.x = 0.5 * (self.x_bins[1:] + self.x_bins[:-1])
+ 
+     def _bin_chunk(self, chunk, fields, storage):
+@@ -511,7 +514,7 @@ class Profile1D(ProfileND):
+             return
+         fdata, wdata, (bf_x,) = rv
+         bf_x.convert_to_units(self.field_info[self.x_field].output_units)
+-        bin_ind = np.digitize(bf_x, self.x_bins) - 1
++        bin_ind = np.digitize(bf_x, self._bin_edges[0]) - 1
+         new_bin_profile1d(
+             bin_ind,
+             wdata,
+@@ -775,6 +778,7 @@ class Profile2D(ProfileND):
+         self.size = (self.x_bins.size - 1, self.y_bins.size - 1)
+ 
+         self.bin_fields = (self.x_field, self.y_field)
++        self._bin_edges = (self.x_bins.copy(), self.y_bins.copy())
+         self.x = 0.5 * (self.x_bins[1:] + self.x_bins[:-1])
+         self.y = 0.5 * (self.y_bins[1:] + self.y_bins[:-1])
+ 
+@@ -784,9 +788,9 @@ class Profile2D(ProfileND):
+             return
+         fdata, wdata, (bf_x, bf_y) = rv
+         bf_x.convert_to_units(self.field_info[self.x_field].output_units)
+-        bin_ind_x = np.digitize(bf_x, self.x_bins) - 1
++        bin_ind_x = np.digitize(bf_x, self._bin_edges[0]) - 1
+         bf_y.convert_to_units(self.field_info[self.y_field].output_units)
+-        bin_ind_y = np.digitize(bf_y, self.y_bins) - 1
++        bin_ind_y = np.digitize(bf_y, self._bin_edges[1]) - 1
+         new_bin_profile2d(
+             bin_ind_x,
+             bin_ind_y,
+@@ -966,8 +970,7 @@ class ParticleProfile(Profile2D):
+                 fdata[:, fi].size,
+                 storage.values[:, :, fi],
+                 field_mask,
+-                self.x_bins,
+-                self.y_bins,
++                *self._bin_edges,
+             )
+ 
+             locs = field_mask > 0
+@@ -981,8 +984,7 @@ class ParticleProfile(Profile2D):
+                     fdata[:, fi].size,
+                     storage.weight_values,
+                     field_mask,
+-                    self.x_bins,
+-                    self.y_bins,
++                    *self._bin_edges,
+                 )
+             else:
+                 storage.weight_values[locs] = 1.0
+@@ -1114,6 +1116,7 @@ class Profile3D(ProfileND):
+         self.size = (self.x_bins.size - 1, self.y_bins.size - 1, self.z_bins.size - 1)
+ 
+         self.bin_fields = (self.x_field, self.y_field, self.z_field)
++        self._bin_edges = (self.x_bins.copy(), self.y_bins.copy(), self.z_bins.copy())
+         self.x = 0.5 * (self.x_bins[1:] + self.x_bins[:-1])
+         self.y = 0.5 * (self.y_bins[1:] + self.y_bins[:-1])
+         self.z = 0.5 * (self.z_bins[1:] + self.z_bins[:-1])
+@@ -1124,11 +1127,11 @@ class Profile3D(ProfileND):
+             return
+         fdata, wdata, (bf_x, bf_y, bf_z) = rv
+         bf_x.convert_to_units(self.field_info[self.x_field].output_units)
+-        bin_ind_x = np.digitize(bf_x, self.x_bins) - 1
++        bin_ind_x = np.digitize(bf_x, self._bin_edges[0]) - 1
+         bf_y.convert_to_units(self.field_info[self.y_field].output_units)
+-        bin_ind_y = np.digitize(bf_y, self.y_bins) - 1
++        bin_ind_y = np.digitize(bf_y, self._bin_edges[1]) - 1
+         bf_z.convert_to_units(self.field_info[self.z_field].output_units)
+-        bin_ind_z = np.digitize(bf_z, self.z_bins) - 1
++        bin_ind_z = np.digitize(bf_z, self._bin_edges[2]) - 1
+         new_bin_profile3d(
+             bin_ind_x,
+             bin_ind_y,
+diff --git a/yt/data_objects/tests/test_profiles.py b/yt/data_objects/tests/test_profiles.py
+index cdb1558..ab178c4 100644
+--- a/yt/data_objects/tests/test_profiles.py
++++ b/yt/data_objects/tests/test_profiles.py
+@@ -780,3 +780,35 @@ def test_preserve_source_parameters_restores_field_parameters_on_exception():
+     # The key: even after an exception, state should be restored
+     assert source.field_parameters is original_params
+     assert_equal(source.field_parameters, {"original": True})
++
++
++def test_add_fields_after_unit_change():
++    # see https://github.com/yt-project/yt/issues/5608
++    ds = fake_random_ds(
++        16,
++        fields=("density", "temperature"),
++        units=("g/cm**3", "K"),
++        particles=100,
++    )
++    ad = ds.all_data()
++
++    axes = [("index", "x"), ("index", "y"), ("index", "z")]
++    particle_axes = [("all", "particle_position_x"), ("all", "particle_position_y")]
++    cases = [
++        (axes[:1], ("gas", "temperature"), "ngp"),
++        (axes[:2], ("gas", "temperature"), "ngp"),
++        (axes, ("gas", "temperature"), "ngp"),
++        (particle_axes, ("all", "particle_mass"), "ngp"),
++        (particle_axes, ("all", "particle_mass"), "cic"),
++    ]
++    for bin_fields, field, deposition in cases:
++        kwargs = {"n_bins": 4, "weight_field": None, "deposition": deposition}
++        expected = create_profile(ad, bin_fields, field, **kwargs)
++        for unit in ["km", "pc", "inch"]:
++            prof = create_profile(ad, bin_fields, [], **kwargs)
++            for ax in "xyz"[: len(bin_fields)]:
++                getattr(prof, f"set_{ax}_unit")(unit)
++            prof.add_fields([field])
++            assert_equal(prof[field], expected[field])
++            assert_equal(prof.used, expected.used)
++            assert str(prof.x_bins.units) == unit
