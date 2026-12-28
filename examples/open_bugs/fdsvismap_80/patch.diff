@@ -1,0 +1,137 @@
+diff --git a/docs/source/description.rst b/docs/source/description.rst
+index 4134f1a..2523d26 100644
+--- a/docs/source/description.rst
++++ b/docs/source/description.rst
+@@ -70,7 +70,8 @@ For a sign that is visible from all directions (``alpha="omni"``), or with ``com
+ through gaps between obstructed cells. The obstruction factor :math:`U` is 1 for the cells before the first obstructed
+ cell of a ray and 0 for the cells behind it. Obstructed cells are the FDS obstructions at the height of the slice and
+ the rectangles of ``add_visual_obstruction``, without those of ``add_visual_hole``. With
+-``compute_all(obstructions=False)``, :math:`U = 1`.
++``compute_all(obstructions=False)``, :math:`U = 1`. A sign on the face of a wall is equally close to the cell of the wall
++and the free cell in front of it, its rays start in the free cell.
+ 
+ **Available visibility.** Jin's law gives the available visibility with the mean extinction coefficient:
+ 
+diff --git a/fdsvismap/FDSVisMap.py b/fdsvismap/FDSVisMap.py
+index 9f59290..d88649d 100644
+--- a/fdsvismap/FDSVisMap.py
++++ b/fdsvismap/FDSVisMap.py
+@@ -904,6 +904,48 @@ class VisMap:
+             self.all_sign_distance_array_dict[sign_id] = self._get_dist_array(sign_id)
+             self._build_ray_casting_cache(sign_id)
+ 
++    def _get_sign_cell(self, sign_id: SignId) -> Tuple[int, int]:
++        """
++        Get the cell from which the rays of a sign are cast, the cell closest to the sign.
++
++        A sign on the face of a wall is equally close to the cell of the wall and the free cell in front of it. If the
++        closest cell is obstructed, an equally close free cell is used instead, the one the sign faces most.
++
++        :param sign_id: The ID of the sign.
++        :type sign_id: int or str
++        :return: Indices of the cell along the x- and the y-axis.
++        :rtype: tuple[int, int]
++        """
++        sign = self.all_sign_dict[sign_id]
++        x_id = get_id_of_closest_value(self.all_x_coords, sign.x)
++        y_id = get_id_of_closest_value(self.all_y_coords, sign.y)
++        if not self.obstructions_array[y_id, x_id]:
++            return x_id, y_id
++
++        # Equally close up to the rounding of the coordinates
++        x_dist = np.abs(self.all_x_coords - sign.x)
++        y_dist = np.abs(self.all_y_coords - sign.y)
++        x_ids = np.flatnonzero(x_dist <= x_dist[x_id] + 1e-3 * self.cell_size[0])
++        y_ids = np.flatnonzero(y_dist <= y_dist[y_id] + 1e-3 * self.cell_size[1])
++        free_cells = [
++            (int(x), int(y))
++            for x in x_ids
++            for y in y_ids
++            if not self.obstructions_array[y, x]
++        ]
++        if not free_cells:
++            return x_id, y_id
++        if sign.alpha is None:
++            return free_cells[0]
++        sin, cos = np.sin(np.deg2rad(sign.alpha)), np.cos(np.deg2rad(sign.alpha))
++        return max(
++            free_cells,
++            key=lambda cell: (
++                sin * (self.all_x_coords[cell[0]] - sign.x)
++                + cos * (self.all_y_coords[cell[1]] - sign.y)
++            ),
++        )
++
+     def _build_ray_casting_cache(self, sign_id: SignId) -> None:
+         """
+         Pre-compute and cache ray casting data for a sign.
+@@ -915,9 +957,7 @@ class VisMap:
+         :param sign_id: The ID of the sign for which to build the cache.
+         :type sign_id: int or str
+         """
+-        sign = self.all_sign_dict[sign_id]
+-        ref_x_id = get_id_of_closest_value(self.all_x_coords, sign.x)
+-        ref_y_id = get_id_of_closest_value(self.all_y_coords, sign.y)
++        ref_x_id, ref_y_id = self._get_sign_cell(sign_id)
+         n_y = len(self.all_y_coords)
+ 
+         non_concealed_x_idx, non_concealed_y_idx = self._get_non_concealed_cells_idx(
+@@ -958,14 +998,9 @@ class VisMap:
+         :return: A 2D boolean array where True indicates that the cell is visible (non-obstructed) from the sign.
+         :rtype: np.ndarray
+         """
+-        # Retrieve the coordinates for the target sign
+-        sign = self.all_sign_dict[sign_id]
+-
+         # Find the closest grid coordinates to the target sign
+-        closest_y_id = get_id_of_closest_value(
+-            self.all_x_coords, sign.x
+-        )  # TODO: fix x / y coordinates switch
+-        closest_x_id = get_id_of_closest_value(self.all_y_coords, sign.y)
++        # TODO: fix x / y coordinates switch
++        closest_y_id, closest_x_id = self._get_sign_cell(sign_id)
+ 
+         # Initialize arrays for the final visibility matrix, buffer matrix, and edge cell identification
+         non_concealed_cells_array = np.zeros_like(self.obstructions_array)
+diff --git a/tests/test_synthetic_scene.py b/tests/test_synthetic_scene.py
+index 916a51c..f82f028 100644
+--- a/tests/test_synthetic_scene.py
++++ b/tests/test_synthetic_scene.py
+@@ -276,3 +276,37 @@ class TestViewAngleConsistency:
+         vis = computed(scene(extco=0.0, alpha=None))
+         assert vis.get_visibility_to_sign(0.0, 15.0, 5.0, 0) > 0.0
+         assert vis.get_visibility_to_sign(0.0, 5.0, 5.0, 0) > 0.0
++
++
++class TestSignOnAWallFace:
++    """The rays of a sign on a wall face start in the free cell in front of it.
++
++    The face lies halfway between the centres of the wall cell and the free
++    cell. The closest cell used to be the wall cell for the faces towards
++    +x and +y, which hid the sign from everywhere.
++    """
++
++    @pytest.mark.parametrize(
++        "sign, alpha, front, behind",
++        [
++            ((5.0, 5.5), 0, (5.25, 7.75), (5.25, 2.75)),
++            ((5.5, 5.0), 90, (7.75, 5.25), (2.75, 5.25)),
++            ((5.0, 4.5), 180, (5.25, 2.25), (5.25, 7.75)),
++            ((4.5, 5.0), 270, (2.25, 5.25), (7.75, 5.25)),
++        ],
++    )
++    def test_sign_is_visible_from_the_free_side(self, sign, alpha, front, behind):
++        vis = VisMap()
++        vis.set_grid(np.arange(0.25, 10.0, 0.5), np.arange(0.25, 10.0, 0.5))
++        vis.set_uniform_extco(0.0)
++        if alpha in (0, 180):
++            vis.add_visual_obstruction(0.0, 10.0, 4.5, 5.5)
++        else:
++            vis.add_visual_obstruction(4.5, 5.5, 0.0, 10.0)
++        vis.add_sign(0, *sign, c=3, alpha=alpha)
++        vis = computed(vis)
++        assert vis.sign_is_visible(0.0, *front, 0)
++        assert vis.get_visibility_to_sign(0.0, *front, 0) == pytest.approx(
++            vis.max_vis, rel=1e-2
++        )
++        assert not vis.sign_is_visible(0.0, *behind, 0)

@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "id": "FDSVISMAP-80-1",
+      "claim": "At commit aabacebe890d the report's sign on the north face of a wall is visible from 0 of 400 cells in clear air; with patch.diff it is visible from 188, and the sign on the south face keeps its 168",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL sign at y = 5.0, alpha = 0: visible from 0 of 400 cells; observer at (5.25, 7.25), 2.25 m in front: False",
+        "after the patch: exit 0",
+        "ok   sign at y = 5.0, alpha = 0: visible from 188 of 400 cells; observer at (5.25, 7.25), 2.25 m in front: True",
+        "ok   sign at y = 4.5, alpha = 180: visible from 168 of 400 cells; observer at (5.25, 2.25), 2.25 m in front: True"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        if not self.obstructions_array[y_id, x_id]:",
+        "replace": "+        if True:  # control: never look for a free cell"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "FDSVISMAP-80-2",
+      "claim": "With patch.diff 560 signs on wall faces have the same cells in line of sight as the same sign moved a tenth of a cell off the wall; the project's room_fire layout, rebuilt without its FDS data, goes from 0 to 4400 cells for sign 1 and keeps signs 2 and 3; the maps of 200 other signs have the same hash before and after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py --more",
+      "expect_all": [
+        "before the patch: exit 1",
+        "note room_fire rebuilt: signs 1, 2, 3 are visible from [0, 1383, 9671] of 20000 cells",
+        "after the patch: exit 0",
+        "ok   faces, 0.100 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "ok   faces, 0.200 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "ok   faces, 0.250 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "ok   faces, 0.333 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "ok   faces, 0.500 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
+        "note room_fire rebuilt: signs 1, 2, 3 are visible from [4400, 1383, 9671] of 20000 cells",
+        "maps of 200 signs that are not on a wall face: 983f03a2ccc9f6d6"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        if not self.obstructions_array[y_id, x_id]:",
+        "replace": "+        if True:  # control: never look for a free cell"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "FDSVISMAP-80-3",
+      "claim": "In the recorded runs of the project's test suite no test id changed outcome or disappeared; the four new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 50 passed, 14 failed, 0 skipped, 40 error",
+        "after: 54 passed, 14 failed, 0 skipped, 40 error",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "[sign0-0-front0-behind0]\": [\nnull,\n\"passed\"",
+        "replace": "[sign0-0-front0-behind0]\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
