@@ -1,0 +1,96 @@
+{
+  "claims": [
+    {
+      "id": "PYCANON-139-1",
+      "claim": "On the report's table nine functions give a wrong answer with pycanon 1.3.7 and all nine give the hand-computed one with patch.diff applied",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pycanon==1.3.7 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL l_diversity: 4.0, right answer 1.0",
+        "FAIL alpha_k_anonymity: (0.3333, 6.0), right answer (1.0, 6.0)",
+        "FAIL t_closeness: 0.1667, right answer 0.75",
+        "FAIL classification_metric: 0.3333, right answer 0.0",
+        "after the patch: exit 0",
+        "ok   l_diversity: 1.0, right answer 1.0",
+        "ok   alpha_k_anonymity: (1.0, 6.0), right answer (1.0, 6.0)",
+        "ok   t_closeness: 0.75, right answer 0.75",
+        "ok   classification_metric: 0.0, right answer 0.0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    data_anon = data_anon.reset_index(drop=True)",
+        "replace": "+    data_anon = data_anon.copy()"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYCANON-139-2",
+      "claim": "On random tables with seven kinds of row index, checked against a second implementation, 523 answers were wrong and 1,560 calls failed before the patch, all on tables without the default index; none after. Sorting the project's adult_anonymized_3.csv no longer changes its results",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pycanon==1.3.7 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "index default: 392 answers, 0 wrong, 0 errors",
+        "index shuffled: 382 answers, 279 wrong, 6 errors",
+        "index filtered: 378 answers, 0 wrong, 378 errors",
+        "index duplicated: 388 answers, 244 wrong, 4 errors",
+        "index strings: 388 answers, 0 wrong, 388 errors",
+        "index dates: 396 answers, 0 wrong, 396 errors",
+        "index two levels: 388 answers, 0 wrong, 388 errors",
+        "index shuffled: 382 answers, 0 wrong, 0 errors",
+        "index filtered: 378 answers, 0 wrong, 0 errors",
+        "index duplicated: 388 answers, 0 wrong, 0 errors",
+        "index strings: 388 answers, 0 wrong, 0 errors",
+        "index dates: 396 answers, 0 wrong, 0 errors",
+        "index two levels: 388 answers, 0 wrong, 0 errors",
+        "index shuffled, gen=False: 140 answers, 100 wrong",
+        "index shuffled, gen=False: 140 answers, 0 wrong",
+        "adult_anonymized_3.csv sorted by salary-class, delta_disclosure: 1.2502",
+        "adult_anonymized_3.csv sorted by salary-class, delta_disclosure: 2.9206",
+        "after the patch: exit 0"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    data_anon = data_anon.reset_index(drop=True)",
+        "replace": "+    data_anon = data_anon.copy()"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYCANON-139-3",
+      "claim": "The shorter fix, making get_equiv_class return positions, would change the results of anjana 1.2.4 on a shuffled or filtered table",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with anjana==1.2.4 python anjana_check.py",
+      "expect_all": [
+        "labels (as now), shuffled: 57 of 60 rows kept, columns blanked: none",
+        "labels (as now), filtered: 43 of 46 rows kept, columns blanked: none",
+        "positions, shuffled: 60 of 60 rows kept, columns blanked: age",
+        "positions, filtered: 46 of 46 rows kept, columns blanked: zip"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "anjana_check.py",
+        "find": "    return labels(data.reset_index(drop=True), quasi_ident)",
+        "replace": "    return labels(data, quasi_ident)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYCANON-139-4",
+      "claim": "In the recorded runs of the whole test suite no test id changed outcome or disappeared; the 19 new ids are the added tests (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 58 passed, 0 failed, 0 skipped",
+        "after: 77 passed, 0 failed, 0 skipped",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 19, of which passed: 19"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_metrics.TestMetrics::test_max_rir\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_metrics.TestMetrics::test_max_rir\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

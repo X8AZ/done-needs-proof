@@ -1,0 +1,140 @@
+diff --git a/pycanon/anonymity/_k_anonymity.py b/pycanon/anonymity/_k_anonymity.py
+index 4ada3e7..c3ff502 100644
+--- a/pycanon/anonymity/_k_anonymity.py
++++ b/pycanon/anonymity/_k_anonymity.py
+@@ -75,6 +75,7 @@ def alpha_k_anonymity(
+     sens_att = np.array(sens_att)
+     aux_functions.check_qi(data, quasi_ident)
+     aux_functions.check_sa(data, sens_att)
++    data = data.reset_index(drop=True)
+     k_anon = k_anonymity(data, quasi_ident)
+     equiv_class = aux_anonymity.get_equiv_class(data, quasi_ident)
+     if gen:
+diff --git a/pycanon/anonymity/_l_diversity.py b/pycanon/anonymity/_l_diversity.py
+index 1482670..d23f2e3 100644
+--- a/pycanon/anonymity/_l_diversity.py
++++ b/pycanon/anonymity/_l_diversity.py
+@@ -54,6 +54,7 @@ def l_diversity(
+     aux_functions.check_qi(data, quasi_ident)
+     aux_functions.check_sa(data, sens_att)
+ 
++    data = data.reset_index(drop=True)
+     equiv_class = aux_anonymity.get_equiv_class(data, quasi_ident)
+     l_div = []
+     if gen:
+@@ -103,6 +104,7 @@ def entropy_l_diversity(
+     sens_att = np.array(sens_att)
+     aux_functions.check_qi(data, quasi_ident)
+     aux_functions.check_sa(data, sens_att)
++    data = data.reset_index(drop=True)
+ 
+     if gen:
+         equiv_class = aux_anonymity.get_equiv_class(data, quasi_ident)
+@@ -170,6 +172,7 @@ def recursive_c_l_diversity(
+     sens_att = np.array(sens_att)
+     aux_functions.check_qi(data, quasi_ident)
+     aux_functions.check_sa(data, sens_att)
++    data = data.reset_index(drop=True)
+     l_div = l_diversity(data, quasi_ident, sens_att)
+     if l_div > 1:
+         c_div_aux = []
+@@ -237,6 +240,7 @@ def _achieve_l_diversity(
+     sens_att = np.array(sens_att)
+     aux_functions.check_qi(data, quasi_ident)
+     aux_functions.check_sa(data, sens_att)
++    data = data.reset_index(drop=True)
+     equiv_class = aux_anonymity.get_equiv_class(data, quasi_ident)
+     l_ec = []
+     for ec in equiv_class:
+diff --git a/pycanon/anonymity/utils/aux_anonymity.py b/pycanon/anonymity/utils/aux_anonymity.py
+index 8f16e0b..6c696a3 100644
+--- a/pycanon/anonymity/utils/aux_anonymity.py
++++ b/pycanon/anonymity/utils/aux_anonymity.py
+@@ -70,6 +70,7 @@ def aux_calculate_beta(
+         database and distance from the proportion in each equivalence class.
+     :rtype: np.array and list.
+     """
++    data = data.reset_index(drop=True)
+     equiv_class = get_equiv_class(data, quasi_ident)
+     values = np.unique(data[sens_att_value].values)
+     p = np.array([len(data[data[sens_att_value] == s]) / len(data) for s in values])
+@@ -102,6 +103,7 @@ def aux_calculate_delta_disclosure(
+     :return: delta for the introduced SA.
+     :rtype: float.
+     """
++    data = data.reset_index(drop=True)
+     equiv_class = get_equiv_class(data, quasi_ident)
+     values = np.unique(data[sens_att_value].values)
+     p = np.array([len(data[data[sens_att_value] == s]) / len(data) for s in values])
+@@ -136,6 +138,7 @@ def aux_t_closeness_num(
+     :return: t for the introduced SA (numerical).
+     :rtype: float.
+     """
++    data = data.reset_index(drop=True)
+     equiv_class = get_equiv_class(data, quasi_ident)
+     values = np.unique(data[sens_att_value].values)
+     m = len(values)
+@@ -177,6 +180,7 @@ def aux_t_closeness_str(
+     :return: t for the introduced SA (categorical).
+     :rtype: float.
+     """
++    data = data.reset_index(drop=True)
+     equiv_class = get_equiv_class(data, quasi_ident)
+     values = np.unique(data[sens_att_value].values)
+     m = len(values)
+diff --git a/pycanon/metrics/_utility_metrics.py b/pycanon/metrics/_utility_metrics.py
+index fde39c3..5e810be 100644
+--- a/pycanon/metrics/_utility_metrics.py
++++ b/pycanon/metrics/_utility_metrics.py
+@@ -78,6 +78,7 @@ def classification_metric(
+     :return: classification metric.
+     :rtype: float
+     """
++    data_anon = data_anon.reset_index(drop=True)
+     equiv_class = aux_anonymity.get_equiv_class(data_anon, quasi_ident)
+     cm = len(data_raw) - len(data_anon)
+     for ec in equiv_class:
+diff --git a/tests/test_anonymity.py b/tests/test_anonymity.py
+index d1c04e1..00dbc61 100644
+--- a/tests/test_anonymity.py
++++ b/tests/test_anonymity.py
+@@ -160,3 +160,19 @@ class TestUnitary:
+         data = aux_functions.read_file(self.file_name)
+         value = aux_anonymity.aux_t_closeness_str(data, self.qi, self.sa)
+         assert isinstance(value, float)
++
++
++class TestShuffledIndex:
++    qi = ["age"]
++    age = [30, 40, 50, 60] * 6
++    cost = [10, 20, 30, 40, 20, 30, 40, 10] * 3
++    data = pd.DataFrame({"age": age, "cost": cost, "disease": map(str, cost)})
++    data = data.sort_values(by=["age", "cost"])
++
++    @pytest.mark.parametrize("sa", ["cost", "disease"])
++    @pytest.mark.parametrize("name", anonymity.__all__)
++    def test_index_is_ignored(self, name, sa):
++        sens_att = [] if name == "k_anonymity" else [[sa]]
++        func = getattr(anonymity, name)
++        expected = func(self.data.reset_index(drop=True), self.qi, *sens_att)
++        assert expected == func(self.data, self.qi, *sens_att)
+diff --git a/tests/test_metrics.py b/tests/test_metrics.py
+index 29e4df3..f030a4d 100644
+--- a/tests/test_metrics.py
++++ b/tests/test_metrics.py
+@@ -29,6 +29,15 @@ class TestMetrics:
+         )
+         assert isinstance(cm, float)
+ 
++    def test_classification_metric_shuffled_index(self):
++        cm, cm_shuffled = [
++            metrics.classification_metric(
++                self.data_raw, data, self.quasi_ident, self.sens_att
++            )
++            for data in (self.data_anon, self.data_anon.sample(frac=1, random_state=0))
++        ]
++        assert cm == cm_shuffled
++
+     def test_discernability_metric(self):
+         dm = metrics.discernability_metric(
+             self.data_raw, self.data_anon, self.quasi_ident
