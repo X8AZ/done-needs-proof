@@ -1,23 +1,23 @@
 {
  "secrets, first look (see blind_scores.json)": {
   "found, planted, harmless kept, harmless": [
-   400,
-   447,
-   530,
-   562
+   510,
+   565,
+   649,
+   687
   ],
   "by difficulty": {
    "plain": [
-    215,
-    220
+    275,
+    282
    ],
    "awkward": [
-    145,
-    152
+    184,
+    193
    ],
    "very hard": [
-    40,
-    75
+    51,
+    90
    ]
   }
  },
@@ -45,39 +45,45 @@
    116,
    107,
    108
+  ],
+  "e": [
+   115,
+   118,
+   122,
+   125
   ]
  },
  "23 real helper logs, read only, on a busy shared machine with 4 processors; processor seconds": {
   "logs": 23,
   "piece size": 262144,
-  "seconds to find secrets": 31.99,
-  "seconds for everything": 38.1,
-  "seconds to check and unlock": 0.87,
+  "seconds to find secrets": 36.9,
+  "seconds for everything": 44.12,
+  "seconds to check and unlock": 1.05,
   "bytes": 24619083,
-  "locked bytes": 5603359,
+  "locked bytes": 5603587,
   "pieces": 121,
   "bytes as one xz file, not locked": 4563732,
   "bytes of words": 6950984,
-  "removals": 152,
-  "different values removed": 74,
+  "removals": 150,
+  "different values removed": 71,
   "logs with a removal": 12,
   "for each MB of log": {
-   "seconds to find secrets": 1.299,
-   "seconds for everything": 1.548,
-   "seconds to check and unlock": 0.035,
+   "seconds to find secrets": 1.499,
+   "seconds for everything": 1.792,
+   "seconds to check and unlock": 0.043,
    "locked KB": 227.6,
-   "removals": 6.2
+   "removals": 6.1
   },
   "median log": {
    "bytes": 748346,
-   "locked bytes": 175284,
+   "locked bytes": 175308,
    "tokens the model held at most": 166863
   },
   "tokens the model held at most, all logs": 3948726,
   "removals by kind": {
    "random-looking text": 117,
-   "value next to a secret name": 25,
-   "password in a sentence": 5,
+   "value next to a secret name": 22,
+   "password in a sentence": 6,
    "API key (sk-)": 3,
    "service token": 2
   }
@@ -106,33 +112,45 @@
    "bytes": 2344748,
    "locked bytes": 467224,
    "processor seconds for each MB": 1.757
-  }
+  },
+  "note": "measured with the detector of commit ad6a810; the sizes do not depend on it, the times are a little higher now"
  },
  "memory of 100 made-up checked lessons": {
-  "index bytes": 5720,
+  "index bytes": 5850,
   "lessons shown": 32,
-  "seconds to check and load": 2.31,
-  "index tokens": 2318,
-  "how the tokens were counted": "input tokens reported by claude-haiku-5-5 for the index with a one-line question (25,291), minus the same question alone (22,973)"
+  "seconds to check and load": 2.81,
+  "index tokens": 2379,
+  "how the tokens were counted": "input tokens reported by claude-haiku-5-5 for the index with a one-line question (25,354), minus the same question alone (22,975)"
  },
  "in the README": [
   "93 of 105",
   "109 of 116",
   "95 of 110",
   "103 of 116",
-  "400 of 447",
-  "530 of 562",
+  "110 of 118",
+  "510 of 565",
+  "649 of 687",
+  "275 of 282",
+  "184 of 193",
+  "51 of 90",
+  "552 of the same 565",
+  "found 111",
   "24.6 MB",
-  "1.5 seconds",
+  "1.8 seconds",
   "0.23 MB",
   "0.43 MB",
   "0.04 seconds",
+  "150 times",
   "166,863",
-  "2,318",
-  "215 of 220",
-  "145 of 152",
-  "40 of 75",
+  "2,379",
+  "5,850 bytes",
   "32 of the 100",
-  "152"
+  "2.8 seconds"
+ ],
+ "set e, the detector from before the attackers' findings (commit ad6a810)": [
+  111,
+  118,
+  120,
+  125
  ]
 }

@@ -392,7 +392,7 @@ class Memory:
             if (base := lessons.get(mark)) is None or base.status != FACT:
                 out.append(f"It builds on block {n or '?'}, which is {base.status if base else 'missing'}. As long as that is so, it does not load, passed or not.")
         for x in lessons.values():
-            if x is not lesson and bare_words(x.text) == bare_words(lesson.text) and x.status not in (FACT, UNCHECKED):
+            if x.record.n != lesson.record.n and bare_words(x.text) == bare_words(lesson.text) and x.status not in (FACT, UNCHECKED):
                 out.append(f"The same words are in memory as block {x.record.n}, which is {x.status}{': ' + quoted(x.why, 160) if x.why else ''}.")
         if not (lesson.at_check or lesson.fingerprint):
             out.append("Its evidence is not a file on this machine, so nobody will notice if the evidence changes.")

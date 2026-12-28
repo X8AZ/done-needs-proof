@@ -163,7 +163,7 @@ DUMP = "\n".join(f"{o:08x}: {(d := E.encode()[-40:][o:o + 16]).hex(' ', 2)}  {d.
 FORMS = {
     "long base64 of settings": (B64, B64[600:700]), "wrapped base64 of settings": ("\n".join(B64[i:i + 76] for i in range(0, len(B64), 76)), B64[-40:-4]),
     "base64 of a private key": (f"data:\n  id_ed25519: {base64.b64encode(BLOCK.encode()).decode()}\n", base64.b64encode(BLOCK.encode()).decode()[200:260]),
-    "a key as bare DER": (f"client-key-data: {DER}", DER[300:360]), "hex": (E[-60:].encode().hex(), P.encode().hex()), "xxd": (DUMP, "Lamp"),
+    "a key as bare DER": (f"client-key-data: {DER}", DER[300:360]), "key bytes without a name": (f"blob {DER} end", DER[300:360]), "hex": (E[-60:].encode().hex(), P.encode().hex()), "xxd": (DUMP, "Lamp"),
     "netrc over lines": ("machine api.example.org\n  login ann\n  password tulipgarden\n", "tulipgarden"),
     "xml": (f"<password>{P}</password>", P), "plist": (f"<key>password</key>\n<string>{P}</string>", P),
     "html": (f'<input type="password" name="p" value="{P}">', P), "yaml block": (f"db:\n  password: >-\n    {P}\n", P),

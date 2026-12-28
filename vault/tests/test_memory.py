@@ -460,6 +460,7 @@ def test_rejected_words_under_a_new_number_are_pointed_out(mem, vault, keys):
     cli(vault, "memory", "save", "And this one rests on that.", "--evidence", "x", "--author", "ann", "--builds-on", "1")
     told = cli(vault, "memory", "check", "6", "--verdict", "passed", "--checker", "bob", "--key", keys / "bob", "--how", "x")
     assert "NOT SAFE TO USE" in told and "does not load, passed or not" in told
+    assert "same words" not in told                                               # a lesson is not a repetition of itself
 
 
 def test_blocks_written_past_the_tool_stay_inside_their_quotes(mem, vault, keys):

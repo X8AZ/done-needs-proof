@@ -24,8 +24,8 @@ A small **connector** (a local MCP server) lets the agent use both. It has no wa
 
 - **A seal shows "not changed since". It never shows "true".** A session can be faked before it is locked. Locking in small
   pieces while it runs makes that harder, not impossible.
-- **The vault folder itself is not locked.** `owner.key` lies in it, so whoever has the whole vault folder can read everything. Without
-  any key, that person can still read your lessons, the "done" claims, the names in them and the paths of your logs. Only the
+- **The vault folder itself is not locked.** `owner.key` lies in it, so whoever has the whole vault folder can read everything. Even
+  without that key one can still read your lessons, the "done" claims, the names in them and the paths of your logs. Only the
   sessions, and the notes about what was removed from them, are locked.
 - **The seal here is a stand-in.** It is a numbered list in a file in the vault (`journal.jsonl`). It catches mistakes, and people who
   do not know about that file. It does not show anything against you, the owner, unless the reader kept an older copy of it. An
@@ -57,8 +57,8 @@ Each of them alone opens every session.
 - Lose **both**: every locked session is gone for good. Nobody can help, not even the people who wrote this.
 - Lose the **vault folder**: the recovery key opens nothing by itself. Back up the folder too (see below).
 - Someone **stole** one: run `recover` as well, but count the sessions in any older copy of the vault as read.
-- `recover` was **cut off** (power, a closed window): run it again, the same way. Until all new keys are written down the old pair counts, after
-  that the new one, never half of each.
+- `recover` was **cut off** (power, a closed window): run it again, with a new file name for the new recovery key. Until all new keys are
+  written down the old pair counts, after that the new one, never half of each. If two recovery key files are left, `drill` tells which one works.
 
 Move the recovery key off the computer today, then prove that it works:
 
@@ -212,15 +212,15 @@ Known to get through:
 - formats nobody here thought of.
 
 **Time and size**, on 24.6 MB of real helper-agent logs (23 files; totals only, nothing from them is in this repository). For each MB of log:
-about 1.5 seconds of processor time to clean, lock and seal; 0.04 seconds to unlock and check; 0.23 MB stored in pieces of 256 KB, or 0.43 MB in
-pieces of 8 KB. Every piece carries about 1.7 KB of lock, so many tiny pieces cost space. The detector took something out 152 times, 6 for
+about 1.8 seconds of processor time to clean, lock and seal; 0.04 seconds to unlock and check; 0.23 MB stored in pieces of 256 KB, or 0.43 MB in
+pieces of 8 KB. Every piece carries about 1.7 KB of lock, so many tiny pieces cost space. The detector took something out 150 times, 6 for
 each MB. The author looked at the most frequent ones and nearly all were false alarms, such as links and file names. Nobody knows how many
 real secrets were in those logs, so nothing can be said about misses there.
 
-**Tokens.** The index of a memory with 100 made-up lessons is 5,720 bytes, 2,318 tokens, and shows 32 of the 100; the rest are found
+**Tokens.** The index of a memory with 100 made-up lessons is 5,850 bytes, 2,379 tokens, and shows 32 of the 100; the rest are found
 with `--about WORD`. The middle one of the 23 logs had filled 166,863 tokens of its model's context by its own count. So loading the memory costs
 about a seventieth of rereading one such session. This says nothing about whether the lessons are as useful as the session. That was not
-measured. Checking and loading those 100 lessons took 2.3 seconds.
+measured. Checking and loading those 100 lessons took 2.8 seconds.
 
 Not measured: any effect on an agent's work; other machines; logs from other tools than Claude Code. The connector was tried with the official
 Python client and once with a real Claude Haiku session.

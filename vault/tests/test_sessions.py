@@ -564,6 +564,17 @@ def test_recover_cut_off_at_any_step_leaves_a_vault_that_one_command_recovers(va
     assert step > 15
 
 
+def test_destroy_also_removes_copies_of_the_key_left_by_an_interrupted_command(vault, many):
+    gone = many[0]
+    copy = vault.key_file(gone).read_bytes()
+    left = [vault.folder / "keys" / f".{gone}.age.4242.part", vault.folder / "next.part/keys" / f"{gone}.age"]
+    for f in left:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(copy)
+    vault.destroy(gone)
+    assert not any(f.exists() for f in left) and copy not in everything(vault)
+
+
 def test_after_destroy_nothing_in_the_vault_helps_to_guess(vault, tmp_path):
     log = tmp_path / "divorce-papers" / "log.txt"
     log.parent.mkdir()
