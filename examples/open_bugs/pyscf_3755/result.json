@@ -1,0 +1,91 @@
+{
+ "_what": "One open bug tried by the method in examples/lmfit_1072 and DROPPED: the fix makes one existing test fail. Counts re-count from outcomes.json with compare.py.",
+ "status": "DROPPED, 2026-12-28: do not send",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/pyscf/pyscf",
+ "licence": "Apache-2.0",
+ "commit": "d01fdccd6cf0fc89179529f289c68f5b05ac7f3e",
+ "commit_date": "2026-12-26T23:59:57+08:00",
+ "issue": {
+  "id": "pyscf/pyscf#3755",
+  "title": "[BUG REPORT] TDA/TDDFT misses the lowest excited states when few states are requested",
+  "opened": "2026-12-25",
+  "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened"
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "The tests were moved out of the working copy before any code was read. The nearest test file was opened only after the fix was written.",
+  "The baseline ran in a separate copy with the same environment and compiled libraries.",
+  "PySCF 2.15.1 from PyPI was installed first. Its Python code was not read; the bug is in it too."
+ ],
+ "cause": "get_init_guess starts the solver from the nstates smallest orbital energy gaps only. In formamide the smallest gap is pi->pi* (A'), but the lowest state is n->pi* (A''). The A matrix never mixes the two, so the solver converges inside the wrong symmetry block and reports convergence.",
+ "patch": {
+  "diff": "patch.diff",
+  "code": "one shared helper in pyscf/tdscf/rhf.py that takes nstates + 3 gaps, sorted; six get_init_guess functions call it. 26 lines added, 27 removed",
+  "test": "pyscf/tdscf/test/test_tdrhf.py: 1 test, 16 lines. Without the fix it fails."
+ },
+ "new_failure": {
+  "test": "pyscf/pbc/tdscf/test/test_uks.py::DiamondPBE0::test_tdhf",
+  "why": "The test asks for 5 states, says in a comment that 6 are needed to get the lowest one, and asserts that the first two energies equal states 2 and 3 of the full matrix. With the patch the solver finds state 1.",
+  "repeated_alone": "passes without the patch, fails with it"
+ },
+ "still_wrong_with_the_patch": "the same periodic case with nstates 1, 2 and 3",
+ "environment": {
+  "python": "3.13.18, Linux x86_64",
+  "build": "PySCF's own C libraries compiled from the commit with gcc 13.3.0; libcint, libxc, xcfun, OpenBLAS, the compiler runtimes and libsolvent.so taken from the 2.15.1 wheel, not built",
+  "packages": [
+   "geometric==1.1.1",
+   "h5py==3.16.0",
+   "iniconfig==2.3.1",
+   "molsym==1.3.2",
+   "networkx==3.7",
+   "numpy==2.5.5",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "pyberny==0.7.0",
+   "pygments==2.21.1",
+   "pytest==9.2.0",
+   "pytest-timeout==2.4.0",
+   "scipy==1.18.1",
+   "setuptools==84.2.1",
+   "six==1.17.0"
+  ]
+ },
+ "suite": {
+  "command": "OMP_NUM_THREADS=1 python -m pytest -p no:cacheprovider -q -rfE --timeout=1200 --junitxml=FILE pyscf/tdscf/test pyscf/x2c/test/test_tdscf.py pyscf/pbc/tdscf/test",
+  "scope": "the TDSCF tests only, 17 files; the project's pytest.ini deselects 7 tests as high cost. The whole suite was not run.",
+  "baseline": {
+   "passed": 184,
+   "failed": 0,
+   "skipped": 11,
+   "seconds": 767
+  },
+  "after": {
+   "passed": 184,
+   "failed": 1,
+   "skipped": 11,
+   "seconds": 786
+  },
+  "ids_whose_outcome_changed": 1,
+  "ids_that_disappeared": 0,
+  "new_ids": [
+   "pyscf/tdscf/test/test_tdrhf.py::KnownValues::test_init_guess_misses_lowest_state"
+  ],
+  "regressions": 1,
+  "not_finished": "A run of 13 test files that use TDSCF (gradients, BSE, solvent) was started and stopped when the failure was found; it has no result.",
+  "discarded_first_baseline": "The first attempt stopped at import because a compiler runtime was not found. LD_LIBRARY_PATH was set and the baseline was run again, in the untouched copy. By then the code had been read, and the fix was written in the other copy while the baseline ran."
+ },
+ "guess_strategies": {
+  "script": "guess_strategies.py",
+  "output": "guess_strategies.txt",
+  "today": "45 of 688 solves wrong (26 of 352 TDA, 19 of 336 TDHF)",
+  "n+3": "0 of 688 wrong; 53050 matrix-vector products against 45392, 17% more",
+  "note": "run on the commit without the patch, by overriding the number of guesses"
+ },
+ "limits": [
+  "One platform and one Python version.",
+  "Small molecules and small basis sets only.",
+  "No second agent and no person has reviewed this."
+ ],
+ "nothing_sent_upstream": true
+}

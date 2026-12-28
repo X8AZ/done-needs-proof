@@ -1,0 +1,167 @@
+diff --git a/pyscf/pbc/tdscf/krhf.py b/pyscf/pbc/tdscf/krhf.py
+index 51f650e..be817dd 100644
+--- a/pyscf/pbc/tdscf/krhf.py
++++ b/pyscf/pbc/tdscf/krhf.py
+@@ -297,10 +297,7 @@ class TDA(KTDBase):
+ 
+         nov = e_ia.size
+         nstates = min(nstates, nov)
+-        e_threshold = numpy.partition(e_ia, nstates-1)[nstates-1]
+-        e_threshold += self.deg_eia_thresh
+-
+-        idx = numpy.where(e_ia <= e_threshold)[0]
++        idx = self._koopmans_guess_idx(e_ia, nstates)
+         x0 = numpy.zeros((idx.size, nov))
+         for i, j in enumerate(idx):
+             x0[i, j] = 1  # Koopmans' excitations
+diff --git a/pyscf/pbc/tdscf/kuhf.py b/pyscf/pbc/tdscf/kuhf.py
+index 0f9105c..00172fb 100644
+--- a/pyscf/pbc/tdscf/kuhf.py
++++ b/pyscf/pbc/tdscf/kuhf.py
+@@ -310,10 +310,7 @@ class TDA(KTDBase):
+ 
+         nov = e_ia.size
+         nstates = min(nstates, nov)
+-        e_threshold = np.partition(e_ia, nstates-1)[nstates-1]
+-        e_threshold += self.deg_eia_thresh
+-
+-        idx = np.where(e_ia <= e_threshold)[0]
++        idx = self._koopmans_guess_idx(e_ia, nstates)
+         x0 = np.zeros((idx.size, nov))
+         for i, j in enumerate(idx):
+             x0[i, j] = 1  # Koopmans' excitations
+diff --git a/pyscf/tdscf/dhf.py b/pyscf/tdscf/dhf.py
+index 08481f6..12642be 100644
+--- a/pyscf/tdscf/dhf.py
++++ b/pyscf/tdscf/dhf.py
+@@ -409,10 +409,7 @@ class TDA(TDBase):
+         nov = e_ia.size
+         nstates = min(nstates, nov)
+         e_ia = e_ia.ravel()
+-        e_threshold = numpy.sort(e_ia)[nstates-1]
+-        e_threshold += self.deg_eia_thresh
+-
+-        idx = numpy.where(e_ia <= e_threshold)[0]
++        idx = self._koopmans_guess_idx(e_ia, nstates)
+         x0 = numpy.zeros((idx.size, nov), dtype=numpy.complex128)
+         for i, j in enumerate(idx):
+             x0[i, j] = 1  # Koopmans' excitations
+diff --git a/pyscf/tdscf/ghf.py b/pyscf/tdscf/ghf.py
+index 3387ebc..1218e77 100644
+--- a/pyscf/tdscf/ghf.py
++++ b/pyscf/tdscf/ghf.py
+@@ -577,10 +577,7 @@ class TDA(TDBase):
+                 nov_allowed = numpy.count_nonzero(x_sym == wfnsym)
+                 nstates = min(nstates, nov_allowed)
+ 
+-        e_threshold = numpy.partition(e_ia, nstates-1)[nstates-1]
+-        e_threshold += self.deg_eia_thresh
+-
+-        idx = numpy.where(e_ia <= e_threshold)[0]
++        idx = self._koopmans_guess_idx(e_ia, nstates)
+         x0 = numpy.zeros((idx.size, nov))
+         for i, j in enumerate(idx):
+             x0[i, j] = 1  # Koopmans' excitations
+diff --git a/pyscf/tdscf/rhf.py b/pyscf/tdscf/rhf.py
+index 8bc896c..7b4cf56 100644
+--- a/pyscf/tdscf/rhf.py
++++ b/pyscf/tdscf/rhf.py
+@@ -791,6 +791,8 @@ class TDBase(lib.StreamObject):
+     positive_eig_threshold = getattr(__config__, 'tdscf_rhf_TDDFT_positive_eig_threshold', 1e-3)
+     # Threshold to handle degeneracy in init guess
+     deg_eia_thresh = getattr(__config__, 'tdscf_rhf_TDDFT_deg_eia_thresh', 1e-3)
++    # Number of init guess vectors in addition to nstates
++    extra_init_guess = getattr(__config__, 'tdscf_rhf_TDDFT_extra_init_guess', 3)
+     # Whether to skip computing NLC response in TDDFT
+     exclude_nlc = True
+ 
+@@ -888,6 +890,22 @@ class TDBase(lib.StreamObject):
+         if frozen is None: frozen = self.frozen
+         return get_ab(mf, frozen=frozen, singlet=self.singlet)
+ 
++    def _koopmans_guess_idx(self, e_ia, nstates):
++        '''Indices of the lowest nstates + extra_init_guess orbital energy gaps,
++        in ascending order of the gaps.
++
++        The lowest gaps do not always give the lowest states. The solver cannot
++        find a state that has a different symmetry from all initial guesses.
++        '''
++        # Symmetry-forbidden excitations are marked with 1e99
++        nguess = min(nstates + self.extra_init_guess,
++                     numpy.count_nonzero(e_ia < 1e99))
++        e_threshold = numpy.partition(e_ia, nguess-1)[nguess-1]
++        e_threshold += self.deg_eia_thresh
++        idx = numpy.where(e_ia <= e_threshold)[0]
++        # The solver may drop the last ones if there are too many guesses
++        return idx[numpy.argsort(e_ia[idx], kind='stable')]
++
+     def get_precond(self, hdiag):
+         def precond(x, e, *args):
+             if isinstance(e, numpy.ndarray):
+@@ -971,7 +989,8 @@ class TDA(TDBase):
+ 
+         Kwargs:
+             nstates : int
+-                The number of initial guess vectors.
++                The number of states to solve. The number of initial guess
++                vectors is larger than this value. See also extra_init_guess.
+             wfnsym : int or str
+                 The irrep label or ID of the wavefunction.
+             return_symmetry : bool
+@@ -999,11 +1018,7 @@ class TDA(TDBase):
+                 nov_allowed = numpy.count_nonzero(x_sym == wfnsym)
+                 nstates = min(nstates, nov_allowed)
+ 
+-        # Find the nstates-th lowest energy gap
+-        e_threshold = numpy.partition(e_ia, nstates-1)[nstates-1]
+-        e_threshold += self.deg_eia_thresh
+-
+-        idx = numpy.where(e_ia <= e_threshold)[0]
++        idx = self._koopmans_guess_idx(e_ia, nstates)
+         x0 = numpy.zeros((idx.size, nov))
+         for i, j in enumerate(idx):
+             x0[i, j] = 1  # Koopmans' excitations
+diff --git a/pyscf/tdscf/test/test_tdrhf.py b/pyscf/tdscf/test/test_tdrhf.py
+index 13c5eb0..483f55c 100644
+--- a/pyscf/tdscf/test/test_tdrhf.py
++++ b/pyscf/tdscf/test/test_tdrhf.py
+@@ -96,6 +96,22 @@ class KnownValues(unittest.TestCase):
+         wfnsym = tdscf.rhf._analyze_wfnsym(td, x_sym, td.xy[0][0])
+         self.assertEqual(wfnsym, 'A1u')
+ 
++    def test_init_guess_misses_lowest_state(self):
++        # issue 3755: The lowest state is n->pi* (A"), the lowest orbital energy
++        # gap is pi->pi* (A'). They are not coupled by the A matrix.
++        mol = gto.M(atom='''
++            C -0.158  0.388 0.; O -1.198 -0.247 0.; N  1.076 -0.170 0.
++            H -0.150  1.486 0.; H  1.180 -1.170 0.; H  1.900  0.400 0.''',
++            basis='631g', verbose=0)
++        mf = mol.RHF().run()
++        td = mf.TDA()
++        a = td.get_ab()[0]
++        nov = a.shape[0] * a.shape[1]
++        ref = np.linalg.eigvalsh(a.reshape(nov,nov))
++        for n in (1, 2):
++            e = td.kernel(nstates=n)[0]
++            self.assertAlmostEqual(abs(e - ref[:n]).max(), 0, 7)
++
+     def test_set_frozen(self):
+         td = mf.TDA()
+         td.frozen = 1
+diff --git a/pyscf/tdscf/uhf.py b/pyscf/tdscf/uhf.py
+index 597d925..ae23942 100644
+--- a/pyscf/tdscf/uhf.py
++++ b/pyscf/tdscf/uhf.py
+@@ -718,11 +718,7 @@ class TDA(TDBase):
+                 nstates = min(nstates, nov_allowed)
+ 
+         e_ia = numpy.append(e_ia_a.ravel(), e_ia_b.ravel())
+-        # Find the nstates-th lowest energy gap
+-        e_threshold = numpy.partition(e_ia, nstates-1)[nstates-1]
+-        e_threshold += self.deg_eia_thresh
+-
+-        idx = numpy.where(e_ia <= e_threshold)[0]
++        idx = self._koopmans_guess_idx(e_ia, nstates)
+         x0 = numpy.zeros((idx.size, nov))
+         for i, j in enumerate(idx):
+             x0[i, j] = 1  # Koopmans' excitations

@@ -1,0 +1,45 @@
+{
+  "claims": [
+    {
+      "id": "PYSCF-3755-1",
+      "claim": "In PySCF 2.15.1, TDA with nstates=1 returns 9.109 eV for formamide although the full A matrix has 6.183 eV as its lowest eigenvalue. With patch.diff applied it returns 6.183 eV, but then the project's own periodic test case returns the true lowest state, 4.685 eV, where the test expects 4.790 eV; and that case is still wrong for nstates=1",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with pyscf==2.15.1 --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "before: full A matrix, lowest three (eV): [6.183 9.109 9.519]",
+        "before: FAIL nstates=1: [9.109] converged: True",
+        "before: full matrix, lowest four (eV): [4.6853 4.7904 4.7904 4.7904]",
+        "before: nstates=5: first state 4.7904, MISSED, converged: True",
+        "after the patch: exit 0",
+        "after: ok   nstates=1: [6.183] converged: True",
+        "after: nstates=1: first state 4.7904, MISSED, converged: True",
+        "after: nstates=5: first state 4.6853, lowest, converged: True"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        nguess = min(nstates + self.extra_init_guess,",
+        "replace": "+        nguess = min(nstates + 0,"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYSCF-3755-2",
+      "claim": "In the recorded runs of the project's TDSCF tests the patch makes exactly one existing test fail, which is why it was dropped (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 184 passed, 0 failed, 11 skipped, 0 xfailed, 0 xpassed",
+        "after: 184 passed, 1 failed, 11 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 1 pyscf.pbc.tdscf.test.test_uks.DiamondPBE0::test_tdhf",
+        "ids that disappeared: 0",
+        "new ids: pyscf.tdscf.test.test_tdrhf.KnownValues::test_init_guess_misses_lowest_state (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"pyscf.pbc.tdscf.test.test_uks.DiamondPBE0::test_tdhf\": [\"passed\", \"failed\"]",
+        "replace": "\"pyscf.pbc.tdscf.test.test_uks.DiamondPBE0::test_tdhf\": [\"passed\", \"passed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
