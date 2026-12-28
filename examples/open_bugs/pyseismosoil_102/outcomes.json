@@ -1,0 +1,2866 @@
+{
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[NaN_values]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[None_as_data]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[incorrect_number_of_columns]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[incorrect_number_of_dimensions]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[infinite_values]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[material_number_not_integer]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[material_number_not_positive]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[material_number_of_last_layer_negative]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[negative_Vs]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[negative_last_layer_thickness]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[no_layers]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[non_numeric_values]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[non_positive_density]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[non_positive_thickness]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_Vs_profile_format[other_type_as_data]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_add_halfspace[already_a_half_space]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_add_halfspace[no_half_space]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_add_halfspace[no_half_space__last_layer_with_material_number_0]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_f0_BH_or_f0_RO[BH]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_f0_BH_or_f0_RO[RO]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_get_ampl_function__f0_after_a_small_dip[IN]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_get_ampl_function__f0_after_a_small_dip[RO]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_get_ampl_or_transfer_function__frequencies_up_to_fmax[ampl_function-10_Hz]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_get_ampl_or_transfer_function__frequencies_up_to_fmax[ampl_function-defaults]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_get_ampl_or_transfer_function__frequencies_up_to_fmax[transfer_function-10_Hz]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_get_ampl_or_transfer_function__frequencies_up_to_fmax[transfer_function-defaults]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_get_amplif_function": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_init__changing_the_input_array_does_not_change_the_profile[2_columns]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_init__changing_the_input_array_does_not_change_the_profile[5_columns]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_init__unit_conversion_does_not_change_the_input_array[float_array]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_init__unit_conversion_does_not_change_the_input_array[integer_array_in_g_per_cm3]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_init__unit_conversion_does_not_change_the_input_array[integer_array_in_kg_per_m3]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_plot": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_query_Vs_at_depth__query_Vs_Profile_objects": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_query_Vs_at_depth__query_numpy_array": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_query_Vs_given_thk__using_a_scalar_as_thk": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_to_txt[default]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_to_txt[list]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_to_txt[tuple]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_to_txt__invalid_precision[4_specifiers]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_to_txt__invalid_precision[str]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_truncate[beyond_the_total_depth]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_truncate[beyond_the_total_depth__with_a_half_space]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_truncate[beyond_the_total_depth__with_a_half_space_of_the_same_Vs]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_truncate[in_the_middle_of_a_layer]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_truncate[on_the_boundary_of_a_layer]": [
+"passed",
+"passed"
+],
+"tests/test_class_Vs_profile.py::test_vs30": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_equiv_linear": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_init__case_4_inhomogeneous_element_type": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_init__failure[case_1_not_a_list]": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_init__failure[case_2_a_list_of_0_length]": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_init__failure[case_3_wrong_type]": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_linear": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_nonlinear": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_nonlinear__catch_errors_catches_a_kernel_failure": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_nonlinear__catch_errors_in_parallel_with_show_fig": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_run__options_of_the_caller_are_unchanged[linear]": [
+"passed",
+"passed"
+],
+"tests/test_class_batch_simulation.py::test_run__options_of_the_caller_are_unchanged[nonlinear]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer[DEAP-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer[DEAP-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer[differential_evolution-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer[differential_evolution-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__curves_unchanged[H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__curves_unchanged[HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__no_default_output_file_name[list-save_fig-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__no_default_output_file_name[list-save_fig-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__no_default_output_file_name[list-save_txt-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__no_default_output_file_name[list-save_txt-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__no_default_output_file_name[slice-save_fig-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__no_default_output_file_name[slice-save_fig-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__no_default_output_file_name[slice-save_txt-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__no_default_output_file_name[slice-save_txt-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__same_result_in_unit_1_and_pct[H4_x-interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__same_result_in_unit_1_and_pct[H4_x-not_interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__same_result_in_unit_1_and_pct[HH_x-interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_multi_layer__same_result_in_unit_1_and_pct[HH_x-not_interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer[DEAP-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer[DEAP-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer[differential_evolution-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer[differential_evolution-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer__curve_unchanged[H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer__curve_unchanged[HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer__same_result_in_unit_1_and_pct[H4_x-interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer__same_result_in_unit_1_and_pct[H4_x-not_interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer__same_result_in_unit_1_and_pct[HH_x-interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_HH_x_or_H4_x_fit_single_layer__same_result_in_unit_1_and_pct[HH_x-not_interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_all_H4_x_params__saved_file_loads_back": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix[multiple_GGmax_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix[multiple_damping_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__curves_of_different_lengths[shorter_curve_starts_above_0-multiple_GGmax_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__curves_of_different_lengths[shorter_curve_starts_above_0-multiple_damping_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__curves_of_different_lengths[shorter_curve_starts_at_0-multiple_GGmax_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__curves_of_different_lengths[shorter_curve_starts_at_0-multiple_damping_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__save_to_file[comma-multiple_GGmax_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__save_to_file[comma-multiple_damping_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__save_to_file[tab-multiple_GGmax_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__save_to_file[tab-multiple_damping_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__shorter_curve_has_one_point[0.01]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_get_curve_matrix__shorter_curve_has_one_point[0.0]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init__interpolated_curve_same_in_unit_1_and_pct[Curve]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init__interpolated_curve_same_in_unit_1_and_pct[Damping_Curve]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init__interpolated_curve_same_in_unit_1_and_pct[GGmax_Curve]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init__units_converted_in_a_copy_of_the_input[Curve-interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init__units_converted_in_a_copy_of_the_input[Curve-not_interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init__units_converted_in_a_copy_of_the_input[Damping_Curve-interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init__units_converted_in_a_copy_of_the_input[Damping_Curve-not_interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init__units_converted_in_a_copy_of_the_input[GGmax_Curve-interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init__units_converted_in_a_copy_of_the_input[GGmax_Curve-not_interpolated]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_init_multiple_GGmax_damping_curves": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_GGmax_curves__slice_keeps_sep": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_curves__n_layer_after_deleting_a_slice[multiple_GGmax_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_curves__n_layer_after_deleting_a_slice[multiple_damping_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_curves__numpy_integer_index[multiple_GGmax_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_curves__numpy_integer_index[multiple_damping_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_damping_curves": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_damping_curves__slice_keeps_sep[comma-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_damping_curves__slice_keeps_sep[comma-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_damping_curves__slice_keeps_sep[comma-curve_matrix]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_damping_curves__slice_keeps_sep[tab-H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_damping_curves__slice_keeps_sep[tab-HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_multiple_damping_curves__slice_keeps_sep[tab-curve_matrix]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_plot": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_plot__multiple_curves_pass_kwargs_to_matplotlib[multiple_GGmax_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_plot__multiple_curves_pass_kwargs_to_matplotlib[multiple_damping_curves]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_stress_curve__integer_input_array": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_stress_curve__units_converted_in_a_copy_of_the_input[GPa-1000000.0]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_stress_curve__units_converted_in_a_copy_of_the_input[MPa-1000.0]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_stress_curve__units_converted_in_a_copy_of_the_input[Pa-0.001]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_stress_curve__units_converted_in_a_copy_of_the_input[kPa-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_class_curves.py::test_value_check": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_HH_x_or_H4_x_param[H4_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_HH_x_or_H4_x_param[HH_x]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__check_n_layers_correct": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__check_two_things": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__check_use_Darendeli_Dmin_correct": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__only_a_half_space": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__without_half_space[one_layer__five_columns-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__without_half_space[one_layer__five_columns-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__without_half_space[one_layer__two_columns-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__without_half_space[one_layer__two_columns-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__without_half_space[three_layers__five_columns-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__without_half_space[three_layers__five_columns-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__without_half_space[three_layers__two_columns-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_get_damping_curves__without_half_space[three_layers__two_columns-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_init__case_1_incorrect_input_type": [
+"passed",
+"passed"
+],
+"tests/test_class_damping_calibration.py::test_init__case_2_correct_input_type": [
+"passed",
+"passed"
+],
+"tests/test_class_frequency_spectrum.py::test_get_f0__peak_at_the_second_to_last_frequency": [
+"passed",
+"passed"
+],
+"tests/test_class_frequency_spectrum.py::test_get_smoothed[with_figure]": [
+"passed",
+"passed"
+],
+"tests/test_class_frequency_spectrum.py::test_get_smoothed[without_figure]": [
+"passed",
+"passed"
+],
+"tests/test_class_frequency_spectrum.py::test_load_data": [
+"passed",
+"passed"
+],
+"tests/test_class_frequency_spectrum.py::test_plot": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_average_score__without_cross_correlation[S1_to_S10]": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_average_score__without_cross_correlation[S1_to_S9]": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_average_score__without_cross_correlation[only_S10]": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_batch_gof_scores__parallel_closes_pool": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_calc_scores__cross_correlation_uses_fmin_and_fmax": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_calc_scores__failed_call_leaves_no_earlier_scores": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_calc_scores__identical_signals": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_calc_scores__only_keeps_scores_of_last_call": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_calc_scores__scaled_simulation": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_str__after_calc_scores": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_str__no_scores_calculated[before_calc_scores]": [
+"passed",
+"passed"
+],
+"tests/test_class_gof_scores.py::test_str__no_scores_calculated[no_score_groups]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_amplify_by_tf__case_1_an_artificial_transfer_function": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_amplify_by_tf__case_2_a_transfer_function_from_a_Vs_profile": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_amplify_by_tf__taper": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_amplify_via_profile": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_baseline_correction": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_deconvolution": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_differentiation": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter[band_pass]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter[band_stop]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter[high_pass]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter[low_pass]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter__motion_shorter_than_default_padlen[band_pass]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter__motion_shorter_than_default_padlen[band_stop]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter__motion_shorter_than_default_padlen[high_pass]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter__motion_shorter_than_default_padlen[low_pass]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter__zero_phase[band_pass]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter__zero_phase[band_stop]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter__zero_phase[high_pass]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_filter__zero_phase[low_pass]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_fourier_transform": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_integration__artificial_example": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_integration__real_world_example": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data[one_column_from_file]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data[one_column_from_numpy_array]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data[two_columns_from_numpy_array]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[float_array-accel_in_g]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[float_array-accel_in_gal]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[float_array-accel_in_m]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[float_array-displ_in_cm]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[float_array-veloc_in_cm_s]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[int_array-accel_in_g]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[int_array-accel_in_gal]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[int_array-accel_in_m]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[int_array-displ_in_cm]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__input_array_is_copied[int_array-veloc_in_cm_s]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__invalid_input[acceleration_unit_for_veloc]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__invalid_input[acceleration_unit_in_cm_for_displ]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__invalid_input[g_for_veloc]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__invalid_input[invalid_unit_name]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__invalid_input[one_column_without_specifying_dt]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__invalid_input[s_squared_in_unit_name]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__invalid_input[velocity_unit_for_accel]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__invalid_input[velocity_unit_in_cm_for_accel]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__kwargs_to_genfromtxt": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_loading_data__two_columns_from_file": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_plot": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_save_accel[cm_s_s]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_save_accel[g]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_save_accel[gal]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_save_accel[m_s_s]": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_scale_motion": [
+"passed",
+"passed"
+],
+"tests/test_class_ground_motion.py::test_unit_convert": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_fit__case_1_with_only_Vs_profile": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_fit__case_2_with_both_Vs_profile_and_GGmax_curves": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_fit__one_layer_without_half_space[False]": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_fit__one_layer_without_half_space[True]": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_fit__one_layer_without_half_space__with_Tmax": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_fit__only_a_half_space": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_fit__several_layers_without_half_space[False]": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_fit__several_layers_without_half_space[True]": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_fit__several_layers_without_half_space__with_Tmax": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_init__incorrect_Tmax[incorrect_Tmax_length]": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_init__incorrect_Tmax[incorrect_Tmax_type]": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_init__incorrect_curves_type": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_init__incorrect_length_of_curves": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_init__success_with_curves_and_Tmax": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_init__success_with_vs_profile_and_curve": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_init__success_without_curve": [
+"passed",
+"passed"
+],
+"tests/test_class_hh_calibration.py::test_init__wrong_vs_profile_type": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__can_initiate_object_from_2D_array[HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__can_initiate_object_from_2D_array[MKZ]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__can_initiate_object_from_file[HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__can_initiate_object_from_file[MKZ]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__identical_objects_from_file_or_array[HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__identical_objects_from_file_or_array[MKZ]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__list_operations[HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__list_operations[MKZ]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__n_layer_after_slice_operations[HH-assign_a_longer_list_to_a_slice]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__n_layer_after_slice_operations[HH-assign_a_shorter_list_to_a_slice]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__n_layer_after_slice_operations[HH-assign_an_empty_list_to_a_slice]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__n_layer_after_slice_operations[HH-delete_a_slice]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__n_layer_after_slice_operations[MKZ-assign_a_longer_list_to_a_slice]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__n_layer_after_slice_operations[MKZ-assign_a_shorter_list_to_a_slice]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__n_layer_after_slice_operations[MKZ-assign_an_empty_list_to_a_slice]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__n_layer_after_slice_operations[MKZ-delete_a_slice]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__numpy_integer_index[HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__numpy_integer_index[MKZ]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__one_layer_file_loads_back[HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__one_layer_file_loads_back[MKZ]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__setitem_rejects_wrong_type[index-HH_Param_into_MKZ]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__setitem_rejects_wrong_type[index-MKZ_Param_into_HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__setitem_rejects_wrong_type[index-str_into_HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__setitem_rejects_wrong_type[slice-HH_Param_into_MKZ]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__setitem_rejects_wrong_type[slice-MKZ_Param_into_HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_HH_MKZ_param_multi_layer__setitem_rejects_wrong_type[slice-str_into_HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_construct_curves[from_H4_G_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_construct_curves[from_H4_x_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_construct_curves[from_HH_G_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_construct_curves[from_HH_x_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_get_GGmax__actual_HH_G_param_from_profile_350_750_01": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_get_GGmax__the_0th_layer_of_actual_H4_G_parameter_of_IBRH17": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_get_damping__0th_layer_of_actual_H4_x_param_from_IBTH17": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_get_damping__actual_HH_x_parameter_from_profile_350_750_01": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_hh_param_multi_layer__empty_cell_raises_error": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_hh_param_multi_layer__invalid_parameters_raise_error[2D_array-NaN]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_hh_param_multi_layer__invalid_parameters_raise_error[2D_array-infinite]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_hh_param_multi_layer__invalid_parameters_raise_error[2D_array-too_few_rows]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_hh_param_multi_layer__invalid_parameters_raise_error[file-NaN]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_hh_param_multi_layer__invalid_parameters_raise_error[file-infinite]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_hh_param_multi_layer__invalid_parameters_raise_error[file-too_few_rows]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_hh_param_multi_layer__test_contents_of_list_elements": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_hh_param_multi_layer__trailing_delimiter_raises_error": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_init__allowable_keys_is_required": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_init__ensure_invalid_parameter_names_are_blocked": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_init__querying_nonexistent_parameter_name_raises_KeyError": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__Gmax_warning_if_every_layer_is_affected[1]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__Gmax_warning_if_every_layer_is_affected[3]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__b_close_to_0_is_accepted": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[2D_array-HH_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[2D_array-NaN]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[2D_array-old_format]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[2D_array-one_layer_with_nonzero_b]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[2D_array-too_few_rows]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[file-HH_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[file-NaN]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[file-old_format]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[file-one_layer_with_nonzero_b]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__invalid_H4_parameters_raise_error[file-too_few_rows]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__one_Gmax_warning_at_the_caller[save_txt]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__one_Gmax_warning_at_the_caller[serialize_to_2D_array]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__save_txt_and_load_back": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__save_txt_without_warning_if_Gmax_is_1": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__test_contents_of_list_elements": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_mkz_param_multi_layer__trailing_delimiter_raises_error": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_param_serialize[from_H4_x_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_param_serialize[from_HH_x_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_plot_curves": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_plot_curves__pass_kwargs_to_matplotlib[HH]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_plot_curves__pass_kwargs_to_matplotlib[MKZ]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_repr__python_and_numpy_numbers[Python_float_and_int]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_repr__python_and_numpy_numbers[float32_array]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_repr__python_and_numpy_numbers[float64_array]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_repr__python_and_numpy_numbers[int64_array]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_serialize_to_2D_array[from_H4_G_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_parameters.py::test_serialize_to_2D_array[from_HH_x_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_equiv_linear": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_init__profile_without_half_space[last_layer_with_material_number_0-elastic]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_init__profile_without_half_space[last_layer_with_material_number_0-rigid]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_init__profile_without_half_space[one_layer-elastic]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_init__profile_without_half_space[one_layer-rigid]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_init__profile_without_half_space[two_layers-elastic]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_init__profile_without_half_space[two_layers-rigid]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_linear": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_nonlinear_init": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_nonlinear_init__MKZ_params_raise_TypeError[G_param]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_nonlinear_init__MKZ_params_raise_TypeError[both]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_nonlinear_init__MKZ_params_raise_TypeError[xi_param]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_nonlinear_run__kernel_failure_raises_ValueError[False]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_nonlinear_run__kernel_failure_raises_ValueError[True]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_nonlinear_run__kernel_stderr_is_shown_after_success": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_nonlinear_run__kernel_stdout_on_Windows[console]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_nonlinear_run__kernel_stdout_on_Windows[no_console]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_profile_without_half_space__raises_ValueError[equiv_linear]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_profile_without_half_space__raises_ValueError[linear_every_layer]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_profile_without_half_space__raises_ValueError[linear_surface_only]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_profile_without_half_space__raises_ValueError[nonlinear]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_run__rediscretized_profile_has_input_densities[equiv_linear]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_run__rediscretized_profile_has_input_densities[linear_every_layer]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_run__rediscretized_profile_has_input_densities[linear_surface_only]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation.py::test_run__rediscretized_profile_has_input_densities[nonlinear]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation_results.py::test_plot": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation_results.py::test_plot__save_fig_saves_both_figures_to_output_dir[output_dir_argument]": [
+"passed",
+"passed"
+],
+"tests/test_class_simulation_results.py::test_plot__save_fig_saves_both_figures_to_output_dir[output_dir_of_the_object]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__estimated_z1_below_the_smallest_valid_z1[945.85-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__estimated_z1_below_the_smallest_valid_z1[945.85-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__estimated_z1_below_the_smallest_valid_z1[946-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__estimated_z1_below_the_smallest_valid_z1[946-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__estimated_z1_below_the_smallest_valid_z1[950-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__estimated_z1_below_the_smallest_valid_z1[950-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__estimated_z1_within_the_valid_range": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__given_z1_below_the_smallest_valid_z1": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__nan_input[Vs30-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__nan_input[Vs30-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__nan_input[Vs30_no_z1-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__nan_input[Vs30_no_z1-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__nan_input[z1-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_init__nan_input[z1-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_run__dpi": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_run__lenient_case[out_of_bound_Vs30]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_run__lenient_case[out_of_bound_z1]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_run__normal_case": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_run__unexpected_keyword_argument[color]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_run__unexpected_keyword_argument[deconv]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_run__unexpected_keyword_argument[lw]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_effect_adjustment.py::test_run__unexpected_keyword_argument[taper]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_amplification_data__positive[eq_hh-fs]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_amplification_data__positive[eq_hh-rs]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_amplification_data__positive[nl_hh-fs]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_amplification_data__positive[nl_hh-rs]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_deep_basin_with_Vs30_450__same_as_data_file": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_deep_basin_with_Vs30_between_400_and_450[401-751]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_deep_basin_with_Vs30_between_400_and_450[430-800]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_deep_basin_with_Vs30_between_400_and_450[450-751]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_deep_basin_with_Vs30_between_400_and_450[450-900]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_factors__trilinear_interpolation[Fourier_eq_hh]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_factors__trilinear_interpolation[Fourier_nl_hh]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_factors__trilinear_interpolation[phase]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_factors__trilinear_interpolation[response_spectrum_eq_hh]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_factors__trilinear_interpolation[response_spectrum_nl_hh]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_find_neighbors": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interp_plots": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[at_a_corner-another_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[at_a_corner-original_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[at_a_corner-reversed_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[at_a_corner-shuffled_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[center-another_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[center-original_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[center-reversed_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[center-shuffled_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[inside-another_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[inside-original_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[inside-reversed_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[inside-shuffled_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[on_an_edge-another_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[on_an_edge-original_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[on_an_edge-reversed_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate[on_an_edge-shuffled_order]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate__not_a_cuboid[duplicate_corner]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_interpolate__not_a_cuboid[not_a_corner]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_range_check": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_range_check__between_reference_points": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_range_check__reference_points_with_data": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_search_sorted": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__assert_data_type": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__assert_phase_starts_from_approx_0_at_small_freq": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__attributes_with_lenient[largest_Vs30]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__attributes_with_lenient[largest_z1_and_PGA]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__attributes_with_lenient[smallest_values]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__incorrect_data_type[None]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__incorrect_data_type[PGA]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__incorrect_data_type[Vs30]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__incorrect_data_type[z1]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__linear_amp_factor_is_approx_1_at_small_freq": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__nan_input[PGA-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__nan_input[PGA-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__nan_input[Vs30-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__nan_input[Vs30-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__nan_input[z1-False]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__nan_input[z1-True]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__not_lenient[invalid_combination]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__not_lenient[out_of_bound_PGA]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__not_lenient[out_of_bound_Vs30]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__not_lenient[out_of_bound_z1]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__numeric_data_types[float32]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__numeric_data_types[float64]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__numeric_data_types[int64]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__numeric_data_types[int]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__out_of_bound__lenient[PGA_case_1]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__out_of_bound__lenient[PGA_case_2]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__out_of_bound__lenient[Vs30_case_1]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__out_of_bound__lenient[Vs30_case_2]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__out_of_bound__lenient[z1_case_1]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__out_of_bound__lenient[z1_case_2]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__out_of_bound__lenient[z1_case_3]": [
+"passed",
+"passed"
+],
+"tests/test_class_site_factors.py::test_site_factors__single_precision_PGA_slightly_below_the_bound": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap[True]": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap[user_defined]": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap__boolean[True-100]": [
+null,
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap__boolean[True-2]": [
+null,
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap__boolean[Vs_cap1-100]": [
+null,
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap__boolean[Vs_cap1-2]": [
+null,
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap__lower_than_surface_Vs[-500]": [
+null,
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap__lower_than_surface_Vs[0]": [
+null,
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap__lower_than_surface_Vs[150.0]": [
+null,
+"passed"
+],
+"tests/test_class_svm.py::test_Vs_cap_is_False": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_base_profile": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_get_discretized_profile[fixed_thk]": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_get_discretized_profile[valid_Vs_increment]": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_get_discretized_profile__failure[both_input_param_are_None]": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_get_discretized_profile__failure[both_input_param_are_provided]": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_get_discretized_profile__failure[invalid_Vs_increment]": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_get_randomized_profile": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_get_randomized_profile__seed": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_index_closest": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_init": [
+"passed",
+"passed"
+],
+"tests/test_class_svm.py::test_svm_profiles_plotting": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_assert_1D_numpy_array": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_assert_array_length": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_check_length_or_extend_to_array": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_check_numbers_valid": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_check_two_column_format": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extend_scalar": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extract_from_curve_format": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extract_from_param_format": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extract_soil_layers[one_layer_and_half_space]": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extract_soil_layers[one_layer_without_half_space]": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extract_soil_layers[one_layer_without_half_space__five_columns]": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extract_soil_layers[three_layers_without_half_space__five_columns]": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extract_soil_layers[two_layers_and_half_space]": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extract_soil_layers[two_layers_without_half_space]": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_extract_soil_layers__only_a_half_space": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_find_closest_index": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_is_int": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_mean_absolute_error": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_merge_curve_matrices": [
+"passed",
+"passed"
+],
+"tests/test_helper_generic.py::test_read_two_column_stuff": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_S___does_not_modify_inputs": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_calc_AriasIntensity__constant_accel": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__baseline_correction": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__default_fmin_and_fmax": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__different_records": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__figure": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_band[Nyquist]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_band[at_Nyquist]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_band[equal]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_band[fmax_is_nan]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_band[fmin_is_nan]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_band[order]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_band[too_low]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_records[measurement-False]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_records[measurement-True]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_records[simulation-False]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__invalid_records[simulation-True]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__low_frequencies_kept_without_fmin": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[default_band-4401]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[default_band-4402]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[default_band-4408]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[default_band-4409]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[default_band-4410]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[default_band-4411]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[default_band-4413]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[no_limits-4401]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[no_limits-4402]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[no_limits-4408]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[no_limits-4409]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[no_limits-4410]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[no_limits-4411]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[no_limits-4413]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[rounding_error-4401]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[rounding_error-4402]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[rounding_error-4408]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[rounding_error-4409]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[rounding_error-4410]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[rounding_error-4411]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__no_filter_by_default[rounding_error-4413]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__phase_shift[correlation_is_0.5]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__phase_shift[negatively_correlated]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__phase_shift[not_correlated]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__phase_shift[opposite_sign]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__phase_shift[same_signal]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__rounded_time_values": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__slightly_different_time_steps[band0-False]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__slightly_different_time_steps[band0-True]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__slightly_different_time_steps[band1-False]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__slightly_different_time_steps[band1-True]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__slightly_different_time_steps[band2-False]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__slightly_different_time_steps[band2-True]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__uses_fmin_and_fmax[both]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__uses_fmin_and_fmax[both_no_limits]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__uses_fmin_and_fmax[only_the_difference]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__uses_fmin_and_fmax[only_the_difference_only_fmin]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__uses_fmin_and_fmax[without_the_difference]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__uses_fmin_and_fmax[without_the_difference_only_fmax]": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_10__worse_match_gives_higher_score": [
+"passed",
+"passed"
+],
+"tests/test_helper_gof_scores.py::test_d_89__default_fmin_and_fmax": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_Gmax": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_K0[phi_is_a_scalar]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_K0[phi_is_a_vector]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_OCR[no_upper_limit]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_OCR[with_an_upper_limit_of_6]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_PI": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_mean_confining_stress": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_rho": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_shear_strength": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_vertical_stress": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_vertical_stress__density_unit_warning": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_vertical_stress__empty_array": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_calc_vertical_stress__zero_last_thickness": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param__only_a_half_space": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__case_1": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__case_2": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__not_enough_curves[large_material_number]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__not_enough_curves[with_half_space]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__not_enough_curves[without_half_space]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__one_layer_hand_calculated_case": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__soil_layer_with_material_number_0[last_of_two_layers]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__soil_layer_with_material_number_0[one_layer]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__without_half_space[one_layer__five_columns]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__without_half_space[one_layer__two_columns]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__without_half_space[two_layers__five_columns]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_curves__without_half_space[two_layers__two_columns]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_profile": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_profile__without_half_space[one_layer__Vs_150]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_profile__without_half_space[one_layer__Vs_300]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_profile__without_half_space[one_layer__Vs_600]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_profile__without_half_space[one_layer__Vs_900]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_profile__without_half_space[three_layers]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_hh_param_from_profile__without_half_space[two_layers]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_optimization_kernel[case_1]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_optimization_kernel[case_2]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_optimization_kernel[case_3]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_optimization_kernel[case_4]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_produce_Darendeli_curves__an_input_has_incorrect_length": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_produce_Darendeli_curves__default_strain": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_calibration.py::test_produce_Darendeli_curves__normal_case": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_calc_damping_from_param": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_deserialize_array_to_params__failure[NaN]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_deserialize_array_to_params__failure[incorrect_input_data_type]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_deserialize_array_to_params__failure[incorrect_number_of_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_deserialize_array_to_params__failure[infinite]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_deserialize_array_to_params__success": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_fit_HH_x_single_layer__figure_shows_the_data_as_given": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_fit_HH_x_single_layer__input_array_unchanged": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_serialize_params_to_array__failure[incorrect_dict_keys]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_serialize_params_to_array__failure[incorrect_number_of_dict_items]": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_serialize_params_to_array__success": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_tau_FKZ": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_tau_HH": [
+"passed",
+"passed"
+],
+"tests/test_helper_hh_model.py::test_transition_function": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_calc_damping_from_param": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_deserialize_array_to_params__failure[incorrect_input_data_type]": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_deserialize_array_to_params__failure[incorrect_number_of_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_deserialize_array_to_params__from_files[b_is_0]": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_deserialize_array_to_params__from_files[b_is_close_to_0]": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_deserialize_array_to_params__from_files_failure[NaN]": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_deserialize_array_to_params__from_files_failure[incorrect_number_of_parameters]": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_deserialize_array_to_params__from_files_failure[old_layout]": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_deserialize_array_to_params__success": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_fit_H4_x_single_layer__figure_shows_the_data_as_given": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_fit_H4_x_single_layer__input_array_unchanged": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_fit_MKZ": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_serialize_params_to_array__failure[incorrect_number_of_dict_items]": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_serialize_params_to_array__failure[only_one_key_name_is_wrong]": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_serialize_params_to_array__success": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_serialize_params_to_array__to_files": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_serialize_params_to_array__to_files_warns_if_Gmax_is_not_1": [
+"passed",
+"passed"
+],
+"tests/test_helper_mkz_model.py::test_tau_MKZ": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_band_filters__invalid_cutoff_freq[descending-bandpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_band_filters__invalid_cutoff_freq[descending-bandstop]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_band_filters__invalid_cutoff_freq[length_1-bandpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_band_filters__invalid_cutoff_freq[length_1-bandstop]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_band_filters__invalid_cutoff_freq[length_3-bandpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_band_filters__invalid_cutoff_freq[length_3-bandstop]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_band_filters__invalid_cutoff_freq[scalar-bandpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_band_filters__invalid_cutoff_freq[scalar-bandstop]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_calc_transfer_function": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_cumulative_Arias_intensity__one_time_step": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_cumulative_Arias_intensity__same_as_loop[2_time_steps]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_cumulative_Arias_intensity__same_as_loop[3_time_steps]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_cumulative_Arias_intensity__same_as_loop[random_dt_0.005]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_cumulative_Arias_intensity__same_as_loop[random_dt_0.01]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_cumulative_Arias_intensity__same_as_loop[random_dt_1_over_30]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_cumulative_Arias_intensity__same_as_loop[sample]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_filter__padlen[bandpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_filter__padlen[bandstop]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_filter__padlen[highpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_filter__padlen[lowpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_filter__zero_phase[bandpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_filter__zero_phase[bandstop]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_filter__zero_phase[highpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_filter__zero_phase[lowpass]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_fourier_transform": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_lin_smooth": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_sine_smooth__constant_spectrum": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_sine_smooth__long_coarse_spectrum[window_spans_0_bins_each_side]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_sine_smooth__long_coarse_spectrum[window_spans_1_bin_each_side]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_sine_smooth__sample_accel": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_sine_smooth__window_wider_than_spectrum": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_taper_Tukey__1D[default_width]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_taper_Tukey__1D[width_0.2]": [
+"passed",
+"passed"
+],
+"tests/test_helper_signal_processing.py::test_taper_Tukey__2D": [
+"passed",
+"passed"
+],
+"tests/test_helper_simulations.py::test_check_layer_count": [
+"passed",
+"passed"
+],
+"tests/test_helper_simulations.py::test_linear[elastic]": [
+"passed",
+"passed"
+],
+"tests/test_helper_simulations.py::test_linear[rigid]": [
+"passed",
+"passed"
+],
+"tests/test_helper_simulations.py::test_linear_and_equiv_linear__profile_without_half_space": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__failure__length_less_than_2": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[different_start_times]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[different_time_steps_with_large_times]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[end_time_not_on_the_time_grid]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[identical_arrays]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[identical_arrays_starting_at_0]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[identical_arrays_starting_at_5]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[identical_arrays_with_6_decimals]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[identical_arrays_with_large_times]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[identical_arrays_with_rounding_error]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_align_two_time_arrays__normal_case[not_identical_arrays]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_amplify_motion": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_amplify_motion__cosine_at_an_FFT_bin[amplify-even_length]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_amplify_motion__cosine_at_an_FFT_bin[amplify-odd_length]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_amplify_motion__cosine_at_an_FFT_bin[deconvolve-even_length]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_amplify_motion__cosine_at_an_FFT_bin[deconvolve-odd_length]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_amplify_motion__tf_extrapolated_to_0_Hz": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_amplify_motion__tf_up_to_the_Nyquist_frequency[even_length]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_amplify_motion__tf_up_to_the_Nyquist_frequency[even_length_with_rounding_error]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_amplify_motion__tf_up_to_the_Nyquist_frequency[odd_length]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_calc_GGmax_from_stress_strain_curve[a_hand_calculated_case]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_calc_GGmax_from_stress_strain_curve[linear_case_GGmax_is_1]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_calc_Vs30_and_VsZ": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_calc_damping_from_stress_strain[elasto_perfectly_plastic]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_calc_damping_from_stress_strain[linear]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_calc_damping_from_stress_strain__initial_damping_almost_0": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_calc_damping_from_stress_strain__negative_damping_set_to_0": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_calc_z1[abnormal_case__Vs_doesnt_reach_1000_meters_per_sec]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_calc_z1[normal_case__Vs_reaches_1000_meters_per_sec]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_compare_two_accel__time_histories_are_the_records": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_find_f0": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_find_f0__initial_peak[flat_at_the_start]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_find_f0__initial_peak[flat_peak]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_find_f0__initial_peak[one_point]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_find_f0__initial_peak[peak_at_the_second_of_3_points]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_find_f0__initial_peak[peak_at_the_second_to_last_point]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_find_f0__initial_peak[small_dip_at_the_start]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_fit_all_damping_curves__exception[incorrect_func_serialize]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_fit_all_damping_curves__exception[no_fig_filename]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_fit_all_damping_curves__exception[no_func_serialize]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_fit_all_damping_curves__exception[no_txt_filename]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_fit_all_damping_curves__parallel_closes_pool": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_fit_all_damping_curves__params_saved_if_fig_cannot_be_saved": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_fit_all_damping_curves__save_fig[save_only]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_fit_all_damping_curves__save_fig[show_and_save]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_fit_all_damping_curves__success": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_gen_profile_plot_array": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_get_freq_interval[even_length]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_get_freq_interval[odd_length]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_get_xi_rho": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_linear_tf__empty_frequency_array_raises_error[fmax_below_freq_resolution]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_linear_tf__empty_frequency_array_raises_error[freq_resolution_above_fmax]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_linear_tf__frequency_array_up_to_fmax[10_Hz_in_steps_of_0.1]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_linear_tf__frequency_array_up_to_fmax[15_Hz_in_steps_of_0.5]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_linear_tf__frequency_array_up_to_fmax[20_Hz_in_steps_of_0.2]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_linear_tf__frequency_array_up_to_fmax[30_Hz_in_steps_of_0.1]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_linear_tf__frequency_array_up_to_fmax[defaults]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_linear_tf__frequency_array_up_to_fmax[fmax_not_a_multiple]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_linear_tf__frequency_array_up_to_fmax[quotient_just_below_3]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_num_diff": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_num_int": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_plot_site_amp": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_response_spectra": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_response_spectra__parallel_closes_pool": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_response_spectra__time_steps_not_even[steps_grow]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_response_spectra__time_steps_not_even[steps_shrink]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_stratify": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_stress_strain_functions__different_lengths[lengths_3_and_2-GGmax]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_stress_strain_functions__different_lengths[lengths_3_and_2-damping]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_stress_strain_functions__different_lengths[one_strain-GGmax]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_stress_strain_functions__different_lengths[one_strain-damping]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_stress_strain_functions__different_lengths[one_stress-GGmax]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_stress_strain_functions__different_lengths[one_stress-damping]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_thk2dep__empty_array[False]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_thk2dep__empty_array[True]": [
+"passed",
+"passed"
+],
+"tests/test_helper_site_response.py::test_thk2dep_and_dep2thk": [
+"passed",
+"passed"
+]
+}

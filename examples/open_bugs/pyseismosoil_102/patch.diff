@@ -1,0 +1,76 @@
+diff --git a/PySeismoSoil/class_svm.py b/PySeismoSoil/class_svm.py
+index 1b4933d..7d77f61 100644
+--- a/PySeismoSoil/class_svm.py
++++ b/PySeismoSoil/class_svm.py
+@@ -71,7 +71,8 @@ class SVM:
+         velocity impedance at ``z1``. If the Vs profile exceeds ``Vs_cap`` at a
+         depth shallower than ``z1``, then the smooth Vs profile is truncated at
+         a depth where ``Vs = eta * Vs_cap``, then filled down to ``z1`` with
+-        linearly increasing Vs values.
++        linearly increasing Vs values. It must not be lower than the Vs at the
++        ground surface.
+     eta : float, default=0.90
+         If Vs will reach ``Vs_cap`` (usually 1000 m/s) before the depth of
+         ``z1``, the SVM Vs profile will stop at ``Vs = eta * Vs_cap``, and then
+@@ -142,6 +143,10 @@ class SVM:
+         if eta <= 0 or eta > 1:
+             raise ValueError('`eta` must be between (0, 1].')
+ 
++        # if Vs_cap value not specified (NumPy booleans are not `True`/`False`)
++        if isinstance(Vs_cap, (bool, np.bool_)):
++            Vs_cap = 1000.0 if Vs_cap else False  # use 1000.0 m/s as Vs_cap
++
+         # thickness of "additional" layer to be added on top
+         thk_addl_layer = TOP_HOMOGENEOUS_LAYER_THICKNESS_M - thk
+ 
+@@ -261,10 +266,6 @@ class SVM:
+             # ---------   Prepare output variables  ---------------
+             # if we need to "cap" the Vs profile somehow
+             if Vs_cap is not False:
+-                # if Vs_cap value not specified (i.e., user inputs "True")
+-                if Vs_cap is True:
+-                    Vs_cap = 1000.0  # use 1000.0 m/s as Vs_cap
+-
+                 # if Vs_analyt eventually exceeds Vs_cap
+                 if np.where(Vs_analyt > Vs_cap)[0].size > 0:
+                     # find the index from which Vs_analyt exceeds Vs_cap
+@@ -302,6 +303,12 @@ class SVM:
+             else:  # if Vs profile is not to be capped
+                 vs_profile = np.copy(temp_Vs_profile)
+ 
++        if Vs_cap is not False and Vs_cap < Vs0_:
++            raise ValueError(
++                f'`Vs_cap` ({Vs_cap} m/s) must not be lower than the Vs at the'
++                f' ground surface ({Vs0_:.1f} m/s).',
++            )
++
+         # ----------  Show figure  -----------------
+         if show_fig is True:
+             title_text = (
+diff --git a/tests/test_class_svm.py b/tests/test_class_svm.py
+index 5c9fd00..1c5ddf8 100644
+--- a/tests/test_class_svm.py
++++ b/tests/test_class_svm.py
+@@ -28,6 +28,22 @@ def test_Vs_cap(*, Vs_cap: bool | float, bedrock_Vs: float) -> None:
+     assert svm.base_profile.vs_profile[-1, 1] == bedrock_Vs
+ 
+ 
++@pytest.mark.parametrize('z1', [2, 100])
++@pytest.mark.parametrize('Vs_cap', [True, np.True_])
++def test_Vs_cap__boolean(*, Vs_cap: bool | np.bool_, z1: float) -> None:
++    svm = SVM(256, z1=z1, Vs_cap=Vs_cap)
++    discr_profile = svm.get_discretized_profile(fixed_thk=1)
++    assert svm.bedrock_Vs == 1000
++    assert svm.base_profile.vs_profile[-1, 1] == 1000
++    assert discr_profile.vs_profile[-1, 1] == 1000
++
++
++@pytest.mark.parametrize('Vs_cap', [150.0, 0, -500])
++def test_Vs_cap__lower_than_surface_Vs(Vs_cap: float) -> None:
++    with pytest.raises(ValueError, match='must not be lower than the Vs'):
++        SVM(256, z1=100, Vs_cap=Vs_cap)
++
++
+ def test_Vs_cap_is_False() -> None:
+     pass  # this case is hard to test; skipped for now
+ 
