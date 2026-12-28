@@ -62,6 +62,24 @@
         "replace": "\"tests.test_jacobian::test_analytic_jacobian_matches_finite_differences[indometh]\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYNLME-7-4",
+      "claim": "Of 15 inputs the report does not mention, 4 behave as they should before patch.diff and all 15 after it",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pynlme==0.5.1 --with numpy==2.6.0 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "4 of 15 inputs as they should be",
+        "after the patch: exit 0",
+        "15 of 15 inputs as they should be"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    if optim_fun.lower() != \"fminsearch\":",
+        "replace": "+    if optim_fun.lower() != optim_fun.lower():"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

@@ -37,11 +37,17 @@ new test, once for FO and once for FOCE. Both fail without the fix.
 
 ## Please decide
 
+- **Your unmerged branch `foce-outer-optimizer` (`4628a75`, 17 November) conflicts with this patch.** It makes COBYQA the
+  FO/FOCE default, with fixed limits. On that branch both problems in the report remain. We merged the patch onto it, keeping
+  both sides of the one conflict (a docstring): `OptimFun` is refused, but `TolFun` is again ignored by default, the new
+  test fails, and "always use L-BFGS-B" in the message and docs is wrong. If that branch is the plan, take only the
+  `OptimFun` half, and either give COBYQA a tolerance from `TolFun` or refuse it.
 - **Results change for anyone who already sets `TolFun` with FO/FOCE.** They asked for a looser stop and now get it. On
   the test suite's orange and theoph data, the largest loss in log-likelihood against the default fit was 0.0008 at
   1e-8, 0.007 at 1e-6 and 0.19 at 1e-4 (`project_data_probe` in `result.json`). The report's other option is to refuse
   `TolFun` for FO/FOCE. We passed it on because the docs list it as supported, and because the project's own tests set it.
 - **The `OptimFun` check also reaches `compat="r"` fits**, which ignored it too. This goes a little beyond the report.
+- An explicit `OptimFun=None` or `TolFun=None` was ignored by FO/FOCE and is now an error, as it already is for LME.
 - `OptimFun="fminsearch"` is still accepted for FO/FOCE, although they use L-BFGS-B. The docs now say so.
 
 ## What this does not show
@@ -53,9 +59,10 @@ new test, once for FO and once for FOCE. Both fail without the fix.
 - Skipped tests are not passes: the SUND tests (we could not install a `sund` wheel), those that need MATLAB or R, and the
   other slow tests did not run. The compiled kernels came from the 0.5.1 wheel; the Rust source is the same.
 - One platform and one Python version.
-- We read a summary of the issue made by a page-reading model, not the issue itself. Read it, and check for new
-  comments or a pull request, before sending.
-- No person has reviewed this.
+- We read summaries of the issue and of the pull request list made by a page-reading model, not the pages themselves. On
+  28 December they showed no comment and no pull request for this issue. Check again before sending.
+- No person has reviewed this. A second AI agent re-ran the tests with the same counts and tried 15 more inputs
+  (`python check_patch.py review_inputs.py`, same `uv` command): 4 were right before the patch, 15 after.
 
 ## Who wrote it, and the project's rules
 

@@ -268,5 +268,40 @@
       }
     ]
   },
-  "sent_upstream": false
+  "sent_upstream": false,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The fix does what it says on the default branch, and all recorded counts were reproduced. NOTE.md did not mention the maintainer's unmerged branch foce-outer-optimizer, which conflicts with the patch and makes its TolFun half ineffective by default; it does now.",
+    "corrected": [
+      "NOTE.md: the unmerged branch; None values; what was read of the issue page; this review.",
+      "review_inputs.py and claim PYNLME-7-4 added.",
+      "patch.diff is unchanged."
+    ],
+    "upstream": "Read through page summaries: issue open, no comment visible, no linked branch or pull request. The pull request list has 3, all merged (#1 to #3), none a fix. The default branch is still the recorded commit. The diffs of the unmerged branches foce-outer-optimizer and scaling-common-tolerance against main were searched; neither fixes the issue. The other unmerged branches were listed by commit title only.",
+    "re_run": {
+      "where": "fresh clone at the recorded commit, fresh Python 3.12 environment, compiled kernels from the 0.5.1 wheel",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "suite": "all three set-ups, before and after: every id and outcome equals outcomes.json (429/0/88 to 431/0/88, 136/0/219 to 138/0/219, 66/0/1 to 66/0/1)",
+      "new_test_without_the_fix": "both ids fail",
+      "ruff check src tests": "passes with the patch",
+      "defaults_unchanged.py": "8 of 8 identical",
+      "project_data_probe.py": "run after the patch only; the largest losses in NOTE.md were reproduced"
+    },
+    "unmerged_branch": {
+      "branch": "foce-outer-optimizer",
+      "commit": "4628a75",
+      "without_patch": "reproduce.py: all 6 checks fail",
+      "with_patch": "git apply --3way conflicts in the fit_first_order docstring only; with both sides kept, the 4 OptimFun checks pass, the 2 TolFun checks fail, and both ids of the new test fail"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "graded": 15,
+      "right_before": 4,
+      "right_after": 15
+    },
+    "other_callers": "nlmefit is the only caller of fit_first_order in src. fit_nlme passes its options on to nlmefit, so it gets both changes. No example or test in the repository passes another OptimFun to a fit that used to accept it.",
+    "right_fix": "Yes on the default branch: the check now sits where every nlmefit call passes, and the tolerance goes to the optimiser that has one. On the unmerged branch only the OptimFun half is right as it stands."
+  }
 }
