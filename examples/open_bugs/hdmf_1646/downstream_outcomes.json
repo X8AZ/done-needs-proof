@@ -1,0 +1,5982 @@
+{
+"pynwb:tests.integration.hdf5.test_base.TestExternalImageInImagesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestExternalImageInImagesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestExternalImageWithReferencesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestExternalImageWithReferencesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestImagesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestImagesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestMixedImagesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestMixedImagesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestTimeSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestTimeSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestTimeSeriesLinking::test_data_linking": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_base.TestTimeSeriesLinking::test_timestamps_linking": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_behavior.TestSpatialSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_behavior.TestSpatialSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_behavior.TestSpatialSeriesMinIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_behavior.TestSpatialSeriesMinIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_device.TestDeviceIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_device.TestDeviceIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_device.TestDeviceModelIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_device.TestDeviceModelIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.ClusterWaveformsConstructor::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.ClusterWaveformsConstructor::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.EventDetectionConstructor::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.EventDetectionConstructor::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.FeatureExtractionConstructor::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.FeatureExtractionConstructor::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.SpikeEventSeriesConstructor::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.SpikeEventSeriesConstructor::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestClusteringIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestClusteringIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestElectricalSeriesIO::test_eg_ref": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestElectricalSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestElectricalSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestElectrodeGroupIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestElectrodeGroupIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestFilteredEphysIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestFilteredEphysIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestLFPIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ecephys.TestLFPIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_event.TestEventsTableIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_event.TestEventsTableIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_event.TestEventsTableRoundtrip::test_roundtrip_column_types": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_event.TestEventsTableRoundtrip::test_roundtrip_source_description": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_event.TestEventsTableRoundtrip::test_roundtrip_timestamp_resolution": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_event.TestEventsTableRoundtrip::test_roundtrip_timestamps_only": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_event.TestEventsTableRoundtrip::test_roundtrip_units": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_event.TestEventsTableRoundtrip::test_roundtrip_with_extra_columns": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_event.TestEventsTableRoundtrip::test_roundtrip_with_nan_duration": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_extension.TestDynamicTableCustomColumnWithArgs::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_extension.TestDynamicTableCustomColumnWithArgs::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_file_copy.TestFileCopy::test_copy_file_link_timeintervals_timeseries": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestCurrentClampSeries::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestCurrentClampSeries::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestCurrentClampStimulusSeries::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestCurrentClampStimulusSeries::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestIZeroClampSeries::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestIZeroClampSeries::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestIntracellularElectrode::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestIntracellularElectrode::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestPatchClampSeries::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestPatchClampSeries::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestPatchClampSeriesMin::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestPatchClampSeriesMin::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestSweepTableRoundTripComplicated::test_container": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestSweepTableRoundTripComplicated::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestSweepTableRoundTripComplicated::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestSweepTableRoundTripEasy::test_container": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestSweepTableRoundTripEasy::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestSweepTableRoundTripEasy::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestVoltageClampSeries::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestVoltageClampSeries::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestVoltageClampStimulusSeries::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_icephys.TestVoltageClampStimulusSeries::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesDerivedNumSamplesIO::test_derived_num_samples_not_written": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesDerivedNumSamplesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesDerivedNumSamplesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesNumSamplesWriteWarnings::test_no_warning_for_derived_num_samples": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesNumSamplesWriteWarnings::test_no_warning_for_explicit_num_samples": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesWithNumSamplesIO::test_num_samples_written_as_uint32": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesWithNumSamplesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestImageSeriesWithNumSamplesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestIndexSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestIndexSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestOpticalSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestOpticalSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestOpticalSeriesOptionalFieldsIO::test_optional_fields": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestOpticalSeriesOptionalFieldsIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestOpticalSeriesOptionalFieldsIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestOpticalSeriesWithNumSamplesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_image.TestOpticalSeriesWithNumSamplesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestAppend::test_append": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestAppend::test_electrode_id_uniqueness": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestH5DataIO::test_gzip_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestH5DataIO::test_write_dataset_custom_chunks": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestH5DataIO::test_write_dataset_custom_compress": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestH5DataIO::test_write_dataset_custom_fillvalue": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestH5DataIO::test_write_dataset_datachunkiterator_data_and_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestH5DataIO::test_write_dataset_datachunkiterator_data_only": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestH5DataIO::test_write_dataset_datachunkiterator_with_compression": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestHDF5Writer::test_file_creation_io_modes": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestHDF5Writer::test_nwbio": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestHDF5Writer::test_write_cache_spec": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestHDF5Writer::test_write_clobber": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestHDF5Writer::test_write_no_cache_spec": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestHDF5WriterWithInjectedFile::test_nwbio": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestHDF5WriterWithInjectedFile::test_write_cache_spec": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestHDF5WriterWithInjectedFile::test_write_clobber": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_can_read_current_nwb_file": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_can_read_file_does_not_exits": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_can_read_file_invalid_hdf5_file": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_can_read_file_no_version": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_can_read_file_old_version": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_check_nwb_version_missing_version": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_check_nwb_version_ok": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_check_nwb_version_old_version": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_nwb_version_property": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_read_nwb_method_file": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_read_nwb_method_path": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_read_nwb_method_s3_path": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_round_trip_with_path_string": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_round_trip_with_pathlib_path": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_io.TestNWBHDF5IO::test_warn_for_nwb_extension": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestDecompositionSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestDecompositionSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestDecompositionSeriesWithSourceChannelsIO::test_eg_ref": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestDecompositionSeriesWithSourceChannelsIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestDecompositionSeriesWithSourceChannelsIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsCustomWaveformUnitIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsCustomWaveformUnitIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsCustomWaveformUnitIO::test_waveform_unit_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsCustomWaveformUnitIO::test_waveform_unit_written": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsFileIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsFileIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsFileIO::test_to_dataframe": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsIO::test_get_obs_intervals": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsIO::test_get_spike_times": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsMismatchedWaveformUnit::test_warn_on_mismatched_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformTimeBeforePeakIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformTimeBeforePeakIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformTimeBeforePeakIO::test_waveform_time_before_peak_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformTimeBeforePeakIO::test_waveform_time_before_peak_written": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformTimeBeforePeakOmitted::test_attribute_not_written": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformTimeBeforePeakOmitted::test_read_as_none": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformsOnlyIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformsOnlyIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformsOnlyIO::test_waveform_metadata_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_misc.TestUnitsWaveformsOnlyIO::test_waveforms_attributes_written": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_modular_storage.TestTimeSeriesModular::test_link_root": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_modular_storage.TestTimeSeriesModular::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_modular_storage.TestTimeSeriesModularLinkViaTimeSeries::test_link_root": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.hdf5.test_modular_storage.TestTimeSeriesModularLinkViaTimeSeries::test_roundtrip": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestAddStimulusTemplateImages::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestAddStimulusTemplateImages::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestAddStimulusTemplateTimeSeries::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestAddStimulusTemplateTimeSeries::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestDynamicTableFromDataframeIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestDynamicTableFromDataframeIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestDynamicTableFromDataframeIO::test_to_dataframe": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestElectrodes::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestElectrodes::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestElectrodesOptColumns::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestElectrodesOptColumns::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestElectrodesRegion::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestElectrodesRegion::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestEmptySubjectIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestEmptySubjectIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestEpochsIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestEpochsIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestEpochsIODf::test_df_comparison": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestEpochsIODf::test_df_comparison_no_ts": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestEpochsIODf::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestEpochsIODf::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestExperimentersConstructorRoundtrip::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestExperimentersConstructorRoundtrip::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestExperimentersSetterRoundtrip::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestExperimentersSetterRoundtrip::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestInvalidTimes::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestInvalidTimes::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestNWBFileHDF5IO::test_children": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestNWBFileHDF5IO::test_read": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestNWBFileHDF5IO::test_write": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestNWBFileIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestNWBFileIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestPublicationsConstructorRoundtrip::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestPublicationsConstructorRoundtrip::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestPublicationsSetterRoundtrip::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestPublicationsSetterRoundtrip::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestSubjectAgeReferenceNotSetIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestSubjectAgeReferenceNotSetIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestSubjectIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestSubjectIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestTrials::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestTrials::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestUnits::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestUnits::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestWasGeneratedByConstructorRoundtrip::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestWasGeneratedByConstructorRoundtrip::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestWasGeneratedBySetterRoundtrip::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_nwbfile.TestWasGeneratedBySetterRoundtrip::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ogen.TestOptogeneticSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ogen.TestOptogeneticSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ogen.TestOptogeneticStimulusSiteIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ogen.TestOptogeneticStimulusSiteIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.MaskIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.MaskIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestCorrectedImageStackIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestCorrectedImageStackIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestImageMaskIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestImageMaskIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestImagingPlaneIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestImagingPlaneIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestMotionCorrection::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestMotionCorrection::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestOnePhotonSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestOnePhotonSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestOnePhotonSeriesWithNumSamplesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestOnePhotonSeriesWithNumSamplesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestPixelMaskIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestPixelMaskIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestPlaneSegmentationIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestPlaneSegmentationIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestRoiResponseSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestRoiResponseSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestTwoPhotonSeriesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestTwoPhotonSeriesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestTwoPhotonSeriesWithNumSamplesIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_ophys.TestTwoPhotonSeriesWithNumSamplesIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_scratch.TestScratchDataIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_scratch.TestScratchDataIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_scratch.TestScratchDataIO::test_scratch_container": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_scratch.TestScratchDataIO::test_scratch_convert_DataFrame_table_desc": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_scratch.TestScratchDataIO::test_scratch_convert_int": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_scratch.TestScratchDataIO::test_scratch_convert_list": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.hdf5.test_scratch.TestScratchDataIO::test_scratch_convert_ndarray": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.io.test_read.TestReadNWBMethod::test_read_invalid_file": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.io.test_read.TestReadNWBMethod::test_read_missing_file": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.io.test_read.TestReadNWBMethod::test_read_nwb_anonymous_remote_hdf5": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.io.test_read.TestReadNWBMethod::test_read_nwb_anonymous_remote_zarr": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.io.test_read.TestReadNWBMethod::test_read_nwb_hdf5": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.io.test_read.TestReadNWBMethod::test_read_nwb_s3_scheme_uses_matching_fsspec_backend": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.io.test_read.TestReadNWBMethod::test_read_zarr": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.io.test_read.TestReadNWBMethod::test_read_zarr_without_hdmf_zarr": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.ros3.test_ros3.TestRos3Streaming::test_dandi_get_cached_namespaces": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.ros3.test_ros3.TestRos3Streaming::test_dandi_read": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.ros3.test_ros3.TestRos3Streaming::test_dandi_validate": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.ros3.test_ros3.TestRos3Streaming::test_read": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBBackend::test_get_backend_HDF5": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBBackend::test_get_backend_invalid_file": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBBackend::test_get_backend_missing_file": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBVersion::test_get_nwb_version": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBVersion::test_get_nwb_version_20b": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBVersion::test_get_nwb_version_NWB_prefix": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBVersion::test_get_nwb_version_missing": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBVersion::test_get_nwb_version_prerelease_false": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBVersion::test_get_nwb_version_prerelease_true1": [
+"passed",
+"passed"
+],
+"pynwb:tests.integration.utils.test_io_utils.TestGetNWBVersion::test_get_nwb_version_prerelease_true2": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestImage::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestImages::test_images": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestProcessingModule::test_add_data_interface": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestProcessingModule::test_dict_methods": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestProcessingModule::test_get_data_interface": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestProcessingModule::test_getitem": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestProcessingModule::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestProcessingModule::test_len": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_bad_continuity_timeseries": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_conflicting_time_args": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_data_timeseries": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_dataio_dci_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_dataio_dci_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_dataio_list_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_dataio_list_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_dci_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_dci_data_arr": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_dci_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_dci_timestamps_arr": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_file_with_non_positive_rate_in_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_file_with_rate_and_timestamps_in_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_file_with_starting_time_and_timestamps_in_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_data_in_units": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_duration_empty_data_no_starting_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_duration_empty_data_with_starting_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_duration_single_sample": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_duration_with_rate": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_duration_with_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_starting_time_empty_data_no_starting_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_starting_time_empty_data_with_starting_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_starting_time_with_rate": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_starting_time_with_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_timestamps_from_rate": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_get_timestamps_unknown_num_samples": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_good_continuity_timeseries": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_init_conversion_offset": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_init_data_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_init_datalink_set": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_init_no_parent": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_init_rate": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_init_timestampslink_set": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_instantaneous_continuity": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_no_starting_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_no_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_non_positive_rate": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_repr_html": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_timestamps_data_length_error_raised": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_timestamps_data_length_warning_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_timestamps_timeseries": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeries::test_zero_rate_unknown_data_length": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_check_types": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_data_property": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_data_property_bad_reference": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_data_property_invalid_reference": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_empty_reference_creation": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_is_invalid": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_is_valid": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_is_valid_bad_index": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_is_valid_no_num_samples": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_timestamps_property": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_timestamps_property_bad_reference": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReference::test_timestamps_property_invalid_reference": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_add_row": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_add_row_get_length1_valid_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_add_row_restricted_type": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_add_row_with_bad_tuple": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_add_row_with_plain_tuple": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_append": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_append_get_length1_valid_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_append_restricted_type": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_append_with_bad_tuple": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_append_with_plain_tuple": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_get_empty": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_get_length1_invalid_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_get_length5_valid_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_get_length5_with_invalid_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_base.TestTimeSeriesReferenceVectorData::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.BehavioralEpochsConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.BehavioralEventsConstructor::test_init_deprecated": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.BehavioralEventsConstructor::test_init_deprecated_in_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.BehavioralTimeSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.CompassDirectionConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.EyeTrackingConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.PositionConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.PupilTrackingConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.SpatialSeriesConstructor::test_gt_3_cols": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.SpatialSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.SpatialSeriesConstructor::test_init_minimum": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_behavior.SpatialSeriesConstructor::test_set_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_config.TestPyNWBTypeConfig::test_default_config": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.unit.test_config.TestPyNWBTypeConfig::test_get_loaded_type_config": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.unit.test_core.TestAvailableNamespaces::test_available_namespaces": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBContainer::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBContainer::test_get_data_type": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBContainer::test_nwbfields": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_append_list": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_append_ndarray_1d": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_append_ndarray_2d": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_append_scalar": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_extend_list": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_extend_ndarray_1d": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_extend_ndarray_2d": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_extend_scalar": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_set_data_io_visible_through_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_set_data_io_visible_through_data_on_scratch_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestNWBData::test_slicing_list_with_list": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core.TestPrint::test_print_file": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core_NWBContainer.TestNWBContainer::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_core_NWBContainer.TestNWBContainer::test_nwbfields": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_device.TestDevice::test_deprecated_manufacturer": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_device.TestDevice::test_deprecated_model_name": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_device.TestDevice::test_deprecated_model_number": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_device.TestDevice::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_device.TestDeviceMapper::test_model_carg_preserves_invalid_legacy_model_name": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_device.TestDeviceMapper::test_model_carg_remaps_valid_legacy_model_name": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_device.TestDeviceModel::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_device.TestDeviceModelWriteGuard::test_write_invalid_device_model_name_raises": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_device.TestDeviceModelWriteGuard::test_write_valid_remapped_device_model_name_succeeds": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ClusterWaveformsConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ClusteringConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ClusteringConstructor::test_peak_over_rms_is_not_copied": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectricalSeriesConstructor::test_dimensions_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectricalSeriesConstructor::test_dimensions_warning_3d": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectricalSeriesConstructor::test_get_data_in_units": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectricalSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectricalSeriesConstructor::test_invalid_data_shape": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectricalSeriesConstructor::test_link": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectrodeGroupConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectrodeGroupConstructor::test_init_position_array": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectrodeGroupConstructor::test_init_position_bad": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectrodeGroupConstructor::test_init_position_none": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.ElectrodesTableConstructor::test_backwards_compatibility": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.EventDetectionConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.EventDetectionConstructor::test_init_2d_source_idx": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.EventDetectionConstructor::test_init_optional_times": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.EventDetectionConstructor::test_invalid_2d_source_idx_shape": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.EventDetectionConstructor::test_invalid_3d_source_idx": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.EventDetectionConstructor::test_times_deprecation_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.EventWaveformConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.FeatureExtractionConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.FeatureExtractionConstructor::test_invalid_init_mismatched_description": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.FeatureExtractionConstructor::test_invalid_init_mismatched_description2": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.FeatureExtractionConstructor::test_invalid_init_mismatched_electrodes": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.FeatureExtractionConstructor::test_invalid_init_mismatched_event_times": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.FeatureExtractionConstructor::test_times_are_not_copied": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.FilteredEphysTest::test_add_electrical_series": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.FilteredEphysTest::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.LFPTest::test_add_electrical_series": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.LFPTest::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.SpikeEventSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.SpikeEventSeriesConstructor::test_init_2d_no_dimensions_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.SpikeEventSeriesConstructor::test_init_datachunkiterators": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.SpikeEventSeriesConstructor::test_init_incorrect_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ecephys.SpikeEventSeriesConstructor::test_init_no_rate": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_add_interval_basic": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_add_interval_multiple_timeseries": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_add_interval_single_timeseries_rate": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_add_interval_single_timeseries_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_add_interval_single_timeseries_timestamps_with_dataio": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_add_interval_tags_list": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_add_interval_tags_string": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_add_interval_tags_string_empty_items": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_add_interval_timeseries_missing_timing": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_dataframe_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_dataframe_roundtrip_drop_ts": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_from_dataframe": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_from_dataframe_missing_required_cols": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_from_dataframe_missing_supplied_col": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_get_duration": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_get_duration_empty_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_get_duration_single_interval": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_get_starting_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_get_starting_time_empty_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_get_starting_time_single_interval": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch.TimeIntervalsTest::test_no_tags": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch_legacy.TestTimeIntervalsIO::test_legacy_format": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch_legacy.TestTimeIntervalsIO::test_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_epoch_legacy.TestTimeIntervalsIO::test_roundtrip_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestDurationVectorData::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestDurationVectorData::test_init_with_resolution": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_add_event_extra_columns": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_add_event_timestamp_only": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_add_event_with_all_fields": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_add_event_with_annotation": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_add_event_with_duration": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_add_event_with_nan_duration": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_add_multiple_events": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_duration_column_class": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_init_with_meanings_tables": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_init_with_source_description": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_timestamp_column_class": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestEventsTable::test_to_dataframe": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestNWBFileMergeEvents::test_create_events_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestNWBFileMergeEvents::test_get_all_events": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestNWBFileMergeEvents::test_get_all_events_empty": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestNWBFileMergeEvents::test_merge_events_tables_fills_missing_columns_with_nan": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestNWBFileMergeEvents::test_merge_events_tables_row_count_and_index": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestNWBFileMergeEvents::test_merge_events_tables_sorted_by_timestamp": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestNWBFileMergeEvents::test_merge_events_tables_source_column": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestTimestampVectorData::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_event.TestTimestampVectorData::test_init_with_resolution": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestCatchDupNS::test_catch_dup_name": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestCatchDupNS::test_catch_dup_name_core_newer": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestCatchDupNS::test_catch_dup_name_core_older": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestExtension::test_custom_target_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestExtension::test_export": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestExtension::test_get_class": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestExtension::test_lab_meta": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestExtension::test_lab_meta_auto": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestExtension::test_load_namespace": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestExtension::test_load_namespace_with_reftype_attribute": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_extension.TestExtension::test_load_namespace_with_reftype_attribute_check_autoclass_const": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_external_image.TestExternalImage::test_in_images_container": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_external_image.TestExternalImage::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_external_image.TestExternalImage::test_init_invalid_image_format": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_external_image.TestExternalImage::test_init_with_fields": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_external_image.TestExternalImage::test_url_as_file_path": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_external_image.TestExternalImage::test_with_image_references": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_access_group_after_io": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_access_processing_with_modules": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_acquisition": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_acquisition_check_dups": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_acquisition_invalid_name": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_analysis": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_electrode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_electrode_missing_group": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_electrode_missing_location": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_electrode_some_opt": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_invalid_time_interval": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_invalid_time_w_ts": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_invalid_times_column": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_stimulus": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_stimulus_dynamic_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_stimulus_no_stimulus_arg": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_stimulus_template": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_stimulus_template_images": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_stimulus_timeseries_arg": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_trial": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_trial_column": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_trial_column_custom_class": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_add_unit_column": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_all_children": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_copy": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_create_custom_intervals": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_create_electrode_group": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_create_electrode_group_invalid_index": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_create_electrode_table_region_slice": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_ec_electrodes_deprecation": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_epoch_tags": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_epoch_tags_no_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_epoch_tags_single_string": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_fail_if_source_script_file_name_without_source_script": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_get_acquisition_empty": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_get_acquisition_multiple_elements": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_get_neurodata_type": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_multi_experimenters": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_multi_publications": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_print_units": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.NWBFileTest::test_set_electrode_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.SubjectTest::test_age_reference_arg_check": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.SubjectTest::test_age_regression_1": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.SubjectTest::test_age_regression_2": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.SubjectTest::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.SubjectTest::test_nwbfile_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.SubjectTest::test_subject_age_duration": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.SubjectTest::test_weight_float": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestCacheSpec::test_simple": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestNoCacheSpec::test_simple": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestNoWarningWithoutPath::test_raise_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestSubMinuteOffsetDates::test_parse_date_bytes": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestSubMinuteOffsetDates::test_parse_date_invalid_names_field_and_value": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestSubMinuteOffsetDates::test_parse_date_standard_offset_unchanged": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestSubMinuteOffsetDates::test_parse_date_sub_minute_offset": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestSubMinuteOffsetDates::test_read_file_with_sub_minute_dates": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestTimestampsRefAware::test_reftime_tzaware": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestTimestampsRefDefault::test_reftime_default": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_file.TestTimezone::test_raise_warning__add_missing_timezone": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.CurrentClampSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.CurrentClampSeriesConstructor::test_unit_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.CurrentClampStimulusSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.CurrentClampStimulusSeriesConstructor::test_unit_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.IZeroClampSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.IZeroClampSeriesConstructor::test_stim_desc_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.IZeroClampSeriesConstructor::test_unit_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.IntracellularElectrodeConstructor::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.NWBFileICEphys::test_get_ic_electrode_removed": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.NWBFileICEphys::test_ic_electrodes_argument_removed": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.NWBFileICEphys::test_icephys_electrodes_parameter": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.NWBFileICEphys::test_sweep_table_deprecation_warn": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.PatchClampSeriesConstructor::test_data_shape": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.PatchClampSeriesConstructor::test_default": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.PatchClampSeriesConstructor::test_gain_optional": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.PatchClampSeriesConstructor::test_sweepNumber_large_and_valid": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.PatchClampSeriesConstructor::test_sweepNumber_throws_with_Float": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.PatchClampSeriesConstructor::test_sweepNumber_throws_with_NaN": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.PatchClampSeriesConstructor::test_sweepNumber_throws_with_negative": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.PatchClampSeriesConstructor::test_sweepNumber_valid": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.PatchClampSeriesConstructor::test_sweepNumber_valid_np": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.VoltageClampSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.VoltageClampSeriesConstructor::test_unit_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.VoltageClampStimulusSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys.VoltageClampStimulusSeriesConstructor::test_unit_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.ExperimentalConditionsTableTests::test_basic_write": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.ExperimentalConditionsTableTests::test_enforce_unique_id": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.ExperimentalConditionsTableTests::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.ExperimentalConditionsTableTests::test_missing_repetitions_on_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_column": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_row": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_row_check_start_index_and_index_count_are_fixed": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_row_incompatible_types": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_row_index_out_of_range": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_row_no_response": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_row_no_stimulus": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_row_no_stimulus_and_response": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_row_with_no_stimulus_template_when_stimulus_template_column_exists": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_row_with_stimulus_template": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_add_stimulus_template_column": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_basic_write": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_enforce_unique_id": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_error_if_IZeroClampSeries_with_stimulus": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_inconsistent_PatchClampSeries": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_init_with_empty_category_tables_and_missing_required_tables": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_init_with_nonempty_category_tables_and_missing_required_tables": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_no_electrode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_noerror_if_IZeroClampSeries": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_round_trip_container_no_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_to_dataframe": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.IntracellularRecordingsTableTests::test_write_with_stimulus_template": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.NWBFileTests::test_add_icephys_meta_full_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.NWBFileTests::test_deprecate_simultaneous_recordings_on_add_stimulus": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.NWBFileTests::test_deprecate_sweepstable_on_add_acquistion": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.NWBFileTests::test_deprecate_sweepstable_on_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.NWBFileTests::test_deprecate_sweeptable_on_add_stimulus_template": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.NWBFileTests::test_get_icephys_meta_parent_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.NWBFileTests::test_icephys_filtering_on_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.NWBFileTests::test_icephys_filtering_read_only": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.NWBFileTests::test_icephys_filtering_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.RepetitionsTableTests::test_basic_write": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.RepetitionsTableTests::test_enforce_unique_id": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.RepetitionsTableTests::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.RepetitionsTableTests::test_missing_sequential_recordings_on_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.SequentialRecordingsTableTests::test_basic_write": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.SequentialRecordingsTableTests::test_enforce_unique_id": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.SequentialRecordingsTableTests::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.SequentialRecordingsTableTests::test_missing_simultaneous_recordings_on_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.SimultaneousRecordingsTableTests::test_add_simultaneous_recording": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.SimultaneousRecordingsTableTests::test_basic_write": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.SimultaneousRecordingsTableTests::test_enforce_unique_id": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.SimultaneousRecordingsTableTests::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_icephys_metadata_tables.SimultaneousRecordingsTableTests::test_missing_intracellular_recordings_on_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageMaskSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_bits_per_pixel_deprecation": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_data_no_frame": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_data_no_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_dimension_error": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_dimension_warning_external_file_with_rate": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_dimension_warning_external_file_with_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_default_format": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_no_frame": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_no_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_with_correct_format": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_with_correct_starting_frame": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_with_data": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_with_data_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_with_default_starting_frame": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_with_incorrect_format": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_with_incorrect_format_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_with_incorrect_starting_frame": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_external_file_with_incorrect_starting_frame_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_no_data_no_file": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_num_samples": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_num_samples_error_missing_with_rate": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_num_samples_from_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_num_samples_missing_with_rate_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_num_samples_none_with_rate_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.ImageSeriesConstructor::test_num_samples_not_required_with_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.IndexSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.IndexSeriesConstructor::test_init_bad_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.IndexSeriesConstructor::test_init_conversion_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.IndexSeriesConstructor::test_init_indexed_ts": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.IndexSeriesConstructor::test_init_no_indexed_ts_or_timeseries": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.IndexSeriesConstructor::test_init_offset_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.IndexSeriesConstructor::test_init_resolution_warning": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.OpticalSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.OpticalSeriesConstructor::test_init_all_optional_fields_none": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.OpticalSeriesConstructor::test_num_samples": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.TestImageSubtypes::test_grayscale_image": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.TestImageSubtypes::test_rgb_image": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_image.TestImageSubtypes::test_rgba_image": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.AbstractFeatureSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.AnnotationSeriesConstructor::test_init_deprecated": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.AnnotationSeriesConstructor::test_init_deprecated_in_construct_mode": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.DecompositionSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.DecompositionSeriesConstructor::test_init_delayed_bands": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.DecompositionSeriesConstructor::test_init_with_source_channels": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.FrequencyBandsTableConstructor::test_add_row": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.FrequencyBandsTableConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.IntervalSeriesConstructor::test_add_interval": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.IntervalSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_add_spike_times": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_add_waveforms": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_custom_waveform_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_electrode_group": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_all_units_empty": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_empty_first_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_empty_last_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_empty_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_multiple_empty_units": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_no_spike_times": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_single_spike": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_single_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_units_not_chronological": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_duration_with_empty_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_obs_intervals": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_spike_times": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_spike_times_interval": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_spike_times_multi": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_spike_times_multi_interval": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_spike_times_negative_index": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_spike_times_negative_index_interval": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time_all_units_empty": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time_empty_first_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time_empty_last_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time_empty_table": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time_multiple_empty_units": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time_no_spike_times": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time_single_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time_units_not_chronological": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_get_starting_time_with_empty_unit": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_obs_intervals": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_times": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_times_and_intervals": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_waveform_attrs": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_misc.UnitsTests::test_waveform_time_before_peak_in_ms": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_CompassDirection]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_CurrentClampSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_CurrentClampStimulusSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_DeviceModel]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_Device]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_DfOverF]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_ElectricalSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_ElectrodeGroup]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_ElectrodesTable]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_Fluorescence]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_IZeroClampSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_ImageSegmentation]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_ImagingPlane]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_IntracellularElectrode]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_IntracellularRecordingsTable]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_NWBFile]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_OnePhotonSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_OpticalChannel]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_OptogeneticSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_OptogeneticStimulusSite]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_PlaneSegmentation]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_Position]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_PupilTracking]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_RoiResponseSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_SpatialSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_SpikeEventSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_Subject]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_TimeSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_TwoPhotonSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_Units]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_VoltageClampSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock[mock_VoltageClampStimulusSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_Device_adds_model_to_nwbfile": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_Device_links_model": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_Device_model_already_in_nwbfile": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_Device_model_name_clash": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_Device_with_model_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_ElectricalSeries_more_than_five_channels": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_PlaneSegmentation_mask_type[image_mask]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_PlaneSegmentation_mask_type[pixel_mask]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_PlaneSegmentation_mask_type[voxel_mask]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_TimeSeries_w_no_time": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_TimeSeries_w_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_electrodes_sizes_table_to_n_electrodes": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_CompassDirection]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_CurrentClampSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_CurrentClampStimulusSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_DeviceModel]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_Device]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_DfOverF]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_ElectricalSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_ElectrodeGroup]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_ElectrodesTable]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_Fluorescence]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_IZeroClampSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_ImageSegmentation]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_ImagingPlane]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_IntracellularElectrode]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_IntracellularRecordingsTable]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_NWBFile]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_OnePhotonSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_OpticalChannel]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_OptogeneticSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_OptogeneticStimulusSite]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_PlaneSegmentation]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_Position]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_PupilTracking]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_RoiResponseSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_SpatialSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_SpikeEventSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_Subject]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_TimeSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_TwoPhotonSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_Units]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_VoltageClampSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_mock_write[mock_VoltageClampStimulusSeries]": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_mock::test_name_generator": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ogen.OptogeneticSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.CorrectedImageStackConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.DfOverFConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.FluorescenceConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.ImageSegmentationConstructor::test_add_segementation": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.ImageSegmentationConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.ImagingPlaneConstructor::test_conversion_deprecated": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.ImagingPlaneConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.ImagingPlaneConstructor::test_init_description_optional": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.ImagingPlaneConstructor::test_init_missing_required_args": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.ImagingPlaneConstructor::test_manifold_deprecated": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.ImagingPlaneConstructor::test_unit_deprecated": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.MotionCorrectionConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.OnePhotonSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.OnePhotonSeriesConstructor::test_negative_binning_assertion": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.OnePhotonSeriesConstructor::test_num_samples": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.OpticalChannelConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_add_3d_image_mask": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_add_image_mask": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_add_pixel_mask": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_add_roi_missing_params": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_add_voxel_mask": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_conversion_of_2d_image_mask_to_pixel_mask": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_conversion_of_2d_pixel_mask_to_image_mask": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_init_missing_roi_col_with_columns": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_init_missing_roi_col_with_empty_columns": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_init_missing_roi_col_with_ids": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.PlaneSegmentationConstructor::test_init_no_name": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.RoiResponseSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.RoiResponseSeriesConstructor::test_warnings": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.TwoPhotonSeriesConstructor::test_init": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_ophys.TwoPhotonSeriesConstructor::test_num_samples": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_resources.TestNWBContainer::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_resources.TestNWBContainer::test_get_external_resources": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_resources.TestNWBContainer::test_get_external_resources_creates_herd": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_resources.TestNWBContainer::test_link_resources": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_resources.TestNWBContainer::test_nwbfile_init_herd": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_resources.TestNWBContainer::test_nwbfile_set_herd": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_resources.TestNWBContainer::test_resources_roundtrip": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_retinotopy.TestRetinotopy::test_retinotopy_deprecated": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_arrow_extension_array_string": [
+"skipped",
+"skipped"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_container": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_container_description": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_container_name": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_dataframe": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_dataframe_no_description": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_dynamictable": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_extension_array_string": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_int": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_list": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_list_no_name": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_ndarray": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_ndarray_no_description": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_scratchdata": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_series_no_name": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_series_numeric": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_add_scratch_series_string": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_constructor_list": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_get_scratch_df_convert_false": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_get_scratch_list_convert_false": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_scratch.TestScratchData::test_scratch_no_description": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBDatasetSpecTest::test_set_neurodata_type_inc": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBDtypeSpecTest::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBGroupSpecTest::test_add_dataset": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBGroupSpecTest::test_add_group": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBGroupSpecTest::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBGroupSpecTest::test_set_neurodata_type_inc": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBLinkSpecTest::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBNamespaceTest::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBRefSpecTests::test_constructor": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_spec.NWBRefSpecTests::test_wrong_reference_type": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_typemap_cache.TestTypemapCache::test_typemap_cache_disabled": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_typemap_cache.TestTypemapCache::test_typemap_cache_error_handling": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_zarr_arrays.TestZarrArrayElectrodes::test_electrodes_match_first_dimension": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_zarr_arrays.TestZarrArrayElectrodes::test_electrodes_match_second_dimension": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_zarr_arrays.TestZarrArrayNumSamples::test_get_timestamps": [
+"passed",
+"passed"
+],
+"pynwb:tests.unit.test_zarr_arrays.TestZarrArrayNumSamples::test_num_samples": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_compression_info.TestZarrCompressionInfo::test_info_display_format": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_compression_info.TestZarrCompressionInfo::test_info_with_consolidated_metadata": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_compression_info.TestZarrCompressionInfo::test_info_without_consolidated_metadata": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_fsspec_streaming.TestFSSpecStreaming::test_fsspec_streaming": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_fsspec_streaming.TestFSSpecStreaming::test_fsspec_streaming_via_read_nwb": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_fsspec_streaming.TestFSSpecStreaming::test_is_remote_with_consolidated": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_fsspec_streaming.TestFSSpecStreaming::test_is_remote_without_consolidated": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_fsspec_streaming.TestFSSpecStreaming::test_resolve_ref_self_reference_over_fsspec": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_fsspec_streaming.TestFSSpecStreaming::test_s3_open_with_consolidated_": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5ToZarrCSRMatrix::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5ToZarrDynamicTableC0::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5ToZarrDynamicTableC1::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5ToZarrNWBFile::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5toZarrBaz1::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5toZarrFooCase1::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5toZarrFooCase2::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5toZarrWithFilters::test_chunking": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5toZarrWithFilters::test_gzip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5toZarrWithFilters::test_maxshape": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5toZarrWithFilters::test_nofilters": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestHDF5toZarrWithFilters::test_shuffle": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToHDF5Baz1::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToHDF5CSRMatrix::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToHDF5DynamicTableC0::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToHDF5DynamicTableC1::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToHDF5FooCase1::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToHDF5FooCase2::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToHDF5NWBFile::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToZarrCSRMatrix::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToZarrDynamicTableC0::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToZarrDynamicTableC1::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToZarrFooCase1::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToZarrFooCase2::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrToZarrNWBFile::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_io_convert.TestZarrtoZarrBaz1::test_export_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIO::test_append_without_consolidated_metadata": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIO::test_default_namespace_hook_keeps_one_argument": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIO::test_read_cached_spec_stored_as_array_of_one": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIO::test_read_nwb": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIO::test_read_nwb_local_path_passes_no_storage_options": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIO::test_read_nwb_s3_uses_anonymous_storage_options": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIO::test_read_without_consolidated_metadata": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIO::test_read_write_without_consolidated_metadata": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIOCompoundDtype::test_compound_dtype_export_no_duplication": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIOCompoundDtype::test_write_dataset_compound_dtype": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIOCompoundReferenceExport::test_export_with_link_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_nwbzarrio.TestNWBZarrIOCompoundReferenceExport::test_validate_file_with_compound_reference_column": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_auto_shards_iterator": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_compound_tqdm": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_extra_keyword_argument_propagation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_mixed_iterator_pickleability": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_mixed_iterator_types": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_mixed_shard_alignment": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_parallel_write": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_shard_buffer_pieces[shape0-shards0-buffers0]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_shard_buffer_pieces[shape1-shards1-buffers1]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_shard_buffer_pieces[shape2-shards2-buffers2]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_sharded_iterator_write_routing[shape0-chunks0-shards0-buffers0]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_sharded_iterator_write_routing[shape1-chunks1-shards1-buffers1]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_sharded_iterator_write_routing[shape2-chunks2-shards2-buffers2]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_sharded_iterator_write_routing[shape3-chunks3-shards3-buffers3]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_sharded_iterator_write_routing[shape4-chunks4-shards4-buffers4]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_sharded_iterator_write_routing[shape5-chunks5-shards5-buffers5]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_sharded_iterator_write_routing[shape6-chunks6-shards6-buffers6]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_sharded_iterator_write_routing[shape7-chunks7-shards7-buffers7]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_sharded_iterator_write_routing[shape8-chunks8-None-buffers8]": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_parallel_write::test_simple_tqdm": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_from_h5py_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_from_h5py_dataset_bytes_fillvalue": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_from_h5py_dataset_explicit_codecs_override_inferred_codecs": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_hdf5_to_zarr_filters_bitshuffle": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_hdf5_to_zarr_filters_blosclz": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_hdf5_to_zarr_filters_gzip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_hdf5_to_zarr_filters_lz4": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_hdf5_to_zarr_filters_lzf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_hdf5_to_zarr_filters_other_unsupported": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_hdf5_to_zarr_filters_scaleoffset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_hdf5_to_zarr_filters_shuffle": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_hdf5_to_zarr_filters_zstd": [
+"skipped",
+"skipped"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_is_h5py_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIO::test_zarr_data_io_get_io_params": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIODeprecatedCompressor::test_compressor_false_raises": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIODeprecatedCompressor::test_compressor_raises": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIOSharding::test_auto_shards": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIOSharding::test_invalid_shards_string": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIOSharding::test_shards_and_chunks_stored_in_io_settings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIOSharding::test_shards_not_multiple_of_chunks_raises": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrdataio.TestZarrDataIOSharding::test_shards_without_chunks_warns": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_append_external_link_copy_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_append_external_link_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_attr_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_basic": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_basic_container": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_cache_spec_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_cache_spec_disabled": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_cache_spec_enabled": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_cache_spec_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_container_part": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_container_unknown": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_export_dset_refs": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_export_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_export_root_level_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_external_link_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_external_link_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_external_link_link": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_non_Zarr_src_link_data_true": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_non_manager_container": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_pop_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_pop_linked_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_soft_link_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_soft_link_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_soft_links_group_after_write": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestExportZarrToZarr::test_wrong_mode": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_copy_dataset_zarrdataio_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_copy_zarr_dataset_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_get_builder_exists_on_disk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_get_written": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_link_dataset_zarrdataio_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_link_zarr_dataset_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_list_fill_empty": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_list_fill_empty_no_dtype": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_pass_through_of_recommended_chunks": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attribute_write_unsupported_list_of_types": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_nan_inf_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_1Darray_of_floats": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_3Darray_of_floats": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_list_of_bytes": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_list_of_ints": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_list_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_reference_to_datasetbuilder": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_reference_to_referencebuilder": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_scalar_float": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_scalar_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_scalar_ndarray": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_scalar_str": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_set_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_tuple_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_attributes_write_unsupported_scalar_type": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_auto_shards": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_data_chunk_iterator": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_data_chunk_iterator_with_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_iterable": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_iterable_multidimensional_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_iterable_multidimensional_array_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_list": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_list_chunked": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_list_compress": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_list_compress_and_filter": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_list_fillvalue": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_list_sharded": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_scalar": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_dataset_string": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_nested_structured_array_table": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_write_structured_array_table": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_zarrdataio_array_conversion_datachunkiterator": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_zarrdataio_array_conversion_list": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_zarrdataio_array_conversion_numpy": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_zarrdataio_disable_compressor": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriteUnit::test_zarrdataio_enable_default_compressor": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_cache_spec": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_cache_spec_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_cache_spec_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_cannot_read": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_load_namespaces_io": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_builder_excludes_specifications": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_link": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_link_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_reference_compound_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_reference_compound_resolves_to_a_record": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_read_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_write_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_write_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_write_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_write_link_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_write_links": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_write_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_write_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_write_references_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.BaseTestZarrWriter::test_write_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestCompoundStringWidthCheck::test_reference_compound_field_wider_than_existing_raises": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestCompoundStringWidthCheck::test_text_field_that_fits_is_written": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestCompoundStringWidthCheck::test_text_field_wider_than_existing_raises": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestConsolidateMetadata::test_force_open_without_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestConsolidateMetadata::test_force_open_without_consolidated_fails": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestConsolidateMetadata::test_get_store_path_deep": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestConsolidateMetadata::test_get_store_path_shallow": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestConsolidateMetadata::test_is_remote_local_with_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestConsolidateMetadata::test_is_remote_local_without_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestCopyArray::test_copy_multichunk_numeric": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestCopyArray::test_copy_object_becomes_stringdtype": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestCopyArray::test_copy_scalar": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestDatasetOfReferences::test_append_references": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestDimensionLabels::test_build": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportThroughSymlinkedPath::test_export_through_symlinked_path_copies_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_append_external_link_copy_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_append_external_link_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_attr_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_basic": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_basic_container": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_cache_spec_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_cache_spec_disabled": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_cache_spec_enabled": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_cache_spec_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_container_part": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_container_unknown": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_export_dset_refs": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_export_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_export_root_level_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_external_link_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_external_link_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_external_link_link": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_non_Zarr_src_link_data_true": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_non_manager_container": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_pop_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_pop_linked_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_soft_link_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_soft_link_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_soft_links_group_after_write": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrDefaultStore::test_wrong_mode": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_append_external_link_copy_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_append_external_link_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_attr_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_basic": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_basic_container": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_cache_spec_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_cache_spec_disabled": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_cache_spec_enabled": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_cache_spec_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_container_part": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_container_unknown": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_export_dset_refs": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_export_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_export_root_level_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_external_link_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_external_link_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_external_link_link": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_non_Zarr_src_link_data_true": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_non_manager_container": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_pop_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_pop_linked_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_soft_link_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_soft_link_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_soft_links_group_after_write": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrLocalStore::test_wrong_mode": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_append_external_link_copy_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_append_external_link_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_attr_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_basic": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_basic_container": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_cache_spec_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_cache_spec_disabled": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_cache_spec_enabled": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_cache_spec_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_container_part": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_container_unknown": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_export_dset_refs": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_export_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_export_root_level_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_external_link_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_external_link_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_external_link_link": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_non_Zarr_src_link_data_true": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_non_manager_container": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_pop_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_pop_linked_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_soft_link_data": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_soft_link_group": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_soft_links_group_after_write": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestExportZarrToZarrSubdirectory::test_wrong_mode": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestGenerateDatasetHtml::test_generate_dataset_html_basic": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestGenerateDatasetHtml::test_generate_dataset_html_no_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestGenerateDatasetHtml::test_generate_dataset_html_non_zarr_object": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestGenerateDatasetHtml::test_generate_dataset_html_with_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestHDMFZarrArray::test_numeric_array_preserves_zarr_array_behavior": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestHDMFZarrArray::test_string_array_decodes_lazily_and_preserves_dimensions": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestHDMFZarrArray::test_string_array_is_not_materialized_when_wrapped": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestHDMFZarrArray::test_string_array_rejects_copy_false_array_conversion": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestHDMFZarrArray::test_zero_dimensional_result_is_unwrapped": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestNonUTF8BytesDataset::test_list_names_the_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestNonUTF8BytesDataset::test_scalar_names_the_dataset": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestNonUTF8BytesDataset::test_utf8_bytes_are_written_as_text": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestOverwriteExistingFile::test_force_overwrite_when_dir_exists": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestOverwriteExistingFile::test_force_overwrite_when_file_exists": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathNormalization::test_local_paths_made_absolute": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathNormalization::test_protocol_urls_unchanged": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_cache_spec": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_cache_spec_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_cache_spec_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_cannot_read": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_load_namespaces_io": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_builder_excludes_specifications": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_link": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_link_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_reference_compound_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_reference_compound_resolves_to_a_record": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_read_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_write_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_write_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_write_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_write_link_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_write_links": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_write_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_write_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_write_references_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestPathlib::test_write_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestRemoteStoreWithoutFsspec::test_open_remote_url_without_fsspec": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveCompoundDtype::test_resolve_compound_dtype_keeps_unsigned_field": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveCompoundDtype::test_resolve_compound_dtype_matches_hdf5": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveCompoundDtype::test_resolve_integer_aliases": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveCompoundDtype::test_resolve_unknown_compound_field_raises": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveCompoundDtype::test_resolve_unknown_scalar_dtype_still_falls_back": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveCompoundDtype::test_write_compound_dtype_preserves_unsigned_field": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveRef::test_resolve_self_reference_bad_path": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveRef::test_resolve_self_reference_to_object": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveRef::test_resolve_self_reference_to_root": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveRemoteSource::test_query_string_reattached": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveRemoteSource::test_rejects_absolute_source": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveRemoteSource::test_rejects_leaving_bucket_or_host": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveRemoteSource::test_same_store": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestResolveRemoteSource::test_sibling_store": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestScalarDataset::test_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestScalarDataset::test_compound_with_reference_field_read": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestScalarDataset::test_compound_with_reference_field_write": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestScalarDataset::test_numeric_and_string": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestScalarDataset::test_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestStringDatasetRead::test_1d_is_lazily_decoded_to_object_str": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestStringDatasetRead::test_2d_supports_multidimensional_indexing": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_copy_dataset_zarrdataio_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_copy_zarr_dataset_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_get_builder_exists_on_disk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_get_written": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_link_dataset_zarrdataio_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_link_zarr_dataset_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_list_fill_empty": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_list_fill_empty_no_dtype": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_pass_through_of_recommended_chunks": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attribute_write_unsupported_list_of_types": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_nan_inf_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_1Darray_of_floats": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_3Darray_of_floats": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_list_of_bytes": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_list_of_ints": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_list_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_reference_to_datasetbuilder": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_reference_to_referencebuilder": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_scalar_float": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_scalar_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_scalar_ndarray": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_scalar_str": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_set_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_tuple_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_attributes_write_unsupported_scalar_type": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_auto_shards": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_data_chunk_iterator": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_data_chunk_iterator_with_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_iterable": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_iterable_multidimensional_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_iterable_multidimensional_array_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_list": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_list_chunked": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_list_compress": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_list_compress_and_filter": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_list_fillvalue": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_list_sharded": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_scalar": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_dataset_string": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_nested_structured_array_table": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_write_structured_array_table": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_zarrdataio_array_conversion_datachunkiterator": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_zarrdataio_array_conversion_list": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_zarrdataio_array_conversion_numpy": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_zarrdataio_disable_compressor": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitDefaultStore::test_zarrdataio_enable_default_compressor": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_copy_dataset_zarrdataio_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_copy_zarr_dataset_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_get_builder_exists_on_disk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_get_written": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_link_dataset_zarrdataio_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_link_zarr_dataset_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_list_fill_empty": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_list_fill_empty_no_dtype": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_pass_through_of_recommended_chunks": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attribute_write_unsupported_list_of_types": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_nan_inf_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_1Darray_of_floats": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_3Darray_of_floats": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_list_of_bytes": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_list_of_ints": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_list_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_reference_to_datasetbuilder": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_reference_to_referencebuilder": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_scalar_float": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_scalar_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_scalar_ndarray": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_scalar_str": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_set_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_tuple_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_attributes_write_unsupported_scalar_type": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_auto_shards": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_data_chunk_iterator": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_data_chunk_iterator_with_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_iterable": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_iterable_multidimensional_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_iterable_multidimensional_array_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_list": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_list_chunked": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_list_compress": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_list_compress_and_filter": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_list_fillvalue": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_list_sharded": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_scalar": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_dataset_string": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_nested_structured_array_table": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_write_structured_array_table": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_zarrdataio_array_conversion_datachunkiterator": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_zarrdataio_array_conversion_list": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_zarrdataio_array_conversion_numpy": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_zarrdataio_disable_compressor": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitLocalStore::test_zarrdataio_enable_default_compressor": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_copy_dataset_zarrdataio_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_copy_zarr_dataset_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_get_builder_exists_on_disk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_get_written": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_link_dataset_zarrdataio_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_link_zarr_dataset_input": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_list_fill_empty": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_list_fill_empty_no_dtype": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_pass_through_of_recommended_chunks": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attribute_write_unsupported_list_of_types": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_nan_inf_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_1Darray_of_floats": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_3Darray_of_floats": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_list_of_bytes": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_list_of_ints": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_list_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_reference_to_datasetbuilder": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_reference_to_referencebuilder": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_scalar_float": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_scalar_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_scalar_ndarray": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_scalar_str": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_set_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_tuple_of_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_attributes_write_unsupported_scalar_type": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_auto_shards": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_data_chunk_iterator": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_data_chunk_iterator_with_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_iterable": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_iterable_multidimensional_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_iterable_multidimensional_array_compression": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_list": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_list_chunked": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_list_compress": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_list_compress_and_filter": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_list_fillvalue": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_list_sharded": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_scalar": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_dataset_string": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_nested_structured_array_table": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_write_structured_array_table": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_zarrdataio_array_conversion_datachunkiterator": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_zarrdataio_array_conversion_list": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_zarrdataio_array_conversion_numpy": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_zarrdataio_disable_compressor": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriteUnitSubdirectory::test_zarrdataio_enable_default_compressor": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_cache_spec": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_cache_spec_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_cache_spec_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_cannot_read": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_load_namespaces_io": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_builder_excludes_specifications": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_link": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_link_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_reference_compound_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_reference_compound_resolves_to_a_record": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_read_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_write_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_write_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_write_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_write_link_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_write_links": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_write_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_write_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_write_references_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterDefaultStore::test_write_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_cache_spec": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_cache_spec_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_cache_spec_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_cannot_read": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_load_namespaces_io": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_builder_excludes_specifications": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_link": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_link_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_reference_compound_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_reference_compound_resolves_to_a_record": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_read_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_write_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_write_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_write_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_write_link_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_write_links": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_write_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_write_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_write_references_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterLocalStore::test_write_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_cache_spec": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_cache_spec_consolidated": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_cache_spec_no_consolidation": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_cannot_read": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_load_namespaces_io": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_builder_excludes_specifications": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_link": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_link_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_reference_compound_buf": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_reference_compound_resolves_to_a_record": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_read_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_write_chunk": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_write_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_write_int": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_write_link_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_write_links": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_write_reference": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_write_reference_compound": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_write_references_roundtrip": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrio.TestZarrWriterSubdirectory::test_write_strings": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestPickleGateOnCachedSpecs::test_allow_pickle_does_not_permit_a_pickled_spec": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestPickleGateOnOpenedArrays::test_group_member": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestPickleGateOnOpenedArrays::test_link_to_an_array_group_iteration_does_not_visit": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_device_name": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_electrode_group_name": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_electrodes_columns": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_electrodes_group_column": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_ephys_data_shape": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_ephys_data_values": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_ephys_exists": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_ephys_timestamps": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_experiment_description": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_identifier": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_institution": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_is_zarr_v2_file": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_lab": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_n_devices": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_n_electrode_groups": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_n_electrodes": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_n_units": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_pickle_codecs_require_explicit_opt_in": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_read_without_consolidated_metadata": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_session_description": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_session_id": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_session_start_time": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_subject_age": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_subject_date_of_birth": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_subject_exists": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_subject_id": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_subject_sex": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_subject_species": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_timestamps_reference_time": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_units_exists": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_units_quality_column": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2BackwardCompat::test_units_spike_times": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2CachedNamespaces::test_every_cached_namespace_has_a_schema": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2CachedNamespaces::test_reading_reports_no_unreadable_cached_namespace": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ConsolidatedMetadata::test_read_without_consolidated_metadata": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ConversionRefusesToDropEntries::test_convert_to_v3_raises_and_writes_nothing": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ConversionRefusesToDropEntries::test_fallback_read_warning_as_error_propagates": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ConversionRefusesToDropEntries::test_intact_fixture_skips_nothing": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ConversionRefusesToDropEntries::test_reading_records_the_skipped_entry_and_continues": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_electrodes_columns": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_electrodes_group_column": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_ephys_data_values": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_ephys_data_values_match_v2": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_ephys_exists": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_ephys_timestamps": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_experiment_description": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_exported_file_is_zarr_v3": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_identifier": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_instance_export_to_v3": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_institution": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_lab": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_n_devices": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_n_electrode_groups": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_n_electrodes": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_n_units": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_read_nwb_from_to_v3": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_session_description": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_session_id": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_session_start_time": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_subject_date_of_birth": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_subject_id": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_subject_species": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_timestamps_reference_time": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_units_exists": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_units_quality_column": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ExportToV3::test_units_spike_times": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ObjectChunkDecoding::test_compound_dtype_with_an_object_field": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ObjectChunkDecoding::test_missing_numeric_chunks_use_declared_fill_value": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ObjectChunkDecoding::test_missing_object_chunk_uses_declared_fill_value": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ObjectChunkDecoding::test_multichunk_2d_vlen_utf8_array": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ObjectChunkDecoding::test_pickle_codecs_are_rejected_by_default": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ReadWithV3Backend::test_append_mode_raises_hint": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ReadWithV3Backend::test_load_namespaces_path_raises_hint": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ReadWithV3Backend::test_nwbzarrio_default_raises_hint": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ReadWithV3Backend::test_nwbzarrio_no_namespaces_raises_hint": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ReadWithV3Backend::test_plain_zarrio_message_stays_in_hdmf_layer": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ReadWithV3Backend::test_read_builder_path_raises_hint": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ReadWithV3Backend::test_supplied_manager_without_consolidated_metadata_raises_at_open": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ReadWithV3Backend::test_write_into_zarr_v2_group_is_refused": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestV2ReferenceToUndecodableArray::test_ragged_column_stored_with_pickle": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zarrv2_backward_compat.TestZarrV2FileDetection::test_protocol_urls_use_zarr_open_without_storage_options": [
+"passed",
+"passed"
+],
+"hdmf-zarr:tests.unit.test_zindi_interop.TestZindiInterop::test_read_zindi_store": [
+"skipped",
+"skipped"
+]
+}

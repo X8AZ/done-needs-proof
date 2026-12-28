@@ -1,0 +1,116 @@
+== without the patch
+HDF5IO tuple (1, 2.7) -> [1, 2] (int64)
+HDF5IO ragged rows [1, 2], [2.5] -> [1, 2, 2] (int64)
+HDF5IO ragged rows [1, 2], ['a'] -> ValueError: invalid literal for int() with base 10: 'a'
+HDF5IO from_dataframe, object column 1, 2.7 -> [1, 2] (int64)
+HDF5IO H5DataIO([1, 2.7]) -> [1, 2] (int64)
+HDF5IO DataChunkIterator(iter([1, 2.7]), buffer_size=1) -> [1, 2] (int64)
+HDF5IO [1, 2.5, 2**70] -> OverflowError: Python int too large to convert to C long
+HDF5IO [1, Decimal('2.7')] -> [1, 2] (int64)
+HDF5IO [1, Fraction(5, 2)] -> [1, 2] (int64)
+HDF5IO [1, datetime] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'datetime.datetime'
+HDF5IO [1, timedelta64 5 s] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'datetime.timedelta'
+HDF5IO [1.5, timedelta64 5 s] -> [1.5, 5.0] (float64)
+HDF5IO [timedelta64 5 s, 1] -> Exception: Could not create dataset c in / with shape (2,), dtype <class 'numpy.timedelta64'>, and iosettings {'maxshape': (None,), 'chunks': (2,)}. No conversion path for dtype: dtype('<m8') <- No conversion path for dtype: dtype('<m8')
+HDF5IO [1, complex64 1+2j] -> [1, 1] (int64)
+HDF5IO [1.5, longdouble 2.5] -> [1.5, 2.5] (float64)
+HDF5IO [float16 1, 70000] -> [1.0, inf] (float16)
+HDF5IO [IntEnum, 2.5] -> Exception: Could not create dataset c in / with shape (2,), dtype <enum 'Level'>, and iosettings {'maxshape': (None,), 'chunks': (2,)}. Object dtype dtype('O') has no native HDF5 equivalent <- Object dtype dtype('O') has no native HDF5 equivalent
+HDF5IO [2, IntEnum] -> [2, 1] (int64)
+HDF5IO [1, 0-d array 2.5] -> [1, 2] (int64)
+HDF5IO [1, np.str_ '2'] -> [1, 2] (int64)
+HDF5IO [1, b'2'] -> [1, 2] (int64)
+HDF5IO [1.5, 'nan'] -> [1.5, nan] (float64)
+HDF5IO [1.5, pd.NA] -> TypeError: float() argument must be a string or a real number, not 'NAType'
+HDF5IO [[1, 2], ['a', 'b']] -> ValueError: invalid literal for int() with base 10: 'a'
+HDF5IO [[1, 2], array [1.5, 2.5]] -> [[1, 2], [1, 2]] (int64)
+HDF5IO [True, uint8 200] -> [True, True] (bool)
+HDF5IO [int32 -1, uint32 2**32 - 1] -> OverflowError: Python integer 4294967295 out of bounds for int32
+HDF5IO attribute [1, 2.7] -> [1.  2.7]
+HDF5IO attribute [1, 'a'] -> RuntimeError: unable to write attribute 'attr' on object '/' <- No conversion path for dtype: dtype('<U21')
+ZarrIO tuple (1, 2.7) -> [1, 2] (int64)
+ZarrIO ragged rows [1, 2], [2.5] -> [1, 2, 2] (int64)
+ZarrIO ragged rows [1, 2], ['a'] -> ValueError: invalid literal for int() with base 10: 'a'
+ZarrIO from_dataframe, object column 1, 2.7 -> [1, 2] (int64)
+ZarrIO DataChunkIterator(iter([1, 2.7]), buffer_size=1) -> [1, 2] (int64)
+ZarrIO [1, 2.5, 2**70] -> OverflowError: Python int too large to convert to C long
+ZarrIO [1, Decimal('2.7')] -> [1, 2] (int64)
+ZarrIO [1, Fraction(5, 2)] -> [1, 2] (int64)
+ZarrIO [1, datetime] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'datetime.datetime'
+ZarrIO [1, timedelta64 5 s] -> [1, 5] (int64)
+ZarrIO [1.5, timedelta64 5 s] -> [1.5, 5.0] (float64)
+ZarrIO [timedelta64 5 s, 1] -> [5, 1] (timedelta64)
+ZarrIO [1, complex64 1+2j] -> [1, 1] (int64)
+ZarrIO [1.5, longdouble 2.5] -> [1.5, 2.5] (float64)
+ZarrIO [float16 1, 70000] -> [1.0, inf] (float16)
+ZarrIO [IntEnum, 2.5] -> ValueError: Zarr data type resolution from object failed. Attempted to resolve a zarr data type from a numpy "Object" data type, which is ambiguous, as multiple zarr data types can be represented by the numpy "Object" data type. In this case you should construct your array by providing a specific Zarr da
+ZarrIO [2, IntEnum] -> [2, 1] (int64)
+ZarrIO [1, 0-d array 2.5] -> [1, 2] (int64)
+ZarrIO [1, np.str_ '2'] -> [1, 2] (int64)
+ZarrIO [1, b'2'] -> [1, 2] (int64)
+ZarrIO [1.5, 'nan'] -> [1.5, nan] (float64)
+ZarrIO [1.5, pd.NA] -> TypeError: float() argument must be a string or a real number, not 'NAType'
+ZarrIO [[1, 2], ['a', 'b']] -> ValueError: invalid literal for int() with base 10: 'a'
+ZarrIO [[1, 2], array [1.5, 2.5]] -> [[1, 2], [1, 2]] (int64)
+ZarrIO [True, uint8 200] -> [True, True] (bool)
+ZarrIO [int32 -1, uint32 2**32 - 1] -> OverflowError: Python integer 4294967295 out of bounds for int32
+ZarrIO attribute [1, 2.7] -> [1, 2.7]
+ZarrIO attribute [1, 'a'] -> [1, 'a']
+== with the patch
+HDF5IO tuple (1, 2.7) -> [1.0, 2.7] (float64)
+HDF5IO ragged rows [1, 2], [2.5] -> [1.0, 2.0, 2.5] (float64)
+HDF5IO ragged rows [1, 2], ['a'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+HDF5IO from_dataframe, object column 1, 2.7 -> [1.0, 2.7] (float64)
+HDF5IO H5DataIO([1, 2.7]) -> [1.0, 2.7] (float64)
+HDF5IO DataChunkIterator(iter([1, 2.7]), buffer_size=1) -> [1, 2] (int64)
+HDF5IO [1, 2.5, 2**70] -> [1.0, 2.5, 1.1805916207174113e+21] (float64)
+HDF5IO [1, Decimal('2.7')] -> [1, 2] (int64)
+HDF5IO [1, Fraction(5, 2)] -> [1, 2] (int64)
+HDF5IO [1, datetime] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'datetime.datetime'
+HDF5IO [1, timedelta64 5 s] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'datetime.timedelta'
+HDF5IO [1.5, timedelta64 5 s] -> [1.5, 5.0] (float64)
+HDF5IO [timedelta64 5 s, 1] -> Exception: Could not create dataset c in / with shape (2,), dtype <class 'numpy.timedelta64'>, and iosettings {'maxshape': (None,), 'chunks': (2,)}. No conversion path for dtype: dtype('<m8') <- No conversion path for dtype: dtype('<m8')
+HDF5IO [1, complex64 1+2j] -> [(1+0j), (1+2j)] (complex128)
+HDF5IO [1.5, longdouble 2.5] -> [np.longdouble('1.5'), np.longdouble('2.5')] (float128)
+HDF5IO [float16 1, 70000] -> [1.0, 70000.0] (float64)
+HDF5IO [IntEnum, 2.5] -> Exception: Could not create dataset c in / with shape (2,), dtype <enum 'Level'>, and iosettings {'maxshape': (None,), 'chunks': (2,)}. Object dtype dtype('O') has no native HDF5 equivalent <- Object dtype dtype('O') has no native HDF5 equivalent
+HDF5IO [2, IntEnum] -> [2, 1] (int64)
+HDF5IO [1, 0-d array 2.5] -> [1.0, 2.5] (float64)
+HDF5IO [1, np.str_ '2'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+HDF5IO [1, b'2'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+HDF5IO [1.5, 'nan'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+HDF5IO [1.5, pd.NA] -> TypeError: float() argument must be a string or a real number, not 'NAType'
+HDF5IO [[1, 2], ['a', 'b']] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+HDF5IO [[1, 2], array [1.5, 2.5]] -> [[1.0, 2.0], [1.5, 2.5]] (float64)
+HDF5IO [True, uint8 200] -> [1, 200] (uint8)
+HDF5IO [int32 -1, uint32 2**32 - 1] -> [-1, 4294967295] (int64)
+HDF5IO attribute [1, 2.7] -> [1.  2.7]
+HDF5IO attribute [1, 'a'] -> BuildError: root (root): could not convert attr for Foo root <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+ZarrIO tuple (1, 2.7) -> [1.0, 2.7] (float64)
+ZarrIO ragged rows [1, 2], [2.5] -> [1.0, 2.0, 2.5] (float64)
+ZarrIO ragged rows [1, 2], ['a'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+ZarrIO from_dataframe, object column 1, 2.7 -> [1.0, 2.7] (float64)
+ZarrIO DataChunkIterator(iter([1, 2.7]), buffer_size=1) -> [1, 2] (int64)
+ZarrIO [1, 2.5, 2**70] -> [1.0, 2.5, 1.1805916207174113e+21] (float64)
+ZarrIO [1, Decimal('2.7')] -> [1, 2] (int64)
+ZarrIO [1, Fraction(5, 2)] -> [1, 2] (int64)
+ZarrIO [1, datetime] -> TypeError: int() argument must be a string, a bytes-like object or a real number, not 'datetime.datetime'
+ZarrIO [1, timedelta64 5 s] -> [1, 5] (int64)
+ZarrIO [1.5, timedelta64 5 s] -> [1.5, 5.0] (float64)
+ZarrIO [timedelta64 5 s, 1] -> [5, 1] (timedelta64)
+ZarrIO [1, complex64 1+2j] -> [(1+0j), (1+2j)] (complex128)
+ZarrIO [1.5, longdouble 2.5] -> ValueError: No Zarr data type found that matches dtype 'dtype('float128')'
+ZarrIO [float16 1, 70000] -> [1.0, 70000.0] (float64)
+ZarrIO [IntEnum, 2.5] -> ValueError: Zarr data type resolution from object failed. Attempted to resolve a zarr data type from a numpy "Object" data type, which is ambiguous, as multiple zarr data types can be represented by the numpy "Object" data type. In this case you should construct your array by providing a specific Zarr da
+ZarrIO [2, IntEnum] -> [2, 1] (int64)
+ZarrIO [1, 0-d array 2.5] -> [1.0, 2.5] (float64)
+ZarrIO [1, np.str_ '2'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+ZarrIO [1, b'2'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+ZarrIO [1.5, 'nan'] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+ZarrIO [1.5, pd.NA] -> TypeError: float() argument must be a string or a real number, not 'NAType'
+ZarrIO [[1, 2], ['a', 'b']] -> Exception: could not resolve dtype for VectorData 'c': Cannot infer dtype of list or tuple that contains both numbers and strings. <- Cannot infer dtype of list or tuple that contains both numbers and strings.
+ZarrIO [[1, 2], array [1.5, 2.5]] -> [[1.0, 2.0], [1.5, 2.5]] (float64)
+ZarrIO [True, uint8 200] -> [1, 200] (uint8)
+ZarrIO [int32 -1, uint32 2**32 - 1] -> [-1, 4294967295] (int64)
+ZarrIO attribute [1, 2.7] -> [1, 2.7]
+ZarrIO attribute [1, 'a'] -> BuildError: root (root): could not convert attr for Foo root <- Cannot infer dtype of list or tuple that contains both numbers and strings.

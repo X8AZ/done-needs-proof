@@ -28,11 +28,11 @@
       "claim": "In the recorded runs of the project's whole tests folder no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
       "cmd": "python compare.py",
       "expect_all": [
-        "before: 1975 passed, 0 failed, 82 skipped, 1 xfailed, 0 xpassed",
-        "after: 1976 passed, 0 failed, 82 skipped, 1 xfailed, 0 xpassed",
-        "ids whose outcome changed: 0",
-        "ids that disappeared: 0",
-        "new ids: tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec_mixed_list (passed)"
+        "outcomes.json before: 1975 passed, 0 failed, 82 skipped, 1 xfailed, 0 xpassed",
+        "outcomes.json after: 1976 passed, 0 failed, 82 skipped, 1 xfailed, 0 xpassed",
+        "outcomes.json ids whose outcome changed: 0",
+        "outcomes.json ids that disappeared: 0",
+        "outcomes.json new ids: tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec_mixed_list (passed)"
       ],
       "control": {
         "file": "outcomes.json",
@@ -40,6 +40,23 @@
         "replace": "\"tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "HDMF-1646-3",
+      "claim": "In the recorded runs of the test suites of PyNWB (unit and integration) and hdmf-zarr on unpatched and patched hdmf no test id changed outcome (this recounts the record, it does not re-run the suites)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "downstream_outcomes.json before: 1469 passed, 0 failed, 26 skipped, 0 xfailed, 0 xpassed",
+        "downstream_outcomes.json after: 1469 passed, 0 failed, 26 skipped, 0 xfailed, 0 xpassed",
+        "downstream_outcomes.json ids whose outcome changed: 0",
+        "downstream_outcomes.json ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "downstream_outcomes.json",
+        "find": "\"pynwb:tests.unit.test_base.TestProcessingModule::test_getitem\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"pynwb:tests.unit.test_base.TestProcessingModule::test_getitem\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6 (second agent)"
     }
   ]
 }

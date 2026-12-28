@@ -18,8 +18,8 @@
   "cause": "ObjectMapper.__check_edgecases (src/hdmf/build/objectmapper.py) infers the dtype of a list or tuple from its first element when the spec has no dtype or dtype 'numeric'. The backend creates the dataset with that dtype and casts the other elements to it.",
   "patch": {
     "diff": "patch.diff",
-    "source": "src/hdmf/build/objectmapper.py: 35 lines added, 1 removed",
-    "test": "tests/unit/build_tests/test_convert_dtype.py: 35 lines added (one test)"
+    "source": "src/hdmf/build/objectmapper.py: 38 lines added, 1 removed",
+    "test": "tests/unit/build_tests/test_convert_dtype.py: 38 lines added (one test)"
   },
   "environment": {
     "python": "3.13.18, Linux x86_64",
@@ -28,29 +28,74 @@
   },
   "suite": {
     "command": "python -m pytest -p no:cacheprovider tests -q -rf --junitxml=FILE",
-    "scope": "the whole tests folder, one process; the example gallery (test_gallery.py) was not run",
+    "scope": "the whole tests folder, one process; the example gallery (test_gallery.py) was run separately, see review",
     "baseline": {"passed": 1975, "failed": 0, "skipped": 82, "xfailed": 1, "seconds": 36},
     "after": {"passed": 1976, "failed": 0, "skipped": 82, "xfailed": 1, "seconds": 27},
     "ids_whose_outcome_changed": 0,
     "ids_that_disappeared": 0,
-    "new_ids": ["tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec_mixed_list"],
+    "new_ids": [
+      "tests.unit.build_tests.test_convert_dtype.TestConvertDtype::test_no_spec_mixed_list"
+    ],
     "regressions": 0,
-    "skipped_because": "66 need LinkML (term sets), 6 the ROS3 driver, 1 pyarrow, the rest are version-specific or marked unsupported by the project"
+    "skipped_because": "66 need LinkML (term sets), 6 the ROS3 driver, 1 pyarrow, the rest are version-specific or marked unsupported by the project",
+    "after_note": "first run on the patch before the review's correction; re-run on the corrected patch with the same outcome for every test id"
   },
   "new_test_without_the_fix": "fails: the new test file on the unpatched source gives 39 passed and test_no_spec_mixed_list failed",
   "downstream": {
-    "what": "PyNWB's tests/unit and tests/integration at commit ad05f8c5342f, with the pynwb 4.3.0 wheel, run on the patched hdmf",
-    "result": "846 passed, 0 failed, 14 skipped",
-    "compared_with": "the unpatched-hdmf 6.3.0 baseline recorded in ../pynwb_2220/outcomes.json for the same two folders (source checkout of pynwb, another environment)",
-    "outcomes": "pynwb_outcomes.json: the same 860 test ids; 7 outcomes differ, all in tests of Zarr reading, because hdmf-zarr was installed here and not in that baseline (6 skipped became passed, 1 passed became skipped)"
+    "what": "tests/unit and tests/integration of PyNWB at commit ad05f8c5342f15d9f7bb4a9e0011f5fc6e51cb94 with the pynwb 4.3.0 wheel, and tests/unit of the hdmf-zarr 0.14.1 source release; run by the second agent on unpatched and patched hdmf in one environment",
+    "pynwb": {
+      "before": {"passed": 846, "failed": 0, "skipped": 14},
+      "after": {"passed": 846, "failed": 0, "skipped": 14}
+    },
+    "hdmf_zarr": {
+      "before": {"passed": 623, "failed": 0, "skipped": 12},
+      "after": {"passed": 623, "failed": 0, "skipped": 12}
+    },
+    "ids_whose_outcome_changed": 0,
+    "outcomes": "downstream_outcomes.json, recounted by compare.py"
   },
   "style": "ruff check src tests: all checks passed. codespell on the two changed files: nothing reported.",
   "other_inputs": "other_inputs.txt: 19 more lists on HDF5 and Zarr and two timings, before and after, one run each on a busy machine",
   "not_done": [
-    "None mixed with bool, strings before numbers, a warning on conversion: see NOTE.md",
+    "None mixed with bool, strings before numbers, Decimal and Fraction, DataChunkIterator, a warning on conversion: see NOTE.md",
     "CHANGELOG.md line, which needs a pull request number",
     "no check for an existing pull request",
-    "no review by a person or a second agent"
+    "no review by a person"
   ],
-  "sent_upstream": false
+  "sent_upstream": false,
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "patch.diff treated np.timedelta64 as a number, because numpy makes it a subclass of np.signedinteger. [1.5, timedelta64] was stored as [1.5, 5.0] without the patch and raised a numpy promotion error with it; [1, timedelta64] on Zarr changed from an int64 to a timedelta64 column. Three source lines and two test cases added; both lists now behave as without the patch.",
+      "NOTE.md did not say that attributes are affected ([1, 'a'] for a 'numeric' attribute was kept on Zarr and now raises), that [1.5, 'nan'] was stored as meant and now raises, that longdouble mixed with float now raises on Zarr, or that Decimal, Fraction and DataChunkIterator still lose values silently. Added.",
+      "The PyNWB run was compared with a baseline from another environment. Replaced by runs before and after in one environment, plus hdmf-zarr's own tests; claim HDMF-1646-3 recounts them."
+    ],
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment with the recorded versions of numpy, pandas, h5py, hdmf-zarr, pynwb, scipy and tqdm",
+    "reproduce": {
+      "without_patch": "exit 1, 3 FAIL lines of 5",
+      "with_patch": "exit 0, 5 ok lines of 5"
+    },
+    "regression_test": {
+      "without_source_change": "fails",
+      "with_patch": "passes"
+    },
+    "suite": {
+      "before": {"passed": 1975, "failed": 0, "skipped": 82, "xfailed": 1},
+      "after": {"passed": 1976, "failed": 0, "skipped": 82, "xfailed": 1},
+      "compared_with_outcomes_json": "the same outcome for every test id, before and after, on the first and on the corrected patch"
+    },
+    "gallery": "python test_gallery.py: 'Ran 7 tests - OK' before and after; the term set example skips itself without LinkML",
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "output": "review_inputs.txt",
+      "count": 29,
+      "note": "27 columns and 2 attributes, on HDF5 and Zarr except H5DataIO, which is HDF5 only"
+    },
+    "other_inputs": "re-run both ways on the corrected patch: the same stored values as other_inputs.txt; its timings are from the first version",
+    "timing": "python process time to infer the type, three runs each on a busy machine: 1,000,000 floats 0.12-0.14 s before, 0.39-0.41 s after; 1,000,000 lists of three floats 0.62-0.64 s before, 1.45-1.77 s after",
+    "right_place": "Yes for lists: every list whose spec has no dtype or 'numeric' gets its type in this method, for all backends. It is not a cure for the general habit of typing by first element, which remains in HDF5IO.get_type and DataChunkIterator. Raising for strings, not warning, is a choice for the maintainers.",
+    "existing_fix": "not checked, as instructed for this job"
+  }
 }

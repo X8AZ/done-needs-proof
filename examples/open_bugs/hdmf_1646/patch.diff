@@ -1,8 +1,8 @@
 diff --git a/src/hdmf/build/objectmapper.py b/src/hdmf/build/objectmapper.py
-index dc3bfdc..f4202fd 100644
+index dc3bfdc..a83fc6a 100644
 --- a/src/hdmf/build/objectmapper.py
 +++ b/src/hdmf/build/objectmapper.py
-@@ -387,6 +387,39 @@ class ObjectMapper(metaclass=ExtenderMeta):
+@@ -387,6 +387,42 @@ class ObjectMapper(metaclass=ExtenderMeta):
              for item in value:
                  cls.__check_for_complex_numbers(item)
  
@@ -23,14 +23,17 @@ index dc3bfdc..f4202fd 100644
 +
 +        If the first element is not a number or all numbers have the same type, then first_dtype is returned.
 +        """
-+        numeric_types = (int, float, np.bool_, np.number)  # bool is a subclass of int
-+        if not (isinstance(first_dtype, type) and issubclass(first_dtype, numeric_types)):
++        def is_number(t):
++            # bool is a subclass of int. np.timedelta64 is a subclass of np.number, but is not a number
++            return issubclass(t, (int, float, np.bool_, np.number)) and not issubclass(t, np.timedelta64)
++
++        if not (isinstance(first_dtype, type) and is_number(first_dtype)):
 +            return first_dtype
 +        elem_types = cls.__get_elem_types(value)
 +        if any(issubclass(t, (str, bytes)) for t in elem_types):
 +            raise ValueError("Cannot infer dtype of list or tuple that contains both numbers and strings.")
 +        # numpy maps subclasses of int and float that it does not know, e.g., IntEnum, to object. Ignore those.
-+        dtypes = {np.dtype(t) for t in elem_types if issubclass(t, numeric_types)} - {np.dtype(object)}
++        dtypes = {np.dtype(t) for t in elem_types if is_number(t)} - {np.dtype(object)}
 +        if len(dtypes) < 2:
 +            return first_dtype
 +        ret_dtype = np.result_type(*dtypes)
@@ -42,7 +45,7 @@ index dc3bfdc..f4202fd 100644
      @classmethod
      def __check_edgecases(cls, spec, value):  # noqa: C901
          """
-@@ -435,7 +468,8 @@ class ObjectMapper(metaclass=ExtenderMeta):
+@@ -435,7 +471,8 @@ class ObjectMapper(metaclass=ExtenderMeta):
                  if len(value) == 0:
                      msg = "Cannot infer dtype of empty list or tuple. Please use numpy array with specified dtype."
                      raise ValueError(msg)
@@ -53,10 +56,10 @@ index dc3bfdc..f4202fd 100644
              if spec.dtype == 'numeric':
                  cls.__check_convert_numeric(ret_dtype)
 diff --git a/tests/unit/build_tests/test_convert_dtype.py b/tests/unit/build_tests/test_convert_dtype.py
-index aa28f12..bd83def 100644
+index aa28f12..9ac6325 100644
 --- a/tests/unit/build_tests/test_convert_dtype.py
 +++ b/tests/unit/build_tests/test_convert_dtype.py
-@@ -507,6 +507,41 @@ class TestConvertDtype(TestCase):
+@@ -507,6 +507,44 @@ class TestConvertDtype(TestCase):
          with self.assertRaisesWith(ValueError, msg):
              ObjectMapper.convert_dtype(spec, value)
  
@@ -75,6 +78,9 @@ index aa28f12..bd83def 100644
 +                ([1, 2.7, None], np.float64),
 +                # no integer dtype fits both types, so the first is kept
 +                ([np.int64(2**60 + 1), np.uint64(5)], np.int64),
++                # a time difference is not a number
++                ([1, np.timedelta64(5, 's')], int),
++                ([np.timedelta64(5, 's'), 1, 2.7], np.timedelta64),
 +                # all numbers have the same type
 +                ([1, 2], int),
 +                ([np.float32(1), np.float32(2)], np.float32),
