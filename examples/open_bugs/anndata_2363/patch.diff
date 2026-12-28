@@ -1,0 +1,82 @@
+diff --git a/src/anndata/_io/specs/methods.py b/src/anndata/_io/specs/methods.py
+index 31eb949..2b2fa4f 100644
+--- a/src/anndata/_io/specs/methods.py
++++ b/src/anndata/_io/specs/methods.py
+@@ -50,6 +50,7 @@ from anndata.compat import (
+     _decode_structured_array,
+     _dtype_fields,
+     _from_fixed_length_strings,
++    _holds_only_floats,
+     _read_attr,
+     _require_group_write_dataframe,
+ )
+@@ -820,7 +821,9 @@ def _to_hdf5_vlen_strings(value: np.ndarray) -> np.ndarray:
+     """This corrects compound dtypes to work with hdf5 files."""
+     new_dtype = []
+     for dt_name, (dt_type, *_) in _dtype_fields(value.dtype).items():
+-        if dt_type.kind in {"U", "O"}:
++        if dt_type.kind == "O" and _holds_only_floats(value[dt_name]):
++            new_dtype.append((dt_name, np.dtype("f8")))
++        elif dt_type.kind in {"U", "O"}:
+             new_dtype.append((dt_name, h5py.special_dtype(vlen=str)))
+         else:
+             new_dtype.append((dt_name, dt_type))
+diff --git a/src/anndata/compat/__init__.py b/src/anndata/compat/__init__.py
+index 7750fb2..d2adbe9 100644
+--- a/src/anndata/compat/__init__.py
++++ b/src/anndata/compat/__init__.py
+@@ -15,6 +15,7 @@ import pandas as pd
+ import scipy.sparse as sps
+ from legacy_api_wrap import legacy_api  # noqa: TID251
+ from packaging.version import Version
++from pandas.api.types import infer_dtype
+ 
+ from anndata.types import SupportsArrayApi, SupportsArrayApiBase
+ 
+@@ -424,6 +425,11 @@ def _decode_structured_array(
+     return arr
+ 
+ 
++def _holds_only_floats(values: NDArray[np.object_]) -> bool:
++    """Whether an object array holds only floats, e.g. because all its strings are missing (NaN)."""
++    return infer_dtype(values.ravel(), skipna=False) == "floating"
++
++
+ def _to_fixed_length_strings(value: np.ndarray) -> np.ndarray:
+     """\
+     Convert variable length strings to fixed length.
+@@ -437,7 +443,9 @@ def _to_fixed_length_strings(value: np.ndarray) -> np.ndarray:
+     """
+     new_dtype: list[tuple[str, np.dtype | tuple[str, int]]] = []
+     for dt_name, (dt_type, dt_offset, *_) in _dtype_fields(value.dtype).items():
+-        if dt_type.kind == "O":
++        if dt_type.kind == "O" and _holds_only_floats(value[dt_name]):
++            new_dtype.append((dt_name, np.dtype("f8")))
++        elif dt_type.kind == "O":
+             #  Assuming the objects are str
+             size = max(len(x.encode()) for x in value.getfield("O", dt_offset))
+             new_dtype.append((dt_name, ("U", size)))
+diff --git a/tests/test_structured_arrays.py b/tests/test_structured_arrays.py
+index 5a8aab1..fc6180a 100644
+--- a/tests/test_structured_arrays.py
++++ b/tests/test_structured_arrays.py
+@@ -70,3 +70,19 @@ def test_io(
+ 
+     for (ad1, key1), (ad2, key2) in combinations(product(adatas, keys), 2):
+         assert_str_contents_equal(ad1.uns[key1], ad2.uns[key2])
++
++
++def test_io_all_nan_field(
++    diskfmt: Literal["zarr", "h5ad"], diskfmt_store: Path | MemoryStore
++) -> None:
++    """An object field holding only NaN is written as floats, see issue 2363."""
++    names = np.rec.fromarrays(
++        [np.array([np.nan, np.nan], dtype=object), np.array(["a", "b"], dtype=object)],
++        names=["all_nan", "strings"],
++    )
++    getattr(AnnData(uns=dict(names=names)), f"write_{diskfmt}")(diskfmt_store)
++    from_disk = getattr(ad, f"read_{diskfmt}")(diskfmt_store).uns["names"]
++
++    assert from_disk["all_nan"].dtype == np.dtype("float64")
++    assert np.isnan(from_disk["all_nan"]).all()
++    assert from_disk["strings"].tolist() == ["a", "b"]
