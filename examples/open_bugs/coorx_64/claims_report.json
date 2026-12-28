@@ -1,0 +1,122 @@
+{
+  "ran_at": "2026-12-28T08:05:50+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/coorx_64/claims.json",
+    "sha256": "b8d91d459efe9b9ae1fb5c28c57a42b8a3ae13c2c364d9e3383306a49169ed0b"
+  },
+  "tree": "git commit 546e70ba5edf, plus 2 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "COORX-64-1",
+      "claim": "At commit 0e219f364e63 a chain of 2D->3D and 3D->4D reports dims (3, 3), and two calls that rely on dims raise; with patch.diff applied dims is (2, 4) and both calls return the right points",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'coorx @ git+https://github.com/campagnola/coorx@0e219f364e632fb7951cca213530cffd4d798986' --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report: chain.dims: (3, 3), expected (2, 4)",
+        "FAIL imap, chain with a user's own 2D -> 3D step: AssertionError: Transform maps to 3D, but mapping generated 2D, expected [[1.0, 2.0]]",
+        "FAIL map, chain in HomogeneousEmbeddedTransform: TypeError: Transform maps from 3D, but data to be mapped is 2D, expected [[1.0, 2.0]]",
+        "after the patch: exit 0",
+        "ok   report: chain.dims: (2, 4), expected (2, 4)",
+        "ok   imap, chain with a user's own 2D -> 3D step: [[1.0, 2.0]], expected [[1.0, 2.0]]",
+        "ok   map, chain in HomogeneousEmbeddedTransform: [[1.0, 2.0]], expected [[1.0, 2.0]]"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        return self.transforms[0].dims[0], self.transforms[-1].dims[1]",
+        "replace": "+        return self.transforms[0].dims[1], self.transforms[-1].dims[1]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   report: chain.map output shape: (5, 4), expected (5, 4)\n  ok   chain.inverse.dims: (4, 2), expected (4, 2)\n  ok   imap, chain with a user's own 2D -> 3D step: [[1.0, 2.0]], expected [[1.0, 2.0]]\n  ok   map, chain in HomogeneousEmbeddedTransform: [[1.0, 2.0]], expected [[1.0, 2.0]]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        return self.transforms[0].dims[0], self.transforms[-1].dims[1]' replaced by '+        return self.transforms[0].dims[1], self.transforms[-1].dims[1]' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 4.1
+    },
+    {
+      "id": "COORX-64-2",
+      "claim": "400 random chains: where the number of dimensions changes along the chain, dims is wrong for 235 of 286 before patch.diff and for none after; where it stays the same, dims is right in both",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'coorx @ git+https://github.com/campagnola/coorx@0e219f364e632fb7951cca213530cffd4d798986' --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "sizes differ: 235 of 286 wrong",
+        "after the patch: exit 0",
+        "same size at every joint: 0 of 114 wrong",
+        "sizes differ: 0 of 286 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        return self.transforms[0].dims[0], self.transforms[-1].dims[1]",
+        "replace": "+        return self.transforms[0].dims[0], self.transforms[-1].dims[0]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  sizes differ: 235 of 286 wrong\nafter the patch: exit 0\n  same size at every joint: 0 of 114 wrong\n  sizes differ: 0 of 286 wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        return self.transforms[0].dims[0], self.transforms[-1].dims[1]' replaced by '+        return self.transforms[0].dims[0], self.transforms[-1].dims[0]' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 7.9
+    },
+    {
+      "id": "COORX-64-3",
+      "claim": "In two recorded rounds of the project's whole suite, before and after the patch, the only existing test id that changed outcome is a wall-clock timing test, which went from pass to fail in round 1 and from fail to pass in round 2, and which run alone failed 6 of 20 times without the patch and 5 of 20 with it (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "round 1 before: 567 passed, 1 failed, 1 skipped, 1 xfailed, 0 xpassed",
+        "round 1 after: 567 passed, 2 failed, 1 skipped, 1 xfailed, 0 xpassed",
+        "round 1 ids whose outcome changed: 1 coorx/tests/test_callbacks.py::TestCallbackRegistryScaling::test_registration_scales_linearly (passed -> failed)",
+        "round 1 ids that disappeared: 0",
+        "round 2 before: 566 passed, 2 failed, 1 skipped, 1 xfailed, 0 xpassed",
+        "round 2 after: 568 passed, 1 failed, 1 skipped, 1 xfailed, 0 xpassed",
+        "round 2 ids whose outcome changed: 1 coorx/tests/test_callbacks.py::TestCallbackRegistryScaling::test_registration_scales_linearly (failed -> passed)",
+        "round 2 ids that disappeared: 0",
+        "timing test alone, before: 6 of 20 runs failed",
+        "timing test alone, after: 5 of 20 runs failed"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"coorx/tests/test_transforms.py::CompositeTransform::test_map_order\": [\"passed\", \"passed\", \"passed\", \"passed\"]",
+        "replace": "\"coorx/tests/test_transforms.py::CompositeTransform::test_map_order\": [\"passed\", \"failed\", \"passed\", \"passed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "round 2 ids that disappeared: 0\nround 2 new ids: coorx/tests/test_transforms.py::CompositeTransform::test_dims (passed)\ntiming test alone, before: 6 of 20 runs failed\ntiming test alone, after: 5 of 20 runs failed",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"coorx/tests/test_transforms.py::CompositeTransform::test_map_order\": [\"passed\", \"passed\", \"passed\", \"passed\"]' replaced by '\"coorx/tests/test_transforms.py::CompositeTransform::test_map_order\": [\"passed\", \"failed\", \"passed\", \"passed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
