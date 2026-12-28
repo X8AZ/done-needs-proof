@@ -1,0 +1,45 @@
+{
+  "claims": [
+    {
+      "id": "CARLA-208-1",
+      "claim": "At commit 24db00aa8616 Sampler.sample raises TypeError when given sample_true_m2, on the report's model and on CARLA's sanity-3-lin; with patch.diff applied it returns x1 = 2, x2 = 4 for the report's model and samples with the means and variances the equations give for sanity-3-lin; sample_true_m0 and direct calls with three arguments work before and after",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with numpy==1.26.4 --with pandas==2.2.3 --with scipy==1.13.1 --with scikit-learn==1.5.2 --with matplotlib==3.9.4 --with networkx==3.2.1 --with causalgraphicalmodels==0.0.4 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report: x1 set to 2, no noise: TypeError: sample_true_m2() takes 3 positional arguments but 4 were given",
+        "after the patch: exit 0",
+        "ok   report: x1 set to 2, no noise: [{'x1': 2.0, 'x2': 4.0}]",
+        "ok   sanity-3-lin, x1 set to 2: means and variances of x2 and x3: mean x2 -2.00, mean x3 -0.40",
+        "ok   sanity-3-lin, x2 set to 2: x1 kept, mean and variance of x3: mean x3 0.53",
+        "ok   sample_true_m2 does not use the factual's own noise: same draws for two factuals that differ in x2 and x3",
+        "ok   sample_true_m0 through Sampler.sample: [2.0, -0.5, 2.7]",
+        "ok   sample_true_m2 called directly with three arguments: [4.0]"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    factual_instance: Optional[dict] = None,",
+        "replace": "+    factual_instance: Optional[dict],"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "CARLA-208-2",
+      "claim": "In the recorded runs of 12 of the project's 14 test files, no existing test id changed outcome or disappeared after the patch, and the one new test passes (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 84 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 85 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: test.test_sampler::test_sample_true_m2 (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"test.test_sampler::test_abduction\": [\"passed\", \"passed\"]",
+        "replace": "\"test.test_sampler::test_abduction\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

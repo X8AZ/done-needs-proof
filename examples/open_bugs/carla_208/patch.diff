@@ -1,0 +1,66 @@
+diff --git a/carla/recourse_methods/catalog/causal_recourse/samplers.py b/carla/recourse_methods/catalog/causal_recourse/samplers.py
+index e1b793f..80f9461 100644
+--- a/carla/recourse_methods/catalog/causal_recourse/samplers.py
++++ b/carla/recourse_methods/catalog/causal_recourse/samplers.py
+@@ -1,3 +1,5 @@
++from typing import Optional
++
+ import numpy as np
+ import pandas as pd
+ 
+@@ -39,8 +41,13 @@ def sample_true_m0(
+     return node_sample
+ 
+ 
+-def sample_true_m2(node: str, scm: CausalModel, samples_df: pd.DataFrame):
+-    # Step 1. [abduction]: compute noise or load from dataset using factual_instance
++def sample_true_m2(
++    node: str,
++    scm: CausalModel,
++    samples_df: pd.DataFrame,
++    factual_instance: Optional[dict] = None,
++):
++    # Step 1. [abduction]: (skip) noise is drawn anew, Sampler.sample passes factual_instance but it is not used
+     # Step 2. [action]: (skip) this step is implicitly performed in the populated samples_df columns
+     # Step 3. [prediction]: run through structural equation using noise and parents from samples_df
+     parents = scm.get_parents(node)
+diff --git a/test/test_sampler.py b/test/test_sampler.py
+index b228a21..5eb5cae 100644
+--- a/test/test_sampler.py
++++ b/test/test_sampler.py
+@@ -1,7 +1,12 @@
+ import numpy as np
++import pandas as pd
+ 
+ from carla.data.causal_model import CausalModel
+-from carla.recourse_methods.catalog.causal_recourse.samplers import get_abduction_noise
++from carla.recourse_methods.catalog.causal_recourse.sampler import Sampler
++from carla.recourse_methods.catalog.causal_recourse.samplers import (
++    get_abduction_noise,
++    sample_true_m2,
++)
+ 
+ 
+ def test_abduction():
+@@ -27,3 +32,21 @@ def test_abduction():
+         )
+ 
+         assert np.isclose(predicted_noise, true_noise, atol=0.1)
++
++
++def test_sample_true_m2():
++
++    scm = CausalModel("sanity-3-lin")
++    factual_instance = pd.Series({"x1": 0.5, "x2": 1.0, "x3": 3.0})
++
++    np.random.seed(0)
++    samples = Sampler(scm).sample(10, factual_instance, {"x1": 2.0}, sample_true_m2)
++
++    # the same noise, put through the structural equations by hand
++    np.random.seed(0)
++    x2 = -2.0 + scm.noise_distributions["u2"].sample(10)
++    x3 = 0.5 * (0.1 * 2.0 + 0.5 * x2) + scm.noise_distributions["u3"].sample(10)
++
++    assert (samples["x1"] == 2.0).all()
++    assert np.allclose(samples["x2"], x2)
++    assert np.allclose(samples["x3"], x3)
