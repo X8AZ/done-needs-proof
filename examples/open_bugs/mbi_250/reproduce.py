@@ -33,14 +33,14 @@ class Meter(aim.AIM):
         return super().exponential_mechanism(qualities, epsilon, *args, **kwargs)
 
 
-def run(names, rounds, cliques):
+def run(names, rounds, cliques, epsilon):
     rng = np.random.default_rng(0)
     domain = Domain(names, [3] * len(names))
     data = Dataset({a: rng.integers(0, 3, size=60) for a in names}, domain)
     workload = [(pair, 1.0) for pair in zip(names, names[1:])]
     if cliques is not None:
         cliques = list(aim.compile_workload(workload))[:cliques]  # one-way first, then the pairs
-    mech = Meter(epsilon=1.0, delta=1e-5, prng=np.random.RandomState(0), rounds=rounds, max_iters=5)
+    mech = Meter(epsilon=epsilon, delta=1e-5, prng=np.random.RandomState(0), rounds=rounds, max_iters=5)
     error, checksum = "", 0
     np.random.seed(0)  # synthetic_data draws from the global generator
     with contextlib.redirect_stdout(io.StringIO()):
@@ -53,7 +53,7 @@ def run(names, rounds, cliques):
 
 
 wrong = 0
-for name, names, rounds, cliques in [
+for name, names, rounds, cliques, *epsilon in [
     ("7 initial cliques, 8 rounds (the report)", "ABCD", 8, 7),
     ("7 initial cliques, default rounds", "ABCD", None, 7),
     ("7 initial cliques, 7 rounds", "ABCD", 7, 7),
@@ -65,8 +65,10 @@ for name, names, rounds, cliques in [
     ("default cliques, 8 rounds", "ABCD", 8, None),
     ("default cliques, default rounds", "ABCD", None, None),
     ("default cliques given by hand, 8 rounds", "ABCD", 8, 4),
+    ("11 initial cliques, 10 rounds", "ABCDEF", 10, 11),  # these cost 99% of the budget
+    ("10 initial cliques, 9 rounds, epsilon 0.5", "ABCDEF", 9, 10, 0.5),  # exactly 100%: must stop at every epsilon
 ]:
-    mech, error, checksum = run(list(names), rounds, cliques)
+    mech, error, checksum = run(list(names), rounds, cliques, *(epsilon or [1.0]))
     if error:
         good = mech.queries == 0 and "budget" in error
         text = f"stopped after {mech.queries} noisy queries: {error}"

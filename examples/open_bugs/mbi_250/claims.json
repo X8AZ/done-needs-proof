@@ -2,7 +2,7 @@
   "claims": [
     {
       "id": "MBI-250-1",
-      "claim": "At commit ca1f2869a563 AIM.run with 7 initial cliques and 8 rounds spends 1.3375 times its privacy budget; with patch.diff every one of 11 settings spends exactly its budget or stops before any noisy query, and the settings that were right give the same synthetic data",
+      "claim": "At commit ca1f2869a563 AIM.run with 7 initial cliques and 8 rounds spends 1.3375 times its privacy budget; with patch.diff every one of 13 settings spends exactly its budget or stops before any noisy query, and the settings that were right give the same synthetic data",
       "cmd": "uv run --quiet --no-project --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 --with networkx==3.7 --with attrs==26.1.0 --with jax==0.12.2 --with jaxlib==0.12.2 --with chex==0.1.92 --with optax==0.2.9 --with pandas==3.1.2 --with matplotlib==3.11.2 python check_patch.py",
       "expect_all": [
         "before the patch: exit 1",
@@ -16,6 +16,8 @@
         "ok   7 initial cliques, 6 rounds: stopped after 0 noisy queries: Measuring 7 initial cliques with rounds=6 would use the whole privacy budget. Increase rounds or pass fewer initial_cliques.",
         "ok   2 initial cliques, 8 rounds: spent 0.030557 of 0.030557 (1.0000x)",
         "ok   default cliques, 3 rounds: stopped after 0 noisy queries: Measuring 4 initial cliques with rounds=3 would use the whole privacy budget. Increase rounds or pass fewer initial_cliques.",
+        "ok   11 initial cliques, 10 rounds: spent 0.030557 of 0.030557 (1.0000x)",
+        "ok   10 initial cliques, 9 rounds, epsilon 0.5: stopped after 0 noisy queries: Measuring 10 initial cliques with rounds=9 would use the whole privacy budget. Increase rounds or pass fewer initial_cliques.",
         "synthetic data the same before and after: default cliques, 4 rounds",
         "synthetic data the same before and after: default cliques, 8 rounds",
         "synthetic data the same before and after: default cliques, default rounds",
@@ -44,6 +46,31 @@
         "file": "outcomes.json",
         "find": "\"test/test_aim.py::TestAIM::test_too_few_rounds_0_default\": [\nnull,\n\"passed\"",
         "replace": "\"test/test_aim.py::TestAIM::test_too_few_rounds_0_default\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MBI-250-3",
+      "claim": "On 22 inputs the report does not mention, the patched AIM.run spends exactly its budget or stops before any noisy query; raising rounds to the number of initial cliques instead of stopping, as the reporter suggests, also never overspends",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 --with networkx==3.7 --with attrs==26.1.0 --with jax==0.12.2 --with jaxlib==0.12.2 --with chex==0.1.92 --with optax==0.2.9 --with pandas==3.1.2 --with matplotlib==3.11.2 python check_patch.py --review",
+      "expect_all": [
+        "  80 cliques, default rounds: spent 2.0688x in 88 noisy queries, last sigma 5.43; finished",
+        "  a workload without c and d: spent 1.5625x in 11 noisy queries, last sigma 5.29; finished",
+        "after the patch: exit 0",
+        "  10 cliques, 9 rounds, epsilon 0.5: no noisy query; ValueError: Measuring 10 initial cliques",
+        "  11 cliques, 10 rounds: spent 1.0000x in 13 noisy queries, last sigma 42.6; finished",
+        "  80 cliques, default rounds: no noisy query; ValueError: Measuring 80 initial cliques",
+        "  a workload without c and d: spent 1.0000x in 9 noisy queries, last sigma 9.25; finished",
+        "  cliques as a generator: no noisy query; TypeError: object of type 'generator' has no len()",
+        "raising rounds instead of the patch: exit 0",
+        "  11 cliques, 10 rounds: spent 1.0000x in 13 noisy queries, last sigma 13.5; finished",
+        "  80 cliques, default rounds: spent 1.0000x in 84 noisy queries, last sigma 14.4; finished"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        rho_used = len(initial_cliques) * 0.5 / sigma**2",
+        "replace": "+        rho_used = 4 * 0.5 / sigma**2"
       },
       "author": "Claude Opus 5.6"
     }

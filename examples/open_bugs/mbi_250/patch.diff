@@ -1,13 +1,20 @@
 diff --git a/mechanisms/aim.py b/mechanisms/aim.py
-index c47d3b6..bc98329 100644
+index c47d3b6..22954ca 100644
 --- a/mechanisms/aim.py
 +++ b/mechanisms/aim.py
-@@ -121,14 +121,18 @@ class AIM(Mechanism):
+@@ -121,14 +121,20 @@ class AIM(Mechanism):
                  cl for cl in candidates if len(cl) == 1
              ]  # use one-way marginals
  
 -        oneway = [cl for cl in candidates if len(cl) == 1]
--
++        # Each initial clique costs 0.9 * rho / rounds.
++        if 0.9 * len(initial_cliques) >= rounds:
++            raise ValueError(
++                f"Measuring {len(initial_cliques)} initial cliques with"
++                f" rounds={rounds} would use the whole privacy budget."
++                " Increase rounds or pass fewer initial_cliques."
++            )
+ 
          sigma = np.sqrt(rounds / (2 * 0.9 * self.rho))
          epsilon = np.sqrt(8 * 0.1 * self.rho / rounds)
  
@@ -15,12 +22,6 @@ index c47d3b6..bc98329 100644
          print("Initial Sigma", sigma)
 -        rho_used = len(oneway) * 0.5 / sigma**2
 +        rho_used = len(initial_cliques) * 0.5 / sigma**2
-+        if rho_used >= self.rho:
-+            raise ValueError(
-+                f"Measuring {len(initial_cliques)} initial cliques with"
-+                f" rounds={rounds} would use the whole privacy budget."
-+                " Increase rounds or pass fewer initial_cliques."
-+            )
          for cl in initial_cliques:
              x = data.project(cl).datavector()
              y = x + self.gaussian_noise(sigma, x.size)

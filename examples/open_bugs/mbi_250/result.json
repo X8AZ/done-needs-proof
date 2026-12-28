@@ -9,7 +9,7 @@
   "id": "ryan112358/mbi#250",
   "title": "zCDP budget under-accounting for custom initial_cliques and small rounds in AIM.run",
   "opened": "2026-11-23",
-  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue suggests a fix but not which; the issue page was not opened."
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue suggests a fix but not which; the issue page was not opened. The reviewer read the page on 2026-12-28 through a page-reading model; see review."
  },
  "contamination_controls": [
   "No pull request page or comment was opened and no search for a fix was made.",
@@ -20,13 +20,13 @@
  "cause": "AIM.run measures initial_cliques, each at a cost of 0.5 / sigma^2, but sets rho_used from the number of one-way cliques in the workload. The loop then spends what it believes is left. Separately, sigma is set from rounds alone, so the initial cliques cost 0.9 * n / rounds of the budget; from n / rounds = 1 / 0.9 that is all of it or more, and nothing checks.",
  "patch": {
   "diff": "patch.diff",
-  "source": "mechanisms/aim.py: 7 lines added, 3 removed",
+  "source": "mechanisms/aim.py: 8 lines added, 2 removed (7 and 3 before the review)",
   "unused_import": "mechanisms/cdp2adp.py: 1 line removed (import matplotlib.pyplot as plt; plt is used nowhere in mechanisms/). The CI workflow does not install matplotlib, so without this the new test could not import aim.py there.",
   "test": "test/test_aim.py: new file, 71 lines (2 tests, 5 cases)"
  },
  "reproduction": {
-  "script": "reproduce.py (11 settings; check_patch.py runs it without and with the patch)",
-  "before": "exit 1: 7 of 11 settings wrong; the report's setting spends 0.040869 of 0.030557 (1.3375x), the numbers in the report",
+  "script": "reproduce.py (13 settings, the last two added by the review; check_patch.py runs it without and with the patch)",
+  "before": "exit 1: 9 of 13 settings wrong; the report's setting spends 0.040869 of 0.030557 (1.3375x), the numbers in the report",
   "after": "exit 0, none wrong"
  },
  "environment": {
@@ -93,5 +93,48 @@
  },
  "regression_test_without_fix": "With aim.py unpatched: 4 failed, 1 passed (the default setting, which was right). With the fix: 5 passed. Both runs with matplotlib blocked, as in the project's CI. No file left; run once.",
  "style": "pyink 26.5.1 and flake8 with the CI workflow's options report nothing on the changed files.",
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "why": "The budget count was right, but the check for too few rounds compared two floating-point numbers and missed the exact limit at some epsilons, and NOTE.md did not say that the reporter asks for the other remedy.",
+  "already_fixed_upstream": "No. On 2026-12-28, read through a page-reading model: issue #250 is open with no comments and no linked pull request; the 5 open pull requests (#266, #242, #240, #225, #215) and the titles of the 20 newest closed ones are not about this. No branch has a commit to mechanisms/ since 2026-09-10, and master is still the recorded commit.",
+  "corrected": [
+   "mechanisms/aim.py: the check is now 0.9 * len(initial_cliques) >= rounds, before any noise level is computed. The old rho_used >= rho let 10 initial cliques with 9 rounds through at epsilon 0.5: a last round was run with a noise level of 5.7e8, a useless measurement, though within the budget. At epsilon 1 the same call was refused. A negative rounds is now refused as well.",
+   "reproduce.py: two settings added (11 cliques with 10 rounds; 10 cliques with 9 rounds at epsilon 0.5).",
+   "NOTE.md: says that the issue suggests raising rounds, with that alternative tried; adds the 99% case, generators and the reviewer's inputs.",
+   "review_inputs.py, check_patch.py --review and claim MBI-250-3 added."
+  ],
+  "re_run": {
+   "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one test process",
+   "reproduce.py": "exit 1 without the patch, exit 0 with it, for the patch as received and as corrected",
+   "tests_before": {
+    "passed": 1892,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 903
+   },
+   "tests_after": {
+    "passed": 1897,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 632,
+    "note": "with the corrected patch"
+   },
+   "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+   "new_test_without_the_fix": "4 failed, 1 passed, on Python 3.11 with the CI workflow's install line and no matplotlib; 5 passed with the corrected fix",
+   "style": "in that Python 3.11 environment pyink and flake8 report nothing and pyrefly check gives 0 errors; pylint, pydocstyle and the doctests (src/mbi only) were not run"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py --review",
+   "count": 22,
+   "result": "With the patch 16 spend exactly the budget, 4 stop with the budget ValueError before any noise, 1 (a generator) stops with a TypeError, 1 (delta 0) fails as before with ZeroDivisionError.",
+   "new_failure": "A generator as initial_cliques worked before (and overspent); it now stops with TypeError because it has no len()."
+  },
+  "other_callers": "None. In the repository only aim.py itself creates AIM or calls its run, without initial_cliques or rounds.",
+  "right_place": "Yes. The wrong count is one line in AIM.run and that line is corrected. Stop or raise rounds is a choice for the maintainer; the reporter suggests raising it.",
+  "is_it_worth_sending": "Yes: a privacy guarantee is broken without any warning, and the fix is small. The new test and the import removal are optional extras.",
+  "not_done": "The issue was not read word for word. Accuracy of the synthetic data was not compared."
+ }
 }
