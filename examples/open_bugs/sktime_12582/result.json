@@ -152,5 +152,51 @@
       "sktime/forecasting/tests/test_varmax.py::test_VARMAX_against_statsmodels_with_exog (--only_vm_estimators True)",
       "sktime/forecasting/tests/test_varmax.py::test_VARMAX_with_integer_index"
     ]
+  },
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "patch_changed": false,
+    "corrected": [
+      "NOTE.md said 'every forecasting dataset is now checked'. The new test covers the cases the project's test fixture loads: not M5Dataset, and 2 of the 56 ForecastingData names.",
+      "NOTE.md did not mention pull request #12587, or that the reporter proposes the same edits. A hold is now at the top.",
+      "Added to NOTE.md: the new test fails for Solar(return_full_df=True) whenever the solar server is down, because the loader falls back to a stored single column; and m3_other_dataset has tags that disagree with each other.",
+      "Added claim SKTIME-12582-4 and review_inputs.py."
+    ],
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment with the 25 recorded packages, separate unpatched and patched copies, no network for the tests",
+    "reproduce": {
+      "without_patch": "exit 1: tag 14, columns 12",
+      "with_patch": "exit 0: tag 12, columns 12"
+    },
+    "regression_test": {
+      "on_unfixed_source": "14 passed, 4 failed: Macroeconomic (assert 12 == 14) and the three that need a download",
+      "with_patch": "15 passed, 3 failed (need a download)"
+    },
+    "suite": {
+      "before": {
+        "passed": 626,
+        "failed": 32,
+        "skipped": 13,
+        "xfailed": 4
+      },
+      "after": {
+        "passed": 641,
+        "failed": 35,
+        "skipped": 13,
+        "xfailed": 4
+      },
+      "compared_with_outcomes_json": "the same outcome for every test id, before and after"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "count": 14,
+      "result": "8 on Macroeconomic wrong before and right after; 6 on USChange, Longley and Solar right both times"
+    },
+    "other_callers": "Searched the clone's Python files for n_dimensions. Outside the dataset classes, only the tag registry and test_all_forecasting_datasets.py use this tag; the other hits are array shapes in docstrings, local variables and an unrelated test parameter. Nothing in the clone expects 14.",
+    "right_place": "Yes. The base class and the registry define the tag as the number of columns in y, the other datasets state it by hand in the same way, and year and quarter are the time index, so the data is right and the tag was wrong.",
+    "worth_sending": "Only if #12587 is not a fix for this issue and the reporter does not want to send theirs. The reviewer read the issue page through a page-reading model, which showed that number near the title and also said no pull request is linked. The pull request was not opened: another agent checks those pages.",
+    "linter": "ruff 0.13.1 check and format --check: nothing to report on the three files",
+    "privacy": "No private detail found in NOTE.md, result.json or claims.json."
   }
 }

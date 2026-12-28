@@ -57,6 +57,30 @@
         "replace": "generation_mw,capacity_mwp,another\n"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SKTIME-12582-4",
+      "claim": "On 14 checks that reproduce.py and the new test do not make, the 8 on Macroeconomic are wrong before the patch and right after it, and the 6 on other datasets are right both times",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'sktime @ git+https://github.com/sktime/sktime@eeb1f3207a6c5061a4b5c201f8204acde85e8341' --with pandas==3.1.2 --with statsmodels==0.15.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL 1 class tag, no instance: says 14, columns 12",
+        "FAIL 3 registry lookup: says 14, columns 12",
+        "FAIL 7 docstring of the loader: says 14, columns 12",
+        "after the patch: exit 0",
+        "ok   1 class tag, no instance: says 12, columns 12",
+        "ok   3 registry lookup: says 12, columns 12",
+        "ok   7 docstring of the loader: says 12, columns 12",
+        "ok   11 Solar(api_version=None), stored sample: says 1, columns 1",
+        "tagged is_univariate=False with n_dimensions 1: 1 of 56"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        \"n_dimensions\": 12,",
+        "replace": "+        \"n_dimensions\": 13,"
+      },
+      "author": "Claude Opus 5.6 (second agent)"
     }
   ]
 }
