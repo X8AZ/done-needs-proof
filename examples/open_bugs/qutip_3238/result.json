@@ -90,9 +90,63 @@
   "policy": "CONTRIBUTING.md allows AI help with conditions: a person submits, understands and explains it; the AI Tools Usage Disclosure is filled in; communication is the person's own; Assisted-by trailer, not Co-authored-by; no autonomous agents.",
   "limits": [
     "One platform and one Python version.",
-    "No second agent and no person has reviewed this.",
-    "A maintainer may see it as a matter of settings; it changes a documented default."
+    "A maintainer may see it as a matter of settings; it changes a documented default.",
+    "No person has reviewed this."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed"
+  "status": "fixed; reviewed by a second agent, which left the patch as it was and corrected NOTE.md",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "patch.diff: unchanged.",
+      "NOTE.md did not say that the reporter already suspected the absolute tolerance. It now credits them.",
+      "NOTE.md did not mention sub-Ohmic baths at T > 0, which are wrong before and after, and where the patch turns some wrong numbers into a ValueError and the other way round. Added.",
+      "NOTE.md did not mention that the option conv_tol is absolute as well. Added."
+    ],
+    "already_fixed_upstream": {
+      "answer": "no",
+      "how": "Issue page and the titles of all 68 open pull requests read through a page-reading model: issue open, no comments, nothing linked, no title about this. In a clone, master is still the recorded commit."
+    },
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment with the recorded package versions, wheels only, the commit's .py files over the 5.4.0 compiled modules",
+    "reproduce": {
+      "without_patch": "exit 1, the four rows as in NOTE.md",
+      "with_patch": "exit 0, the four rows as in NOTE.md"
+    },
+    "suite": {
+      "before": {
+        "passed": 2144,
+        "failed": 2,
+        "skipped": 64,
+        "xfailed": 6,
+        "seconds": 384
+      },
+      "after": {
+        "passed": 2147,
+        "failed": 2,
+        "skipped": 64,
+        "xfailed": 6,
+        "seconds": 439
+      },
+      "compared_with_outcomes_json": "the same outcome for every test id, before and after"
+    },
+    "new_test": "3 failed without the source change, 3 passed with it",
+    "other_inputs": {
+      "file": "review_inputs.py",
+      "claim": "QUTIP-3238-4",
+      "tried": 15,
+      "wrong_before": 14,
+      "wrong_after": 0,
+      "not_judged": "8 settings printed at the end of the script: sub-Ohmic at T > 0, and conv_tol"
+    },
+    "cost": "A qubit in a cavity of width 1e-4 at strength 1e-6 raised IndexError at once before; after, finding the cutoff alone takes about 88 s, about the same as at strength 1 (70 s before, 87 s after). One run each, output not kept.",
+    "callers": "All uses of jump_correlator_function and JC_options in src, tests and doc were listed. ULOP passes the solver's options; when a user gives a JC_options without atol the function's own default applies, so changing both places is needed. BosonicEnvironment.jump_correlator passes tMax, so the tolerance is not used. Environments built from a jump correlator ignore it. brmesolve and HEOM do not use it. One test passes atol=1e-4 itself, together with tMax, and is unaffected.",
+    "right_fix_in_right_place": "Yes. The correlator has units and scales with the square root of the strength, so no fixed absolute default can be right; rtol already sets the cutoff at strength 1. The parameter stays for those who want it. A maintainer may weigh the longer run times, which NOTE.md states.",
+    "not_done": [
+      "No other platform or Python version, no build from source, docs not built.",
+      "tests/solver/heom and the rest of tests/core were not run here either."
+    ],
+    "private_details": "none found in the folder"
+  }
 }

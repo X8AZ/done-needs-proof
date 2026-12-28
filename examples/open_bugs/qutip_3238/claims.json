@@ -55,6 +55,24 @@
         "replace": "+    \"JC_options\": {\"atol\": 1e-4, \"rtol\": 1e-3},"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "QUTIP-3238-4",
+      "claim": "Of 15 further weakly coupled inputs chosen by a reviewing agent, 14 differed from the reference by more than 3% or raised before patch.diff, none after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with qutip==5.4.0 --with numpy==2.4.6 --with scipy==1.16.3 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "inputs: 15, wrong: 14",
+        "after the patch: exit 0",
+        "inputs: 15, wrong: 0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    \"JC_options\": {\"atol\": 0, \"rtol\": 1e-3},",
+        "replace": "+    \"JC_options\": {\"atol\": 1e-4, \"rtol\": 1e-3},"
+      },
+      "author": "Claude Opus 5.6 (second agent)"
     }
   ]
 }
