@@ -106,9 +106,35 @@
   "limits": [
     "test_genfam was not graded.",
     "With no complete pair the table shows df -1. The one-sample branch computes df the same way.",
-    "ztest(test_type=1) has a related fault, not changed here: it counts only rows complete in every column, so a gap in an unrelated column changes n, Z, p and the interval.",
+    "ztest(test_type=1) has a related fault (reported upstream as issue #73), not changed here: it counts only rows complete in every column, so a gap in an unrelated column changes n, Z, p and the interval.",
     "One platform, one Python version.",
-    "No second agent has reviewed this patch yet."
+    "No person has reviewed this patch."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "NOTE.md and result.json described the ztest fault without saying that it is already reported upstream as issue #73. Added.",
+      "NOTE.md said the report's suggested fix had not been seen. The reviewer read the issue page (through a page-reading model): it suggests using the same non-missing differences for the test and the table, which is what the patch does.",
+      "The patch and its test are unchanged."
+    ],
+    "already_fixed_upstream": "no: the pull request list (9, highest number 68) and the issue page show no fix, the repository has no pull request ref above 68, and no branch has it. The default branch is still the recorded commit.",
+    "rerun": "fresh clone at the recorded commit, fresh environment with the recorded package versions: reproduce.py exit 1 before, 0 after; project tests 0 passed 4 failed before, 1 passed 4 failed after; with the table served locally (same sha256) 3 passed 1 failed before, 4 passed 1 failed after; the new test alone fails without the fix; other_inputs.py gives the recorded output both ways.",
+    "extra_inputs": {
+      "tried": 20,
+      "files": [
+        "review_inputs.py",
+        "review_inputs_before.txt",
+        "review_inputs_after.txt"
+      ],
+      "result": "17 changed, only in sample size, df and interval; 2 did not change (complete sparse columns; a third column, refused both ways); object columns with gaps raise both ways, with a different error. The caller's frame is never changed and .result is the same in every case.",
+      "random_frames": "1000 against scipy ttest_rel(nan_policy='omit'): 936 differ before, 0 after"
+    },
+    "older_versions": "the report's data only, Python 3.9 with pandas 1.3.5 and scipy 1.7.3: df 11 before, 5 after (output not kept)",
+    "other_callers": "none: nothing else in the package calls ttest, and .result holds only the mean, t and p, which do not change.",
+    "right_place": "yes: the one-sample branch of the same function drops missing values the same way.",
+    "not_done": "test_genfam was not graded here either."
+  }
 }

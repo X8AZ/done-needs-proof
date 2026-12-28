@@ -1,0 +1,21 @@
+constant difference, gap: Sample size 3; Difference Mean 1; t inf; Df 2; p value (one-tail) 0; p value (two-tail) 0; Lower 95.0% 1; Upper 95.0% 1; .result 1 inf 0 0
+zero difference, gap: Sample size 3; Difference Mean 0; t nan; Df 2; p value (one-tail) nan; p value (two-tail) nan; Lower 95.0% 0; Upper 95.0% 0; .result 0 nan nan nan
+inf in one column, gap: Sample size 4; Difference Mean inf; t nan; Df 3; p value (one-tail) nan; p value (two-tail) nan; Lower 95.0% nan; Upper 95.0% nan; .result inf nan nan nan
+inf in both columns of one row: Sample size 3; Difference Mean 1.16667; t 2.64575; Df 2; p value (one-tail) 0.0590414; p value (two-tail) 0.118083; Lower 95.0% -0.730625; Upper 95.0% 3.06396; .result 1.16666666667 2.64575131106 0.0590414481559 0.118082896312
+columns in the other order: Sample size 4; Difference Mean 1.375; t 1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 95.0% -1.00076; Upper 95.0% 3.75076; .result 1.375 1.84188038821 0.0813665549121 0.162733109824
+res in the other order, as a tuple: Sample size 4; Difference Mean -1.375; t -1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 95.0% -3.75076; Upper 95.0% 1.00076; .result -1.375 -1.84188038821 0.0813665549121 0.162733109824
+integer column names: Sample size 4; Difference Mean 1.375; t 1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 95.0% -1.00076; Upper 95.0% 3.75076; .result 1.375 1.84188038821 0.0813665549121 0.162733109824
+Float64 with NA: Sample size 4; Difference Mean 1.375; t 1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 95.0% -1.00076; Upper 95.0% 3.75076; .result 1.375 1.84188038821 0.0813665549121 0.162733109824
+sparse columns, gaps: Sample size 4; Difference Mean 1.375; t 1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 95.0% -1.00076; Upper 95.0% 3.75076; .result 1.375 1.84188038821 0.0813665549121 0.162733109824
+sparse columns, complete: Sample size 4; Difference Mean 1.375; t 1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 95.0% -1.00076; Upper 95.0% 3.75076; .result 1.375 1.84188038821 0.0813665549121 0.162733109824
+object columns, NaN gaps: AttributeError: 'numpy.dtypes.ObjectDType' object has no attribute 'dtype'
+date index: Sample size 4; Difference Mean 1.375; t 1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 95.0% -1.00076; Upper 95.0% 3.75076; .result 1.375 1.84188038821 0.0813665549121 0.162733109824
+two rows, one complete: Sample size 1; Difference Mean 1; t nan; Df 0; p value (one-tail) nan; p value (two-tail) nan; Lower 95.0% nan; Upper 95.0% nan; .result 1 nan nan nan
+five rows, two complete: Sample size 2; Difference Mean 0; t 0; Df 1; p value (one-tail) 0.5; p value (two-tail) 1; Lower 95.0% -12.7062; Upper 95.0% 12.7062; .result 0 0 0.5 1
+one column all missing: Sample size 0; Difference Mean nan; t nan; Df -1; p value (one-tail) nan; p value (two-tail) nan; Lower 95.0% nan; Upper 95.0% nan; .result nan nan nan nan
+alpha 0.01: Sample size 4; Difference Mean 1.375; t 1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 99.0% -2.98535; Upper 99.0% 5.73535; .result 1.375 1.84188038821 0.0813665549121 0.162733109824
+alpha 0: Sample size 4; Difference Mean 1.375; t 1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 100% -inf; Upper 100% inf; .result 1.375 1.84188038821 0.0813665549121 0.162733109824
+alpha 1: Sample size 4; Difference Mean 1.375; t 1.84188; Df 3; p value (one-tail) 0.0813666; p value (two-tail) 0.162733; Lower 0% 1.375; Upper 0% 1.375; .result 1.375 1.84188038821 0.0813665549121 0.162733109824
+a third column: ValueError: one or all of res columns are not in dataframe
+200000 rows, half incomplete: Sample size 97870; Difference Mean 0.00702993; t 2.20258; Df 97869; p value (one-tail) 0.0138134; p value (two-tail) 0.0276269; Lower 95.0% 0.000774269; Upper 95.0% 0.0132856; .result 0.00702993485996 2.20257746624 0.0138134330842 0.0276268661683
+random frames that differ from scipy: 0 of 1000

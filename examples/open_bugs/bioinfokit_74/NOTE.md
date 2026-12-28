@@ -49,15 +49,24 @@ changed outcome. `python compare.py` recounts this.
 - With only one complete pair, or none, the results are NaN as before, but df now shows 0 or -1 instead of rows minus one.
 - We compared 13 shapes of data before and after (`other_inputs_before.txt`, `other_inputs_after.txt`). The 6 without
   gaps did not change.
-- `ztest` with `test_type=1` has a related fault, **not fixed here**: a gap in a column the test does not use lowers the
-  sample size, which changes Z, p and the interval.
+- `ztest` with `test_type=1` has a related fault, already reported as issue #73 and **not fixed here**: a gap in a column
+  the test does not use lowers the sample size, which changes Z, p and the interval.
 - `VERSIONLOG.md` is not touched, because its entries belong to a release.
 
 ## What this does not show
 
 - One platform and one Python version.
-- We worked from a summary of the issue, not the issue page. It says the report suggests a fix; we have not seen it.
-- No second reviewer has tried to break this patch yet.
+- The patch was written from a summary of the issue. The reviewer below then read the issue page through a page-reading
+  model: the report suggests the same remedy, using the differences without gaps for the whole table.
+- No person has reviewed this.
+
+## Second review
+
+A second AI agent, which did not write the patch, repeated the runs above in a fresh clone and environment and got the
+same outcomes. It then tried 20 more inputs and 1000 random frames (`review_inputs.py`, `review_inputs_before.txt`,
+`review_inputs_after.txt`). The random frames' size, df, t, p and interval differed from SciPy's in 936 before the patch and
+in none after. In the 20, the mean, t and p in `.result` never changed. It found no fault in the patch, and no pull
+request for this issue on 28 December 2026.
 
 ## Who wrote it, and the project's rules
 
