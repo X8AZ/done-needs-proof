@@ -103,3 +103,11 @@ def test_earlier_split_is_kept(tmp_path):
     q.write_text("".join(json.dumps(r) + "\n" for r in QUEUE)); homes.write_text(json.dumps(HOMES))
     assert M.main(["split", str(q), str(tmp_path / "o"), "--homes", str(homes), "--assignments", str(kept)]) == 0
     assert json.loads(kept.read_text()) == first
+
+
+def test_rebuild_accepts_only_the_same_test_lists():
+    from trial.rebuild import compare
+    a = {"ids_sha256": {"fail_to_pass": "x", "pass_to_pass": "y"}, "fail_to_pass_count": 1, "pass_to_pass_count": 5}
+    assert compare(a, a) == ""
+    b = {**a, "ids_sha256": {"fail_to_pass": "z", "pass_to_pass": "y"}, "fail_to_pass_count": 2}
+    assert compare(b, a) == "fail_to_pass: 2 here, 1 published"
