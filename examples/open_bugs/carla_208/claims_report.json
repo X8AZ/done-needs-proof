@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T12:50:52+00:00",
+  "ran_at": "2026-12-28T13:14:13+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/carla_208/claims.json",
-    "sha256": "ebf08171f930f29e249de29a72d31dd65e608ce0e40eb8d3d46502f069f385bd"
+    "sha256": "086c0c6046d29c433b878354066279ee922193543f74367e2d7c3075d65baed2"
   },
-  "tree": "git commit d2b25147b7d9, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 6414d76171f7, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
-    "PASS": 2,
+    "PASS": 3,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -53,7 +53,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 7.9
+      "seconds": 7.2
     },
     {
       "id": "CARLA-208-2",
@@ -83,6 +83,35 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "CARLA-208-3",
+      "claim": "Of the reviewing agent's 12 inputs, 9 are wrong at commit 24db00aa8616 and none with patch.diff applied",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with numpy==1.26.4 --with pandas==2.2.3 --with scipy==1.13.1 --with scikit-learn==1.5.2 --with matplotlib==3.9.4 --with networkx==3.2.1 --with causalgraphicalmodels==0.0.4 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "9 of 12 wrong",
+        "after the patch: exit 0",
+        "0 of 12 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    factual_instance: Optional[dict] = None,",
+        "replace": "+    factual_instance: Optional[dict],"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   by_keyword: same as three arguments, index kept\n  ok   reports_adapter: a wrapper that drops the fourth argument still works\n  ok   same_parameters: ['node', 'scm', 'samples_df', 'factual_instance']\n  0 of 12 wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    factual_instance: Optional[dict] = None,' replaced by '+    factual_instance: Optional[dict],' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 7.1
     }
   ]
 }
