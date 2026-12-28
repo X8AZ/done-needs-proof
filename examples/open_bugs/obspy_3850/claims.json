@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "id": "OBSPY-3850-1",
+      "claim": "With released obspy 1.5.2 the reporter's PSE counter value reads as July 30, 1971 and WTN frames of September 30, 1977 cannot be read; with patch.diff they read as July 29 and September 30. In the bundled files the patch moves PSE and WTN start times by exactly one day, leaves the samples alone and leaves WTH unchanged",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with obspy==1.5.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL PSE, the reporter's 18,219,235,580 ms in 1971: got 1971-07-30T20:53:55.580000Z, expected 1971-07-29T20:53:55.580000Z",
+        "FAIL WTN, noon of day 273 of 1977: got no data (Exception: Cannot open file/files: <_io.BytesIO obj), expected 1977-09-30T12:00:00.000000Z",
+        "after the patch: exit 0",
+        "ok   PSE, the reporter's 18,219,235,580 ms in 1971: got 1971-07-29T20:53:55.580000Z, expected 1971-07-29T20:53:55.580000Z",
+        "ok   WTN, noon of day 273 of 1977: got 1977-09-30T12:00:00.000000Z, expected 1977-09-30T12:00:00.000000Z",
+        "pse.a15.1.2.mini ignore_error=True: 4654 traces, samples the same, start times moved by [-1.0] days",
+        "wth.1.5.mini ignore_error=True: 12 traces, samples the same, start times moved by [0.0] days"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                start_time = get_utc(year, frame.msec_of_year, first_day=1)",
+        "replace": "+                start_time = get_utc(year, frame.msec_of_year, first_day=0)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "OBSPY-3850-2",
+      "claim": "In the recorded runs of the obspy/io and obspy/core tests no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1720 passed, 1 failed, 31 skipped, 0 xfailed, 0 xpassed",
+        "after: 1721 passed, 1 failed, 31 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: io.alsep.tests.test_alsep.TestAlsep::test_pse_and_wtn_dates (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"io.alsep.tests.test_alsep.TestAlsep::test_frame_loss\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"io.alsep.tests.test_alsep.TestAlsep::test_frame_loss\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

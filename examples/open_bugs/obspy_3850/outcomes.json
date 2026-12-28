@@ -1,0 +1,7014 @@
+{
+"core.__init__::obspy.core": [
+"passed",
+"passed"
+],
+"core.compatibility::obspy.core.compatibility.round_away": [
+"passed",
+"passed"
+],
+"core.event.base::obspy.core.event.base.Comment": [
+"passed",
+"passed"
+],
+"core.event.base::obspy.core.event.base.CompositeTime": [
+"passed",
+"passed"
+],
+"core.event.base::obspy.core.event.base.CreationInfo": [
+"passed",
+"passed"
+],
+"core.event.base::obspy.core.event.base.QuantityError.__bool__": [
+"passed",
+"passed"
+],
+"core.event.base::obspy.core.event.base.WaveformStreamID": [
+"passed",
+"passed"
+],
+"core.event.base::obspy.core.event.base._event_type_class_factory": [
+"passed",
+"passed"
+],
+"core.event.catalog::obspy.core.event.catalog.Catalog.__eq__": [
+"passed",
+"passed"
+],
+"core.event.catalog::obspy.core.event.catalog.Catalog.clear": [
+"passed",
+"passed"
+],
+"core.event.catalog::obspy.core.event.catalog.Catalog.copy": [
+"passed",
+"passed"
+],
+"core.event.catalog::obspy.core.event.catalog.Catalog.filter": [
+"passed",
+"passed"
+],
+"core.event.catalog::obspy.core.event.catalog.Catalog.plot": [
+"passed",
+"passed"
+],
+"core.event.catalog::obspy.core.event.catalog.Catalog.write": [
+"passed",
+"passed"
+],
+"core.event.event::obspy.core.event.event.Event.plot": [
+"passed",
+"passed"
+],
+"core.event.event::obspy.core.event.event.Event.write": [
+"passed",
+"passed"
+],
+"core.event.origin::obspy.core.event.origin.Origin": [
+"passed",
+"passed"
+],
+"core.event.resourceid::obspy.core.event.resourceid.ResourceIdentifier": [
+"passed",
+"passed"
+],
+"core.event.resourceid::obspy.core.event.resourceid.ResourceIdentifier.copy": [
+"passed",
+"passed"
+],
+"core.event.resourceid::obspy.core.event.resourceid.ResourceIdentifier.get_quakeml_uri_str": [
+"passed",
+"passed"
+],
+"core.inventory.__init__::obspy.core.inventory": [
+"passed",
+"passed"
+],
+"core.inventory.channel::obspy.core.inventory.channel.Channel.plot": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.__eq__": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.copy": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.get_contents": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.get_coordinates": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.get_orientation": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.get_response": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.plot": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.plot_response": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.remove": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.select": [
+"passed",
+"passed"
+],
+"core.inventory.inventory::obspy.core.inventory.inventory.Inventory.write": [
+"passed",
+"passed"
+],
+"core.inventory.network::obspy.core.inventory.network.Network.get_contents": [
+"passed",
+"passed"
+],
+"core.inventory.network::obspy.core.inventory.network.Network.plot": [
+"passed",
+"passed"
+],
+"core.inventory.network::obspy.core.inventory.network.Network.plot_response": [
+"passed",
+"passed"
+],
+"core.inventory.network::obspy.core.inventory.network.Network.select": [
+"passed",
+"passed"
+],
+"core.inventory.response::obspy.core.inventory.response.PolesZerosResponseStage.calculate_normalization_factor": [
+"passed",
+"passed"
+],
+"core.inventory.response::obspy.core.inventory.response.Response.get_sampling_rates": [
+"passed",
+"passed"
+],
+"core.inventory.response::obspy.core.inventory.response.Response.plot": [
+"passed",
+"passed"
+],
+"core.inventory.station::obspy.core.inventory.station.Station.get_contents": [
+"passed",
+"passed"
+],
+"core.inventory.station::obspy.core.inventory.station.Station.plot": [
+"passed",
+"passed"
+],
+"core.inventory.station::obspy.core.inventory.station.Station.select": [
+"passed",
+"passed"
+],
+"core.inventory.util::obspy.core.inventory.util.BaseNode.copy": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.__add__": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.__eq__": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.__iadd__": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.__iter__": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.__len__": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.__mul__": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.__ne__": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.__str__": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream._dummy_stream_from_string": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream._rotate_specific_channels_to_zne": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream._rotate_to_zne": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.append": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.clear": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.copy": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.cutout": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.decimate": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.extend": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.filter": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.get_gaps": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.interpolate": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.max": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.normalize": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.plot": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.pop": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.print_gaps": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.remove": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.remove_response": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.remove_sensitivity": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.resample": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.reverse": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.rotate": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.select": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.simulate": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.slice": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.slide": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.sort": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.spectrogram": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.stack": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.std": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.trigger": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.trim": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.verify": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream.Stream.write": [
+"passed",
+"passed"
+],
+"core.stream::obspy.core.stream._is_pickle": [
+"skipped",
+"skipped"
+],
+"core.stream::obspy.core.stream.read": [
+"failed",
+"failed"
+],
+"core.tests.test_channel.TestChannel::test_channel_str": [
+"passed",
+"passed"
+],
+"core.tests.test_channel.TestChannel::test_response_plot": [
+"passed",
+"passed"
+],
+"core.tests.test_compatibility.TestCompatibility::test_round": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestBase::test_event_type_objects_warn_on_non_default_key": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestBase::test_issue3105": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestBase::test_quantity_error_equality": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestBase::test_quantity_error_warn_on_non_default_key": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestBase::test_setting_nans_or_inf_fails": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_append": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_can_pickle": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_catalog_resource_id": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_copy": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_count_and_len": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_creation_info": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_extend": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_filter": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_get_item": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_iadd": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_issue_2173": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_read_events": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_read_events_with_wildcard": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_read_events_without_parameters": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_read_invalid_filename": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_read_path": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_slicing": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_slicing_with_step": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestCatalog::test_str": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestEvent::test_clear_method_resets_objects": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestEvent::test_eq": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestEvent::test_farfield_2xn_input": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestEvent::test_plot_farfield_without_quiver_with_maps": [
+"skipped",
+"skipped"
+],
+"core.tests.test_event.TestEvent::test_str": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestEvent::test_str_empty_origin": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestOrigin::test_creation_info": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestOrigin::test_multiple_origins": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestWaveformStreamID::test_id_property": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestWaveformStreamID::test_initialization": [
+"passed",
+"passed"
+],
+"core.tests.test_event.TestWaveformStreamID::test_initialization_with_invalid_seed_string": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_add": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_copy": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_extend_metadata": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_get_coordinates": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_get_orientation": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_get_response": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_initialization": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_inventory_can_be_initialized_with_no_arguments": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_inventory_merging_metadata_update": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_inventory_remove": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_inventory_select": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_inventory_select_with_empty_networks": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_issue_2266": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_len": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_read_invalid_filename": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_read_inventory_with_path": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_read_inventory_with_wildcard": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_response_plot": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_response_plot_epoch_times_in_label": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_util_unified_content_string": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventory::test_util_unified_content_string_with_dots_in_description": [
+"passed",
+"passed"
+],
+"core.tests.test_inventory.TestInventoryCartopy::test_combined_station_event_plot": [
+"skipped",
+"skipped"
+],
+"core.tests.test_inventory.TestInventoryCartopy::test_location_plot_global": [
+"skipped",
+"skipped"
+],
+"core.tests.test_inventory.TestInventoryCartopy::test_location_plot_local": [
+"skipped",
+"skipped"
+],
+"core.tests.test_inventory.TestInventoryCartopy::test_location_plot_ortho": [
+"skipped",
+"skipped"
+],
+"core.tests.test_network.TestNetwork::test_empty_network_code": [
+"passed",
+"passed"
+],
+"core.tests.test_network.TestNetwork::test_get_coordinates": [
+"passed",
+"passed"
+],
+"core.tests.test_network.TestNetwork::test_get_response": [
+"passed",
+"passed"
+],
+"core.tests.test_network.TestNetwork::test_len": [
+"passed",
+"passed"
+],
+"core.tests.test_network.TestNetwork::test_network_select": [
+"passed",
+"passed"
+],
+"core.tests.test_network.TestNetwork::test_network_select_with_empty_stations": [
+"passed",
+"passed"
+],
+"core.tests.test_network.TestNetwork::test_response_plot": [
+"passed",
+"passed"
+],
+"core.tests.test_network.TestNetwork::test_response_plot_epoch_times_in_label": [
+"passed",
+"passed"
+],
+"core.tests.test_network.TestNetwork::test_writing_network_before_1990": [
+"passed",
+"passed"
+],
+"core.tests.test_network.TestNetworkCartopy::test_location_plot_global": [
+"skipped",
+"skipped"
+],
+"core.tests.test_network.TestNetworkCartopy::test_location_plot_local": [
+"skipped",
+"skipped"
+],
+"core.tests.test_network.TestNetworkCartopy::test_location_plot_ortho": [
+"skipped",
+"skipped"
+],
+"core.tests.test_preview.TestUtil::test_create_preview": [
+"passed",
+"passed"
+],
+"core.tests.test_preview.TestUtil::test_create_preview_with_masked_arrays": [
+"passed",
+"passed"
+],
+"core.tests.test_preview.TestUtil::test_create_preview_with_unrounded_sample_rate": [
+"passed",
+"passed"
+],
+"core.tests.test_preview.TestUtil::test_create_preview_with_very_small_sample_rate": [
+"passed",
+"passed"
+],
+"core.tests.test_preview.TestUtil::test_merge_previews": [
+"passed",
+"passed"
+],
+"core.tests.test_preview.TestUtil::test_merge_previews_2": [
+"passed",
+"passed"
+],
+"core.tests.test_preview.TestUtil::test_resample_previews": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_adding_a_referred_object_after_creation": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_all_referred_objects_in_events": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_all_resource_id_attrs_are_attached": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_arrivals_refer_to_picks_in_same_event": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_catalog_resource_ids": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_de_referencing_when_object_goes_out_of_scope": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_debug_class_state": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_error_message_for_failing_quakeml_id_conversion": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_event_copying_does_not_raise_duplicate_resource_id_warning": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_event_scoped_resource_id_many_threads": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_get_object_hook": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_get_pick_from_arrival_on_copied_catalog_doesnt_warn": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_get_quakeml_id": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_getting_gc_no_shared_resource_id": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_getting_gc_with_shared_resource_id": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_initialize_with_resource_identifier": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_issue_2278": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_mutative_methods_deprecation": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_no_overlapping_objects": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_objects_garbage_collection": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_preferred_focal_mechanism": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_preferred_magnitude": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_preferred_origin": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_quakeml_regex": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_resetting_id_warns_on_default_id": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_resetting_id_warns_on_set_id": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_resource_id_state_cleanup": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_resource_id_valid_quakemluri": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_resource_ids_refer_to_newest_object": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_same_resource_id_different_referred_object": [
+"passed",
+"passed"
+],
+"core.tests.test_resource_identifier.TestResourceIdentifier::test_set_referred_object_warning": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_calculate_normalization_factor": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_custom_types_init": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_evalresp_with_output_from_seed": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_get_sampling_rates": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_non_SI_unit_input_first_stage": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_pazresponsestage_hertz_to_radians": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_pitick2latex": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_polynomial_response": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_recalculate_overall_sensitivity": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_regression_evalresp": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_resp_from_paz_loading_vs_evalresp": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_resp_from_paz_setting_zeros_poles_and_sensitivity": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_response_calculation_paz_without_decimation": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_response_list_stage": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_response_plot": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_response_plot_degrees": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_response_with_no_units_in_stage_1": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_segfault_after_error_handling": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_str_method_of_the_polynomial_response_stage": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_unknown_units_PA_recalculate_sensitivity": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_unknown_units_no_integration": [
+"passed",
+"passed"
+],
+"core.tests.test_response.TestResponse::test_warning_response_list_extrapolation": [
+"passed",
+"passed"
+],
+"core.tests.test_station.TestStation::test_len": [
+"passed",
+"passed"
+],
+"core.tests.test_station.TestStation::test_response_plot_degrees": [
+"passed",
+"passed"
+],
+"core.tests.test_station.TestStation::test_station_response_plot": [
+"passed",
+"passed"
+],
+"core.tests.test_station.TestStation::test_station_select": [
+"passed",
+"passed"
+],
+"core.tests.test_station.TestStation::test_warn_identifier_invalid_uri_syntax": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_bugfix_set_stats": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_bugfix_set_stats_2": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_bugfix_set_stats_3": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_casted_stats_nscl_writes_to_mseed": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_compare_with_dict": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_component": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_deepcopy": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_delta_zero": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_different_string_types": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_init": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_nested_stats": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_non_str_in_nscl_raise_warning": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_nscl_cannot_be_none": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_pickle_stats": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_set_calib": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_simple_stats": [
+"passed",
+"passed"
+],
+"core.tests.test_stats.TestStats::test_update": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_add": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_add_trace_to_stream": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_append": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_assure_is_pickle_does_not_unpickle": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_assure_pickle_not_used_during_autodetection": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_assure_read_pickle_shows_warning": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_attach_response_deprecated": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_bugfix_merge_drop_trace_if_already_contained": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_bugfix_merge_multiple_traces": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_bugfix_merge_multiple_traces_2": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_cleanup": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_comparisons": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_copy": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_count_and_len": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_cpickle": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_cutout": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_deepcopy": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_detrend": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_extend": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_filter_freq_args": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_filter_ftype": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_get_gaps": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_get_gaps_2": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_get_gaps_masked": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_get_gaps_multiplexed_streams": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_get_gaps_overlap": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_get_gaps_whole_overlap": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_getitem": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_iadd": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_init": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_insert": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_integrate": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_integrate_and_differentiate": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_integrate_args": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_interpolate": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_is_pickle": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_issue_540": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_checks_messages": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_gaps": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_gaps_2": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_overlaps_default_method": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_overlaps_method_1": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_with_different_calibration_factors": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_with_different_data_types": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_with_different_sampling_rates": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_with_empty_trace": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_merge_with_small_sampling_rate": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_method_chaining": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_misaligned_traces": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_mul": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_newbyteorder": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_passing_kwargs_to_trace_detrend": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_pickle": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_plot": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_pop": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_pop2": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_read": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_read_check_compression": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_read_path": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_read_pickle": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_read_write_pickle": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_remove": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_remove_response": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_remove_sensitivity": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_reverse": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_rotate": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_rotate_to_zne": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_select": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_select_empty_strings": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_select_from_inventory": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_select_on_single_letter_channels": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_setitem": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_simulate_seedresp_parser": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_slice": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_slice_nearest_sample": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_slicing": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_slicing_with_steps": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_slide": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_slide_nearest_sample": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_sort": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_sorting_twice": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_spectrogram": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_split": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_stack": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_str": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_stream_trim_slice_same_length": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_tab_completion_trace": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_taper": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_trim_consistent_start_and_time_pad": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_trim_consistent_start_end_time": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_trim_consistent_start_end_time_nearest_sample": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_trim_consistent_start_end_time_nearest_sample_padded": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_trim_nearest_sample": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_trim_removing_empty_traces": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_trim_with_small_sampling_rate": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_write": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_write_empty_stream": [
+"passed",
+"passed"
+],
+"core.tests.test_stream.TestStream::test_writing_masked_array": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_gap_and_overlap": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_into_gap": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_overlaps_default_method": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_same_trace": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_sanity": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_trace_with_gap": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_trace_with_overlap": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_trace_within_trace": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_with_different_datatypes_or_id": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_add_with_different_sampling_rates": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_attach_response_deprecated": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_comparisons": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_deepcopy_issue2600": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_detrend": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_differentiate": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_dtype_is_not_unnecessarily_changed": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_header_dict_copied": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_init": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_integrate": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_interpolate": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_interpolation_arguments": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_interpolation_time_shift": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_issue_317": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_issue_540": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_issue_695": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_len": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_long_processing_list": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_ltrim": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_masked_array_to_string": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_meta": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_method_chaining": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_modulo_operation": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_mul": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_nearest_sample": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_no_processing_info_for_failed_operations": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_normalize": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_percent_in_str": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_pickle": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_pickle_issue2600": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_pickle_soh": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_plot": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_processing_info_remove_response_and_sensitivity": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_processing_information": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_raise_masked": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_remove_polynomial_response": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_remove_response": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_remove_response_default_units": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_remove_response_plot": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_resample": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_resample_new": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_resample_short_traces": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_rtrim": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_rtrim_with_padding": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_set_trace_id": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_setattr": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_simulate_evalresp": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_skip_empty_trace": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_slice": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_slice_nearest_sample": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_slice_no_starttime_or_endtime": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_slide": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_slide_nearest_sample": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_spectrogram": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_split": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_split_empty_masked_array": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_split_masked_array_without_actually_masked_values": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_taper": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_taper_length": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_taper_onesided": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_taper_scipy_plugins": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_times": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_trace_contiguous": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_trim": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_trim_all_does_not_change_dtype": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_trim_floating_point": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_trim_floating_point_with_padding_1": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_trim_floating_point_with_padding_2": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_truediv": [
+"passed",
+"passed"
+],
+"core.tests.test_trace.TestTrace::test_verify": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_abs": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_add": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_add_error_message": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_big_negative_UTC": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_change_precision_raises_warning": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_change_time_attr_raises_warning": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_close_utc_are_equal": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_compact_and_spaced_ordinal_string_parsing": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_compare_utc_different_precision_raises_warning": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_comparing_different_precision_utcs_warns": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_datetime_with_timezone": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_deepcopy": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_default_precision": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_eq": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_floating_point_second_initialization": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_format_iris_webservice": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_format_seed": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_from_iso8601_calendar_date_string": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_from_iso8601_ordinal_date_string": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_from_iso8601_week_date_string": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_from_numeric": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_from_numpy_string": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_from_python_date_time": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_from_string": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_ge": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_gt": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_hash": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_hour_minute_second_overflow": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_hour_minute_second_overflow_with_replace": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_init_UTC": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_init_UTC_mixing_keyworks_with_arguments": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_invalid_dates": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_invalid_times": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_issue_1008": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_issue_1215": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_issue_159": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_issue_1652": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_issue_168": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_issue_2165": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_issue_2447": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_julday_raises_for_non_int_like_value": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_le": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_leap_years": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_lt": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_matplotlib_date": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_nanoseconds": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_ne": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_negative_timestamp": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_now": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_ns_public_attribute": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_precision_above_9_issues_warning": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path0]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path10]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path11]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path12]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path13]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path14]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path15]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path16]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path17]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path18]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path19]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path1]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path20]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path21]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path22]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path23]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path24]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path25]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path26]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path27]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path28]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path29]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path2]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path30]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path31]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path32]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path33]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path34]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path35]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path36]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path37]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path38]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path39]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path3]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path40]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path41]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path42]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path43]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path44]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path45]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path46]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path47]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path48]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path49]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path4]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path50]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path51]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path52]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path53]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path54]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path55]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path56]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path57]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path58]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path59]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path5]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path60]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path61]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path62]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path63]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path64]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path65]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path66]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path67]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path68]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path69]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path6]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path70]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path71]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path72]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path73]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path74]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path75]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path76]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path77]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path78]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path79]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path7]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path80]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path81]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path82]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path83]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path8]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_read_old_pickles[path9]": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_replace": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_replace_with_julday_and_month_raises": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_rich_comparision_fuzzy": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_rich_comparision_numeric_objects": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_rich_comparision_numeric_types": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_set_ns_accepts_numpy_integer_type": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_set_ns_raises_for_non_integer_value": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_setstate_raises_for_missing_ns_dict_state": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_setstate_raises_for_unsupported_state_type": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_small_negative_utc_date_time": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_str_ms_equal_ms": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_strftime_with_years_less_than_1900": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_string_parsing_at_instantiating_before_1000": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_string_representation_various_precisions": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_string_with_timezone": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_strptime_classmethod": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_sub": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_sub_add_float": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_sub_with_negative_time_stamp": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_timestamp_can_serialize_with_time_attrs": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_timetuple_matches_datetime_timetuple": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_to_python_date_time_objects": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_to_string": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_to_string_precision": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_toordinal": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_unsupported_replace_argument_raises": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_utcdatetime_from_utcdatetime": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_utcnow": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_weekday": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_year_2038_problem": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_year_zero_with_julday_hits_strptime_failure_fallback": [
+"passed",
+"passed"
+],
+"core.tests.test_utcdatetime.TestUTCDateTime::test_zero_precision_doesnt_print_dot": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_clear": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_compare_with_dict": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_deepcopy_and_pickle": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_defaults": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_delete": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_init": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_init_argument": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_pop": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_popitem": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_pretty_str": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_set_readonly": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_setattr": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_setdefault": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_setitem": [
+"passed",
+"passed"
+],
+"core.tests.test_util_attribdict.TestAttribDict::test_types": [
+"passed",
+"passed"
+],
+"core.tests.test_util_base.TestUtilBase::test_comparing_object_eq": [
+"passed",
+"passed"
+],
+"core.tests.test_util_base.TestUtilBase::test_create_empty_data_chunk": [
+"passed",
+"passed"
+],
+"core.tests.test_util_base.TestUtilBase::test_get_matplotlib_version": [
+"passed",
+"passed"
+],
+"core.tests.test_util_base.TestUtilBase::test_mock_read_inventory_http_errors": [
+"passed",
+"passed"
+],
+"core.tests.test_util_base.TestUtilBase::test_named_temporay_file__context_manager": [
+"passed",
+"passed"
+],
+"core.tests.test_util_base.TestUtilBase::test_sanitize_filename": [
+"passed",
+"passed"
+],
+"core.tests.test_util_decorator.TestUtilDecorator::test_map_example_filename": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_catch_output": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_catch_output_bytes": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_catch_output_io": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_eig": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_entry_point_buffer": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_get_window_times_1": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_get_window_times_2": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_get_window_times_3": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_get_window_times_4": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_get_window_times_5": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_get_window_times_6": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_get_window_times_7": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_get_window_times_8": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_get_window_times_9": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_no_obspy_imports": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_supress_output": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_warning_capture": [
+"passed",
+"passed"
+],
+"core.tests.test_util_misc.TestUtilMisc::test_yield_obj_parent_attr": [
+"passed",
+"passed"
+],
+"core.tests.test_util_testing.TestAlmostEqual::test_different_stats_no_processing": [
+"passed",
+"passed"
+],
+"core.tests.test_util_testing.TestAlmostEqual::test_empty_traces": [
+"passed",
+"passed"
+],
+"core.tests.test_util_testing.TestAlmostEqual::test_identical_traces": [
+"passed",
+"passed"
+],
+"core.tests.test_util_testing.TestAlmostEqual::test_nan": [
+"passed",
+"passed"
+],
+"core.tests.test_util_testing.TestAlmostEqual::test_not_a_trace": [
+"passed",
+"passed"
+],
+"core.tests.test_util_testing.TestAlmostEqual::test_processing": [
+"passed",
+"passed"
+],
+"core.tests.test_util_testing.TestAlmostEqual::test_slightly_modified_data": [
+"passed",
+"passed"
+],
+"core.tests.test_util_testing.TestAlmostEqual::test_stream_almost_equal": [
+"passed",
+"passed"
+],
+"core.tests.test_util_testing.TestAlmostEqual::test_unequal_trace_lengths": [
+"passed",
+"passed"
+],
+"core.tests.test_util_types.TestUtilTypes::test_comment_str": [
+"passed",
+"passed"
+],
+"core.tests.test_util_types.TestUtilTypes::test_complex": [
+"passed",
+"passed"
+],
+"core.tests.test_util_types.TestUtilTypes::test_enum": [
+"passed",
+"passed"
+],
+"core.tests.test_util_types.TestUtilTypes::test_floating_point_types_are_indempotent": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_auto_file_format_during_writing": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_deepcopy": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_is_format": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_issue_193": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_raise_on_empty_file": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_raise_on_unknown_format": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_read_and_write": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_read_bzip2_file": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_read_gzip2_file": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_read_invalid_filename": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_read_tar_archive": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_read_thread_safe": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_read_zip_archive": [
+"passed",
+"passed"
+],
+"core.tests.test_waveform_plugins.TestWaveformPlugins::test_reading_tarfile_impostor": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Stats": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.__len__": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.__mod__": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.__mul__": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.__original_str__": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.__truediv__": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace._ltrim": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace._rtrim": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.copy": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.decimate": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.detrend": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.filter": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.get_id": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.id": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.interpolate": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.max": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.normalize": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.plot": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.remove_response": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.remove_sensitivity": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.resample": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.simulate": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.slice": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.slide": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.spectrogram": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.std": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.times": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.trigger": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.trim": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.verify": [
+"passed",
+"passed"
+],
+"core.trace::obspy.core.trace.Trace.write": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__add__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__eq__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__float__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__ge__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__gt__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__le__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__lt__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__ne__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__str__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__sub__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.__unicode__": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_date": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_datetime": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_day": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_hour": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_hours_after_midnight": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_julday": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_microsecond": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_minute": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_month": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_precision": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_second": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_time": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_timestamp": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_weekday": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._get_year": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime._set_precision": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.ctime": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.date": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.datetime": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.day": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.dst": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.format_arclink": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.format_fissures": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.format_iris_web_service": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.format_seed": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.format_seedlink": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.hour": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.isocalendar": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.isoformat": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.isoweekday": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.julday": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.matplotlib_date": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.microsecond": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.minute": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.month": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.precision": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.replace": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.second": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.time": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.timestamp": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.timetz": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.toordinal": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.tzname": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.utcoffset": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.weekday": [
+"passed",
+"passed"
+],
+"core.utcdatetime::obspy.core.utcdatetime.UTCDateTime.year": [
+"passed",
+"passed"
+],
+"core.util.__init__::obspy.core.util": [
+"passed",
+"passed"
+],
+"core.util.attribdict::obspy.core.util.attribdict.AttribDict": [
+"passed",
+"passed"
+],
+"core.util.attribdict::obspy.core.util.attribdict.AttribDict.__init__": [
+"passed",
+"passed"
+],
+"core.util.base::obspy.core.util.base.NamedTemporaryFile": [
+"passed",
+"passed"
+],
+"core.util.base::obspy.core.util.base._get_entry_points": [
+"passed",
+"passed"
+],
+"core.util.base::obspy.core.util.base._get_function_from_entry_point": [
+"passed",
+"passed"
+],
+"core.util.base::obspy.core.util.base.create_empty_data_chunk": [
+"passed",
+"passed"
+],
+"core.util.base::obspy.core.util.base.get_example_file": [
+"passed",
+"passed"
+],
+"core.util.base::obspy.core.util.base.make_format_plugin_table": [
+"passed",
+"passed"
+],
+"core.util.libnames::obspy.core.util.libnames.cleanse_pymodule_filename": [
+"passed",
+"passed"
+],
+"core.util.misc::obspy.core.util.misc.CatchOutput": [
+"skipped",
+"skipped"
+],
+"core.util.misc::obspy.core.util.misc.SuppressOutput": [
+"skipped",
+"skipped"
+],
+"core.util.misc::obspy.core.util.misc.TemporaryWorkingDirectory": [
+"skipped",
+"skipped"
+],
+"core.util.misc::obspy.core.util.misc._yield_obj_parent_attr": [
+"passed",
+"passed"
+],
+"core.util.misc::obspy.core.util.misc.complexify_string": [
+"passed",
+"passed"
+],
+"core.util.misc::obspy.core.util.misc.factorize_int": [
+"passed",
+"passed"
+],
+"core.util.misc::obspy.core.util.misc.guess_delta": [
+"passed",
+"passed"
+],
+"core.util.misc::obspy.core.util.misc.score_at_percentile": [
+"passed",
+"passed"
+],
+"core.util.misc::obspy.core.util.misc.to_int_or_zero": [
+"passed",
+"passed"
+],
+"core.util.obspy_types::obspy.core.util.obspy_types.Enum": [
+"passed",
+"passed"
+],
+"core.util.obspy_types::obspy.core.util.obspy_types.Enum.__repr__": [
+"passed",
+"passed"
+],
+"core.util.obspy_types::obspy.core.util.obspy_types.Enum.__str__": [
+"passed",
+"passed"
+],
+"core.util.testing::obspy.core.util.testing.streams_almost_equal": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_core.TestCore::test_is_ah": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_core.TestCore::test_read": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_core.TestCore::test_read_ah": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_core.TestCore::test_tsg": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_core.TestCore::test_write_ah1": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_xdrlib.TestConversionError::test_double": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_xdrlib.TestConversionError::test_float": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_xdrlib.TestConversionError::test_pack_int": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_xdrlib.TestConversionError::test_pack_uint": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_xdrlib.TestConversionError::test_uhyper": [
+"passed",
+"passed"
+],
+"io.ah.tests.test_xdrlib.TestXDR::test_xdr": [
+"passed",
+"passed"
+],
+"io.alsep.__init__::obspy.io.alsep": [
+"passed",
+"passed"
+],
+"io.alsep.core::obspy.io.alsep.core._read_pse": [
+"passed",
+"passed"
+],
+"io.alsep.core::obspy.io.alsep.core._read_wth": [
+"passed",
+"passed"
+],
+"io.alsep.core::obspy.io.alsep.core._read_wtn": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_frame_loss": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_is_pse": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_is_wth": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_is_wtn": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_pse_and_wtn_dates": [
+null,
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_pse_new_format": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_pse_read_year_option": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_read_alsep_pse_file": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_read_alsep_pse_file_with_ignore_error": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_read_alsep_wth_file": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_read_alsep_wtn_file": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_single_header_wth": [
+"passed",
+"passed"
+],
+"io.alsep.tests.test_alsep.TestAlsep::test_single_header_wtn": [
+"passed",
+"passed"
+],
+"io.arclink.tests.test_inventory_xml.TestArclinkInventory::test_analogue_filter_chain": [
+"passed",
+"passed"
+],
+"io.arclink.tests.test_inventory_xml.TestArclinkInventory::test_auto_read_arclink_xml": [
+"passed",
+"passed"
+],
+"io.arclink.tests.test_inventory_xml.TestArclinkInventory::test_publicid_slash": [
+"passed",
+"passed"
+],
+"io.arclink.tests.test_inventory_xml.TestArclinkInventory::test_raise_polynomial": [
+"passed",
+"passed"
+],
+"io.arclink.tests.test_inventory_xml.TestArclinkInventory::test_validate_inventories_against_schema": [
+"passed",
+"passed"
+],
+"io.ascii.core::obspy.io.ascii.core._is_slist": [
+"skipped",
+"skipped"
+],
+"io.ascii.core::obspy.io.ascii.core._is_tspair": [
+"skipped",
+"skipped"
+],
+"io.ascii.core::obspy.io.ascii.core._read_slist": [
+"passed",
+"passed"
+],
+"io.ascii.core::obspy.io.ascii.core._read_tspair": [
+"passed",
+"passed"
+],
+"io.ascii.core::obspy.io.ascii.core._write_slist": [
+"passed",
+"passed"
+],
+"io.ascii.core::obspy.io.ascii.core._write_tspair": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_determine_dtype": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_float_sampling_rates_write_and_read": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_is_slist_file": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_is_tspair_file": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_slist_file_encoding": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_slist_file_head_only": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_slist_file_multiple_traces": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_slist_file_single_trace": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_slist_file_single_trace_float64": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_slist_file_single_trace_int32": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_tspair_file_encoding": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_tspair_file_multiple_traces": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_tspair_file_single_trace": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_read_tspair_head_only": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_regression_against_mseed2ascii": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_write_slist": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_write_slist_custom_fmt_custom": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_write_slist_custom_fmt_float": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_write_slist_file_multiple_traces": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_write_small_trace": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_write_tspair": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_write_tspair_custom_fmt": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_write_tspair_custom_fmt_custom": [
+"passed",
+"passed"
+],
+"io.ascii.tests.test_ascii.TestASCII::test_write_tspair_file_multiple_traces": [
+"passed",
+"passed"
+],
+"io.cmtsolution.__init__::obspy.io.cmtsolution": [
+"passed",
+"passed"
+],
+"io.cmtsolution.tests.test_core.TestCmtsolution::test_is_cmtsolution": [
+"passed",
+"passed"
+],
+"io.cmtsolution.tests.test_core.TestCmtsolution::test_read_and_write_cmtsolution_explosion": [
+"passed",
+"passed"
+],
+"io.cmtsolution.tests.test_core.TestCmtsolution::test_read_and_write_cmtsolution_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.cmtsolution.tests.test_core.TestCmtsolution::test_read_and_write_cmtsolution_from_files": [
+"passed",
+"passed"
+],
+"io.cmtsolution.tests.test_core.TestCmtsolution::test_read_and_write_cmtsolution_from_open_files": [
+"passed",
+"passed"
+],
+"io.cmtsolution.tests.test_core.TestCmtsolution::test_read_and_write_multiple_cmtsolution_from_files": [
+"passed",
+"passed"
+],
+"io.cmtsolution.tests.test_core.TestCmtsolution::test_read_and_write_multiple_events_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.cmtsolution.tests.test_core.TestCmtsolution::test_reading_newer_cmtsolution_files": [
+"passed",
+"passed"
+],
+"io.cmtsolution.tests.test_core.TestCmtsolution::test_write_no_preferred_focal_mechanism": [
+"passed",
+"passed"
+],
+"io.cnv.tests.test_core.TestCNV::test_write_cnv": [
+"passed",
+"passed"
+],
+"io.css.tests.test_core.TestCore::test_css_2_read_via_module": [
+"passed",
+"passed"
+],
+"io.css.tests.test_core.TestCore::test_css_3_read_via_module": [
+"passed",
+"passed"
+],
+"io.css.tests.test_core.TestCore::test_css_read_via_module": [
+"passed",
+"passed"
+],
+"io.css.tests.test_core.TestCore::test_css_read_via_obspy": [
+"passed",
+"passed"
+],
+"io.css.tests.test_core.TestCore::test_is_css": [
+"passed",
+"passed"
+],
+"io.css.tests.test_core.TestCore::test_is_nnsa_kb_core": [
+"passed",
+"passed"
+],
+"io.css.tests.test_core.TestCore::test_is_not_this_format_core": [
+"passed",
+"passed"
+],
+"io.css.tests.test_core.TestCore::test_nnsa_kb_core_read_via_module": [
+"passed",
+"passed"
+],
+"io.css.tests.test_core.TestCore::test_nnsa_kb_core_read_via_obspy": [
+"passed",
+"passed"
+],
+"io.css.tests.test_station.TestCSSStation::test_default_write": [
+"passed",
+"passed"
+],
+"io.csv.__init__::obspy.io.csv": [
+"passed",
+"passed"
+],
+"io.csv.core::obspy.io.csv.core._events2array": [
+"passed",
+"passed"
+],
+"io.csv.core::obspy.io.csv.core._read_csv": [
+"passed",
+"passed"
+],
+"io.csv.core::obspy.io.csv.core._write_csv": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_csv": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_csv_custom_fmt": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_csv_empty": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_csv_incomplete_catalog": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_csv_reading_external_catalog": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_csz": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_csz_without_check_compression_parameters": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_csz_without_picks": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_events2array": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_eventtxt": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_load_csv": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_load_csv_incomplete_catalog": [
+"passed",
+"passed"
+],
+"io.csv.tests.test_csv::test_load_csv_some_cols": [
+"passed",
+"passed"
+],
+"io.cybershake.__init__::obspy.io.cybershake": [
+"passed",
+"passed"
+],
+"io.cybershake.tests.test_core.TestCybershake::test_is_cybershake": [
+"passed",
+"passed"
+],
+"io.cybershake.tests.test_core.TestCybershake::test_read_cybershake": [
+"passed",
+"passed"
+],
+"io.dmx.__init__::obspy.io.dmx": [
+"passed",
+"passed"
+],
+"io.dmx.tests.test_core.TestCore::test_check_data_content_sum": [
+"passed",
+"passed"
+],
+"io.dmx.tests.test_core.TestCore::test_read_via_module": [
+"passed",
+"passed"
+],
+"io.dmx.tests.test_core.TestCore::test_read_via_obspy": [
+"passed",
+"passed"
+],
+"io.dmx.tests.test_core.TestCore::test_read_with_station": [
+"passed",
+"passed"
+],
+"io.focmec.tests.test_core.TestFOCMEC::test_is_focmec": [
+"passed",
+"passed"
+],
+"io.focmec.tests.test_core.TestFOCMEC::test_read_focmec_lst": [
+"passed",
+"passed"
+],
+"io.focmec.tests.test_core.TestFOCMEC::test_read_focmec_lst_open_file": [
+"passed",
+"passed"
+],
+"io.focmec.tests.test_core.TestFOCMEC::test_read_focmec_lst_other_flavors": [
+"passed",
+"passed"
+],
+"io.focmec.tests.test_core.TestFOCMEC::test_read_focmec_lst_through_plugin": [
+"passed",
+"passed"
+],
+"io.focmec.tests.test_core.TestFOCMEC::test_read_focmec_out": [
+"passed",
+"passed"
+],
+"io.focmec.tests.test_core.TestFOCMEC::test_read_focmec_out_open_file": [
+"passed",
+"passed"
+],
+"io.focmec.tests.test_core.TestFOCMEC::test_read_focmec_out_through_plugin": [
+"passed",
+"passed"
+],
+"io.gcf.__init__::obspy.io.gcf": [
+"passed",
+"passed"
+],
+"io.gcf.core::obspy.io.gcf.core._read_gcf": [
+"passed",
+"passed"
+],
+"io.gcf.core::obspy.io.gcf.core._write_gcf": [
+"skipped",
+"skipped"
+],
+"io.gcf.tests.test_core.TestCore::test_merge_gcf_stream": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_read_channel_prefix_via_obspy": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_read_head_via_module": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_read_head_via_obspy": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_read_no_merge": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_read_via_module": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_read_via_obspy": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_split_last_block": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_sps_d": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_write_read": [
+"passed",
+"passed"
+],
+"io.gcf.tests.test_core.TestCore::test_write_read_fractional_start": [
+"passed",
+"passed"
+],
+"io.gse2.__init__::obspy.io.gse2": [
+"passed",
+"passed"
+],
+"io.gse2.bulletin::obspy.io.gse2.bulletin._read_gse2": [
+"passed",
+"passed"
+],
+"io.gse2.core::obspy.io.gse2.core._read_gse1": [
+"passed",
+"passed"
+],
+"io.gse2.core::obspy.io.gse2.core._read_gse2": [
+"passed",
+"passed"
+],
+"io.gse2.core::obspy.io.gse2.core._write_gse2": [
+"passed",
+"passed"
+],
+"io.gse2.libgse2::obspy.io.gse2.libgse2.parse_sta2": [
+"passed",
+"passed"
+],
+"io.gse2.paz::obspy.io.gse2.paz.attach_paz": [
+"passed",
+"passed"
+],
+"io.gse2.paz::obspy.io.gse2.paz.read_paz": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_amplitude": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_arrival": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_catalog": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_event": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_incomplete_file": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_inventory": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_inventory_with_multiple_channels": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_magnitude": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_non_standard_format": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_origin": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_parameters": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_pick": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_read_events": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_several_begin": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_several_events": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_bulletin.TestBulletin::test_station_magnitude": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_and_write_streams_via_obspy": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_and_write_via_obspy": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_apply_calib": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_dos": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_gse1_head_via_obspy": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_gse1_via_obspy": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_gse2_int_datatype": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_head_via_obspy": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_intv_gse1_via_obspy": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_via_obspy": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_with_wrong_checksum": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_read_with_wrong_parameters": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_tab_complete_stats": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_write_and_read_correct_network": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_write_integers_via_obspy": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_core.TestCore::test_write_wrong_format": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse1.TestLibGSE1::test_verify_checksums": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_array_not_numpy": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_broken_head": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_bytes_io": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_chk2_in_cm6": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_is_widi_2": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_max_value_exceeded": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_no_dat2_null_pointer": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_parse_sta2": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_read": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_read_and_write": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_read_header": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_libgse2.TestLibGSE2::test_read_with_wrong_checksum": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_paz.TestPAZ::test_read_with_spaces": [
+"passed",
+"passed"
+],
+"io.gse2.tests.test_paz.TestPAZ::test_read_without_spaces": [
+"passed",
+"passed"
+],
+"io.hypodd.__init__::obspy.io.hypodd": [
+"passed",
+"passed"
+],
+"io.hypodd.tests.test_pha.TestPHA::test_60s_nan": [
+"passed",
+"passed"
+],
+"io.hypodd.tests.test_pha.TestPHA::test_eventid_map": [
+"passed",
+"passed"
+],
+"io.hypodd.tests.test_pha.TestPHA::test_is_not_pha": [
+"passed",
+"passed"
+],
+"io.hypodd.tests.test_pha.TestPHA::test_is_pha": [
+"passed",
+"passed"
+],
+"io.hypodd.tests.test_pha.TestPHA::test_populate_waveform_id": [
+"passed",
+"passed"
+],
+"io.hypodd.tests.test_pha.TestPHA::test_read_pha": [
+"passed",
+"passed"
+],
+"io.hypodd.tests.test_pha.TestPHA::test_write_pha": [
+"passed",
+"passed"
+],
+"io.hypodd.tests.test_pha.TestPHA::test_write_pha_minimal": [
+"passed",
+"passed"
+],
+"io.iaspei.tests.test_core.TestIASPEI::test_is_ims10_bulltin": [
+"passed",
+"passed"
+],
+"io.iaspei.tests.test_core.TestIASPEI::test_is_ims10_bulltin_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.iaspei.tests.test_core.TestIASPEI::test_is_ims10_bulltin_open_file": [
+"passed",
+"passed"
+],
+"io.iaspei.tests.test_core.TestIASPEI::test_reading": [
+"passed",
+"passed"
+],
+"io.iaspei.tests.test_core.TestIASPEI::test_reading_2": [
+"passed",
+"passed"
+],
+"io.iaspei.tests.test_core.TestIASPEI::test_reading_file_faulty": [
+"passed",
+"passed"
+],
+"io.iaspei.tests.test_core.TestIASPEI::test_reading_via_bytes_io": [
+"passed",
+"passed"
+],
+"io.iaspei.tests.test_core.TestIASPEI::test_reading_via_file": [
+"passed",
+"passed"
+],
+"io.iaspei.tests.test_core.TestIASPEI::test_reading_via_plugin": [
+"passed",
+"passed"
+],
+"io.json.default::obspy.io.json.default": [
+"passed",
+"passed"
+],
+"io.json.tests.test_json.TestJSON::test_default": [
+"passed",
+"passed"
+],
+"io.json.tests.test_json.TestJSON::test_get_dump_kwargs": [
+"passed",
+"passed"
+],
+"io.json.tests.test_json.TestJSON::test_write_json": [
+"passed",
+"passed"
+],
+"io.kinemetrics.__init__::obspy.io.kinemetrics": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_is_evt": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_is_evt_from_bytesio": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_read_evt_with_nonUTF8_comment": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_read_via_module1": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_read_via_module2": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_read_via_module_and_bytesio": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_read_via_module_raw": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_read_via_obspy1": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_read_via_obspy2": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_read_via_obspy_and_bytesio1": [
+"passed",
+"passed"
+],
+"io.kinemetrics.tests.test_core.TestCore::test_read_via_obspy_and_bytesio2": [
+"passed",
+"passed"
+],
+"io.kml.__init__::obspy.io.kml": [
+"passed",
+"passed"
+],
+"io.kml.tests.test_kml.TestKML::test_write_catalog": [
+"passed",
+"passed"
+],
+"io.kml.tests.test_kml.TestKML::test_write_inventory": [
+"passed",
+"passed"
+],
+"io.mseed.__init__::obspy.io.mseed": [
+"passed",
+"passed"
+],
+"io.mseed.core::obspy.io.mseed.core._read_mseed": [
+"passed",
+"passed"
+],
+"io.mseed.core::obspy.io.mseed.core._write_mseed": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test__partial_with_only_endtime_set": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_all_data_types_and_endians_in_multiple_files": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_all_data_types_and_endians_in_single_file": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_bisection_read": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_bizarre_files": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_corrupt_file_length": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_downcast_int64_to_int32": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_empty_trace": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_enforce_steim2_with_steim1_as_encoding": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_files_from_libmseed": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_get_record_information": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_header": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_is_invalid_mseed": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_is_mseed": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_is_valid_mseed": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_issue376": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_libmseed_test_cases": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_per_trace_mseed_attributes": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_and_write_file_with_gaps": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_and_write_traces": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_file_via_mseed": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_full_seed": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_gappy_file": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_head_file_via_obspy": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_ms_traces_via_records_multiple_ids": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_mseed_sr0": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_partial_frame_with_empty_time_range": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_partial_time_window_from_file": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_partial_with_only_starttime_set": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_partial_with_source_name": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_parts_of_file": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_single_record_to_msr": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_timing_qual": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_with_gse2_option": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_read_with_wild_card": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_reading_and_writing_dataquality": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_reading_and_writing_via_the_stats_attribute": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_reading_and_writing_zero_sampling_rate_traces": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_reading_cdsn_format": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_reading_dwwssn_format": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_reading_geoscope_16bit_4bit_exponent_format": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_reading_sro_format": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_saving_small_ascii": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_verbosity": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_write_and_read_different_encodings": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_write_and_read_different_record_lengths": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_write_integers": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_write_sequence_number": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_write_timing_quality": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_writing_invalid_data_quality": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_writing_microseconds": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_reading_and_writing.TestMSEEDReadingAndWriting::test_writing_with_some_encoding_fails": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_broken_last_record": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_bug_write_read_float32_seed_win32": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_ctypes_arg_types": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_enforcing_reading_byteorder": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_full_seed_with_non_default_dataquality": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_infinite_loop": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_invalid_data_type": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_invalid_encoding": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_invalid_record_length": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue160": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue217": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue272": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue289": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue296": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue312": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue325": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue332": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue341": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_issue485": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_long_year_range": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_microsecond_accuracy_reading_and_writing_before_1970": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_mseed_zero_data_headonly": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_mseed_zero_data_offset": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_one_sample_overlap": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_read_file_with_microsecond_wrap": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_read_file_with_non_valid_blocks_in_between": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_read_file_with_various_noise_records": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_read_with_missing_blockette010": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_reading_empty_file": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_reading_file_with_data_offset_of_48": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_reading_files_with_non_ascii_headers": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_reading_less_than_128_bytes": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_reading_miniseed_with_no_blockette_1000": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_reading_noise_records": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_reading_truncated_miniseed_files": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_reading_truncated_miniseed_files_case_2": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_write_with_date_time_before_1970": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_write_wrong_encoding": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_write_wrong_encoding_via_mseed_stats": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_writing_of_blockette_100": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_special_issues.TestMSEEDSpecialIssue::test_wrong_record_length_as_argument": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_check_flag_value": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_convert_datetime": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_convert_datetime2": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_convert_flags_to_raw_bytes": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_get_data_quality": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_get_flags": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_get_flags_from_files_and_file_like_objects": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_get_record_information": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_get_record_information_negative_sr_rate_and_mult": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_get_record_information_with_invalid_word_order": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_get_start_and_end_time": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_get_timing_quality": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_issue2069": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_read_fullseed_no_data_record": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_regression_segfault_when_hooking_up_libmseeds_logging": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_search_flag_in_blockette": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_set_flags_in_fixed_header": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_set_flags_in_fixed_header_with_blockette_100": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_time_shifting": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_time_shifting_special_case": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_time_spreading": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_unpack_steim_1": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_mseed_util.TestMSEEDUtil::test_unpack_steim_2": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_recordanalyzer.TestRecordAnalyser::test_default_record": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_recordanalyzer.TestRecordAnalyser::test_random_cal_blockette": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_recordanalyzer.TestRecordAnalyser::test_record_with_data_offset_zero": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_recordanalyzer.TestRecordAnalyser::test_record_with_negative_sr_fact_and_mult": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_recordanalyzer.TestRecordAnalyser::test_second_record": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_recordanalyzer.TestRecordAnalyser::test_sine_cal_blockette": [
+"passed",
+"passed"
+],
+"io.mseed.tests.test_recordanalyzer.TestRecordAnalyser::test_step_cal_blockette": [
+"passed",
+"passed"
+],
+"io.mseed.util::obspy.io.mseed.util.get_flags": [
+"passed",
+"passed"
+],
+"io.mseed.util::obspy.io.mseed.util.get_record_information": [
+"passed",
+"passed"
+],
+"io.mseed.util::obspy.io.mseed.util.get_start_and_end_time": [
+"passed",
+"passed"
+],
+"io.ndk.__init__::obspy.io.ndk": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_is_ndk": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_is_ndk_for_file_with_infeasible_latitude": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_is_ndk_for_file_with_invalid_date": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_is_ndk_for_file_with_invalid_latitude": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_missing_lines": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_parse_date_time_function": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_raise_exception_if_no_events_in_file": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_read_multiple_events": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_read_single_ndk": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_event_with_faulty_but_often_occurring_timestamp": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_file_with_multiple_errors": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_from_bytestring": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_from_open_file_in_binary_mode": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_from_open_file_in_text_mode": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_from_string": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_from_string_io": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_the_same_file_twice_does_not_raise_a_warnings": [
+"passed",
+"passed"
+],
+"io.ndk.tests.test_ndk.TestNDK::test_reading_using_obspy_plugin": [
+"passed",
+"passed"
+],
+"io.nied.__init__::obspy.io.nied": [
+"passed",
+"passed"
+],
+"io.nied.tests.test_fnetmt_reading.TestFNETMTCatalogReading::test_is_fnetmt_catalog": [
+"passed",
+"passed"
+],
+"io.nied.tests.test_fnetmt_reading.TestFNETMTCatalogReading::test_read_fnetmt_catalog": [
+"passed",
+"passed"
+],
+"io.nied.tests.test_fnetmt_reading.TestFNETMTCatalogReading::test_read_fnetmt_catalog_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.nied.tests.test_fnetmt_reading.TestFNETMTCatalogReading::test_read_fnetmt_catalog_from_open_files": [
+"passed",
+"passed"
+],
+"io.nied.tests.test_knet_reading.TestKnetReading::test_is_knet_ascii": [
+"passed",
+"passed"
+],
+"io.nied.tests.test_knet_reading.TestKnetReading::test_read_knet_ascii": [
+"passed",
+"passed"
+],
+"io.nied.tests.test_knet_reading.TestKnetReading::test_read_knet_ascii_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.nied.tests.test_knet_reading.TestKnetReading::test_read_knet_ascii_from_open_files": [
+"passed",
+"passed"
+],
+"io.nied.tests.test_knet_reading.TestKnetReading::test_station_name_hack": [
+"passed",
+"passed"
+],
+"io.nied.util::obspy.io.nied.util.gen_sc3_id": [
+"passed",
+"passed"
+],
+"io.nlloc.__init__::obspy.io.nlloc": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_is_nlloc_hyp": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_issue_2222": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_read_nlloc_6_beta_signature": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_read_nlloc_doc_resolve_seedid": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_read_nlloc_hyp": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_read_nlloc_hyp_via_plugin": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_read_nlloc_hyp_with_builtin_projection": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_read_nlloc_with_multiple_events": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_read_nlloc_with_pick_seed_id_lookup": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_read_nlloc_with_picks": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_reading_nlloc_v7_hyp_file": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_rejected_origin": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_core.TestNLLOC::test_write_nlloc_obs": [
+"passed",
+"passed"
+],
+"io.nlloc.tests.test_util.TestNLLOC::test_read_nlloc_scatter_coordinate_conversion": [
+"skipped",
+"skipped"
+],
+"io.nlloc.tests.test_util.TestNLLOC::test_read_nlloc_scatter_plain": [
+"passed",
+"passed"
+],
+"io.nordic.ellipse::obspy.io.nordic.ellipse.Ellipse.__repr__": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_blanksfile": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_corrupt_header": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_distance_conversion": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_from__to_uncerts": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_from_to_cov": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_from_uncerts_baz": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_is_inside": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_is_on": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_plot_1": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_plot_2": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_plot_tangents_1": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_plot_tangents_2": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_plot_tangents_3": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_ellipse_subtended_angle": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_fail_writing": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_header_mapping": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_high_precision_read_write": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_inaccurate_picks": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_is_sfile": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_large_negative_longitude": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_long_phase_name": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_mag_conv": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_missing_header": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_more_than_three_mags": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_multi_writing": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_bad_covariance": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_compact_file": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_empty_header": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_event": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_event_new": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_extra_header": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_high_accuracy": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_high_precision_pick": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_latin1": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_many_events": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_moment": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_moment_info": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_picks_across_day_end": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_resolve_seedid": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_resolve_seedid_new_format": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_uncert_ellipse": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_wavename": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_write": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_read_write_over_day": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_reading_bytes_io": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_reading_string_io": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_round_len": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_seconds_overflow": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_str_conv": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_write_empty": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_write_plugin": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_write_preferred_origin": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_write_read_quakeml": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_write_select": [
+"passed",
+"passed"
+],
+"io.nordic.tests.test_nordic.TestNordicMethods::test_write_select_new": [
+"passed",
+"passed"
+],
+"io.nordic.utils::obspy.io.nordic.utils._evmagtonor": [
+"skipped",
+"skipped"
+],
+"io.nordic.utils::obspy.io.nordic.utils._float_conv": [
+"passed",
+"passed"
+],
+"io.nordic.utils::obspy.io.nordic.utils._int_conv": [
+"passed",
+"passed"
+],
+"io.nordic.utils::obspy.io.nordic.utils._nortoevmag": [
+"skipped",
+"skipped"
+],
+"io.nordic.utils::obspy.io.nordic.utils._str_conv": [
+"passed",
+"passed"
+],
+"io.pdas.core::obspy.io.pdas.core._read_pdas": [
+"passed",
+"passed"
+],
+"io.pdas.tests.test_core.TestPDAS::test_is_pdas": [
+"passed",
+"passed"
+],
+"io.pdas.tests.test_core.TestPDAS::test_read_pdas": [
+"passed",
+"passed"
+],
+"io.pde.mchedr::obspy.io.pde.mchedr._is_mchedr": [
+"skipped",
+"skipped"
+],
+"io.pde.mchedr::obspy.io.pde.mchedr._read_mchedr": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_amplitude": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_arrival": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_catalog": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_event": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_focalmechanism": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_magnitude": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_origin": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_pick": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_read_events": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_stationmagnitude": [
+"passed",
+"passed"
+],
+"io.pde.tests.test_mchedr.TestMchedr::test_write_quakeml": [
+"passed",
+"passed"
+],
+"io.quakeml.core::obspy.io.quakeml.core.Pickler._magnitude": [
+"passed",
+"passed"
+],
+"io.quakeml.core::obspy.io.quakeml.core.Pickler._origin": [
+"passed",
+"passed"
+],
+"io.quakeml.core::obspy.io.quakeml.core.Pickler._station_magnitude": [
+"passed",
+"passed"
+],
+"io.quakeml.core::obspy.io.quakeml.core.Unpickler._focal_mechanism": [
+"passed",
+"passed"
+],
+"io.quakeml.core::obspy.io.quakeml.core.Unpickler._magnitude": [
+"passed",
+"passed"
+],
+"io.quakeml.core::obspy.io.quakeml.core.Unpickler._origin": [
+"passed",
+"passed"
+],
+"io.quakeml.core::obspy.io.quakeml.core.Unpickler._station_magnitude": [
+"passed",
+"passed"
+],
+"io.quakeml.core::obspy.io.quakeml.core._is_quakeml": [
+"skipped",
+"skipped"
+],
+"io.quakeml.core::obspy.io.quakeml.core._read_quakeml": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_arrival": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_avoid_empty_stub_elements": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_creating_minimal_quakeml_with_mt": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_data_used_in_moment_tensor": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_enums": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_event": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_focal_mechanism_write_read": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_focalmechanism": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_issue_2339": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_magnitude": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_native_namespace_in_extra": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_origin": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_pick": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_preferred_tags": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_read_amplitude_time_window": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_read_equivalence": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_read_events": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_read_quakeml": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_read_same_file_twice_to_same_variable": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_read_string": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_reading_invalid_enums": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_reading_twice_raises_no_warning": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_station_magnitude": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_station_magnitude_contribution": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_usgs_eventype": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_write_amplitude_time_window": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_write_quakeml": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_write_with_extra_tags_and_read": [
+"passed",
+"passed"
+],
+"io.quakeml.tests.test_quakeml.TestQuakeML::test_writing_invalid_quakeml_id": [
+"passed",
+"passed"
+],
+"io.reftek.__init__::obspy.io.reftek": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_data_unpacking_steim1": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_data_unpacking_steim2": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_drop_not_implemented_packets": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_error_no_packets_read": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_integration_with_obspy_core": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_is_reftek130": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_missing_event_trailer_packet": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_no_eh_et_packet": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_read_file_perturbed_packet_sequence": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_read_reftek130_no_component_codes_specified": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_read_reftek130_steim1": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_read_reftek130_steim2": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_reading_file_with_encoding_16": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_reading_file_with_encoding_32": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_reading_file_with_multiple_events": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_reading_file_with_no_data_in_channel_zero": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_reading_packet_with_vpu_float_string": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_string_representations": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_truncated_last_packet": [
+"passed",
+"passed"
+],
+"io.reftek.tests.test_core.TestReftek::test_warning_disturbed_packet_sequence": [
+"passed",
+"passed"
+],
+"io.rg16.__init__::obspy.io.rg16": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16::test_contacts_north_and_merge": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16::test_empty_buffer": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16::test_headonly_option": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16::test_intrablock_starttime_endtime": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16::test_make_stats": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16::test_merge": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16::test_reading_rg16_files": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16::test_rg16_files_identified": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16::test_starttime_endtime_option": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_3_channel_header": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_bad_alias_filter": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_can_write": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_cmp_jump": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_cmp_nbr_headers": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_cmp_nbr_records": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_make_trace": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_channel_set": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_channel_sets": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_extended_header_1": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_extended_header_2": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_extended_header_3": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_general_header_1": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_general_header_2": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_1": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_10": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_2": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_3": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_4": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_5": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_6": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_7": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_8": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_read_rg16.TestReadRG16Headers::test_read_trace_header_9": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_util.TestRG16Util::test_read": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_util.TestRG16Util::test_read_bcd": [
+"passed",
+"passed"
+],
+"io.rg16.tests.test_util.TestRG16Util::test_read_binary": [
+"passed",
+"passed"
+],
+"io.sac.__init__::obspy.io.sac": [
+"passed",
+"passed"
+],
+"io.sac.core::obspy.io.sac.core._internal_read_sac_xy": [
+"passed",
+"passed"
+],
+"io.sac.core::obspy.io.sac.core._is_sac": [
+"passed",
+"passed"
+],
+"io.sac.core::obspy.io.sac.core._is_sac_xy": [
+"passed",
+"passed"
+],
+"io.sac.core::obspy.io.sac.core._read_sac": [
+"passed",
+"passed"
+],
+"io.sac.core::obspy.io.sac.core._read_sac_xy": [
+"passed",
+"passed"
+],
+"io.sac.core::obspy.io.sac.core._write_sac": [
+"passed",
+"passed"
+],
+"io.sac.core::obspy.io.sac.core._write_sac_xy": [
+"passed",
+"passed"
+],
+"io.sac.sacpz::obspy.io.sac.sacpz.attach_paz": [
+"passed",
+"passed"
+],
+"io.sac.sacpz::obspy.io.sac.sacpz.attach_resp": [
+"passed",
+"passed"
+],
+"io.sac.sactrace::obspy.io.sac.sactrace": [
+"passed",
+"passed"
+],
+"io.sac.sactrace::obspy.io.sac.sactrace.SACTrace.__init__": [
+"passed",
+"passed"
+],
+"io.sac.sactrace::obspy.io.sac.sactrace.SACTrace._allt": [
+"passed",
+"passed"
+],
+"io.sac.sactrace::obspy.io.sac.sactrace.SACTrace._from_arrays": [
+"passed",
+"passed"
+],
+"io.sac.sactrace::obspy.io.sac.sactrace.SACTrace.listhdr": [
+"passed",
+"passed"
+],
+"io.sac.sactrace::obspy.io.sac.sactrace.SACTrace.read": [
+"passed",
+"passed"
+],
+"io.sac.sactrace::obspy.io.sac.sactrace.SACTrace.to_obspy_trace": [
+"passed",
+"passed"
+],
+"io.sac.sactrace::obspy.io.sac.sactrace.SACTrace.validate": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_always_sac_reftime": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_convert_to_sac": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_decimate_resample": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_default_values": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_encoding_flag": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_invalid_header_field": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_is_sac_bytes_io": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_is_sac_open_file": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_is_sac_string_io_raises": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_is_sacxy_bytes_io": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_is_sacxy_open_file_binary_mode": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_is_sacxy_open_file_text_mode_fails": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_is_sacxy_string_io_raises": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_issue390": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_issue_156": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_iztype11": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_merge_sac_obspy_headers": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_not_ascii": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_not_used_but_given_headers": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_null_terminated_strings": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_and_write_via_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_big_endian_via_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_head_via_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_sac_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_sac_from_open_file": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_via_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_via_obspy_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_with_fsize": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_write_bytes_io": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_write_open_file": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_write_via_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_write_xy_via_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_xy_write_xy_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_xy_write_xy_from_open_file_binary_mode": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_read_xy_write_xy_via_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_reference_time": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_sac_booleans_from_trace": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_sac_file_from_new_header": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_sampling_rate_float_issue": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_set_version": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_swap_bytes_via_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_undefined_b": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_valid_sac_from_minimal_existing_sac_header": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_write_keep_sac_header_false": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_write_sac_xy_with_minimum_stats": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_write_small_trace": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_write_via_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_write_via_obspy_to_bytes_io": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_writing_micro_seconds": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_writing_to_file_like_objects_with_obspy": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_writing_to_io_string_io_fails": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_writing_to_obj_with_multiple_traces_fails": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_core.TestCore::test_wrong_encoding": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_attach_paz": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_attach_paz_diff_order": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_sacpaz_from_dataless": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_sacpaz_from_resp": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_write_sacpz_multiple_channels": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_write_sacpz_no_sensor[None]": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_write_sacpz_no_sensor[sensor1]": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_write_sacpz_single_channel": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_write_sacpz_soh": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sacpz.TestSACPZ::test_writing_sacpz_hertz_to_radians": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_bool_headers": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_char_header_padding": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_data_headers": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_enumheader": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_floatheader": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_int_headers": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_kevnm": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_lcalda": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_propagate_modified_stats_strings_to_sactrace": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_read_binary": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_read_binary_headonly": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_read_sac_ascii": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_read_sac_byteorder": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_reftime": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_reftime_incomplete": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_reftime_relative_times": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_relative_time_headers": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_string_headers": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_write_binary_headonly": [
+"passed",
+"passed"
+],
+"io.sac.tests.test_sactrace.TestSACTrace::test_write_sac": [
+"passed",
+"passed"
+],
+"io.scardec.__init__::obspy.io.scardec": [
+"passed",
+"passed"
+],
+"io.scardec.tests.test_core.TestScardec::test_is_scardec": [
+"passed",
+"passed"
+],
+"io.scardec.tests.test_core.TestScardec::test_read_and_write_scardec_from_bytes_io": [
+"passed",
+"passed"
+],
+"io.scardec.tests.test_core.TestScardec::test_read_and_write_scardec_from_files": [
+"passed",
+"passed"
+],
+"io.scardec.tests.test_core.TestScardec::test_read_and_write_scardec_from_open_files": [
+"passed",
+"passed"
+],
+"io.seg2.tests.test_seg2.TestSEG2::test_read_data_format_2": [
+"passed",
+"passed"
+],
+"io.seg2.tests.test_seg2.TestSEG2::test_read_data_format_3": [
+"passed",
+"passed"
+],
+"io.segy.__init__::obspy.io.segy": [
+"passed",
+"passed"
+],
+"io.segy.core::obspy.io.segy.core._read_segy": [
+"passed",
+"passed"
+],
+"io.segy.core::obspy.io.segy.core._read_su": [
+"passed",
+"passed"
+],
+"io.segy.segy::obspy.io.segy.segy.iread_segy": [
+"passed",
+"passed"
+],
+"io.segy.segy::obspy.io.segy.segy.iread_su": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_comparing_still_packed_trace_headers": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_enforcing_endianness_while_reading": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_enforcing_endianness_while_writing": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_enforcing_textual_header_encoding_while_reading": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_enforcing_textual_header_encoding_while_writing": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_invalid_data_encoding_raises": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_invalid_values_for_textual_header_encoding": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_is_segy_file": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_is_su_file": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_issue_377": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_large_sample_rate_interval_raises": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_not_matching_data_encoding_and_dtype_raises": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_read_head_only": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_reading_and_writing_different_data_encodings": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_reading_and_writing_with_unset_dates": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_reading_date": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_reading_using_core": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_setting_data_encoding_works": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_setting_delta_and_sampling_rate_in_stats": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_two_digit_years_segy": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_two_digit_years_su": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_writing_modified_date": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_writing_new_sampling_rate": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_writing_starttime_timestamp_0": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_writing_su_file_with_no_header": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_writing_text_and_binary_textual_file_headers": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_writing_too_long_trace": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_core.TestSEGYCore::test_writing_using_core": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_iterative_reading": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_pack_and_unpack_ibm_float": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_pack_and_unpack_ibm_special_cases": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_pack_and_unpack_very_small_ibm_floats": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_pack_segy_data": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_packing_raises_nice_error_messages": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_read_and_write_binary_file_header": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_read_and_write_segy[False]": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_read_and_write_segy[True]": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_read_and_write_textual_file_header": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_read_and_write_trace_header": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_read_bytes_io": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_revision_number_in_binary_file_header": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_textual_header_has_the_right_fields_at_the_end": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_unpack_binary_file_header": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_unpack_segy_data": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_segy.TestSEGY::test_unpack_trace_header": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_su.TestSU::test_enforcing_byteorders_while_reading": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_su.TestSU::test_iterative_reading": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_su.TestSU::test_read_and_write_su": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_su.TestSU::test_read_bytes_io": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_su.TestSU::test_reading_and_writing_different_byteorders": [
+"passed",
+"passed"
+],
+"io.segy.tests.test_su.TestSU::test_unpacking_su_data": [
+"passed",
+"passed"
+],
+"io.seisan.__init__::obspy.io.seisan": [
+"passed",
+"passed"
+],
+"io.seisan.core::obspy.io.seisan.core._is_seisan": [
+"skipped",
+"skipped"
+],
+"io.seisan.core::obspy.io.seisan.core._read_seisan": [
+"passed",
+"passed"
+],
+"io.seisan.tests.test_core.TestCore::test_get_version": [
+"passed",
+"passed"
+],
+"io.seisan.tests.test_core.TestCore::test_is_seisan": [
+"passed",
+"passed"
+],
+"io.seisan.tests.test_core.TestCore::test_read_obspy": [
+"passed",
+"passed"
+],
+"io.seisan.tests.test_core.TestCore::test_read_seisan": [
+"passed",
+"passed"
+],
+"io.seisan.tests.test_core.TestCore::test_read_seisan_head_only": [
+"passed",
+"passed"
+],
+"io.seiscomp.event::obspy.io.seiscomp.event._read_scml": [
+"passed",
+"passed"
+],
+"io.seiscomp.inventory::obspy.io.seiscomp.inventory._get_schema_namespace": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_core.TestCore::test_scml_no_version_attribute": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_core.TestCore::test_scml_versions": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_core.TestCore::test_validate": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_and_write": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_and_write_scml_fields": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_example": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_id_prefix": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_quakeml": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_scml_fields": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_string": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_amplitude": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_arrival": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_data_used_in_moment_tensor": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_event": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_example": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_focalmechanism": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_iris_events": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_magnitude": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_origin": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_pick": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_station_magnitude": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_read_xslt_station_magnitude_contribution": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_scml_versions": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_example": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_remove_events": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_012_events": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_014_events": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_arrival": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_data_used_in_moment_tensor": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_event": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_example": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_focalmechanism": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_iris_events": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_magnitude": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_neries_events": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_origin": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_pick": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_quarryblast": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_station_magnitude": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_station_magnitude_contribution": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_event.TestEvent::test_write_xslt_usgs_events": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_inventory.TestSCML::test_channel_level": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_inventory.TestSCML::test_compare_response": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_inventory.TestSCML::test_compare_upper_level": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_inventory.TestSCML::test_compare_xml": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_inventory.TestSCML::test_empty_depth": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_inventory.TestSCML::test_parse_complex_list": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_inventory.TestSCML::test_scml_versions": [
+"passed",
+"passed"
+],
+"io.seiscomp.tests.test_inventory.TestSCML::test_stage_empty_poles_and_zeros": [
+"passed",
+"passed"
+],
+"io.sh.__init__::obspy.io.sh": [
+"passed",
+"passed"
+],
+"io.sh.core::obspy.io.sh.core._is_asc": [
+"skipped",
+"skipped"
+],
+"io.sh.core::obspy.io.sh.core._is_q": [
+"skipped",
+"skipped"
+],
+"io.sh.core::obspy.io.sh.core._read_asc": [
+"passed",
+"passed"
+],
+"io.sh.core::obspy.io.sh.core._read_q": [
+"passed",
+"passed"
+],
+"io.sh.core::obspy.io.sh.core.from_utcdatetime": [
+"passed",
+"passed"
+],
+"io.sh.core::obspy.io.sh.core.to_utcdatetime": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_append_traces": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_header_whitespaces": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_is_asc_file": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_is_q_file": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_read_101_traces": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_read_and_write_multi_channel_asc_file": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_read_and_write_multi_channel_asc_file_via_obspy": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_read_and_write_multi_channel_q_file": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_read_and_write_multi_channel_q_file_via_obspy": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_read_single_channel_asc_file": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_skip_asc_lines": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_write_long_header": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_core.TestCore::test_write_small_trace": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_evt.TestEvt::test_is_evt_file": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_evt.TestEvt::test_local_event1": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_evt.TestEvt::test_local_event2": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_evt.TestEvt::test_populate_waveform_id": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_evt.TestEvt::test_tele_event1": [
+"passed",
+"passed"
+],
+"io.sh.tests.test_evt.TestEvt::test_tele_event2": [
+"passed",
+"passed"
+],
+"io.shapefile.__init__::obspy.io.shapefile": [
+"passed",
+"passed"
+],
+"io.shapefile.tests.test_core.TestShapefile::test_write_catalog_shapefile": [
+"skipped",
+"skipped"
+],
+"io.shapefile.tests.test_core.TestShapefile::test_write_catalog_shapefile_via_plugin": [
+"skipped",
+"skipped"
+],
+"io.shapefile.tests.test_core.TestShapefile::test_write_catalog_shapefile_with_extra_field": [
+"skipped",
+"skipped"
+],
+"io.shapefile.tests.test_core.TestShapefile::test_write_inventory_shapefile": [
+"skipped",
+"skipped"
+],
+"io.shapefile.tests.test_core.TestShapefile::test_write_inventory_shapefile_via_plugin": [
+"skipped",
+"skipped"
+],
+"io.shapefile.tests.test_core.TestShapefile::test_write_inventory_shapefile_with_extra_field": [
+"skipped",
+"skipped"
+],
+"io.stationtxt.__init__::obspy.io.stationtxt": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_is_txt_file": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_parsing_faulty_header_at_channel_level": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_parsing_files_with_no_endtime": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_read_write_stationtxt": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_reading_channel_file": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_reading_channel_without_response_info": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_reading_network_file": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_reading_station_file": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_reading_unicode_file": [
+"passed",
+"passed"
+],
+"io.stationtxt.tests.test_station_text_parsing.TestStationText::test_write_stationtxt": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_different_write_levels": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_do_not_write_None_IO_units": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_is_stationxml": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_measurement_units": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_numbers_are_written_to_poles_and_zeros": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_parse_file_with_no_default_namespace": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_parse_file_with_schema_2": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_read_and_write_full_file": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_read_and_write_minimal_file": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_read_basic_responsestage_with_decimation": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_read_with_level": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_reading_and_writing_channel_with_response": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_reading_and_writing_full_network_tag": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_reading_and_writing_full_root_tag": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_reading_and_writing_full_station_tag": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_reading_channel_without_coordinates": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_reading_file_with_empty_channel_object": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_reading_full_stationxml_1_0_file": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_reading_other_module_tags": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_stationxml_with_availability": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_subsecond_read_and_write_minimal_file": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_units_during_identity_stage": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_write_with_extra_tags_and_read": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_write_with_extra_tags_namespace_redef": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_write_with_extra_tags_without_read_extra": [
+"passed",
+"passed"
+],
+"io.stationxml.tests.test_stationxml.TestStationXML::test_writing_module_tags": [
+"passed",
+"passed"
+],
+"io.wav.__init__::obspy.io.wav": [
+"passed",
+"passed"
+],
+"io.wav.core::obspy.io.wav.core._is_wav": [
+"skipped",
+"skipped"
+],
+"io.wav.core::obspy.io.wav.core._read_wav": [
+"passed",
+"passed"
+],
+"io.wav.tests.test_core.TestCore::test_read_and_write_via_obspy": [
+"passed",
+"passed"
+],
+"io.wav.tests.test_core.TestCore::test_read_head_via_obspy": [
+"passed",
+"passed"
+],
+"io.wav.tests.test_core.TestCore::test_read_via_obspy": [
+"passed",
+"passed"
+],
+"io.wav.tests.test_core.TestCore::test_rescale_on_write": [
+"passed",
+"passed"
+],
+"io.wav.tests.test_core.TestCore::test_write_stream_via_obspy": [
+"passed",
+"passed"
+],
+"io.win.tests.test_core.TestCore::test_read_05_byte_data": [
+"passed",
+"passed"
+],
+"io.win.tests.test_core.TestCore::test_read_1kHz_data": [
+"passed",
+"passed"
+],
+"io.win.tests.test_core.TestCore::test_read_24bit_data": [
+"passed",
+"passed"
+],
+"io.win.tests.test_core.TestCore::test_read_via_module": [
+"passed",
+"passed"
+],
+"io.win.tests.test_core.TestCore::test_read_via_obspy": [
+"passed",
+"passed"
+],
+"io.xseed.__init__::obspy.io.xseed": [
+"passed",
+"passed"
+],
+"io.xseed.parser::obspy.io.xseed.parser.is_xseed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_blockettes.TestBlockette::test_all_blockettes": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_blockettes.TestBlockette::test_all_blockettes_get_resp": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_blockettes.TestBlockette::test_blockette60_has_blockette_id": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_blockettes.TestBlockette::test_equality_and_unequality": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_blockettes.TestBlockette::test_invalid_blockette_length": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_blockettes.TestBlockette::test_issue701": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_blkts_53_and_54_in_one_stage": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_is_resp": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_is_seed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_is_xseed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_parsing_blockette_62": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_parsing_blockette_62_as_stage_0": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_paz_with_no_actual_values": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_read_resp_metadata": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_read_seed_metainformation": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_reconstructing_stage_0_from_other_blockettes": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_response_calculation_from_resp_files": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_response_calculation_from_seed_and_xseed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_response_lots_zero_frequency_gains": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_response_multiple_gain_blockettes": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_response_of_strain_meter": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_response_regression_1": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_response_regression_2": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_response_regression_segfault": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_simple_read_resp": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_simple_read_seed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_simple_read_xseed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_warning_when_blockette_54_is_not_followed_by_57": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_warning_when_blockette_57_is_not_followed_by_58": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_warning_with_multiple_blockettes_58_in_stage_0": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_warning_with_multiple_differing_blockettes_58_in_stage_0": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_core.TestCore::test_warning_with_no_blockettes_58": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_fields.TestFields::test_fixed_string_any_punctuation": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_fields.TestFields::test_format_exponential": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_fields.TestFields::test_read_compact_date_time": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_fields.TestFields::test_read_date_time": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_fields.TestFields::test_variable_string_any_punctuation": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_fields.TestFields::test_wrong_spaces": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_blockette_longer_than_record_length": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_blockette_starts_after_record": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_compare_blockettes": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_create_read_assert_and_write_xseed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_create_resp_from_xseed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_get_coordinates": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_get_inventory": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_get_paz": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_get_paz_from_xseed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_invalid_start_blockette": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_invalid_start_header": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_issue165": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_issue_157": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_issue_298a": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_issue_298b": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_issue_319": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_issue_358": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_issue_361": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_missing_required_date_times": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_multiple_continued_station_control_header": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_newline_between_blockettes": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_non_existing_file_name": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_parsing_resp_file_with_mutiple_blockette55": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_parsing_resp_file_without_clear_blkt_separation": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_read_and_write_seed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_read_full_seed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_read_resp": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_read_resp_data": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_read_resp_paz_uncertainties": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_resp_round_trip": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_rotation_to_zne": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_select_does_not_change_the_parser_format": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_split_stations_dataless_to_xseed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_string": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_parser.TestParser::test_underline_in_site_name": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_scripts.TestScript::test_dataless2resp": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_scripts.TestScript::test_dataless2resp_zipped": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_scripts.TestScript::test_dataless2xseed": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_scripts.TestScript::test_dataless2xseed_split": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_scripts.TestScript::test_xseed2dataless": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_utils.TestUtils::test_datetime_to_string": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_utils.TestUtils::test_datetime_to_string_compact": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_utils.TestUtils::test_is_resp": [
+"passed",
+"passed"
+],
+"io.xseed.tests.test_utils.TestUtils::test_to_tag": [
+"passed",
+"passed"
+],
+"io.y.core::obspy.io.y.core._is_y": [
+"skipped",
+"skipped"
+],
+"io.y.core::obspy.io.y.core._read_y": [
+"passed",
+"passed"
+],
+"io.y.tests.test_core.TestCore::test_ignore_non_ascii_tag_station_info": [
+"passed",
+"passed"
+],
+"io.y.tests.test_core.TestCore::test_is_y_file": [
+"passed",
+"passed"
+],
+"io.y.tests.test_core.TestCore::test_read_y_file": [
+"passed",
+"passed"
+],
+"io.zmap.__init__::obspy.io.zmap": [
+"passed",
+"passed"
+],
+"io.zmap.core::obspy.io.zmap.core._is_zmap": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_deserialize": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_dump_to_file": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_dump_to_filename": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_dump_with_uncertainty": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_is_zmap": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_is_zmap_binary_files": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_lat_lon_hz_error": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_no_origin_depth": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_ou_hz_error": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_plugin_interface": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_read": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_read_float_seconds": [
+"passed",
+"passed"
+],
+"io.zmap.tests.test_zmap.TestZMAP::test_serialize": [
+"passed",
+"passed"
+]
+}

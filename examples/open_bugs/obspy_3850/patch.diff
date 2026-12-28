@@ -1,0 +1,120 @@
+diff --git a/CHANGELOG.txt b/CHANGELOG.txt
+index c0fb5be..6320d01 100644
+--- a/CHANGELOG.txt
++++ b/CHANGELOG.txt
+@@ -9,6 +9,9 @@ Changes:
+    * add GEOSHAKE (GeoShake Global Seismic Network, FDSN network GW) to
+      URL_MAPPINGS; excluded from the mass downloader by default like
+      RASPISHAKE (see #3805)
++ - obspy.io.alsep:
++   * PSE and WTN: fix dates that were one day late, which also made the
++     default date check drop the data of September 30, 1977 (see #3850)
+  - obspy.signal:
+    * spectral estimation: add getter functions for rotational noise models
+      (see #3732)
+diff --git a/obspy/io/alsep/__init__.py b/obspy/io/alsep/__init__.py
+index 5237fc6..78ea96f 100644
+--- a/obspy/io/alsep/__init__.py
++++ b/obspy/io/alsep/__init__.py
+@@ -37,9 +37,9 @@ detected automatically.
+ >>> st_spz = st.select(id='XA.S15..SPZ')  # doctest: +SKIP
+ >>> print(st_spz)  # doctest: +SKIP
+ 13 Trace(s) in Stream:
+-XA.S15..SPZ | 1971-08-01T18:52:00.515000Z - ... | 53.0 Hz, 903296 samples
++XA.S15..SPZ | 1971-07-31T18:52:00.515000Z - ... | 53.0 Hz, 903296 samples
+ ...
+-XA.S15..SPZ | 1971-08-02T13:46:53.409000Z - ... | 53.0 Hz, 970304 samples
++XA.S15..SPZ | 1971-08-01T13:46:53.409000Z - ... | 53.0 Hz, 970304 samples
+ """
+ 
+ 
+diff --git a/obspy/io/alsep/core.py b/obspy/io/alsep/core.py
+index 3a9a30b..d05bad2 100644
+--- a/obspy/io/alsep/core.py
++++ b/obspy/io/alsep/core.py
+@@ -150,7 +150,7 @@ def _read_pse(file, headonly=False, year=None, ignore_error=False,
+             for frame in record:
+                 if year is None:
+                     year = record.year
+-                start_time = get_utc(year, frame.msec_of_year)
++                start_time = get_utc(year, frame.msec_of_year, first_day=1)
+ 
+                 if ignore_error is False:
+                     if check_date(record.apollo_station, start_time) is False:
+@@ -225,7 +225,8 @@ def _read_wtn(file, headonly=False, ignore_error=False, **kwargs):
+                 if frame.is_valid() is False:
+                     continue
+ 
+-                start_time = get_utc(record.year, frame.msec_of_year)
++                start_time = get_utc(record.year, frame.msec_of_year,
++                                     first_day=1)
+                 apollo_station = \
+                     package_id_to_apollo_station[frame.alsep_package_id]
+ 
+diff --git a/obspy/io/alsep/tests/test_alsep.py b/obspy/io/alsep/tests/test_alsep.py
+index 442b2fc..f08e10b 100644
+--- a/obspy/io/alsep/tests/test_alsep.py
++++ b/obspy/io/alsep/tests/test_alsep.py
+@@ -1,6 +1,7 @@
+ # -*- coding: utf-8 -*-
+ from io import BytesIO
+ 
++from obspy import UTCDateTime, read
+ from obspy.io.alsep.core import (_is_pse, _is_wtn, _is_wth,
+                                  _read_pse, _read_wtn, _read_wth)
+ 
+@@ -147,3 +148,31 @@ class TestAlsep():
+         stream = _read_pse(testfile, year=1975)
+         st_lpx = stream.select(id='XA.S12..LPX')
+         assert 1975 == st_lpx[0].times("utcdatetime")[0].year
++
++    def test_pse_and_wtn_dates(self, testdata):
++        """
++        PSE and WTN tapes count January 1 as day one, see #3850
++        """
++        # the first frame of this tape has 495840129 ms, 5.74 days
++        stream = _read_pse(testdata['pse.a14.4.171.mini'])
++        assert min(tr.stats.starttime for tr in stream) == \
++            UTCDateTime(1973, 1, 5, 17, 44, 0, 129000)
++        # the second frame of this tape has 18480371884 ms, 213.89 days
++        testfile = testdata['wtn.6.30.mini']
++        stream = _read_wtn(testfile)
++        assert min(tr.stats.starttime for tr in stream) == \
++            UTCDateTime(1976, 7, 31, 21, 26, 11, 884000)
++
++        # Move the frames to noon of September 30, 1977 (day 273), the last
++        # day of observation, which must pass the check of the date
++        with open(testfile, 'rb') as fh:
++            data = bytearray(fh.read())
++        data[8:10] = (1977).to_bytes(2, 'big')
++        msec = int(273.5 * 86400000)
++        for pos in (16, 112):
++            data[pos:pos + 4] = (msec >> 4).to_bytes(4, 'big')
++            data[pos + 4] = ((msec & 0x0f) << 4) + (data[pos + 4] & 0x0f)
++        stream = read(BytesIO(data))
++        assert 18 == len(stream)
++        for tr in stream:
++            assert tr.stats.starttime == UTCDateTime(1977, 9, 30, 12)
+diff --git a/obspy/io/alsep/util.py b/obspy/io/alsep/util.py
+index 8e138e2..8398a2d 100644
+--- a/obspy/io/alsep/util.py
++++ b/obspy/io/alsep/util.py
+@@ -10,9 +10,15 @@ def interp(x1, x2, x3, x4):
+     return int(((x2 + x3) * 4 - (x1 + x4) + 3) / 6)
+ 
+ 
+-def get_utc(year, msec_of_year):
+-    """Calculate date and time in UTC from year and millisecond of year"""
+-    return UTCDateTime(year, month=1, day=1) + msec_of_year / 1000.0
++def get_utc(year, msec_of_year, first_day=0):
++    """
++    Calculate date and time in UTC from year and millisecond of year
++
++    first_day is the number the time counter gives to January 1. PSE and WTN
++    tapes count days like a day of year, so it is 1 for them.
++    """
++    return UTCDateTime(year, month=1, day=1) - first_day * 86400 + \
++        msec_of_year / 1000.0
+ 
+ 
+ def doy2utc(year, doy):

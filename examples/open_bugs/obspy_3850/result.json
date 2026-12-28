@@ -1,0 +1,94 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/obspy/obspy",
+  "licence": "LGPL-3",
+  "commit": "9079f60ba41869db6b497561047cf3b4530e13c1",
+  "commit_date": "2026-11-17T21:06:05+01:00",
+  "issue": {
+    "id": "obspy/obspy#3850",
+    "opened": "2026-12-16",
+    "source_read": "the row in ../candidates.jsonl and a page-reading model's quotations of the issue page on 2026-12-28, which showed no comments and no linked pull request"
+  },
+  "contamination_controls": [
+    "No pull request page was opened and no fix was searched for. The issue itself says that the day is counted from one and suggests subtracting a day in the PSE and WTN readers, so the direction of the fix comes from the reporter.",
+    "The reader was read in a copy without its tests folder, and obspy/io/alsep/tests was moved out of the working copy until the fix was written. The other modules' tests stayed in place and were not read.",
+    "One web search was made for the tape format, to look for independent evidence of the day count. It gave none."
+  ],
+  "reproduction": {
+    "reporter_data": "NOT used: data.darts.isas.jaxa.jp is blocked on this machine. Neither the S14 excerpt nor the wtn.21.3 excerpt was read.",
+    "used_instead": "the reporter's counter value 18,219,235,580 ms, and noon of September 30, 1977, written into two small real tape files shipped with obspy; see reproduce.py. The first gives the wrong time the reporter quotes, to the millisecond."
+  },
+  "cause": "get_utc() adds the counter to January 1, 00:00, which is right for a counter that starts at zero. According to the reporter's comparison with the PDS timing channels, PSE and WTN tapes start at one day. The date check runs on the late date, so September 30, 1977, the last day, looks like October 1 and is dropped.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "obspy/io/alsep/util.py (+9 -3), core.py (+3 -2)",
+    "docs": "obspy/io/alsep/__init__.py (two dates in the example output, moved by arithmetic, not re-run), CHANGELOG.txt (+3)",
+    "test": "obspy/io/alsep/tests/test_alsep.py: one test"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "obspy": "source tree of the commit, with the compiled libraries of the 1.5.2 wheel: every C source file is the same in the 1.5.2 source release and in the commit",
+    "packages": [
+      "certifi==2026.11.20",
+      "charset-normalizer==3.5.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "decorator==5.3.2",
+      "fonttools==4.69.1",
+      "idna==3.22",
+      "kiwisolver==1.5.1",
+      "lxml==6.2.1",
+      "matplotlib==3.11.2",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pillow==13.0.0",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "pytest-json-report==1.5.0",
+      "pytest-timeout==2.4.0",
+      "python-dateutil==4.0.0",
+      "requests==2.34.2",
+      "scipy==1.18.1",
+      "setuptools==84.2.1",
+      "sqlalchemy==2.1.10",
+      "typing-extensions==4.16.0",
+      "urllib3==2.8.1"
+    ]
+  },
+  "suite": {
+    "command": "python -m pytest -p no:cacheprovider -q -rf --timeout 120 obspy/io obspy/core --junitxml=FILE",
+    "scope": "obspy/io and obspy/core with their doctests; clients, signal, imaging, taup, geodetics, realtime and the other folders were not run",
+    "baseline": {
+      "passed": 1720,
+      "failed": 1,
+      "skipped": 31,
+      "seconds": 97
+    },
+    "after": {
+      "passed": 1721,
+      "failed": 1,
+      "skipped": 31,
+      "seconds": 67
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "io.alsep.tests.test_alsep.TestAlsep::test_pse_and_wtn_dates"
+    ],
+    "regressions": 0,
+    "failing_before_and_after": {
+      "core.stream::obspy.core.stream.read": "doctest that downloads from examples.obspy.org, blocked on this machine"
+    },
+    "discarded_run": "a first run after the fix had 2 failures: the new test put UTCDateTime objects in a set, which obspy does not allow. The test was corrected and the whole run repeated; the fix did not change."
+  },
+  "new_test_without_the_fix": "fails on its first assertion: January 6 instead of January 5, 1973 (run with the test as first written; that assertion did not change)",
+  "style": "flake8 obspy/io/alsep: nothing reported",
+  "not_done": [
+    "the reporter's own files",
+    "WTH dates",
+    "the Apollo 17 cutoff in check_date, see NOTE.md",
+    "no review by a person"
+  ],
+  "sent_upstream": false
+}
