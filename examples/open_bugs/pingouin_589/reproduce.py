@@ -16,6 +16,8 @@ rng = np.random.default_rng(0)
 longer = pd.DataFrame({"s": np.repeat([1, 2, 3, 4], 4), "x": rng.normal(size=16), "y": rng.normal(size=16)})
 longer["flat"] = np.repeat([0.3, 0.7, 0.1, 0.9], 4)
 almost = longer.assign(flat=longer["flat"] + ([0.5] + [0] * 15))  # varies in one subject only: defined
+small = report.iloc[[0, 1, 2, 4]]  # no degrees of freedom left
+named = longer.set_index("s", drop=False)  # the index has the subject column's name
 
 ok = True
 for name, data, x, y, defined in (
@@ -24,10 +26,12 @@ for name, data, x, y, defined in (
     ("16 rows, y flat within subjects", longer, "x", "flat", False),
     ("16 rows, flat except in one subject", almost, "x", "flat", True),
     ("16 rows, both vary", longer, "x", "y", True),
+    ("16 rows, both vary, index also named s", named, "x", "y", True),
+    ("4 rows of the report", small, "x", "y", False),
 ):
     # By definition: the correlation after removing each subject's mean, 0/0 if one side is all zeros
-    centred = data[[x, y]] - data.groupby("s")[[x, y]].transform("mean")
-    flat = (data.groupby("s")[[x, y]].nunique() == 1).all().any()
+    centred = data[[x, y]] - data.groupby(data["s"])[[x, y]].transform("mean")
+    flat = (data.groupby(data["s"])[[x, y]].nunique() == 1).all().any()
     want = np.nan if flat else centred[x].corr(centred[y])
     assert defined != flat
     with warnings.catch_warnings(record=True) as caught:

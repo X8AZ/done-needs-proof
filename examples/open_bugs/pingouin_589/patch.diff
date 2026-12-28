@@ -11,7 +11,7 @@ index 15fd69f..b7ad4db 100644
  **New features**
  
 diff --git a/src/pingouin/correlation.py b/src/pingouin/correlation.py
-index a01ba25..abc2a94 100644
+index a01ba25..016deaa 100644
 --- a/src/pingouin/correlation.py
 +++ b/src/pingouin/correlation.py
 @@ -1225,6 +1225,9 @@ def rm_corr(data=None, x=None, y=None, subject=None):
@@ -29,9 +29,9 @@ index a01ba25..abc2a94 100644
      data = _check_rm_corr_data(data, x, y, subject)
  
 +    # Without any within-subject variation in x or y, the correlation is not defined (issue #589)
-+    grp = data.groupby(subject, observed=True)[[x, y]]
++    grp = data.groupby(data[subject], observed=True)[[x, y]]  # The index may have the same name
 +    dof = data.shape[0] - grp.ngroups - 1
-+    if dof > 0 and (grp.nunique() < 2).all().any():
++    if dof >= 0 and (grp.nunique() < 2).all().any():
 +        return pd.DataFrame(
 +            {"r": np.nan, "dof": dof, "pval": np.nan, "CI95": np.nan, "power": np.nan},
 +            index=["rm_corr"],

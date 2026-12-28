@@ -144,5 +144,30 @@
     "Not compared with the rmcorr R package on such data.",
     "One platform. The documentation was not built."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The cause and the place of the fix are right, but the first version of the patch (commit d9f57ce) broke one valid input and missed one undefined one. Both were corrected and everything was graded again.",
+    "corrected": [
+      "Regression: data whose index has the same name as the subject column, for example set_index('Subject', drop=False), worked before and raised \"ValueError: 's' is both an index level and a column label\" with the first patch, flat or not. The patch now groups by the column itself.",
+      "Missed case: flat data with no degrees of freedom left (4 rows of the report) still gave r = 0.954669, p = 0.192419, dof 1. The check now covers dof = 0.",
+      "reproduce.py and claims.json got one line for each. NOTE.md got both, the overlap check, and the limit on plot_rm_corr with such an index."
+    ],
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment with the recorded package versions; a second one with the recorded oldest versions",
+    "reproduce.py": "exit 1 without the patch, exit 0 with it, on both environments",
+    "suite": "207 + 78 passed, 0 failed, 0 skipped, before and after the corrected patch; every test id matches outcomes.json",
+    "regression_test": "tests/test_correlation.py on the unpatched code: 1 failed (test_rmcorr), 4 passed. With the corrected patch on the oldest versions: 5 passed",
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "calls": 31,
+      "random_data_sets": 300,
+      "reading": "Random sets: 83 flat, all 83 wrong or raising before, 0 of 300 wrong after, against the correlation of subject-centred values and rows - subjects - 1. Among the 31 calls no defined result changed. Three flat inputs that raised an error before now return NaN: 0.0 and -0.0 mixed, an infinite value repeated through one subject, and unsigned integers as x."
+    },
+    "other_callers": "None in the package. plot_rm_corr shares only the input check, which is unchanged.",
+    "right_place": "Yes for rm_corr. ancova is where the undetermined slope arises, but there it is a covariate that cannot be separated from the groups, a wider question; the note says it is unchanged. plot_rm_corr already works from subject-centred values, so computing rm_corr the same way would be a larger alternative.",
+    "overlap": "The heads of pull requests 581, 582, 584, 590, 595, 596, 598 and 599 were fetched with git: none mentions rm_corr or 589 in its diff. The patch applies on top of 596 and 599. Pull request pages were not opened.",
+    "private_details": "none found in the folder"
+  }
 }

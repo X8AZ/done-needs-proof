@@ -2,7 +2,7 @@
   "claims": [
     {
       "id": "PINGOUIN-589-1",
-      "claim": "In released pingouin 0.7.0, rm_corr returns numbers when x or y never varies within a subject; with patch.diff applied it returns NaN there, and the two cases where the correlation is defined keep their values",
+      "claim": "In released pingouin 0.7.0, rm_corr returns numbers when x or y never varies within a subject; with patch.diff applied it returns NaN there, and the three cases where the correlation is defined keep their values",
       "cmd": "uv run --quiet --no-project --python 3.13 --with pingouin==0.7.0 --with statsmodels==0.15.0 python check_patch.py",
       "expect_all": [
         "before the patch: exit 1",
@@ -12,13 +12,15 @@
         "ok   the report, x and y swapped: r = nan, p = nan, dof = 2, expected r = nan, warnings: none",
         "ok   16 rows, y flat within subjects: r = nan, p = nan, dof = 11, expected r = nan, warnings: none",
         "ok   16 rows, flat except in one subject: r = -0.028937, p = 0.925237, dof = 11, expected r = -0.028937, warnings: none",
-        "ok   16 rows, both vary: r = -0.031054, p = 0.919783, dof = 11, expected r = -0.031054, warnings: none"
+        "ok   16 rows, both vary: r = -0.031054, p = 0.919783, dof = 11, expected r = -0.031054, warnings: none",
+        "ok   16 rows, both vary, index also named s: r = -0.031054, p = 0.919783, dof = 11, expected r = -0.031054, warnings: none",
+        "ok   4 rows of the report: r = nan, p = nan, dof = 0, expected r = nan, warnings: none"
       ],
       "timeout": 600,
       "control": {
         "file": "patch.diff",
-        "find": "+    if dof > 0 and (grp.nunique() < 2).all().any():",
-        "replace": "+    if dof > 0 and (grp.nunique() < 1).all().any():"
+        "find": "+    if dof >= 0 and (grp.nunique() < 2).all().any():",
+        "replace": "+    if dof >= 0 and (grp.nunique() < 1).all().any():"
       },
       "author": "Claude Opus 5.6"
     },
