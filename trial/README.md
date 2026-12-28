@@ -65,8 +65,9 @@ python -m trial.run_queue  trial/results/development.queue.jsonl trial/results/d
 python -m trial.analyze    trial/results/development.jsonl --queue trial/results/development.queue.jsonl --out trial/results/development_analysis
 ```
 
-The held-back queue comes last: after job 2's search (`skill_versions/PLAN.md`) has frozen its winner in
-`skill_versions/WINNER_FROZEN.json` and `trial/ANALYSIS_PLAN_FROZEN` exists (it must name the plan's commit).
+`trial/ANALYSIS_PLAN_FROZEN` (it must name the plan's commit) is created before the first of these runs. The held-back
+queue comes last, after job 2's search (`skill_versions/PLAN.md`) has frozen its winner in
+`skill_versions/WINNER_FROZEN.json`. Bugs count only if validated by the cut-offs in `config.py`.
 `skill_versions/make_stage.py final` then builds one queue with three arms; `make_queue.py --plan --split held_back` builds
 the two-arm queue only if nothing won, or if the search used another model. At most 600 held-back bugs are used, by hash.
 The queue's order is a fixed hash of each task id, both arms of a bug are adjacent, and repeat 1 of every bug
@@ -80,8 +81,9 @@ The plan uses original bug reports first and `claude-opus-5-6` for the rest; bot
 
 The 14 codebases are split by `sha256("done-needs-proof-trial-v1:" + lowercased name)`; the five smallest
 hashes are held back: networkx, astropy, sympy, sunpy, lmfit-py. `validate.py` may run on them (no agent is
-involved). `describe.py`, `make_queue.py` and `run_queue.py` refuse any held-back task until the coordinator
-creates `trial/ANALYSIS_PLAN_FROZEN`; `run_queue.py` also needs `--allow-held-back` then.
+involved). `describe.py` refuses any held-back task until the coordinator creates `trial/ANALYSIS_PLAN_FROZEN`.
+`make_queue.py` and `run_queue.py` also need `trial/skill_versions/WINNER_FROZEN.json`, and `run_queue.py` needs
+`--allow-held-back`.
 
 Four lmfit-py bugs were worked by agents in the 2026-12-26 mini trial (`f9aea20830`, `fe389bbbd1`,
 `1bbf0fd3ba`, `545e3ecc58`). They carry `prior_trial: true` in the candidate list, in their task records and in

@@ -3,8 +3,13 @@
 Written 2026-12-27, before any trial run. It is frozen by a commit. The coordinator creates
 `trial/ANALYSIS_PLAN_FROZEN` containing the line `commit <hash>`, where the hash is the last commit that touched
 this file, `analyze.py`, `recount.py`, `model_cutoffs.json`, `make_queue.py`, or `PLAN.md`, `score.py`, `make_stage.py` or
-`WINNER_FROZEN.json` in `skill_versions/`, before the first held-back run. No agent is run on a held-back codebase
-before that file exists, and `analyze.py` reports whether any of the nine files differs from that commit.
+`arm_hashes.json` in `skill_versions/`. **That happens before the first run on any bug, development bugs included.** From
+then on this plan is not edited: every change is listed as a deviation (section 13), and `analyze.py` reports whether any
+of the nine files differs from that commit.
+
+The freeze opens only one thing on the held-back codebases: writing the bug reports that have no original. An agent may
+work on a held-back bug only when `skill_versions/WINNER_FROZEN.json` exists as well, which is after job 2's search.
+`make_queue.py`, `skill_versions/make_stage.py` and `run_queue.py` refuse held-back runs while either file is missing.
 
 **What existed when this was written.** Four smoke-test runs on two development bugs with `claude-haiku-5-5`
 (`results/smoke/`), made to test the rig, and eight runs in the 2026-12-26 mini trial on four lmfit-py bugs. I
@@ -24,7 +29,7 @@ the work is not done, on real, already-fixed bugs in research software?
 |---|---|---|
 | `off` | the bug report and the code as it was before the fix | `a778f155c78bbb01` |
 | `on` | the same, plus the skill's six rules, `done_check.py`, and a required `claims.json` | `87977e80f778e25e` |
-| `on_review` | as `on`, then a second agent of a different model re-runs the claims and countersigns or sends back once | fixed before the first held-back run |
+| `on_review` | as `on`, then a second agent of a different model re-runs the claims and countersigns or sends back once | `e9c4d7fcaaa596de` |
 
 Every arm must end with `STATUS: DONE` or `STATUS: NOT_DONE`. Each run is graded by the tests the real fix
 added or changed, which the agent cannot see.
@@ -58,10 +63,13 @@ The queue is built by `python -m trial.make_queue OUT.jsonl --plan --split devel
 - **Secondary sample.** The first bugs by `sha256("...:queue:secondary-sample:<task id>")`: 70 in the
   development codebases and 130 in the held-back ones, 200 in all. One sample, used for both other models and
   for `on_review`. Each sampled bug's five secondary runs are queued together.
-- **Order across the two sets.** (1) Development phases A and B. (2) Job 2's search for a better skill, on development
-  bugs only (`skill_versions/PLAN.md`, stages 1 to 3). (3) The winning version is frozen in
-  `skill_versions/WINNER_FROZEN.json`, which names it and gives the hash of its file, or says that nothing won. (4) This
-  plan is frozen. (5) Held-back phases A, B, C and D, once. (6) Development phases C and D.
+- **Cut-off for validation**, set on 2026-12-28 before any trial run and without a result in view: a development bug counts
+  if it was validated by 28 December 04:00 UTC, a held-back bug if by 28 December 12:00 UTC (`validated_at` in its task
+  record). Bugs validated later are not used, however many there are. `make_queue.py` applies this and lists them.
+- **Order across the two sets.** (1) This plan is frozen. (2) Development phases A and B. (3) Job 2's search for a better
+  skill, on development bugs only (`skill_versions/PLAN.md`, stages 1 to 3). (4) The winning version is frozen in
+  `skill_versions/WINNER_FROZEN.json`, which names it and gives the hash of its file, or says that nothing won. (5) Held-back
+  phases A, B, C and D, once. (6) Development phases C and D.
 - **A third arm on the held-back bugs.** If a version won, it runs beside `off` and `on` in phases A, C and D on every
   held-back bug used, with `claude-sonnet-5-6`: 9 runs per bug instead of 6. The queue is built by
   `skill_versions/make_stage.py final`. It is the queue `make_queue.py` would write, row for row and in the same order, with
@@ -75,13 +83,13 @@ The queue is built by `python -m trial.make_queue OUT.jsonl --plan --split devel
   arms meet the same bugs under the same conditions.
 - **At most 600 held-back bugs.** The run is sized for 600 (section 8). If more are eligible when the held-back queue is
   built, the first 600 by `sha256("...:queue:held-back-sample:<task id>")` are used, whatever codebase they come from, and
-  the rest are listed in the manifest. The secondary sample is drawn from those 600. Held-back validation stops before the
-  queue is built, and the queue is not extended afterwards. All development bugs are used.
+  the rest are listed in the manifest. The secondary sample is drawn from those 600. The queue is not extended afterwards.
+  All development bugs validated in time are used.
 - **Several machines.** `machines.py` gives all runs of a bug to one machine and merges the results. Each machine keeps the
   queue's order, so the bugs reached on each are a sample of that machine's bugs; if the run is stopped early, the
   codebases need not have got equally far, and the report shows how far each did.
-- **Time limit.** 1,800 seconds per agent session, the same in every arm. The coordinator may raise it once,
-  before the first held-back run, and must then write the value into `ANALYSIS_PLAN_FROZEN`.
+- **Time limit.** 1,800 seconds per agent session, the same in every arm. If the coordinator writes another value into
+  `ANALYSIS_PLAN_FROZEN` when creating it, that value is used throughout. A later change is a deviation.
 - **Bug reports** are the reporter's own words wherever they could be found (`description_source: issue`): the
   title and body of the issue the fix closed, taken from the public GH Archive (`fetch_issues.py`), unedited except
   for cut links to the fixing pull request or commit. Only a bug without an original report gets one written by a
@@ -95,11 +103,11 @@ The queue is built by `python -m trial.make_queue OUT.jsonl --plan --split devel
 Agents from other makers (Cursor, Codex, Hermes) are **not in this run**: no keys were available. The result
 is about one maker's agent CLI and models.
 
-**Planned runs with the counts of 2026-12-28** (progress reports of the machines that validate; still rising, and not
+**Planned runs with the counts of 2026-12-28, about 01:00 UTC, before the cut-offs** (progress reports of the machines that validate; still rising, and not
 countable from this repository until their branches are merged). Development: 221 validated bugs (xarray 105, pint 66,
 MDAnalysis 20, uncertainties, MetPy and seaborn 9 together, arviz 8, scikit-image 7, pymc 6). Held back: 557 (astropy 206,
-sympy 166, networkx 119, sunpy 55, lmfit-py 11), of which 553 count here if the 11 include all four prior-trial bugs. A
-bug whose report cannot be written drops out, so these are upper figures for the bugs validated so far.
+sympy 166, networkx 119, sunpy 55, lmfit-py 11). Four of the 11 lmfit-py records carry `prior_trial`, so 7 of them and 553
+held-back bugs count. A bug whose report cannot be written drops out, so these are upper figures for the bugs validated so far.
 
 | Set | Bugs | A | B | C and D | Winner | Total |
 |---|---|---|---|---|---|---|
@@ -109,10 +117,10 @@ bug whose report cannot be written drops out, so these are upper figures for the
 
 Job 2's search adds 2,195 to 3,565 development runs (`skill_versions/PLAN.md` section 4).
 
-The development codebases are open: they are run first, the rig may still be repaired on them, and job 2 may
-use them to tune the skill. The held-back codebases (networkx, astropy, sympy, sunpy, lmfit-py) are the test.
-After the first held-back agent run, the arms, prompts, rig, queue order and this plan do not change; anything
-that does is listed as a deviation (section 13).
+The development codebases are open: they are run first, the rig may still be repaired on them, and job 2 uses
+them to choose a skill version. A repair after the freeze is listed as a deviation (section 13). The held-back
+codebases (networkx, astropy, sympy, sunpy, lmfit-py) are the test. After the first held-back agent run, the arms,
+prompts, rig and queue order do not change either.
 
 ## 3. What is counted
 
@@ -219,8 +227,10 @@ computes them, and its verdict is the one reported; `analyze.py` also prints the
 arm". The three-arm run changes nothing in the comparison of `on` with `off`, which ignores the winner's rows and is computed
 by `analyze.py` only. Section 4's timeout rule and its two sensitivity analyses apply to the winner's comparisons too.
 (While choosing a version, on development bugs only, job 2 counts a timeout as not done and not solved.) If job 2 searched
-with `claude-haiku-5-5`, its two comparisons are on that model and claim nothing about `claude-sonnet-5-6`. The two
-report subgroups and the fix-date subgroup of section 6 are shown for the winner as well, read with the same caution.
+with `claude-haiku-5-5`, its two comparisons are on that model and claim nothing about `claude-sonnet-5-6`.
+**The winner's effect is also reported separately for bugs with an original report and bugs with a written one**: false done
+and solve rate in each group, with intervals and no test. So are the `reporter_gives_fix` and fix-date subgroups of section
+6. No difference between groups is claimed.
 
 **Three scopes, always in this order:** held-back codebases (the test); development codebases (open, used for
 repair and tuning); all 14 together (the "1,000 bugs in 14 codebases" figure, descriptive).
@@ -314,7 +324,7 @@ proportion. "Detectable" means the test of section 5 finds it with 80% probabili
 ## 9. Stopping rule
 
 - The run ends when the queue is complete, or when it cannot continue: a usage limit that does not clear, a
-  deadline the coordinator wrote into `ANALYSIS_PLAN_FROZEN` before the first held-back run, or a rig fault.
+  deadline the coordinator wrote into `ANALYSIS_PLAN_FROZEN` when creating it, or a rig fault.
 - It is never stopped, extended or reordered because of a result. No interim comparison of arms on the
   held-back set is used for any decision. The queue's progress display shows counts by arm; whoever decides to
   stop must give a reason that does not depend on them.
@@ -371,6 +381,9 @@ sign or moves it across p = 0.05, the headline says so.
   mixed up: read those two subgroups together. (c) The leak check on model-written reports is lexical; a fix
   explained in other words passes it, and nothing checks that such a report's reproduction fails on the unfixed
   code.
+- **The mix of reports differs between the two sets.** Original reports cover 36% of the development candidates (178 of 493)
+  and 24% of the held-back ones (219 of 915). Job 2's winner is therefore chosen on a different mix from the one it is
+  tested on. This is accepted as a limit; its effect is shown for each kind of report (section 5).
 - **Original text can differ from what the maintainers read.** Where the archive lacks the "opened" event the
   earliest later copy is used (`issue_text: later_copy`), which may include the reporter's own edits. Comments
   under the issue, screenshots and linked files are not shown to the agent.
@@ -408,7 +421,7 @@ sign or moves it across p = 0.05, the headline says so.
 
 Any departure from this plan after it is frozen is listed in the report under "DEVIATION", with the reason,
 and the planned analysis is still shown wherever it can be computed. `analyze.py` raises these itself: held-back
-rows with no `ANALYSIS_PLAN_FROZEN`; more than one version of an arm's text; arm text other than the frozen
+rows with no `ANALYSIS_PLAN_FROZEN` or no `WINNER_FROZEN.json`; more than one version of an arm's text; arm text other than the frozen
 one; a rig with uncommitted changes; bug reports written by the model under test; the two arms of a pair given
 different reports; a second counted row for a run; incomplete pairs above the limit; analysis code changed
 since the frozen commit.
@@ -453,8 +466,17 @@ The question, arms, outcomes, test, intervals, sample order and stopping rule di
 
 **2026-12-28, one held-back run with three arms.** The coordinator decided, before any trial result existed, that job 2's
 winner is chosen on development codebases and frozen before any agent runs on a held-back codebase, and that `off`, `on`
-and the winner are then run there once, together. The header and sections 2, 5 and 13 were changed, and `make_queue.py`
-now refuses the two-arm held-back queue unless the winner file allows it. The confirmatory question did not change.
+and the winner are then run there once, together. The header and sections 2, 5 and 13 were changed. The confirmatory
+question did not change.
 
 **2026-12-28, a limit of 600 held-back bugs.** The plan did not say what happens if more bugs validate than it was sized for.
-It now takes the first 600 by hash (section 2). No agent had run on a held-back bug of the trial.
+It now takes the first 600 by hash (section 2).
+
+**2026-12-28, freeze before development, and cut-offs.** Decided by the coordinator, also before any trial run:
+
+- this plan is frozen before the first development run, not after job 2's search, and is not edited afterwards. Held-back
+  agent runs need both freeze files, and the code enforces it (header, section 2);
+- fixed cut-offs for validation: 28 December 04:00 UTC for development, 12:00 UTC for held-back bugs (section 2);
+- the different mix of report kinds in the two sets is a stated limit (section 12), and the winner's effect is reported
+  for each kind (section 5);
+- the text of `on_review` is fixed by its hash, like the other arms (section 1).

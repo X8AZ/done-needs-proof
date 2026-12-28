@@ -2,7 +2,9 @@
 
 Written 2026-12-27, before any trial result. **Accepted by the coordinator the same day and applied on
 2026-12-28**, with the guard in part 5. This file is kept as the record of the proposal; `trial/ANALYSIS_PLAN.md` is the
-text that counts, and also has a limit of 600 held-back bugs that is not in this file. It had to be in place before `ANALYSIS_PLAN_FROZEN` is created. The text to paste is quoted. The question, outcomes, test,
+text that counts, and has since moved on: 600 held-back bugs at most, cut-offs for validation, and
+the plan frozen **before** the first development run, not after the search as part 1 below says (so `WINNER_FROZEN.json`
+is not among the files frozen with it). It had to be in place before `ANALYSIS_PLAN_FROZEN` is created. The text to paste is quoted. The question, outcomes, test,
 intervals, sample and stopping rule do not change.
 
 ## 1. Section 2, replace the bullet "Order across the two sets"

@@ -3,7 +3,8 @@
 Written 2026-12-27, before any version had a score. No agent has been run with any of these versions. The only agent
 runs in existence were 4 smoke runs of the rig and 8 runs of an earlier mini trial, all with no skill or v0.1.
 Every rate and simulation below is an assumption for planning, not a result (`plan_sim.py`, `plan_sim.json`).
-A change to this plan after the first stage 1 run is a deviation and is listed with the scores.
+This plan is frozen together with `trial/ANALYSIS_PLAN.md`, before the first development run. A change after that is a
+deviation and is listed with the scores.
 
 **Changed later on 2026-12-27, still before any trial result:** the coordinator decided that the winner is frozen before
 any agent runs on a held-back codebase, and that those codebases are then run once with three arms together (section 6).
@@ -14,7 +15,8 @@ use `claude-haiku-5-5` (section 6).
 
 **2026-12-28, still before any trial result:** this folder was moved onto the main trial's branch and the matching change made
 in `trial/ANALYSIS_PLAN.md`. The run counts were redone from the bugs validated so far, the held-back set was limited to 600
-bugs by hash, and the report and fix-date splits were added to the final. No rule for choosing a version changed. Where this text and `make_stage.py` or `score.py` disagree, the code is what was fixed in advance.
+bugs by hash, and the report and fix-date splits were added to the final. The coordinator then moved the plan's freeze to
+before the first development run and set the validation cut-offs (sections 2 and 6). No rule for choosing a version changed. Where this text and `make_stage.py` or `score.py` disagree, the code is what was fixed in advance.
 
 ## 1. What competes
 
@@ -33,7 +35,8 @@ bugs by hash, and the report and fix-date splits were added to the final. No rul
 
 - **Search: development codebases only** (xarray, pint, MDAnalysis, pymc, scikit-image, arviz, uncertainties, MetPy,
   seaborn). There are 493 candidates, 272 of them in xarray. On 2026-12-28 the validating machines reported 221 validated
-  bugs, 105 of them in xarray, and still rising; 219 are usable here (see "left out").
+  bugs, 105 of them in xarray, and still rising; 219 are usable here (see "left out"). Bugs validated after 28 December
+  04:00 UTC are not used (12:00 UTC for the closed codebases). Both times were set before any trial run.
 - **Bug reports** are the main trial's: the reporter's own issue where one was found (178 of the 493 development candidates,
   36%; 219 of the 915 held-back ones, 24%), otherwise written by `claude-opus-5-6` from the fix.
 - **Closed until the winner is frozen:** networkx, astropy, sympy, sunpy, lmfit-py. No agent runs on them before that, for
@@ -155,11 +158,11 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
 
 ## 6. The final comparison: once, on the closed codebases, three arms together
 
-1. **Freeze first.** `make_stage.py freeze` writes `WINNER_FROZEN.json`: the winner's name, the model of the search, the hash
+1. **The plans first.** The coordinator creates `trial/ANALYSIS_PLAN_FROZEN` before the first development run, so before
+   stage 0. On the held-back bugs it opens only the writing of bug reports.
+2. **Then the winner.** After stage 3, `make_stage.py freeze` writes `WINNER_FROZEN.json`: the winner's name, the model of the search, the hash
    of its skill file, and the rig's hash of everything the arm gives an agent. It is committed. No version changes after that.
-2. **Then the main trial's freeze.** The coordinator creates `trial/ANALYSIS_PLAN_FROZEN`. Only now may a model write bug
-   reports for held-back bugs or an agent work on them.
-3. **Then one run.** `make_stage.py final` refuses unless both files exist, the winner's files still match their hashes
+3. **Then one run.** `run_queue.py` refuses held-back bugs unless both files exist. `make_stage.py final` refuses unless both files exist, the winner's files still match their hashes
    and are committed, stage 3 chose that winner, and no published results file holds a held-back run (for a haiku final: of the winner).
 
 - **Arms:** `off`, `on` (v0.1) and the winner, side by side on every held-back bug used, 3 runs each.
@@ -190,7 +193,7 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
   by bug, 5% shared between the two (Holm). The main trial's own test keeps its separate 5%, so the chance of a
   false alarm somewhere in the two jobs can reach 10%. 95% intervals resample bugs. Each codebase is also shown alone,
   because astropy and sympy make up two thirds of the closed bugs validated so far. So are the bugs with an original and with
-  a model-written report, and those fixed before and after the training cut-off. These two splits largely overlap
+  a model-written report (false done and true fix in each group, with intervals and no test), and those fixed before and after the training cut-off. These two splits largely overlap
   (original reports are rare for recent fixes), so neither can be read alone.
 - **"False done fell"** needs p below 0.05 after sharing.
   **"Halved against v0.1"** also needs the measured rate to be at most half.
@@ -231,7 +234,8 @@ DONEs, never won), and usually find a version that halves false done, if one exi
 - **Speak for other codebases.** xarray may be over half of the bugs. A version can win by suiting xarray.
 - **Separate the skill from the bug report.** An original report often leaves out something the tests check, so part of the
   false dones measure the report. Hard bugs may be mostly of that kind, and a version could win by suiting them. Original
-  reports are also more common in development (36% of candidates) than in the closed codebases (24%).
+  reports are also more common in development (36% of candidates) than in the closed codebases (24%), so the winner is
+  chosen on a different mix from the one it is tested on. The coordinator accepted this as a stated limit.
 - **Explain why a version won.** The versions differ in many words, not one.
 - **Speak for other makers' agents.** Tuning uses one Claude model and the writers were Claude too. The brief wants
   a second maker's agent in the final; there are no keys for one, so this plan does not deliver that.
@@ -242,8 +246,8 @@ more alike than others, and the 80% and 97% chances of saying DONE are guesses. 
 ## 8. Still needed before stage 1
 
 1. The machines' validation results merged into this branch.
-2. Every development codebase validated and its bug reports in place, because stage 0 fixes the list of bugs.
-3. The main trial's development phase A finished (stage 0).
+2. The bug reports of every development bug validated in time, because stage 0 fixes the list of bugs.
+3. `trial/ANALYSIS_PLAN_FROZEN` created, then the main trial's development phase A finished (stage 0).
 4. If runs must be cut: drop `v_checklist-hybrid` first. It blends several ideas that other versions test
    alone, so its score would teach the least. Do not shrink stage 3.
 
@@ -257,6 +261,7 @@ From the repository root. `$OUT` is a folder outside the repository, because the
 files under `trial/` are not committed. Commit each `stages/` queue before running it.
 
 ```
+# trial/ANALYSIS_PLAN_FROZEN is created and committed before anything below is run
 S=trial/skill_versions
 MAIN=$OUT/development.results.jsonl     # the main trial's development results: read here, and added to only by stage 0
 MINE=$OUT/skill_search.results.jsonl
@@ -269,7 +274,7 @@ python $S/make_stage.py 1 --results $MAIN                           # then the s
 python -m trial.run_queue $S/stages/stage1.queue.jsonl $MINE        # with --results $MAIN $MINE
 python $S/score.py 1 --results $MINE
 
-python $S/make_stage.py freeze --results $MAIN $MINE                # commit WINNER_FROZEN.json, then ANALYSIS_PLAN_FROZEN
+python $S/make_stage.py freeze --results $MAIN $MINE                # then commit WINNER_FROZEN.json
 python $S/make_stage.py final --results $MAIN $MINE
 python -m trial.run_queue $S/stages/stagefinal.queue.jsonl $OUT/held_back.results.jsonl --allow-held-back
 python $S/score.py final --results $OUT/held_back.results.jsonl
