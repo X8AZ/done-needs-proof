@@ -802,6 +802,146 @@ null,
 "tests/test_util.py::test_loadsave[lz4]": [
 "passed",
 "passed"
+],
+"tests/test_jetmet_tools.py::test_factorized_jet_corrector[True]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_factorized_jet_corrector[False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_resolution[True]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_resolution[False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_correction_uncertainty[True]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_correction_uncertainty[False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_correction_uncertainty_sources[True]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_correction_uncertainty_sources[False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_correction_regrouped_uncertainty_sources[True]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_correction_regrouped_uncertainty_sources[False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_resolution_sf[True]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_resolution_sf[False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_resolution_sf_2d[True]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_jet_resolution_sf_2d[False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_factory": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_factory_no_raw_name_map": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_factory_pt_raw_without_mass_raw": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_factory_mass_raw_without_pt_raw": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_rand_gauss_empty": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_factory_does_not_mutate_input": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_factory_empty_record_message": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_factory_stochastic_jer[omit]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_factory_stochastic_jer[none]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_met_type1": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_met_type1_v12": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_met_type1_closure": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_met_type1_correctionlib[False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_met_type1_correctionlib[True]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_met_type1_autoderive_raw_pt": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_met_type1_hardcoded": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_met_type1_correctionlib_total_jes": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_and_met_factories_graphed[nano_dy.root-False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_and_met_factories_graphed[nano_tt_v15.root-True]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_and_met_factories_graphed_varied[nano_dy.root-False]": [
+"passed",
+"passed"
+],
+"tests/test_jetmet_tools.py::test_corrected_jets_and_met_factories_graphed_varied[nano_tt_v15.root-True]": [
+"passed",
+"passed"
 ]
 }
 }

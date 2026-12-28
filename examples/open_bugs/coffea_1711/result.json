@@ -8,7 +8,7 @@
  "ran_at": "2026-12-28 UTC",
  "written_by": "AI (claude-opus-5-6)",
  "steps": [
-  "clone at depth 1; no tags at that depth, so the version was set by hand to 2026.12.0 (not a real release number)",
+  "clone at depth 1; no tags at that depth, so the version was set by hand to 2026.12.0 (the commit is really two commits after the tag v2026.12.0)",
   "tests/test_analysis_tools.py run once before any project code was read: 103 passed, 37 skipped, 5 of them for want of the optional package graphed; graphed was then installed",
   "tests/ moved out of the working copy; bug reproduced; cause found; fix written; the 'before' run went on meanwhile in an untouched second copy, whose tests were not opened",
   "tests/ put back; regression test written; the same tests run on the patched copy",
@@ -85,23 +85,29 @@
   "command": "python side_cases.py",
   "before": [
    "weighted=True, no weights given: values [1.0, 1.0], variances [1.0, 1.0]",
+   "  the same with a scale: TypeError: 'NoneType' object is not iterable",
+   "  the same with a categorical axis: AttributeError: 'NoneType' object has no attribute 'weight'",
    "a weight added after cutflow(): values [200.0, 100.0], variances [40000.0, 10000.0]",
+   "  the same with a categorical axis: values [600.0, 300.0], variances [3600.0, 1800.0]",
    "no events: values [0.0, 0.0], variances [0.0, 0.0]",
    "awkward arrays, common mask: values [3.0, 1.0], variances [9.0, 1.0]",
-   "1,000,000 events, 10 cuts: cutflow() 0.16 s, yieldhist() 0.00 s"
+   "1,000,000 events, 10 cuts: cutflow() 0.20 s, yieldhist() 0.00 s"
   ],
   "after": [
    "weighted=True, no weights given: AttributeError: 'NoneType' object has no attribute 'weight'",
+   "  the same with a scale: TypeError: 'NoneType' object is not iterable",
+   "  the same with a categorical axis: AttributeError: 'NoneType' object has no attribute 'weight'",
    "a weight added after cutflow(): values [200.0, 100.0], variances [3600.0, 1800.0]",
+   "  the same with a categorical axis: values [600.0, 300.0], variances [3600.0, 1800.0]",
    "no events: values [0.0, 0.0], variances [0.0, 0.0]",
    "awkward arrays, common mask: values [3.0, 1.0], variances [5.0, 1.0]",
-   "1,000,000 events, 10 cuts: cutflow() 0.17 s, yieldhist() 0.09 s"
-  ]
+   "1,000,000 events, 10 cuts: cutflow() 0.15 s, yieldhist() 0.08 s"
+  ],
+  "note": "extended and re-run by the reviewing agent; the lines of the first version came out the same, timings apart"
  },
  "not_graded": [
   "the whole test suite",
-  "tests/test_jetmet_tools.py: could not be imported, pyinstrument was not installed",
-  "4 tests in the wide files marked dask_client or network"
+  "tests marked dask_client or network in the wide files (6, jetmet included)"
  ],
  "claims_check": {
   "checker": "done_check 0.2",
@@ -112,7 +118,8 @@
   },
   "controls": "all 4 fail when the fix they depend on is taken out",
   "tree": "checkout with patch.diff, reproduce.py and claims.json committed locally",
-  "first_try": "3 of 4 failed because an evidence line in claims.json was written as part of a line; the claims file was corrected, nothing else"
+  "first_try": "3 of 4 failed because an evidence line in claims.json was written as part of a line; the claims file was corrected, nothing else",
+  "reviewed_run": "5 PASS, 0 FAIL, 0 UNVERIFIED, after claim 5 was added"
  },
  "environment": {
   "python": "3.12.3",
@@ -129,5 +136,66 @@
   "numba": "0.68.1",
   "pytest": "9.2.0"
  },
- "sent_upstream": false
+ "sent_upstream": false,
+ "review": {
+  "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+  "ran_at": "2026-12-28 UTC",
+  "verdict": "corrected",
+  "patch_changed": false,
+  "corrected": [
+   "result.json called 2026.12.0 'not a real release number'. It is a real tag, and the recorded commit is two commits after it.",
+   "NOTE.md said the dask variances were not checked and test_jetmet_tools.py could not be run. Both are now done, and outcomes.json has the 35 extra test ids.",
+   "NOTE.md now says that weighted=True without weights already raised with a scale, and that the categorical path already reads the weights late.",
+   "NOTE.md told the owner to check the issue without saying what this project's own screening on 2026-12-28 recorded: no open pull request.",
+   "review_inputs.py and claim COFFEA-1711-5 added; side_cases.py has three more cases."
+  ],
+  "setup": "fresh clone at the recorded commit, fresh Python 3.12.3 environment with the recorded package versions plus pyinstrument 5.1.4, separate unpatched and patched copies",
+  "reproduce": {
+   "without_patch": "exit 1, 30 WRONG lines of 54, all variances",
+   "with_patch": "exit 0, 54 ok lines of 54"
+  },
+  "regression_test": {
+   "without_source_change": "4 failed",
+   "with_patch": "4 passed"
+  },
+  "suite": {
+   "near": {
+    "before": {
+     "passed": 108,
+     "failed": 0,
+     "skipped": 32
+    },
+    "after": {
+     "passed": 112,
+     "failed": 0,
+     "skipped": 32
+    }
+   },
+   "wide": {
+    "scope": "the eight files under suites.wide plus tests/test_jetmet_tools.py, same options",
+    "before": {
+     "passed": 91,
+     "failed": 0,
+     "skipped": 0
+    },
+    "after": {
+     "passed": 91,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "compared_with_outcomes_json": "the same outcome for every test id already there, before and after"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py",
+   "count": 19,
+   "wrong_before": 14,
+   "wrong_after": 0
+  },
+  "other_callers": "No code in the clone's src calls yieldhist(). No existing test reads its variances, and the notebooks in binder/ call it but show no variance from the changed path.",
+  "right_place": "Yes. The wrong number was made in the eager fill inside yieldhist(), and the categorical and dask paths there already gave sum(w^2). Storing the squared sums in cutflow() and nminusone() would also fix weights added late, but changes two constructors.",
+  "style": "ruff check, ruff format --check (0.17.6) and codespell (2.4.3) with the project's settings: nothing reported for the two changed files",
+  "claims": "done_check.py 0.2: 5 of 5 PASS, controls included",
+  "not_done": "The issue page was not opened: in this batch a separate screening agent does that. Its record is in ../candidates.jsonl."
+ }
 }

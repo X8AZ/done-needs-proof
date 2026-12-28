@@ -3,6 +3,7 @@
 import time
 
 import awkward as ak
+import hist
 import numpy as np
 
 from coffea.analysis_tools import PackedSelection, Weights
@@ -18,13 +19,17 @@ def show(what, call):
 
 selection = PackedSelection()
 selection.add("a", np.arange(100) < 50)
+one = dict(axis=hist.axis.Integer(0, 1, name="one"), values=np.zeros(100, dtype=int), labels=["all"])
 show("weighted=True, no weights given", lambda: selection.cutflow("a").yieldhist(weighted=True))
+show("  the same with a scale", lambda: selection.cutflow("a").yieldhist(weighted=True, scale=2))
+show("  the same with a categorical axis", lambda: selection.cutflow("a").yieldhist(weighted=True, categorical=one))
 
 weights = Weights(100)
 weights.add("two", np.full(100, 2.0))
 cutflow = selection.cutflow("a", weights=weights)
 weights.add("three", np.full(100, 3.0))
 show("a weight added after cutflow()", cutflow.yieldhist)
+show("  the same with a categorical axis", lambda: [None, cutflow.yieldhist(categorical=one)[1][:, ::sum]])
 
 empty = PackedSelection()
 empty.add("a", np.ones(0, dtype=bool))

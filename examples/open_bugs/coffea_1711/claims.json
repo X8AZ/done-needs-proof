@@ -71,6 +71,21 @@
         "replace": ""
       },
       "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1711-5",
+      "claim": "For 19 further inputs chosen by the reviewing agent (among them empty cuts, NaN, masked and int8 weights, Down modifiers, chunks added together and the dask path) every yield and variance matches a sum over the events",
+      "cmd": "python review_inputs.py",
+      "expect_all": [
+        "inputs: 19, wrong: 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/analysis_tools.py",
+        "find": "                honecut.view().variance = [\n                    numpy.sum(weight[mask] ** 2)\n                    for mask in (initial, *self._masksonecut)\n                ]\n",
+        "replace": ""
+      },
+      "author": "claude-opus-5-6 (reviewing agent)"
     }
   ]
 }
