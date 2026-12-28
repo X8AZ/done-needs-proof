@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T10:18:14+00:00",
+  "ran_at": "2026-12-28T15:45:02+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/yt_5593/claims.json",
-    "sha256": "62011a3dec98dbedd726a8d804da4aab8075011400d7aa7a7440a3885ad2251f"
+    "sha256": "8bf81bca1bc2dda390c084c9969923e6653414d52538541ffcf1f9ac38745fea"
   },
-  "tree": "git commit 57160d7d75b7, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 68b625843a69, plus 8 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 5,
   "counts": {
-    "PASS": 3,
+    "PASS": 5,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 23.7
+      "seconds": 16.9
     },
     {
       "id": "YT-5593-2",
@@ -85,7 +85,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 26.6
+      "seconds": 27.6
     },
     {
       "id": "YT-5593-3",
@@ -117,6 +117,69 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "YT-5593-4",
+      "claim": "25 inputs added by a second agent agree with numpy or with Profile2D after patch.diff; 24 of them are wrong before it",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with yt==4.4.4 --with unyt==3.1.0 --with h5py python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch, review_inputs.py: exit 1",
+        "  1 right, 24 wrong",
+        "FAIL 16 a snapshot in three files, read in 3 chunks: wrong in weight, velocity_x mean, velocity_x spread, velocity_y mean, velocity_y spread",
+        "after the patch, review_inputs.py: exit 0",
+        "  25 right, 0 wrong",
+        "ok   16 a snapshot in three files, read in 3 chunks"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            qvalues -= temp_storage.values * temp_storage.mvalues",
+        "replace": "+            qvalues -= temp_storage.values"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   25 no particle in any bin (right before the patch too)\n  not judged, one process with only zero weights: ParticleProfile has NaN in 36 of 36 bins\n  not judged, one process with only zero weights: Profile2D has NaN in 0 of 36 bins\n  25 right, 0 wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            qvalues -= temp_storage.values * temp_storage.mvalues' replaced by '+            qvalues -= temp_storage.values' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 40.0
+    },
+    {
+      "id": "YT-5593-5",
+      "claim": "On 2 and 3 real MPI processes, for ngp and cic, weights, means and spreads are wrong before patch.diff and agree with a separate numpy sum after it",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with yt==4.4.4 --with unyt==3.1.0 --with h5py --with mpi4py --with mpich python check_patch.py review_mpi.py",
+      "expect_all": [
+        "before the patch, review_mpi.py: exit 1",
+        "FAIL 3 processes, cic: wrong in weight, mean 1, spread 1, mean 2, spread 2",
+        "after the patch, review_mpi.py: exit 0",
+        "ok   2 processes, ngp",
+        "ok   2 processes, cic",
+        "ok   3 processes, ngp",
+        "ok   3 processes, cic"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                    deposit_vals * fdata[:, fi],",
+        "replace": "+                    deposit_vals,"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   2 processes, ngp\n  ok   2 processes, cic\n  ok   3 processes, ngp\n  ok   3 processes, cic",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+                    deposit_vals * fdata[:, fi],' replaced by '+                    deposit_vals,' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 69.7
     }
   ]
 }
