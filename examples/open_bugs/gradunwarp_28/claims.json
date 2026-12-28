@@ -62,6 +62,28 @@
         "replace": "+    dFydx, dFydy, dFydz = np.gradient(F.y, d0, d1, d2)"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "GRADUNWARP-28-4",
+      "claim": "On 14 inputs tried by a second agent, 8 of them judged by the volumes in gradunwarp's own fullWarp_abs.nii.gz, 12 were wrong before the patch (the other 2 are controls) and none after",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pytest --with \"gradunwarp @ git+https://github.com/Washington-University/gradunwarp@da4ceba7c16c8db2b53846bd455b53b24f840447\" python check_patch.py review_inputs",
+      "expect_all": [
+        "before the patch: exit 1",
+        "12 of 14 inputs wrong",
+        "WRONG default grid (factor 0.95 to 1.08): largest error 9.8 %",
+        "WRONG sagittal slices (factor 0.96 to 1.05): largest error 7.0 %",
+        "after the patch: exit 0",
+        "0 of 14 inputs wrong",
+        "ok    default grid (factor 0.95 to 1.08): largest error 0.0 %",
+        "ok    tilted about two axes, unequal voxels (factor 0.93 to 1.05): largest error 0.1 %"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    dFydy, dFydx, dFydz = np.gradient(F.y, d1, d0, d2)",
+        "replace": "+    dFydx, dFydy, dFydz = np.gradient(F.y, d0, d1, d2)"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

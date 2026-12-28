@@ -1,7 +1,8 @@
 """Run something on gradunwarp as installed, then on a copy with patch.diff applied.
 
 Without arguments: reproduce.py. With "other_inputs": other_inputs.py on the project's dummy coefficient file. With
-"suite": the project's own tests, by test id; the one new test must fail on the old code and pass on the new.
+"review_inputs": the second agent's inputs. With "suite": the project's own tests, by test
+id; the one new test must fail on the old code and pass on the new.
 
 Needs git and gradunwarp at the commit the patch was made on. The command is in NOTE.md and claims.json.
 """

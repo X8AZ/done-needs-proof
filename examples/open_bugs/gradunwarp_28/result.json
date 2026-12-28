@@ -9,7 +9,7 @@
     "id": "Washington-University/gradunwarp#28",
     "title": "Jacobian swaps x/y derivatives, corrupting default intensity correction",
     "opened": "2026-10-21",
-    "source_read": "the row in ../candidates_2.jsonl only: a page-reading model's summary, with the report's script. It says the issue contains a suggested fix but does not give it. The title names the cause, so the diagnosis is the reporter's."
+    "source_read": "the row in ../candidates_2.jsonl only: a page-reading model's summary, with the report's script. It says the issue contains a suggested fix but does not give it. The title names the cause, so the diagnosis is the reporter's. The second agent read the issue page, also through a page-reading model: it suggests lining the derivative assignments up with the grid axes and adding expansion and shear tests."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
@@ -77,14 +77,67 @@
   },
   "new_test_without_the_fix": "1 failed",
   "seen_and_not_fixed": [
-    "With -w (warp), vjacdet_lps is inverted inside the slice loop, so every other slice gets the Jacobian instead of its inverse. warp_slices.py shows it: 1.274, 0.785, ... on master, 1.716, 0.583, ... with the patch, where 0.583 is right throughout."
+    "With -w (warp), vjacdet_lps is inverted inside the slice loop, so every other slice gets the Jacobian instead of its inverse. warp_slices.py shows it: 1.274, 0.785, ... on master, 1.716, 0.583, ... with the patch, where 0.583 is right throughout. Open pull request #30 fixes this."
   ],
   "limits": [
     "No scanner data and no real coil coefficients.",
-    "One platform and Python 3.12; the CI also covers 2.7 and 3.6 to 3.11.",
-    "Only linear interpolation was run.",
+    "One platform. Python 3.12, and by the second agent 2.7 and 3.9; the CI also covers 3.6 to 3.8, 3.10 and 3.11.",
     "The two existing tests do not check a Jacobian other than 1.",
-    "No person and no second agent has reviewed this."
+    "No person has reviewed this."
   ],
-  "nothing_sent": true
+  "nothing_sent": true,
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "patch.diff, reproduce.py and claims 1 to 3: unchanged.",
+      "NOTE.md called the -w fault possibly unknown and said pull request #30 had not been read. #30 fixes exactly that fault; now stated, with what happens when the two are merged.",
+      "NOTE.md said positions do not change from reading the code only. Now measured.",
+      "NOTE.md said the issue's suggested fix had not been seen, and that only linear interpolation and Python 3.12 were run. Updated.",
+      "review_inputs.py and claim GRADUNWARP-28-4 were added."
+    ],
+    "already_fixed_upstream": "No. On 2026-12-28 the issue was open with no comments and no linked pull request; the list held 2 open (#30, #23) and 20 closed pull requests. The diffs of #30 and #23 were read from git: neither touches eval_siemens_jacobian_mult. master is still at the recorded commit.",
+    "setup": "fresh clone at the recorded commit, fresh Python 3.12.3 environment, wheels only; the same package versions as recorded",
+    "reproduce": {
+      "without_patch": "exit 1, 5 WRONG of 5",
+      "with_patch": "exit 0, 5 ok of 5"
+    },
+    "suite": {
+      "command": "python -m pytest -p no:cacheprovider -q gradunwarp",
+      "python_3.12.3_numpy_2.5.5": {
+        "before": "2 passed",
+        "new_test_on_old_code": "1 failed, 2 passed",
+        "after": "3 passed"
+      },
+      "python_3.9.25_numpy_1.22.4": {
+        "before": "2 passed",
+        "new_test_on_old_code": "1 failed, 1 passed (test_regression.py only)",
+        "after": "3 passed"
+      },
+      "python_2.7.15_numpy_1.16.5": {
+        "before": "2 passed",
+        "new_test_on_old_code": "1 failed, 2 passed",
+        "after": "3 passed",
+        "note": "conda-forge; its pydicom, which does not parse on 2.7, was removed from the environment"
+      }
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "tried": 14,
+      "wrong_before": 12,
+      "wrong_after": 0,
+      "note": "The 2 that were right before are controls the swap cannot affect."
+    },
+    "positions": "fullWarp_abs.nii.gz has the same md5 before and after in 6 runs (x flipped or not; plain, -n and -w), and so has the image with -n. That script was not kept.",
+    "with_pull_request_30": "merging gives a conflict in test_regression.py only (both append a test). With both source changes: reproduce.py and review_inputs.py all ok, warp_slices.py 0.583 in every slice, 4 tests passed. Done by hand; no script kept.",
+    "other_callers": "eval_siemens_jacobian_mult is called once, in non_linear_unwarp_siemens, always with the np.meshgrid grid of eval_spharm_grid and three equal spacings. Nothing in the repository compensates for the swapped order.",
+    "right_place": "Yes. The grid's axis order is relied on by g_rcs2xyz and by every map_coordinates call, so changing the grid instead would mean changing those too. The function that misread the order is the one corrected.",
+    "private_details": "none found in the folder; claims_report.json holds local folder paths only",
+    "not_done": [
+      "real coil coefficients or scanner data",
+      "macOS and Windows, which the CI covers",
+      "Python 3.6 to 3.8, 3.10 and 3.11"
+    ]
+  }
 }
