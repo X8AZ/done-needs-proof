@@ -90,7 +90,7 @@
    "wrong_after": 0,
    "not_counted": "NUL at the end: unreadable before and after. Tab at the start, no-break space at the end: readable before, refused after."
   },
-  "other_callers": "Recording.to_edf and the convert and lowres commands are the only callers in the package. 8 of the project's example recordings, exported to EDF and BDF without and with the patch, gave the same bytes after the first 256.",
+  "other_callers": "Recording.to_edf and the convert and lowres commands are the only callers in the package. 9 recordings in the clone's examples folder, exported to EDF and BDF without and with the patch, gave the same bytes after the first 256.",
   "mne": "The claim in NOTE.md that MNE 1.13.2 cannot open files with the other format's label was run again and holds, in both formats. No committed script shows it."
  }
 }
