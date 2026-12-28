@@ -70,8 +70,7 @@ central differences every time.
 ## Who wrote it, and the project's rules
 
 An AI (Claude Opus 5.6) wrote the patch, the deck and this note. No person has reviewed them (a second
-agent has, below), and nothing has been sent
-to the project. The reporter is a maintainer and may fix this first: **check the issue again before sending.**
+agent has, below), and nothing has been sent to the project. The reporter is a maintainer and may fix this first: **check the issue again before sending.**
 
 `CONTRIBUTING.md` says nothing about AI-written patches; the repository has an `AGENTS.md` with guidance for AI agents.
 It asks for a pull request to `master` from a branch such as `fix/materials-plane-stress-state`, a Conventional Commits
@@ -89,5 +88,8 @@ linked pull request, and none of the pull requests found for it or for plane str
 It added 15 inputs in `review_inputs.py`, among them pure shear and equal biaxial tension against closed forms, unloading,
 reversed loading, softening, and a second material with 7 state vars. Eleven are right after the patch. The other four
 stop with an error: a material that does not call `super()`, plastic steps in kPa or Pa (both described above), and two
-cases of very large strain steps, where von Mises's own iteration fails, as it did before the patch. The new deck also gives the hand formula's value with CPS4R, CPS4E, CPS8, CPS8R and NISTParallel.
-See them with `python check_patch.py review_inputs.py` at the end of the command above.
+cases of very large strain steps, where von Mises's own iteration fails, as it did before the patch. See them with
+`python check_patch.py review_inputs.py` at the end of the command above.
+
+The new deck also gives the hand formula's value with CPS4R, CPS4E, CPS8, CPS8R and NISTParallel (values in
+`result.json`, not in that script).

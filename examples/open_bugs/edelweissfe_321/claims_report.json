@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T21:27:09+00:00",
+  "ran_at": "2026-12-28T21:48:32+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -9,7 +9,7 @@
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/edelweissfe_321/claims.json",
     "sha256": "93a1032775a5dc6d261ae19eac71fdcc89bf011b47b69226fa0bf96f508c2143"
   },
-  "tree": "git commit 05be64c11658, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
@@ -49,7 +49,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 6.2
+      "seconds": 5.2
     },
     {
       "id": "EDELWEISSFE-321-2",
@@ -108,7 +108,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 151.7
+      "seconds": 145.4
     }
   ]
 }
