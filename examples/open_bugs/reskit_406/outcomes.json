@@ -3086,5 +3086,13 @@ null,
 "test.99_examples.test_readme::test_readme_calls_match_the_public_signatures": [
 "passed",
 "passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_bounds_beyond_the_date_line_read_only_their_columns[Era5Source]": [
+null,
+"passed"
+],
+"test.02_weather_source.test_longitude_wrap::test_bounds_beyond_the_date_line_read_only_their_columns[Era5ZarrSource]": [
+null,
+"passed"
 ]
 }

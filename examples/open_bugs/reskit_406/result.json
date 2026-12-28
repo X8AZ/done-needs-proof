@@ -10,7 +10,7 @@
   "id": "FZJ-IEK3-VSA/RESKit#406",
   "title": "Weather sources fail for placements near the ±180° meridian (no longitude wrap)",
   "opened": "2026-11-28",
-  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue describes a possible fix but not what it is, so this patch may differ from it."
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. The author did not read the proposed fix it mentions; the reviewer did, afterwards (see review)."
  },
  "contamination_controls": [
   "No pull request page, comment or search for a fix was opened.",
@@ -21,8 +21,8 @@
  "cause": "Longitude columns were treated as having two ends, in loc_to_index, in the interpolation window of get, in cutting to bounds and in validate_inputs' coverage check.",
  "patch": {
   "diff": "patch.diff",
-  "code": "nc_source.py, era5_zarr_source.py, input_validation.py: 93 lines added, 27 removed",
-  "test": "test/02_weather_source/test_longitude_wrap.py, 71 lines, 40 cases"
+  "code": "nc_source.py, era5_zarr_source.py, input_validation.py: 97 lines added, 27 removed",
+  "test": "test/02_weather_source/test_longitude_wrap.py, 80 lines, 42 cases"
  },
  "reproduction": {
   "command": "micromamba run -n reskit406 python check_patch.py",
@@ -30,8 +30,8 @@
   "after": "exit 0, 0 of 10 wrong"
  },
  "regression_test": {
-  "without_fix": "33 failed, 7 passed (the 7 use a 0 to 360 store, which has no gap at 180)",
-  "with_fix": "40 passed"
+  "without_fix": "35 failed, 7 passed (the 7 use a 0 to 360 store, which has no gap at 180)",
+  "with_fix": "42 passed"
  },
  "other_inputs": "other_inputs.py, output in other_inputs.txt: 224 of 450 reads wrong before (219 errors, 5 silent), 0 after.",
  "suite": {
@@ -44,14 +44,14 @@
    "skipped": 4
   },
   "after": {
-   "passed": 768,
+   "passed": 770,
    "failed": 0,
    "error": 0,
    "skipped": 4
   },
   "ids_whose_outcome_changed": 0,
   "ids_that_disappeared": 0,
-  "new_ids": 40,
+  "new_ids": 42,
   "regressions": 0,
   "skipped": "3 CSP tests marked 'Function not used atm' and 1 that needs dask, the same before and after",
   "discarded_runs": "Earlier baselines lacked wombat, geopy and the reskit package metadata (up to 42 failed, 3 collection errors); these were installed and the baseline repeated."
@@ -83,12 +83,32 @@
   ],
   "telemetry": "While RESKit code ran, something in the environment tried to reach analytics.dvc.org (usage statistics of DVC, by the host name). The network rules here refused every attempt. To stop it elsewhere, set DVC_NO_ANALYTICS=1 (not tried)."
  },
- "environment_yml": "Lists what importing RESKit needs. It is the list this environment was first made from; a second, fresh install from it was not made.",
+ "environment_yml": "Lists what importing RESKit needs. The reviewer made a fresh environment from it and check_patch.py ran in it.",
  "limits": [
-  "Synthetic grids only, no whole workflow run near the date line.",
+  "Synthetic grids only, plus one wind simulation on test values turned to the date line (review_workflow.py); no named workflow.",
   "Cubic checked loosely.",
-  "No person and no second agent has reviewed this."
+  "No person has reviewed this."
  ],
  "nothing_sent_upstream": true,
- "status": "fixed, not reviewed"
+ "status": "fixed, corrected by a second agent, no person has reviewed it",
+ "review": {
+  "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+  "ran_at": "2026-12-28 UTC",
+  "verdict": "corrected",
+  "upstream": "Issue 406 open, no comments, no linked branch or pull request; none of the 10 open or 15 most recent other pull requests is about this (read as page summaries). No branch has a later commit about it; dev is still at the recorded commit.",
+  "corrected": [
+   "NCSource: bounds wholly past the end of a -180 to 180 grid, more than a few columns out (182 to 185), read 1465 columns of data for 25 longitudes. The values were right, the array did not match .lons and the read was a whole latitude band. Four source lines and two test cases added; review_inputs.py checks the shape.",
+   "NOTE.md now says what the issue itself proposes, and that such bounds are newly accepted."
+  ],
+  "rerun": "Fresh clone and environment. reproduce: 6 of 10 wrong before, 0 after. other_inputs: 224 of 450 before, 0 after. Suite: 728 passed, 4 skipped before; 770 passed, 4 skipped after the corrected patch. Every id shared with the author's record has the same outcome. The author's uncorrected patch was not run through the whole suite.",
+  "extra_inputs": "review_inputs.py, output in review_inputs.txt: 41 reads, 27 wrong before, 0 after.",
+  "workflow": "review_workflow.py, output in review_workflow.txt: before, a run on 5 placements around the date line stops with an error; after, capacity factors equal those at home.",
+  "other_callers": "Subclasses that build loc_to_index from _loc_to_index_rect (ERA5, MERRA, SARAH, ICON-LAM) get the fix. COSMO has its own lookup and is unaffected. MerraSource.context_area_at_index gives one box across the date line, for example 179.69 to 180.31.",
+  "right_place": "Yes: the same functions the maintainer's issue names, plus the bounds and the coverage check.",
+  "seen_not_changed": [
+   "A grid with descending longitudes gives a wrong value without an error (170.5 for 169.9), with and without the patch.",
+   "outside_okay with a location outside the data fails for some interpolation modes, with and without the patch."
+  ],
+  "not_done": "SARAH and ICON-LAM were not run on a global grid. No named workflow at the date line."
+ }
 }

@@ -79,7 +79,7 @@ index c9c2972..aa77b9e 100644
          self._latStart = 0
          self._latStop = self._dataset.sizes["latitude"]
 diff --git a/reskit/weather/nc_source.py b/reskit/weather/nc_source.py
-index bb1b943..370f567 100644
+index bb1b943..f0b2202 100644
 --- a/reskit/weather/nc_source.py
 +++ b/reskit/weather/nc_source.py
 @@ -46,6 +46,20 @@ def _bilinear_interpolation(window, gridYVals, gridXVals, yInterp, xInterp):
@@ -133,7 +133,7 @@ index bb1b943..370f567 100644
  
              if flip_lat:
                  self.lats = self.lats[::-1]
-@@ -495,6 +506,38 @@ class NCSource(object):
+@@ -495,6 +506,42 @@ class NCSource(object):
          # initialize the data container
          self.data = OrderedDict()
  
@@ -143,7 +143,11 @@ index bb1b943..370f567 100644
 +        columns = _columns_per_turn(lons)
 +        if columns is not None:
 +            lons = _unwrapped_longitudes(lons, 0, 2 * columns)
-+        return np.flatnonzero(np.logical_and(lons >= lon_min, lons <= lon_max))
++        inside = np.flatnonzero(np.logical_and(lons >= lon_min, lons <= lon_max))
++        if columns is not None and inside.size and inside[0] > columns:
++            # bounds entirely beyond the end, e.g. 182 to 185, are the columns after the start
++            inside -= columns
++        return inside
 +
 +    def _pad_longitudes(self, index_pad):
 +        """Widen the selected columns by index_pad; on a global grid they may reach beyond its ends"""
@@ -172,7 +176,7 @@ index bb1b943..370f567 100644
      def var_info(self, var):
          """Prints more information about the given variable
  
-@@ -680,15 +723,19 @@ class NCSource(object):
+@@ -680,15 +727,19 @@ class NCSource(object):
          ds = nc.Dataset(self.variables["path"][variable], keepweakref=True)
          var = ds[variable]
  
@@ -200,7 +204,7 @@ index bb1b943..370f567 100644
  
          tmp = read_rows(self._time_rows)
  
-@@ -815,7 +862,10 @@ class NCSource(object):
+@@ -815,7 +866,10 @@ class NCSource(object):
  
              # get closest indices
              latI = (locations.lats - self.lats[0]) / lat_step
@@ -212,7 +216,7 @@ index bb1b943..370f567 100644
  
              # Check for out of bounds
              oob = (latI < 0) | (latI >= self._latN) | (lonI < 0) | (lonI >= self._lonN)
-@@ -829,6 +879,8 @@ class NCSource(object):
+@@ -829,6 +883,8 @@ class NCSource(object):
              if as_int:
                  latI = np.round(latI).astype(int)
                  lonI = np.round(lonI).astype(int)
@@ -221,7 +225,7 @@ index bb1b943..370f567 100644
  
              # Make output
              if locations.count == 1:
-@@ -893,7 +945,7 @@ class NCSource(object):
+@@ -893,7 +949,7 @@ class NCSource(object):
  
          # get closest indices
          idx = []
@@ -230,7 +234,7 @@ index bb1b943..370f567 100644
              # Check the distance
              latDist = lat - self.lats
              lonDist = lon - self.lons
-@@ -1088,8 +1140,12 @@ class NCSource(object):
+@@ -1088,8 +1144,12 @@ class NCSource(object):
              xiMin = np.round(min([i.xi for i in _indices]) - win).astype(int)
              xiMax = np.round(max([i.xi for i in _indices]) + win).astype(int)
  
@@ -244,7 +248,7 @@ index bb1b943..370f567 100644
                  raise ResError("Insufficient data. Try expanding the boundary of the extracted data")
  
              ##########
-@@ -1111,10 +1167,15 @@ class NCSource(object):
+@@ -1111,10 +1171,15 @@ class NCSource(object):
                  gridXVals = self.lons[xiMin : xiMax + 1]
  
                  yInterp = [loc.lat for loc in locations]
@@ -264,10 +268,10 @@ index bb1b943..370f567 100644
                  # A degree-one RectBivariateSpline is plain bilinear interpolation, whose
 diff --git a/test/02_weather_source/test_longitude_wrap.py b/test/02_weather_source/test_longitude_wrap.py
 new file mode 100644
-index 0000000..55b0203
+index 0000000..358a225
 --- /dev/null
 +++ b/test/02_weather_source/test_longitude_wrap.py
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,80 @@
 +"""Sources whose grid covers the whole globe must have no gap at the first and last longitude (#406)."""
 +
 +import geokit as gk
@@ -339,3 +343,12 @@ index 0000000..55b0203
 +    report = ValidationReport("test")
 +    _check_coverage(report, "source", source, manager)
 +    assert not report.errors
++
++
++@pytest.mark.parametrize("source_type", [Era5Source, Era5ZarrSource])
++def test_bounds_beyond_the_date_line_read_only_their_columns(source_type, tmp_path):
++    bounds = gk.Extent(182, 54.0, 185, 54.2, srs=4326)
++    source = _global_source(source_type, -180, bounds, tmp_path)
++    assert source.data["blh"].shape[2] == len(source.lons) < 30
++    value = source.get("blh", (-176.9, LATITUDE), interpolation="bilinear")
++    np.testing.assert_allclose(value, 3.1, atol=1e-4)

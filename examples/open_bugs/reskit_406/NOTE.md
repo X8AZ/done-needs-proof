@@ -26,10 +26,10 @@ last column a source cut to its placements returned that column's value without 
 | | Passed | Failed | Skipped |
 |---|---|---|---|
 | Before | 728 | 0 | 4 |
-| After | 768 | 0 | 4 |
+| After | 770 | 0 | 4 |
 
-No test changed outcome. The 40 extra passes are the new test, `test/02_weather_source/test_longitude_wrap.py`; 33 of the
-40 fail without the fix. The other 7 read a store with longitudes 0 to 360, which has no gap there.
+No test changed outcome. The 42 extra passes are the new tests, `test/02_weather_source/test_longitude_wrap.py`; 35 of the
+42 fail without the fix. The other 7 read a store with longitudes 0 to 360, which has no gap there.
 `python compare.py` recounts the table from `outcomes.json`.
 
 ## Cause and fix
@@ -43,14 +43,19 @@ turn (`_columns_per_turn`); regional grids and grids with 2D coordinates take th
 - `Era5ZarrSource` on a 0 to 360 store: bounds reaching from near -180 to near 180 were turned into a narrow strip.
 - `validate_inputs`: the "does not cover" check uses the same rule.
 
-It is 93 lines added and 27 removed in 3 files. Repairing only `get` would fix the report's script but not the workflows,
+It is 97 lines added and 27 removed in 3 files. Repairing only `get` would fix the report's script but not the workflows,
 which cut the data first.
 
 `python check_patch.py other_inputs.py` makes 450 reads with random values through `NCSource`, `Era5Source`,
 `MerraSource` and `Era5ZarrSource`: 224 were wrong before (219 errors, 5 silently wrong values), 0 after.
 
+`python check_patch.py review_inputs.py` makes 41 more reads chosen by the reviewer (0 to 360 netCDF files, cell-centred,
+0.1 and 2.5 degree grids, regional grids, bounds written past ±180): 27 were wrong before, 0 after.
+
 ## For the maintainer to decide
 
+- Bounds written past the end of a global grid, such as 181 to 183 or 359 to 361, used to stop with "do not overlap" on a
+  -180 to 180 grid and are now read. A global 0 to 360 *netCDF* file still refuses bounds that are wholly negative.
 - A cut source near the date line now has `lons` and `extent` that run past ±180 (for example 178.5 to 181.5). Code
   outside RESKit that reads `source.lons` would see that.
 - Placements on both sides of the date line, such as -179.9 and 179.99, still make a source read every longitude in
@@ -58,7 +63,9 @@ which cut the data first.
 
 ## What this does not show
 
-- No real ERA5 or MERRA file near the date line was read; the grids are synthetic. No whole workflow was run there.
+- No real ERA5 or MERRA file near the date line was read; the grids are synthetic. One wind
+  simulation (`review_workflow.py`, no long-run correction) used the project's ERA5 test values repeated round the globe:
+  five placements give the same capacity factors at the date line as at home. No named workflow was run there.
 - Cubic interpolation near the date line is checked only loosely: finite values in `other_inputs.py`, within 0.1 degree
   of a ramp in the new test.
 - `SarahSource`, `IconlamSource` and the older COSMO and CORDEX sources were not tried on a global grid. Grids with
@@ -72,9 +79,14 @@ which cut the data first.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6) wrote the patch, the test and this note. No person has reviewed them, and nothing has been sent to
-the project. The reporter is a maintainer and the summary says the issue already describes a possible fix, which was not
-read: **check the issue again before sending.**
+An AI (Claude Opus 5.6) wrote the patch, the tests and this note. A second AI agent, which did not write it, re-ran
+everything in a fresh environment and corrected one thing: bounds wholly past the date line read far too many columns.
+No person has reviewed them, and nothing has been sent to the project.
+
+The reporter is a maintainer, and the issue proposes a fix: wrap the column indices in `get`, `loc_to_index` and
+`_loc_to_index_rect`, shift the window's longitudes by 360, and handle bounding boxes that cross the date line. The patch
+was written without reading that and does the same. On 28 December 2026 the issue showed no linked branch or pull
+request: **check it again before sending.**
 
 The project says nothing about AI-written patches. Its README welcomes all contributions as pull requests; the default
 branch and the one its tests run on is `dev`. `ruff` 0.14.1 (the project's pin) leaves the changed files as they are.

@@ -23,14 +23,15 @@
   },
   {
    "id": "RESKIT-406-2",
-   "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 40 new ids are the added test (this recounts the record, it does not re-run the suite)",
+   "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 42 new ids are the added tests (this recounts the record, it does not re-run the suite)",
    "cmd": "python compare.py",
    "expect_all": [
     "before: 728 passed, 0 failed, 0 error, 4 skipped",
-    "after: 768 passed, 0 failed, 0 error, 4 skipped",
+    "after: 770 passed, 0 failed, 0 error, 4 skipped",
     "ids whose outcome changed: 0",
     "ids that disappeared: 0",
-    "new ids: 40 x test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line (passed)"
+    "40 x test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line (passed)",
+    "2 x test.02_weather_source.test_longitude_wrap::test_bounds_beyond_the_date_line_read_only_their_columns (passed)"
    ],
    "control": {
     "file": "outcomes.json",
@@ -52,6 +53,23 @@
     "file": "patch.diff",
     "find": "+    return lons[columns] + 360 * turns",
     "replace": "+    return lons[columns] + 359 * turns"
+   },
+   "author": "Claude Opus 5.6"
+  },
+  {
+   "id": "RESKIT-406-4",
+   "claim": "Of 41 further reads chosen by a reviewer (other grids, bounds past the date line, regional grids that must refuse) 27 are wrong before the patch and none after",
+   "cmd": "micromamba run -n reskit406 python check_patch.py review_inputs.py",
+   "expect_all": [
+    "27 of 41 wrong",
+    "0 of 41 wrong",
+    "after the patch: exit 0"
+   ],
+   "timeout": 600,
+   "control": {
+    "file": "patch.diff",
+    "find": "+            inside -= columns",
+    "replace": "+            inside -= 0"
    },
    "author": "Claude Opus 5.6"
   }
