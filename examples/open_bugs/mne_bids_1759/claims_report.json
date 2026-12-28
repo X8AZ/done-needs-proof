@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T17:49:51+00:00",
+  "ran_at": "2026-12-28T18:16:01+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/mne_bids_1759/claims.json",
-    "sha256": "ca2d44d3965f81b5998015de642ac2f2112793025f3598afbf4375826f1a7b55"
+    "sha256": "5c6ceb93464d3aa1f77ae527c0f431b58b248a6b3abc82cefd73f56164e6e1b0"
   },
-  "tree": "git commit 35551a80332b, plus 3 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 14336d1e85d5, plus 2 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
     "PASS": 2,
-    "FAIL": 0,
+    "FAIL": 1,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -54,7 +54,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 11.0
+      "seconds": 8.9
     },
     {
       "id": "MNEBIDS-1759-2",
@@ -84,6 +84,36 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "MNEBIDS-1759-3",
+      "claim": "Six more kinds of split dataset stop with the ValueError on released mne-bids 0.21.0 and are copied whole with patch.diff: four parts, only the recording split, only the empty-room recording split, a mixed dataset of two subjects, extra entities in the name, and symbolic links",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with mne-bids==0.21.0 --with mne==1.13.2 --with numpy==2.5.5 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL four_parts: ValueError",
+        "FAIL linked_files: ValueError",
+        "after the patch: exit 0",
+        "ok   four_parts",
+        "ok   only_recording_split",
+        "ok   only_room_split",
+        "ok   mixed_dataset",
+        "ok   other_entities",
+        "ok   linked_files"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "int(bids_path.split) != 1:",
+        "replace": "int(bids_path.split) > 9:"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   part_01_missing\n  note part_02_missing: AssertionError: ''\n  note   60000 samples in 3 parts, part 02 deleted, events at (1, 2, 3) s: copy = ['sub-01_task-rest_meg.fif: 23000 samples'], warnings = []\n  ok   part_02_missing",
+      "stderr_tail": "",
+      "verdict": "FAIL",
+      "detail": "missing evidence line 'FAIL four_parts: ValueError' (it appears only inside a longer line; evidence must be a whole line); missing evidence line 'FAIL linked_files: ValueError' (it appears only inside a longer line; evidence must be a whole line)",
+      "seconds": 15.2
     }
   ]
 }
