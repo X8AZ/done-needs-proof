@@ -11,8 +11,8 @@
         "after the patch: exit 0",
         "ok   FO OptimFun=fminunc: refused",
         "ok   FOCE OptimFun=not-a-solver: refused",
-        "ok   FO TolFun=0.01: log-likelihood 0.036",
-        "ok   FOCE TolFun=0.01: log-likelihood 0.0004"
+        "ok   FO TolFun=0.01: log-likelihood 0.036229 below the default fit",
+        "ok   FOCE TolFun=0.01: log-likelihood 0.000468 below the default fit"
       ],
       "timeout": 600,
       "control": {
@@ -58,8 +58,8 @@
       ],
       "control": {
         "file": "outcomes.json",
-        "find": "\"tests.test_nlmefit_api::test_statset_options\": [\"passed\", \"passed\"]",
-        "replace": "\"tests.test_nlmefit_api::test_statset_options\": [\"passed\", \"failed\"]"
+        "find": "\"tests.test_jacobian::test_analytic_jacobian_matches_finite_differences[indometh]\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_jacobian::test_analytic_jacobian_matches_finite_differences[indometh]\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
     }
