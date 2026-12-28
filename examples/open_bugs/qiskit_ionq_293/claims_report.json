@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T22:14:11+00:00",
+  "ran_at": "2026-12-28T22:17:59+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/qiskit_ionq_293/claims.json",
-    "sha256": "e7aa5450f7fd6c214d9af338290c8facc79af5d3be3d7810bd221d7d8e8eae47"
+    "sha256": "a5ab5d2fff7b65962f0ca2716440eac44a6d5601fca0862059acc69ffa55f753"
   },
-  "tree": "git commit 0fdc07c20e26, working files match it",
+  "tree": "git commit 57069d1ec8b7, working files match it",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
     "PASS": 2,
-    "FAIL": 0,
+    "FAIL": 1,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 9.6
+      "seconds": 14.4
     },
     {
       "id": "QISKIT-IONQ-293-2",
@@ -81,6 +81,32 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "QISKIT-IONQ-293-3",
+      "claim": "The reviewer's one-qubit inputs (cases 1 to 9) have a wrong phase before the patch and the right one after; the OpenQASM 3 text of a job has no gphase line either way; gates that go through CX stay wrong",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with \"qiskit==2.6.3\" --with \"qiskit-ionq @ git+https://github.com/qiskit-community/qiskit-ionq@03572a838de8eb2fbd21fb979d427b6ee7699aff\" python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "after the patch: exit 0",
+        "8 compiled block under a control equals the controlled original: True",
+        "TrappedIonOptimizerPlugin level 3: largest phase error 0.0000",
+        "gphase in the text: False",
+        "12 ch(): largest phase error 0.2500"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "global_phase=(phi + lam - np.pi) / 2",
+        "replace": "global_phase=(phi + lam + np.pi) / 2"
+      },
+      "author": "Claude Opus 5.6 (reviewer)",
+      "exit": 0,
+      "stdout_tail": "  12 ch(): largest phase error 0.2500\n  12 cu(0.3, 0.4, 0.5, 0.6): largest phase error 0.5000\n  12 cp(0.4,): largest phase error 0.5000\n  12 swap(): largest phase error 0.7500",
+      "stderr_tail": "",
+      "verdict": "FAIL",
+      "detail": "missing evidence line 'TrappedIonOptimizerPlugin level 3: largest phase error 0.0000' (it appears only inside a longer line; evidence must be a whole line); missing evidence line 'gphase in the text: False' (it appears only inside a longer line; evidence must be a whole line)",
+      "seconds": 8.6
     }
   ]
 }
