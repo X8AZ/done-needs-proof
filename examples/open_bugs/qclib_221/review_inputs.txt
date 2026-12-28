@@ -1,0 +1,107 @@
+# qiskit 2.6.3, Python 3.13
+before the patch: exit 1
+  FAIL matrix given as a list: TypeError: 'numpy.ndarray' object is not callable
+  FAIL integer matrix: TypeError: 'numpy.ndarray' object is not callable
+  FAIL minus the identity (sign kept): TypeError: 'numpy.ndarray' object is not callable
+  FAIL rotation by 1e-9: TypeError: 'numpy.ndarray' object is not callable
+  FAIL ctrl_state '0': TypeError: 'numpy.ndarray' object is not callable
+  FAIL empty register as controls: TypeError: 'numpy.ndarray' object is not callable
+  FAIL two gates in one circuit: TypeError: 'numpy.ndarray' object is not callable
+  FAIL power(3): TypeError: 'numpy.ndarray' object is not callable
+  FAIL repeat(2): TypeError: 'numpy.ndarray' object is not callable
+  FAIL control(2): TypeError: 'numpy.ndarray' object is not callable
+  FAIL deepcopy: TypeError: 'numpy.ndarray' object is not callable
+  FAIL pickle: TypeError: 'numpy.ndarray' object is not callable
+  FAIL caller's array changed later: TypeError: 'numpy.ndarray' object is not callable
+  FAIL qpy round trip: TypeError: 'numpy.ndarray' object is not callable
+  FAIL OpenQASM 2 round trip (up to global phase): TypeError: 'numpy.ndarray' object is not callable
+  FAIL transpile, level 3: TranspilerError: 'HighLevelSynthesis is unable to synthesize "ldmc_su2"'
+  FAIL not unitary, determinant 1: diag(2, 0.5): TypeError: 'numpy.ndarray' object is not callable
+  FAIL not unitary, determinant 1: shear: TypeError: 'numpy.ndarray' object is not callable
+  ok   determinant -1: X: ValueError: Operator must be in SU(2)
+  note LdMcSpecialUnitary with 1 controls to qpy: saved
+  note LdMcSpecialUnitary with 3 controls to qpy: saved
+  note Mcg with 1 controls to qpy: saved
+  note Mcg with 3 controls to qpy: saved
+  note Ldmcsu with 1 controls to qpy: saved
+  note Ldmcsu with 3 controls to qpy: saved
+after the patch: exit 0
+  ok   matrix given as a list: the expected matrix
+  ok   integer matrix: the expected matrix
+  ok   minus the identity (sign kept): the expected matrix
+  ok   rotation by 1e-9: the expected matrix
+  ok   ctrl_state '0': the expected matrix
+  ok   empty register as controls: the expected matrix
+  ok   two gates in one circuit: the expected matrix
+  ok   power(3): the expected matrix
+  ok   repeat(2): the expected matrix
+  ok   control(2): the expected matrix
+  ok   deepcopy: the expected matrix
+  ok   pickle: the expected matrix
+  ok   caller's array changed later: the expected matrix
+  ok   qpy round trip: the expected matrix
+  ok   OpenQASM 2 round trip (up to global phase): the expected matrix
+  ok   transpile, level 3: the expected matrix
+  ok   not unitary, determinant 1: diag(2, 0.5): ValueError: Input matrix is not unitary.
+  ok   not unitary, determinant 1: shear: ValueError: Input matrix is not unitary.
+  ok   determinant -1: X: ValueError: Operator must be in SU(2)
+  note LdMcSpecialUnitary with 1 controls to qpy: saved
+  note LdMcSpecialUnitary with 3 controls to qpy: saved
+  note Mcg with 1 controls to qpy: saved
+  note Mcg with 3 controls to qpy: saved
+  note Ldmcsu with 1 controls to qpy: saved
+  note Ldmcsu with 3 controls to qpy: saved
+
+# qiskit 1.0.2, Python 3.12
+before the patch: exit 1
+  FAIL matrix given as a list: TypeError: 'numpy.ndarray' object is not callable
+  FAIL integer matrix: TypeError: 'numpy.ndarray' object is not callable
+  FAIL minus the identity (sign kept): TypeError: 'numpy.ndarray' object is not callable
+  FAIL rotation by 1e-9: TypeError: 'numpy.ndarray' object is not callable
+  FAIL ctrl_state '0': TypeError: 'numpy.ndarray' object is not callable
+  FAIL empty register as controls: TypeError: 'numpy.ndarray' object is not callable
+  FAIL two gates in one circuit: TypeError: 'numpy.ndarray' object is not callable
+  FAIL power(3): TypeError: 'numpy.ndarray' object is not callable
+  FAIL repeat(2): TypeError: 'numpy.ndarray' object is not callable
+  FAIL control(2): TypeError: 'numpy.ndarray' object is not callable
+  FAIL deepcopy: TypeError: 'numpy.ndarray' object is not callable
+  FAIL pickle: TypeError: 'numpy.ndarray' object is not callable
+  FAIL caller's array changed later: TypeError: 'numpy.ndarray' object is not callable
+  FAIL qpy round trip: error: required argument is not an integer
+  FAIL OpenQASM 2 round trip (up to global phase): TypeError: 'numpy.ndarray' object is not callable
+  FAIL transpile, level 3: TranspilerError: "HighLevelSynthesis was unable to extract definition for ldmc_su2: 'numpy.ndarray' object is not callable"
+  FAIL not unitary, determinant 1: diag(2, 0.5): TypeError: 'numpy.ndarray' object is not callable
+  FAIL not unitary, determinant 1: shear: TypeError: 'numpy.ndarray' object is not callable
+  ok   determinant -1: X: ValueError: Operator must be in SU(2)
+  note LdMcSpecialUnitary with 1 controls to qpy: error: required argument is not an integer
+  note LdMcSpecialUnitary with 3 controls to qpy: error: required argument is not an integer
+  note Mcg with 1 controls to qpy: error: required argument is not an integer
+  note Mcg with 3 controls to qpy: error: required argument is not an integer
+  note Ldmcsu with 1 controls to qpy: error: required argument is not an integer
+  note Ldmcsu with 3 controls to qpy: error: required argument is not an integer
+after the patch: exit 1
+  ok   matrix given as a list: the expected matrix
+  ok   integer matrix: the expected matrix
+  ok   minus the identity (sign kept): the expected matrix
+  ok   rotation by 1e-9: the expected matrix
+  ok   ctrl_state '0': the expected matrix
+  ok   empty register as controls: the expected matrix
+  ok   two gates in one circuit: the expected matrix
+  ok   power(3): the expected matrix
+  ok   repeat(2): the expected matrix
+  ok   control(2): the expected matrix
+  ok   deepcopy: the expected matrix
+  ok   pickle: the expected matrix
+  ok   caller's array changed later: the expected matrix
+  FAIL qpy round trip: error: required argument is not an integer
+  ok   OpenQASM 2 round trip (up to global phase): the expected matrix
+  ok   transpile, level 3: the expected matrix
+  ok   not unitary, determinant 1: diag(2, 0.5): ValueError: Input matrix is not unitary.
+  ok   not unitary, determinant 1: shear: ValueError: Input matrix is not unitary.
+  ok   determinant -1: X: ValueError: Operator must be in SU(2)
+  note LdMcSpecialUnitary with 1 controls to qpy: error: required argument is not an integer
+  note LdMcSpecialUnitary with 3 controls to qpy: error: required argument is not an integer
+  note Mcg with 1 controls to qpy: error: required argument is not an integer
+  note Mcg with 3 controls to qpy: error: required argument is not an integer
+  note Ldmcsu with 1 controls to qpy: error: required argument is not an integer
+  note Ldmcsu with 3 controls to qpy: error: required argument is not an integer

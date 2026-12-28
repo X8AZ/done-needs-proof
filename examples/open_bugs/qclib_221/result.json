@@ -69,7 +69,7 @@
   },
   "suite": {
     "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -p no:cacheprovider -q -rfEsx --junitxml=FILE test",
-    "scope": "the whole test/ folder, one process. The project's CI runs python -m unittest on Python 3.12; that command was not run.",
+    "scope": "the whole test/ folder, one process. The project's CI runs python -m unittest on Python 3.12; the reviewer ran that command with the patch on 3.13 only (see review).",
     "baseline": {
       "passed": 182,
       "failed": 0,
@@ -95,9 +95,36 @@
     "qiskit_1_0_2": "check_patch.py with Python 3.12, qiskit 1.0.2 and numpy<2: same result (before exit 1, after exit 0). qclib asks for qiskit>=1.0.0,<3."
   },
   "limits": [
-    "Ldmcsu, the other class in the same file, silently gives the identity for zero controls. Not touched.",
+    "Ldmcsu, the other class in the same file, silently gives the identity for zero controls. Not touched; nothing inside qclib calls it that way.",
     "The project's tests draw random matrices without a seed, so two runs do not use the same inputs.",
     "One platform; the full suite ran with one set of versions."
   ],
-  "review": "none yet: no second agent and no person has checked this"
+  "review": {
+    "by": "a second AI agent (Claude Opus 5.6) that did not write the patch",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The one-line fix is right, in the right place, and was not changed. NOTE.md said nobody had looked for other fixes and left open whether qclib reaches the related Ldmcsu fault; both are now answered.",
+    "corrected": [
+      "NOTE.md: the search for other fixes, the callers of Ldmcsu, the project's own test command, the further inputs and who reviewed it.",
+      "check_patch.py takes an optional script name; review_inputs.py, review_inputs.txt and claim QCLIB-221-3 added."
+    ],
+    "already_fixed_upstream": {
+      "answer": "No fix was found.",
+      "read_with": "page-reading model summaries of the issue page (no linked branch or pull request), the open pull requests, the 25 most recently updated ones, and searches for 'ldmcsu' and '221'; git fetch of the heads of open pull requests 191, 205, 219 and 225, none of which changes ldmcsu.py; the faulty line is on every remote branch, and master is still the recorded commit"
+    },
+    "re_run": {
+      "where": "fresh clone at the recorded commit, fresh Python 3.13 environment with the recorded package versions",
+      "reproduce": "exit 1 without the patch, exit 0 with it; the same with qiskit 1.0.2 on Python 3.12",
+      "suite": "before 182 passed, 0 failed, 19 skipped; after 183 passed, 0 failed, 19 skipped; every test id has the outcome recorded in outcomes.json",
+      "new_test_without_the_fix": "1 failed (the new test, TypeError), 9 passed",
+      "project_ci_command": "python -m unittest with the patch, Python 3.13: 202 tests, OK, 19 skipped",
+      "other_inputs": "other_inputs.py gave the output in other_inputs.txt again"
+    },
+    "inputs_tried": 19,
+    "inputs": "review_inputs.py, output for two qiskit versions in review_inputs.txt. qiskit 2.6.3: 19 of 19 ok. qiskit 1.0.2: 18 of 19; the qpy round trip fails while saving ('required argument is not an integer'). Not caused by the patch: on unpatched code with qiskit 1.0.2, LdMcSpecialUnitary, Mcg and Ldmcsu all fail the same way with 1 and with 3 controls (the 'note' lines).",
+    "callers": "Zero controls always raised, so no caller can depend on the old result. The only caller in qclib is cvoqram.py, which uses the gate with two or more controls. MultiTargetMCSU2.multi_target_mcsu2 is called only by MCU, always with a list and two or more controls (read in qclib/gates/mcu.py, _c1c2).",
+    "right_place": "Yes. The branch for zero controls already existed and called the wrong object; Mcg, Ldmcu and MCU have the same branch written the way the patch writes it. Refusing zero controls would contradict that branch.",
+    "noted_not_fixed": "A gate whose _define raises keeps an empty circuit, so reading .definition a second time returns the identity without an error. Before the patch this hid the reported bug on a second read; after it, it remains only for matrices that are not unitary but have determinant 1, which check_su2 lets through.",
+    "private_details": "none found in this folder"
+  }
 }

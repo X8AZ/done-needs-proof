@@ -40,6 +40,27 @@
         "replace": "\"test.gates.test_ldmcsu.TestLcMcSpecialUnitary::test_lcmcsu_cnot_count\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "QCLIB-221-3",
+      "claim": "19 further inputs with no controls, chosen by a second agent: with patch.diff applied 16 valid ones give the expected matrix (OpenQASM 2 up to global phase) and three matrices outside SU(2) raise ValueError; without it only the determinant -1 case is right",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'qclib @ https://github.com/qclib/qclib/archive/a0969be42048b408bc48c4306c4d72fd971aae6c.zip' --with numpy==2.5.5 --with qiskit==2.6.3 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL matrix given as a list: TypeError: 'numpy.ndarray' object is not callable",
+        "after the patch: exit 0",
+        "ok   power(3): the expected matrix",
+        "ok   control(2): the expected matrix",
+        "ok   qpy round trip: the expected matrix",
+        "ok   not unitary, determinant 1: shear: ValueError: Input matrix is not unitary."
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            self.definition.unitary(self.unitary, self.target_qubit)",
+        "replace": "+            self.definition.unitary(self.unitary.T, self.target_qubit)"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)"
     }
   ]
 }
