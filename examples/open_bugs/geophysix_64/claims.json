@@ -66,6 +66,33 @@
         "replace": "\"tests.test_great_circle::test_cardinal_azimuths\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "GEOPHYSIX-64-4",
+      "claim": "The reviewer's inputs: with patch.diff the gradients at one pole or the origin given twice, in radians, in float16 and float32, the second derivatives, and a track with a stop are right, plain and under jax.jit; before it they are not; nearly equal points keep a finite gradient that is not 0",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'geophysix @ git+https://github.com/jejjohnson/geophysix@a6c585ba5624c79f80b004ef53433a045ed394e0' --with jax==0.12.1 --with numpy==2.4.4 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL a track with a stop: gradient as without the stop, plain and jit",
+        "after the patch: exit 0",
+        "ok   the north pole twice: gradient 0, plain and jit",
+        "ok   the origin twice: gradient 0, plain and jit",
+        "ok   second derivatives at a coincident pair are 0, plain and jit",
+        "ok   radians: gradient 0, plain and jit",
+        "ok   a track with a stop: gradient as without the stop, plain and jit",
+        "ok   float16 under jit: dtype kept, azimuth and gradient 0",
+        "ok   float32 under jit: dtype kept, azimuth and gradient 0",
+        "ok   20,000 pairs up to 1e-09 degrees apart, jit: gradients finite and not 0",
+        "note latitudes 0.0 and -0.0: 180.0",
+        "note latitudes 0.0 and -0.0: 0.0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    apart = ((lon1 != lon2) | (lat1 != lat2)) & ((east != 0.0) | (north != 0.0))",
+        "replace": "+    apart = (east != 0.0) | (north != 0.0)"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

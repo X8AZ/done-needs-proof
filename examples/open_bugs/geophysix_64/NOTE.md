@@ -35,28 +35,35 @@ where" as `wind_direction`: `atan2` gets (0, 1) there, so the azimuth stays 0 an
 
 `wind_direction` only checks whether both arguments are 0. That is not enough here. Under `jit` the compiler fuses the
 multiplications, and the two arguments come out as tiny leftovers instead of 0. So the patch also compares the points
-themselves. The change is in `src/geophysix/_src/earth/distance.py`, 9 lines added and 4 removed, including one sentence in
+themselves. (The issue proposes the first check only. We ran that too: the last two rows of the first table stay
+wrong.) The change is in `src/geophysix/_src/earth/distance.py`, 9 lines added and 4 removed, including one sentence in
 the docstring.
 
 A wider check: add `other_inputs.py` to the end of the command above. It takes 20,000 random points in float32 and as
 many in float64. At coincident pairs every gradient was wrong before and none after, with and without `jit`. For separate
-points in NumPy, every azimuth is bit for bit the same as before.
+points in NumPy, every azimuth is bit for bit the same as before. `review_inputs.py`, added the same way, has the
+reviewer's cases: the poles, second derivatives, radians, a track with a stop in it, float16, nearly equal points.
 
 ## What this does not show
 
-- **Torch:** the patched function was not run on it. The project's CI has a torch job that would.
+- **Torch:** not in the suite run above. The reviewer ran `test_array_kinds.py` and `test_great_circle.py` with torch
+  2.10.0 (CPU): 443 passed before, 444 after, none failed or skipped. Torch already gave zero gradients at coincident
+  points before the patch.
 - **Points that coincide but have different coordinates:** longitudes 0 and 360 still give an azimuth of -90, from
   round-off. The patch does not change that.
 - **`great_circle_distance` has a similar problem under `jit`:** its gradient by the first longitude at the report's
   coincident pair is about -29,419 m per degree instead of 0. The patch leaves it alone because the issue is about the
   azimuth.
-- **One side effect:** two points with the same infinite coordinate now give 0; before, they gave nan. Coordinates that
-  are nan still give nan.
+- **Two values change besides those in the table.** Two points with the same infinite coordinate now give 0; before,
+  they gave nan (nan coordinates still give nan). Latitudes 0.0 and -0.0 at one longitude now give 0; before, 180. The
+  same goes for a latitude so close to 0 that it becomes -0.0 in radians, such as -5e-324.
 - One platform and one Python version.
-- We read the issue through a page-reading model, not word for word. It says the issue contains a proposed fix, which we
-  did not see. On 2026-12-28 the issue was open with no linked pull request. The reporter appears to be the maintainer and
-  may fix this at any time, so check again before sending.
-- No person and no second agent has reviewed this yet.
+- We read the issue through a page-reading model, not word for word. Its proposed fix, as summarised to us, is the one
+  here without the comparison of the points. On 2026-12-28 the issue was open, and none of the 63 pull requests listed
+  is a fix for it by its title. The reporter is the repository's owner and may fix this at any time, so check again
+  before sending.
+- No person has reviewed this. A second AI agent, which did not write the patch, re-ran the example and the tests in a
+  new clone and tried to break it. It left the patch as it was and corrected this note; see "review" in `result.json`.
 
 ## Who wrote it, and the project's rules
 

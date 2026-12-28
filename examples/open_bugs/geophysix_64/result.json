@@ -109,15 +109,58 @@
   "other_inputs": "other_inputs.py (claim GEOPHYSIX-64-2), run by check_patch.py",
   "behaviour_changes": [
     "Two points with the same infinite coordinate now give 0 instead of nan. nan coordinates still give nan.",
-    "Under jax.jit the azimuth of coincident points is now 0, as without jit; before it was round-off (163.6 degrees for the report's point on this machine)."
+    "Under jax.jit the azimuth of coincident points is now 0, as without jit; before it was round-off (163.6 degrees for the report's point on this machine).",
+    "Latitudes 0.0 and -0.0 at one longitude (or a latitude that underflows to -0.0 in radians, such as -5e-324) now give 0; before, 180. Found in review."
   ],
   "limits": [
-    "The patched function was not run on torch; the project's CI has a torch job.",
+    "The recorded suite runs have no torch; the reviewer ran the two nearest test files with torch 2.10.0 (see review).",
     "One platform, one Python version.",
     "Only equal coordinates count as coincident: longitudes 0 and 360 still give a round-off azimuth, -90.",
     "great_circle_distance under jax.jit has the same round-off at coincident points; not changed.",
-    "Not reviewed by a second agent or a person."
+    "Not reviewed by a person."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed; not yet reviewed"
+  "status": "fixed; reviewed by a second agent",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch does what it says, is in the right place and was not changed. NOTE.md said there was one side effect and there are two, and it left open what the issue proposes and whether torch works; both are now checked.",
+    "corrected": [
+      "NOTE.md: the 0.0 and -0.0 latitudes, the issue's own proposed fix and why it is not enough under jit, the torch result, who reviewed.",
+      "review_inputs.py and claim GEOPHYSIX-64-4 were added."
+    ],
+    "already_fixed_upstream": "No. The issue page (open, no comment, no linked pull request) and all three pages of the pull request list (63) were read through a page-reading model; no title is about this. main is still the recorded commit. The remote branches were listed, not searched.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment from the lock file, one test process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 625,
+        "failed": 0,
+        "skipped": 98
+      },
+      "tests_after": {
+        "passed": 626,
+        "failed": 0,
+        "skipped": 98
+      },
+      "against_record": "every test id has the outcome in outcomes.json, in both runs",
+      "new_test_without_the_fix": "1 failed, the other 10 in the file passed",
+      "style": "ruff 0.15.22 check and format --check on the whole repository, ty 0.0.83: no findings"
+    },
+    "torch": {
+      "what": "tests/test_array_kinds.py and tests/test_great_circle.py with torch 2.10.0 (CPU, conda-forge), Python 3.13, with the marker filter of the project's torch CI job",
+      "before": "443 passed, 0 failed, 0 skipped",
+      "after": "444 passed, 0 failed, 0 skipped",
+      "note": "torch gave zero gradients at coincident points before the patch too"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "count": 20,
+      "result": "18 checks: 7 fail before the patch, none after; the other 11 hold both ways. 2 notes: latitudes 0.0 and -0.0, and 0.0 and -5e-324, go from 180 to 0. The 4 checks for array-api-strict, dask, xarray and torch need those packages, so the command in NOTE.md skips them; the reviewer ran them in the torch environment."
+    },
+    "issues_own_fix": "With only the check that both arguments are 0, reproduce.py still fails both jit cases (azimuth 163.6, gradient 3.9e16). So the comparison of the points is needed.",
+    "other_callers": "None: nothing in the package calls initial_azimuth; only its tests and docs name it.",
+    "right_place": "Yes: the singular atan2 itself, with the pattern that .claude/rules/code.md asks for and the values the issue asks for."
+  }
 }
