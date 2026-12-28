@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "id": "GEOPHYSIX-64-1",
+      "claim": "At commit a6c585ba5624 the gradient of initial_azimuth is nan where its two points coincide, as in the report; with patch.diff applied it is 0 there, also under jax.jit, and the gradient of the separate pair equals a central difference",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'geophysix @ git+https://github.com/jejjohnson/geophysix@a6c585ba5624c79f80b004ef53433a045ed394e0' --with jax==0.12.1 --with numpy==2.4.4 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report: gradient by longitude, two pairs: [     nan -0.17102], expected [ 0.      -0.17102]",
+        "FAIL report: gradient by a shared latitude shift: nan, expected -60.97545",
+        "after the patch: exit 0",
+        "ok   report: gradient by longitude, two pairs: [ 0.      -0.17102], expected [ 0.      -0.17102]",
+        "ok   report: gradient by a shared latitude shift: -60.97545, expected -60.97545",
+        "ok   jit: azimuth of a coincident pair: 0., expected 0.",
+        "ok   jit: gradient at a coincident pair: [0. 0. 0. 0.], expected [0. 0. 0. 0.]"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "xp.where(apart, north, 1.0))",
+        "replace": "xp.where(apart, north, 0.0))"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "GEOPHYSIX-64-2",
+      "claim": "20,000 random points in each of float32 and float64: before patch.diff every coincident pair has a wrong gradient and, under jax.jit, a wrong azimuth, and after it none has; azimuths of separate points are bit-for-bit those of the old formula in NumPy",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'geophysix @ git+https://github.com/jejjohnson/geophysix@a6c585ba5624c79f80b004ef53433a045ed394e0' --with jax==0.12.1 --with numpy==2.4.4 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "float32 plain, coincident: 0 of 20000 azimuths and 20000 gradients are not 0",
+        "float64 jit, coincident: 20000 of 20000 azimuths and 20000 gradients are not 0",
+        "after the patch: exit 0",
+        "float32 plain, coincident: 0 of 20000 azimuths and 0 gradients are not 0",
+        "float32 jit, coincident: 0 of 20000 azimuths and 0 gradients are not 0",
+        "float32 plain, one step apart in latitude: 0 of 20000 gradients are nan",
+        "float32 NumPy, separate points: 0 of 20000 azimuths differ from the old formula",
+        "float64 plain, coincident: 0 of 20000 azimuths and 0 gradients are not 0",
+        "float64 jit, coincident: 0 of 20000 azimuths and 0 gradients are not 0",
+        "float64 plain, one step apart in latitude: 0 of 20000 gradients are nan",
+        "float64 NumPy, separate points: 0 of 20000 azimuths differ from the old formula"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    apart = ((lon1 != lon2) | (lat1 != lat2)) & ((east != 0.0) | (north != 0.0))",
+        "replace": "+    apart = (lon1 != lon2) | (lat1 != lat2)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "GEOPHYSIX-64-3",
+      "claim": "In the recorded runs of the project's whole suite and doctests, no existing test id changed outcome or disappeared after the patch, and the one new test passes (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 625 passed, 0 failed, 98 skipped, 0 xfailed",
+        "after: 626 passed, 0 failed, 98 skipped, 0 xfailed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.test_great_circle::test_azimuth_and_its_gradient_are_zero_at_coincident_points (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_great_circle::test_cardinal_azimuths\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_great_circle::test_cardinal_azimuths\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

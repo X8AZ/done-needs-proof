@@ -1,0 +1,53 @@
+diff --git a/src/geophysix/_src/earth/distance.py b/src/geophysix/_src/earth/distance.py
+index 2416c5b..e261991 100644
+--- a/src/geophysix/_src/earth/distance.py
++++ b/src/geophysix/_src/earth/distance.py
+@@ -108,6 +108,8 @@ def initial_azimuth(
+     measured clockwise from north, in (−180°, 180°]. It does not depend on
+     the sphere's radius.
+ 
++    Coincident points have no bearing; it returns 0, with a gradient of 0.
++
+     Args:
+         lon1: Longitude λ₁ of the first point, degrees (radians with
+             ``degrees=False``).
+@@ -133,8 +135,11 @@ def initial_azimuth(
+         lon1, lat1, lon2, lat2 = lon1 * deg, lat1 * deg, lon2 * deg, lat2 * deg
+     dlam = lon2 - lon1
+     # α₁ = atan2(sin Δλ cos φ₂, cos φ₁ sin φ₂ − sin φ₁ cos φ₂ cos Δλ)
+-    alpha = xp.atan2(
+-        xp.sin(dlam) * xp.cos(lat2),
+-        xp.cos(lat1) * xp.sin(lat2) - xp.sin(lat1) * xp.cos(lat2) * xp.cos(dlam),
+-    )
++    east = xp.sin(dlam) * xp.cos(lat2)
++    north = xp.cos(lat1) * xp.sin(lat2) - xp.sin(lat1) * xp.cos(lat2) * xp.cos(dlam)
++    # compare the points too: compiled by jit, east and north of coincident points
++    # are round-off, not 0
++    apart = ((lon1 != lon2) | (lat1 != lat2)) & ((east != 0.0) | (north != 0.0))
++    # double where: atan2 never sees (0, 0), so its gradient stays finite
++    alpha = xp.atan2(xp.where(apart, east, 0.0), xp.where(apart, north, 1.0))
+     return alpha / deg if degrees else alpha
+diff --git a/tests/test_great_circle.py b/tests/test_great_circle.py
+index b8f16d8..492a7c9 100644
+--- a/tests/test_great_circle.py
++++ b/tests/test_great_circle.py
+@@ -120,6 +120,19 @@ def test_gradient_is_finite_at_coincident_and_antipodal_points() -> None:
+         assert bool(jnp.isfinite(grad).all())
+ 
+ 
++@needs_jax
++def test_azimuth_and_its_gradient_are_zero_at_coincident_points() -> None:
++    import jax
++
++    p = (10.0, 20.0, 10.0, 20.0)
++    value_and_grad = jax.value_and_grad(initial_azimuth, argnums=(0, 1, 2, 3))
++    # XLA fuses the products, so under jit they do not cancel exactly
++    for fn in (value_and_grad, jax.jit(value_and_grad)):
++        value, grads = fn(*p)
++        assert float(value) == 0.0
++        assert all(float(g) == 0.0 for g in grads)
++
++
+ @needs_jax
+ def test_gradient_matches_central_differences() -> None:
+     import jax

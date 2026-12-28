@@ -1,0 +1,123 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/jejjohnson/geophysix",
+  "licence": "MIT",
+  "commit": "a6c585ba5624c79f80b004ef53433a045ed394e0",
+  "commit_date": "2026-12-26T11:49:38+00:00",
+  "version": "0.0.16",
+  "issue": {
+    "id": "jejjohnson/geophysix#64",
+    "title": "fix(earth): initial_azimuth has a NaN gradient where its two points coincide",
+    "opened": "2026-11-23",
+    "source_read": "only the row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue has a proposed-fix section; its content was not in the row and was not looked up."
+  },
+  "is_it_intended": "No. .claude/rules/code.md says degenerate points return the correct limit, not nan, and that a gradient through a branch is made finite with the double-where pattern. great_circle_distance and wind_direction do this; initial_azimuth did not.",
+  "contamination_controls": [
+    "No pull request, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read and put back after the source fix was written; the regression test was written then. The source fix was not changed afterwards.",
+    "The baseline ran in a separate, unpatched clone with the same environment."
+  ],
+  "cause": "At coincident points both arguments of atan2 are 0 and its derivative there is 0/0. Under jax.jit the compiler fuses the products, so the two arguments are round-off instead of 0: the azimuth is then arbitrary and its gradient huge.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "src/geophysix/_src/earth/distance.py: 9 lines added, 4 removed (2 of the added lines are a docstring sentence and its blank line)",
+    "test": "tests/test_great_circle.py: 13 lines added, 1 test id"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "uv sync --frozen --all-extras --no-default-groups --group dev --group test (the project's own lock file and the groups its CI installs)",
+    "packages": [
+      "array-api-compat==1.16.0",
+      "array-api-strict==2.6.1",
+      "attrs==25.4.0",
+      "certifi==2026.10.23",
+      "cfgv==3.5.0",
+      "click==8.3.1",
+      "cloudpickle==3.1.3",
+      "coverage==7.13.4",
+      "cyclopts==5.3.3",
+      "dask==2026.11.0",
+      "distlib==0.4.0",
+      "docstring-parser==0.18.0",
+      "filelock==3.25.0",
+      "fsspec==2026.9.0",
+      "geophysix==0.0.16",
+      "gsw==3.6.23",
+      "hypothesis==6.170.17",
+      "identify==2.6.17",
+      "iniconfig==2.3.0",
+      "jax==0.12.1",
+      "jaxlib==0.12.1",
+      "locket==1.0.0",
+      "loguru==0.7.3",
+      "markdown-it-py==4.0.0",
+      "mdurl==0.1.2",
+      "ml-dtypes==0.7.0",
+      "nodeenv==1.10.0",
+      "numpy==2.4.4",
+      "opt-einsum==3.4.0",
+      "packaging==26.0",
+      "pandas==3.1.1",
+      "partd==1.4.2",
+      "pipekit-array==0.3.6",
+      "pipekit-ops==0.4.4",
+      "platformdirs==4.9.2",
+      "pluggy==1.6.0",
+      "poethepoet==0.49.0",
+      "pre-commit==4.6.1",
+      "pygments==2.21.0",
+      "pyproj==3.8.0",
+      "pytest==9.1.1",
+      "pytest-cov==7.1.0",
+      "python-dateutil==2.9.0.post0",
+      "python-discovery==1.6.2",
+      "pyyaml==6.0.3",
+      "rich==15.0.0",
+      "rich-rst==2.2.0",
+      "scipy==1.18.1",
+      "six==1.17.0",
+      "sortedcontainers==2.4.0",
+      "toolz==1.2.0",
+      "virtualenv==21.7.13",
+      "xarray==2026.9.0"
+    ]
+  },
+  "suite": {
+    "command": "python -m pytest -p no:cacheprovider --no-cov -rs --junitxml=... (one process, in the root of each clone)",
+    "scope": "the whole suite: tests/ and the doctests in src/geophysix, every tier. The nearest files, tests/test_great_circle.py and tests/test_array_kinds.py, are part of it.",
+    "baseline": {
+      "passed": 625,
+      "failed": 0,
+      "skipped": 98
+    },
+    "after": {
+      "passed": 626,
+      "failed": 0,
+      "skipped": 98
+    },
+    "ids_whose_outcome_changed": {},
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/test_great_circle.py::test_azimuth_and_its_gradient_are_zero_at_coincident_points"
+    ],
+    "regressions": 0,
+    "skipped": "96 because torch is not installed (the project's lock file does not have it); 2 in tests/test_build_docs.py because the API docs were not built."
+  },
+  "new_test_without_the_fix": "fails on the unpatched source (AssertionError on the gradients); the other 10 tests in the file pass",
+  "lint": "ruff check, ruff format --check (whole repository) and ty check src/geophysix scripts, at the versions in uv.lock: no findings",
+  "other_inputs": "other_inputs.py (claim GEOPHYSIX-64-2), run by check_patch.py",
+  "behaviour_changes": [
+    "Two points with the same infinite coordinate now give 0 instead of nan. nan coordinates still give nan.",
+    "Under jax.jit the azimuth of coincident points is now 0, as without jit; before it was round-off (163.6 degrees for the report's point on this machine)."
+  ],
+  "limits": [
+    "The patched function was not run on torch; the project's CI has a torch job.",
+    "One platform, one Python version.",
+    "Only equal coordinates count as coincident: longitudes 0 and 360 still give a round-off azimuth, -90.",
+    "great_circle_distance under jax.jit has the same round-off at coincident points; not changed.",
+    "Not reviewed by a second agent or a person."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed; not yet reviewed"
+}
