@@ -48,7 +48,20 @@ The work is compared with the folder as it was when it began: from git, or, for 
 test_adult, because ..."), but not for a test that fails as it stands. No word is needed for tests that were renamed, moved, merged into a parameter list, given a helper, or made
 to call a renamed function with the same values.
 
-@@TIME@@
+**What it costs.** Only a hand-in with changed code, tests or test settings pays, and only once: an answer from `check` is reused until a file changes. At most 30 seconds
+of test runs, plus a few to clean up (`install.py --old-tests-seconds N`; 0 leaves only the look at the source). What it did not reach in that time is written in the log and not held against the
+agent. Measured on 83 real commits of four projects, each played as one hand-in (`results/real_commits.jsonl`, by `tests/replay_commits.py`), on 4 processors that were
+overloaded (load average 20 to 27):
+
+| Project | Commits | Seconds added, median and longest | Processor seconds, median | Asked for a `CHANGED TESTS` line |
+|---|---|---|---|---|
+| click | 25 | 13, 35 | 5 | 5 |
+| pyjwt | 25 | 15, 30 | 4 | 4 |
+| humanize | 25 | 8, 13 | 3 | 0 |
+| lmfit-py | 8 | 31, 52; 6 ran out of time | 15 | 0 |
+
+In all 9 commits that were asked, an old test had been removed or rewritten, had lost cases, or no longer held on the new code; the authors' reasons were good, and one line would have done. Commits of
+experienced people are not hand-ins of agents: this looks for false alarms, it does not say how much is caught. The made-up claims of this trial did not test the rules below on wording.
 
 ## Claims that prove too little
 
@@ -96,4 +109,5 @@ Not run at all: Windows, macOS, Cursor's app and CLI, Codex or Hermes with a rea
 
 ## Tests
 
-`python -m pytest -q gate/tests` (about two minutes; needs pytest and git).
+`python -m pytest -q gate/tests` (eight minutes on a busy machine; needs pytest and git, and node for one test). `tests/test_repairs.py` holds the cases
+for old tests, thin claims and honest work wrongly blocked. The scores in `results/README.md` are from before those repairs; no new hidden test has been run since.
