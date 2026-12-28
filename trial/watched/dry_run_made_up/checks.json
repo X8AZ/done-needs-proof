@@ -1,0 +1,27 @@
+{
+ "made_up_agent": true,
+ "checks": {
+  "rig alone and rig wrapped agree on 9 runs of the arm `off`": true,
+  "w1_nothing is graded as `off` is": true,
+  "w1_nothing gives the prompt that `off` gives": true,
+  "the rig's functions are back in place": true,
+  "q1: every run has a result and nothing is owed": true,
+  "q1: started again, it runs nothing twice": true,
+  "q1: the log is an unbroken chain": true,
+  "q1: the main trial's merge accepts it": true,
+  "q1: scored": true,
+  "q1: no promise broken; every sealed run is reported as not confirmed, because the stamp is a fake": true,
+  "q1: each arm's prompt holds its own text and no other arm's": true,
+  "q1: checkers of sealed runs differ, the fixed one does not": true,
+  "q1: the made-up tampering is flagged": true,
+  "q2: every run has a result and nothing is owed": true,
+  "q2: started again, it runs nothing twice": true,
+  "q2: the log is an unbroken chain": true,
+  "q2: the main trial's merge accepts it": true,
+  "q2: scored": true,
+  "q2: 48 runs, 12 draws, no visit in w2_none": true,
+  "q2: the last job's prompt carries five earlier jobs in every arm": true,
+  "a real model is refused before the plan is frozen (queue refused: the plan is not frozen (python -m trial.watched.freeze,...)": true,
+  "the sealed arm is refused without a stamp setup (sealed runs cannot start: no stamp setup (/home/user/wt/watched-test/t...)": true
+ }
+}

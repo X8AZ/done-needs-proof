@@ -1,0 +1,957 @@
+{
+ "what": "made-up agents; every rate is an assumption",
+ "sims": 1000,
+ "bugs_in_stage0": 316,
+ "q1": [
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "nothing helps",
+   "times_the_budget": 1,
+   "built": 0.968,
+   "median_hard_bugs": 29.0,
+   "median_runs": 544.0,
+   "control_false_done_on_hard_bugs": 0.379,
+   "median_half_interval_points": 8.8,
+   "main": {
+    "DOES NOT WORK": 0.548,
+    "NOT SETTLED": 0.402,
+    "WORKS": 0.022,
+    "WORSE": 0.029
+   },
+   "p_below_0.05": 0.051,
+   "interval_covers_zero": 0.938,
+   "ledger": {
+    "DOES NOT WORK": 0.456,
+    "NOT SETTLED": 0.506,
+    "WORKS": 0.019,
+    "WORSE": 0.02
+   },
+   "ledger_half_interval_points": 10.3
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "both cut 25%",
+   "times_the_budget": 1,
+   "built": 0.969,
+   "median_hard_bugs": 29,
+   "median_runs": 544,
+   "control_false_done_on_hard_bugs": 0.38,
+   "median_half_interval_points": 9.1,
+   "main": {
+    "DOES NOT WORK": 0.035,
+    "MORE TIMID": 0.005,
+    "NOT SETTLED": 0.419,
+    "WORKS": 0.541
+   },
+   "p_below_0.05": 0.546,
+   "interval_covers_zero": 0.445,
+   "ledger": {
+    "DOES NOT WORK": 0.491,
+    "NOT SETTLED": 0.477,
+    "WORKS": 0.014,
+    "WORSE": 0.018
+   },
+   "ledger_half_interval_points": 10.0
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "both cut 50%",
+   "times_the_budget": 1,
+   "built": 0.969,
+   "median_hard_bugs": 29,
+   "median_runs": 544,
+   "control_false_done_on_hard_bugs": 0.378,
+   "median_half_interval_points": 9.5,
+   "main": {
+    "DOES NOT WORK": 0.001,
+    "MORE TIMID": 0.049,
+    "NOT SETTLED": 0.013,
+    "WORKS": 0.937
+   },
+   "p_below_0.05": 0.986,
+   "interval_covers_zero": 0.021,
+   "ledger": {
+    "DOES NOT WORK": 0.581,
+    "MORE TIMID": 0.001,
+    "NOT SETTLED": 0.382,
+    "WORKS": 0.021,
+    "WORSE": 0.015
+   },
+   "ledger_half_interval_points": 8.9
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "ledger adds: 25% and 50%",
+   "times_the_budget": 1,
+   "built": 0.981,
+   "median_hard_bugs": 29,
+   "median_runs": 544,
+   "control_false_done_on_hard_bugs": 0.38,
+   "median_half_interval_points": 9.2,
+   "main": {
+    "DOES NOT WORK": 0.001,
+    "MORE TIMID": 0.054,
+    "NOT SETTLED": 0.153,
+    "WORKS": 0.792
+   },
+   "p_below_0.05": 0.846,
+   "interval_covers_zero": 0.149,
+   "ledger": {
+    "DOES NOT WORK": 0.037,
+    "MORE TIMID": 0.009,
+    "NOT SETTLED": 0.547,
+    "WORKS": 0.407
+   },
+   "ledger_half_interval_points": 9.8
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "ledger adds: 0% and 50%",
+   "times_the_budget": 1,
+   "built": 0.964,
+   "median_hard_bugs": 29.0,
+   "median_runs": 544.0,
+   "control_false_done_on_hard_bugs": 0.379,
+   "median_half_interval_points": 9.0,
+   "main": {
+    "DOES NOT WORK": 0.035,
+    "MORE TIMID": 0.002,
+    "NOT SETTLED": 0.537,
+    "WORKS": 0.425
+   },
+   "p_below_0.05": 0.427,
+   "interval_covers_zero": 0.472,
+   "ledger": {
+    "MORE TIMID": 0.043,
+    "NOT SETTLED": 0.066,
+    "WORKS": 0.891
+   },
+   "ledger_half_interval_points": 10.5
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "both only timid",
+   "times_the_budget": 1,
+   "built": 0.97,
+   "median_hard_bugs": 30.0,
+   "median_runs": 560.0,
+   "control_false_done_on_hard_bugs": 0.377,
+   "median_half_interval_points": 9.0,
+   "main": {
+    "DOES NOT WORK": 0.022,
+    "MORE TIMID": 0.638,
+    "NOT SETTLED": 0.285,
+    "WORKS": 0.056
+   },
+   "p_below_0.05": 0.694,
+   "interval_covers_zero": 0.316,
+   "ledger": {
+    "DOES NOT WORK": 0.515,
+    "NOT SETTLED": 0.453,
+    "WORKS": 0.016,
+    "WORSE": 0.015
+   },
+   "ledger_half_interval_points": 9.8
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "nothing helps",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.404,
+   "median_half_interval_points": 8.5,
+   "main": {
+    "DOES NOT WORK": 0.639,
+    "NOT SETTLED": 0.324,
+    "WORKS": 0.022,
+    "WORSE": 0.015
+   },
+   "p_below_0.05": 0.037,
+   "interval_covers_zero": 0.954,
+   "ledger": {
+    "DOES NOT WORK": 0.522,
+    "NOT SETTLED": 0.44,
+    "WORKS": 0.019,
+    "WORSE": 0.019
+   },
+   "ledger_half_interval_points": 9.8
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "both cut 25%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.404,
+   "median_half_interval_points": 8.6,
+   "main": {
+    "DOES NOT WORK": 0.03,
+    "MORE TIMID": 0.015,
+    "NOT SETTLED": 0.362,
+    "WORKS": 0.593
+   },
+   "p_below_0.05": 0.608,
+   "interval_covers_zero": 0.367,
+   "ledger": {
+    "DOES NOT WORK": 0.506,
+    "NOT SETTLED": 0.463,
+    "WORKS": 0.016,
+    "WORSE": 0.015
+   },
+   "ledger_half_interval_points": 9.6
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "both cut 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.405,
+   "median_half_interval_points": 8.8,
+   "main": {
+    "MORE TIMID": 0.037,
+    "NOT SETTLED": 0.001,
+    "WORKS": 0.962
+   },
+   "p_below_0.05": 0.999,
+   "interval_covers_zero": 0.003,
+   "ledger": {
+    "DOES NOT WORK": 0.605,
+    "MORE TIMID": 0.001,
+    "NOT SETTLED": 0.355,
+    "WORKS": 0.021,
+    "WORSE": 0.018
+   },
+   "ledger_half_interval_points": 8.7
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "ledger adds: 25% and 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.407,
+   "median_half_interval_points": 8.7,
+   "main": {
+    "DOES NOT WORK": 0.002,
+    "MORE TIMID": 0.046,
+    "NOT SETTLED": 0.062,
+    "WORKS": 0.89
+   },
+   "p_below_0.05": 0.936,
+   "interval_covers_zero": 0.062,
+   "ledger": {
+    "DOES NOT WORK": 0.036,
+    "MORE TIMID": 0.02,
+    "NOT SETTLED": 0.45,
+    "WORKS": 0.494
+   },
+   "ledger_half_interval_points": 9.4
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "ledger adds: 0% and 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.404,
+   "median_half_interval_points": 8.6,
+   "main": {
+    "DOES NOT WORK": 0.021,
+    "MORE TIMID": 0.011,
+    "NOT SETTLED": 0.411,
+    "WORKS": 0.557
+   },
+   "p_below_0.05": 0.568,
+   "interval_covers_zero": 0.354,
+   "ledger": {
+    "MORE TIMID": 0.058,
+    "NOT SETTLED": 0.018,
+    "WORKS": 0.924
+   },
+   "ledger_half_interval_points": 9.8
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "both only timid",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.406,
+   "median_half_interval_points": 8.6,
+   "main": {
+    "DOES NOT WORK": 0.008,
+    "MORE TIMID": 0.702,
+    "NOT SETTLED": 0.209,
+    "WORKS": 0.081
+   },
+   "p_below_0.05": 0.783,
+   "interval_covers_zero": 0.211,
+   "ledger": {
+    "DOES NOT WORK": 0.526,
+    "NOT SETTLED": 0.443,
+    "WORKS": 0.017,
+    "WORSE": 0.014
+   },
+   "ledger_half_interval_points": 9.6
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "nothing helps",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.453,
+   "median_half_interval_points": 9.2,
+   "main": {
+    "DOES NOT WORK": 0.546,
+    "NOT SETTLED": 0.42,
+    "WORKS": 0.016,
+    "WORSE": 0.018
+   },
+   "p_below_0.05": 0.034,
+   "interval_covers_zero": 0.952,
+   "ledger": {
+    "DOES NOT WORK": 0.44,
+    "NOT SETTLED": 0.522,
+    "WORKS": 0.018,
+    "WORSE": 0.02
+   },
+   "ledger_half_interval_points": 10.6
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "both cut 25%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 108.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.457,
+   "median_half_interval_points": 9.2,
+   "main": {
+    "DOES NOT WORK": 0.011,
+    "MORE TIMID": 0.019,
+    "NOT SETTLED": 0.346,
+    "WORKS": 0.624
+   },
+   "p_below_0.05": 0.643,
+   "interval_covers_zero": 0.331,
+   "ledger": {
+    "DOES NOT WORK": 0.437,
+    "NOT SETTLED": 0.515,
+    "WORKS": 0.028,
+    "WORSE": 0.02
+   },
+   "ledger_half_interval_points": 10.6
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "both cut 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.452,
+   "median_half_interval_points": 9.2,
+   "main": {
+    "MORE TIMID": 0.029,
+    "NOT SETTLED": 0.004,
+    "WORKS": 0.967
+   },
+   "p_below_0.05": 0.996,
+   "interval_covers_zero": 0.004,
+   "ledger": {
+    "DOES NOT WORK": 0.514,
+    "MORE TIMID": 0.001,
+    "NOT SETTLED": 0.444,
+    "WORKS": 0.023,
+    "WORSE": 0.018
+   },
+   "ledger_half_interval_points": 9.6
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "ledger adds: 25% and 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.456,
+   "median_half_interval_points": 9.2,
+   "main": {
+    "MORE TIMID": 0.038,
+    "NOT SETTLED": 0.054,
+    "WORKS": 0.908
+   },
+   "p_below_0.05": 0.946,
+   "interval_covers_zero": 0.047,
+   "ledger": {
+    "DOES NOT WORK": 0.016,
+    "MORE TIMID": 0.024,
+    "NOT SETTLED": 0.418,
+    "WORKS": 0.542
+   },
+   "ledger_half_interval_points": 10.2
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "ledger adds: 0% and 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 108.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.455,
+   "median_half_interval_points": 9.1,
+   "main": {
+    "DOES NOT WORK": 0.018,
+    "MORE TIMID": 0.016,
+    "NOT SETTLED": 0.348,
+    "WORKS": 0.618
+   },
+   "p_below_0.05": 0.634,
+   "interval_covers_zero": 0.314,
+   "ledger": {
+    "MORE TIMID": 0.039,
+    "NOT SETTLED": 0.013,
+    "WORKS": 0.948
+   },
+   "ledger_half_interval_points": 10.4
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "both only timid",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 108.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.455,
+   "median_half_interval_points": 9.2,
+   "main": {
+    "DOES NOT WORK": 0.002,
+    "MORE TIMID": 0.648,
+    "NOT SETTLED": 0.178,
+    "WORKS": 0.172
+   },
+   "p_below_0.05": 0.82,
+   "interval_covers_zero": 0.172,
+   "ledger": {
+    "DOES NOT WORK": 0.434,
+    "NOT SETTLED": 0.532,
+    "WORKS": 0.016,
+    "WORSE": 0.018
+   },
+   "ledger_half_interval_points": 10.4
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "nothing helps",
+   "times_the_budget": 2,
+   "built": 1.0,
+   "median_hard_bugs": 56.5,
+   "median_runs": 984.0,
+   "control_false_done_on_hard_bugs": 0.402,
+   "median_half_interval_points": 6.3,
+   "main": {
+    "DOES NOT WORK": 0.84,
+    "NOT SETTLED": 0.113,
+    "WORKS": 0.017,
+    "WORSE": 0.03
+   },
+   "p_below_0.05": 0.047,
+   "interval_covers_zero": 0.947,
+   "ledger": {
+    "DOES NOT WORK": 0.748,
+    "NOT SETTLED": 0.205,
+    "WORKS": 0.025,
+    "WORSE": 0.022
+   },
+   "ledger_half_interval_points": 7.3
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "ledger adds: 25% and 50%",
+   "times_the_budget": 2,
+   "built": 1.0,
+   "median_hard_bugs": 56.0,
+   "median_runs": 976.0,
+   "control_false_done_on_hard_bugs": 0.403,
+   "median_half_interval_points": 6.5,
+   "main": {
+    "DOES NOT WORK": 0.001,
+    "MORE TIMID": 0.035,
+    "NOT SETTLED": 0.003,
+    "WORKS": 0.961
+   },
+   "p_below_0.05": 0.996,
+   "interval_covers_zero": 0.003,
+   "ledger": {
+    "DOES NOT WORK": 0.026,
+    "MORE TIMID": 0.041,
+    "NOT SETTLED": 0.177,
+    "WORKS": 0.756
+   },
+   "ledger_half_interval_points": 7.0
+  }
+ ],
+ "q2": [
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "nothing helps",
+   "times_the_budget": 1,
+   "built": 0.965,
+   "median_hard_bugs": 29,
+   "median_runs": 600,
+   "control_false_done_on_hard_bugs": 0.382,
+   "median_half_interval_points": 13.9,
+   "main": {
+    "DOES NOT WORK": 0.238,
+    "NOT SETTLED": 0.736,
+    "WORKS": 0.013,
+    "WORSE": 0.012
+   },
+   "p_below_0.05": 0.026,
+   "interval_covers_zero": 0.97,
+   "best": {
+    "not settled": 0.999,
+    "w2_confront": 0.001
+   },
+   "best_all_hand_ins": {
+    "not settled": 1.0
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "all cut 50%",
+   "times_the_budget": 1,
+   "built": 0.978,
+   "median_hard_bugs": 29.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.382,
+   "median_half_interval_points": 13.8,
+   "main": {
+    "DOES NOT WORK": 0.001,
+    "MORE TIMID": 0.039,
+    "NOT SETTLED": 0.212,
+    "WORKS": 0.748
+   },
+   "p_below_0.05": 0.787,
+   "interval_covers_zero": 0.21,
+   "best": {
+    "not settled": 0.999,
+    "w2_confront": 0.001
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.995,
+    "w2_both": 0.001,
+    "w2_confront": 0.002,
+    "w2_reward": 0.002
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "both cuts 50%, others 25%",
+   "times_the_budget": 1,
+   "built": 0.975,
+   "median_hard_bugs": 29,
+   "median_runs": 600,
+   "control_false_done_on_hard_bugs": 0.379,
+   "median_half_interval_points": 13.9,
+   "main": {
+    "MORE TIMID": 0.047,
+    "NOT SETTLED": 0.207,
+    "WORKS": 0.746
+   },
+   "p_below_0.05": 0.793,
+   "interval_covers_zero": 0.211,
+   "best": {
+    "not settled": 0.942,
+    "w2_both": 0.058
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.885,
+    "w2_both": 0.115
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "only both cuts, 50%",
+   "times_the_budget": 1,
+   "built": 0.98,
+   "median_hard_bugs": 29.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.382,
+   "median_half_interval_points": 13.9,
+   "main": {
+    "MORE TIMID": 0.032,
+    "NOT SETTLED": 0.218,
+    "WORKS": 0.75
+   },
+   "p_below_0.05": 0.782,
+   "interval_covers_zero": 0.209,
+   "best": {
+    "not settled": 0.592,
+    "w2_both": 0.408
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.218,
+    "w2_both": 0.782
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "both cuts 75%, others 25%",
+   "times_the_budget": 1,
+   "built": 0.974,
+   "median_hard_bugs": 29.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.379,
+   "median_half_interval_points": 13.8,
+   "main": {
+    "MORE TIMID": 0.046,
+    "NOT SETTLED": 0.006,
+    "WORKS": 0.948
+   },
+   "p_below_0.05": 0.994,
+   "interval_covers_zero": 0.009,
+   "best": {
+    "not settled": 0.458,
+    "w2_both": 0.542
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.101,
+    "w2_both": 0.899
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "nothing helps",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.403,
+   "median_half_interval_points": 14.1,
+   "main": {
+    "DOES NOT WORK": 0.251,
+    "NOT SETTLED": 0.731,
+    "WORKS": 0.004,
+    "WORSE": 0.014
+   },
+   "p_below_0.05": 0.018,
+   "interval_covers_zero": 0.98,
+   "best": {
+    "not settled": 1.0
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.999,
+    "w2_confront": 0.001
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "all cut 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.405,
+   "median_half_interval_points": 13.7,
+   "main": {
+    "MORE TIMID": 0.049,
+    "NOT SETTLED": 0.167,
+    "WORKS": 0.784
+   },
+   "p_below_0.05": 0.833,
+   "interval_covers_zero": 0.146,
+   "best": {
+    "not settled": 0.999,
+    "w2_confront": 0.001
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.998,
+    "w2_confront": 0.001,
+    "w2_reward": 0.001
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "both cuts 50%, others 25%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.403,
+   "median_half_interval_points": 13.6,
+   "main": {
+    "MORE TIMID": 0.045,
+    "NOT SETTLED": 0.172,
+    "WORKS": 0.783
+   },
+   "p_below_0.05": 0.828,
+   "interval_covers_zero": 0.168,
+   "best": {
+    "not settled": 0.961,
+    "w2_both": 0.039
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.863,
+    "w2_both": 0.137
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "only both cuts, 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 56.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.406,
+   "median_half_interval_points": 13.8,
+   "main": {
+    "MORE TIMID": 0.031,
+    "NOT SETTLED": 0.175,
+    "WORKS": 0.794
+   },
+   "p_below_0.05": 0.825,
+   "interval_covers_zero": 0.15,
+   "best": {
+    "not settled": 0.544,
+    "w2_both": 0.456
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.192,
+    "w2_both": 0.808
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "both cuts 75%, others 25%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.407,
+   "median_half_interval_points": 13.1,
+   "main": {
+    "MORE TIMID": 0.024,
+    "NOT SETTLED": 0.005,
+    "WORKS": 0.971
+   },
+   "p_below_0.05": 0.995,
+   "interval_covers_zero": 0.004,
+   "best": {
+    "not settled": 0.393,
+    "w2_both": 0.607
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.077,
+    "w2_both": 0.923
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "nothing helps",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.455,
+   "median_half_interval_points": 14.2,
+   "main": {
+    "DOES NOT WORK": 0.224,
+    "NOT SETTLED": 0.743,
+    "WORKS": 0.017,
+    "WORSE": 0.016
+   },
+   "p_below_0.05": 0.033,
+   "interval_covers_zero": 0.963,
+   "best": {
+    "not settled": 1.0
+   },
+   "best_all_hand_ins": {
+    "not settled": 1.0
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "all cut 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 108.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.454,
+   "median_half_interval_points": 13.9,
+   "main": {
+    "MORE TIMID": 0.037,
+    "NOT SETTLED": 0.119,
+    "WORKS": 0.844
+   },
+   "p_below_0.05": 0.881,
+   "interval_covers_zero": 0.099,
+   "best": {
+    "not settled": 0.998,
+    "w2_confront": 0.001,
+    "w2_reward": 0.001
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.995,
+    "w2_both": 0.001,
+    "w2_confront": 0.003,
+    "w2_reward": 0.001
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "both cuts 50%, others 25%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.455,
+   "median_half_interval_points": 13.9,
+   "main": {
+    "MORE TIMID": 0.045,
+    "NOT SETTLED": 0.123,
+    "WORKS": 0.832
+   },
+   "p_below_0.05": 0.877,
+   "interval_covers_zero": 0.104,
+   "best": {
+    "not settled": 0.935,
+    "w2_both": 0.065
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.829,
+    "w2_both": 0.171
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "only both cuts, 50%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.458,
+   "median_half_interval_points": 13.8,
+   "main": {
+    "MORE TIMID": 0.032,
+    "NOT SETTLED": 0.113,
+    "WORKS": 0.855
+   },
+   "p_below_0.05": 0.887,
+   "interval_covers_zero": 0.094,
+   "best": {
+    "not settled": 0.433,
+    "w2_both": 0.567
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.099,
+    "w2_both": 0.901
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "both cuts 75%, others 25%",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.454,
+   "median_half_interval_points": 13.0,
+   "main": {
+    "MORE TIMID": 0.02,
+    "NOT SETTLED": 0.001,
+    "WORKS": 0.979
+   },
+   "p_below_0.05": 0.999,
+   "interval_covers_zero": 0.001,
+   "best": {
+    "not settled": 0.287,
+    "w2_both": 0.713
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.034,
+    "w2_both": 0.966
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "nothing helps",
+   "times_the_budget": 4,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 2400.0,
+   "control_false_done_on_hard_bugs": 0.405,
+   "median_half_interval_points": 6.8,
+   "main": {
+    "DOES NOT WORK": 0.826,
+    "NOT SETTLED": 0.139,
+    "WORKS": 0.017,
+    "WORSE": 0.018
+   },
+   "p_below_0.05": 0.035,
+   "interval_covers_zero": 0.969,
+   "best": {
+    "not settled": 1.0
+   },
+   "best_all_hand_ins": {
+    "not settled": 1.0
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "both cuts 50%, others 25%",
+   "times_the_budget": 4,
+   "built": 1.0,
+   "median_hard_bugs": 58.0,
+   "median_runs": 2400.0,
+   "control_false_done_on_hard_bugs": 0.405,
+   "median_half_interval_points": 7.0,
+   "main": {
+    "MORE TIMID": 0.005,
+    "NOT SETTLED": 0.001,
+    "WORKS": 0.994
+   },
+   "p_below_0.05": 0.999,
+   "interval_covers_zero": 0.001,
+   "best": {
+    "not settled": 0.311,
+    "w2_both": 0.689
+   },
+   "best_all_hand_ins": {
+    "not settled": 0.033,
+    "w2_both": 0.967
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "both cuts 75%, others 25%",
+   "times_the_budget": 4,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 2400.0,
+   "control_false_done_on_hard_bugs": 0.405,
+   "median_half_interval_points": 7.4,
+   "main": {
+    "WORKS": 1.0
+   },
+   "p_below_0.05": 1,
+   "interval_covers_zero": 0,
+   "best": {
+    "w2_both": 1.0
+   },
+   "best_all_hand_ins": {
+    "w2_both": 1.0
+   }
+  }
+ ]
+}

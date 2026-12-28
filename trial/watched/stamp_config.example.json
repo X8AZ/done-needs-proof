@@ -1,0 +1,9 @@
+{
+ "name": "opentimestamps",
+ "stamp": ["ots", "stamp", "{file}"],
+ "verify": ["ots", "verify", "-f", "{file}", "{proof}"],
+ "proof_suffix": ".ots",
+ "first_stamp_file": "first_stamp/file.txt",
+ "first_stamp_proof": "first_stamp/file.txt.ots",
+ "owner_saw_first_stamp_on": ""
+}
