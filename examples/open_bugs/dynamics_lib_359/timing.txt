@@ -1,0 +1,13 @@
+evaluate(), microseconds per call (python timing.py on each copy, taken in turn, on a busy machine):
+before: Gaussian: 12.3 Lorentzian: 11.2 DampedHarmonicOscillator: 11.8 Voigt: 27.6 Exponential: 17.9 
+after: Gaussian: 32.4 Lorentzian: 25.9 DampedHarmonicOscillator: 27.9 Voigt: 38.1 Exponential: 26.8 
+before: Gaussian: 9.2 Lorentzian: 9.8 DampedHarmonicOscillator: 11.5 Voigt: 29.2 Exponential: 10.5 
+after: Gaussian: 32.0 Lorentzian: 27.8 DampedHarmonicOscillator: 28.6 Voigt: 49.3 Exponential: 23.4 
+before: Gaussian: 11.9 Lorentzian: 9.7 DampedHarmonicOscillator: 11.3 Voigt: 26.5 Exponential: 9.9 
+after: Gaussian: 32.1 Lorentzian: 27.3 DampedHarmonicOscillator: 30.2 Voigt: 38.8 Exponential: 19.1 
+
+tests/integration/fitting/test_fitting_with_diffusion_model.py, CPU seconds, four runs in a row, twice:
+before: [3.5, 3.84, 3.68, 4.5]
+after: [3.16, 3.81, 3.91, 5.1]
+before: [3.44, 3.43, 4.77, 5.17]
+after: [2.81, 4.17, 4.1, 5.08]

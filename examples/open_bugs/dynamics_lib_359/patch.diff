@@ -1,0 +1,97 @@
+diff --git a/src/easydynamics/sample_model/components/exponential.py b/src/easydynamics/sample_model/components/exponential.py
+index 00e42e5..557c88d 100644
+--- a/src/easydynamics/sample_model/components/exponential.py
++++ b/src/easydynamics/sample_model/components/exponential.py
+@@ -231,7 +231,7 @@ class Exponential(CreateParametersMixin, ModelComponent):
+         center = self._resolve_param_value(self._center, eval_unit)
+         rate = self._resolve_param_value(self._rate, eval_rate_unit)
+         # The amplitude carries y_unit only, so it is unaffected by the x evaluation unit.
+-        amplitude = self._amplitude.value
++        amplitude = self._resolve_param_value(self._amplitude, self.y_unit)
+ 
+         exponent = rate * (x_vals - center)
+         return amplitude * np.exp(exponent)
+diff --git a/src/easydynamics/sample_model/components/model_component.py b/src/easydynamics/sample_model/components/model_component.py
+index c397625..0b65b1f 100644
+--- a/src/easydynamics/sample_model/components/model_component.py
++++ b/src/easydynamics/sample_model/components/model_component.py
+@@ -348,8 +348,8 @@ class ModelComponent(EasyDynamicsModelBase):
+         """
+         Evaluate the model component at input x.
+ 
+-        When x carries a unit (scipp input), parameter values are temporarily converted to that
+-        unit for the computation without mutating the parameters.
++        Parameter values are temporarily converted to the unit of x for the computation without
++        mutating the parameters. x without a unit is assumed to be in the component's x_unit.
+ 
+         Parameters
+         ----------
+@@ -373,9 +373,9 @@ class ModelComponent(EasyDynamicsModelBase):
+         x_vals, detected_unit, dim = prepare_x_for_evaluate(
+             x, self.x_unit, self.__class__.__name__
+         )
+-        # eval_unit is None when x is already in the component's own x_unit (unitless input is
+-        # assumed to be), letting _evaluate_values skip all unit resolution in the hot path.
+-        eval_unit = detected_unit if detected_unit != self.x_unit else None
++        # Unitless input is assumed to be in the component's own x_unit. The unit is passed on in
++        # that case too, because a parameter's own unit can differ from the one x_unit implies.
++        eval_unit = detected_unit if detected_unit is not None else self.x_unit
+         values = self._evaluate_values(x_vals, eval_unit)
+         if output == 'scipp':
+             return sc.array(dims=[dim], values=values, unit=self.y_unit)
+@@ -395,8 +395,8 @@ class ModelComponent(EasyDynamicsModelBase):
+         x_vals : np.ndarray
+             Raw x values, expressed in *eval_unit*.
+         eval_unit : str | None
+-            The unit of *x_vals* when it differs from the component's own x_unit, or None when
+-            x_vals is already expressed in the component's x_unit (no resolution needed).
++            The unit of *x_vals*, or None when x carries no unit and the component has no x_unit
++            (parameter values are then used unconverted).
+ 
+         Returns
+         -------
+diff --git a/tests/unit/easydynamics/sample_model/components/test_model_component.py b/tests/unit/easydynamics/sample_model/components/test_model_component.py
+index 8f39f5e..25e8774 100644
+--- a/tests/unit/easydynamics/sample_model/components/test_model_component.py
++++ b/tests/unit/easydynamics/sample_model/components/test_model_component.py
+@@ -6,6 +6,7 @@ import pytest
+ import scipp as sc
+ from scipp import UnitError
+ 
++from easydynamics.sample_model.components.exponential import Exponential
+ from easydynamics.sample_model.components.gaussian import Gaussian
+ from easydynamics.sample_model.components.model_component import ModelComponent
+ from easydynamics.sample_model.diffusion_model.diffusion_model_base import DiffusionModelBase
+@@ -138,6 +139,32 @@ class TestModelComponent:
+     # Regression tests
+     #############
+ 
++    @pytest.mark.parametrize(
++        ('component_class', 'parameter_name', 'new_unit'),
++        [
++            (Gaussian, 'area', 'percent'),
++            (Gaussian, 'center', 'microeV'),
++            (Gaussian, 'width', 'microeV'),
++            (Exponential, 'amplitude', '1/microeV'),
++        ],
++    )
++    def test_evaluate_unchanged_by_converting_a_parameter(
++        self, component_class, parameter_name, new_unit
++    ):
++        # WHEN
++        component = component_class(center=0.5, x_unit='meV', y_unit='1/meV')
++        x = np.linspace(-2, 2, 5)
++        expected = component.evaluate(x)
++
++        # THEN
++        getattr(component, parameter_name).convert_unit(new_unit)
++
++        # EXPECT
++        np.testing.assert_allclose(component.evaluate(x), expected)
++        np.testing.assert_allclose(
++            component.evaluate(sc.array(dims=['energy'], values=x, unit='meV')), expected
++        )
++
+     def test_convert_x_unit_rollback_on_failure(self, dummy: DummyComponent):
+         # Conversion to 'm' (length) is incompatible with 'meV' (energy) → triggers rollback
+         with pytest.raises(UnitError):

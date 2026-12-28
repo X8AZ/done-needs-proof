@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "id": "DYNAMICS-359-1",
+      "claim": "At commit df75b40e3ce8 the report's Gaussian evaluates to 0.39894228 at x=0 and to 398.9422804 once its area is written in ueV; with patch.diff applied both are 0.39894228",
+      "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with easyscience==3.0.2 --with numpy==2.5.5 --with scipy==1.18.1 --with scipp==26.11.0 --with plopp==26.11.0 --with matplotlib==3.11.2 --with h5py==3.16.0 --with sympy==1.14.0 --with ipython==9.19.1 --with ipywidgets==8.1.9 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "area 1000 µeV: [398.9422804]",
+        "after the patch: exit 0",
+        "area 1000 µeV: [0.39894228]"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        eval_unit = detected_unit if detected_unit is not None else self.x_unit",
+        "replace": "+        eval_unit = detected_unit"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "DYNAMICS-359-2",
+      "claim": "Converting any one unit-carrying parameter of eight components, or three in a ComponentCollection, to an equivalent unit changes the evaluated curve in 49 of 75 checks before patch.diff and in none after it",
+      "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with easyscience==3.0.2 --with numpy==2.5.5 --with scipy==1.18.1 --with scipp==26.11.0 --with plopp==26.11.0 --with matplotlib==3.11.2 --with h5py==3.16.0 --with sympy==1.14.0 --with ipython==9.19.1 --with ipywidgets==8.1.9 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "checks failed: 49 of 75",
+        "FAIL Exponential.amplitude in 1/ueV (plain, scipp meV, scipp ueV)",
+        "after the patch: exit 0",
+        "checks failed: 0 of 75",
+        "ok   Voigt.gaussian_width in ueV"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        amplitude = self._resolve_param_value(self._amplitude, self.y_unit)",
+        "replace": "+        amplitude = self._amplitude.value"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "DYNAMICS-359-3",
+      "claim": "In the recorded runs of the project's whole tests/ folder on the default branch (df75b40e3ce8) no test id changed outcome or disappeared; the four new ids are the cases of the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "default branch, before: 2598 passed, 0 failed, 0 skipped",
+        "default branch, after: 2602 passed, 0 failed, 0 skipped",
+        "default branch, ids whose outcome changed: 0",
+        "default branch, ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "DYNAMICS-359-4",
+      "claim": "In the recorded runs of the project's whole tests/ folder on develop (cbdf50b6b5f9) no test id changed outcome or disappeared; the four new ids are the cases of the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "develop, before: 2600 passed, 0 failed, 0 skipped",
+        "develop, after: 2604 passed, 0 failed, 0 skipped",
+        "develop, ids whose outcome changed: 0",
+        "develop, ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes_develop.json",
+        "find": "\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
