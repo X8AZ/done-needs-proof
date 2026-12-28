@@ -1,0 +1,200 @@
+{"n": 1, "id": "pygeoif/README (PyPI long description)#40", "package": "pygeoif", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.1162, "package_chance": 0.34115}
+{"n": 2, "id": "python-graphblas/docs/user_guide/collections.rst#5", "package": "python-graphblas", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.09312174, "package_chance": 0.938175}
+{"n": 3, "id": "etuples/README (PyPI long description)#17", "package": "etuples", "group": "exact", "group_outputs": 7077, "chance": 0.02231923, "package_chance": 0.342125}
+{"n": 4, "id": "pycomm3/docs/examples/basic_rw_examples.rst#0", "package": "pycomm3", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.06481724, "package_chance": 0.9869}
+{"n": 5, "id": "sparse/docs/construct.md#4", "package": "sparse", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.2745, "package_chance": 0.904175}
+{"n": 6, "id": "vector/docs/src/make_sympy.md#3", "package": "vector", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.1118875, "package_chance": 0.40495}
+{"n": 7, "id": "simplemma/README (PyPI long description)#14", "package": "simplemma", "group": "exact", "group_outputs": 7077, "chance": 0.02167717, "package_chance": 0.637025}
+{"n": 8, "id": "ome-types/docs/usage.md#15", "package": "ome-types", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.20258438, "package_chance": 0.868975}
+{"n": 9, "id": "vortex-data/docs/user-guide/pyarrow.md#17", "package": "vortex-data", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.11585, "package_chance": 0.592325}
+{"n": 10, "id": "trl/docs/source/grpo_trainer.md#9", "package": "trl", "group": "exact", "group_outputs": 7077, "chance": 0.02146786, "package_chance": 0.672175}
+{"n": 11, "id": "imbalanced-learn/doc/under_sampling.rst#41", "package": "imbalanced-learn", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.08544333, "package_chance": 0.986475}
+{"n": 12, "id": "cma/README (PyPI long description)#1", "package": "cma", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.271875, "package_chance": 0.929275}
+{"n": 13, "id": "portion/README (PyPI long description)#83", "package": "portion", "group": "exact", "group_outputs": 7077, "chance": 0.01641109, "package_chance": 0.9702}
+{"n": 14, "id": "marisa-trie/docs/tutorial.rst#23", "package": "marisa-trie", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.10897344, "package_chance": 0.904725}
+{"n": 15, "id": "treys/README (PyPI long description)#15", "package": "treys", "group": "differs/incomplete", "group_outputs": 20, "chance": 0.24939167, "package_chance": 0.798525}
+{"n": 16, "id": "param/doc/getting_started.md#15", "package": "param", "group": "differs/nondeterministic", "group_outputs": 36, "chance": 0.19277857, "package_chance": 0.8616}
+{"n": 17, "id": "param/doc/comparisons.md#18", "package": "param", "group": "differs/nondeterministic", "group_outputs": 36, "chance": 0.19277857, "package_chance": 0.8616}
+{"n": 18, "id": "bytesparse/README (PyPI long description)#23", "package": "bytesparse", "group": "exact", "group_outputs": 7077, "chance": 0.02153542, "package_chance": 0.750675}
+{"n": 19, "id": "yfinance/doc/source/advanced/config.rst#1", "package": "yfinance", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.325325, "package_chance": 0.405375}
+{"n": 20, "id": "zfit/docs/tutorials/components/intro/result.rst#0", "package": "zfit", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.10826563, "package_chance": 0.61095}
+{"n": 21, "id": "bytesparse/README (PyPI long description)#14", "package": "bytesparse", "group": "exact", "group_outputs": 7077, "chance": 0.02153542, "package_chance": 0.750675}
+{"n": 22, "id": "transformations/README (PyPI long description)#4", "package": "transformations", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.11050909, "package_chance": 0.75285}
+{"n": 23, "id": "skyfield/documentation/coordinates.rst#10", "package": "skyfield", "group": "tolerance", "group_outputs": 270, "chance": 0.237225, "package_chance": 0.8921}
+{"n": 24, "id": "vector/docs/src/make_sympy.md#4", "package": "vector", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.210075, "package_chance": 0.40495}
+{"n": 25, "id": "astropy-healpix/docs/getting_started.rst#6", "package": "astropy-healpix", "group": "tolerance", "group_outputs": 270, "chance": 0.14877679, "package_chance": 0.991725}
+{"n": 26, "id": "reedsolo/README (PyPI long description)#7", "package": "reedsolo", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.11711875, "package_chance": 0.72905}
+{"n": 27, "id": "nibabel/doc/source/nifti_images.rst#37", "package": "nibabel", "group": "exact", "group_outputs": 7077, "chance": 0.01648476, "package_chance": 0.9532}
+{"n": 28, "id": "specutils/docs/analysis.rst#38", "package": "specutils", "group": "exact", "group_outputs": 7077, "chance": 0.01088967, "package_chance": 0.9814}
+{"n": 29, "id": "imbalanced-learn/doc/under_sampling.rst#7", "package": "imbalanced-learn", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.08544333, "package_chance": 0.986475}
+{"n": 30, "id": "probablepeople/docs/index.rst#3", "package": "probablepeople", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.07900833, "package_chance": 0.942}
+{"n": 31, "id": "pycomm3/docs/getting_started.rst#13", "package": "pycomm3", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.11226786, "package_chance": 0.9869}
+{"n": 32, "id": "gwcs/docs/gwcs/points_to_wcs.rst#12", "package": "gwcs", "group": "tolerance", "group_outputs": 270, "chance": 0.23959375, "package_chance": 0.74335}
+{"n": 33, "id": "pyocd/docs/security.md#9", "package": "pyocd", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.20956, "package_chance": 0.83775}
+{"n": 34, "id": "gspread-formatting/README (PyPI long description)#13", "package": "gspread-formatting", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.107425, "package_chance": 0.7248}
+{"n": 35, "id": "doppler-dsp/docs/c-api/agc__core_8h.md#2", "package": "doppler-dsp", "group": "exact", "group_outputs": 7077, "chance": 0.00170468, "package_chance": 1.0}
+{"n": 36, "id": "boolean-py/docs/users_guide.rst#25", "package": "boolean.py", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.26954722, "package_chance": 0.9856}
+{"n": 37, "id": "pydoe/docs/reference/response_surface.md#14", "package": "pydoe", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.05482267, "package_chance": 0.9998}
+{"n": 38, "id": "probablepeople/docs/index.rst#10", "package": "probablepeople", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.308875, "package_chance": 0.942}
+{"n": 39, "id": "pox/README (PyPI long description)#10", "package": "pox", "group": "differs/environment", "group_outputs": 8, "chance": 0.376725, "package_chance": 0.89915}
+{"n": 40, "id": "crate/docs/query.rst#43", "package": "crate", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.02285606, "package_chance": 1.0}
+{"n": 41, "id": "rasterio/docs/cli.rst#1", "package": "rasterio", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.090095, "package_chance": 0.928325}
+{"n": 42, "id": "pint/docs/user/nonmult.rst#29", "package": "Pint", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.11248462, "package_chance": 0.9995}
+{"n": 43, "id": "numeric-al/docs/site/guide/tensors.md#1", "package": "numeric-al", "group": "exact", "group_outputs": 7077, "chance": 0.02222734, "package_chance": 0.51945}
+{"n": 44, "id": "memory-profiler/README (PyPI long description)#5", "package": "memory-profiler", "group": "differs/nondeterministic", "group_outputs": 36, "chance": 0.195775, "package_chance": 0.4966}
+{"n": 45, "id": "clickhouse-driver/docs/types.rst#22", "package": "clickhouse-driver", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.08027625, "package_chance": 0.96225}
+{"n": 46, "id": "scikit-spatial/docs/source/objects/point_vector.rst#13", "package": "scikit-spatial", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.1127625, "package_chance": 0.946275}
+{"n": 47, "id": "astropy/docs/io/votable/mivot_blocks.rst#2", "package": "astropy", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.3215, "package_chance": 1.0}
+{"n": 48, "id": "plyvel/doc/user.rst#35", "package": "plyvel", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.08856154, "package_chance": 0.95765}
+{"n": 49, "id": "optree/README (PyPI long description)#6", "package": "optree", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.06714474, "package_chance": 0.994225}
+{"n": 50, "id": "hachoir/doc/regex.rst#8", "package": "hachoir", "group": "exact", "group_outputs": 7077, "chance": 0.02141967, "package_chance": 0.7554}
+{"n": 51, "id": "param/doc/getting_started.md#11", "package": "param", "group": "differs/nondeterministic", "group_outputs": 36, "chance": 0.19277857, "package_chance": 0.8616}
+{"n": 52, "id": "boolean-py/docs/users_guide.rst#23", "package": "boolean.py", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.26954722, "package_chance": 0.9856}
+{"n": 53, "id": "portion/README (PyPI long description)#51", "package": "portion", "group": "exact", "group_outputs": 7077, "chance": 0.01641109, "package_chance": 0.9702}
+{"n": 54, "id": "treys/README (PyPI long description)#17", "package": "treys", "group": "differs/incomplete", "group_outputs": 20, "chance": 0.24939167, "package_chance": 0.798525}
+{"n": 55, "id": "simpy/docs/simpy_intro/process_interaction.rst#10", "package": "simpy", "group": "exact", "group_outputs": 7077, "chance": 0.02189634, "package_chance": 0.6064}
+{"n": 56, "id": "portion/README (PyPI long description)#66", "package": "portion", "group": "exact", "group_outputs": 7077, "chance": 0.01641109, "package_chance": 0.9702}
+{"n": 57, "id": "sunpy/docs/topic_guide/coordinates/velocities.rst#17", "package": "sunpy", "group": "differs/small_drift", "group_outputs": 3, "chance": 0.66666667, "package_chance": 1.0}
+{"n": 58, "id": "nibabel/doc/source/nifti_images.rst#20", "package": "nibabel", "group": "exact", "group_outputs": 7077, "chance": 0.01648476, "package_chance": 0.9532}
+{"n": 59, "id": "cma/README (PyPI long description)#7", "package": "cma", "group": "differs/nondeterministic", "group_outputs": 36, "chance": 0.195175, "package_chance": 0.929275}
+{"n": 60, "id": "doppler-dsp/docs/c-api/f32__to__i16__core_8h.md#20", "package": "doppler-dsp", "group": "exact", "group_outputs": 7077, "chance": 0.00170468, "package_chance": 1.0}
+{"n": 61, "id": "pyregion/docs/getting_started.rst#8", "package": "pyregion", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.11224062, "package_chance": 0.63265}
+{"n": 62, "id": "python-graphblas/docs/user_guide/collections.rst#22", "package": "python-graphblas", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.09312174, "package_chance": 0.938175}
+{"n": 63, "id": "clickhouse-driver/docs/types.rst#16", "package": "clickhouse-driver", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.08027625, "package_chance": 0.96225}
+{"n": 64, "id": "netaddr/docs/source/tutorial_03.rst#41", "package": "netaddr", "group": "exact", "group_outputs": 7077, "chance": 0.01090352, "package_chance": 0.9966}
+{"n": 65, "id": "nameparser/docs/languages.rst#107", "package": "nameparser", "group": "exact", "group_outputs": 7077, "chance": 0.00333333, "package_chance": 1.0}
+{"n": 66, "id": "numpy-quaternion/README (PyPI long description)#8", "package": "numpy-quaternion", "group": "tolerance", "group_outputs": 270, "chance": 0.23315, "package_chance": 0.644725}
+{"n": 67, "id": "sunpy/docs/how_to/create_custom_map.rst#17", "package": "sunpy", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.0714625, "package_chance": 1.0}
+{"n": 68, "id": "mpmath/docs/basics.rst#13", "package": "mpmath", "group": "exact", "group_outputs": 7077, "chance": 0.0133256, "package_chance": 0.991675}
+{"n": 69, "id": "astropy/docs/coordinates/performance.inc.rst#54", "package": "astropy", "group": "differs/nondeterministic", "group_outputs": 36, "chance": 0.19691667, "package_chance": 1.0}
+{"n": 70, "id": "fluids/docs/fluids.units.rst#18", "package": "fluids", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.11663125, "package_chance": 1.0}
+{"n": 71, "id": "dill/README (PyPI long description)#11", "package": "dill", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.3262, "package_chance": 0.651125}
+{"n": 72, "id": "tslearn/docs/backend.rst#7", "package": "tslearn", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.11254286, "package_chance": 0.882}
+{"n": 73, "id": "netaddr/docs/source/tutorial_03.rst#6", "package": "netaddr", "group": "exact", "group_outputs": 7077, "chance": 0.01090352, "package_chance": 0.9966}
+{"n": 74, "id": "pyvcd/README (PyPI long description)#2", "package": "pyvcd", "group": "exact", "group_outputs": 7077, "chance": 0.0228, "package_chance": 0.0228}
+{"n": 75, "id": "optree/README (PyPI long description)#51", "package": "optree", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.06714474, "package_chance": 0.994225}
+{"n": 76, "id": "pypsa/docs/user-guide/optimization/custom-constraints.md#3", "package": "pypsa", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.09189063, "package_chance": 0.897925}
+{"n": 77, "id": "rio-tiler/docs/src/models.md#20", "package": "rio-tiler", "group": "exact", "group_outputs": 7077, "chance": 0.00105417, "package_chance": 0.9988}
+{"n": 78, "id": "synphot/docs/synphot/spectrum.rst#7", "package": "synphot", "group": "tolerance", "group_outputs": 270, "chance": 0.11589896, "package_chance": 0.999575}
+{"n": 79, "id": "pycomm3/docs/getting_started.rst#14", "package": "pycomm3", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.11226786, "package_chance": 0.9869}
+{"n": 80, "id": "nptdms/docs/reading.rst#16", "package": "npTDMS", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.107825, "package_chance": 0.696225}
+{"n": 81, "id": "scapy/README (PyPI long description)#2", "package": "scapy", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.1111125, "package_chance": 0.210775}
+{"n": 82, "id": "astropy-healpix/docs/getting_started.rst#5", "package": "astropy-healpix", "group": "tolerance", "group_outputs": 270, "chance": 0.14877679, "package_chance": 0.991725}
+{"n": 83, "id": "pmdarima/doc/modules/datasets.rst#0", "package": "pmdarima", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.10895, "package_chance": 0.73775}
+{"n": 84, "id": "plyvel/doc/user.rst#9", "package": "plyvel", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.08856154, "package_chance": 0.95765}
+{"n": 85, "id": "geojson/README (PyPI long description)#46", "package": "geojson", "group": "exact", "group_outputs": 7077, "chance": 0.02225968, "package_chance": 0.50845}
+{"n": 86, "id": "skyfield/documentation/time.rst#11", "package": "skyfield", "group": "exact", "group_outputs": 7077, "chance": 0.01840459, "package_chance": 0.8921}
+{"n": 87, "id": "quantulum3/README (PyPI long description)#31", "package": "quantulum3", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.21041591, "package_chance": 0.99645}
+{"n": 88, "id": "pydot/README (PyPI long description)#13", "package": "pydot", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.323675, "package_chance": 0.323675}
+{"n": 89, "id": "hijridate/docs/usage.md#44", "package": "hijridate", "group": "exact", "group_outputs": 7077, "chance": 0.0211378, "package_chance": 0.747975}
+{"n": 90, "id": "cons/README (PyPI long description)#7", "package": "cons", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.328, "package_chance": 0.636725}
+{"n": 91, "id": "hl7/docs/index.rst#18", "package": "hl7", "group": "exact", "group_outputs": 7077, "chance": 0.02103571, "package_chance": 0.802275}
+{"n": 92, "id": "shapely/docs/manual.rst#234", "package": "shapely", "group": "exact", "group_outputs": 7077, "chance": 0.01053203, "package_chance": 0.9967}
+{"n": 93, "id": "probablepeople/docs/index.rst#7", "package": "probablepeople", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.308875, "package_chance": 0.942}
+{"n": 94, "id": "optree/README (PyPI long description)#20", "package": "optree", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.21025, "package_chance": 0.994225}
+{"n": 95, "id": "pydoe/docs/reference/doe_optimal.md#44", "package": "pydoe", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.05482267, "package_chance": 0.9998}
+{"n": 96, "id": "pdfminer-six/docs/source/tutorial/highlevel.rst#8", "package": "pdfminer.six", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.326625, "package_chance": 0.404675}
+{"n": 97, "id": "zenml/docs/book/component-guide/service-connectors/best-security-practices.md#2", "package": "zenml", "group": "differs/environment", "group_outputs": 8, "chance": 0.372925, "package_chance": 0.372925}
+{"n": 98, "id": "pmdarima/doc/modules/datasets.rst#7", "package": "pmdarima", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.10895, "package_chance": 0.73775}
+{"n": 99, "id": "shapely/docs/manual.rst#369", "package": "shapely", "group": "exact", "group_outputs": 7077, "chance": 0.01053203, "package_chance": 0.9967}
+{"n": 100, "id": "scikit-spatial/docs/source/objects/circle.rst#4", "package": "scikit-spatial", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.1127625, "package_chance": 0.946275}
+{"n": 101, "id": "doppler-dsp/docs/c-api/i16__to__f32__core_8h.md#14", "package": "doppler-dsp", "group": "exact", "group_outputs": 7077, "chance": 0.00170468, "package_chance": 1.0}
+{"n": 102, "id": "fluids/docs/tutorial.rst#146", "package": "fluids", "group": "tolerance", "group_outputs": 270, "chance": 0.02271319, "package_chance": 1.0}
+{"n": 103, "id": "clickhouse-driver/docs/types.rst#26", "package": "clickhouse-driver", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.08027625, "package_chance": 0.96225}
+{"n": 104, "id": "astropy-healpix/docs/coordinates.rst#5", "package": "astropy-healpix", "group": "tolerance", "group_outputs": 270, "chance": 0.14877679, "package_chance": 0.991725}
+{"n": 105, "id": "elementpath/doc/advanced.rst#6", "package": "elementpath", "group": "exact", "group_outputs": 7077, "chance": 0.02198882, "package_chance": 0.633925}
+{"n": 106, "id": "tensorflow-text/docs/api_docs/python/text/SplitMergeTokenizer.md#9", "package": "tensorflow-text", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.03839931, "package_chance": 1.0}
+{"n": 107, "id": "gensim/docs/src/dist_lda.rst#2", "package": "gensim", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.10935, "package_chance": 0.2956}
+{"n": 108, "id": "crate/docs/by-example/http.rst#25", "package": "crate", "group": "differs/incomplete", "group_outputs": 20, "chance": 0.2468125, "package_chance": 1.0}
+{"n": 109, "id": "logical-unification/README (PyPI long description)#11", "package": "logical-unification", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.099175, "package_chance": 0.8223}
+{"n": 110, "id": "orthography2ipa/docs/languages/ru.md#1", "package": "orthography2ipa", "group": "exact", "group_outputs": 7077, "chance": 0.022095, "package_chance": 0.5501}
+{"n": 111, "id": "passagemath-homfly/README (PyPI long description)#2", "package": "passagemath-homfly", "group": "exact", "group_outputs": 7077, "chance": 0.021875, "package_chance": 0.021875}
+{"n": 112, "id": "quantulum3/README (PyPI long description)#10", "package": "quantulum3", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.21041591, "package_chance": 0.99645}
+{"n": 113, "id": "sqlmodel/docs/advanced/decimal.md#0", "package": "sqlmodel", "group": "exact", "group_outputs": 7077, "chance": 0.022025, "package_chance": 0.309925}
+{"n": 114, "id": "times/README (PyPI long description)#11", "package": "times", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.21155, "package_chance": 1.0}
+{"n": 115, "id": "fluids/docs/tutorial.rst#297", "package": "fluids", "group": "tolerance", "group_outputs": 270, "chance": 0.02271319, "package_chance": 1.0}
+{"n": 116, "id": "autograd/README (PyPI long description)#5", "package": "autograd", "group": "tolerance", "group_outputs": 270, "chance": 0.236875, "package_chance": 0.254}
+{"n": 117, "id": "ome-types/docs/usage.md#16", "package": "ome-types", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.20258438, "package_chance": 0.868975}
+{"n": 118, "id": "joblib/doc/user_guide/memory.rst#7", "package": "joblib", "group": "exact", "group_outputs": 7077, "chance": 0.02138, "package_chance": 0.75025}
+{"n": 119, "id": "synphot/docs/synphot/formulae.rst#9", "package": "synphot", "group": "tolerance", "group_outputs": 270, "chance": 0.11589896, "package_chance": 0.999575}
+{"n": 120, "id": "scheduler/doc/pages/examples/quick_start.rst#12", "package": "scheduler", "group": "exact", "group_outputs": 7077, "chance": 0.02188782, "package_chance": 0.585}
+{"n": 121, "id": "regions/docs/user_guide/shapes.rst#100", "package": "regions", "group": "exact", "group_outputs": 7077, "chance": 0.01665161, "package_chance": 0.929075}
+{"n": 122, "id": "photutils/docs/user_guide/aperture.rst#187", "package": "photutils", "group": "tolerance", "group_outputs": 270, "chance": 0.19818182, "package_chance": 0.9988}
+{"n": 123, "id": "usaddress/docs/index.rst#3", "package": "usaddress", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.32615625, "package_chance": 0.828375}
+{"n": 124, "id": "quantulum3/README (PyPI long description)#30", "package": "quantulum3", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.21041591, "package_chance": 0.99645}
+{"n": 125, "id": "synphot/docs/synphot/formulae.rst#24", "package": "synphot", "group": "tolerance", "group_outputs": 270, "chance": 0.11589896, "package_chance": 0.999575}
+{"n": 126, "id": "energyquantified/docs/userguide/ohlc.rst#44", "package": "energyquantified", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.01095033, "package_chance": 1.0}
+{"n": 127, "id": "boolean-py/docs/users_guide.rst#22", "package": "boolean.py", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.26954722, "package_chance": 0.9856}
+{"n": 128, "id": "reedsolo/README (PyPI long description)#16", "package": "reedsolo", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.11711875, "package_chance": 0.72905}
+{"n": 129, "id": "nameparser/docs/shapes.rst#75", "package": "nameparser", "group": "exact", "group_outputs": 7077, "chance": 0.00333333, "package_chance": 1.0}
+{"n": 130, "id": "energyquantified/docs/userguide/instances.rst#74", "package": "energyquantified", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.20754583, "package_chance": 1.0}
+{"n": 131, "id": "pypsa/docs/user-guide/design.md#6", "package": "pypsa", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.1127, "package_chance": 0.897925}
+{"n": 132, "id": "feu/docs/docs/usage.md#105", "package": "feu", "group": "exact", "group_outputs": 7077, "chance": 0.01966289, "package_chance": 0.89355}
+{"n": 133, "id": "pyocd/docs/security.md#14", "package": "pyocd", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.097805, "package_chance": 0.83775}
+{"n": 134, "id": "astropy/docs/coordinates/performance.inc.rst#58", "package": "astropy", "group": "differs/nondeterministic", "group_outputs": 36, "chance": 0.19691667, "package_chance": 1.0}
+{"n": 135, "id": "crate/docs/by-example/client.rst#14", "package": "crate", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.02285606, "package_chance": 1.0}
+{"n": 136, "id": "tensorflow-text/docs/api_docs/python/text/ByteSplitter.md#0", "package": "tensorflow-text", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.03839931, "package_chance": 1.0}
+{"n": 137, "id": "hl7/docs/ack.rst#12", "package": "hl7", "group": "exact", "group_outputs": 7077, "chance": 0.02103571, "package_chance": 0.802275}
+{"n": 138, "id": "pycifrw/docs/overview.txt#6", "package": "PyCifRW", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.211375, "package_chance": 0.4444}
+{"n": 139, "id": "galois/README (PyPI long description)#17", "package": "galois", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.11013182, "package_chance": 0.88815}
+{"n": 140, "id": "astroquery/docs/vo_conesearch/client.rst#11", "package": "astroquery", "group": "exact", "group_outputs": 7077, "chance": 0.00878438, "package_chance": 0.980025}
+{"n": 141, "id": "geojson/README (PyPI long description)#45", "package": "geojson", "group": "exact", "group_outputs": 7077, "chance": 0.02225968, "package_chance": 0.50845}
+{"n": 142, "id": "marisa-trie/docs/tutorial.rst#6", "package": "marisa-trie", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.10897344, "package_chance": 0.904725}
+{"n": 143, "id": "unyt/docs/usage.rst#263", "package": "unyt", "group": "exact", "group_outputs": 7077, "chance": 0.0158869, "package_chance": 0.9655}
+{"n": 144, "id": "fastnumbers/README (PyPI long description)#30", "package": "fastnumbers", "group": "exact", "group_outputs": 7077, "chance": 0.02026983, "package_chance": 0.867375}
+{"n": 145, "id": "geojson-pydantic/docs/src/intro.md#5", "package": "geojson-pydantic", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.209275, "package_chance": 0.3761}
+{"n": 146, "id": "simpy/docs/topical_guides/resources.rst#67", "package": "simpy", "group": "exact", "group_outputs": 7077, "chance": 0.02189634, "package_chance": 0.6064}
+{"n": 147, "id": "mygene/README (PyPI long description)#20", "package": "mygene", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.21215, "package_chance": 0.381825}
+{"n": 148, "id": "matplotlib/doc/install/troubleshooting_faq.inc.rst#9", "package": "matplotlib", "group": "differs/environment", "group_outputs": 8, "chance": 0.37346667, "package_chance": 0.87365}
+{"n": 149, "id": "logical-unification/README (PyPI long description)#18", "package": "logical-unification", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.099175, "package_chance": 0.8223}
+{"n": 150, "id": "biothings-client/docs/doc/quickstart.rst#5", "package": "biothings-client", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.327875, "package_chance": 0.40605}
+{"n": 151, "id": "trl/docs/source/dataset_formats.md#28", "package": "trl", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.11811, "package_chance": 0.672175}
+{"n": 152, "id": "cadquery/doc/primer.rst#11", "package": "cadquery", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.208935, "package_chance": 0.8486}
+{"n": 153, "id": "mpmath/docs/contexts.rst#18", "package": "mpmath", "group": "exact", "group_outputs": 7077, "chance": 0.0133256, "package_chance": 0.991675}
+{"n": 154, "id": "hijridate/docs/usage.md#16", "package": "hijridate", "group": "exact", "group_outputs": 7077, "chance": 0.0211378, "package_chance": 0.747975}
+{"n": 155, "id": "rasterio/docs/topics/transforms.rst#10", "package": "rasterio", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.112085, "package_chance": 0.928325}
+{"n": 156, "id": "energyquantified/docs/intro/quickstart.rst#12", "package": "energyquantified", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.01095033, "package_chance": 1.0}
+{"n": 157, "id": "astroquery/docs/splatalogue/splatalogue.rst#6", "package": "astroquery", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.08316429, "package_chance": 0.980025}
+{"n": 158, "id": "logical-unification/README (PyPI long description)#16", "package": "logical-unification", "group": "differs/incomplete", "group_outputs": 20, "chance": 0.2535375, "package_chance": 0.8223}
+{"n": 159, "id": "rasterio/docs/topics/reading.rst#7", "package": "rasterio", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.114575, "package_chance": 0.928325}
+{"n": 160, "id": "pint/docs/user/angular_frequency.rst#3", "package": "Pint", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.11248462, "package_chance": 0.9995}
+{"n": 161, "id": "unyt/docs/usage.rst#130", "package": "unyt", "group": "exact", "group_outputs": 7077, "chance": 0.0158869, "package_chance": 0.9655}
+{"n": 162, "id": "python-graphblas/docs/user_guide/collections.rst#3", "package": "python-graphblas", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.09312174, "package_chance": 0.938175}
+{"n": 163, "id": "csvkit/docs/scripts/csvpy.rst#2", "package": "csvkit", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.10829375, "package_chance": 0.370525}
+{"n": 164, "id": "marisa-trie/docs/tutorial.rst#35", "package": "marisa-trie", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.10897344, "package_chance": 0.904725}
+{"n": 165, "id": "vortex-data/docs/user-guide/pandas.md#10", "package": "vortex-data", "group": "exact", "group_outputs": 7077, "chance": 0.02190441, "package_chance": 0.592325}
+{"n": 166, "id": "galois/README (PyPI long description)#10", "package": "galois", "group": "exact", "group_outputs": 7077, "chance": 0.01699861, "package_chance": 0.88815}
+{"n": 167, "id": "feu/docs/docs/usage.md#69", "package": "feu", "group": "exact", "group_outputs": 7077, "chance": 0.01966289, "package_chance": 0.89355}
+{"n": 168, "id": "reedsolo/README (PyPI long description)#21", "package": "reedsolo", "group": "exact", "group_outputs": 7077, "chance": 0.02089375, "package_chance": 0.72905}
+{"n": 169, "id": "times/README (PyPI long description)#5", "package": "times", "group": "errors/nondeterministic", "group_outputs": 2, "chance": 1.0, "package_chance": 1.0}
+{"n": 170, "id": "gmpy2/docs/advmpz.rst#4", "package": "gmpy2", "group": "exact", "group_outputs": 7077, "chance": 0.02154273, "package_chance": 0.71445}
+{"n": 171, "id": "imbalanced-learn/doc/over_sampling.rst#30", "package": "imbalanced-learn", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.08544333, "package_chance": 0.986475}
+{"n": 172, "id": "pint/docs/user/quantity-to.rst#26", "package": "Pint", "group": "exact", "group_outputs": 7077, "chance": 0.00509153, "package_chance": 0.9995}
+{"n": 173, "id": "pydoe/docs/reference/response_surface.md#28", "package": "pydoe", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.05482267, "package_chance": 0.9998}
+{"n": 174, "id": "cadquery/doc/primer.rst#23", "package": "cadquery", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.208935, "package_chance": 0.8486}
+{"n": 175, "id": "joblib/doc/user_guide/memory.rst#76", "package": "joblib", "group": "exact", "group_outputs": 7077, "chance": 0.02138, "package_chance": 0.75025}
+{"n": 176, "id": "pystac-client/docs/usage.rst#44", "package": "pystac-client", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.213675, "package_chance": 0.213675}
+{"n": 177, "id": "gspread-formatting/README (PyPI long description)#14", "package": "gspread-formatting", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.107425, "package_chance": 0.7248}
+{"n": 178, "id": "shapely/docs/manual.rst#198", "package": "shapely", "group": "exact", "group_outputs": 7077, "chance": 0.01053203, "package_chance": 0.9967}
+{"n": 179, "id": "nptdms/docs/reading.rst#22", "package": "npTDMS", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.107825, "package_chance": 0.696225}
+{"n": 180, "id": "formulas/README (PyPI long description)#20", "package": "formulas", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.3268, "package_chance": 0.414275}
+{"n": 181, "id": "tensorflow-text/docs/api_docs/python/text/WordpieceTokenizer.md#10", "package": "tensorflow-text", "group": "errors/cosmetic", "group_outputs": 237, "chance": 0.03839931, "package_chance": 1.0}
+{"n": 182, "id": "specutils/docs/spectrum.rst#62", "package": "specutils", "group": "exact", "group_outputs": 7077, "chance": 0.01088967, "package_chance": 0.9814}
+{"n": 183, "id": "photutils/docs/user_guide/aperture.rst#24", "package": "photutils", "group": "tolerance", "group_outputs": 270, "chance": 0.19818182, "package_chance": 0.9988}
+{"n": 184, "id": "times/README (PyPI long description)#8", "package": "times", "group": "errors/nondeterministic", "group_outputs": 2, "chance": 1.0, "package_chance": 1.0}
+{"n": 185, "id": "tifffile/README (PyPI long description)#111", "package": "tifffile", "group": "differs/incomplete", "group_outputs": 20, "chance": 0.25104167, "package_chance": 0.874525}
+{"n": 186, "id": "lasio/docs/source/building.rst#2", "package": "lasio", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.1212, "package_chance": 0.1212}
+{"n": 187, "id": "scikit-spatial/docs/source/objects/triangle.rst#6", "package": "scikit-spatial", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.1127625, "package_chance": 0.946275}
+{"n": 188, "id": "python-iso639/README (PyPI long description)#43", "package": "python-iso639", "group": "exact", "group_outputs": 7077, "chance": 0.02173571, "package_chance": 0.633575}
+{"n": 189, "id": "astroquery/docs/besancon/besancon.rst#2", "package": "astroquery", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.30988333, "package_chance": 0.980025}
+{"n": 190, "id": "gspread-formatting/README (PyPI long description)#16", "package": "gspread-formatting", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.107425, "package_chance": 0.7248}
+{"n": 191, "id": "pydap/docs/es/developer/data_model.rst#21", "package": "pydap", "group": "exact", "group_outputs": 7077, "chance": 0.01682361, "package_chance": 0.941375}
+{"n": 192, "id": "ansys-mapdl-reader/doc/source/user_guide/loading_results.rst#7", "package": "ansys-mapdl-reader", "group": "errors/incomplete", "group_outputs": 531, "chance": 0.10944167, "package_chance": 0.50535}
+{"n": 193, "id": "photutils/docs/user_guide/curves_of_growth.rst#36", "package": "photutils", "group": "tolerance", "group_outputs": 270, "chance": 0.19818182, "package_chance": 0.9988}
+{"n": 194, "id": "pox/README (PyPI long description)#6", "package": "pox", "group": "differs/cosmetic", "group_outputs": 267, "chance": 0.10920625, "package_chance": 0.89915}
+{"n": 195, "id": "nameparser/docs/matching.rst#84", "package": "nameparser", "group": "exact", "group_outputs": 7077, "chance": 0.00333333, "package_chance": 1.0}
+{"n": 196, "id": "cma/README (PyPI long description)#3", "package": "cma", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.271875, "package_chance": 0.929275}
+{"n": 197, "id": "tslearn/docs/integration_other_software.rst#27", "package": "tslearn", "group": "differs/unclassified", "group_outputs": 77, "chance": 0.329225, "package_chance": 0.882}
+{"n": 198, "id": "sunpy/docs/topic_guide/coordinates/velocities.rst#13", "package": "sunpy", "group": "differs/small_drift", "group_outputs": 3, "chance": 0.66666667, "package_chance": 1.0}
+{"n": 199, "id": "netaddr/docs/source/tutorial_03.rst#104", "package": "netaddr", "group": "exact", "group_outputs": 7077, "chance": 0.01090352, "package_chance": 0.9966}
+{"n": 200, "id": "geojson-pydantic/docs/src/intro.md#2", "package": "geojson-pydantic", "group": "errors/unclassified", "group_outputs": 69, "chance": 0.209275, "package_chance": 0.3761}
