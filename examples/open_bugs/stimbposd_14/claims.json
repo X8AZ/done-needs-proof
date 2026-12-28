@@ -90,6 +90,32 @@
         "replace": "\"tests.bp_osd_test::test_sinter_decoders_dict\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "STIMBPOSD-14-6",
+      "claim": "Of the reviewer's 19 checks on inputs the report does not mention, 15 are wrong before the patch and 0 after; one column per distinct error decodes slightly better than the patch",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with stimbposd@git+https://github.com/oscarhiggott/stimbposd@5ed95e415be245f93d5326c4898bd0182fe8f3bd --with ldpc==2.4.1 --with stim==1.16.0 --with numpy==2.2.6 --with scipy==1.17.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "15 of 19 checks wrong",
+        "after the patch: exit 0",
+        "0 of 19 checks wrong",
+        "info colour code, 3 rounds, noise 0.001: BPOSD 2445 wrong of 200000, with one column per distinct error 1821",
+        "info colour code, 3 rounds, noise 0.01: BPOSD 17854 wrong of 200000, with one column per distinct error 14476",
+        "info colour code, 6 rounds, noise 0.005: BPOSD 13804 wrong of 200000, with one column per distinct error 10698",
+        "info colour code, 3 rounds, noise 0.001: BPOSD 1832 wrong of 200000, with one column per distinct error 1821",
+        "info colour code, 3 rounds, noise 0.01: BPOSD 14542 wrong of 200000, with one column per distinct error 14476",
+        "info colour code, 6 rounds, noise 0.005: BPOSD 11218 wrong of 200000, with one column per distinct error 10698",
+        "info p from 0.3 to 0.95: not the likeliest in 653 of 1000 models",
+        "info p from 0.3 to 0.95: not the likeliest in 276 of 1000 models"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            out ^= {i}",
+        "replace": "+            out |= {i}"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

@@ -111,8 +111,70 @@
     "One platform and one Python version.",
     "One column can carry only one set of observables, so the less likely one is still never predicted. For probabilities above 0.5 the choice of the larger probability is not a full treatment.",
     "Choosing by probability for the edge matrices is this patch's reading; the report's examples do not show them, and the decoders do not use them.",
-    "No person has reviewed this."
+    "No person has reviewed this; a second AI agent has (see review)."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed by a second agent"
+  "status": "fixed, reviewed by a second agent (corrected: note only)",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "NOTE.md said the reporter's suggested fix had not been seen. It was read (through the same kind of page-reading model): keep the likeliest observables per set of detectors, or give each distinct error its own column; and cancel repeated targets one by one. The patch is the first option.",
+      "NOTE.md did not say what the option not taken would give. Measured: separate columns decode slightly better (10,698 against 11,218 wrong of 200,000 at 6 rounds). Now stated.",
+      "NOTE.md did not say that above probability 0.5 the kept observables can be the wrong ones; only result.json did. Now stated with counts.",
+      "The patch was not changed. review_inputs.py and claim STIMBPOSD-14-6 were added."
+    ],
+    "already_fixed_upstream": "No. On 2026-12-28 the issue was open with no comments and no linked branch or pull request; the pull request list held 0 open and 7 closed, none about this. main is still at the recorded commit. Both pages were read through a page-reading model.",
+    "setup": "fresh clone at the recorded commit, fresh Python 3.12.3 environment, wheels only, the recorded versions of ldpc, stim, numpy, scipy, sinter, pymatching, pytest and ruff",
+    "reproduce": {
+      "without_patch": "exit 1, 3 FAIL lines of 3",
+      "with_patch": "exit 0, 3 ok lines of 3"
+    },
+    "regression_test_without_the_fix": "1 failed, 3 passed in tests/dem_to_mat_test.py",
+    "suite": {
+      "numpy_2.2.6": {
+        "before": {
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "after": {
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "numpy_2.4.6": {
+        "before": {
+          "passed": 6,
+          "failed": 8,
+          "skipped": 0
+        },
+        "after": {
+          "passed": 7,
+          "failed": 8,
+          "skipped": 0
+        }
+      },
+      "compared_with_the_recorded_files": "the same outcome for every test id, before and after, in both"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "checks": 19,
+      "wrong_before": 15,
+      "wrong_after": 0,
+      "note": "Three of the 19 cover 4,000 random models between them. Three check that models the bug does not touch convert to the same matrices as on main. The colour-code limits were set by the reviewer between the before and after counts of an earlier, smaller run."
+    },
+    "also_run_not_in_the_script": "The four 6-round, 72-qubit bicycle-code circuits with noise 0.1% and 0.9% from the project's benchmarks folder give the same matrices and priors before and after (compared by hash; that script was not kept).",
+    "other_callers": "Only BPOSD and BPLSD call detector_error_model_to_check_matrices; they use check_matrix, observables_matrix and priors. iter_set_xor has no other caller. The function is exported by the package, so outside code can see the changed edge matrices and tie rule; NOTE.md states both.",
+    "other_claims_checked": "ruff 0.15.14 clean and ruff 0.17.8 49 then 54 reports, as recorded; import fails with ldpc 3.0.0, as recorded. Not re-run: numpy 1.26.4, 2.3.5 and 2.5.5, and the recorded conversion time.",
+    "right_place": "Yes. Both faults are in the conversion that both decoders share, and the patch fixes them there. The maintainer may prefer separate columns, which decode slightly better but change the matrix sizes and the public output.",
+    "private_details": "none found in the folder; claims_report.json holds local folder paths only",
+    "not_done": [
+      "a sinter collection on the affected circuits",
+      "any other platform or Python version",
+      "colour codes above distance 3 (affected.py finds none affected at 5 and 7)"
+    ]
+  }
 }

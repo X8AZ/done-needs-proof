@@ -47,8 +47,20 @@ priors stay the same unless the model has repeated targets.
 
 - **Who is affected.** `affected.py` looked at 18 circuits from Stim's generator (surface, repetition and colour codes,
   distance 3, 5 and 7). Only the distance-3 colour code hits part 1.
-- **One column still holds one answer.** The less likely observables are never predicted. Giving each its own column
-  would keep both, but changes the size of the check matrix, so the patch does not.
+- **The report offers two fixes; this is the first.** It suggests keeping the likeliest observables, or giving each
+  distinct error its own column. The second keeps both answers but makes the check matrix bigger. On the distance-3
+  colour code, wrong `BPOSD` predictions in 200,000 shots were:
+
+  | Rounds, noise | Before | This patch | Separate columns |
+  |---|---|---|---|
+  | 3, 0.1% | 2,445 | 1,832 | 1,821 |
+  | 3, 1% | 17,854 | 14,542 | 14,476 |
+  | 6, 0.5% | 13,804 | 11,218 | 10,698 |
+
+  So separate columns decode slightly better, about 5% fewer errors at 6 rounds. That choice is yours.
+- **Probabilities above 0.5.** The patch compares the errors' own probabilities. Up to 0.5 this picked the truly
+  likeliest observables in all 2,000 random models tried. With probabilities from 0.3 to 0.95 it missed in 276 of 1,000
+  (653 before the patch).
 - **The edge matrices are our reading.** The report's examples do not show them, and the decoders do not use them.
 - **Ties** now go to the first error in the model, not the last.
 - **Two separate problems, not fixed here.** `import stimbposd` fails with ldpc 3.0.0, which `pyproject.toml` allows.
@@ -57,10 +69,10 @@ priors stay the same unless the model has repeated targets.
 ## What this does not show
 
 - One platform and one Python version (3.12); the CI runs 3.10 to 3.14.
-- Error rates were counted for `BPOSD` only, on two circuits at one noise level.
-- We read the issue through a page-reading model, not word for word. It contains a suggested fix that we have not seen,
-  so this patch may differ from it.
-- No person has reviewed this.
+- Error rates were counted on the report's circuit and on distance-3 colour codes only.
+- We read the issue, with its suggested fix, through a page-reading model, not word for word.
+- A second AI agent re-ran everything and tried more inputs (`python check_patch.py review_inputs.py`, 19 checks: 15 wrong
+  before, 0 after). No person has reviewed this.
 
 ## Who wrote it, and the project's rules
 
