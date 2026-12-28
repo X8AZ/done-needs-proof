@@ -1,7 +1,7 @@
 """Recount the open-bug list: python examples/open_bugs/recount.py
 
-candidates.jsonl           one open bug per line. No bug has been run yet.
-candidates_2.jsonl         82 more, screened on 28 December 2026 and listed in the order worth trying. None has been run.
+candidates.jsonl           one open bug per line. What came of them: README.md and recount_results.py.
+candidates_2.jsonl         82 more, screened on 28 December 2026 and listed in the order worth trying.
 policies.jsonl             one codebase per line: its stance on AI-assisted patches, quoted, with file and commit.
 checked_and_dropped.jsonl  issue pages that were opened and left out, with the reason.
 archive_search.json        which hours of GH Archive were searched for the reporters' own words, and what was found.
