@@ -1,4 +1,7 @@
-"""Exact fidelity of h, cnot, toffoli with 10% depolarizing noise after each gate, computed by Qiskit without qscope."""
+"""Is the exact fidelity in NOTE.md's last table row right? Computed by Qiskit, without qscope. Exit 0 if so."""
+
+import sys
+from pathlib import Path
 
 import numpy as np
 from qiskit import QuantumCircuit
@@ -16,4 +19,9 @@ for gate, *qubits in [("h", 0), ("cx", 0, 1), ("ccx", 0, 1, 2)]:
     ideal, noisy = ideal.evolve(step), noisy.evolve(step)
     for qubit in qubits:
         noisy = noisy.evolve(noise, [qubit])
-print(f"h, cnot, toffoli with 10% depolarizing: exact fidelity {state_fidelity(ideal, noisy):.3f}")
+exact = state_fidelity(ideal, noisy)
+
+row = next(r for r in Path(__file__).with_name("NOTE.md").read_text().splitlines() if r.startswith("| fidelity of `h, cnot"))
+stated = row.strip("| ").split("|")[-1].strip()
+print(f"h, cnot, toffoli with 10% depolarizing: Qiskit {exact:.3f}; NOTE.md says {stated}")
+sys.exit(f"{exact:.2f}" != stated)

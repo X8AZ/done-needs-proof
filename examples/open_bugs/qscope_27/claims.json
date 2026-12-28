@@ -63,16 +63,16 @@
     },
     {
       "id": "QSCOPE-27-4",
-      "claim": "Qiskit, without qscope, gives exact fidelity 0.572 for h, cnot, toffoli with 10% depolarizing noise after each gate",
+      "claim": "The exact fidelity NOTE.md states for h, cnot, toffoli with 10% depolarizing noise after each gate (0.57) is what Qiskit gives, without qscope",
       "cmd": "uv run --quiet --no-project --python 3.12 --with qiskit==2.6.3 --with numpy==2.5.5 python qiskit_check.py",
       "expect_all": [
-        "h, cnot, toffoli with 10% depolarizing: exact fidelity 0.572"
+        "h, cnot, toffoli with 10% depolarizing: Qiskit 0.572; NOTE.md says 0.57"
       ],
       "timeout": 900,
       "control": {
-        "file": "qiskit_check.py",
-        "find": "p = 0.1",
-        "replace": "p = 0.2"
+        "file": "NOTE.md",
+        "find": "depolarizing noise | **0.93** | 0.56 | 0.57 |",
+        "replace": "depolarizing noise | **0.93** | 0.56 | 0.67 |"
       },
       "author": "Claude Opus 5.6"
     }
