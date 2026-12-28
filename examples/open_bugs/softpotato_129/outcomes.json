@@ -1,0 +1,2998 @@
+{
+"tests/test_analytical_benchmark.py::test_compute_error_metrics_broadcasting": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_compute_error_metrics_exact_match": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_compute_error_metrics_known_values": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_compute_error_metrics_shape_mismatch": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_compute_error_metrics_zero_ground_truth": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_cottrell_benchmark_invalid_t_span": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_cottrell_benchmark_solvers[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_cottrell_benchmark_solvers[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_estimate_convergence_order_linear": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_estimate_convergence_order_quadratic": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_estimate_convergence_order_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_fourier_decay_benchmark_all_solvers[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_fourier_decay_benchmark_all_solvers[explicit]": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_fourier_decay_benchmark_all_solvers[implicit]": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_fourier_decay_benchmark_all_solvers[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_fourier_decay_benchmark_solver_instance": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_list_benchmark_cases": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_mass_conservation_benchmark_solvers[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_mass_conservation_benchmark_solvers[implicit]": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_mass_conservation_benchmark_solvers[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_run_benchmark_dispatcher": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_run_benchmark_suite": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_top_level_exports": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_verify_spatial_convergence_crank_nicolson": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_verify_spatial_convergence_solver_instance": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_verify_temporal_convergence_crank_nicolson": [
+"passed",
+"passed"
+],
+"tests/test_analytical_benchmark.py::test_verify_temporal_convergence_implicit_btcs": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_butler_volmer_full_range": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_butler_volmer_with_potential_offset": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_cottrell_invalid_time": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_cottrell_linear": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_cottrell_nonlinear_with_background": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_curve_nonlinear": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_koutecky_levich_linear_and_nonlinear": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_levich_linear_and_nonlinear": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_linear_basic": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_linear_no_intercept": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_microdisc_transient_fit_a": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_microdisc_transient_fit_d": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_randles_sevcik_nonlinear_irreversible": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_randles_sevcik_reversible": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_secm_approach_negative_feedback": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_secm_approach_positive_feedback": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_tafel_anodic": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_fit_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_analytical_fitting.py::test_package_exports": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_collection_efficiency_benchmarks": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_collection_efficiency_monotonicity": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_collection_efficiency_pine_geometry": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_collection_efficiency_radii_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_hydrodynamics_additional_edge_cases": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_hydrodynamics_package_exports": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_koutecky_levich_analysis": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_koutecky_levich_from_rate_constant_and_rotation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_koutecky_levich_input_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_koutecky_levich_limits": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_levich_constant_and_nernst_layer": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_levich_input_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_levich_scalar_and_vector": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_levich_scaling_laws": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_levich_zero_rotation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_rad_s_to_rpm": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_rde_numerical_benchmark_agreement": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_ring_collection_current": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_ring_limiting_current_unshielded_and_shielded": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_rotating_ring_disk_unified_solver": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_rpm_to_rad_s": [
+"passed",
+"passed"
+],
+"tests/test_analytical_hydrodynamics.py::test_shielding_factor": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_butler_volmer_asymmetry": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_butler_volmer_invalid_inputs": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_butler_volmer_linear_asymptotic": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_butler_volmer_mass_transport_correction": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_butler_volmer_sign_convention": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_butler_volmer_symmetry": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_butler_volmer_zero_overpotential": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_charge_transfer_resistance": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_exchange_current_density_and_current": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_import_from_analytical_subpackage": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_import_from_top_level_package": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_nernst_equal_concentrations": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_nernst_equilibrium_concentrations": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_nernst_invalid_inputs": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_nernst_ratio_and_roundtrip": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_nernst_ratio_input": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_nernst_slope_and_temperature": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_nernst_vectorization": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_nernst_zero_concentrations": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_tafel_analysis_cathodic": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_tafel_analysis_error_handling": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_tafel_analysis_exact_recovery": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_tafel_analysis_fit_range_filtering": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_tafel_analysis_with_k0_extraction": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_tafel_branches_and_convergence": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_tafel_overpotential_roundtrip": [
+"passed",
+"passed"
+],
+"tests/test_analytical_kinetics.py::test_tafel_slope": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_hemisphere_and_sphere_limiting_current": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_hemisphere_and_sphere_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_import_from_analytical_subpackage": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_import_from_top_level_package": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_mahon_oldham_asymptotics": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_mahon_oldham_branches_and_continuity": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_mahon_oldham_transient_scalar_and_vector": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_mahon_oldham_transient_zero_time": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_mahon_oldham_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_mahon_oldham_vs_shoup_szabo_agreement": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microband_limiting_current_domain_check": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microband_limiting_current_scalar_and_vector": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microband_limiting_current_scaling": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microband_limiting_current_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microdisc_limiting_current_scalar": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microdisc_limiting_current_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microdisc_limiting_current_vector": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microdisc_transient_asymptotics": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microdisc_transient_scalar_and_vector": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microdisc_transient_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_microdisc_transient_zero_time": [
+"passed",
+"passed"
+],
+"tests/test_analytical_microelectrodes.py::test_sphere_limiting_current_cross_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_approach_curve_broadcasting": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_approach_curve_intermediate_kinetics": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_approach_curve_limiting_cases": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_approach_curve_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_limiting_current_infinite_scalar": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_limiting_current_infinite_vector": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_negative_feedback_asymptotics": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_negative_feedback_rg_10_literature_benchmark": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_negative_feedback_rg_effect": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_negative_feedback_scalar": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_negative_feedback_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_negative_feedback_vector_monotonicity": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_positive_feedback_asymptotics": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_positive_feedback_broadcasting": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_positive_feedback_rg_10_literature_benchmark": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_positive_feedback_scalar": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_positive_feedback_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_positive_feedback_vector_monotonicity": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_reexports": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_tip_current_array": [
+"passed",
+"passed"
+],
+"tests/test_analytical_secm.py::test_secm_tip_current_scaling_and_sign": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_anson_reversal_chronocoulometry": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_anson_single_step": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_anson_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_cylinder_methods": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_cylinder_planar_limit": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_input_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_scalar_and_vector": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_spherical_custom_area": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_spherical_planar_limit": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_spherical_steady_state": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_spherical_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_step_forward_and_reversal": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_step_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_step_vector_transition": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_cottrell_zero_time": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_numerical_solver_cottrell_benchmark": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_sand_potential_quarter_wave": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_sand_transition_time_and_surface_concentration": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_sand_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_step_concentration_profile": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_step_flux_profile_and_cottrell_link": [
+"passed",
+"passed"
+],
+"tests/test_analytical_step.py::test_top_level_exports": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_import_from_analytical_subpackage": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_import_from_top_level_package": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_matsuda_ayabe_classification_zones": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_matsuda_ayabe_lambda_calculation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_matsuda_ayabe_lambda_vectorization": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_nicholson_forward_inverse_roundtrip": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_nicholson_rate_constant_extraction": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_nicholson_table_points": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_nicholson_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_nicholson_vectorization": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_peak_potential_irreversible_slope": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_peak_potential_irreversible_vectorization": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_classical_constant": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_irreversible_ratio": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_irreversible_scaling": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_irreversible_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_proportionalities": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_quasi_limits": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_quasi_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_quasi_with_k0": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_scan_direction": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_validation": [
+"passed",
+"passed"
+],
+"tests/test_analytical_voltammetry.py::test_randles_sevcik_vectorization": [
+"passed",
+"passed"
+],
+"tests/test_basic.py::test_version": [
+"passed",
+"passed"
+],
+"tests/test_constants.py::test_electrochemical_triad_values": [
+"passed",
+"passed"
+],
+"tests/test_constants.py::test_foundational_constants_values": [
+"passed",
+"passed"
+],
+"tests/test_constants.py::test_module_all_exports": [
+"passed",
+"passed"
+],
+"tests/test_constants.py::test_package_all_exports": [
+"passed",
+"passed"
+],
+"tests/test_constants.py::test_physical_consistency_relations": [
+"passed",
+"passed"
+],
+"tests/test_constants.py::test_shorthand_aliases": [
+"passed",
+"passed"
+],
+"tests/test_constants.py::test_top_level_reexports": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_custom_geometry_registration_and_py310_metaclass": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_cylindrical_harmonic_laplacian_and_convergence": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_geometry_exports_and_registry": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_geometry_parameter_and_grid_validation": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_get_geometry_factory_and_aliases": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-dirichlet-False-cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-dirichlet-False-planar]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-dirichlet-False-spherical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-dirichlet-True-cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-dirichlet-True-planar]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-dirichlet-True-spherical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-neumann-False-cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-neumann-False-planar]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-neumann-False-spherical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-neumann-True-cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-neumann-True-planar]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[dirichlet-neumann-True-spherical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-dirichlet-False-cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-dirichlet-False-planar]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-dirichlet-False-spherical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-dirichlet-True-cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-dirichlet-True-planar]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-dirichlet-True-spherical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-neumann-False-cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-neumann-False-planar]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-neumann-False-spherical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-neumann-True-cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-neumann-True-planar]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_and_laplacian_matrix_consistency[neumann-neumann-True-spherical]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_exact_on_quadratic_polynomials[False]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_laplacian_exact_on_quadratic_polynomials[True]": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_planar_sinusoidal_laplacian_and_convergence": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_spherical_harmonic_laplacian_and_convergence": [
+"passed",
+"passed"
+],
+"tests/test_geometry.py::test_surface_flux_and_current_scaling": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestDiffusionLayerFactories::test_create_diffusion_mesh_factory": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestDiffusionLayerFactories::test_diffusion_layer_thickness": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestDiffusionLayerFactories::test_from_diffusion_layer_methods": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestDiffusionProblemInteroperability::test_uniform_mesh_in_diffusion_problem": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestExponentialMesh::test_exponential_mapping_one_sided": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestExponentialMesh::test_immutability_and_repr": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestExponentialMesh::test_tanh_and_sinh_mappings": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestExponentialMesh::test_two_sided_mappings[exponential]": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestExponentialMesh::test_two_sided_mappings[sinh]": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestExponentialMesh::test_two_sided_mappings[tanh]": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestExponentialMesh::test_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestGeometricExpandingMesh::test_construct_dx_min_and_gamma_exact_and_fractional": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestGeometricExpandingMesh::test_construct_n_points_and_dx_min_roundtrip": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestGeometricExpandingMesh::test_construct_n_points_and_gamma": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestGeometricExpandingMesh::test_immutability_and_repr": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestGeometricExpandingMesh::test_two_sided_odd_and_even_n_points": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestGeometricExpandingMesh::test_two_sided_with_dx_min_and_gamma": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestGeometricExpandingMesh::test_two_sided_with_n_points_and_dx_min": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestGeometricExpandingMesh::test_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestGridModuleExports::test_grid_exports": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestMesh1DBase::test_abstract_instantiation_fails": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestMesh1DBase::test_array_protocol_and_indexing": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestMesh1DBase::test_base_properties_non_uniform": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestMesh1DBase::test_base_properties_uniform": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestMesh1DBase::test_equality": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestMesh1DBase::test_math_operations": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_construct_negative_bounds": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_construct_non_zero_offset": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_construct_with_dx": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_construct_with_n_points": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_errors_bounds": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_errors_dx": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_errors_mutually_exclusive": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_errors_n_points": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_immutability": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_minimum_n_points": [
+"passed",
+"passed"
+],
+"tests/test_grid.py::TestUniform1DMesh::test_repr_and_str": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_benchmark_runners_with_expanding_grids": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_cylindrical_cottrell_on_expanding_grid": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_hemispherical_and_steady_state_spherical_on_expanding_grid": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_sinh-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_sinh-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_sinh-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_sinh-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_standard-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_standard-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_standard-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_standard-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_tanh-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_tanh-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_tanh-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[exp_tanh-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[geometric-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[geometric-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[geometric-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_planar_cottrell_transient_and_profile[geometric-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_spherical_cottrell_transient_and_profile[exponential-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_spherical_cottrell_transient_and_profile[exponential-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_spherical_cottrell_transient_and_profile[exponential-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_spherical_cottrell_transient_and_profile[exponential-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_spherical_cottrell_transient_and_profile[geometric-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_spherical_cottrell_transient_and_profile[geometric-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_spherical_cottrell_transient_and_profile[geometric-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestAnalyticalGroundTruthExpandingGrids::test_spherical_cottrell_transient_and_profile[geometric-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_multi_species_reaction_diffusion_mass_conservation": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_radial_mass_conservation_on_expanding_grid[cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_radial_mass_conservation_on_expanding_grid[spherical]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[exp_2s-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[exp_2s-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[exp_2s-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[exp_2s-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[geom_1s-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[geom_1s-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[geom_1s-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[geom_1s-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[geom_2s-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[geom_2s-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[geom_2s-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[geom_2s-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[sinh_2s-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[sinh_2s-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[sinh_2s-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[sinh_2s-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[tanh_2s-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[tanh_2s-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[tanh_2s-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestNonUniformMassConservation::test_single_species_mass_conservation_all_solvers[tanh_2s-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestPerformanceAndEfficiencyBenchmarks::test_cyclic_voltammetry_efficiency_benchmark": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestPerformanceAndEfficiencyBenchmarks::test_planar_cottrell_efficiency_benchmark": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestPerformanceAndEfficiencyBenchmarks::test_spherical_cottrell_efficiency_benchmark": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_curvilinear_operator_second_order_convergence_on_expanding_grid[cylindrical]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_curvilinear_operator_second_order_convergence_on_expanding_grid[spherical]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_planar_operator_and_flux_second_order_convergence[exp_sinh]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_planar_operator_and_flux_second_order_convergence[exp_std]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_planar_operator_and_flux_second_order_convergence[exp_tanh]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_planar_operator_and_flux_second_order_convergence[geom_1sided]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_planar_operator_and_flux_second_order_convergence[geom_2sided]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_spherical_pde_spatial_convergence_on_expanding_grid": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_conformal_mappings[sinh]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_conformal_mappings[tanh]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_expanding_meshes[concentration-False-exponential]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_expanding_meshes[concentration-False-geometric]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_expanding_meshes[concentration-True-exponential]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_expanding_meshes[concentration-True-geometric]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_expanding_meshes[flux-False-exponential]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_expanding_meshes[flux-False-geometric]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_expanding_meshes[flux-True-exponential]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::TestSpatialOrderOfConvergenceExpandingGrids::test_verify_spatial_convergence_expanding_meshes[flux-True-geometric]": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::test_grid_benchmark_exports": [
+"passed",
+"passed"
+],
+"tests/test_grid_solvers.py::test_grid_benchmark_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestButlerVolmerVoltammetryDiagnostics::test_nicholson_psi_correlation_in_quasi_reversible_regime": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestButlerVolmerVoltammetryDiagnostics::test_regime_transition_reversible_to_irreversible": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestCatalyticECPrimeBenchmark::test_catalytic_limiting_current_across_rate_constants[0.1]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestCatalyticECPrimeBenchmark::test_catalytic_limiting_current_across_rate_constants[1.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestCatalyticECPrimeBenchmark::test_catalytic_limiting_current_across_rate_constants[10.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestCatalyticECPrimeBenchmark::test_catalytic_limiting_current_across_rate_constants[100.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestCatalyticECPrimeBenchmark::test_catalytic_limiting_current_via_mechanism_nernstian": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestCatalyticECPrimeBenchmark::test_catalytic_transient_delahay_stiehl_curve": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestEquilibriumRelaxationBenchmark::test_coupled_diffusion_and_equilibrium_relaxation": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestEquilibriumRelaxationBenchmark::test_reversible_exponential_relaxation_and_equilibrium_ratio[2.0-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestEquilibriumRelaxationBenchmark::test_reversible_exponential_relaxation_and_equilibrium_ratio[5.0-20.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestEquilibriumRelaxationBenchmark::test_reversible_exponential_relaxation_and_equilibrium_ratio[50.0-10.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestMassConservationAcrossMeshes::test_multi_species_closed_box_mass_conservation[exponential]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestMassConservationAcrossMeshes::test_multi_species_closed_box_mass_conservation[exponential_sinh]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestMassConservationAcrossMeshes::test_multi_species_closed_box_mass_conservation[exponential_tanh_two_sided]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestMassConservationAcrossMeshes::test_multi_species_closed_box_mass_conservation[geometric_one_sided]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestMassConservationAcrossMeshes::test_multi_species_closed_box_mass_conservation[geometric_two_sided]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestMassConservationAcrossMeshes::test_multi_species_closed_box_mass_conservation[uniform]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestMassConservationAcrossMeshes::test_nonlinear_stoichiometric_mass_conservation[exponential]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestMassConservationAcrossMeshes::test_nonlinear_stoichiometric_mass_conservation[geometric]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_benchmark.py::TestMassConservationAcrossMeshes::test_nonlinear_stoichiometric_mass_conservation[uniform]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestButlerVolmer::test_delegates_to_analytical_kinetics": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestButlerVolmer::test_detailed_balance_matches_nernst_ratio": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestButlerVolmer::test_high_overpotential_tafel_limiting_slopes": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestButlerVolmer::test_immutability_and_validation": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestButlerVolmer::test_matches_analytical_butler_volmer_and_exchange_current": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestButlerVolmer::test_scalar_E_with_array_concentrations": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestButlerVolmer::test_zero_overpotential_equilibrium": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestCreateElectrochemicalBCs::test_end_to_end_butler_volmer_neumann_simulation": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestCreateElectrochemicalBCs::test_end_to_end_nernstian_diffusion_simulation": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestCreateElectrochemicalBCs::test_flux_continuity_for_finite_kinetics[kinetics0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestCreateElectrochemicalBCs::test_flux_continuity_for_finite_kinetics[kinetics1]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestCreateElectrochemicalBCs::test_flux_continuity_for_finite_kinetics[kinetics2]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestCreateElectrochemicalBCs::test_flux_continuity_for_finite_kinetics[kinetics3]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestCreateElectrochemicalBCs::test_nernstian_bcs_evaluation": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestCreateElectrochemicalBCs::test_right_electrode_side_and_neumann_bulk": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestCreateElectrochemicalBCs::test_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestExportsAndStructure::test_abc_cannot_be_instantiated": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestExportsAndStructure::test_custom_subclass_default_flux_and_current_density": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestExportsAndStructure::test_exports_and_aliases": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestExportsAndStructure::test_marcus_hush_chidsey_not_included": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestNernstianEquilibrium::test_delegates_to_analytical_nernst_functions": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestNernstianEquilibrium::test_extreme_overpotential_overflow_safety": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestNernstianEquilibrium::test_unequal_diffusivities_surface_concentrations": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestTafelKinetics::test_anodic_branch": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestTafelKinetics::test_auto_branch_matches_analytical_tafel": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestTafelKinetics::test_butler_volmer_converges_to_tafel_at_high_overpotential": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestTafelKinetics::test_cathodic_branch": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestTafelKinetics::test_invalid_branch_raises": [
+"passed",
+"passed"
+],
+"tests/test_reactions_heterogeneous.py::TestTafelKinetics::test_tafel_slope_and_overpotential_round_trip": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestCustomReaction::test_analytical_derivatives_used": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestCustomReaction::test_constant_rate_broadcast": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestCustomReaction::test_extra_dependency_catalyst": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestCustomReaction::test_finite_difference_jacobian": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestCustomReaction::test_fractional_stoichiometry": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestCustomReaction::test_rates": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestCustomReaction::test_time_and_space_dependent_rate": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestCustomReaction::test_validation": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_network": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_single_reaction[CatalyticReaction(B + Z -> A + Y, k_f=4.0)]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_single_reaction[CatalyticReaction(B -> A, k_f=4.0)]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_single_reaction[DimerizationReaction(2B -> B2, k_f=0.8)]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_single_reaction[DisproportionationReaction(2B -> A + C, k_f=1.3)]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_single_reaction[FirstOrderReaction(A -> B, k_f=1.7)]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_single_reaction[MassActionReaction(2A + B <=> C + 3D, k_f=0.7, k_b=0.2)]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_single_reaction[MassActionReaction(A + K -> B + K, k_f=1.1)]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_single_reaction[ReversibleReaction(A <=> B, k_f=3.0, k_b=0.4)]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_analytical_vs_numerical_single_reaction[SecondOrderReaction(A + B -> C, k_f=2.5)]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_empty_jacobian": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_full_jacobian_vs_flattened_finite_difference": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_jacobian_requires_1d": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_jacobian_scalar_profiles": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_jacobian_species_ordering": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestJacobian::test_mass_action_jacobian_at_zero_concentration": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestMassConservation::test_net_stoichiometry_sums_to_zero[rxn0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestMassConservation::test_net_stoichiometry_sums_to_zero[rxn1]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestMassConservation::test_net_stoichiometry_sums_to_zero[rxn2]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestMassConservation::test_net_stoichiometry_sums_to_zero[rxn3]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestMassConservation::test_network_conservation_and_stoichiometry_matrix": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestMassConservation::test_weighted_conservation_second_order_and_dimer": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_call_alias_and_species_objects": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_catalytic_explicit_substrate": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_catalytic_pseudo_first_order": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_dimerization": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_disproportionation": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_disproportionation_same_products": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_first_order": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_first_order_untracked_product": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_mass_action_catalyst_cancels": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_missing_concentration_raises": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_repr": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_reversible": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_reversible_equilibrium_rate_vanishes": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_reversible_from_equilibrium": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_scalar_concentrations": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_second_order": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestRateVectors::test_second_order_requires_distinct_reactants": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestReactionNetwork::test_container_interface": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestReactionNetwork::test_empty_network": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestReactionNetwork::test_explicit_species_order": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestReactionNetwork::test_rate_summation": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestReactionNetwork::test_uninvolved_species_get_zero": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestSolverIntegration::test_custom_reaction_in_solver": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestSolverIntegration::test_first_order_decay_matches_exponential[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestSolverIntegration::test_first_order_decay_matches_exponential[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestSolverIntegration::test_reversible_reaches_equilibrium": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestSubclassing::test_subclass_default_fd_jacobian": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_base_class_is_abstract": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_invalid_coefficients": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_invalid_rate_constant_types[1.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_invalid_rate_constant_types[None]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_invalid_rate_constant_types[True]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_invalid_rate_constant_values[-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_invalid_rate_constant_values[inf]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_invalid_rate_constant_values[nan]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_invalid_species_name": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::TestValidation::test_reversible_requires_products": [
+"passed",
+"passed"
+],
+"tests/test_reactions_homogeneous.py::test_top_level_exports": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestAnalyticalJacobianVerification::test_coupled_jacobian_matches_fd_across_geometries_and_bcs[geometry0-grid0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestAnalyticalJacobianVerification::test_coupled_jacobian_matches_fd_across_geometries_and_bcs[geometry1-grid1]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestAnalyticalJacobianVerification::test_coupled_jacobian_matches_fd_across_geometries_and_bcs[geometry2-grid2]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestAnalyticalJacobianVerification::test_coupled_jacobian_matches_fd_across_geometries_and_bcs[geometry3-grid3]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestAnalyticalJacobianVerification::test_single_homogeneous_reaction_and_matrix_jacobian_protocol": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestCustomMechanism::test_custom_mechanism_with_custom_bc_builder": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestCustomMechanism::test_custom_mechanism_with_custom_reaction_nonlinear": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestCustomMechanism::test_custom_mechanism_with_explicit_analytical_local_jacobian": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestCustomMechanism::test_custom_mechanism_with_raw_rates_auto_fd_jacobian": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestCustomMechanism::test_mechanism_ec_create_problem_and_solve": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestCustomMechanism::test_mechanism_passed_directly_to_diffusion_problem": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestCustomMechanism::test_mechanism_subclass_auto_fd_jacobian": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestCustomMechanism::test_mechanism_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestDiffusionProblemSpeciesIntegration::test_explicit_overrides_take_precedence_and_do_not_mutate_inputs": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestDiffusionProblemSpeciesIntegration::test_species_collection_auto_populates_metadata": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestDiffusionProblemSpeciesIntegration::test_species_list_auto_populates_metadata": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestDiffusionProblemSpeciesIntegration::test_species_negative_and_zero_n_electrons_solve_cleanly": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestDiffusionProblemSpeciesIntegration::test_species_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestStiffReactionSolver::test_analytical_jacobian_speedup_and_fewer_evals_vs_fd[BDF]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestStiffReactionSolver::test_analytical_jacobian_speedup_and_fewer_evals_vs_fd[Radau]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestStiffReactionSolver::test_explicit_rk45_does_not_warn_about_unused_jac": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestStiffReactionSolver::test_stiff_catalytic_mechanism_convergence[BDF]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestStiffReactionSolver::test_stiff_catalytic_mechanism_convergence[LSODA]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestStiffReactionSolver::test_stiff_catalytic_mechanism_convergence[Radau]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_solver.py::TestStiffReactionSolver::test_stiff_reversible_equilibrium_and_mass_conservation": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCollection::test_add_and_remove": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCollection::test_diffusion_problem_compatibility": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCollection::test_duplicate_name_rejected": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCollection::test_empty_collection": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCollection::test_equality_and_repr": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCollection::test_export_properties": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCollection::test_exported_dicts_are_fresh_copies": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCollection::test_mapping_interface_and_order": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCollection::test_non_species_rejected": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCreationAndDefaults::test_full_initialization": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCreationAndDefaults::test_minimal_initialization_defaults": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCreationAndDefaults::test_negative_and_zero_n_electrons_allowed": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCreationAndDefaults::test_numeric_int_coercion_to_float": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesCreationAndDefaults::test_top_level_and_subpackage_exports": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesImmutabilityAndHashability::test_hashability_and_equality": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesImmutabilityAndHashability::test_immutability": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_charge_raises_type_error[1.5]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_charge_raises_type_error[1]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_charge_raises_type_error[False]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_charge_raises_type_error[None]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_charge_raises_type_error[True]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_n_electrons_raises_type_error[1.5]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_n_electrons_raises_type_error[1]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_n_electrons_raises_type_error[False]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_n_electrons_raises_type_error[True]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_name_raises_value_error[   ]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_name_raises_value_error[123]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_name_raises_value_error[None]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_name_raises_value_error[\\t\\n]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_invalid_name_raises_value_error[]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_negative_or_non_finite_bulk_concentration_raises_value_error[-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_negative_or_non_finite_bulk_concentration_raises_value_error[-1e-12]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_negative_or_non_finite_bulk_concentration_raises_value_error[-inf]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_negative_or_non_finite_bulk_concentration_raises_value_error[inf]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_negative_or_non_finite_bulk_concentration_raises_value_error[nan]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_finite_standard_potential_raises_value_error[-inf]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_finite_standard_potential_raises_value_error[inf]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_finite_standard_potential_raises_value_error[nan]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_bulk_concentration_raises_type_error[1.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_bulk_concentration_raises_type_error[False]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_bulk_concentration_raises_type_error[None]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_bulk_concentration_raises_type_error[True]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_diffusivity_raises_type_error[1e-9]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_diffusivity_raises_type_error[False]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_diffusivity_raises_type_error[None]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_diffusivity_raises_type_error[True]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_standard_potential_raises_type_error[0.2]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_standard_potential_raises_type_error[False]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_numeric_standard_potential_raises_type_error[True]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_positive_or_non_finite_diffusivity_raises_value_error[-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_positive_or_non_finite_diffusivity_raises_value_error[-1e-09]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_positive_or_non_finite_diffusivity_raises_value_error[-inf]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_positive_or_non_finite_diffusivity_raises_value_error[0.0]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_positive_or_non_finite_diffusivity_raises_value_error[inf]": [
+"passed",
+"passed"
+],
+"tests/test_reactions_species.py::TestSpeciesValidation::test_non_positive_or_non_finite_diffusivity_raises_value_error[nan]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_analytical_dirichlet_benchmark[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_analytical_dirichlet_benchmark[explicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_analytical_dirichlet_benchmark[implicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_analytical_dirichlet_benchmark[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_diffusion_problem_electrodes_option": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_diffusion_problem_geometry_resolution": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_diffusion_problem_mesh1d_integration": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_explicit_cfl_nonuniform_mesh": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_explicit_cfl_validation": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_input_validation": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_left_and_right_boundary_fluxes[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_left_and_right_boundary_fluxes[explicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_left_and_right_boundary_fluxes[implicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_left_and_right_boundary_fluxes[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_multi_species_diffusion": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_neumann_mass_conservation[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_neumann_mass_conservation[explicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_neumann_mass_conservation[implicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_neumann_mass_conservation[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_dirichlet_benchmark[exponential-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_dirichlet_benchmark[exponential-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_dirichlet_benchmark[exponential-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_dirichlet_benchmark[exponential-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_dirichlet_benchmark[geometric-crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_dirichlet_benchmark[geometric-explicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_dirichlet_benchmark[geometric-implicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_dirichlet_benchmark[geometric-scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_neumann_mass_conservation[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_neumann_mass_conservation[explicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_neumann_mass_conservation[implicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_neumann_mass_conservation[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_planar_cottrell_benchmark[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_planar_cottrell_benchmark[explicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_planar_cottrell_benchmark[implicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_planar_cottrell_benchmark[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_spherical_and_cylindrical_solvers[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_spherical_and_cylindrical_solvers[explicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_spherical_and_cylindrical_solvers[implicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_nonuniform_mesh_spherical_and_cylindrical_solvers[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_python_310_abcmeta_name_collision_simulation": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_reaction_diffusion": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_solver_registry": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_spherical_cottrell_benchmark[crank_nicolson]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_spherical_cottrell_benchmark[explicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_spherical_cottrell_benchmark[implicit]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_spherical_cottrell_benchmark[scipy_ivp]": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_spherical_steady_state_limiting_current": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_user_defined_solver_decorator": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_user_defined_solver_subclass": [
+"passed",
+"passed"
+],
+"tests/test_solvers.py::test_user_defined_solver_subclass_with_solver_name": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestChronoamperometryBenchmarks::test_double_step_reversal_cottrell_step": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestChronoamperometryBenchmarks::test_single_step_planar_cottrell_and_anson_charge": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestChronoamperometryBenchmarks::test_spherical_microelectrode_cottrell_spherical": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestChronopotentiometryBenchmarks::test_sand_transition_time_across_applied_currents[0.4]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestChronopotentiometryBenchmarks::test_sand_transition_time_across_applied_currents[1.0]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestChronopotentiometryBenchmarks::test_sand_transition_time_across_applied_currents[2.5]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestDiagnosticRoundTripBenchmarks::test_iupac_polarity_consistency_anodic_oxidation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestDiagnosticRoundTripBenchmarks::test_round_trip_analyze_cottrell_recovers_D_within_2_percent": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestDiagnosticRoundTripBenchmarks::test_round_trip_analyze_levich_recovers_D_within_2_percent": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestDiagnosticRoundTripBenchmarks::test_round_trip_analyze_nicholson_recovers_k0_within_10_percent": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestDiagnosticRoundTripBenchmarks::test_round_trip_analyze_randles_sevcik_recovers_D_within_2_percent": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestPulseVoltammetryBenchmarks::test_dpv_peak_localization_polarity_and_concentration_scaling": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestPulseVoltammetryBenchmarks::test_swv_peak_localization_polarity_and_scaling": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestRDEBenchmarks::test_koutecky_levich_mixed_kinetic_mass_transfer_recovery": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestRDEBenchmarks::test_multi_omega_levich_limiting_current[convective_diffusion]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestRDEBenchmarks::test_multi_omega_levich_limiting_current[nernst_layer]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestVoltammetryBenchmarks::test_irreversible_lsv_peak_potential_shift_with_scan_rate": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestVoltammetryBenchmarks::test_quasi_reversible_butler_volmer_cv_vs_nicholson[0.00012]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestVoltammetryBenchmarks::test_quasi_reversible_butler_volmer_cv_vs_nicholson[3e-05]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestVoltammetryBenchmarks::test_quasi_reversible_butler_volmer_cv_vs_nicholson[7e-05]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_benchmark.py::TestVoltammetryBenchmarks::test_reversible_cv_multi_scan_rate_randles_sevcik_and_delta_ep": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeCottrell::test_end_to_end_chronoamperometry_simulation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeCottrell::test_synthetic_raw_arrays_and_windowing": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeCottrell::test_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeKouteckyLevich::test_rde_technique_results_at_chosen_potential": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeKouteckyLevich::test_synthetic_raw_arrays_cathodic_iupac": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeKouteckyLevich::test_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeLevich::test_end_to_end_simulate_rde_sweep_levich": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeLevich::test_rde_technique_results_and_sweep_result": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeLevich::test_synthetic_raw_arrays_cathodic_and_anodic": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeNicholson::test_end_to_end_quasi_reversible_cv_simulation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeNicholson::test_synthetic_cv_and_scalar_recovery[lavagnini]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeNicholson::test_synthetic_cv_and_scalar_recovery[swaddle]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeNicholson::test_synthetic_cv_and_scalar_recovery[table]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeNicholson::test_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeRandlesSevcik::test_end_to_end_simulate_sweep_lsv": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeRandlesSevcik::test_synthetic_irreversible_model": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeRandlesSevcik::test_synthetic_raw_arrays_cathodic_and_anodic": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeRandlesSevcik::test_technique_result_sequence_and_mapping": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeSand::test_end_to_end_chronopotentiometry_simulation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeSand::test_no_depletion_returns_none": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeSand::test_synthetic_concentration_and_potential_arrays": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeSand::test_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeTafel::test_cv_technique_result_uses_forward_leg": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestAnalyzeTafel::test_synthetic_cathodic_and_anodic_branches": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestFindPeaks::test_multicycle_cv_cycle_selection": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestFindPeaks::test_polarity_and_min_current_filters": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestFindPeaks::test_return_all_multiple_peaks": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestFindPeaks::test_synthetic_cv_peaks_and_parabolic_refinement": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::TestFindPeaks::test_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_diagnostics.py::test_diagnostics_public_exports": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestChronoamperometryPipeline::test_double_step_ca_event_continuity_and_reversal": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestChronoamperometryPipeline::test_single_step_cottrell_accuracy": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestChronopotentiometryPipeline::test_cp_butler_volmer_potential_recovery_and_reversal": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestChronopotentiometryPipeline::test_cp_sand_transition_time_and_nernst_recovery": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_custom_grid_and_solver_overrides": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_custom_waveform_potentiostatic_and_galvanostatic": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_simulate_sweep_accepts_1d_array_values": [
+null,
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_simulate_sweep_modes_and_randles_sevcik_scaling": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_species_collection_and_ec_mechanism_shorthand": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_spherical_and_cylindrical_auto_mesh_r0": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_validation_and_wrong_technique_view_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestPulseTechniquesPipeline::test_dpv_end_to_end_and_sampled_views": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestPulseTechniquesPipeline::test_scv_end_to_end_and_sampling": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestPulseTechniquesPipeline::test_swv_end_to_end_and_sampled_views": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestVoltammetryPipeline::test_lsv_randles_sevcik_peak_current": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::TestVoltammetryPipeline::test_multi_cycle_cv_event_splitting_and_cycles_view": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::test_cv_simulate_with_butler_volmer_kinetics": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::test_pipeline_public_exports": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pipeline.py::test_rde_auto_meshing_and_levich_limiting_current": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDeclarativePlotSpecs::test_ca_available_and_default_plots": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDeclarativePlotSpecs::test_cp_available_and_default_plots": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDeclarativePlotSpecs::test_custom_waveform_defaults_by_mode": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDeclarativePlotSpecs::test_cv_available_and_default_plots": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDeclarativePlotSpecs::test_lsv_available_and_default_plots": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDeclarativePlotSpecs::test_pulse_techniques_available_plots": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDeclarativePlotSpecs::test_rde_delegates_plot_specs_to_waveform": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDeclarativePlotSpecs::test_verbose_aliases_resolve_to_concise_keys": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDiagnosticPlottingHelpers::test_plot_cottrell_helper": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDiagnosticPlottingHelpers::test_plot_levich_and_koutecky_levich_helpers": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDiagnosticPlottingHelpers::test_plot_peaks_helper": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDiagnosticPlottingHelpers::test_plot_randles_sevcik_helper": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDiagnosticPlottingHelpers::test_plot_tafel_helper": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestDiagnosticPlottingHelpers::test_top_level_exports_exist": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestSummaryAndSweepPlots::test_plot_summary_layout_for_cv_and_ca": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestSummaryAndSweepPlots::test_plot_sweep_mapping_sequence_and_rde": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestTechniquePlotting::test_ca_default_and_chronocoulogram": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestTechniquePlotting::test_cp_default_and_transition_time_marker": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestTechniquePlotting::test_cv_default_universal_verbose_and_cycles": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestTechniquePlotting::test_dpv_swv_scv_plots": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestTechniquePlotting::test_existing_axes_reuse_and_invalid_kind": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestTechniquePlotting::test_multi_time_concentration_profile_and_validation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_plotting.py::TestTechniquePlotting::test_spherical_geometry_radial_distance_label": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestChronopotentiometry::test_cp_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestChronopotentiometry::test_detect_transition_time": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestChronopotentiometry::test_interfacial_flux_iupac_convention": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestChronopotentiometry::test_recover_potential_nernst_and_butler_volmer": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestChronopotentiometry::test_single_and_multi_step_current_waveforms": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestDifferentialPulseVoltammetry::test_cathodic_waveform_geometry_and_events": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestDifferentialPulseVoltammetry::test_dpv_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestDifferentialPulseVoltammetry::test_sample_currents_differential": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestSampledCurrentVoltammetry::test_construct_from_list": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestSampledCurrentVoltammetry::test_construct_from_numpy_array": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestSampledCurrentVoltammetry::test_construct_from_window_and_step": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestSampledCurrentVoltammetry::test_quiet_time_and_vectorized_excitation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestSampledCurrentVoltammetry::test_sample_currents_single_and_multiple_times": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestSampledCurrentVoltammetry::test_scv_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestSquareWaveVoltammetry::test_cathodic_and_anodic_osteryoung_waveforms": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestSquareWaveVoltammetry::test_sample_currents_forward_reverse_net": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::TestSquareWaveVoltammetry::test_swv_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_pulse.py::test_pulse_and_galvanostatic_exports": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDEHydrodynamicsAndGrid::test_axial_velocity_profile": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDEHydrodynamicsAndGrid::test_build_grid_models_and_kinds": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDEHydrodynamicsAndGrid::test_diffusion_layer_thickness_and_scaling": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDELevichVerification::test_convection_term_composes_with_homogeneous_reaction": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDELevichVerification::test_lsv_nernstian_sigmoidal_wave_matches_levich": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDELevichVerification::test_steady_state_limiting_current_matches_levich[convective_diffusion]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDELevichVerification::test_steady_state_limiting_current_matches_levich[nernst_layer]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDESweep::test_simulate_rde_sweep_butler_volmer[convective_diffusion]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDESweep::test_simulate_rde_sweep_butler_volmer[nernst_layer]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDESweep::test_simulate_rde_sweep_levich_and_koutecky_levich[convective_diffusion]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDESweep::test_simulate_rde_sweep_levich_and_koutecky_levich[nernst_layer]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDESweep::test_sweep_container_and_validation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRDESweep::test_sweep_method_simulate": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_direct_lsv_with_rpm_and_omega": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs0]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs10]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs11]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs12]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs13]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs1]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs2]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs3]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs4]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs5]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs6]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs7]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs8]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_invalid_parameters_raise_value_error[kwargs9]": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_waveform_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_with_rotation_clones_configuration": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::TestRotatingDiskElectrodeConstruction::test_wrap_cv_and_ca_waveforms": [
+"passed",
+"passed"
+],
+"tests/test_techniques_rde.py::test_rde_public_exports": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestChronoamperometry::test_chronoamperometry_validation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestChronoamperometry::test_double_step": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestChronoamperometry::test_multi_step_and_time_grid": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestChronoamperometry::test_single_step": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestChronoamperometry::test_single_step_with_quiet_time": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestCustomWaveform::test_chained_segments_evaluation_and_events": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestCustomWaveform::test_custom_waveform_validation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestCustomWaveform::test_discontinuous_step_boundary_is_right_continuous": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestCustomWaveform::test_time_grid_includes_all_events": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestCyclicVoltammetry::test_cv_validation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestCyclicVoltammetry::test_three_vertex_multi_cycle_and_custom_e_end": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestCyclicVoltammetry::test_time_grid_includes_vertices_and_cycle_bounds": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestCyclicVoltammetry::test_two_vertex_single_and_multi_cycle": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestLinearSweepVoltammetry::test_cathodic_and_anodic_sweeps": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestLinearSweepVoltammetry::test_lsv_validation": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestLinearSweepVoltammetry::test_time_grid_resolution_options": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestWaveformSegments::test_callable_segment_vectorized_and_scalar_fallback": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestWaveformSegments::test_constant_segment_scalar_and_array": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestWaveformSegments::test_linear_ramp_segment_duration_and_rate": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestWaveformSegments::test_segment_validation_errors": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::TestWaveformSegments::test_sinusoidal_segment": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::test_base_technique_mode_aliases": [
+"passed",
+"passed"
+],
+"tests/test_techniques_waveforms.py::test_top_level_exports": [
+"passed",
+"passed"
+]
+}

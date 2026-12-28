@@ -1,0 +1,99 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/oliverrdz/softpotato",
+  "licence": "BSD-3-Clause",
+  "commit": "e67c4dcaf94f8e5ed729c5aef766b660a27e6bc5",
+  "commit_date": "2026-12-01T20:43:38+00:00",
+  "issue": {
+    "id": "oliverrdz/softpotato#129",
+    "title": "[Bug]: simulate_sweep raises TypeError when 'values' is a 1D NumPy array",
+    "opened": "2026-11-25",
+    "source_read": "the row in ../candidates_2.jsonl only: a page-reading model's summary, which says the issue has a suggested fix but does not give it"
+  },
+  "is_it_intended": "No. The reporter is the project's owner and labelled it a bug; the docstring said 'Sequence[Any]' and did not rule arrays out.",
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read and put back after the source fix was written; the regression test was written then. The source fix was not changed afterwards. While the fix was written, the baseline log was printed only as its last lines (test names and the count).",
+    "The baseline ran in a separate, unpatched clone in the same environment."
+  ],
+  "cause": "simulate_sweep tests isinstance(values, collections.abc.Sequence); numpy.ndarray is not registered as a Sequence.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "src/softpotato/techniques/pipeline.py: 6 lines added, 4 removed, type hints and docstring included",
+    "test": "tests/test_techniques_pipeline.py: 1 test, 18 lines",
+    "docs": "CHANGELOG.md: 4 lines"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "wheels only; softpotato imported from the clone's src folder",
+    "packages": [
+      "ast-serialize==0.13.1",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "fonttools==4.69.1",
+      "iniconfig==2.3.1",
+      "kiwisolver==1.5.1",
+      "librt==0.17.0",
+      "matplotlib==3.11.2",
+      "mypy==2.5.0",
+      "mypy-extensions==1.2.0",
+      "numpy==2.4.6",
+      "packaging==26.4",
+      "pathspec==1.1.1",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "ruff==0.17.8",
+      "scipy==1.18.1",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6"
+    ],
+    "report_versions": "numpy 2.4.6, scipy 1.16.3, matplotlib 3.10.0, Python 3.13 (scipy and matplotlib are newer here)"
+  },
+  "reproduce": {
+    "command": "PYTHONPATH=<clone>/src python reproduce.py",
+    "without_patch": "exit 1",
+    "with_patch": "exit 0"
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 MPLBACKEND=Agg python -m pytest -p no:cacheprovider -v -rfEs (one process; pytest-xdist is not installed)",
+    "scope": "the whole suite under tests/, one run before and one after, in one environment; the notebooks under docs/ were not run",
+    "baseline": {
+      "passed": 748,
+      "failed": 0,
+      "skipped": 0
+    },
+    "after": {
+      "passed": 749,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_simulate_sweep_accepts_1d_array_values"
+    ],
+    "regressions": 0
+  },
+  "new_test_without_the_fix": "fails with the reported TypeError",
+  "other_checks": [
+    "ruff check, ruff format --check and mypy src: nothing to report, before and after"
+  ],
+  "other_inputs": "other_inputs.py (claim SOFTPOTATO-129-2), run by check_patch.py",
+  "behaviour_changes": [
+    "1D arrays are accepted; the factory and the result's keys get plain Python numbers.",
+    "An empty array raises ValueError (as an empty list does) instead of TypeError.",
+    "The TypeError text for other wrong types now says 'a non-empty sequence or 1D array'."
+  ],
+  "limits": [
+    "The report's expected result, as summarised, is a list; the documented dictionary was kept.",
+    "One platform, one Python version.",
+    "No person has reviewed this."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed; not yet reviewed by a second agent"
+}

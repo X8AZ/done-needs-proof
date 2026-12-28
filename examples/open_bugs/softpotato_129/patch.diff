@@ -1,0 +1,88 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index e2973c2..7826aa2 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ## [Unreleased]
+ 
++### Fixed
++- **NumPy Arrays in `simulate_sweep` (`#129`, `softpotato.techniques.pipeline`)**:
++  - `simulate_sweep()` with a factory callable now accepts `values` as a 1D NumPy array (e.g. `np.linspace(0.2, 1, 5)`) instead of raising `TypeError`.
++
+ ## [3.4.2] - 2026-11-23
+ 
+ ### Added
+diff --git a/src/softpotato/techniques/pipeline.py b/src/softpotato/techniques/pipeline.py
+index 8cc0f5a..1f7bfbb 100644
+--- a/src/softpotato/techniques/pipeline.py
++++ b/src/softpotato/techniques/pipeline.py
+@@ -988,7 +988,7 @@ def simulate_sweep(
+     techniques: Callable[[Any], BaseTechnique],
+     mechanism: MechanismInput,
+     *,
+-    values: Sequence[Any],
++    values: Sequence[Any] | np.ndarray,
+     geometry: Geometry | str = "planar",
+     grid: np.ndarray | Mesh1D | None = None,
+     solver: BaseSolver | str = "scipy_ivp",
+@@ -1004,7 +1004,7 @@ def simulate_sweep(
+     | Callable[[Any], BaseTechnique],
+     mechanism: MechanismInput,
+     *,
+-    values: Sequence[Any] | None = None,
++    values: Sequence[Any] | np.ndarray | None = None,
+     geometry: Geometry | str = "planar",
+     grid: np.ndarray | Mesh1D | None = None,
+     solver: BaseSolver | str = "scipy_ivp",
+@@ -1032,7 +1032,7 @@ def simulate_sweep(
+         parameter value in ``values`` to a :class:`BaseTechnique`.
+     mechanism : Mechanism, SpeciesCollection, Sequence[Species], or Species
+         Chemical/electrochemical mechanism passed to :func:`simulate`.
+-    values : Sequence[Any], optional
++    values : Sequence[Any] or 1D np.ndarray, optional
+         Parameter values to sweep when ``techniques`` is a factory callable.
+     geometry : Geometry or str, default ``'planar'``
+         Coordinate geometry forwarded to :func:`simulate`.
+@@ -1106,9 +1106,11 @@ def simulate_sweep(
+             raise ValueError(
+                 "'values' must be provided when 'techniques' is a factory callable."
+             )
++        if isinstance(values, np.ndarray) and values.ndim == 1:
++            values = values.tolist()
+         if isinstance(values, (str, bytes)) or not isinstance(values, Sequence):
+             raise TypeError(
+-                "'values' must be a non-empty sequence of parameter values."
++                "'values' must be a non-empty sequence or 1D array of parameter values."
+             )
+         if len(values) == 0:
+             raise ValueError("'values' must not be empty.")
+diff --git a/tests/test_techniques_pipeline.py b/tests/test_techniques_pipeline.py
+index 261784f..4e5c0eb 100644
+--- a/tests/test_techniques_pipeline.py
++++ b/tests/test_techniques_pipeline.py
+@@ -613,6 +613,24 @@ class TestOverridesAndSweeps:
+         assert set(res_dict.keys()) == {"slow", "fast"}
+         assert all(r.success for r in res_dict.values())
+ 
++    def test_simulate_sweep_accepts_1d_array_values(self) -> None:
++        mech = _make_reversible_mechanism()
++        rates = np.linspace(0.2, 1.0, 3)
++
++        def factory(v: float) -> LinearSweepVoltammetry:
++            return LinearSweepVoltammetry(0.2, -0.2, scan_rate=v, n_points=31)
++
++        res_array = simulate_sweep(factory, mech, values=rates)
++        res_list = simulate_sweep(factory, mech, values=[float(v) for v in rates])
++        assert list(res_array) == list(res_list)
++        for v in rates:
++            np.testing.assert_array_equal(res_array[v].current, res_list[v].current)
++
++        with pytest.raises(ValueError, match="values"):
++            simulate_sweep(factory, mech, values=np.array([]))
++        with pytest.raises(TypeError, match="values"):
++            simulate_sweep(factory, mech, values=rates.reshape(1, -1))
++
+     def test_validation_and_wrong_technique_view_errors(self) -> None:
+         mech = _make_reversible_mechanism()
+         lsv = LinearSweepVoltammetry(0.2, -0.2, scan_rate=0.2, n_points=31)

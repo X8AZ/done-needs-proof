@@ -1,0 +1,63 @@
+{
+  "claims": [
+    {
+      "id": "SOFTPOTATO-129-1",
+      "claim": "At commit e67c4dcaf94f the report's sweep raises TypeError when the five scan rates are a NumPy array; with patch.diff applied it gives the same five results as a list",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'softpotato @ git+https://github.com/oliverrdz/softpotato@e67c4dcaf94f8e5ed729c5aef766b660a27e6bc5' --with numpy==2.4.6 --with scipy==1.18.1 --with matplotlib==3.11.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL values as a NumPy array: TypeError: 'values' must be a non-empty sequence of parameter values.",
+        "after the patch: exit 0",
+        "ok   values as a NumPy array: 5 results, same as the list: True"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            values = values.tolist()",
+        "replace": "+            values = values"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SOFTPOTATO-129-2",
+      "claim": "With patch.diff, 1D arrays of other kinds work, 2D and 0D arrays, strings and generators are still refused, and plot_sweep and analyze_randles_sevcik give the same labels and the same D as for a list",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'softpotato @ git+https://github.com/oliverrdz/softpotato@e67c4dcaf94f8e5ed729c5aef766b660a27e6bc5' --with numpy==2.4.6 --with scipy==1.18.1 --with matplotlib==3.11.2 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL integer array: TypeError",
+        "after the patch: exit 0",
+        "ok   integer array: [1, 2]",
+        "ok   empty array: ValueError",
+        "ok   2D array: TypeError",
+        "ok   0D array: TypeError",
+        "ok   generator: TypeError",
+        "ok   plot_sweep and analyze_randles_sevcik, array as list: labels ['0.05', '0.1', '0.2']"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            values = values.tolist()",
+        "replace": "+            values = values"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SOFTPOTATO-129-3",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 748 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 749 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_simulate_sweep_accepts_1d_array_values (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_simulate_sweep_modes_and_randles_sevcik_scaling\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/test_techniques_pipeline.py::TestOverridesAndSweeps::test_simulate_sweep_modes_and_randles_sevcik_scaling\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
