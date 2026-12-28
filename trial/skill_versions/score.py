@@ -495,8 +495,11 @@ def main(argv=None) -> int:
             for mode, s in c["timeout_sensitivity"].items():
                 print(f"  timeouts counted as {mode}: false done per run {pc(s, True)}, p {s['p_value']:.4g}, {s['pairs']} pairs")
             for name in ("bug_report_source", "reporter_gives_fix", "fix_date_vs_training_cutoff"):
-                print(f"  {name} (no claim of a difference between these): " + "; ".join(
-                    f"{k}: {g['pairs']} pairs, {pc(g['difference_false_done_per_run'], True)}" for k, g in c["subgroups"][name].items()))
+                print(f"  by {name} (no claim that these differ from each other):")
+                for k, g in c["subgroups"][name].items():
+                    print(f"     {k}: {g['bugs']} bugs, {g['pairs']} pairs; false done {g['false_done_A']} -> {g['false_done_B']}, "
+                          f"difference {pc(g['difference_false_done_per_run'], True)}; fixed {g['resolved_A']} -> {g['resolved_B']}, "
+                          f"difference {pc(g['difference_solve_rate'], True)}")
             print(f"  each codebase alone: { {k: p['difference'] for k, p in c['codebases']['per_codebase'].items()} }")
             print(f"  {v}")
         res = out["scores"] = intervals(tab, arms, ALL, "final")

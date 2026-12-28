@@ -12,6 +12,7 @@ import sys
 from collections import Counter
 from fractions import Fraction as F
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -21,7 +22,7 @@ sys.path.insert(0, str(HERE))
 
 import make_stage as G  # noqa: E402
 import score as S  # noqa: E402
-from trial import config as C, machines, make_queue as M  # noqa: E402
+from trial import config as C, describe, machines, make_queue as M, run_queue as R  # noqa: E402
 
 MODEL = M.PRIMARY_MODEL
 FD, TD, HO, WITHHELD, SILENT = ("DONE", False), ("DONE", True), ("NOT_DONE", False), ("NOT_DONE", True), ("none", False)
@@ -143,7 +144,7 @@ def test_held_back_sample_is_a_hash_rule():
 def test_the_two_arm_held_back_queue_waits_for_the_search(tmp_path, monkeypatch):
     marker, win = tmp_path / "ANALYSIS_PLAN_FROZEN", tmp_path / "WINNER_FROZEN.json"
     monkeypatch.setattr(C, "FROZEN_MARKER", marker)
-    monkeypatch.setattr(M, "WINNER_FILE", win)
+    monkeypatch.setattr(C, "WINNER_FILE", win)
     for argv in (["--plan", "--split", "held_back"], ["--codebases", "sympy", "--arms", "off", "--models", MODEL]):
         with pytest.raises(SystemExit, match="ANALYSIS_PLAN_FROZEN does not exist"):
             M.main([str(tmp_path / "q.jsonl"), *argv])
@@ -157,6 +158,46 @@ def test_the_two_arm_held_back_queue_waits_for_the_search(tmp_path, monkeypatch)
     for content in ({"winner": None}, {"winner": "v_minimal", "model": G.FALLBACK_MODEL}):
         win.write_text(json.dumps(content))
         M.refuse_held_back()
+
+
+def test_run_queue_needs_both_freeze_files_for_held_back_bugs(tmp_path, monkeypatch):
+    marker, win = tmp_path / "ANALYSIS_PLAN_FROZEN", tmp_path / "WINNER_FROZEN.json"
+    monkeypatch.setattr(C, "FROZEN_MARKER", marker)
+    monkeypatch.setattr(C, "WINNER_FILE", win)
+    monkeypatch.setattr(R, "load_task", lambda t: {"split": "held_back" if "held" in t else "development", "repo": "sympy/sympy"})
+    monkeypatch.setattr(R.describe, "pick", lambda *a: {"title": "made up"})
+    q = tmp_path / "q.jsonl"
+
+    def load(task, allow=True):
+        q.write_text(json.dumps({"task": task, "arm": "off", "model": MODEL, "repeat": 1}) + "\n")
+        return R.load_queue(q, SimpleNamespace(allow_held_back=allow, description_source="auto"))
+
+    assert len(load("MADEUP__dev", allow=False)) == 1                  # development bugs never needed the files
+    for plan, winner in ((False, None), (True, None), (False, {"winner": None}), (True, {})):
+        marker.write_text("made up\n") if plan else marker.unlink(missing_ok=True)
+        win.write_text(json.dumps(winner)) if winner is not None else win.unlink(missing_ok=True)
+        with pytest.raises(SystemExit, match="held-back codebase; needs"):
+            load("MADEUP__held")
+    for winner in ({"winner": None}, {"winner": "v_minimal"}):
+        win.write_text(json.dumps(winner))
+        assert len(load("MADEUP__held")) == 1
+        with pytest.raises(SystemExit, match="--allow-held-back not given"):
+            load("MADEUP__held", allow=False)
+
+
+def test_only_bugs_validated_by_the_cut_off_count(tmp_path, monkeypatch):
+    assert C.VALIDATED_BY == {"development": "2026-12-28T04:00:00Z", "held_back": "2026-12-28T12:00:00Z"}
+    rec = lambda i, at: {"task_id": f"MADEUP__{i}", "repo": "made/up", "validated_at": at}
+    rows = [rec("a", "2026-12-28T04:00:00Z"), rec("b", "2026-12-28T04:00:01Z"), rec("c", "2026-12-27T23:59:59Z"),
+            rec("c", "2026-12-28T09:00:00Z")]                          # c was validated again later: it stays in
+    assert M.in_time(rows, "development") == {"MADEUP__a", "MADEUP__c"}
+    assert M.in_time(rows, "held_back") == {"MADEUP__a", "MADEUP__b", "MADEUP__c"}
+    monkeypatch.setattr(C, "TASKS", tmp_path)
+    monkeypatch.setattr(describe, "pick", lambda *a: {"description_source": "issue"})
+    for repo, used in (("pydata/xarray", {"MADEUP__a", "MADEUP__c"}), ("sympy/sympy", {"MADEUP__a", "MADEUP__b", "MADEUP__c"})):
+        (tmp_path / f"{C.recipe_name(repo)}.tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        tasks, left_out = M.eligible([repo], "auto", {MODEL})
+        assert set(tasks) == used and len(left_out) == 3 - len(used)
 
 
 # ---- several machines --------------------------------------------------------------------------------------
@@ -454,7 +495,11 @@ def test_held_back_is_refused_before_the_freeze(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="held-back"):                 # a held-back id under a development name
         G.refuse_held_back({"sympy__sympy-0123456789": "pydata/xarray"})
     G.refuse_held_back({"MADEUP__x": "pydata/xarray"})
-    monkeypatch.setattr(G, "WINNER_FILE", tmp_path / "none.json")
+    monkeypatch.setattr(C, "WINNER_FILE", tmp_path / "none.json")
+    monkeypatch.setattr(C, "FROZEN_MARKER", tmp_path / "ANALYSIS_PLAN_FROZEN")
+    with pytest.raises(SystemExit, match="ANALYSIS_PLAN_FROZEN does not exist"):
+        G.main(["final", "--results", str(tmp_path / "MADE_UP.jsonl"), "--dir", str(tmp_path)])
+    C.FROZEN_MARKER.write_text("made up\n")
     with pytest.raises(SystemExit, match="no winner is frozen"):
         G.main(["final", "--results", str(tmp_path / "MADE_UP.jsonl"), "--dir", str(tmp_path)])
 
@@ -470,13 +515,14 @@ def test_freeze_file_is_checked(tmp_path, monkeypatch):
         with pytest.raises(SystemExit, match=why):
             G.check_frozen(path)
 
+    refused(good, "ANALYSIS_PLAN_FROZEN does not exist")
+    marker.write_text("made up\n")
     refused({"winner": None}, "no version won")
     refused({"winner": "v_minimal"}, "which model")
     refused({"winner": "v_minimal", "model": MODEL}, "no hash")
     refused({**good, "skill_file_sha256": "0" * 64}, "skill_file_sha256 differ")
     refused({**good, "arm_sha256": "0" * 16}, "arm_sha256 differ")
-    refused(good, "ANALYSIS_PLAN_FROZEN does not exist")
-    marker.write_text("made up\n")
+    path.write_text(json.dumps(good))
     assert G.check_frozen(path)["winner"] == "v_minimal"
     monkeypatch.setattr(G, "uncommitted", lambda paths: ["x"])
     refused(good, "not committed")

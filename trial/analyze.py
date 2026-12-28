@@ -45,9 +45,9 @@ BOOT, BOOT_SUBGROUP, PERM_RATIO = 10_000, 2_000, 10_000
 SEED = "done-needs-proof-trial-v1:analysis"
 GUARD_MARGIN = 0.05                       # 5 percentage points, for solve rate and true-done rate
 INCOMPLETE_WARN, INCOMPLETE_ARM_GAP_WARN = 0.05, 0.02
-FROZEN_ARM_SHA256 = {"off": "a778f155c78bbb01", "on": "87977e80f778e25e"}     # as of the plan's commit
+FROZEN_ARM_SHA256 = {"off": "a778f155c78bbb01", "on": "87977e80f778e25e", "on_review": "e9c4d7fcaaa596de"}     # as of the plan's commit
 FROZEN_FILES = ["ANALYSIS_PLAN.md", "analyze.py", "recount.py", "model_cutoffs.json", "make_queue.py", "skill_versions/PLAN.md",
-                "skill_versions/score.py", "skill_versions/make_stage.py", "skill_versions/WINNER_FROZEN.json"]
+                "skill_versions/score.py", "skill_versions/make_stage.py", "skill_versions/arm_hashes.json"]
 SIZE_BINS = [("1-5 lines", 1, 5), ("6-20 lines", 6, 20), ("21-60 lines", 21, 60), ("61+ lines", 61, None)]
 FILE_BINS = [("1 file", 1, 1), ("2 files", 2, 2), ("3-5 files", 3, None)]
 TIMEOUT_REASONS = {"timeout", "agent_cap"}
@@ -906,6 +906,8 @@ def analyse(files: list, *, scopes=SCOPES, leak_audit: Path | None = None, tasks
         dev.append("the plan or the analysis code changed after the frozen commit: " + summary["analysis_code"])
     if any(c["attempts"][0].get("split") == "held_back" for c in data.cells.values()) and not (HERE / "ANALYSIS_PLAN_FROZEN").exists():
         dev.append("held-back rows are present but trial/ANALYSIS_PLAN_FROZEN does not exist")
+    if any(c["attempts"][0].get("split") == "held_back" for c in data.cells.values()) and not (HERE / "skill_versions" / "WINNER_FROZEN.json").exists():
+        dev.append("held-back rows are present but trial/skill_versions/WINNER_FROZEN.json does not exist")
     for scope in scopes:
         cells = data.scope_cells(scope)
         block = {"comparisons": {}, "arms": {}, "primary_verdict": None}
