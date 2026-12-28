@@ -7,8 +7,11 @@ It is a simulation, written here, of what GitHub documents; it has NOT been comp
   pull request's file);
 - lays out each `actions/checkout` step in a scratch workspace: the change's files when the step's `ref` names the
   pull request head, or always for `pull_request`; otherwise the base branch's files;
-- runs each `run:` line with bash in that workspace, except `pip install` (skipped) and the `gh api` line that asks
-  GitHub for approvals (replaced by writing the approvers this simulation was told about to the same file).
+- runs each `run:` line with bash in that workspace, except `pip install` (skipped), the line that merges the base
+  branch into the change (skipped: these trees have no history, and the change's files are taken to be the result) and
+  the `gh api` line that asks GitHub for approvals (replaced by writing the approvers this simulation was told about to
+  the same file). Those two lines are tested by themselves, on real repositories and recorded answers, in
+  test_round2.py.
 
 `extra` words are added after each `done_check.py` on a run line (the mutant tests add --fast so that the suite does
 not start itself again from inside a copy). The run is simulated as a pull request: no `EVENT`, `HEAD_SHA` or other
@@ -57,6 +60,8 @@ def simulate(base: Path, change: Path, tmp: Path, approvers: tuple = (), extra: 
                 change_dir = dest
         elif step["run"] and not step["run"].startswith("pip install"):
             line = step["run"]
+            if " merge " in line:
+                continue
             if "gh api" in line:
                 wanted = re.search(r">\s*(\S+?)[;\s]", line)
                 (work / wanted.group(1)).write_text("".join(a + "\n" for a in approvers), encoding="utf-8")

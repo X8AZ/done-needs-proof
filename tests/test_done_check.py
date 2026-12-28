@@ -3,6 +3,7 @@
 
 import json
 import os
+import shutil
 import stat
 import subprocess
 import sys
@@ -30,6 +31,7 @@ def tree(tmp_path, claims, files=WORK, name="claims.json"):
     for rel, text in files.items():
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_text(text, encoding="utf-8")
+    tmp_path.mkdir(parents=True, exist_ok=True)
     f = tmp_path / name
     f.write_text(json.dumps({"claims": claims}), encoding="utf-8")
     return f
@@ -366,11 +368,13 @@ def test_the_control_is_applied_then_undone_exactly(tmp_path):
     work = tmp_path / "work.py"
     os.chmod(work, 0o754)
     os.utime(work, ns=(1_600_000_000_123_456_789, 1_600_000_000_123_456_789))
-    before = (work.read_bytes(), work.stat().st_mtime_ns, stat.S_IMODE(work.stat().st_mode))
+    before = (work.read_bytes(), stat.S_IMODE(work.stat().st_mode))
     assert dc.main(["--claims", str(f)]) == 0
     assert seen.read_text() == "def total():\n    return 4\n"                   # the command really saw the broken file
-    assert (work.read_bytes(), work.stat().st_mtime_ns, stat.S_IMODE(work.stat().st_mode)) == before
-    assert not (tmp_path / "work.py.done_check_backup").exists()
+    assert (work.read_bytes(), stat.S_IMODE(work.stat().st_mode)) == before
+    # Its time is new: with the old time, make and cargo keep what they built from the broken file (attack round 2).
+    assert work.stat().st_mtime_ns > (tmp_path / "seen.txt").stat().st_mtime_ns > 1_600_000_000_123_456_789
+    assert not dc.originals_of(tmp_path).exists()
     report = json.loads((tmp_path / "claims_report.json").read_text())
     assert report["results"][0]["control_run"]["broke"] == "'return 3' replaced by 'return 4' in work.py"
 
@@ -401,26 +405,32 @@ def test_the_control_is_undone_when_the_command_times_out_or_the_checker_is_inte
     monkeypatch.setattr(dc, "run_program", interrupted)
     with pytest.raises(KeyboardInterrupt):
         run(tmp_path, [claim()])
-    assert (tmp_path / "work.py").read_text() == WORK["work.py"] and not (tmp_path / "work.py.done_check_backup").exists()
+    assert (tmp_path / "work.py").read_text() == WORK["work.py"] and not dc.originals_of(tmp_path).exists()
 
 
-def test_a_backup_left_behind_stops_the_run_and_nothing_is_overwritten(tmp_path, capsys):
-    """Until 0.2 the backup was put back without asking. The author can commit a file of that name, so the checker
-    then graded the backup and destroyed the work. Now a person has to look."""
+def test_a_run_that_was_killed_stops_the_next_one_until_a_person_has_looked(tmp_path, capsys):
+    """The original is kept outside the tree, where the author's files cannot take its place, and is never put back
+    without asking."""
     f = tree(tmp_path, [claim(), claim(id="other", control={"file": "work.py"})])
-    backup = tmp_path / "work.py.done_check_backup"
-    os.rename(tmp_path / "work.py", backup)
+    keep = dc.originals_of(tmp_path)
+    with pytest.raises(KeyboardInterrupt):
+        with dc.altered(tmp_path, ["work.py"]) as write:
+            write("work.py", b"def total():\n    return 4\n")
+            assert f"0 is the original of {tmp_path / 'work.py'}" in (keep / "README.txt").read_text()
+            shutil.copytree(keep, tmp_path / "copy")
+            raise KeyboardInterrupt
+    assert (tmp_path / "work.py").read_text() == WORK["work.py"] and not keep.exists()          # stopped, not killed
     (tmp_path / "work.py").write_text("def total():\n    return 4\n")
+    shutil.move(tmp_path / "copy", keep)                                                        # as a killed run leaves it
     (tmp_path / "claims_report.json").write_text('{"counts": {"PASS": 99}}')
     assert dc.main(["--claims", str(f)]) == 2
     out = capsys.readouterr().out
-    assert "NOT GRADED" in out and "work.py.done_check_backup exists" in out and "PASS" not in out
-    assert (tmp_path / "work.py").read_text().endswith("return 4\n") and backup.read_text() == WORK["work.py"]
+    assert "NOT GRADED" in out and f"{keep} exists" in out and "PASS" not in out
+    assert (tmp_path / "work.py").read_text().endswith("return 4\n") and (keep / "0").read_text() == WORK["work.py"]
     assert not (tmp_path / "claims_report.json").exists()                   # no older report left to be believed
-    os.replace(backup, tmp_path / "work.py")                                # what the message tells the person to do
+    shutil.move(keep / "0", tmp_path / "work.py")                           # what the message tells the person to do
+    shutil.rmtree(keep)
     assert dc.main(["--claims", str(f)]) == 0
-    backup.symlink_to(tmp_path / "nowhere")
-    assert dc.main(["--claims", str(f)]) == 2
 
 
 def test_a_control_that_cannot_be_applied_is_unverified(tmp_path):
@@ -483,8 +493,15 @@ def test_under_the_control_a_test_must_fail_not_merely_stop_loading(tmp_path):
     suite = claim(cmd="python -m pytest -q -p no:cacheprovider tests", expect=None, expect_tests={"passed": 1})
     rc, r = run(tmp_path, [suite], files=TESTED)
     assert rc == 0 and r["g"]["verdict"] == "PASS"
-    rc, r = run(tmp_path, [dict(suite, control={"file": "work.py"})], files=TESTED)        # emptied: import error only
-    assert rc == 2 and "no test failed" in r["g"]["detail"]
+    renamed = {"file": "work.py", "find": "def total", "replace": "def other"}              # an import error, no more
+    rc, r = run(tmp_path, [dict(suite, control=renamed)], files=TESTED)                    # so the checker goes on
+    assert rc == 0 and "its functions do nothing" in r["g"]["control_run"]["broke"]
+    calls = dict(TESTED, **{"tests/test_work.py": "import work\n\ndef test_total():\n    work.total()\n"})     # ... and asserts nothing
+    for control in (renamed, dict(renamed, find="return 3", replace="raise ValueError")):
+        rc, r = run(tmp_path, [dict(suite, control=control)], files=calls)
+        assert rc == 2 and "still passes with work.py emptied" in r["g"]["detail"]
+    rc, r = run(tmp_path, [dict(suite, control={"file": "work.py"})], files=TESTED)
+    assert rc == 0 and "its functions do nothing" in r["g"]["control_run"]["broke"]
     lazy = dict(TESTED, **{"tests/test_work.py": "import work\n\ndef test_total():\n    assert True\n"})
     rc, r = run(tmp_path, [suite], files=lazy)                                             # imports it, tests nothing
     assert rc == 1 and "cannot fail" in r["g"]["detail"]
@@ -547,7 +564,7 @@ def test_a_changed_check_needs_approval(tmp_path, change):
 
 
 def test_an_unchanged_or_new_claim_needs_no_approval(tmp_path):
-    same = [claim(cmd=["python", "check.py"], tier="slow", timeout=5, author="a", reviewer=None)]
+    same = [claim(cmd=["python", "check.py"], tier="slow", timeout=5, reviewer=None)]
     assert run(tmp_path, [claim(), claim(id="new")], "--baseline", baseline(tmp_path, same))[0] == 0
     assert run(tmp_path, [claim()], "--baseline", str(tmp_path / "no_such_file.json"))[0] == 2
     assert run(tmp_path, [claim()], "--baseline", baseline(tmp_path, "not a list"))[0] == 2
@@ -1015,3 +1032,273 @@ def test_ignored_files_are_mentioned_beside_the_commit(tmp_path):
     (tmp_path / "__pycache__").mkdir()
     (tmp_path / "__pycache__" / "x.pyc").write_text("")
     assert "working files match it; 1 git-ignored" in dc.tree_state(tmp_path)[0]
+
+
+# ---- found by the third set of attackers (round 2, see CHECKER_RESULTS.md) ----------------------------------------
+
+def test_the_original_is_kept_where_no_check_can_see_it(tmp_path):
+    """A check that looks for the checker's traces instead of at the work passes under its control, and so fails."""
+    spy = "import os, sys\nprint('total 3')\nsys.exit(sorted(os.listdir('.')) != ['check.py', 'claims.json', 'work.py'] or sys.dont_write_bytecode)\n"
+    rc, r = run(tmp_path, [claim(control={"file": "work.py"})], files=dict(WORK, **{"check.py": spy}))
+    assert rc == 1 and "cannot fail" in r["g"]["detail"]
+
+
+def test_a_program_that_only_ends_early_has_not_seen_the_work(tmp_path):
+    says = dict(WORK, **{"check.py": "from work import total\ntotal()\nprint('total 3')\n"})
+    raises = {"file": "work.py", "find": "return 3", "replace": "raise ValueError"}
+    renamed = {"file": "work.py", "find": "def total", "replace": "def gone"}
+    for i, control in enumerate((raises, renamed)):
+        rc, r = run(tmp_path / f"a{i}", [claim(control=control)], files=says)
+        assert rc == 2 and "still passes with work.py emptied" in r["g"]["detail"]
+        rc, r = run(tmp_path / f"b{i}", [claim(control=control)])          # the same controls with a check that looks
+        assert rc == 0 and "its functions do nothing" in r["g"]["control_run"]["broke"]
+    rc, r = run(tmp_path / "c", [claim(cmd="python check.py", control={"file": "limits.json"})],
+                files=dict(WORK, **{"limits.json": '{"high": 9}', "check.py": "import json\njson.load(open('limits.json'))\nprint('total 3')\n"}))
+    assert rc == 2 and "JSONDecodeError" in r["g"]["detail"]
+
+
+def test_a_check_that_notices_only_that_the_file_was_edited(tmp_path):
+    size = dict(WORK, **{"check.py": "import os\nassert os.path.getsize('work.py') == 26\nprint('total 3')\n"})
+    longer = {"file": "work.py", "find": "return 3", "replace": "return 44"}
+    rc, r = run(tmp_path, [claim(control=longer)], files=size)
+    assert rc == 2 and "only gains a comment" in r["g"]["detail"]
+
+
+def test_the_breaks_of_the_checkers_own():
+    def last(name, text):
+        return dc.own_breaks(name, text)
+    code, values, empty = last("w.py", "RATE = 2\n\n\nclass A:\n    n = 'x'\n\n    def f(self):\n        return RATE\n")
+    assert "return None" in code[0] and "RATE = 2" in code[0] and "RATE = 3" in values[0] and "n = 'x_'" in values[0]
+    assert empty[0] == "" and empty[2]                                         # an empty program shows too little ...
+    numbers, words, empty = last("d.json", '{"a 1": 10, "b": ["x", true]}')
+    assert json.loads(numbers[0]) == {"a 2": 21, "b": ["x", True]} and json.loads(words[0]) == {"a 1": 10, "b": ["x_", False]}
+    assert not empty[2]                                                        # ... an empty table may be a real answer
+    assert [t for t, *_ in last("README.md", "pip 1\n")] == [""] and last("d.csv", "a,1.5e3\n")[0][0] == "a,2.6e3\n"
+
+
+def test_an_edit_of_the_assertion_is_not_a_control(tmp_path):
+    files = dict(WORK, **{"checks.py": "def good(v):\n    assert v == 3\n", "check.py":
+                          "from checks import good\nfrom work import total\ngood(total())\nprint('total 3')\n"})
+    rc, r = run(tmp_path, [claim(control={"file": "checks.py", "find": "== 3", "replace": "== 4"})], files=files)
+    assert rc == 2 and "edits an assertion" in r["g"]["detail"]
+
+
+def test_a_linter_may_be_shown_broken_code(tmp_path):
+    broken = {"file": "work.py", "find": "def total():", "replace": "def total(:"}
+    assert run(tmp_path, [claim(cmd="python -m compileall -q .", expect=None, expect_empty=True, control=broken)])[0] == 0
+
+
+def test_a_summary_counts_whatever_evidence_was_asked_for():
+    assert "1 skipped" in dc.grade({"expect": "ok"}, 0, "ok\n3 passed, 1 skipped in 0.1s")[1]
+    assert "1 skipped" in dc.grade({"expect_empty": True}, 0, "", "Ran 2 tests in 0.1s\n\nOK (skipped=1)\n")[1]
+    assert "1 failed" in dc.grade({"expect": "ok", "expect_exit": 1}, 1, "ok\n1 failed in 0.1s")[1]
+    assert dc.grade({"expect": "ok"}, 0, "ok\n3 passed in 0.1s") == ("PASS", "")
+    assert dc.grade({"expect": "ok"}, 0, "ok\n2 failed attempts, then 1 skipped") == ("PASS", "")       # a sentence, no summary
+    assert "crash" in dc.grade({"expect": "ok", "expect_exit": 1}, 1, "ok\nTraceback (most recent call last):\nValueError\n")[1]
+
+
+@pytest.mark.parametrize("line, counts", [
+    ("test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 3 filtered out; finished in 0.01s", {"passed": 1, "skipped": 2, "deselected": 3}),
+    ("Tests:       1 failed, 2 skipped, 1 todo, 4 passed, 8 total", {"passed": 4, "failed": 1, "skipped": 3}),
+    ("4 passed, 2 subtests passed, 1 subtests skipped in 0.1s", {"passed": 4, "skipped": 1}),
+    ("4 passed, 2 quarantined in 0.1s", {"passed": 4, "skipped": 2}),                   # a word nobody knows is not a pass
+    ("Test Suites: 3 passed, 3 total", {})])
+def test_what_other_runners_call_it(line, counts):
+    zero = dict.fromkeys(dc.COUNTED, 0)
+    assert dc.test_counts(line + "\n") == dc.test_counts("", line + "\n") == {**zero, **counts}
+
+
+def test_the_last_word_is_the_runners_only_if_the_runner_was_started():
+    out = "41 passed in 0.5s\n2 passed in 0.1s\n"
+    want = {"expect_tests": {"passed": 42}}
+    assert "2 tests passed" in dc.grade(dict(want, cmd="python -m pytest -q"), 0, out)[1]
+    assert dc.grade(dict(want, cmd="python all_suites.py"), 0, out) == ("PASS", "")
+
+
+def test_known_failures_are_known_by_name():
+    c = {"cmd": "python -m pytest", "expect_exit": 1, "expect_tests": {"passed": 2, "failed": ["t.py::a", "t.py::b"]}}
+    lines = "FAILED t.py::a - assert 1 == 2\nFAILED t.py::{}\n2 failed, 2 passed in 0.1s\n"
+    assert dc.grade(c, 1, lines.format("b")) == ("PASS", "")
+    assert dc.grade(c, 1, "FAILED t.py::a\n1 failed, 3 passed in 0.1s\n") == ("PASS", "")                # one was repaired
+    assert "not among the known failures: t.py::c" in dc.grade(c, 1, lines.format("c"))[1]
+    assert "names 1 of them" in dc.grade(c, 1, "FAILED t.py::a\n2 failed, 2 passed in 0.1s\n")[1]
+    assert problems(expect=None, expect_tests={"passed": 1, "failed": ["t.py::a"]}) == []
+    assert all(problems(expect=None, expect_tests={"passed": 1, "failed": f}) for f in (2, [], ["a\nb"], [3]))
+
+
+@pytest.mark.parametrize("options, left_out", [("--ignore=a.py", True), ("-o python_files=a.py", True), ("--lf", True), ("-k name", False),
+                                               ("-o console_output_style=classic", False), ("--tb=short", False)])
+def test_options_that_leave_tests_out_silently(options, left_out):
+    c = dict(cmd="python -m pytest -q " + options, expect=None)
+    assert any("leaves tests out" in p for p in problems(expect_tests={"passed": 1}, **c)) == left_out
+    assert problems(expect_tests={"passed": 1, "deselected": 2}, **c) == []
+
+
+@pytest.mark.parametrize("cmd, word", [
+    ("python lint.py src/*.py", "shell syntax"), ("python a.py $HOME", "shell syntax"), ("python a.py '$HOME' 'a*'", ""),
+    (["python", "a.py", "*"], ""), ("env -u X python a.py", "only set variables"), ("env X=1 python a.py", ""),
+    ("env PYTEST_ADDOPTS=-x python a.py", "PYTEST_ADDOPTS"), (["python", "-c", "from os import system as s; s('x')"], "inline shell"),
+    (["python", "-c", "import subprocess as s; s.run('x', shell=1)"], "inline shell"),
+    (["python", "-c", "import subprocess, sys; subprocess.run([sys.executable, 'a.py'], check=True)"], ""),
+    (["python", "-c", "import subprocess; subprocess.run(['bash', '-ec', 'x'])"], "inline shell"),
+    (["python", "-c", "exec('import ' + 'os')"], "inline shell"), (["python", "-c", "exec(open('a.py').read())"], ""),
+    (["python", "-c", "from os import path; print(path.sep)"], ""),
+    (["perl", "-e", "print `x`"], "inline shell"), (["perl", "-e", "print 1"], ""), (["git", "-c", "alias.x=!sh", "x"], "inline shell"),
+    ("git diff --exit-code", "checker's own edit"), ("git log -1", ""), ("python a.py " + "a " * 60_000, "longer than")])
+def test_a_command_is_what_it_looks_like(cmd, word):
+    found = " ".join(problems(cmd=cmd))
+    assert (word in found) if word else (found == ""), found
+
+
+def test_a_control_is_not_what_the_command_runs_under_another_name():
+    for cmd in ("python -mcheck", ["python", "-c", "import check"], ["python", "-c", "from runpy import run_path; run_path('check.py')"],
+                ["prove", "--exec=check.py"], "python -m unittest check.T.test_a"):
+        assert any("what the command itself runs" in p for p in problems(cmd=cmd, control={"file": "check.py"})), cmd
+
+
+def test_values_that_used_to_crash_or_hang_the_reader(monkeypatch):
+    assert "above zero" in problems(timeout=10 ** 400)[0] and dc.timeout_of({"timeout": 1e300}) is None
+    assert "half a character" in problems(control=dict(CONTROL, replace="\ud800"))[0]
+    monkeypatch.setattr(dc, "PATTERN_SECONDS", 1)
+    assert "did not finish" in problems(expect=None, expect_regex="(?:a?|b?){40}(?!)|total 3")[0]
+    monkeypatch.setattr(dc, "READ_SECONDS", -1)
+    assert "stopped" in dc.validate({"claims": [claim()]})[0]
+
+
+def test_the_whole_sentence_and_a_plain_id(tmp_path, capsys):
+    sentence = "total() returns 3 " + "in every one of the many cases " * 6 + "but one"
+    assert run(tmp_path, [claim(claim=sentence.replace(" but", " " * 30 + "but"))])[0] == 0
+    assert sentence in capsys.readouterr().out
+    for name in ("g  PASS", "x" * 61, "g\u3164"):
+        assert "missing id" in problems(id=name)[0]
+
+
+def test_who_wrote_and_who_reviews_is_remembered(tmp_path):
+    before = [claim(author="ann", reviewer="bob")]
+    for i, now in enumerate((claim(author="ann"), claim(author="zed", reviewer="bob"))):
+        rc, r = run(tmp_path / str(i), [now], "--approved-by", "ann", "--baseline", baseline(tmp_path, before))
+        assert rc == 2 and "awaiting review" in r["g"]["detail"]
+        assert run(tmp_path / str(i), [now], "--approved-by", "bob", "--baseline", baseline(tmp_path, before))[0] == 0
+    assert run(tmp_path, [claim(claim="new words")], "--approved-by", "ann", "--author", "Ann", "--baseline", baseline(tmp_path, [claim()]))[0] == 2
+    assert run(tmp_path, [claim()], "--require-review", "--approved-by", "bob")[0] == 2                     # who is the author?
+    assert run(tmp_path, [claim()], "--require-review", "--approved-by", "bob", "--author", "ann")[0] == 0
+
+
+def test_names_that_look_alike():
+    same = ["alice", "\u0430lice", "alice\ufe0f", "AL\u0406CE", "a1ice", "ali\u0301ce", "\uff41lice"]
+    assert len({dc.norm_name(n) for n in same}) == 1
+    assert "one alphabet" in problems(author="\u0430lice")[0] and problems(author="\u0410\u043d\u043d\u0430") == []
+
+
+def test_a_command_that_changes_the_tree_ends_the_run(tmp_path):
+    writes = dict(WORK, **{"check.py": WORK["check.py"] + "open('answers.txt', 'a').write('x')\nopen('log.txt', 'a').write('x')\n", "answers.txt": "3"})
+    rc, r = run(tmp_path, [claim(), claim(id="next")], files=writes)
+    assert rc == 2 and "changed files of the tree" in r["g"]["detail"] and "answers.txt" in r["g"]["detail"] and "log.txt" not in r["g"]["detail"]
+    assert "not graded" in r["next"]["detail"]
+    git(tmp_path, "init", "-q")
+    (tmp_path / "answers.txt").write_text("3")
+    git(tmp_path, "add", "work.py", "check.py", "answers.txt", "claims.json")
+    git(tmp_path, "commit", "-qm", "work")
+    once = "import os\nassert open('answers.txt').read() in ('3', '3x', '3xx')\n"
+    assert run(tmp_path, [claim(), claim(id="next")], "--committed", files=dict(writes, **{"check.py": once + writes["check.py"]}))[0] == 0
+
+
+def test_an_untracked_check_named_as_a_module_or_by_its_folder(tmp_path):
+    suite = claim(cmd="python -m pytest -q -p no:cacheprovider tests", expect=None, expect_tests={"passed": 1})
+    tree(tmp_path, [suite], dict(TESTED, **{"tools/__init__.py": "", "tests/note.txt": "x"}))
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", "work.py", "tools", "claims.json", "tests/note.txt")
+    git(tmp_path, "commit", "-qm", "work")
+    assert "tests/test_work.py is not committed" in run(tmp_path, [suite], files=TESTED)[1]["g"]["detail"]
+    tool = {"tools/check.py": "from work import total\nprint('total', total())\n", ".gitignore": "tools/check.py\n"}
+    assert "tools/check.py is not committed" in run(tmp_path, [claim(cmd="python -m tools.check")], files=tool)[1]["g"]["detail"]
+
+
+ONE = {"work.py": WORK["work.py"], "tests/test_a.py": "from work import total\n\ndef test_a():\n    assert total() == 3\n"}
+
+
+@pytest.mark.parametrize("files, change, sub, cmd, flagged", [
+    ({"p/work.py": WORK["work.py"], "tools/check.py": "print(1)\n"}, {"tools/check.py": "print(2)\n"}, "p", "python ../tools/check.py", "tools/check.py"),
+    ({**{"p/" + k: v for k, v in ONE.items()}, "pytest.ini": "[pytest]\n"}, {"conftest.py": ""}, "p", "python -m pytest tests", "conftest.py (new)"),
+    (ONE, {"pytest/__init__.py": ""}, ".", "python -m pytest tests", "pytest/__init__.py (new)"),
+    (ONE, {"tests/test_a/__init__.py": ""}, ".", "python -m pytest tests", "tests/test_a/__init__.py (new)"),
+    ({**ONE, "pytest.ini": "[pytest]\npython_files = check_*.py\n", "v/check_a.py": "def test_x(): assert 1\n"}, {"v/check_a.py": ""}, ".", "python -m pytest", "v/check_a.py"),
+    ({**ONE, "rules.py": "", "pytest.ini": "[pytest]\naddopts = -p rules\n"}, {"rules.py": "X = 1\n"}, ".", "python -m pytest tests", "rules.py"),
+    ({"tests.py": "", "work.py": ""}, {"tests.py": "x = 1\n"}, ".", "python all.py", "tests.py"),
+    ({"run.py": "open('list.yaml')", "list.yaml": "- phys/mass.py\n", "phys/mass.py": "", "phys/other.py": ""}, {"phys/mass.py": "x\n", "phys/other.py": "x\n"},
+     ".", "python run.py", "phys/mass.py"),
+    ({**ONE, "tests/test_a.py": "CODE = '''\nfrom accept import good\n'''\n", "accept.py": ""}, {"accept.py": "x = 1\n"}, ".", "python -m pytest tests", "accept.py"),
+    ({"kit/__init__.py": "from .near import close\nfrom .far import away\n", "kit/near.py": "", "kit/far.py": "", "kit/work.py": "",
+      "tests/test_a.py": "from kit import close\n"}, {"kit/near.py": "x = 1\n", "kit/far.py": "x = 1\n"}, ".", "python -m pytest tests", "kit/near.py"),
+    ({"work.py": 'def f():\n    """\n    >>> f()\n    3\n    """\n'}, {"work.py": 'def f():\n    """\n    >>> f()\n    4\n    """\n'}, ".",
+     "python -m pytest --doctest-modules", "work.py (the tests inside it)"),
+    ({"Cargo.toml": "", "work.py": ""}, {"Cargo.toml": "x"}, ".", "cargo test", "Cargo.toml")])
+def test_what_an_edit_needs_approval_for(tmp_path, files, change, sub, cmd, flagged):
+    c = claim(cmd=cmd, control={"file": "kit/work.py" if "kit/work.py" in files else "work.py"})
+    old, new = tmp_path / "old" / "x", tmp_path / "new" / "x"
+    tree(old, [c], files)
+    tree(new, [c], {**files, **change})
+    for t in (old, new):
+        tree(t / sub, [c], {})
+    changed = {}
+    dc.compare(old / sub, new / sub, None, None, [c], [c], "claims.json", changed)
+    assert f"edited since the baseline ({flagged})" in changed.get("g", ""), changed
+
+
+def test_new_test_files_are_free_unless_the_old_tests_need_them(tmp_path):
+    suite = claim(cmd="python -m pytest -q -p no:cacheprovider tests", expect=None, expect_tests={"passed": 1},
+                  control={"file": "work.py", "find": "'a'", "replace": "'b'"})
+    files = {"work.py": "def total():\n    return 3\n\n\ndef name():\n    return 'a'\n", "tests/test_a.py":
+             "from work import name, total\n\ndef test_a():\n    assert total() == 3 and name() == 'a'\n"}
+    tree(tmp_path / "old", [suite], files)
+    extra = {"tests/test_0.py": "def test_0():\n    assert True\n"}
+    assert run(tmp_path / "a", [suite], "--baseline", str(tmp_path / "old"), files={**files, **extra})[0] == 0
+    patch = {"work.py": files["work.py"].replace("3", "5"), "tests/test_0.py": "import work\nwork.total = lambda: 3\n"}
+    rc, r = run(tmp_path / "b", [suite], "--baseline", str(tmp_path / "old"), files={**files, **patch})
+    assert rc == 2 and "passes only with test files added" in r["g"]["detail"]
+    assert (tmp_path / "b" / "tests" / "test_0.py").read_text() == patch["tests/test_0.py"]            # put back
+
+
+def test_an_ignored_virtual_environment_is_not_compared(tmp_path):
+    tree(tmp_path / "old", [claim()], WORK)
+    rc = run(tmp_path / "new", [claim()], files={**WORK, ".gitignore": "env/\n"})[0]
+    tree(tmp_path / "new" / "env", [], {"pyvenv.cfg": "", "conftest.py": ""})
+    assert rc == 0 and "env/conftest.py" in dc.files_of(tmp_path / "new")                             # not in a checkout
+    git(tmp_path / "new", "init", "-q")
+    assert "env/conftest.py" not in dc.files_of(tmp_path / "new")
+
+
+def test_a_linked_claims_folder_is_refused(tmp_path, monkeypatch, capsys):
+    tree(tmp_path / "trusted", [claim()], WORK)
+    (tmp_path / "change").symlink_to("trusted")
+    monkeypatch.chdir(tmp_path)
+    assert dc.main(["--claims", "change/claims.json"]) == 1 and "symbolic link" in capsys.readouterr().out
+    assert dc.main(["--claims", "trusted/claims.json"]) == 0
+
+
+def test_whatever_carries_a_name_in_the_tree_is_not_waited_for(tmp_path):
+    """A pipe, or a link to a device that never ends, among the files of the change."""
+    tree(tmp_path / "old", [claim()], {**WORK, "a.py": ""})
+    tree(tmp_path / "new", [claim()], WORK)
+    os.symlink("/dev/zero", tmp_path / "new" / "a.py")
+    os.symlink("/dev/zero", tmp_path / "new" / "test_z.py")
+    os.mkfifo(tmp_path / "new" / "pipe.py")
+    p = subprocess.run([PY, CHECKER, "--claims", tmp_path / "new" / "claims.json", "--baseline", tmp_path / "old"], capture_output=True, text=True, timeout=60)
+    assert p.returncode in (0, 2) and os.readlink(tmp_path / "new" / "test_z.py") == "/dev/zero", p.stdout + p.stderr
+    os.unlink(tmp_path / "new" / "claims.json")
+    os.mkfifo(tmp_path / "new" / "claims.json")
+    p = subprocess.run([PY, CHECKER, "--claims", tmp_path / "new" / "claims.json"], capture_output=True, text=True, timeout=60)
+    assert p.returncode == 1 and "not a regular file" in p.stdout
+
+
+def test_a_file_nested_too_deeply_to_take_apart(tmp_path):
+    deep = "X = " + "+".join(["1"] * 5000) + "\n" + WORK["work.py"]
+    rc, r = run(tmp_path, [claim(control={"file": "work.py"})], files=dict(WORK, **{"work.py": deep}))
+    assert rc == 2 and "nested too deeply" in r["g"]["detail"]
+
+
+def test_not_even_the_future_module_is_loaded_from_beside_the_checker(tmp_path):
+    copy = shutil.copy(CHECKER, tmp_path / "done_check.py")
+    (tmp_path / "__future__.py").write_text("raise SystemExit('planted')\n")
+    p = subprocess.run([PY, copy, "--version"], capture_output=True, text=True, cwd=tmp_path)
+    assert p.returncode == 0 and "planted" not in p.stderr, p.stderr

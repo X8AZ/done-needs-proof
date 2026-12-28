@@ -67,7 +67,7 @@ def build(folder: Path, files: dict | None = None, claims: list | None = None, r
     return folder
 
 
-def check(tree: Path, *args: str, env: dict | None = None, checker: Path = CHECKER, timeout: int = 300) -> Run:
+def check(tree: Path, *args: str, env: dict | None = None, checker: Path = CHECKER, timeout: int = 900) -> Run:
     """Run the checker the way a reviewer would: their copy of done_check.py against the tree's claims.json."""
     report = tree / "claims_report.json"
     if report.exists():

@@ -1,6 +1,6 @@
 # Skill: "done" needs proof (verification for AI coding agents in research software)
 
-Version 0.2. Paste this section into your repository's AGENTS.md, CLAUDE.md or SKILL.md. Any coding agent that reads
+Version 0.3. Paste this section into your repository's AGENTS.md, CLAUDE.md or SKILL.md. Any coding agent that reads
 those files will follow it. Licence: CC BY 4.0.
 
 ## Rules for the agent
@@ -31,7 +31,7 @@ those files will follow it. Licence: CC BY 4.0.
 - `python done_check.py` re-runs every claim; exit code 0 means all pass, 1 means any fail, 2 means anything could
   not be checked. Run **your own copy** of `done_check.py`, not the one that arrives with the agent's change, and
   read `THREAT_MODEL.md` for what a PASS does and does not tell you.
-- A reviewer's run looks like `python done_check.py --baseline <checkout of the previous version> --approved-by <your name>`:
+- A reviewer's run looks like `python done_check.py --baseline <checkout of the previous version> --author <the agent> --approved-by <you>`:
   you, not the claims file, say who has reviewed the change, and removed claims or edited tests are listed for you.
 - The GitHub Action in `.github/workflows/done-check.yml` runs the base branch's checker on every pull request, so
   a claim that no longer reproduces, or that was quietly removed, blocks the merge.

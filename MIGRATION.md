@@ -40,7 +40,29 @@ Added in 0.2.1, after a second set of attacks (`CHECKER_RESULTS.md`, "Round 1"):
 - A claims file that is a symbolic link, output over 5 MB, and a pattern that runs for more than 10 seconds are not graded.
 - Commands get an empty cache for Python's compiled files, so the first import of a large package is slower.
 
-Other behaviour that changed:
+Added in 0.3.0, after a third set of attacks (`CHECKER_RESULTS.md`, "Round 2"). What may need a change in your files:
+
+| If a claim ... | then |
+|---|---|
+| has `*`, `?`, `$NAME`, `~` or `{a,b}` in a `cmd` written as text | write the names out, or write `cmd` as a list if the program itself should get those characters. No shell ever filled them in. |
+| asks for a printed line (`expect`, `expect_regex`, `expect_empty`) while its command runs tests | it now also fails if a test in the summary failed or was skipped. Use `expect_tests` and allow what you mean to allow. |
+| states known failures by number (`"expect_exit": 1` and a pattern such as `2 failed, .*`) | name them: `"expect_tests": {"passed": 40, "failed": ["tests/test_a.py::test_x"]}`. pytest prints the names it needs by default (`-rf`). |
+| runs pytest with `--ignore`, `--lf`, `-o python_files=...`, or unittest with `-k` | add `"deselected": N` to `expect_tests`, or name the tests to run. |
+| starts a shell from `python -c`, `perl -e`, `git -c`, `npx -c`, or uses `env -u` / `env -i` | move it into a committed script. |
+| uses `git diff` or `git status` as its check | a control edits a file, so git is always red under it. Check the content instead. |
+| has a control that raises an error, or renames a function | still fine, but the checker then also tries a break of its own (functions that return nothing), and the claim must go red under that too. |
+| has an id with spaces, or longer than 60 characters | shorten it. |
+| has a command that rewrites tracked files with other content | it is UNVERIFIED, and later claims are not graded. Write to a new file, or grade with `--committed`, where every claim gets its own copy. |
+
+- `--author NAMES` says who made the change, whatever the claims file says; `--require-review` now needs an author from
+  either. Dropping or changing `author` or `reviewer` since the baseline needs approval.
+- The original of a file broken on purpose is kept in the system's temporary folder, not beside it, and files called
+  `*.done_check_backup` mean nothing any more. After a run that was killed, the next one says where the original is.
+- A control file has a new modification time after the run (its content and permissions are unchanged).
+- The workflow file changed: it merges the base branch before grading, counts each reviewer's last decision, and only
+  those of owners, members and collaborators. Copy it again if you use it.
+
+Other behaviour that changed in 0.2:
 
 - Environment variables whose names look secret (TOKEN, SECRET, PASSWORD, KEY, AUTH, ...) are not passed to commands
   and their values are removed from the report. `--pass-env NAME` passes one.

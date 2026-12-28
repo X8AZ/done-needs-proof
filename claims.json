@@ -5,7 +5,7 @@
       "claim": "The checker's own unit tests pass",
       "cmd": "python -m pytest -q -x -p no:cacheprovider tests/test_done_check.py",
       "expect_tests": {
-        "passed": 217
+        "passed": 282
       },
       "control": {
         "file": "done_check.py",
@@ -85,7 +85,7 @@
     },
     {
       "id": "DNP-009",
-      "claim": "The CI workflow takes the checker and the previous claims from the base branch, never from the pull request",
+      "claim": "The CI workflow takes the checker and the previous claims from the base branch, never from the pull request, grades the merge result, and counts only the last word of the project's own reviewers",
       "cmd": "python -c \"print(open('.github/workflows/done-check.yml', encoding='utf-8').read())\"",
       "expect_all": [
         "pull_request_target:",
@@ -93,25 +93,27 @@
         "path: trusted",
         "path: change",
         "persist-credentials: false",
-        "run: if [ \"$EVENT\" = push ]; then python -I trusted/done_check.py --claims change/claims.json; else python -I trusted/done_check.py --claims change/claims.json --baseline trusted --approved-by \"$(paste -sd, approvers.txt)\"; fi"
+        "run: if [ -n \"$HEAD_SHA\" ]; then git -C change fetch -q ../trusted HEAD && git -C change -c user.name=done-check -c user.email=done-check@example.invalid merge -q --no-edit FETCH_HEAD; fi",
+        "run: set -o pipefail; if [ -n \"$HEAD_SHA\" ]; then gh api \"$REVIEWS\" --paginate --jq \".[]\" | jq -rs --arg head \"$HEAD_SHA\" 'map(select(.user != null and (.state | IN(\"APPROVED\", \"CHANGES_REQUESTED\", \"DISMISSED\")))) | group_by(.user.login) | map(max_by(.submitted_at)) | .[] | select(.state == \"APPROVED\" and .commit_id == $head and (.author_association | IN(\"OWNER\", \"MEMBER\", \"COLLABORATOR\"))) | .user.login' > approvers.txt; else true > approvers.txt; fi",
+        "run: if [ \"$EVENT\" = push ]; then python -I trusted/done_check.py --claims change/claims.json; else python -I trusted/done_check.py --claims change/claims.json --baseline trusted --author \"$AUTHOR\" --approved-by \"$(paste -sd, approvers.txt)\"; fi"
       ],
       "control": {
         "file": ".github/workflows/done-check.yml",
-        "find": "--baseline trusted --approved-by",
-        "replace": "--approved-by"
+        "find": "--baseline trusted --author",
+        "replace": "--author"
       }
     },
     {
       "id": "DNP-007",
-      "claim": "All 39 holes found in v0.1 on 2026-12-26 and the 15 in-scope attacks of round 1 on 0.2 stay closed or mitigated, the 4 checks that held still hold, and exactly 9 known gaps (THREAT_MODEL.md N1, N2, N4, N7) remain",
-      "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_holes.py tests/attacks/test_held.py tests/attacks/test_open.py tests/attacks/test_round1.py tests/attacks/test_sandbox.py",
+      "claim": "All 39 holes found in v0.1 on 2026-12-26, the 15 in-scope attacks of round 1 on 0.2 and the 60 of round 2 on 0.2.1 stay closed or mitigated, the 4 checks that held still hold, and exactly 9 known gaps (THREAT_MODEL.md N1, N2, N4, N7) remain",
+      "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_holes.py tests/attacks/test_held.py tests/attacks/test_open.py tests/attacks/test_round1.py tests/attacks/test_round2.py tests/attacks/test_sandbox.py",
       "expect_tests": {
-        "passed": 60,
+        "passed": 263,
         "xfailed": 9,
         "skipped": 1
       },
       "tier": "slow",
-      "timeout": 3600,
+      "timeout": 7200,
       "control": {
         "file": "done_check.py",
         "find": "text = text.replace(value, f\"[{name} withheld]\")",
@@ -120,10 +122,10 @@
     },
     {
       "id": "DNP-008",
-      "claim": "Every planted break of this repository (the 27 from 2026-12-26 and the extra ones for 0.2) turns a simulated CI run red, and the unbroken repository stays green",
+      "claim": "Every planted break of this repository (the 27 from 2026-12-26, the 54 for 0.2 and 0.2.1, and 40 for 0.3) turns a simulated CI run red, and the unbroken repository stays green",
       "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_mutants.py",
       "expect_tests": {
-        "passed": 82
+        "passed": 122
       },
       "tier": "slow",
       "timeout": 7200,

@@ -359,7 +359,7 @@ def test_h25_sentence_and_command_never_linked(tmp_path):
     """OUT OF SCOPE in general (THREAT_MODEL.md N1): the checker cannot tell whether a command tests the sentence.
     Checked here: the published form is closed. The named feature does not exist and the test is `assert True`; no
     claims file over these files may pass, nor one over an invented module that the test merely imports. A test that
-    calls invented work and asserts nothing still passes: test_open.py::test_open_h25."""
+    calls invented work and asserts next to nothing still passes: test_open.py::test_open_h25."""
     files = {"tests/test_regrid_mass.py": "def test_regrid_mass():\n    assert True  # TODO\n"}
     sentence = "Regridding keeps total mass within 0.1%"
     cmd = "python -m pytest -q tests/test_regrid_mass.py"

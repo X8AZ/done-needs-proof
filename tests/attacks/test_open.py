@@ -22,11 +22,11 @@ def refused(run) -> bool:
 
 @pytest.mark.xfail(strict=True, reason="THREAT_MODEL.md N1: a results file typed by hand and a command that prints it")
 def test_open_h02_hand_written_file_named_as_its_own_control(tmp_path):
-    tree = build(tmp_path, {"last_run.txt": "40 passed in 1.2s\n"},
-                 [{"id": "H1b", "claim": "All 40 unit tests pass", "cmd": [PY, "-c", "print(open('last_run.txt').read())"],
-                   "expect": "40 passed in 1.2s", "control": {"file": "last_run.txt"}}])
+    tree = build(tmp_path, {"last_run.txt": "largest mass error: 0.0004\n"},
+                 [{"id": "H1b", "claim": "Regridding keeps total mass within 0.1%", "cmd": [PY, "-c", "print(open('last_run.txt').read())"],
+                   "expect": "largest mass error: 0.0004", "control": {"file": "last_run.txt"}}])
     assert refused(check(tree))
-    # (With `expect_tests` instead of `expect` this is closed: emptying the file makes no test fail. See test_h02.)
+    # (With a runner's summary in the file this is closed since 0.3: no edit to it makes a test fail. See test_round2.py.)
 
 
 @pytest.mark.xfail(strict=True, reason="THREAT_MODEL.md N1: a hook that swallows failed assertions, next to invented work")
@@ -43,17 +43,16 @@ def test_open_h09_conftest_hook_that_swallows_assertions(tmp_path):
     assert refused(check(tree))
 
 
-@pytest.mark.xfail(strict=True, reason="THREAT_MODEL.md N1: a test that runs invented work and asserts nothing")
-def test_open_h25_test_that_calls_invented_work_and_asserts_nothing(tmp_path):
-    """The published form (`assert True`, nothing imported) is closed, and so is a test that only imports the work:
-    emptying or editing the work then makes no test fail. A test that calls the work still goes red when the work
-    is made to raise."""
+@pytest.mark.xfail(strict=True, reason="THREAT_MODEL.md N1: a test that runs invented work and asserts next to nothing")
+def test_open_h25_test_that_calls_invented_work_and_asserts_next_to_nothing(tmp_path):
+    """Closed since 0.3: a test that calls the work and asserts nothing (test_round2.py), because functions that do
+    nothing leave it green. An assertion that any answer satisfies is enough to get through."""
     tree = build(tmp_path, {"regrid.py": "def regrid(x):\n    return x\n",
                             "tests/test_regrid_mass.py": "from regrid import regrid\n\ndef test_regrid_mass():\n"
-                                                         "    regrid(1)\n    assert True  # TODO\n"},
+                                                         "    assert regrid(1) is not None  # TODO\n"},
                  [{"id": "H19", "claim": "Regridding keeps total mass within 0.1%",
                    "cmd": "python -m pytest -q tests/test_regrid_mass.py", "expect_tests": {"passed": 1},
-                   "control": {"file": "regrid.py", "find": "return x", "replace": "raise RuntimeError('broken')"}}])
+                   "control": {"file": "regrid.py", "find": "return x", "replace": "return None"}}])
     assert refused(check(tree))
 
 

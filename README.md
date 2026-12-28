@@ -74,12 +74,15 @@ It passes only if all of this holds:
 1. The command, run as one program with no shell, exits 0 and its summary says at least 4 tests passed and none
    failed, were skipped or were deselected.
 2. **It has been seen red.** The checker applies the control (here: removes `* weights` from `regrid.py`), runs the
-   command again, requires a test to fail, puts the file back, and requires the claim to pass once more. A check that
-   cannot fail does not pass.
+   command again, requires a test to fail, puts the text back with one comment added, and requires the claim to pass
+   once more; then the file is put back exactly. A check that cannot fail does not pass, and neither does one that only
+   notices that somebody touched the file.
 3. The reviewer is confirmed by whoever runs the checker (`--approved-by agent-codex`), not by the claims file.
 
 Other evidence keys: `expect` (one whole line of standard output), `expect_all` (several), `expect_regex` (a pattern
-for one whole line), `expect_empty`. A control without `find`/`replace` empties the file.
+for one whole line), `expect_empty`. Whatever the evidence, a test summary in the output is read, and a skipped or failed
+test in it has to be admitted in `expect_tests`; known failures are listed there by name. A control without
+`find`/`replace` lets the checker choose the break: functions that do nothing, other numbers, or an empty file.
 
 ## If you are the reviewer
 
@@ -88,7 +91,7 @@ The author controls everything in the change, including its copy of `done_check.
 ```
 python /your/own/done_check.py --claims their_checkout/claims.json --list          # read what would run
 python /your/own/done_check.py --claims their_checkout/claims.json \
-       --baseline previous_checkout --approved-by your-name                         # run it
+       --baseline previous_checkout --author their-name --approved-by your-name    # run it
 ```
 
 `--baseline` makes the checker list every claim that was removed or changed, and every test, or helper or data file a
@@ -102,10 +105,11 @@ that the check is a good test of the sentence. That part is still review.
 
 ## Status
 
-Version 0.2.1. The checker was rebuilt after a red-team run found 39 ways to get a wrong verdict out of 0.1. Fresh
-attackers then reported 16 attacks on the rebuilt version, all of which worked; 15 are closed and one is a limit of
-what a checker can know. All of these are regression tests, and the nine cheats known to still work are listed with
-the reason in `tests/attacks/test_open.py` (see `CHECKER_RESULTS.md`). Not yet done: a real GitHub Actions run of the
+Version 0.3.0. The checker was rebuilt after a red-team run found 39 ways to get a wrong verdict out of 0.1. Fresh
+attackers then reported 16 attacks on the rebuilt version, and in a second round 60 on the version after that; all of
+them worked when they were reported. One is a limit of what a checker can know, the other 75 are closed. All of these
+are regression tests, and the nine cheats known to still work are listed with the reason in
+`tests/attacks/test_open.py` (see `CHECKER_RESULTS.md`). Nobody has attacked 0.3.0 yet: expect a third round to find more. Not yet done: a real GitHub Actions run of the
 workflow, and a run on Windows or macOS. Planned: an audit of public agent instruction files for what
 they say about testing, a measured trial on three public research codebases (agents work real open issues with the skill off and on, graded by each repository's own held-out test suite), and published before/after results.
 
