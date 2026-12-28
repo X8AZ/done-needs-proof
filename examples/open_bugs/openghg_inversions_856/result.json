@@ -272,5 +272,50 @@
     "Kinds of missing value are not told apart: None and nan in the same place now count as equal, and so do two arrays with nothing but missing values, whatever their type.",
     "No real inversion with missing metadata was run."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "patch_changed": true,
+    "corrected": [
+      "patch.diff: the first version refused a repeated structured array (records) that the code before it accepted, because pd.isnull raises TypeError on one. The shape check now also sends such arrays to the old comparison. No line was added.",
+      "NOTE.md now says that openspec/specs/rhime-model-composition/spec.md, and its copy in the open change register-and-persist-prior-parameters, describe this bug as a known limitation and go out of date. The patch leaves them alone because AGENTS.md asks for a developer's agreement before specifications change.",
+      "NOTE.md now says that a complex number with nan in one part counts as missing.",
+      "review_inputs.py and claim OPENGHG-INVERSIONS-856-4 added."
+    ],
+    "already_fixed": "No. The issue is open with no linked branch or pull request (page read through a page-reading model on 2026-12-28). All 690 pull request heads and all branches were fetched: where models/coords.py has _coords_equal, it is the same function as at the recorded commit, which is still the head of the default branch.",
+    "setup": "fresh clone at the recorded commit, fresh environment with uv sync --frozen --python 3.12",
+    "reproduce": {
+      "without_patch": "exit 1, 5 of 13 lines FAIL",
+      "with_patch": "exit 0, 13 of 13 ok"
+    },
+    "suite": {
+      "command": "python -m pytest -q -p no:cacheprovider tests --ignore=tests/typing, in one part, no parallel workers, with the corrected patch",
+      "before": {
+        "passed": 6005,
+        "failed": 0,
+        "skipped": 14,
+        "seconds": 2526
+      },
+      "after": {
+        "passed": 6006,
+        "failed": 0,
+        "skipped": 14,
+        "seconds": 1671
+      },
+      "compared_with_outcomes_json": "the same test ids with the same outcomes, before and after"
+    },
+    "also_repeated": "new test without the fix: 1 failed, 31 passed; equal_nan=True instead of the patch: 22 failed, 35 passed; the 1,035 pairs of other_inputs.py: 0 lost, 21 gained",
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "count": 29,
+      "wrong_before": 15,
+      "wrong_after": 0
+    },
+    "other_callers": "_coords_equal has two callers, both in CoordRegistry (dimension and auxiliary coordinates). Both only use it to refuse a conflict, and nothing in the package or its tests relies on missing values being refused.",
+    "right_place": "Yes. The issue and the project's specification both name the registry's array comparison as the cause, and dimension coordinates already treat missing labels this way through pandas.",
+    "left_as_is": "An object array of tuples followed by a structured array with the same content was accepted before in that order only (refused the other way round); it is now refused both ways. Not mentioned in NOTE.md: we know of no use.",
+    "not_done": "tox, Python 3.13, the jax extra and slow tests were not run by the reviewer either."
+  }
 }

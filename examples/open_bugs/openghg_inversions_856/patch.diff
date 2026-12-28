@@ -6,7 +6,7 @@ index 0000000..afb4c5b
 @@ -0,0 +1 @@
 +Accept repeated registration of a coordinate whose missing values are unchanged.
 diff --git a/openghg_inversions/models/coords.py b/openghg_inversions/models/coords.py
-index eb2c799..9af8aad 100644
+index eb2c799..3d95fe3 100644
 --- a/openghg_inversions/models/coords.py
 +++ b/openghg_inversions/models/coords.py
 @@ -155,7 +155,7 @@ def _coord_length(coord: Any) -> int:
@@ -24,8 +24,8 @@ index eb2c799..9af8aad 100644
      try:
 -        return np.array_equal(np.asarray(left), np.asarray(right))
 +        left, right = np.asarray(left), np.asarray(right)
-+        if left.shape != right.shape:
-+            return False
++        if left.shape != right.shape or left.dtype.kind == "V":  # pd.isnull does not accept records
++            return np.array_equal(left, right)
 +        present = ~np.asarray(pd.isnull(left) & pd.isnull(right))
 +        return np.array_equal(left[present], right[present])
      except Exception:

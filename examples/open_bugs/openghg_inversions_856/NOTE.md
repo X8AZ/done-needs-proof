@@ -41,11 +41,17 @@ reads as "different". With it, 22 of 57 tests in three coordinate test files fai
 
 `other_inputs.py` compares the old and new answer on 1,035 pairs of 45 kinds of values (numbers, text, dates, objects,
 several shapes). Nothing that was equal stops being equal. 21 pairs become equal, all with missing values.
+`review_inputs.py` holds 29 more registrations from a second AI agent: before the patch 15 give the wrong answer, with it none.
 
 ## For the maintainer to decide
 
+- `openspec/specs/rhime-model-composition/spec.md` lists this bug as a "known implementation limitation" and says that
+  accepting unchanged missing values is "not current supported behavior". With the patch that paragraph is out of date, and
+  so is its copy in the open change `register-and-persist-prior-parameters`. The patch leaves both alone, because `AGENTS.md`
+  asks for a developer's agreement before a specification is changed.
 - Kinds of missing value are not told apart: `None` and `nan` in the same place now count as equal. So do two arrays with
-  nothing but missing values, even if one holds numbers and the other dates.
+  nothing but missing values, even if one holds numbers and the other dates. A complex number with `nan` in one part counts
+  as missing, so a change in its other part is not seen.
 - The same function also compares dimension coordinates given as plain arrays, so a repeated `nan` label there is now
   accepted too. As a pandas index it already was.
 
@@ -59,8 +65,9 @@ several shapes). Nothing that was equal stops being equal. 21 pairs become equal
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. No person has reviewed it yet, and nothing
-has been sent to the project.
+An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. A second AI agent re-ran the checks, tried
+to break the patch, and changed one line of it: the first version refused repeated structured arrays, which were accepted
+before. No person has reviewed it yet, and nothing has been sent to the project.
 
 The project says nothing about AI-written patches from outsiders that we could find; its `AGENTS.md` gives coding agents
 rules, and we followed those on docstrings, tests and release notes. It asks for tox as the final check, which we did not

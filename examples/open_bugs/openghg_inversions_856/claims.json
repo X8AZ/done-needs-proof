@@ -62,6 +62,24 @@
         "replace": "test_coord_registry_repeated_registration_and_conflict\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "OPENGHG-INVERSIONS-856-4",
+      "claim": "On the reviewer's 29 further registrations (stacked site and time, two-dimensional, lazy, cftime, text, nullable integers, infinities, records, a netCDF copy, two parts of one component) the patched code gives the expected answer every time; the code before it does not on 15",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'openghg_inversions @ git+https://github.com/openghg/openghg_inversions@58ba4d0bd10d35c6cf42cf10a5e2734f52488226' --with numpy==2.2.6 --with pandas==2.3.3 --with xarray==2025.9.1 --with pymc==6.3.2 python review_inputs.py",
+      "expect_all": [
+        "ok   stacked site and time, NaT in time: accepted (before: refused)",
+        "ok   stacked site and time, NaT moved: refused (before: refused)",
+        "ok   records (structured array): accepted (before: accepted)",
+        "inputs: 29, not as expected before: 15, with the patch: 0"
+      ],
+      "timeout": 1500,
+      "control": {
+        "file": "patch.diff",
+        "find": " or left.dtype.kind == \"V\"",
+        "replace": ""
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
     }
   ]
 }
