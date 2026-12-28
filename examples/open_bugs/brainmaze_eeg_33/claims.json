@@ -1,0 +1,69 @@
+{
+  "claims": [
+    {
+      "id": "BRAINMAZE-33-1",
+      "claim": "At commit abe58a9a875c a channel exactly at the threshold is dropped (the report's 0.8, the default 0.1, and 1.0) and the caller's array is changed; with patch.diff applied it is kept, the array is unchanged, and a channel below the threshold is still dropped",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'brainmaze-eeg @ git+https://github.com/bnelair/brainmaze-eeg@abe58a9a875c182730b8e217117f26277a0bfd55' --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3.1.2 --with scikit-learn==1.10.0 --with brainmaze-utils==3.0.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report: 8 of 10 valid, threshold 0.8: dropped: True, expected False",
+        "FAIL report: the caller's array is unchanged: False, expected True",
+        "FAIL 1 of 10 valid, default threshold (0.1): dropped: True, expected False",
+        "FAIL 10 of 10 valid, threshold 1.0: dropped: True, expected False",
+        "after the patch: exit 0",
+        "ok   report: 8 of 10 valid, threshold 0.8: dropped: False, expected False",
+        "ok   report: the caller's array is unchanged: True, expected True",
+        "ok   7 of 10 valid, threshold 0.8: dropped: True, expected True",
+        "ok   1 of 10 valid, default threshold (0.1): dropped: False, expected False",
+        "ok   10 of 10 valid, threshold 1.0: dropped: False, expected False"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    x = x.copy()  # do not modify the caller's array",
+        "replace": "+    x = x[:]  # do not modify the caller's array"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "BRAINMAZE-33-2",
+      "claim": "Of 1107 channels exactly at the threshold, 875 are dropped before patch.diff and none after; changing only <= to < would still drop 228; channels one sample below or above are right before and after",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'brainmaze-eeg @ git+https://github.com/bnelair/brainmaze-eeg@abe58a9a875c182730b8e217117f26277a0bfd55' --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3.1.2 --with scikit-learn==1.10.0 --with brainmaze-utils==3.0.0 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "exactly at the threshold: 875 of 1107 wrong",
+        "after the patch: exit 0",
+        "exactly at the threshold: 0 of 1107 wrong",
+        "one sample below the threshold: 0 of 1107 wrong",
+        "one sample above the threshold: 0 of 1107 wrong",
+        "calls that changed the caller's array: 0 of 1107",
+        "would drop: 228)"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    data_rate = (~np.isnan(x)).sum(axis=1) / x.shape[1]",
+        "replace": "+    data_rate = 1 - np.isnan(x).sum(axis=1) / x.shape[1]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "BRAINMAZE-33-3",
+      "claim": "In the recorded runs of the project's whole suite before and after the patch, no test id changed outcome, none disappeared and one new test passes (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1275 passed, 0 failed, 0 error, 5 skipped, 0 xfailed, 0 xpassed",
+        "after: 1276 passed, 0 failed, 0 error, 5 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: brainmaze_eeg/tests/test_preprocessing.py::test_channel_data_rate_thresholding_boundary_and_input_unchanged (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"brainmaze_eeg/tests/test_preprocessing.py::test_channel_data_rate_thresholding\": [\"passed\", \"passed\"]",
+        "replace": "\"brainmaze_eeg/tests/test_preprocessing.py::test_channel_data_rate_thresholding\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

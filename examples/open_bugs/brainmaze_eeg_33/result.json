@@ -1,0 +1,110 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/bnelair/brainmaze-eeg",
+  "licence": "BSD-3-Clause",
+  "commit": "abe58a9a875c182730b8e217117f26277a0bfd55",
+  "commit_date": "2026-10-30T21:15:14-05:00",
+  "issue": {
+    "id": "bnelair/brainmaze-eeg#33",
+    "title": "channel_data_rate_thresholding: gates on <= (drops a channel at exactly the threshold) and mutates its input in place",
+    "opened": "2026-07-14",
+    "source_read": "only the row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue proposes a fix; that text was not in the row and was not looked up."
+  },
+  "is_it_intended": "No. The function's docstring says it masks a channel 'if the channel data rate is below the threshold', and nothing in it says the input is changed. By the summary, the issue's author says a maintainer confirmed strict <; that was not seen first-hand.",
+  "contamination_controls": [
+    "No pull request, comment or search for a fix was opened.",
+    "brainmaze_eeg/tests was moved out of the working copy before any code was read and put back after the source fix was written; the regression test was written then. The source fix was not changed afterwards.",
+    "The baseline ran in a separate, unpatched copy in the same environment.",
+    "The dev branch was fetched only after the fix and its test were written, to see whether the patch applies there."
+  ],
+  "cause": "The mask was `1 - NaN fraction <= threshold`, and NaNs were written into the caller's array (a 1D input is a view of it).",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "brainmaze_eeg/preprocessing.py: 4 lines added, 2 removed",
+    "test": "brainmaze_eeg/tests/test_preprocessing.py: 21 lines added, 1 test id"
+  },
+  "environment": {
+    "python": "3.12.3, Linux x86_64",
+    "install": "dependencies from wheels; the project itself imported from its source folder through PYTHONPATH",
+    "packages": [
+      "brainmaze-utils==3.0.0",
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "fonttools==4.69.1",
+      "iniconfig==2.3.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "matplotlib==3.11.2",
+      "narwhals==2.31.0",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "pytest-timeout==2.4.0",
+      "python-dateutil==2.9.0.post0",
+      "pytz==2026.6",
+      "scikit-learn==1.10.0",
+      "scipy==1.18.1",
+      "six==1.17.0",
+      "threadpoolctl==3.8.0",
+      "tqdm==4.70.2"
+    ]
+  },
+  "suite": {
+    "command": "MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=<tree> python -m pytest -p no:cacheprovider -v -rs (one process, no xdist)",
+    "scope": "the whole suite, one run before and one after",
+    "baseline": {
+      "passed": 1275,
+      "failed": 0,
+      "skipped": 5
+    },
+    "after": {
+      "passed": 1276,
+      "failed": 0,
+      "skipped": 5
+    },
+    "ids_whose_outcome_changed": {},
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "brainmaze_eeg/tests/test_preprocessing.py::test_channel_data_rate_thresholding_boundary_and_input_unchanged"
+    ],
+    "regressions": 0,
+    "skipped": "test_spikes_janca.py::test_janca_matches_live_eeg_forge, 5 parameters: needs a clone of eeg_forge (EEG_FORGE_PATH). Does not touch this function.",
+    "nearest_file": {
+      "command": "the same, with brainmaze_eeg/tests/test_preprocessing.py",
+      "baseline": {
+        "passed": 10
+      },
+      "after": {
+        "passed": 11
+      }
+    }
+  },
+  "new_test_without_the_fix": "Fails on the unpatched source at (8 valid of 10, threshold 0.8). Also fails with only <= changed to < plus a copy, at (1 of 10, threshold 0.1).",
+  "other_inputs": "other_inputs.py (claim BRAINMAZE-33-2), run by check_patch.py",
+  "dev_branch": {
+    "commit": "e4c7f826f0c36df037b60423f53f09d6dd1321f9",
+    "commit_date": "2025-12-19T16:28:50-06:00",
+    "same_faulty_lines": true,
+    "git_apply_check": "applies",
+    "tests_run_there": false
+  },
+  "behaviour_changes": [
+    "Code that ignores the return value and relies on the input being changed in place no longer gets the NaNs, with no error.",
+    "Channels exactly at the threshold are now kept.",
+    "The returned array is always a new one, so each call needs memory for a copy."
+  ],
+  "limits": [
+    "One platform, one Python version; the lowest supported package versions were not tried.",
+    "Synthetic arrays only.",
+    "No person and no second agent has reviewed it."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed"
+}

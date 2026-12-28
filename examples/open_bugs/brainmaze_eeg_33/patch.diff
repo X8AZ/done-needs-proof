@@ -1,0 +1,49 @@
+diff --git a/brainmaze_eeg/preprocessing.py b/brainmaze_eeg/preprocessing.py
+index 66779b7..f57c0ef 100644
+--- a/brainmaze_eeg/preprocessing.py
++++ b/brainmaze_eeg/preprocessing.py
+@@ -34,8 +34,10 @@ def channel_data_rate_thresholding(x: npt.NDArray[np.float64], threshold_data_ra
+     if x.ndim == 1:
+         x = x[np.newaxis, :]  # Add a new axis to make it 2D
+ 
+-    ch_mask = 1 - (np.isnan(x).sum(axis=1) / x.shape[1]) <= threshold_data_rate
+-    x[ch_mask, :] = np.nan
++    # Valid samples / all samples: 1 - (NaN fraction) rounds below a threshold such as 0.1.
++    data_rate = (~np.isnan(x)).sum(axis=1) / x.shape[1]
++    x = x.copy()  # do not modify the caller's array
++    x[data_rate < threshold_data_rate, :] = np.nan
+ 
+     if ndim == 1:
+         x = x[0]
+diff --git a/brainmaze_eeg/tests/test_preprocessing.py b/brainmaze_eeg/tests/test_preprocessing.py
+index 79c38f7..6125a60 100644
+--- a/brainmaze_eeg/tests/test_preprocessing.py
++++ b/brainmaze_eeg/tests/test_preprocessing.py
+@@ -70,6 +70,27 @@ def test_channel_data_rate_thresholding():
+     assert np.isnan(result).sum() == 4, "Total NaNs should be 4"
+ 
+ 
++def test_channel_data_rate_thresholding_boundary_and_input_unchanged():
++    # regression: a channel exactly at the threshold is not below it and must be kept, also
++    # when 1 - (NaN fraction) rounds below the threshold (1 - 0.9 < 0.1); the caller's array
++    # must not be modified
++    for n_valid, threshold in [(8, 0.8), (1, 0.1), (10, 1.0)]:
++        x = np.full((2, 10), np.nan)
++        x[0, :n_valid] = 1.0       # exactly at the threshold
++        x[1, :n_valid - 1] = 1.0   # one valid sample too few
++        x_before = x.copy()
++
++        result = channel_data_rate_thresholding(x, threshold)
++        np.testing.assert_array_equal(result[0], x_before[0])
++        assert np.all(np.isnan(result[1])), "Channel below threshold should be fully masked"
++        np.testing.assert_array_equal(x, x_before)
++
++        # 1D input
++        x_1d = x_before[1].copy()
++        assert np.all(np.isnan(channel_data_rate_thresholding(x_1d, threshold)))
++        np.testing.assert_array_equal(x_1d, x_before[1])
++
++
+ def test_filter_powerline():
+     # Parameters
+     fs = 1000  # Sampling frequency in Hz
