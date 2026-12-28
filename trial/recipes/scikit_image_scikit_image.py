@@ -64,18 +64,21 @@ PYTHON = "3.12"                      # requires-python is >=3.11 at the start of
 
 # Every optional group the tests exercise; a group a commit does not have is ignored.
 EXTRAS = ["build", "test", "data", "optional", "optional_free_threaded"]
-EXTRA_REQUIREMENTS = ["pytest", "meson", "ninja"]
+# SimpleITK is 265 MB and only the io plugin uses it; one version for the whole window keeps one copy on disk, not five.
+EXTRA_REQUIREMENTS = ["pytest", "meson", "ninja", "SimpleITK==2.4.0"]
 # Not needed to build or to run the changed test files: developer front ends, coverage, benchmarks, doctests.
 # (pytest-pretty stays: tests/conftest.py imports it from late 2025 on.)
 DROP_REQUIREMENTS = ["spin", "build", "asv", "pytest-cov", "pre-commit", "pytest-doctestplus"]
 # Dependencies are resolved as of the last of these instants that is not after the fix, so nothing newer than the fix is
-# ever installed. Fixed dates, not even windows: every environment takes 0.7 to 0.9 GB of disk that no other one shares,
+# ever installed. Fixed dates, not even windows: every environment takes about 0.6 GB of disk that no other one shares,
 # and a new Cython or numpy release means compiling the whole package again, so neighbouring candidates share one. The
 # price is that dependencies are 0 to 125 days older than the fix. 2026-09-21T22:00 is just after lazy-loader 0.6,
 # which the candidates from 2026-09-22 on require.
 SNAPSHOTS = ["2025-01-12T00:00:00Z", "2025-05-01T00:00:00Z", "2025-11-08T00:00:00Z", "2026-05-07T00:00:00Z",
              "2026-09-21T22:00:00Z"]
-TEST_TIMEOUT = 1800
+# Reference runs of the changed files take 4 to 12 s on a busy machine. Some bugs here are hangs inside C code, where
+# only this limit ends the run.
+TEST_TIMEOUT = 600
 # /tmp inside a sandbox is <work>/tmp, so this one path is valid in every sandbox (see "Data" above).
 ENV = {"SKIMAGE_DATADIR": "/tmp/dnp-skimage-data"}
 DATA_URL_PREFIX = "https://gitlab.com/scikit-image/data/-/raw/"
