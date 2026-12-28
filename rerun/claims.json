@@ -50,39 +50,39 @@
   },
   {
    "id": "RR-S05",
-   "claim": "Sample: 2136 stated outputs reproduce exactly",
+   "claim": "Sample: 2137 stated outputs reproduce exactly",
    "cmd": "python3 report.py --run sample --get outputs.status.exact",
-   "expect_regex": "= 2136$"
+   "expect_regex": "= 2137$"
   },
   {
    "id": "RR-S06",
-   "claim": "Sample: 223 reproduce within the stated numeric tolerance",
+   "claim": "Sample: 278 reproduce within the stated numeric tolerance",
    "cmd": "python3 report.py --run sample --get outputs.status.tolerance",
-   "expect_regex": "= 223$"
+   "expect_regex": "= 278$"
   },
   {
    "id": "RR-S07",
-   "claim": "Sample: 279 differ",
+   "claim": "Sample: 223 differ",
    "cmd": "python3 report.py --run sample --get outputs.status.differs",
-   "expect_regex": "= 279$"
+   "expect_regex": "= 223$"
   },
   {
    "id": "RR-S08",
-   "claim": "Sample: 86 raise an error",
+   "claim": "Sample: 80 raise an error",
    "cmd": "python3 report.py --run sample --get outputs.status.errors",
-   "expect_regex": "= 86$"
+   "expect_regex": "= 80$"
   },
   {
    "id": "RR-S09",
-   "claim": "Sample: 680 were not run, each with a reason",
+   "claim": "Sample: 686 were not run, each with a reason",
    "cmd": "python3 report.py --run sample --get outputs.status.not_run",
-   "expect_regex": "= 680$"
+   "expect_regex": "= 686$"
   },
   {
    "id": "RR-S10-differs-cosmetic",
-   "claim": "Sample: 226 rows are 'differs' of kind 'cosmetic'",
+   "claim": "Sample: 170 rows are 'differs' of kind 'cosmetic'",
    "cmd": "python3 report.py --run sample --get outputs.kind.differs.cosmetic",
-   "expect_regex": "= 226$"
+   "expect_regex": "= 170$"
   },
   {
    "id": "RR-S10-differs-environment",
@@ -98,9 +98,9 @@
   },
   {
    "id": "RR-S10-differs-nondeterministic",
-   "claim": "Sample: 13 rows are 'differs' of kind 'nondeterministic'",
+   "claim": "Sample: 12 rows are 'differs' of kind 'nondeterministic'",
    "cmd": "python3 report.py --run sample --get outputs.kind.differs.nondeterministic",
-   "expect_regex": "= 13$"
+   "expect_regex": "= 12$"
   },
   {
    "id": "RR-S10-differs-result",
@@ -116,21 +116,27 @@
   },
   {
    "id": "RR-S10-differs-unclassified",
-   "claim": "Sample: 6 rows are 'differs' of kind 'unclassified'",
+   "claim": "Sample: 7 rows are 'differs' of kind 'unclassified'",
    "cmd": "python3 report.py --run sample --get outputs.kind.differs.unclassified",
-   "expect_regex": "= 6$"
+   "expect_regex": "= 7$"
   },
   {
    "id": "RR-S10-errors-cosmetic",
-   "claim": "Sample: 13 rows are 'errors' of kind 'cosmetic'",
+   "claim": "Sample: 17 rows are 'errors' of kind 'cosmetic'",
    "cmd": "python3 report.py --run sample --get outputs.kind.errors.cosmetic",
-   "expect_regex": "= 13$"
+   "expect_regex": "= 17$"
+  },
+  {
+   "id": "RR-S10-errors-environment",
+   "claim": "Sample: 1 rows are 'errors' of kind 'environment'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.errors.environment",
+   "expect_regex": "= 1$"
   },
   {
    "id": "RR-S10-errors-incomplete",
-   "claim": "Sample: 46 rows are 'errors' of kind 'incomplete'",
+   "claim": "Sample: 35 rows are 'errors' of kind 'incomplete'",
    "cmd": "python3 report.py --run sample --get outputs.kind.errors.incomplete",
-   "expect_regex": "= 46$"
+   "expect_regex": "= 35$"
   },
   {
    "id": "RR-S10-errors-result",
@@ -161,6 +167,12 @@
    "claim": "Hand-check round 2, 30 sample rows marked 'differs' or 'errors': cosmetic=18 page_incomplete=3 real_change=8 rig_mistake=1",
    "cmd": "python3 -c \"import json,collections;h=[json.loads(l) for l in open('sample/handcheck.jsonl') if l.strip()];h=[x for x in h if x['round']==2];c=collections.Counter(x['hand_verdict'] for x in h);print(len(h), ' '.join(f'{k}={v}' for k,v in sorted(c.items())))\"",
    "expect": "30 cosmetic=18 page_incomplete=3 real_change=8 rig_mistake=1"
+  },
+  {
+   "id": "RR-H03",
+   "claim": "Second reader, 40 sample rows judged before seeing the rig's verdict: 31 agree, 7 are the rig's mistake",
+   "cmd": "python3 -c \"import json;h=[json.loads(l) for l in open('sample/second_reader.jsonl') if l.strip()];print(len(h), 'agree', sum(x['agree'] for x in h), 'rig', sum(x.get('disagreement')=='rig' for x in h))\"",
+   "expect": "40 agree 31 rig 7"
   },
   {
    "id": "RR-T01",

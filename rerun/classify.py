@@ -48,7 +48,8 @@ NETWORK_TYPES = {"gaierror", "URLError", "ConnectionError", "ConnectError", "Max
                  "LocalEntryNotFoundError", "OfflineModeIsEnabled", "ClientConnectorDNSError", "NameResolutionError"}
 CREDENTIALS = re.compile(r"\bAPI[ _-]?key|access[ _-]token|\bcredentials?\b|\blog ?in\b|authenticat|unauthori[sz]ed|identifying you|"
                          r"(?:set|provide|missing)\b.{0,40}\b(?:token|password|secret)\b", re.I)
-FILES = re.compile(r"\b(?:listdir|glob|iglob|rglob|scandir|getcwd|iterdir)\s*\(|Path\.cwd|os\.walk")
+FILES = re.compile(r"\b(?:listdir|glob|iglob|rglob|scandir|getcwd|iterdir)\s*\(|Path\.cwd|os\.walk|"
+                   r"['\"](?:[A-Za-z]:|~)?[\\/]{0,2}path[\\/]to[\\/]")      # '/path/to/my/data' stands for a place only the author has
 PROGRAM = re.compile(r"(?:could|can)(?: ?not|n't) find .{1,40} installed|error code 127|exit status 127|command not found|executable .{0,60}(?:not|be) found|not (?:found )?(?:in|on) (?:your |the )?\$?PATH\b|"
                      r"(?:could|can)(?: ?not|n't) find .{0,40}(?:executable|binary|program)", re.I)
 SYSLIB = re.compile(r"cannot open shared object|librar(?:y|ies) (?:was |is |were )?not found|(?:could|can)(?: ?not|n't) (?:find|load) .{0,40}librar|"
@@ -233,7 +234,8 @@ def _t_angle(w, g):
 def _t_class_function(w, g):
     # '<function __main__.f(x: int) -> int>' (IPython) against '<function f at 0x...>' (plain repr)
     # and '<class 'pkg.mod.Name'>' against '<type 'pkg.Name'>' or IPython's 'pkg.Name'
-    if re.search(r"<(?:class|type) '", w + g):
+    top = lambda s: set(re.findall(r"<(?:class|type) '(\w+)\.", s)) or set(re.findall(r"\A(\w+)\.[\w.]+\Z", s.strip()))  # noqa: E731
+    if re.search(r"<(?:class|type) '", w + g) and not (top(w) and top(g) and top(w) != top(g)):   # same name, other package: another class
         c = lambda s: re.sub(r"<(?:class|type) '(?:\w+\.)*(?:<locals>\.)?(\w+)'>", r"<class \1>", s)  # noqa: E731
         w, g = c(w), c(g)
         if re.fullmatch(r"(?:\w+\.)*\w+", w) and re.fullmatch(r"<class \w+>", g):
@@ -333,6 +335,8 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
                                                 "printed_precision_truncated": "numeric_printed_precision_truncated",
                                                 "equal": "numeric_same_value_more_digits"}[nc[0]], "max_rel_diff": nc[1]}
     if nows(w) == nows(g):
+        if options.get("FLOAT_CMP"):   # the author's own checker, pytest-doctestplus, accepts other spacing here
+            return {"status": "tolerance", "rule": "author_float_cmp_spacing"}
         return {"status": "differs", "kind": "cosmetic", "rule": "whitespace_only"}
     if options.get("FLOAT_CMP") and _float_cmp(w, g):
         return {"status": "tolerance", "rule": "author_float_cmp_rtol_1e-5", "max_rel_diff": numbers_close(w, g)[1]}
@@ -535,6 +539,17 @@ def classify(ex: dict, rec: dict | None, ctx: dict) -> dict:
             else:
                 v["same_in_a_second_run"] = True
     return v
+
+
+STAR_IMPORT = re.compile(r"^\s*from\s+[\w.]+\s+import\s+\*", re.M)
+
+
+def star_root(rec: dict | None, star: int | None) -> dict | None:
+    """After 'from sherpa.ui import *' failed, a name that is not defined is one that import may have brought:
+    the statement to blame is the import, not the page. Returns the record with that dependency noted."""
+    if star is None or not rec or rec.get("cascade_of") is not None or (rec.get("exc") or {}).get("type") != "NameError":
+        return rec
+    return {**rec, "cascade_of": star}
 
 
 def _names(code: str) -> tuple[set[str], set[str]]:

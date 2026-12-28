@@ -19,7 +19,7 @@ Every number in a report re-counts from that file of rows.
 | `make_claims.py`, `claims.json` | The headline numbers as claims for `done_check.py` |
 | `handcheck.py` | Picks the rows for a hand-check |
 | `trial_27.txt` | The 27 packages of the first trial, kept out of the sample |
-| `sample/` | Results of the proof run, and the hand-check |
+| `sample/` | Results of the proof run, the hand-check and the second reader's 40 rows |
 | `tests/` | Tests for the extractor, the rules and the grader |
 
 ## The full run
@@ -101,7 +101,8 @@ versions. Authors' own marks are honoured: doctest options, and pytest-doctestpl
 | `unclassified` | the text changed and no rule here can say which of the above it is |
 
 `tolerance` means every number agrees within rtol 1e-6, or to the digits the shorter side prints (rounded or
-cut off), or within rtol 1e-5 where the author wrote `FLOAT_CMP`; integers must match exactly. `not_run` always
+cut off), or within rtol 1e-5 and with any spacing where the author wrote `FLOAT_CMP` (what pytest-doctestplus accepts);
+integers must match exactly. `not_run` always
 carries the reason as its rule: a module, file, program, system library, credential or the network it needs,
 the author's skip mark, a limit of the rig, or a release that did not install.
 
@@ -133,6 +134,29 @@ second round found. The verdicts in the file (`rig_*`) are those at the time of 
 
 The packages whose pages the later extractor fixes read differently (astropy, gspread-formatting, lasio, traits,
 numpydantic, param) were run again. Every row was graded again with the final rules.
+
+### A second reader
+
+`sample/second_reader.jsonl`: 40 rows drawn from the first sample results, 20 marked `differs` or `errors` and 20 `exact` or
+`tolerance`, at most 3 per package in each half, none from the hand-check above. Someone who did not build the rig
+judged each from the page and their own re-run, before seeing the verdict. They agreed on 31 of 40: 19 of the 20
+reproducing rows and 12 of the 20 others.
+
+Seven of the nine disagreements were the rig's mistake, all in rows marked as not reproducing. No row marked
+reproducing had a wrong output, and both rows marked as a changed result were right.
+
+| cause | rows | now |
+|---|---:|---|
+| The page omits an import, the rig did not find it in the package, and said "incomplete" | 2 | it looks for the class or function in the package's modules (still a guess, so never "reproduces") |
+| The same, and the example also needs the author's database server | 3 | `not_run`; a failed `with x:` block now marks `x` as unusable |
+| Names lost because `from x import *` failed | 1 | they take the reason the import failed for |
+| Spacing the author's `FLOAT_CMP` mark accepts, called a difference | 1 (55 in the sample) | `tolerance` |
+
+The other two are definitions, not mistakes: a difference in spacing only is `differs`/`cosmetic`, and an import written
+further down the same page counts as published. Reading further rows gave two more fixes: a path like
+`/path/to/my/data` counts as the author's machine, and a class of the same name from another package is not the same
+class. The packages these changes can affect were run again and every row graded again. The rate that is left was not
+measured on fresh rows.
 
 ## Limits
 

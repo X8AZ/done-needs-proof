@@ -70,6 +70,14 @@ def main() -> int:
                                   "h=[x for x in h if x['round']==%d];c=collections.Counter(x['hand_verdict'] for x in h);"
                                   "print(len(h), ' '.join(f'{k}={v}' for k,v in sorted(c.items())))\"" % (run, rnd),
                            "expect": f"{len(part)} {text}"})
+    sr = a.run / "second_reader.jsonl"
+    if sr.exists():
+        h = [json.loads(ln) for ln in sr.read_text(encoding="utf-8").split("\n") if ln.strip()]
+        agree, wrong = sum(x["agree"] for x in h), sum(x.get("disagreement") == "rig" for x in h)
+        claims.append({"id": "RR-H03", "claim": f"Second reader, {len(h)} sample rows judged before seeing the rig's verdict: {agree} agree, {wrong} are the rig's mistake",
+                       "cmd": "python3 -c \"import json;h=[json.loads(l) for l in open('%s/second_reader.jsonl') if l.strip()];"
+                              "print(len(h), 'agree', sum(x['agree'] for x in h), 'rig', sum(x.get('disagreement')=='rig' for x in h))\"" % run,
+                       "expect": f"{len(h)} agree {agree} rig {wrong}"})
     claims.append({"id": "RR-T01", "claim": "The extractor, rule and grader tests pass",
                    "cmd": "python3 -m pytest -q tests", "expect_regex": r"\d+ passed", "reject_regex": r"\d+ (failed|error)"})
     claims.append({"id": "RR-T02", "claim": "The sandbox holds against hostile examples (needs root, about a minute)",

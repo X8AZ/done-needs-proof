@@ -300,3 +300,85 @@ def test_runner_uses_page_blocks_only_when_the_transcript_needs_them(tmp_path):
     assert (rows[1]["kind"], rows[1]["rule"]) == ("incomplete", "name_not_defined_in_transcript")
     rows, passes = run("```python\na = 9\n```\n>>> a = 1\n>>> a\n1\n")
     assert passes == 1 and "page_code_blocks_used" not in rows[0]
+
+
+# ---- rules changed after the second reader's 40 rows
+
+def test_float_cmp_accepts_the_spacing_the_authors_checker_accepts():
+    # astropy docs/coordinates/transforming.rst#6
+    want, got = "( 229.27251463, -1.12844288)>", "(229.27251463, -1.12844288)>"
+    assert v(want, got, FLOAT_CMP=True) == ("tolerance", None, "author_float_cmp_spacing")
+    assert v(want, got) == ("differs", "cosmetic", "whitespace_only")          # no mark, no allowance
+    assert v("( 229.3, -1.1)>", got, FLOAT_CMP=True)[0:2] != ("exact", None)
+
+
+def _page(*code_want):
+    return [{"source": "p", "origin": "t", "examples": [
+        {"i": i, "code": cw[0], "want": cw[1], "style": "doctest", "line": i, "options": {}} for i, cw in enumerate(code_want)]}]
+
+
+def _ne(name):
+    return {"type": "NameError", "msg": f"name '{name}' is not defined", "name": name}
+
+
+def test_names_lost_with_a_failed_star_import_take_its_reason():
+    # naima docs/sherpa.rst#4: show_model comes from 'from sherpa.astro.ui import *', and sherpa has no wheel
+    src = _page(("from sherpa.astro.ui import *", ""), ("show_model()", "Model: 1"))
+    no_mod = {"type": "ModuleNotFoundError", "msg": "No module named 'sherpa'", "name": "sherpa"}
+    recs = [{"event": "start", "source": "p", "pass": 1, "prelude": []},
+            {"source": "p", "pass": 1, "i": 0, "out": "", "exc": no_mod},
+            {"source": "p", "pass": 1, "i": 1, "out": "", "exc": _ne("show_model"), "missing_name": "show_model"}]
+    (row,), _ = rig.grade({"name": "naima", "version": "1"}, src, recs, {}, {"own_modules": {"naima"}})
+    assert (row["status"], row["rule"], row["root"]) == ("not_run", "needs_module_not_installed_with_package:sherpa", 0)
+    recs[1] = {"source": "p", "pass": 1, "i": 0, "out": ""}      # the import worked: the page really omits the name
+    (row,), _ = rig.grade({"name": "naima", "version": "1"}, src, recs, {}, {"own_modules": {"naima"}})
+    assert (row["status"], row["kind"], row["rule"]) == ("errors", "incomplete", "name_not_defined_in_transcript")
+
+
+def test_a_class_the_package_defines_in_a_submodule_is_found(tmp_path, monkeypatch):
+    # maggma README#3 (MongoStore), traits internals.rst#12 (TraitList)
+    pkg = tmp_path / "pk" / "stores"
+    pkg.mkdir(parents=True)
+    (tmp_path / "pk" / "__init__.py").write_text("")
+    (pkg / "__init__.py").write_text("from pk.stores.mongo import MongoStore\n")
+    (pkg / "mongo.py").write_text("class MongoStore:\n    pass\n")
+    (tmp_path / "pk" / "tests").mkdir()
+    (tmp_path / "pk" / "tests" / "other.py").write_text("class OnlyInTests:\n    pass\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    assert runner.where_defined("MongoStore", ["pk"]) == ["from pk.stores import MongoStore", "from pk.stores.mongo import MongoStore"]
+    assert runner.where_defined("OnlyInTests", ["pk"]) == [] and runner.where_defined("nope", ["pk"]) == []
+
+
+def test_a_guessed_import_that_leads_to_the_network_is_not_an_error_of_the_page():
+    # maggma README#3: with MongoStore imported, the example goes on to look for the author's database server
+    src = _page(("store = MongoStore(host='my_hostname')", ""), ("store.count()", "4"))
+    recs = [{"event": "start", "source": "p", "pass": 1, "prelude": []},
+            {"source": "p", "pass": 1, "i": 0, "out": "", "exc": _ne("MongoStore"), "missing_name": "MongoStore"},
+            {"source": "p", "pass": 1, "i": 1, "out": "", "exc": _ne("store"), "cascade_of": 0},
+            {"event": "start", "source": "p", "pass": 2, "prelude": [{"name": "MongoStore", "stmt": "from maggma.stores import MongoStore", "how": "guessed"}]},
+            {"source": "p", "pass": 2, "i": 0, "out": ""},
+            {"source": "p", "pass": 2, "i": 1, "out": "", "net": True, "exc": {"type": "ServerSelectionTimeoutError", "msg": "my_hostname:27017: [Errno -3] Temporary failure in name resolution", "name": None}}]
+    (row,), _ = rig.grade({"name": "maggma", "version": "1"}, src, recs, {}, {"own_modules": {"maggma"}})
+    assert (row["status"], row["rule"], row["was_rule"]) == ("not_run", "needs_network", "cascade_from_earlier_failure")
+
+
+def test_a_failed_with_block_leaves_its_object_unusable():
+    # maggma README#3: 'with store: store.update(turtles)' never reached the server, so store.count() cannot answer
+    assert runner.acted_on("with store:\n    store.update(turtles)") == {"store"}
+    assert runner.acted_on("with store as s:\n    s.update(x)") == {"store", "s"}
+    assert runner.acted_on("for d in docs:\n    print(d)\n    db.write(d)") == {"db"}
+    assert runner.acted_on("client.connect()") == {"client"}
+
+
+def test_a_placeholder_path_is_the_authors_machine():
+    # maggma docs/getting_started/using_file_store.md#8: an index of '/path/to/my/data' is empty here
+    assert c.file_flags([{"code": "fs = FileStore('/path/to/my/data', max_depth=0)"}, {"code": "[d for d in fs.query({})]"}]) == [True, True]
+    assert c.file_flags([{"code": "p = Path('path/together')"}, {"code": "p.name"}]) == [False, False]
+
+
+def test_a_class_of_the_same_name_from_another_package_is_another_class():
+    # biothings-client docs/doc/quickstart.rst#5 states mygene's class and gets its own; #2 only gets a longer path
+    assert v("biothings_client.MyGeneInfo", "<class 'biothings_client.client.base.MyGeneInfo'>") == ("differs", "cosmetic", "class_or_function_repr_style")
+    assert v("mygene.MyGeneInfo", "<class 'biothings_client.client.base.MyGeneInfo'>")[1] != "cosmetic"
+    assert v("<class 'pandas.core.frame.DataFrame'>", "<class 'pandas.DataFrame'>")[1] == "cosmetic"
+    assert v("<type 'str'>", "<class 'str'>")[1] == "cosmetic"

@@ -12,7 +12,8 @@ One child process per source and per pass, one namespace per source (as doctest 
   prelude  only when names are still undefined and a statement defining them is known: the page again with
            those statements first. 'stated': the statement is written in the same source (an import in prose).
            'guessed': it is written in another source of the package, or is a conventional alias (ALIASES), a
-           module of that name, or an attribute of the package. A pass that needed a guess is only a 'repair'.
+           module of that name, an attribute of the package, or a class or function defined in one of its
+           modules. A pass that needed a guess is only a 'repair'.
 Records also say when an example tried to use the network ('net', seen by an audit hook, so a library that
 swallows the error is still noticed), when a Python 2 print statement was rewritten to run at all ('py2_print'),
 and which failed or skipped statement an example depends on ('cascade_of').
@@ -139,17 +140,25 @@ def loaded_names(code):
 
 
 def acted_on(code):
-    """'client.connect()' -> {'client'}: what a failed call was meant to change."""
+    """'client.connect()' -> {'client'}: what a failed call was meant to change. Also 'with store:' and the calls
+    inside its block: when the block failed, the object was not brought into the state the page goes on from."""
     try:
-        body = ast.parse(code).body
+        todo = list(ast.parse(code).body)
     except SyntaxError:
         return set()
     out = set()
-    for n in body:
+    while todo:
+        n = todo.pop()
+        if isinstance(n, (ast.With, ast.AsyncWith, ast.For, ast.AsyncFor, ast.If, ast.Try, ast.While)):
+            todo += n.body
+            for item in getattr(n, "items", []):
+                if isinstance(item.context_expr, ast.Name):
+                    out.add(item.context_expr.id)
+            continue
         n = n.value if isinstance(n, ast.Expr) else None
         while isinstance(n, (ast.Call, ast.Attribute)):
             n = n.func if isinstance(n, ast.Call) else n.value
-        if isinstance(n, ast.Name):
+        if isinstance(n, ast.Name) and not hasattr(builtins, n.id):
             out.add(n.id)
     return out
 
@@ -198,6 +207,38 @@ def run_cell(code, style, ns, fname):
         exec(compile(tree, fname, "exec"), ns)
 
 
+def where_defined(name, own_modules, limit=4, max_files=4000):
+    """['from maggma.stores import MongoStore', ...]: imports to try for a class or function that the package
+    defines at the top level of one of its modules. Reads source text only; outer packages come first."""
+    if len(name) < 3 or not name.isidentifier():
+        return []
+    pat = re.compile(r"^(?:class|(?:async )?def) %s\b" % re.escape(name), re.M)
+    found, seen = [], 0
+    for top in own_modules:
+        if not top.isidentifier():
+            continue
+        base = next((d for d in (os.path.join(p, top) for p in sys.path if p) if os.path.isdir(d)), None)
+        for folder, dirs, files in os.walk(base) if base else ():
+            dirs[:] = sorted(d for d in dirs if d.isidentifier() and d not in ("tests", "test", "testing", "__pycache__"))
+            for f in sorted(files):
+                if not f.endswith(".py") or f.startswith("test_") or f in ("conftest.py", "setup.py", "__main__.py"):
+                    continue
+                seen += 1
+                if seen > max_files:
+                    break
+                try:
+                    with open(os.path.join(folder, f), encoding="utf-8", errors="replace") as fh:
+                        if not pat.search(fh.read()):
+                            continue
+                except OSError:
+                    continue
+                parts = [top] + [p for p in os.path.relpath(folder, base).split(os.sep) if p != "."]
+                parts += [] if f == "__init__.py" else [f[:-3]]
+                found += [".".join(parts[:k]) for k in range(2, len(parts) + 1)]
+    mods = sorted(dict.fromkeys(found), key=lambda m: ("._" in m, m.count("."), m))
+    return ["from %s import %s" % (m, name) for m in mods[:limit]]
+
+
 def undefined_builtin(code, ns, exc, src, spec):
     """'ascii.write(...)' with no import of ascii fails on the builtin function of that name, not with NameError."""
     if not isinstance(exc, (AttributeError, TypeError)):
@@ -231,6 +272,7 @@ def child(src, spec, out_fd, prelude_names, pass_no, blocks):
         cands += [(st, "stated") for st in src.get("stated", {}).get("*", [])]
         cands.append(("import " + name, "guessed"))
         cands += [("from %s import %s" % (m, name), "guessed") for m in spec.get("own_modules", [])]
+        cands += [(st, "guessed") for st in where_defined(name, spec.get("own_modules", []))]
         for stmt, how in cands:
             try:
                 signal.alarm(spec["example_secs"])

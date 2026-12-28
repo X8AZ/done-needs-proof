@@ -49,7 +49,7 @@ sys.path.insert(0, str(HERE))
 import classify  # noqa: E402
 import extract  # noqa: E402
 
-RIG_VERSION = "0.3"
+RIG_VERSION = "0.4"
 PYTHONS = ["/usr/local/bin/python3.13", "/usr/bin/python3.12", "/usr/bin/python3.11"]
 UA = {"User-Agent": "rerun-rig/0.1 (research software example re-run)"}
 LIMITS = {
@@ -656,9 +656,9 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
             why = stopped.get(key)
             started = begun.get(key, [])
             dead_at = started[-1] if why and started and started[-1] not in by[key] else None
-            out, roots, patches = {}, {}, []
+            out, roots, patches, star = {}, {}, [], None
             for e in s["examples"]:
-                rec = by[key].get(e["i"])
+                rec = classify.star_root(by[key].get(e["i"]), star)
                 ctx = {**ctx_base, "tainted": taint[e["i"]], "files": files[e["i"]], "skipped": skipped[e["i"]], "second_out": second.get((name, pass_no, e["i"])), "roots": roots}
                 if rec is None:
                     if ctx_base.get("why_missing"):
@@ -691,6 +691,8 @@ def grade(pkg: dict, sources: list[dict], recs: list[dict], sinfo: dict, ctx_bas
                     v["_secs"] = rec.get("secs")
                 if v["status"] in ("errors", "not_run") or v.get("kind") == "result":
                     roots[e["i"]] = v
+                    if star is None and v["status"] in ("errors", "not_run") and classify.STAR_IMPORT.search(e["code"]):
+                        star = e["i"]
                 out[e["i"]] = v
             return out
 
