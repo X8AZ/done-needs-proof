@@ -35,8 +35,8 @@ On a tie, the patch puts the element that has an anion correction last. It is on
 ## For the maintainer to decide
 
 **Which value is right for a tie is a scientific choice; the patch makes one.** Some energies will change: any tied
-entry whose elements were listed the other way now gets the correction. pymatgen's own sorted order puts H before Ru, Pd,
-Os and Ir, so a PdH structure sorted by pymatgen goes from 0.000 to -0.179 eV.
+entry whose elements were listed the other way now gets the correction. pymatgen's own sorted order puts H before Ru,
+Pd, Os and Ir, so a PdH structure sorted by pymatgen goes from 0.000 to -0.179 eV.
 
 - **For this choice:** when pymatgen can guess the charges it already treats these elements as the anion. PdH2 gets the
   H correction in either order, before and after. H, Si and Se are treated alike with every partner.
@@ -44,9 +44,9 @@ Os and Ir, so a PdH structure sorted by pymatgen goes from 0.000 to -0.179 eV.
   order dependence, and it keeps the value a structure sorted by pymatgen gets today. But PdH then gets 0.000 eV, and
   Si is corrected next to Re but not next to Tc. It was tried once.
 - **Where this choice is weakest:** if pymatgen guesses that the *other* tied element is the anion. For CSe3 it guesses
-  C -2 and Se +2/3, and Se still gets its correction (-1.416 eV). Before, that depended on the order. The cause is older than
-  this patch: a comment in the code says the electronegativity rule is for unknown charges, but the code also uses it
-  when the anion's charge is known and not negative.
+  C -2 and Se +2/3, and Se still gets its correction (-1.416 eV). Before, that depended on the order. The cause is
+  older than this patch: a comment in the code says the electronegativity rule is for unknown charges, but the code
+  also uses it when the anion's charge is known and not negative.
 
 ## What this does not show
 
@@ -61,7 +61,7 @@ Os and Ir, so a PdH structure sorted by pymatgen goes from 0.000 to -0.179 eV.
 ## Who wrote it, and the project's rules
 
 An AI (Claude Opus 5.6) wrote the patch, the test and this note. A second agent of the same model re-ran the tests both
-ways and tried 27 more compounds and 34515 pairs of elements (`review_inputs.py`); it changed a code comment and this
+ways and tried 27 more inputs and 34515 two-element compounds (`review_inputs.py`); it changed a code comment and this
 note, not the behaviour. No person has reviewed it, and nothing has been sent to the project.
 
 The Materials Project's AI policy says: "The MP forbids explicitly the contributions of autonomous AI agents." It wants
