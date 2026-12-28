@@ -1,5 +1,6 @@
 """Run reproduce.py twice: on zap as installed, then on a copy with patch.diff applied.
 
+The name of another script, such as review_inputs.py, can be given as an argument.
 Needs git and an environment with zap at the commit the patch was made on (pure Python, nothing is compiled).
 The command is in NOTE.md and claims.json.
 """
@@ -13,6 +14,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SCRIPT = HERE / (sys.argv[1] if len(sys.argv) > 1 else "reproduce.py")
 installed = Path(importlib.util.find_spec("zap").origin).parent
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -24,7 +26,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for label in ("before", "after"):
         if label == "after":
             subprocess.run(["git", "apply", "--include=src/*", str(HERE / "patch.diff")], cwd=tmp, env=env, check=True)
-        run = subprocess.run([sys.executable, str(HERE / "reproduce.py")], env=env, capture_output=True, text=True)
+        run = subprocess.run([sys.executable, str(SCRIPT)], env=env, capture_output=True, text=True)
         if f"zap from {src}" not in run.stdout:
             sys.exit("the copy was not the one tested\n" + run.stdout + run.stderr)
         codes.append(run.returncode)
@@ -33,7 +35,8 @@ with tempfile.TemporaryDirectory() as tmp:
         print(f"{label} the patch: exit {run.returncode}")
         print("\n".join("  " + line for line in lines if not line.startswith("checksum")))
 
-print("output byte for byte the same before and after:")
+if sums[0]:
+    print("output byte for byte the same before and after:")
 for old, new in zip(*sums):
     if old == new:
         print("  " + old.split(" ", 2)[2])

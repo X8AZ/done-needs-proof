@@ -44,6 +44,30 @@
         "replace": "\"tests/test_zap.py::test_process\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "ZAP-19-3",
+      "claim": "Of the reviewing agent's 19 other runs, 17 are wrong at commit ce7f52673f4b and none with patch.diff; with it, sections past the region give the same bytes as the same data without the AO mode",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'zap @ git+https://github.com/musevlt/zap@ce7f52673f4b104fc5adb4037d12fd72057bf601' --with numpy==2.5.5 --with astropy==8.0.3 --with scipy==1.18.1 --with scikit-learn==1.10.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "17 of 19 wrong",
+        "FAIL past, one to two slices after it, 5967.3 A: 0 slices lost, 699 others off by more than 0.01",
+        "info whole cube inside, 5850 A, 60 slices: runs, 36 slices blank",
+        "after the patch: exit 0",
+        "0 of 19 wrong",
+        "ok   past, less than one slice after it, 5966.5 A: 0 slices lost, 0 others off by more than 0.01, same bytes",
+        "ok   past, 6500 A, mask and two filter widths: 0 slices lost, 0 others off by more than 0.01, same bytes",
+        "ok   starts inside, 5900 A, SVD from another cube: 53 slices blank, 53 expected",
+        "info whole cube inside, 5850 A, 60 slices: ValueError: Input X contains NaN."
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "np.floor(limits).astype(int)",
+        "replace": "limits.astype(int)"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

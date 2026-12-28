@@ -9,7 +9,7 @@
   "id": "musevlt/zap#19",
   "title": "AO notch range wraps around on wavelength sections of a cube (negative slice indices)",
   "opened": "2026-11-10",
-  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says a fix is proposed in the issue but not which."
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says a fix is proposed in the issue but not which. The reviewing agent read the issue page on 2026-12-28, also through a page-reading model: the reporter proposes to clip the indices, skip the region when it is outside the cube, test notch_limits is not None, and guard the median filter against an empty part."
  },
  "contamination_controls": [
   "No pull request page, comment or search for a fix was opened.",
@@ -106,5 +106,45 @@
  "regression_test_without_fix": "2 failed (5900, 6050), 1 passed (5750, the region inside the cube). With the fix: 3 passed.",
  "first_attempt": "The first version of the new test failed in all 3 cases, with the fix, because its header had no CD1_1 and CD2_2 and astropy's warning about it counts as an error in this suite. The two values were added; no existing test was touched.",
  "style": "ruff 0.16.0 (the project's pinned version) check and format --check report nothing on src and tests; the other pre-commit hooks were not run",
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "why": "The patch is right and in the right place and was not changed. NOTE.md did not say that the reporter had proposed the same approach, that slices which were kept also came out wrong, or that a cube wholly inside the region now always stops with a ValueError, and it listed as not run several uses that have now been run.",
+  "already_fixed_upstream": "No: issue #19 open, no comment, no linked pull request; the project lists 5 pull requests, all merged, the last on 2026-07-30; master is still the recorded commit; its other branch, ignore-spectrum, is older and unrelated.",
+  "corrected": [
+   "NOTE.md: the four points above, scipy versions, and who reviewed it.",
+   "review_inputs.py and claim ZAP-19-3 were added; check_patch.py now accepts the name of a script."
+  ],
+  "re_run": {
+   "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one test process",
+   "reproduce.py": "exit 1 without the patch, exit 0 with it; 130 of 300 random cubes wrong before, 0 after",
+   "tests_before": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   },
+   "tests_after": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   },
+   "against_record": "every test id has the outcome in outcomes.json, in both runs",
+   "new_test_without_the_fix": "2 failed (5900, 6050), 1 passed (5750)",
+   "style": "ruff 0.16.0 check and format --check report nothing on src and tests"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py",
+   "count": 19,
+   "wrong_before": 17,
+   "wrong_after": 0,
+   "rule": "The 9 sections past the region are compared with the same data without the AO mode: the same bytes after the patch in all 9. The other 10 start inside the region.",
+   "not_graded": "2 cubes wholly inside the region (30 and 60 slices from 5850 A): before, ValueError for one and 36 of 60 slices blank for the other; after, ValueError for both.",
+   "no_file_left": "Four sections cut from a full made-up AO cube with mpdaf 3.7 select_lambda (5900-7000, 6500-8000, 4800-5900, 5700-6300 A): two wrong before, none after. ndimage.median_filter(uniform_filter(a, (3, 1)), (300, 1)) on a (0, 20) array returns shape (0, 20) with scipy 1.10.1, 1.13.1, 1.15.3 and 1.16.3."
+  },
+  "other_callers": "notch_limits is read only by _continuumfilter and make_cube_from_stack, both in zap.py; both get the clipped numbers or None. No other file in the repository uses it.",
+  "right_place": "Yes. The numbers are corrected once, where they are computed, instead of in each place that uses them.",
+  "not_touched": "The median filter starts its second part on the region's last slice (notch_limits[1], not + 1), for full cubes too. That is not part of this issue."
+ }
 }
