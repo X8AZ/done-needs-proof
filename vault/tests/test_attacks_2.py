@@ -295,7 +295,8 @@ def test_3_only_one_opened_piece_is_held_and_all_together_have_a_limit(vault, lo
     assert vault.verify(s).code == 0                                                                        # the owner's own may be as long as it is
 
 
-@pytest.mark.parametrize("inside", [b"#" * 200_000 + b"\n%b", b"AGE-PLUGIN-DEMO-1XYZ\n%b", b"AGE-PLUGIN-DEMO-1XYZ\n", b"%b%b", b"\xff\xfe"])
+@pytest.mark.parametrize("inside", [b"#" * 200_000 + b"\n%b", b"AGE-PLUGIN-DEMO-1XYZ\n%b", b"AGE-PLUGIN-DEMO-1XYZ\n", b"%b%b", b"\xff\xfe"],
+                         ids=["long", "plugin and key", "plugin", "two keys", "no text"])       # a name of its own: that of the long one would not fit into the environment
 def test_4_key_age_holds_one_key_or_is_not_used(vault, three, tmp_path, monkeypatch, inside):
     me = age.new_key()
     vault.share(three, tmp_path / "gift", me.public)

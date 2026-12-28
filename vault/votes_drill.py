@@ -17,6 +17,7 @@ import tempfile
 import time
 from pathlib import Path
 
+from vault.base import plain
 from vault.memory import Memory, ssh_keygen
 from vault.seals import Carried
 from vault.sessions import Vault
@@ -87,7 +88,7 @@ def handed_in(session: dict) -> dict:
 
 def ballot(n: int, here: Path, out: Path, judge=claude, plan=None) -> None:
     """Run ballot `n` from beginning to end and write down what the score is counted from. `judge`: what plays a judge."""
-    plan, say = plan or BALLOTS[n], lambda *x: print(f"ballot {n}:", *x, flush=True)
+    plan, say = plan or BALLOTS[n], lambda *x: print(plain(" ".join([f"ballot {n}:", *x])), flush=True)
     here.mkdir(parents=True)
     out.mkdir(parents=True, exist_ok=True)
     vault, thing, sessions = Vault(here / "vault"), here / "work/pages.py", []
@@ -245,12 +246,12 @@ def main(args: list[str]) -> int:
                     ballot(n, Path(t) / "run", RESULTS)
                 except Exception as exc:                        # written down as what it is: no ballot is repeated
                     (RESULTS / f"broken-{n}.txt").write_text(f"{type(exc).__name__}: {str(exc).replace(t, '...')}\n")
-                    print(f"ballot {n} BROKE OFF: {exc}", flush=True)
+                    print(plain(f"ballot {n} BROKE OFF: {exc}"), flush=True)
         (RESULTS / "SCORE.txt").write_text(told() + "\n")
     elif args != ["score"]:
-        print(__doc__)
+        print(plain(__doc__))
         return 2
-    print(told())
+    print(plain(told()))
     return 0
 
 
