@@ -1,0 +1,142 @@
+{
+  "ran_at": "2026-12-28T22:48:34+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/reskit_406/claims.json",
+    "sha256": "e0fd5f72bdf36727169503bc3e072847981d52a7a62c88b175b14df5d8ffe9a4"
+  },
+  "tree": "a clean export of the last commit (--committed)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 4,
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "RESKIT-406-1",
+      "claim": "At commit 07ff7251c937 the report's example fails at lon 179.875 and -179.9, and an ERA5 file cut to a placement gives wrong values or errors near the date line; with patch.diff applied all 10 reads give the expected value",
+      "cmd": "micromamba run -n reskit406 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL  report, lon=179.875: ResError: Insufficient data. Try expanding the boundary of the extract",
+        "FAIL  Era5Source, lon=179.875: 1.0000, expected 0.5000",
+        "6 of 10 wrong",
+        "after the patch: exit 0",
+        "ok    Era5Source, lon=179.875: 0.5000, expected 0.5000",
+        "0 of 10 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return lons[columns] + 360 * turns",
+        "replace": "+    return lons[columns] + 359 * turns"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok    Era5Source, lon=-179.99: 0.0400, expected 0.0400\n  ok    Era5Source, lon=-179.6: 1.6000, expected 1.6000\n  ok    Era5Source, lon=-170.1: 39.6000, expected 39.6000\n  0 of 10 wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    return lons[columns] + 360 * turns' replaced by '+    return lons[columns] + 359 * turns' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 13.6
+    },
+    {
+      "id": "RESKIT-406-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 42 new ids are the added tests (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 728 passed, 0 failed, 0 error, 4 skipped",
+        "after: 770 passed, 0 failed, 0 error, 4 skipped",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "40 x test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line (passed)",
+        "2 x test.02_weather_source.test_longitude_wrap::test_bounds_beyond_the_date_line_read_only_their_columns (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_bilinear_interpolation_matches_a_degree_one_spline\": [\n\"passed\",\n\"passed\"",
+        "replace": "test_bilinear_interpolation_matches_a_degree_one_spline\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "ids that disappeared: 0\nnew ids: 42\n2 x test.02_weather_source.test_longitude_wrap::test_bounds_beyond_the_date_line_read_only_their_columns (passed)\n40 x test.02_weather_source.test_longitude_wrap::test_global_source_wraps_around_the_date_line (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'test_bilinear_interpolation_matches_a_degree_one_spline\": [\\n\"passed\",\\n\"passed\"' replaced by 'test_bilinear_interpolation_matches_a_degree_one_spline\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "RESKIT-406-3",
+      "claim": "Of 450 reads near the ends of a global grid (NCSource, Era5Source, MerraSource, Era5ZarrSource; whole and cut; near, bilinear, cubic) 224 are wrong before the patch and none after; cubic values are only checked to be finite",
+      "cmd": "micromamba run -n reskit406 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "224 of 450 reads wrong: 219 stopped with an error, 5 gave a wrong value and are silently wrong",
+        "0 of 450 reads wrong: 0 stopped with an error, 0 gave a wrong value and are silently wrong"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return lons[columns] + 360 * turns",
+        "replace": "+    return lons[columns] + 359 * turns"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  FAIL zarr360 [90.1, -90.1] bounded cubic ResError The given bounds do not overlap the data in longitude: bounds are -90.10001 to 90.10001, t\n  224 of 450 reads wrong: 219 stopped with an error, 5 gave a wrong value and are silently wrong\nafter the patch: exit 0\n  0 of 450 reads wrong: 0 stopped with an error, 0 gave a wrong value and are silently wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    return lons[columns] + 360 * turns' replaced by '+    return lons[columns] + 359 * turns' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 54.1
+    },
+    {
+      "id": "RESKIT-406-4",
+      "claim": "Of 41 further reads chosen by a reviewer (other grids, bounds past the date line, regional grids that must refuse) 27 are wrong before the patch and none after",
+      "cmd": "micromamba run -n reskit406 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "27 of 41 wrong",
+        "0 of 41 wrong",
+        "after the patch: exit 0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            inside -= columns",
+        "replace": "+            inside -= 0"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok    Zarr 0, bounds (359, 361) [179.7 179.7]\n  ok    Zarr 0, bounds (-10, -5) [172.9]\n  ok    Zarr 0, bounds (170, 180) [0.05]\n  0 of 41 wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            inside -= columns' replaced by '+            inside -= 0' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 18.1
+    }
+  ]
+}
