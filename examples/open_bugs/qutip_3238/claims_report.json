@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T08:36:26+00:00",
+  "ran_at": "2026-12-28T09:11:01+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/qutip_3238/claims.json",
-    "sha256": "1e5a7d9c08ed0931cfb5eea8996edfafbf0b70474413b7344ab4809022c04841"
+    "sha256": "6b93ccb6f6687689e45fd99f7040cf60237c11454d41b07b0e1b11956951654b"
   },
   "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -51,7 +51,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 8.5
+      "seconds": 18.6
     },
     {
       "id": "QUTIP-3238-2",
@@ -79,7 +79,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.1
+      "seconds": 0.2
     },
     {
       "id": "QUTIP-3238-3",
@@ -108,7 +108,36 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 37.1
+      "seconds": 65.1
+    },
+    {
+      "id": "QUTIP-3238-4",
+      "claim": "Of 15 further weakly coupled inputs chosen by a reviewing agent, 14 differed from the reference by more than 3% or raised before patch.diff, none after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with qutip==5.4.0 --with numpy==2.4.6 --with scipy==1.16.3 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "inputs: 15, wrong: 14",
+        "after the patch: exit 0",
+        "inputs: 15, wrong: 0"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    \"JC_options\": {\"atol\": 0, \"rtol\": 1e-3},",
+        "replace": "+    \"JC_options\": {\"atol\": 1e-4, \"rtol\": 1e-3},"
+      },
+      "author": "Claude Opus 5.6 (second agent)",
+      "exit": 0,
+      "stdout_tail": "        sub-Ohmic s=0.9, T=0.5, strength 1e-06  ValueError: `y` must contain only finite values.\n        sub-Ohmic s=0.9, T=0.5, strength 1e-08  ValueError: `y` must contain only finite values.\n        conv_tol=1e-4, strength 1               0.1217\n        conv_tol=1e-4, strength 1e-08           0.4978",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    \"JC_options\": {\"atol\": 0, \"rtol\": 1e-3},' replaced by '+    \"JC_options\": {\"atol\": 1e-4, \"rtol\": 1e-3},' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 44.7
     }
   ]
 }

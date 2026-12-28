@@ -30,10 +30,11 @@ all three fail without the fix. `python compare.py` recounts this from `outcomes
 
 ## Cause and fix
 
-The reporter already suspected the absolute tolerance, and that is the cause. The default method integrates the bath's jump correlator up to a cutoff, `tMax`: the last time at which the correlator is
-above `atol + rtol * max`. The default `atol` was `1e-4`, an absolute number, while the correlator shrinks with the
-square root of the coupling strength. So a weaker bath got an earlier cutoff, and one that is weak enough had no point
-above the limit at all, hence the `IndexError`.
+The reporter already suspected the absolute tolerance, and that is the cause. The default method integrates the bath's
+jump correlator up to a cutoff, `tMax`: the last time at which the correlator is above `atol + rtol * max`. The
+default `atol` was `1e-4`, an absolute number, while the correlator shrinks with the square root of the coupling
+strength. So a weaker bath got an earlier cutoff, and one that is weak enough had no point above the limit at all,
+hence the `IndexError`.
 
 The patch makes the default `atol` 0 in the three places it is set: `JC_options`, and the `jump_correlator_function` of
 `BosonicEnvironment` and `DrudeLorentzEnvironment`. The cutoff then depends on the bath's shape only. The rest of the
@@ -64,9 +65,9 @@ raised before, none after. They include two baths at different temperatures, a d
   gives 0.1192. For the two super-Ohmic baths in `other_inputs.py` that error is 9 to 11%, before and after.
 - Below about alpha 1e-9 a second absolute tolerance starts to matter, the one of the ODE solver. It affects both ways
   of writing the problem equally (0.11717 in the last row) and can be set with `convolution_ODE_options`. Not changed.
-- Sub-Ohmic baths (`s < 1`) at a temperature above 0 are wrong before and after, at every strength: their power spectrum is
+- Sub-Ohmic baths (`s < 1`) at a temperature above 0 are wrong before and after, at every strength tried: their power spectrum is
   infinite at frequency 0. In the settings tried, the patch changes which wrong answer appears: for `s=0.9` a wrong
-  population (0.38, theory 0.12) became a `ValueError`, for `s=0.7` a `ValueError` became a wrong population. A separate bug.
+  population (0.38, theory 0.12) became a `ValueError`, for `s=0.7` at strength 1 a `ValueError` became a wrong population. A separate bug.
 - The option `conv_tol` is an absolute tolerance too. It is off by default; set to 1e-4 at strength 1e-8, it still gives a
   population of 0.50. Not changed.
 - A bath with a strength of exactly 0 raises `IndexError` before and after.
