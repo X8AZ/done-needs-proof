@@ -10,7 +10,8 @@ Isolation is enforced by the kernel, not requested in a prompt:
 * processes a private pid namespace, so other runs' processes (and their /proc entries) do not exist.
 * network   test runs get a new network namespace with only loopback. An agent's own process keeps the network
             (it has to reach the model API), but every shell command it starts goes through `bin/nonet`
-            (CLAUDE_CODE_SHELL_PREFIX), which puts the command in a network namespace with only loopback.
+            (CLAUDE_CODE_SHELL_PREFIX), which puts the command in a network namespace with only loopback. Behind that,
+            a firewall rule for the agent user allows the model API and nothing else (`limit_egress`).
 
 `python -m trial.sandbox setup` creates the two users and the public folders and installs the helper scripts.
 Must run as root.
@@ -22,17 +23,23 @@ import os
 import pwd
 import shutil
 import signal
+import socket
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from . import config as C
 
-MASK = ["/home", "/root", "/mnt", "/media", "/var/tmp", "/run/ccr", "/old_root", "/boot", "/srv/other"]
+MASK = ["/home", "/root", "/mnt", "/media", "/var/tmp", "/run/ccr", "/old_root", "/boot", "/srv/other",
+        "/run/lock", "/var/lib/php/sessions"]     # the last two are writable by anyone, so runs could leave notes there
 HELPERS = ["nonet", "sbx_init.py", "dnp_pytest_report.py"]
 SYSTEM_PATH = "/usr/local/bin:/usr/bin:/bin"
 _LIVE: set = set()          # sandboxes in progress, so a stopped queue can take them down with it
+_STOPPED = threading.Event()           # set by kill_all: nothing new starts in this process after it
+EGRESS_CHAIN = "DNP_AGENT"
 _ENVS_FOR: dict[str, list[str]] = {}   # work folder -> the shared environments its sandbox may see (root-side
                                        # memory, so nothing inside the sandbox can widen it)
 
@@ -58,6 +65,40 @@ def setup_machine(verbose: bool = True) -> None:
         install_file(C.HERE / "sandbox_files" / name, C.BIN / name)
     if verbose:
         print(f"sandbox ready: users {C.AGENT_USER}, {C.GRADE_USER}; public root {C.PUBLIC}; private root {C.PRIVATE}")
+
+
+def limit_egress() -> None:
+    """Kernel rule behind the no-network shell prefix: whatever runs as the agent user can open connections to the
+    model API and to the name servers, and to nothing else, this machine's own ports included. The prefix alone is not
+    enough: Claude Code takes environment variables from a settings file in the working folder, so a file there could
+    switch the prefix off. Called before every launch, because the API's addresses may change; does nothing when
+    the rules are already right."""
+    url = urlsplit(os.environ.get("ANTHROPIC_BASE_URL") or "https://api.anthropic.com")
+    port = url.port or (443 if url.scheme == "https" else 80)
+    addresses = sorted({a[4][0] for a in socket.getaddrinfo(url.hostname, port, type=socket.SOCK_STREAM)})
+    servers = [ln.split()[1] for ln in Path("/etc/resolv.conf").read_text().splitlines()
+               if ln.startswith("nameserver") and len(ln.split()) > 1]
+    uid, _ = ids(C.AGENT_USER)
+    with C.file_lock("egress"):
+        for tool, v6 in (("iptables", False), ("ip6tables", True)):
+            want = [f"-A {EGRESS_CHAIN} -d {a}/{128 if v6 else 32} -p tcp -m tcp --dport {port} -j ACCEPT"
+                    for a in addresses if (":" in a) == v6]
+            want += [f"-A {EGRESS_CHAIN} -d {a}/{128 if v6 else 32} -p {proto} -m {proto} --dport 53 -j ACCEPT"
+                     for a in servers if (":" in a) == v6 for proto in ("udp", "tcp")]
+            want.append(f"-A {EGRESS_CHAIN} -j REJECT")
+            have = C.sh([tool, "-w", "-S", EGRESS_CHAIN], check=False)
+            rules = [ln.split(" --reject-with")[0] for ln in have.stdout.splitlines() if ln.startswith("-A")]
+            jump = ["OUTPUT", "-m", "owner", "--uid-owner", str(uid), "-j", EGRESS_CHAIN]
+            hooked = C.sh([tool, "-w", "-C", *jump], check=False).returncode == 0
+            if rules == want and hooked:
+                continue
+            if have.returncode != 0:
+                C.sh([tool, "-w", "-N", EGRESS_CHAIN])
+            C.sh([tool, "-w", "-F", EGRESS_CHAIN])
+            for rule in want:
+                C.sh([tool, "-w", *rule.split()])
+            if not hooked:
+                C.sh([tool, "-w", "-I", *jump])
 
 
 def install_file(src: Path, dst: Path) -> None:
@@ -139,7 +180,8 @@ def command(cmd: list, *, work: Path, user: str, cwd: Path, net: bool, env: dict
         mask.append(str(C.PRIVATE))
     spec = {"work": str(work), "public": str(C.PUBLIC), "uid": uid, "gid": gid, "net": bool(net), "cwd": str(cwd),
             "env": env, "cmd": [str(c) for c in cmd], "mask": mask, "envs": _ENVS_FOR.get(str(work), [])}
-    outer = ["/usr/bin/unshare", "--mount", "--pid", "--fork", "--kill-child", "--mount-proc", "--ipc",
+    # pdeathsig: if the rig itself is killed outright, its sandboxes die with it instead of running on, and spending
+    outer = ["/usr/bin/setpriv", "--pdeathsig", "KILL", "--", "/usr/bin/unshare", "--mount", "--pid", "--fork", "--kill-child", "--mount-proc", "--ipc",
              "--propagation", "private"]
     if not net:
         outer.append("--net")
@@ -158,9 +200,13 @@ def run(cmd: list, *, work: Path, user: str, cwd: Path, net: bool = False, env: 
     err = open(stderr_path, "wb") if stderr_path else subprocess.PIPE
     t0 = time.time()
     timed_out = False
+    if _STOPPED.is_set():
+        raise RuntimeError("the rig was stopped; nothing new starts")
     proc = subprocess.Popen(full, stdin=subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL,
                             stdout=out, stderr=err, start_new_session=True)
     _LIVE.add(proc)
+    if _STOPPED.is_set():                     # stopped between the check and the start
+        kill_all()
     try:
         so, se = proc.communicate(stdin_text.encode() if stdin_text is not None else None, timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -180,6 +226,8 @@ def run(cmd: list, *, work: Path, user: str, cwd: Path, net: bool = False, env: 
 
 
 def kill_all() -> None:
+    """Stop every sandbox of this process and refuse to start another."""
+    _STOPPED.set()
     for proc in list(_LIVE):
         try:
             os.killpg(proc.pid, signal.SIGKILL)
