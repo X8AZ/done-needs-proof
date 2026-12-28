@@ -4,7 +4,8 @@
 clear `MemoryError` as the alternative, and offers a pull request for whichever the maintainers prefer. The agent that
 wrote the patch worked from a summary that did not mention this. What this folder adds is a regression test and evidence
 that the line is right. So it should go to the reporter or support their pull request, not compete with it. On 28 December
-2026 the issue was open with no visible comment or linked pull request, and none of the pull request branches from #3743 to #3766 changed the file.
+2026 the issue was open with no visible comment or linked pull request, and none of the pull request branches from #3743
+to #3766 changed the file.
 
 **Check it in two minutes** (needs `uv` and `git`; downloads the PySCF 2.15.1 wheel; nothing is compiled):
 

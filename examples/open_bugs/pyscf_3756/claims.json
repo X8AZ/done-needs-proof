@@ -54,7 +54,7 @@
         "after: 4b low-memory FFTDF against AFTDF (another code path), 1e-6: ok",
         "after: 8 RHF and CASCI(6,6) energies, FFTDF max_memory 0: ok",
         "after: 9 the reporter's equivalent cell (nao 26), max_memory 0: ok",
-        "after: not graded: four different MO sets, max_memory 0 (_contract_plain, not patched): AssertionError"
+        "after: not graded: four different MO sets, max_memory 0 (_contract_plain, not patched): AssertionError:"
       ],
       "timeout": 1200,
       "control": {
