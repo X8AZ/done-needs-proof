@@ -1,0 +1,61 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/francof2a/fxpmath",
+ "licence": "MIT",
+ "branch": "develop (default)",
+ "commit": "ac21f999a4867133924d5ed59ed371650a685d8f",
+ "commit_date": "2026-10-16T18:20:32-03:00",
+ "issue": {
+  "id": "francof2a/fxpmath#113",
+  "title": "NumPy dispatch: unregistered functions return wrong types or fail depending on return kind",
+  "opened": "2026-10-16",
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary with the report's script; the issue page was not opened. The summary says the report suggests a fix but does not describe it."
+ },
+ "scope": "The six wrong or failing return kinds are fixed. The report's last item (a * 0.3 and np.add(a, 0.3) size the constant differently) is NOT changed.",
+ "contamination_controls": [
+  "No pull request page or comment was opened and no search for a fix was made.",
+  "tests/ was moved out of the working copy before any package code was read; its file names and test ids were seen in the baseline output. The start of test_numpy_functions.py, the end of test_issues.py and a grep for op_input_size were read after the fix was written.",
+  "CHANGELOG.md was read before the fix; it describes the earlier fix for np.nonzero (issue #108), whose rule (tuples are returned as they are) this patch follows."
+ ],
+ "cause": "_wrapped_numpy_func passes every result of an np function without its own fxpmath implementation to __array_wrap__, which builds an Fxp from it. Tuples and booleans make the constructor fail; indices and counts become fixed-point numbers.",
+ "patch": {
+  "diff": "patch.diff",
+  "source": "fxpmath/objects.py: 9 lines added",
+  "changelog": "CHANGELOG.md: 1 line added",
+  "test": "tests/test_issues.py: 35 lines added, 1 test (fails without the fix)"
+ },
+ "environment": {
+  "python": "3.14.6, Linux x86_64",
+  "install": "uv pip install -e clone pytest pytest-benchmark packaging; newest versions",
+  "packages": [
+   "iniconfig==2.3.1",
+   "numpy==2.6.0",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "py-cpuinfo2==10.1.1",
+   "pygments==2.21.1",
+   "pytest==9.2.0",
+   "pytest-benchmark==5.3.1"
+  ]
+ },
+ "suite": {
+  "command": "python -m pytest -q -p no:cacheprovider -rA tests",
+  "scope": "The whole default suite (tests/), one process. benchmarks/ was not run.",
+  "baseline": {
+   "passed": 218,
+   "failed": 0,
+   "skipped": 0
+  },
+  "after": {
+   "passed": 219,
+   "failed": 0,
+   "skipped": 0
+  },
+  "regressions": []
+ },
+ "oldest_supported": "With the patch only, Python 3.9 and numpy 1.26.4: tests/test_issues.py and tests/test_numpy_functions.py, 110 passed. No baseline was run there and the output was not kept.",
+ "style_checks": "flake8 with the CI's fatal rules (E9,F63,F7,F82) on fxpmath and tests: 0 findings.",
+ "other_inputs": "python check_patch.py --more: 870 calls, 517 unchanged, 241 from an error to a plain result, 112 from an Fxp to a plain index or count.",
+ "review": null
+}

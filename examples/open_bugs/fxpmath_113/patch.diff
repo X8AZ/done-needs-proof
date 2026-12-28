@@ -1,0 +1,82 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 87c0ec8..c7ee4b1 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -44,6 +44,7 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
+ - `utils.wrap` now wraps complex arrays component-wise instead of discarding the imaginary part with a `ComplexWarning` (issue `#108`).
+ - Fixed `utils.int_array` converting raw values in `[2**63, 2**64)` to `float` when mixed with smaller values (NumPy dtype inference), which lost precision in extended precision and unsigned 64-bit raw storage, saturation, and wrapping (issue `#115`).
+ - Fixed overflow/underflow status flags missing values just beyond limits for word sizes over 53 bits (bounds not representable in `float64`).
++- Fixed NumPy functions without an fxpmath implementation failing or returning `Fxp` when the result is not a fixed-point value: tuples (`np.where`, `np.shape`), booleans (`np.any`, `np.isnan`) and indices or counts (`np.argmax`, `np.argsort`, `np.flatnonzero`) are now returned as NumPy gives them (issue `#113`).
+ 
+ ### Tests
+ - Expanded issue `#73` regression coverage with explicit cross-platform paths in `tests/test_issues.py`: default behavior, emulated `n_word_max=32`, and emulated `n_word_max=64` boundary conditions.
+diff --git a/fxpmath/objects.py b/fxpmath/objects.py
+index 02cbfe9..400800a 100644
+--- a/fxpmath/objects.py
++++ b/fxpmath/objects.py
+@@ -42,6 +42,12 @@ from . import _n_word_max, _max_error
+ from .config import Config
+ 
+ _NUMPY_HANDLED_FUNCTIONS = {}
++
++# numpy functions that return positions or counts, not fixed-point values
++_NUMPY_INDEX_FUNCTIONS = {
++    np.argmax, np.argmin, np.nanargmax, np.nanargmin, np.argsort, np.argpartition, np.argwhere,
++    np.flatnonzero, np.searchsorted, np.digitize, np.count_nonzero, np.size, np.ndim,
++}
+ try:
+     from decimal import Decimal
+     from decimal import getcontext, localcontext, MAX_PREC
+@@ -2566,6 +2572,9 @@ class Fxp():
+             return out(val)
+         elif out_like is not None:
+             return self.__class__(val, like=out_like)
++        elif isinstance(val, (tuple, bool)) or getattr(val, 'dtype', None) == bool or func in _NUMPY_INDEX_FUNCTIONS:
++            # tuples, booleans and indices are not fixed-point values
++            return val
+         else:
+             # return wrapped result
+             return self.__array_wrap__(val)
+diff --git a/tests/test_issues.py b/tests/test_issues.py
+index f56e652..461e650 100644
+--- a/tests/test_issues.py
++++ b/tests/test_issues.py
+@@ -773,3 +773,38 @@ def test_issue_115_v0_5_0():
+     # wrap path
+     w = Fxp(np.array([2**64 + 5, 1], dtype=object), signed=False, n_word=64, n_frac=0, raw=True, overflow='wrap')
+     assert w.val.tolist() == [5, 1]
++
++
++def test_issue_113_v0_5_0():
++    """Regression for issue #113: NumPy results that are not fixed-point values must not be wrapped as `Fxp`."""
++    values = [0, 3, 0, 2]
++    # configured outputs only apply to fixed-point results
++    for config in ({}, {'array_op_out': Fxp([0, 0, 0, 0], True, 16, 0)}, {'array_op_out_like': Fxp(0, True, 16, 4)}):
++        x = Fxp(values, True, 16, 0)
++        for name, value in config.items():
++            setattr(x.config, name, value)
++
++        # tuples
++        where = np.where(x)
++        assert isinstance(where, tuple) and len(where) == 1
++        assert where[0].tolist() == [1, 3]
++        assert np.shape(x) == (4,)
++
++        # booleans
++        assert isinstance(np.any(x), (bool, np.bool_)) and np.any(x)
++        assert isinstance(np.all(x), (bool, np.bool_)) and not np.all(x)
++        assert isinstance(np.allclose(x, x), bool) and np.allclose(x, x)
++        assert np.isnan(x).dtype == bool and not np.isnan(x).any()
++
++        # indices and counts
++        for func in (np.argmax, np.argmin, np.nanargmax, np.nanargmin, np.count_nonzero, np.size, np.ndim):
++            assert isinstance(func(x), (int, np.integer))
++            assert func(x) == func(np.array(values))
++        for func in (np.argsort, np.argwhere, np.flatnonzero):
++            assert isinstance(func(x), np.ndarray)
++            assert func(x).tolist() == func(np.array(values)).tolist()
++
++    # integer results that are values are still Fxp
++    x = Fxp(values, True, 16, 0)
++    assert isinstance(np.maximum(x, 1), Fxp)
++    assert np.maximum(x, 1)().tolist() == [1, 3, 1, 2]
