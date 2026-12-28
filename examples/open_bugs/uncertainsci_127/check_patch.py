@@ -1,5 +1,6 @@
 """Run reproduce.py twice: on UncertainSCI as it is at the recorded commit, then on a copy with patch.diff applied.
 
+The name of another script, such as review_inputs.py, can be given as an argument.
 Needs git, and an environment with that commit installed. The command is in NOTE.md and claims.json.
 (The released 1.0.1.1 fails in the same way, but its docstrings differ, so the patch does not apply to it.)
 """
@@ -13,6 +14,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SCRIPT = HERE / (sys.argv[1] if len(sys.argv) > 1 else "reproduce.py")
 installed = Path(importlib.util.find_spec("UncertainSCI").origin).parent
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -24,7 +26,7 @@ with tempfile.TemporaryDirectory() as tmp:
         if label == "after":
             only_code = ["--include=src/UncertainSCI/utils/*", str(HERE / "patch.diff")]
             subprocess.run(["git", "apply", "--directory=src", *only_code], cwd=tmp, env=env, check=True)
-        run = subprocess.run([sys.executable, str(HERE / "reproduce.py")], env=env, capture_output=True, text=True)
+        run = subprocess.run([sys.executable, str(SCRIPT)], env=env, capture_output=True, text=True)
         if f"UncertainSCI from {tmp}" not in run.stderr:
             sys.exit("the copy was not the one tested\n" + run.stdout + run.stderr)
         codes.append(run.returncode)

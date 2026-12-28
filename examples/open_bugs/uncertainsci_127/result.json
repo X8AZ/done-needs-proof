@@ -182,5 +182,49 @@
     "The maintainers may prefer an error or a warning when there are fewer samples than basis functions."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not yet reviewed by a second agent"
+  "status": "fixed, reviewed by a second agent",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right and in the right place and was not changed. NOTE.md did not say that the reporter suggested input checks or a numpy 2 regression, which bears on the maintainers' choice.",
+    "corrected": [
+      "NOTE.md: the reporter's suggestions, nearly equal samples, the fixed-seed runs, who reviewed it.",
+      "check_patch.py accepts the name of a script; review_inputs.py and claim UNCERTAINSCI-127-3 were added.",
+      "patch.diff, reproduce.py, other_inputs.py and outcomes.json: unchanged."
+    ],
+    "already_fixed_upstream": "No. Read through a page-reading model: issue open, no comments, no linked pull request; 0 open and 75 closed pull requests, of which the newest 25 titles were read and none is about this. origin/master is the recorded commit, and lstsq_loocv_error has the fix in none of the project's 7 branches.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh Python 3.13 environment, one test process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "seed": "UNCERTAINSCI_TEST_SEED=127 in both runs",
+      "tests_before": {
+        "passed": 52,
+        "failed": 0,
+        "skipped": 0
+      },
+      "tests_after": {
+        "passed": 53,
+        "failed": 0,
+        "skipped": 0
+      },
+      "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+      "new_test_without_the_fix": "1 failed (LinAlgError), 4 other tests in the file passed",
+      "other_inputs.py": "before: the same lines as recorded; after: the same but for one line about precomputed Jacobi data, printed on first use",
+      "style": "the project's flake8 (120 columns, complexity 10, W503) and autopep8 (120 columns) report nothing on the two changed files"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "count": 17,
+      "wrong_before": 14,
+      "wrong_after": 0,
+      "no_file_left": [
+        "8x20 with two samples that differ by 1e-14: LinAlgError before; after, [1.024e13, 5.43e12] against [1.011e13, 5.36e12] from a refit.",
+        "21x20 with two equal columns: wrong before and after, the rank-deficient case already in not_fixed.",
+        "60x30: the three results are bit for bit the same before and after."
+      ]
+    },
+    "other_callers": "lstsq_loocv_error is called only by build_pce_wlsq in pce.py (and the tests). adapt_expressivity, adapt_robustness and chase_bulk read the stored value. Nothing in the project catches LinAlgError by name or was found to rely on the failure.",
+    "right_place": "Yes. The fit accepts such problems and only the error metric refused them. With M <= N and full row rank the minimum-norm solution does not depend on the weights, so the metric matches the project's weighted fit too. The open question is policy: an input check or a warning instead, which NOTE.md puts to the maintainers."
+  }
 }

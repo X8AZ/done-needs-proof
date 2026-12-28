@@ -38,6 +38,27 @@
         "replace": "\"tests.test_linalg.LinalgTestCase::test_lstsq_loocv_error\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "UNCERTAINSCI-127-3",
+      "claim": "Of the reviewing agent's 17 other inputs, 14 raise LinAlgError at the recorded commit and none is wrong with patch.diff",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with \"UncertainSCI @ git+https://github.com/SCIInstitute/UncertainSCI@a0e84945f266ed3035218c218d1b4dbb37fc07a5\" python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "14 of 17 wrong",
+        "after the patch: exit 0",
+        "0 of 17 wrong",
+        "ok   8x20, weights over 12 decades",
+        "ok   20x20, two equal columns",
+        "ok   PCE, exponential, order 5, basis size +0 samples"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        if M > N:",
+        "replace": "+        if M > 0:"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

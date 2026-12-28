@@ -37,7 +37,8 @@ The issue is labelled `numpy2`, but numpy 1.26.4 refuses a non-square matrix wit
 
 ## What to decide before merging
 
-- **Should this build at all?** We found nothing in the docs or code that forbids fewer samples than basis functions, and
+- **Should this build at all?** The reporter thought the fix might be as simple as checking the user's input, or that the
+  bug might come from numpy 2. This patch does neither: it makes the build work. We found nothing in the docs or code that forbids fewer samples than basis functions, and
   the fit already handles it. (Samples the library generates itself number 10 more than the basis functions by default.) But such a PCE passes through every sample and can be far off elsewhere. You may prefer an
   error with a clear message, or a warning. The patch adds neither.
 - **Why not use `lstsq` always?** It would be simpler. On a 310 x 300 problem we estimated it at about 5 to 6.5
@@ -50,11 +51,17 @@ The issue is labelled `numpy2`, but numpy 1.26.4 refuses a non-square matrix wit
 - `adapt_expressivity` still fails after such a build, now with a `TypeError`: an exact fit gives it no residual to work
   with. The mean, standard deviation, sensitivities, quantiles and `adapt_robustness` ran without an error in one example
   (`other_inputs.py`); we did not check their values.
+- When two samples are almost the same point (they differ by 1e-14), the error is about 1e13 and agrees with a refit to
+  1% only. Exactly repeated samples agree.
 - When there are more samples than basis functions but the matrix is rank deficient, the metric does not match a refit.
   That was so before, and the patch does not change it.
-- Many of the project's tests use new random inputs on each run, so the two runs did not see the same numbers.
+- Many of the project's tests use new random inputs on each run, so the two recorded runs did not see the same numbers. The
+  reviewing agent ran both again with one fixed seed (`UNCERTAINSCI_TEST_SEED=127`): the same outcome for every test.
 - One Python version on one platform. The report came from Windows.
-- The fix was written from a summary of the issue, not the page itself. No second agent and no person has reviewed it yet.
+- The issue was read through summaries by a page-reading model, not word for word. On 28 December 2026 it had no comment
+  and no linked pull request, and the project had no open pull request.
+- A second AI agent, which did not write the patch, re-ran the tests both ways and tried 17 more inputs
+  (`python check_patch.py review_inputs.py`): 14 raise `LinAlgError` before, none is wrong after. No person has reviewed this.
 
 ## Who wrote it, and the project's rules
 
