@@ -71,8 +71,8 @@ priors stay the same unless the model has repeated targets.
 - One platform and one Python version (3.12); the CI runs 3.10 to 3.14.
 - Error rates were counted on the report's circuit and on distance-3 colour codes only.
 - We read the issue, with its suggested fix, through a page-reading model, not word for word.
-- A second AI agent re-ran everything and tried more inputs (`python check_patch.py review_inputs.py`, 19 checks: 15 wrong
-  before, 0 after). No person has reviewed this.
+- A second AI agent re-ran the examples, the error counts and the tests (numpy 2.2.6 and 2.4.6), and tried more inputs:
+  `python check_patch.py review_inputs.py`, 19 checks, 15 wrong before and 0 after. No person has reviewed this.
 
 ## Who wrote it, and the project's rules
 
