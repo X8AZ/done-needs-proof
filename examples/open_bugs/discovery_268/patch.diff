@@ -1,0 +1,63 @@
+diff --git a/src/discovery/optimal.py b/src/discovery/optimal.py
+index 1262818..e6cedb0 100644
+--- a/src/discovery/optimal.py
++++ b/src/discovery/optimal.py
+@@ -11,15 +11,21 @@ import jax
+ # these versions of ORFs take only one parameter (the angle)
+ # z = matrix.jnp.dot(pos1, pos2)
+ 
++def _same_position(z):
++    # elementwise; the dot product of a unit vector with itself can miss 1 by a few ulps
++    omz = 1.0 - z
++    return matrix.jnp.abs(omz) <= 8.0 * matrix.jnp.finfo(matrix.jnp.result_type(omz)).eps
++
+ def hd_orfa(z):
+-    omc2 = (1.0 - z) / 2.0
+-    return 1.5 * omc2 * matrix.jnp.log(omc2) - 0.25 * omc2 + 0.5 + 0.5 * matrix.jnp.allclose(z, 1.0)
++    same = _same_position(z)
++    omc2 = matrix.jnp.where(same, 1.0, (1.0 - z) / 2.0)   # avoid log(0), also in gradients
++    return matrix.jnp.where(same, 1.0, 1.5 * omc2 * matrix.jnp.log(omc2) - 0.25 * omc2 + 0.5)
+ 
+ def dipole_orfa(z):
+-    return z + 1.0e-6 * matrix.jnp.allclose(z, 1.0)
++    return z + 1.0e-6 * _same_position(z)
+ 
+ def monopole_orfa(z):
+-    return 1.0 + 1.0e-6 * matrix.jnp.allclose(z, 1.0)
++    return 1.0 + 1.0e-6 * _same_position(z)
+ 
+ 
+ def make2d(array):
+diff --git a/tests/test_optimal.py b/tests/test_optimal.py
+index 85b94c0..573b555 100644
+--- a/tests/test_optimal.py
++++ b/tests/test_optimal.py
+@@ -42,3 +42,28 @@ def test_shift_zero_phases_matches_os(os_obj):
+ 
+     for key in ("os", "os_sigma", "snr"):
+         np.testing.assert_allclose(shifted[key], expected[key], rtol=1e-10, err_msg=key)
++
++
++@pytest.mark.parametrize("orfa, orf", [
++    (ds.hd_orfa, ds.hd_orf),
++    (ds.monopole_orfa, ds.monopole_orf),
++    (ds.dipole_orfa, ds.dipole_orf),
++])
++def test_angle_orfs_match_position_orfs(orfa, orf):
++    """The OS templates agree pair by pair with the ORFs of global GPs.
++
++    The pairs are a position with itself, two positions 4e-4 rad (1.4 arcmin) apart, and
++    two far apart. Only the first gets the same-pulsar value, whichever pairs share the
++    array. The position is chosen so that its rounded dot product with itself is not 1.
++    """
++    pos = np.array([1.0, 2.0, 2.0]) / 3.0
++    perp = np.array([2.0, 1.0, -2.0]) / 3.0
++    others = [pos, np.cos(4e-4) * pos + np.sin(4e-4) * perp, perp]
++    z = np.array([pos @ other for other in others])
++    expected = np.array([orf(pos, other) for other in others])
++    assert z[0] != 1.0
++
++    np.testing.assert_allclose(orfa(z), expected, rtol=1e-12)
++    for i in range(len(z)):
++        np.testing.assert_allclose(orfa(z[i:i + 1]), expected[i:i + 1], rtol=1e-12)
++        np.testing.assert_allclose(orfa(z[i]), expected[i], rtol=1e-12)

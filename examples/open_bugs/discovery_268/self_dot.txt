@@ -1,0 +1,4 @@
+67 pulsar files: at most 1.0 eps from 1
+200000 normalised vectors: at most 2.5 eps from 1
+200000 from two angles: at most 2.0 eps from 1
+closest two pulsars: 1 - z = 0.00014, 0.95 degrees apart
