@@ -1,0 +1,78 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/microprediction/precise",
+ "licence": "MIT",
+ "commit": "6ad2b4861e9fe0b7a6d9cbb34b4e868bfda896ec",
+ "commit_date": "2026-12-11T15:20:01-05:00",
+ "issue": {
+  "id": "microprediction/precise#92",
+  "title": "OASCovariance assumes 1/r observations during burn-in and misstates mature ESS",
+  "opened": "2026-09-25",
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue suggests a direction for the fix but not which; the patch was written without knowing it."
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "tests/ was moved out of the working copy before any package code was read, and put back after the source change was written. The names of the test files were seen before that. The baseline ran on a separate copy with the tests.",
+  "The before and after copies share one environment and command; only patch.diff differs."
+ ],
+ "cause": "OASCovariance._state_to_cov (precise/oas.py) set n = max(1/r, 2), whatever the number of observations seen. During burn-in ewa_update gives equal weights, so n is the count; after it the Kish size moves to (2-r)/r, about twice 1/r.",
+ "patch": {
+  "diff": "patch.diff",
+  "code": "precise/_state.py: 13 lines added (ewa_n_eff); precise/oas.py: 2 added, 3 removed",
+  "changelog": "CHANGELOG.md: 4 lines added",
+  "test": "tests/test_correctness.py: 18 lines added (1 test, 7 cases)"
+ },
+ "reproduction": {
+  "script": "reproduce.py, run without and with the patch by check_patch.py (Python 3.13, numpy 2.5.5)",
+  "before": "exit 1: 9 of 10 cases wrong",
+  "after": "exit 0, none wrong",
+  "report_numbers": "Shrinkage 0.0484 and 0.8271, condition number 160.18 and 2.69, log score -242.18 and -30.22: all as in the report."
+ },
+ "environment": {
+  "python": "3.14.6, Linux x86_64",
+  "install": "PyPI wheels; precise from the graded copy (PYTHONPATH)",
+  "packages": [
+   "numpy==2.5.5",
+   "pandas==3.1.2",
+   "pytest==9.2.0",
+   "scikit-learn==1.10.0",
+   "scipy==1.18.1",
+   "skaters==0.17.0"
+  ]
+ },
+ "suite": {
+  "command": "OPENBLAS_NUM_THREADS=1 PYTHONPATH=REPO python -m pytest -q -p no:cacheprovider --junitxml=FILE",
+  "scope": "The project's whole suite. pytest-xdist was not installed, so it ran in one process.",
+  "baseline": {
+   "passed": 838,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "seconds": 217
+  },
+  "after": {
+   "passed": 845,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "seconds": 147
+  },
+  "ids_whose_outcome_changed": [],
+  "ids_that_disappeared": [],
+  "new_ids": [
+   "tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.002-260]",
+   "tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.01-5]",
+   "tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.05-30]",
+   "tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.05-400]",
+   "tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.05-5]",
+   "tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.5-4]",
+   "tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[1.0-8]"
+  ],
+  "regressions": 0,
+  "per_id": "outcomes.json"
+ },
+ "regression_test_without_fix": "All 7 cases fail. With the fix: 7 pass.",
+ "lint": "ruff check precise tests research: passed. mypy precise: no issues.",
+ "nothing_sent_upstream": true
+}

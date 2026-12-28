@@ -1,0 +1,88 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index bdda70d..e370604 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -23,6 +23,10 @@ All notable changes to `precise` are documented here. The format follows
+   file name is one Windows cannot hold.
+ 
+ ### Fixed
++- `OASCovariance` took its sample size to be `1/r` at all times, so it shrank far too little during
++  burn-in (5 observations at `r=0.01` counted as 100) and too much once settled. It now uses the
++  effective sample size of the weights actually given: the count during burn-in, moving to
++  `(2-r)/r`.
+ - The repository can be cloned on Windows: twelve legacy research scripts whose names contained
+   `?` and `:` were renamed.
+ 
+diff --git a/precise/_state.py b/precise/_state.py
+index 3cf7713..f5cf8fe 100644
+--- a/precise/_state.py
++++ b/precise/_state.py
+@@ -82,3 +82,16 @@ def ewa_update(s: dict, x: np.ndarray) -> dict:
+         "r": r,
+         "n_burn": s["n_burn"],
+     }
++
++
++def ewa_n_eff(s: dict) -> float:
++    """Kish effective sample size ``1 / sum(w**2)`` of the weights :func:`ewa_update` has given.
++
++    The plain count during burn-in, when all weights are equal. After it, those equal weights decay
++    and the newer ones are geometric, so the value moves to the steady state ``(2-r)/r``.
++    """
++    r, n_burn = s["r"], s["n_burn"]
++    if s["n_samples"] <= n_burn:
++        return float(s["n_samples"])
++    kept = (1 - r) ** (2 * (s["n_samples"] - n_burn))
++    return 1.0 / (kept / n_burn + (1 - kept) * r / (2 - r))
+diff --git a/precise/oas.py b/precise/oas.py
+index 7c6aa01..7377f6a 100644
+--- a/precise/oas.py
++++ b/precise/oas.py
+@@ -11,7 +11,7 @@ from __future__ import annotations
+ 
+ import numpy as np
+ 
+-from precise._state import ewa_init, ewa_update
++from precise._state import ewa_init, ewa_n_eff, ewa_update
+ from precise.base import BaseOnlineCovariance
+ 
+ 
+@@ -36,8 +36,7 @@ class OASCovariance(BaseOnlineCovariance):
+     def _state_to_cov(self, state: dict) -> np.ndarray:
+         S = np.asarray(state["cov"], dtype=float)
+         p = state["n_dim"]
+-        # Effective sample size of the exponentially weighted estimator.
+-        n = max(1.0 / state["r"], 2.0)
++        n = ewa_n_eff(state)
+         tr = np.trace(S)
+         tr2 = np.trace(S @ S)
+         mu = tr / p
+diff --git a/tests/test_correctness.py b/tests/test_correctness.py
+index f3d81f6..d900254 100644
+--- a/tests/test_correctness.py
++++ b/tests/test_correctness.py
+@@ -115,6 +115,24 @@ def test_oas_shrinks_toward_identity():
+     assert np.linalg.cond(oas.covariance_) <= np.linalg.cond(ewa.covariance_) * 1.05
+ 
+ 
++@pytest.mark.parametrize(
++    "r, n",
++    [(0.01, 5), (0.05, 5), (0.5, 4), (0.05, 30), (0.05, 400), (0.002, 260), (1.0, 8)],
++)
++def test_oas_intensity_uses_the_observations_it_has(r, n):
++    # Fed the rows of an identity matrix, the running mean is the vector of observation weights.
++    weights = EwaCovariance(r=r).fit(np.eye(n)).location_
++    n_eff = 1.0 / np.sum(weights**2)
++
++    X = np.random.default_rng(41).standard_normal((n, 20)) * np.arange(1, 21)
++    est = OASCovariance(r=r).fit(X)
++    S = np.asarray(est.get_state()["cov"])
++    p, tr, tr2 = 20, np.trace(S), np.sum(S * S)
++    rho = ((1 - 2 / p) * tr2 + tr**2) / ((n_eff + 1 - 2 / p) * (tr2 - tr**2 / p))
++    rho = min(rho, 1.0)
++    assert np.allclose(est.covariance_, (1 - rho) * S + rho * tr / p * np.eye(p))
++
++
+ def test_shrunk_constant_correlation_preserves_variances():
+     rng = np.random.default_rng(43)
+     true = _spd(5, rng)

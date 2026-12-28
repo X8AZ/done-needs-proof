@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "id": "PRECISE-92-1",
+      "claim": "At commit 6ad2b4861e9f OASCovariance shrinks the report's 5 observations as if they were 1/r of them; with patch.diff it shrinks them as batch OAS does for 5, and at 14 stream lengths and 7 decay rates it matches OAS at the effective sample size measured from the weights; EwaCovariance, LedoitWolfCovariance and EmpiricalCovariance do not change on the one stream compared",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'precise @ git+https://github.com/microprediction/precise@6ad2b4861e9fe0b7a6d9cbb34b4e868bfda896ec' --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report, r=0.01, 5 observations: shrinkage 0.0484, OAS for 5 gives 0.8271; condition number 160.18, log score -242.18",
+        "FAIL report, r=0.05, 5 observations: shrinkage 0.2335, OAS for 5 gives 0.8271; condition number 27.56, log score -57.69",
+        "after the patch: exit 0",
+        "ok   report, r=0.01, 5 observations: shrinkage 0.8271, OAS for 5 gives 0.8271; condition number 2.69, log score -30.22",
+        "ok   report, r=0.05, 5 observations: shrinkage 0.8271, OAS for 5 gives 0.8271; condition number 2.69, log score -30.22",
+        "ok   r=0.001, 14 stream lengths from 2 to 500: 0 differ from OAS at the measured ESS",
+        "ok   r=0.01, 14 stream lengths from 2 to 500: 0 differ from OAS at the measured ESS",
+        "ok   r=0.05, 14 stream lengths from 2 to 500: 0 differ from OAS at the measured ESS",
+        "ok   r=0.3, 14 stream lengths from 2 to 500: 0 differ from OAS at the measured ESS",
+        "ok   r=0.5, 14 stream lengths from 2 to 500: 0 differ from OAS at the measured ESS",
+        "ok   r=0.9, 14 stream lengths from 2 to 500: 0 differ from OAS at the measured ESS",
+        "ok   r=1.0, 14 stream lengths from 2 to 500: 0 differ from OAS at the measured ESS",
+        "ok   checkpoints and pickles: carry on as the unbroken stream",
+        "covariances of the neighbouring estimators exactly the same before and after:",
+        "  EwaCovariance",
+        "  LedoitWolfCovariance",
+        "  EmpiricalCovariance"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        n = ewa_n_eff(state)",
+        "replace": "+        n = max(1.0 / state[\"r\"], 2.0)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PRECISE-92-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 7 new ids are the cases of the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 838 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 845 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.002-260] (passed) tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.01-5] (passed) tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.05-30] (passed) tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.05-400] (passed) tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.05-5] (passed) tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.5-4] (passed) tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[1.0-8] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/test_assessment.py::test_capability_flags\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/test_assessment.py::test_capability_flags\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

@@ -1,0 +1,3382 @@
+{
+"tests/test_assessment.py::test_capability_flags": [
+"passed",
+"passed"
+],
+"tests/test_assessment.py::test_prefers_the_better_estimate[BlockPseudoLikelihood]": [
+"passed",
+"passed"
+],
+"tests/test_assessment.py::test_prefers_the_better_estimate[FrobeniusToTruth]": [
+"passed",
+"passed"
+],
+"tests/test_assessment.py::test_prefers_the_better_estimate[GMVVariance]": [
+"passed",
+"passed"
+],
+"tests/test_assessment.py::test_prefers_the_better_estimate[LogLikelihood]": [
+"passed",
+"passed"
+],
+"tests/test_assessment.py::test_prefers_the_better_estimate[SchurLikelihood]": [
+"passed",
+"passed"
+],
+"tests/test_assessment.py::test_prefers_the_better_estimate[SteinLoss]": [
+"passed",
+"passed"
+],
+"tests/test_assessment.py::test_prefers_the_better_estimate[VariogramScore]": [
+"passed",
+"passed"
+],
+"tests/test_assessment.py::test_registry": [
+"passed",
+"passed"
+],
+"tests/test_assessment.py::test_schur_likelihood_gamma_endpoints": [
+"passed",
+"passed"
+],
+"tests/test_bakeoff.py::test_bakeoff_runs_and_ranks_every_estimator": [
+"passed",
+"passed"
+],
+"tests/test_block_covariance.py::test_block_diagonal_and_pd": [
+"passed",
+"passed"
+],
+"tests/test_block_covariance.py::test_blocks_match_within_block_ewa": [
+"passed",
+"passed"
+],
+"tests/test_block_covariance.py::test_precision_is_block_diagonal_inverse": [
+"passed",
+"passed"
+],
+"tests/test_block_covariance.py::test_registered": [
+"passed",
+"passed"
+],
+"tests/test_block_covariance.py::test_state_is_json_serializable_and_roundtrips": [
+"passed",
+"passed"
+],
+"tests/test_block_covariance.py::test_state_is_subquadratic": [
+"passed",
+"passed"
+],
+"tests/test_conditional.py::test_composes_robust_vol_with_shrunk_corr": [
+"passed",
+"passed"
+],
+"tests/test_conditional.py::test_composes_with_keyed_adapter": [
+"passed",
+"passed"
+],
+"tests/test_conditional.py::test_default_recovers_correlation_and_vols": [
+"passed",
+"passed"
+],
+"tests/test_conditional.py::test_from_skater_adapter_runs_and_recovers_vols": [
+"passed",
+"passed"
+],
+"tests/test_conditional.py::test_get_state_not_supported": [
+"passed",
+"passed"
+],
+"tests/test_conditional.py::test_pickle_roundtrip": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_adaptive_tracks_regime_change_better_than_a_slow_fixed_rate": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_as_rows_rejects_3d": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_constant_feature_does_not_crash[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_dcc_recovers_correlation_and_per_series_vol": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_deterministic[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_diff_matches_numpy_on_differences": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_dynamic_universe_bounds_and_evicts": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_empirical_recovers_true_covariance": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_ewa_tracks_a_regime_change": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_factor_recovers_one_factor_structure": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_fixed_universe_impute_modes_agree_when_complete": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_get_state_is_real_json[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_huber_has_bounded_influence": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_keyed_matches_positional_estimator_exactly": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_ledoit_wolf_does_not_collapse_under_heavy_tails": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_ledoitwolf_shrinks_and_stays_well_conditioned": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_mahalanobis_matches_manual": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_nearest_pos_def_repairs_indefinite_matrix": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.002-260]": [
+null,
+"passed"
+],
+"tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.01-5]": [
+null,
+"passed"
+],
+"tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.05-30]": [
+null,
+"passed"
+],
+"tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.05-400]": [
+null,
+"passed"
+],
+"tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.05-5]": [
+null,
+"passed"
+],
+"tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[0.5-4]": [
+null,
+"passed"
+],
+"tests/test_correctness.py::test_oas_intensity_uses_the_observations_it_has[1.0-8]": [
+null,
+"passed"
+],
+"tests/test_correctness.py::test_oas_shrinks_toward_identity": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_schur_gamma_interpolates_block_diagonal_to_full": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_score_matches_analytic_gaussian_loglik": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_shrunk_constant_correlation_preserves_variances": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_shrunk_identity_improves_conditioning": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_single_dimension[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_sklearn_style_params_roundtrip[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_try_invert_falls_back_on_singular": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_tyler_is_unit_diagonal_and_robust": [
+"passed",
+"passed"
+],
+"tests/test_correctness.py::test_unfitted_raises": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_a_rate_assigned_directly_is_caught_before_the_state_moves[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_adaptive_maximum_rate_cannot_undercut_the_baseline": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_adaptive_maximum_rate_is_validated[0.0]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_adaptive_maximum_rate_is_validated[1.5]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_adaptive_maximum_rate_is_validated[nan]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_an_out_of_range_rate_used_to_return_an_indefinite_covariance": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction['0.05'-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[-0.1-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[0.0-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.000000001-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[1.1-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[2.0-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[None-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[True-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[inf-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_bad_rate_is_rejected_on_construction[nan-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_dcc_volatility_rate_is_validated[-0.1]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_dcc_volatility_rate_is_validated[0.0]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_dcc_volatility_rate_is_validated[1.5]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_dcc_volatility_rate_is_validated[nan]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_set_params_rejects_a_bad_rate_and_leaves_the_estimator_unchanged[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_decay_rate_validation.py::test_the_boundary_rate_one_is_valid_and_psd[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_a_reused_buffer_gives_the_same_differences_as_fresh_arrays": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_mutating_a_consumed_batch_does_not_change_the_boundary_difference": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_buffer.py::test_no_estimator_keeps_a_view_of_the_input[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_a_checkpoint_without_prev_x_warns": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_clearing_the_state_forgets_the_previous_level": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_pickle_still_resumes_exactly": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_restoring_replaces_a_stale_previous_level": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[1-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_resumed_stream_equals_uninterrupted_stream[40-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_checkpoint.py::test_the_boundary_difference_survives_a_json_checkpoint": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_one_level_row_cannot_be_scored_with_diff": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_panels_with_identical_differences_score_identically": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_price_origins_cannot_reverse_a_model_ranking": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_score_of_levels_is_the_gaussian_score_of_their_differences": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_diff_scoring.py::test_shifting_the_price_origin_does_not_change_the_score[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_contract[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_diff_estimates_differences": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_empirical_matches_numpy": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_fit_equals_stream[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_registry_lookup": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_estimators.py::test_state_roundtrip[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_a_short_row_used_to_be_broadcast_into_the_estimate": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_a_wide_row_used_to_expand_the_estimate_past_n_features_in": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_conditional_covariance_rejects_before_updating_any_sub_model": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_continuing_from_a_restored_state_checks_its_dimension": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_diff_checks_the_raw_level_before_differencing": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_scoring_rejects_wrong_width[WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[1-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_feature_count.py::test_wrong_width_is_rejected_and_leaves_the_estimator_untouched[4-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_forgetting.py::test_run_scores_every_arm_on_every_scenario": [
+"passed",
+"passed"
+],
+"tests/test_forgetting.py::test_shrinkage_helps_at_every_window_length": [
+"passed",
+"passed"
+],
+"tests/test_keyed.py::test_class_form_still_works": [
+"passed",
+"passed"
+],
+"tests/test_keyed.py::test_dynamic_universe_variables_enter_and_leave": [
+"passed",
+"passed"
+],
+"tests/test_keyed.py::test_fixed_universe_imputes_missing_key": [
+"passed",
+"passed"
+],
+"tests/test_keyed.py::test_fixed_universe_stable_keys_matches_positional": [
+"passed",
+"passed"
+],
+"tests/test_keyed.py::test_keyed_front_door_dispatch": [
+"passed",
+"passed"
+],
+"tests/test_keyed.py::test_river_aliases_and_pd_output": [
+"passed",
+"passed"
+],
+"tests/test_keyed.py::test_wraps_a_configured_instance_and_clones_it": [
+"passed",
+"passed"
+],
+"tests/test_metric_power.py::test_block_pseudo_likelihood_is_robust_where_full_fails": [
+"passed",
+"passed"
+],
+"tests/test_metric_power.py::test_full_likelihood_fails_under_high_dim_noisy_tail": [
+"passed",
+"passed"
+],
+"tests/test_metric_power.py::test_kdim_projection_power_increases_with_k": [
+"passed",
+"passed"
+],
+"tests/test_metric_power.py::test_power_experiment_runs": [
+"passed",
+"passed"
+],
+"tests/test_metric_power.py::test_schur_gamma_recovers_power_where_full_likelihood_fails": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_conditional_covariance_rejects_before_updating_any_sub_model": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_diff_rejects_before_storing_the_level": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_fixed_universe_does_not_remember_a_rejected_value": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[-inf-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[inf-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-AdaptiveEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-DCCCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-DiagonalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-EmpiricalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-FactorCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-GeodesicEwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-HuberCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-OASCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-PartialMomentsCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-SchurConditionalCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-ShrunkCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-TylerCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_non_finite.py::test_non_finite_row_is_rejected_and_the_estimate_survives[nan-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_add_and_drop_does_not_drift_over_a_long_stream": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_beats_sample_covariance_out_of_sample[bulk]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_beats_sample_covariance_out_of_sample[market_mode]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_dominant_mode_is_not_flattened": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_effective_sample_is_capped_by_observations_actually_seen": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_effective_sample_size_matches_the_moment_definition": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_exponential_decay_does_not_echo_a_shock_the_way_a_window_does": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_falls_back_to_sample_when_too_few_observations": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_finite_and_invertible_when_p_exceeds_n": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_memo_invalidates_on_update_and_restore": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_rank_deficient_stream_degrades_gracefully": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_shrinkage_improves_on_the_raw_exponentially_weighted_covariance": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_shrinkage_vanishes_as_sample_grows": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_spectrum_map_is_scale_equivariant": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_window_forgets_a_regime_the_expanding_estimator_remembers": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_window_larger_than_the_stream_matches_the_expanding_estimator": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage.py::test_window_matches_an_explicit_recomputation": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[0.0001-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[0.0001-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[0.0001-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[0.01-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[0.01-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[0.01-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[1e-06-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[1e-06-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[1e-06-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[1e-08-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[1e-08-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_a_hedged_pair_does_not_collapse_the_spectrum[1e-08-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_genuinely_null_directions_still_stay_null": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[0.0001-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[0.0001-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[0.0001-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[0.001-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[0.001-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[0.001-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[0.01-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[0.01-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[0.01-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1.0-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1.0-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1.0-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1e-06-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1e-06-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1e-06-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1e-09-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1e-09-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1e-09-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1e-12-EwaNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1e-12-NonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_nonlinear_shrinkage_scale.py::test_one_small_variable_does_not_collapse_the_spectrum[1e-12-WindowedNonlinearShrinkageCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_oos.py::test_leave_one_ensemble_out_runs": [
+"passed",
+"passed"
+],
+"tests/test_oos.py::test_leave_one_family_out_trained_runs": [
+"passed",
+"passed"
+],
+"tests/test_oos_equity.py::test_rolling_oos_runs": [
+"passed",
+"passed"
+],
+"tests/test_recommend.py::test_features_are_observable_and_sane": [
+"passed",
+"passed"
+],
+"tests/test_recommend.py::test_frozen_model_is_not_degenerate": [
+"passed",
+"passed"
+],
+"tests/test_recommend.py::test_frozen_model_needs_no_numpy": [
+"passed",
+"passed"
+],
+"tests/test_recommend.py::test_heavy_tails_raise_the_robust_estimators_in_the_heuristic": [
+"passed",
+"passed"
+],
+"tests/test_recommend.py::test_high_dimensional_prefers_shrinkage_or_factor": [
+"passed",
+"passed"
+],
+"tests/test_recommend.py::test_suggest_returns_estimator_classes": [
+"passed",
+"passed"
+],
+"tests/test_recommend.py::test_suggestions_respond_to_the_data": [
+"passed",
+"passed"
+],
+"tests/test_recommend.py::test_the_model_covers_most_of_the_registry": [
+"passed",
+"passed"
+],
+"tests/test_recommend.py::test_trained_model_ships_and_is_used": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_accepts[a/.github]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_accepts[a/CONSOLE.py]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_accepts[a/b c/d.e.f]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_accepts[precise/ewa.py]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/\"quoted\".txt]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/CON]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/back\\\\slash]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/b|c]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/n_dim=int:3.py]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/nul.txt]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/star*.py]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/stocks?topic=stocks.py]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/trailing /b]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_checker_rejects[a/trailing.]": [
+"passed",
+"passed"
+],
+"tests/test_repo_paths.py::test_tracked_paths_are_windows_safe": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[0.001-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[0.001-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[0.001-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[0.001-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[0.001-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1.0-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1.0-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1.0-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1.0-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1.0-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-06-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-06-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-06-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-06-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-06-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-09-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-09-EwaCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-09-LedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-09-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_correlation_keeps_its_unit_diagonal_at_any_scale[1e-09-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_the_estimate_tracks_the_data_scale[1e-06-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_the_estimate_tracks_the_data_scale[1e-06-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_the_estimate_tracks_the_data_scale[1e-06-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_the_estimate_tracks_the_data_scale[1e-09-BlockCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_the_estimate_tracks_the_data_scale[1e-09-SchurCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_scale_equivariance.py::test_the_estimate_tracks_the_data_scale[1e-09-SchurLedoitWolfCovariance]": [
+"passed",
+"passed"
+],
+"tests/test_schur_conditional.py::test_gamma_in_unit_interval": [
+"passed",
+"passed"
+],
+"tests/test_schur_conditional.py::test_gamma_rises_with_coupling_strength": [
+"passed",
+"passed"
+],
+"tests/test_schur_conditional.py::test_n_blocks_one_is_full_ewa": [
+"passed",
+"passed"
+],
+"tests/test_schur_conditional.py::test_pd_and_symmetric": [
+"passed",
+"passed"
+],
+"tests/test_schur_conditional.py::test_registered": [
+"passed",
+"passed"
+],
+"tests/test_schur_conditional.py::test_stable_when_undersampled": [
+"passed",
+"passed"
+],
+"tests/test_schur_conditional.py::test_state_roundtrips": [
+"passed",
+"passed"
+],
+"tests/test_schur_gamma_star.py::test_closed_form_matches_simulated_argmin": [
+"passed",
+"passed"
+],
+"tests/test_schur_gamma_star.py::test_limits_and_monotonicity": [
+"passed",
+"passed"
+],
+"tests/test_schur_gamma_star.py::test_n_equals_three_is_rho2": [
+"passed",
+"passed"
+],
+"tests/test_schur_godambe.py::test_W1_is_the_inverse": [
+"passed",
+"passed"
+],
+"tests/test_schur_godambe.py::test_closed_form_snr_matches_monte_carlo": [
+"passed",
+"passed"
+],
+"tests/test_schur_godambe.py::test_interior_gamma_optimum_in_structured_regime": [
+"passed",
+"passed"
+],
+"tests/test_schur_godambe.py::test_score_unbiased_only_at_endpoints": [
+"passed",
+"passed"
+],
+"tests/test_schur_ledoit_wolf.py::test_cross_block_sampling_variance_is_calibrated": [
+"passed",
+"passed"
+],
+"tests/test_schur_ledoit_wolf.py::test_gamma_in_unit_interval_and_pd": [
+"passed",
+"passed"
+],
+"tests/test_schur_ledoit_wolf.py::test_gamma_low_when_coupling_is_noise": [
+"passed",
+"passed"
+],
+"tests/test_schur_ledoit_wolf.py::test_gamma_rises_as_decay_shrinks": [
+"passed",
+"passed"
+],
+"tests/test_schur_ledoit_wolf.py::test_gamma_rises_with_coupling_strength": [
+"passed",
+"passed"
+],
+"tests/test_schur_ledoit_wolf.py::test_registered": [
+"passed",
+"passed"
+],
+"tests/test_schur_likelihood_theory.py::test_effective_law_recovered_for_every_gamma": [
+"passed",
+"passed"
+],
+"tests/test_schur_likelihood_theory.py::test_general_psd_threshold_is_top_canonical_correlation": [
+"passed",
+"passed"
+],
+"tests/test_schur_likelihood_theory.py::test_general_recovers_predictive_law_and_closed_form_is_maximizer": [
+"passed",
+"passed"
+],
+"tests/test_schur_likelihood_theory.py::test_psd_exit_threshold_matches_closed_form": [
+"passed",
+"passed"
+],
+"tests/test_schur_likelihood_theory.py::test_threshold_increases_with_coupling": [
+"passed",
+"passed"
+],
+"tests/test_schur_spiked.py::test_delta_variance_is_closed_form_quadform": [
+"passed",
+"passed"
+],
+"tests/test_schur_spiked.py::test_gamma1_variance_blows_up_with_conditioning": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_documented_configurations_stay_psd[0.0-constant_correlation]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_documented_configurations_stay_psd[0.0-identity]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_documented_configurations_stay_psd[0.5-constant_correlation]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_documented_configurations_stay_psd[0.5-identity]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_documented_configurations_stay_psd[1.0-constant_correlation]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_documented_configurations_stay_psd[1.0-identity]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_identity_and_constant_correlation_targets_differ": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_intensity_outside_unit_interval_is_rejected[-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_intensity_outside_unit_interval_is_rejected[-1e-09]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_intensity_outside_unit_interval_is_rejected[1.000000001]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_intensity_outside_unit_interval_is_rejected[2.0]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_intensity_outside_unit_interval_is_rejected[None]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_intensity_outside_unit_interval_is_rejected[inf]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_intensity_outside_unit_interval_is_rejected[nan]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_set_params_and_direct_assignment_are_checked_before_the_state_is_used": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_unknown_target_is_rejected_not_read_as_constant_correlation[0]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_unknown_target_is_rejected_not_read_as_constant_correlation[Identity]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_unknown_target_is_rejected_not_read_as_constant_correlation[None]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_unknown_target_is_rejected_not_read_as_constant_correlation[]": [
+"passed",
+"passed"
+],
+"tests/test_shrunk_validation.py::test_unknown_target_is_rejected_not_read_as_constant_correlation[identitiy]": [
+"passed",
+"passed"
+],
+"tests/test_skater_shim.py::test_core_package_still_imports_fine": [
+"passed",
+"passed"
+],
+"tests/test_skater_shim.py::test_from_skaters_import_also_raises": [
+"passed",
+"passed"
+],
+"tests/test_skater_shim.py::test_importing_skaters_raises_actionable_error": [
+"passed",
+"passed"
+],
+"tests/test_spectral_calibration.py::test_estimator_is_psd_and_tracks_a_stationary_covariance[eigenvalue]": [
+"passed",
+"passed"
+],
+"tests/test_spectral_calibration.py::test_estimator_is_psd_and_tracks_a_stationary_covariance[rank]": [
+"passed",
+"passed"
+],
+"tests/test_spectral_calibration.py::test_estimator_is_psd_and_tracks_a_stationary_covariance[shared]": [
+"passed",
+"passed"
+],
+"tests/test_spectral_calibration.py::test_frobenius_identity_that_motivates_the_objective": [
+"passed",
+"passed"
+],
+"tests/test_spectral_calibration.py::test_labels_are_conditionally_unbiased": [
+"passed",
+"passed"
+],
+"tests/test_spectral_calibration.py::test_rayleigh_recursion_matches_an_explicit_eigendecomposition": [
+"passed",
+"passed"
+],
+"tests/test_spectral_calibration.py::test_run_and_report_cover_every_scenario": [
+"passed",
+"passed"
+],
+"tests/test_turnover.py::test_impulse_baseline_survives_an_early_shock": [
+"passed",
+"passed"
+],
+"tests/test_turnover.py::test_matched_decay_inverts_the_effective_sample_size": [
+"passed",
+"passed"
+],
+"tests/test_turnover.py::test_mv_weights_sum_to_one_and_survive_a_singular_input": [
+"passed",
+"passed"
+],
+"tests/test_turnover.py::test_portfolio_reports_risk_and_turnover_for_every_arm": [
+"passed",
+"passed"
+],
+"tests/test_turnover.py::test_window_echoes_at_the_boundary_and_exponential_decay_does_not": [
+"passed",
+"passed"
+]
+}
