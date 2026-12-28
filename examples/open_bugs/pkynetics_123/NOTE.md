@@ -1,5 +1,13 @@
 # pkynetics #123: Friedman gives nan or wild values on slightly noisy curves
 
+> **REJECTED on review, 28 December 2026: do not send this.** The maintainer, who also filed the issue, opened his own
+> fix the same day: [#127](https://github.com/PPeitsch/pkynetics/pull/127), "fix: take the Friedman reaction rate from a
+> local fit". It is still open. It also fits a parabola around each conversion level, over a window the caller can set
+> (`conversion_window`), and it warns with a `UserWarning`.
+>
+> The review stopped there. A second agent read this folder and the pull request page, but did not re-run the
+> reproduction, the tests or any extra input. The results below are the first agent's only.
+
 **Check it in two minutes** (needs `uv` and `git`):
 
     uv run --quiet --no-project --python 3.12 --with numpy==2.6.0 --with scipy==1.18.1 --with pandas==3.1.2 --with matplotlib==3.11.2 --with statsmodels==0.15.0 --with chardet==7.8.0 --with pooch==1.9.0 python check_patch.py

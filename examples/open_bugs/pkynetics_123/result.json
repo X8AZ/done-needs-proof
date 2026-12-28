@@ -142,5 +142,19 @@
   "No person has reviewed this."
  ],
  "nothing_sent_upstream": true,
- "status": "fixed, not reviewed by a second agent or a person"
+ "status": "REJECTED on review, 2026-12-28: do not send. An open upstream pull request by the maintainer already fixes this.",
+ "review": {
+  "by": "a second AI agent (Claude Opus 5.6) that did not write the patch",
+  "date_utc": "2026-12-28",
+  "verdict": "rejected",
+  "why": "Duplicates https://github.com/PPeitsch/pkynetics/pull/127, opened by the maintainer (also the issue's reporter) on 2026-12-28 and marked 'Fixes #123'; open, not merged, when read.",
+  "upstream_pr_127": {
+   "read_with": "WebFetch, a page-reading model's summary; the diff itself was not read",
+   "approach": "a parabola fitted around each conversion level, between the temperatures where the curve crosses alpha minus and plus a new conversion_window argument (default 0.1); UserWarning for levels with no rate or energy",
+   "its_reported_result": "first order, noise 0.002: 149.9 [149.3 to 150.4]; Avrami n=2, noise 0.002: 150.1 [149.0 to 151.1]"
+  },
+  "extra_inputs_tried": 0,
+  "not_done": "Stopped at the duplicate check, as instructed: no clone, no re-run of reproduce.py or the tests, no extra inputs, no search for other callers. The correctness of this patch is neither confirmed nor disproved.",
+  "note_check": "NOTE.md read in full: no private detail seen. It says that the check on curves sampled every 4 K or more is not in the scripts, so that number cannot be re-counted."
+ }
 }
