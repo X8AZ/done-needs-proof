@@ -110,4 +110,4 @@ Not run at all: Windows, macOS, Cursor's app and CLI, Codex or Hermes with a rea
 ## Tests
 
 `python -m pytest -q gate/tests` (eight minutes on a busy machine; needs pytest and git, and node for one test). `tests/test_repairs.py` holds the cases
-for old tests, thin claims and honest work wrongly blocked. The scores in `results/README.md` are from before those repairs; no new hidden test has been run since.
+for old tests, thin claims and honest work wrongly blocked. Scored after those repairs on a third hidden set: `results/README.md`.
