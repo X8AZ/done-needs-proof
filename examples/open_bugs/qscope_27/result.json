@@ -8,7 +8,7 @@
   "issue": {
     "id": "Raunakg2005/qscope#27",
     "opened": "2026-12-08",
-    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened"
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened; the reviewer later read the issue page through a page-reading model"
   },
   "reproduced_first": "yes: the report's snippet, on the commit above, raised ValueError: matmul ... (size 8 is different from 4)",
   "contamination_controls": [
@@ -85,8 +85,51 @@
     "style": "black 26.12.0 --check on both changed files and flake8 --max-line-length=100 on the sampler: clean; mypy not run"
   },
   "limits": [
-    "The exact noise models in noise_models.py put noise on the mirrored qubit of an ordinary state; not touched.",
+    "The project's density-matrix code (noise_models.py and the gates in noise_helpers.py) puts operators on the mirrored qubit; not touched.",
     "One platform, one set of versions.",
-    "Not reviewed by a person or a second agent."
-  ]
+    "Not reviewed by a person."
+  ],
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right, in the right place, and was not changed. NOTE.md did not say that qscope's own exact run gives 0.67 for the headline circuit, and advised correcting noise_models.py alone, which would put noise and gates on different qubits.",
+    "corrected": [
+      "NOTE.md: the exact path's disagreement and which two files share the fault; other noise models are silently ignored by the sampler; qubit numbers out of range now raise an error; review status and pull request search.",
+      "review_inputs.py, qiskit_check.py and claims QSCOPE-27-3 and QSCOPE-27-4 were added."
+    ],
+    "existing_fix": "none: the issue page shows no linked branch or pull request; the pull request list shows 0 open and 25 closed, none for this issue (both read through a page-reading model). The recorded commit is still the head of the default branch.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh Python 3.12 environment with the recorded package versions",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 2504,
+        "failed": 0,
+        "skipped": 54,
+        "xfailed": 1
+      },
+      "tests_after": {
+        "passed": 2505,
+        "failed": 0,
+        "skipped": 54,
+        "xfailed": 1
+      },
+      "against_record": "same test ids and outcomes as outcomes.json, both ways",
+      "new_test_without_the_fix": "the only failure of the 20 in tests/unit/test_noise.py",
+      "style": "black --check and flake8 --max-line-length=100 clean"
+    },
+    "extra_inputs": {
+      "tried": 11,
+      "wrong_before": 10,
+      "wrong_after": 0,
+      "file": "review_inputs.py",
+      "also_printed_not_judged": 6
+    },
+    "other_callers": "Only run_with_stochastic_noise and one existing test use the sampler, and nothing else calls _expand_operator. QuantumCircuit's noise_simulation_method='stochastic' option does not reach it.",
+    "right_place": "Yes. The fault is in _expand_operator, and the patch replaces it with the function QuantumState.apply_gate uses, so gates and sampled noise share one qubit order.",
+    "not_done": [
+      "mypy was not run.",
+      "Python 3.10 and 3.11 were not tried."
+    ]
+  }
 }

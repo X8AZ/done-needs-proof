@@ -17,7 +17,7 @@ It runs `reproduce.py` on that commit, then on a copy with `patch.diff` applied:
 | fidelity of `h, cnot, toffoli` with 10% depolarizing noise | **0.93** | 0.56 | 0.57 |
 
 The last row matters most: `run_with_stochastic_noise` reported far too little noise, without an error. Its expected value
-comes from density matrices built inside `reproduce.py`.
+comes from density matrices built inside `reproduce.py`; Qiskit gives the same 0.57 without qscope (`qiskit_check.py`).
 
 **The project's own tests** (all of `tests/`, Python 3.12, Linux):
 
@@ -45,13 +45,18 @@ Test: 32 lines added in `tests/unit/test_noise.py`.
 
 ## What to know before merging
 
-- **The exact noise models have the third fault too, and this patch does not touch them.** On 3 qubits,
-  `DepolarizingNoise(1.0).apply(state, [0])` on an ordinary state disturbs qubit 2 (`other_inputs.txt`). The two paths used
-  to agree on the wrong qubit; now the sampler is right, so they can differ until `noise_models.py` is corrected.
+- **qscope's exact path disagrees with the right answer too, and this patch does not touch it.** For the circuit in the
+  last row, `circuit.run` with the same noise gives 0.67, not 0.57, so comparing the two will not settle which is right.
+  The density-matrix code has the third fault in its noise models and also in its gates: X on qubit 0 of 3 gives index 4
+  where `QuantumState` gives 1. `noise_models.py` and `_expand_gate_matrix` in `noise_helpers.py` need correcting
+  together. That is a separate change.
+- Only `DepolarizingNoise` offers operators to sample. `run_with_stochastic_noise` still ignores the project's other
+  noise models without a warning: `AmplitudeDamping(0.9)` after an X gate gives fidelity 1.00, before and after.
 - Results of `run_with_stochastic_noise` change for circuits with multi-qubit gates, or with noise on some qubits only.
   A fixed random seed also gives different samples, because there is now one draw per qubit.
 - `qubits=None` with single-qubit noise now means all qubits, as the noise models document. It raised an error before,
   except on one qubit.
+- A qubit number the state does not have, such as 3 or -1 on 3 qubits, now raises an `IndexError`. It was ignored before.
 - An operator the size of the whole system is still accepted whatever `qubits` says, as before. Any other mismatch, such as
   a two-qubit operator after a single-qubit gate on 3 qubits, still raises `ValueError`, now with a readable message. So a
   two-qubit noise model cannot be used in `run_with_stochastic_noise` for a circuit of 3 or more qubits that also has
@@ -64,14 +69,15 @@ Test: 32 lines added in `tests/unit/test_noise.py`.
 - The 54 skipped tests need Cirq, CuPy, TensorFlow, PyTorch and similar packages, or are marked as slow. Skipped is not
   passed.
 - Three checks and half of the new test rest on random sampling, with a fixed seed.
-- We read the issue only as a page-reading model's summary, not in the reporter's words. The search for an existing pull
-  request was made by a separate screening step on 28 December 2026 and found none.
+- We read the issue only through a page-reading model, not in the reporter's words. On 28 December 2026 the issue and the
+  project's pull request list showed no fix for it.
 - `CHANGELOG.md` is not updated.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. No person and no second agent has
-reviewed it. Nothing has been sent to the project.
+An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. A second agent, the same model, re-ran
+everything and tried 11 more inputs (`review_inputs.py`): 10 were wrong before the patch, none after. It left the patch
+unchanged and corrected this note. No person has reviewed it. Nothing has been sent to the project.
 
 `CONTRIBUTING.md` asks for tests, updated documentation, `black`, `flake8` with 100 characters, `mypy`, and a commit
 message starting with `fix:`. `black` and `flake8` pass on the changed code; `mypy` was not run. We found no rule on

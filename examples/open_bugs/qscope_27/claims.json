@@ -39,6 +39,42 @@
         "replace": "\"tests.unit.test_noise::test_depolarizing_noise_bell_state\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "QSCOPE-27-3",
+      "claim": "Of 11 further inputs with expected values built outside qscope, 10 are wrong before the patch and none after; qscope's own density-matrix run of h, cnot, toffoli gives 0.67 either way",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'qscope @ https://github.com/Raunakg2005/qscope/archive/50931d6d2d7778682ee82f063b66a1af31ef449d.zip' --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL amplitude damping 0.4 on [1] of 2: off by 0.37",
+        "after the patch: exit 0",
+        "  ok   three-qubit unitary on [3, 0, 2] of 4: right",
+        "  ok   correlated two-qubit Pauli channel on [2, 0] of 3: within 0.03 of the exact channel",
+        "  ok   circuit h, cnot(2, 0), swap(0, 1), 20% noise: fidelity 0.43; exact 0.43",
+        "       circuit.run (density matrix) for h, cnot, toffoli, 10% noise: fidelity 0.67"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            self._sample_kraus(state, kraus_ops, qubits)",
+        "replace": "+            self._sample_kraus(state, kraus_ops, sorted(qubits))"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "QSCOPE-27-4",
+      "claim": "Qiskit, without qscope, gives exact fidelity 0.572 for h, cnot, toffoli with 10% depolarizing noise after each gate",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with qiskit==2.6.3 --with numpy==2.5.5 python qiskit_check.py",
+      "expect_all": [
+        "h, cnot, toffoli with 10% depolarizing: exact fidelity 0.572"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "qiskit_check.py",
+        "find": "p = 0.1",
+        "replace": "p = 0.2"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
