@@ -1,0 +1,158 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 880ada7..a829e5d 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -12,6 +12,12 @@ All notable changes to `stagereg` are recorded here. The format follows
+   workload. The example has moved to an application-layer repo; the library
+   is unchanged.
+ 
++### Fixed
++
++- `GammaVarianceStage.prepare` weights the residual scale by the training
++  batches' `sample_weight`, as the losses do, so a zero-weight (padded) row no
++  longer changes it (#188). Without weights the scale is unchanged.
++
+ ## [0.7.0] - 2026-11-09
+ 
+ ### Added
+diff --git a/docs/adr/0016-the-gamma-head-predicts-at-unit-residual-scale.md b/docs/adr/0016-the-gamma-head-predicts-at-unit-residual-scale.md
+index 4f40c94..7d4c087 100644
+--- a/docs/adr/0016-the-gamma-head-predicts-at-unit-residual-scale.md
++++ b/docs/adr/0016-the-gamma-head-predicts-at-unit-residual-scale.md
+@@ -17,6 +17,6 @@ The cause was the clustered-data example's staged extrapolation σ_ale, which re
+ - Scaling the targets by `k` scales the trained variance by `k**2`, inside and outside the data. `tests/jax/test_supervised_staged.py` tests this as a property.
+ - The `eps` floor on the rate now sits in normalized units, so the largest variance a head can predict is about concentration × scale / `eps` instead of concentration / `eps`.
+ - A model without a `ResidualScale`, such as a custom Gamma head, trains exactly as before. To get the same behavior it must hold a `ResidualScale` and divide its rate by it.
+-- The scale is one unweighted scalar over every target element. A multi-output head whose outputs have very different residual sizes still leaves the smaller ones far from unit scale.
++- The scale is one scalar over every target element, its rows weighted by `sample_weight` when the batches carry one. A multi-output head whose outputs have very different residual sizes still leaves the smaller ones far from unit scale.
+ - A default `GammaHead`'s state now holds one more variable, so checkpoints of a `GammaHead` saved before this change do not restore into it. They restore into `GammaHead(..., residual_scaling=False)`, which also trains as before.
+ - `prepare` raises when a model holds a `ResidualScale` and `"train"` is not among its `splits`, or the training squared residuals' mean is not positive and finite. A model without one never reads the training split for the scale.
+diff --git a/src/stagereg/jax/supervised_staged.py b/src/stagereg/jax/supervised_staged.py
+index 89342aa..4319a21 100644
+--- a/src/stagereg/jax/supervised_staged.py
++++ b/src/stagereg/jax/supervised_staged.py
+@@ -31,7 +31,7 @@ from stagereg.core.types import (
+ )
+ from stagereg.jax.distributions import ResidualScale
+ from stagereg.jax.evaluation import SupervisedLoss
+-from stagereg.jax.losses import make_supervised_loss
++from stagereg.jax.losses import align_sample_weight, make_supervised_loss
+ from stagereg.jax.metrics import MetricSuite
+ from stagereg.jax.epoch_loop import resolve_checkpoint_key
+ from stagereg.jax.stage_checkpoints import (
+@@ -124,8 +124,9 @@ def _materialize_residual_batch(mean_model: nnx.Module, batch: Batch) -> Batch:
+ def _mean_squared_residual(residual_loader: LoaderFactory) -> float:
+     """Return the mean of the materialized training squared residuals.
+ 
+-    The mean is unweighted and taken over every target element, so a
+-    multi-output model gets one scalar scale.
++    The mean is taken over every target element, so a multi-output model gets
++    one scalar scale. Rows are weighted by ``batch.sample_weight`` when it is
++    set, as in the supervised losses.
+ 
+     Args:
+         residual_loader: The materialized residual loader.
+@@ -134,17 +135,28 @@ def _mean_squared_residual(residual_loader: LoaderFactory) -> float:
+         The mean squared residual of the ``"train"`` split.
+ 
+     Raises:
+-        ValueError: If the training split was not materialized, or if the mean
+-            is not positive and finite.
++        ValueError: If the training split was not materialized, if a batch's
++            sample weights do not align with its targets, or if the mean is not
++            positive and finite.
+     """
+-    targets = [
+-        batch.targets
+-        for batch in residual_loader(split="train", epoch=0)
+-        if batch.targets is not None
+-    ]
+-    total = sum(float(jnp.sum(target)) for target in targets)
+-    count = sum(target.size for target in targets)
+-    mean = total / count if count else math.nan
++    total = 0.0
++    total_weight = 0.0
++    for batch in residual_loader(split="train", epoch=0):
++        residuals = batch.targets
++        if residuals is None:
++            continue
++        if batch.sample_weight is None:
++            total += float(jnp.sum(residuals))
++            total_weight += residuals.size
++        else:
++            sample_weight = align_sample_weight(
++                jnp.asarray(batch.sample_weight), residuals
++            )
++            total += float(jnp.sum(residuals * sample_weight))
++            total_weight += float(
++                jnp.sum(jnp.broadcast_to(sample_weight, residuals.shape))
++            )
++    mean = total / total_weight if total_weight else math.nan
+     if not math.isfinite(mean) or mean <= 0.0:
+         raise ValueError(
+             f"training squared residuals must have a positive finite mean, got {mean}."
+@@ -435,7 +447,8 @@ class GammaVarianceStage:
+ 
+         If the variance model holds a
+         [`ResidualScale`][stagereg.jax.ResidualScale], also sets every one to
+-        the mean squared residual of the ``"train"`` split, so a
++        the mean squared residual of the ``"train"`` split, weighted by its
++        batches' ``sample_weight``, so a
+         [`GammaHead`][stagereg.jax.GammaHead] trains at unit scale. A model
+         without one, such as ``GammaHead(..., residual_scaling=False)``, trains
+         on the raw residuals.
+diff --git a/tests/jax/test_supervised_staged.py b/tests/jax/test_supervised_staged.py
+index 4973b93..3956cd7 100644
+--- a/tests/jax/test_supervised_staged.py
++++ b/tests/jax/test_supervised_staged.py
+@@ -662,10 +662,11 @@ def test_mean_stage_rejects_missing_checkpoint(
+ def make_two_step_loader(
+     inputs: jax.Array,
+     targets: jax.Array,
++    sample_weight: jax.Array | None = None,
+ ) -> LoaderFactory:
+     def loader(*, split: str, epoch: int) -> list[Batch]:
+         del split, epoch
+-        return [Batch(inputs=inputs, targets=targets)]
++        return [Batch(inputs=inputs, targets=targets, sample_weight=sample_weight)]
+ 
+     return loader
+ 
+@@ -815,13 +816,14 @@ def _prepare_variance_stage(
+     variance_model: nnx.Module,
+     targets: jax.Array,
+     splits: tuple[str, ...] = ("train",),
++    sample_weight: jax.Array | None = None,
+ ) -> None:
+     """Prepare a variance stage whose squared residuals are ``targets**2``.
+ 
+     The mean model predicts zero and never moves.
+     """
+     inputs = jnp.linspace(-1.0, 1.0, targets.shape[0])[:, None]
+-    source_loader = make_two_step_loader(inputs, targets)
++    source_loader = make_two_step_loader(inputs, targets, sample_weight)
+     mean_model = ZeroMeanModel()
+     state = TrainingState(rng_state=jax.random.key(0))
+     mean_stage = MeanStage(
+@@ -852,6 +854,21 @@ def test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residu
+     assert [float(scale) for scale in scales] == [4.0]
+ 
+ 
++def test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight() -> None:
++    # Weights 2, 1 and 0 count the squared residuals 1, 4 and 100 twice, once
++    # and, like a padded row, not at all.
++    head = GammaHead(1, 1, rngs=nnx.Rngs(0))
++
++    _prepare_variance_stage(
++        head,
++        jnp.array([[1.0], [2.0], [10.0]]),
++        sample_weight=jnp.array([2.0, 1.0, 0.0]),
++    )
++
++    scales = jax.tree.leaves(nnx.state(head, ResidualScale))
++    assert [float(scale) for scale in scales] == [2.0]
++
++
+ def test_gamma_variance_stage_leaves_a_head_without_residual_scaling_unchanged() -> (
+     None
+ ):

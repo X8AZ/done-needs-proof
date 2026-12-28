@@ -1,0 +1,169 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/GroupiSP/stagereg",
+  "licence": "BSD-3-Clause",
+  "commit": "5d1e4844d5d47257f2077073f77163e4bfc31287",
+  "commit_date": "2026-11-22T16:47:26+01:00",
+  "issue": {
+    "id": "GroupiSP/stagereg#188",
+    "title": "[Bug]: GammaVarianceStage residual scale ignores sample_weight",
+    "opened": "2026-11-18",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary says the issue proposes an approach but not what it is, so this fix may or may not match it."
+  },
+  "is_it_intended": "The old docstring of _mean_squared_residual and ADR 0016 (docs/adr) both called the scale 'unweighted', so by the documents alone this could be called intended. It was treated as a bug because the reporter's account name, debrevitatevitae, is also the author of the newest commit on the default branch: a maintainer reports it as a bug. The patch changes both sentences.",
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read and put back after the source fix was written; the regression test was written then. The source fix was not changed afterwards.",
+    "The baseline ran in a separate, unpatched clone in the same environment."
+  ],
+  "cause": "_mean_squared_residual summed the squared residuals and divided by their count, and never read batch.sample_weight, which materialize_residual_loader does pass on and the training loss does use.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "src/stagereg/jax/supervised_staged.py: 27 lines added, 14 removed, docstrings included",
+    "test": "tests/jax/test_supervised_staged.py: 1 test added; two helpers take an optional sample_weight",
+    "docs": "CHANGELOG.md: one entry; docs/adr/0016: one sentence"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64, CPU only",
+    "install": "the versions in the project's uv.lock (extras jax and plot, group dev), wheels only",
+    "packages": [
+      "absl-py==2.5.0",
+      "aiofiles==25.1.0",
+      "cfgv==3.5.0",
+      "charset-normalizer==3.5.1",
+      "contourpy==1.3.3",
+      "cycler==0.12.1",
+      "distlib==0.4.3",
+      "docformatter==1.7.8",
+      "etils==1.14.0",
+      "filelock==3.32.4",
+      "flax==0.12.9",
+      "fonttools==4.64.0",
+      "fsspec==2026.7.0",
+      "humanize==4.16.0",
+      "hypothesis==6.165.10",
+      "identify==2.6.19",
+      "iniconfig==2.3.0",
+      "jax==0.11.1",
+      "jaxlib==0.11.1",
+      "kiwisolver==1.5.1",
+      "markdown-it-py==3.0.0",
+      "matplotlib==3.11.1",
+      "mdurl==0.1.2",
+      "ml-dtypes==0.6.0",
+      "msgpack==1.2.2",
+      "nodeenv==1.10.0",
+      "numpy==2.5.2",
+      "opt-einsum==3.4.0",
+      "optax==0.2.8",
+      "orbax-checkpoint==0.12.4",
+      "packaging==26.3",
+      "pillow==12.3.0",
+      "platformdirs==4.11.5",
+      "pluggy==1.6.0",
+      "pre-commit==4.6.2",
+      "prometheus-client==0.26.0",
+      "protobuf==7.36.0",
+      "psutil==7.2.2",
+      "pygments==2.21.0",
+      "pyparsing==3.3.2",
+      "pytest==9.1.1",
+      "pytest-markdown-docs==0.9.2",
+      "python-dateutil==2.9.0.post0",
+      "python-discovery==1.6.0",
+      "pyyaml==6.0.3",
+      "rich==15.0.0",
+      "ruff==0.16.5",
+      "scipy==1.18.1",
+      "simplejson==4.1.2",
+      "six==1.17.0",
+      "sortedcontainers==2.4.0",
+      "tensorstore==0.1.85",
+      "treescope==0.1.10",
+      "typing-extensions==4.16.0",
+      "uvloop==0.22.1",
+      "virtualenv==21.7.7",
+      "zipp==4.1.0"
+    ]
+  },
+  "suite": {
+    "command": "JAX_PLATFORMS=cpu MPLBACKEND=Agg OMP_NUM_THREADS=1 python -m pytest -p no:cacheprovider -v -rfEs FILES (one process; pytest-xdist is not installed)",
+    "scope": "part of the suite, in several runs",
+    "files_run": [
+      "tests/jax/test_supervised_staged.py",
+      "tests/jax/test_losses.py",
+      "tests/core",
+      "the six top-level tests/test_*.py files",
+      "docs_site (its Python snippets)",
+      "README.md (its Python snippets)",
+      "tests/jax/test_xsin_examples.py",
+      "tests/jax/test_validation.py",
+      "tests/jax/test_supervised.py",
+      "tests/jax/test_state.py",
+      "tests/jax/test_epoch_loop.py",
+      "tests/jax/test_metrics.py",
+      "tests/jax/test_clustered_data_compare.py",
+      "tests/jax/test_clustered_data_dataset.py",
+      "tests/jax/test_clustered_data_figures.py"
+    ],
+    "why_partial": "The machine was shared with other jobs (load about 24 on 4 processors). A first run of everything had reached about 30% after 12 minutes and was stopped.",
+    "how_recorded": "Outcomes were read from pytest -v output. Of the nine files listed last, the baseline comes from two runs that were stopped in a later, slower file (test_clustered_data_joint.py, then test_distributions.py), and the after-run was split in two by a 10-minute limit. Every test of these nine files has an outcome in both. Tests of the two later files are left out of outcomes.json: their baseline is incomplete.",
+    "baseline": {
+      "passed": 437,
+      "failed": 2,
+      "skipped": 0
+    },
+    "after": {
+      "passed": 438,
+      "failed": 2,
+      "skipped": 0
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight"
+    ],
+    "regressions": 0,
+    "failed_in_both": [
+      "tests/test_built_distribution.py::test_clean_install_of_the_wheel_imports[stagereg[jax]-stagereg.jax]",
+      "tests/test_built_distribution.py::test_citation_matches_the_declared_version_and_authors"
+    ],
+    "failed_in_both_note": "The first installs the newest JAX and Flax, and 'import stagereg.jax' then fails. An environment made here without the lock file failed too: Flax could not import '_registry' from jax._src.tree_util. The second compares CITATION.cff (one author) with pyproject.toml (two).",
+    "files_not_run_list": [
+      "tests/jax/test_bayes_by_backprop.py",
+      "tests/jax/test_bayes_by_backprop_stage.py",
+      "tests/jax/test_clustered_data_joint.py",
+      "tests/jax/test_clustered_data_networks.py",
+      "tests/jax/test_clustered_data_scoring.py",
+      "tests/jax/test_distributions.py",
+      "tests/jax/test_mc_dropout.py",
+      "tests/jax/test_mc_dropout_stage.py",
+      "tests/jax/test_mve.py",
+      "tests/jax/test_posterior.py",
+      "tests/jax/test_posterior_stage.py",
+      "tests/jax/test_psgld.py",
+      "tests/jax/test_tracking_run.py",
+      "tests/jax/test_tracking_tracker.py"
+    ]
+  },
+  "new_test_without_the_fix": "1 failed (35.0 != 2.0). With the fix: passed.",
+  "existing_coverage": "No existing test gives the variance stage sample weights, so the unchanged suite shows that nothing else broke, not that the fix is right.",
+  "other_checks": [
+    "ruff 0.14.10 (check and format) and docformatter 1.7.7, the versions in .pre-commit-config.yaml: nothing to report on the changed Python files",
+    "mkdocs build --strict: passes with the patch"
+  ],
+  "other_inputs": "other_inputs.py, run by check_patch.py; claim STAGEREG-188-2",
+  "behaviour_changes": [
+    "All training weights zero: prepare now raises ValueError (mean is nan). It used to set the unweighted mean.",
+    "Weights whose shape does not fit the targets: prepare now raises the ValueError that the loss would raise in training."
+  ],
+  "limits": [
+    "One platform, one Python version, CPU only.",
+    "No test and no example in the repository trains a variance stage with weights; the effect on a trained model was not measured.",
+    "A nan residual in a row of weight 0 still raises, as before (0 * nan is nan, in the training loss too).",
+    "No second agent and no person has reviewed this."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not reviewed"
+}
