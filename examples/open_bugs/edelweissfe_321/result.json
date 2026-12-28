@@ -9,7 +9,7 @@
   "id": "Edelweiss-Numerics/EdelweissFE#321",
   "title": "Plane stress with a path-dependent Python material starts every increment from zero stress, so von Mises never yields",
   "opened": "2026-11-20",
-  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue proposes a fix but not what it is; that was not read, so this patch may differ from it."
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue proposes a fix but not what it is; that was not read, so this patch may differ from it. The second agent later read the issue page through WebFetch; see review.issue_proposal."
  },
  "contamination_controls": [
   "No pull request page, comment or search for a fix was opened.",
@@ -162,10 +162,58 @@
   "VonMisesMaterial's own iteration has an absolute tolerance of 1e-12, so plastic steps in kPa fail with a cutback request in 3D too."
  ],
  "limits": [
-  "Marmot and downstream packages (EdelweissMeshfree) were not built or tested.",
+  "Marmot and downstream packages (EdelweissMeshfree) were not built or tested; EdelweissMeshfree was only searched as text.",
   "One platform, not the free-threaded build.",
-  "No person has reviewed this."
+  "No person has reviewed this; a second agent has."
  ],
  "nothing_sent_upstream": true,
- "status": "fixed, not reviewed by a second agent or a person"
+ "status": "fixed, reviewed by a second agent, not by a person",
+ "review": {
+  "by": "a second agent (Claude Opus 5.6), which did not write the patch",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "corrected": "NOTE.md only: which parts of the issue's proposal are left open, the stress 33 tolerance in Pa, EdelweissMeshfree searched, review recorded. patch.diff, claims.json and the tests are unchanged.",
+  "duplicate_check": "Read with WebFetch: the issue is open with no linked pull request or branch; the 21 open pull requests and searches of all pull requests for 'plane stress' and '321' show none that fixes it by title. The recorded commit was still the head of master.",
+  "issue_proposal": "(1) iterate on copies of the total stress and state: done by the patch, resetting in place instead of copying. (2) relative tolerance for S33, see #322: not done. (3) material-point test for every Python hypoelastic material plus a CPS4 von Mises deck: deck included, material-point test not in the patch.",
+  "rerun": {
+   "reproduce.py": "exit 1 before (18 of 20 wrong), 0 after (0 wrong)",
+   "suite": "2107 passed, 761 failed, 10 errors, 101 skipped before; 2108, 761, 10, 101 after; both runs equal outcomes.json by test id",
+   "new_deck": "FAILED without the fix, PASSED with it",
+   "environment": "fresh clone, Python 3.14.6, the packages in environment.packages; the pardiso extension was linked by hand with the project's libraries"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py",
+   "output": "review_inputs.txt",
+   "tried": 15,
+   "right_after_patch": 11,
+   "stop_with_an_error": [
+    "12: a material with state vars that does not call super().assignCurrentStateVars gets an AttributeError; before the patch its state was silently wrong",
+    "14: von Mises plastic steps in kPa and Pa: 124 and 198 cutback requests in 600 increments (30 and 114 before); none in MPa and GPa (15 each before)",
+    "9 and 15, both very large steps: cutback requests from the material's own Newton, as before the patch"
+   ]
+  },
+  "extra_decks": {
+   "what": "VonMisesPlaneStress/test.inp with only elType or the solver changed; last nodal u2; hand formula -0.04469194312796, elastic -0.03",
+   "before": {
+    "CPS4R": -0.03,
+    "CPS4E": -0.03,
+    "CPS8": -0.03,
+    "CPS8R": -0.03,
+    "NISTParallel": -0.03,
+    "CPS4TL": -0.03019558867878
+   },
+   "after": {
+    "CPS4R": -0.044691943128,
+    "CPS4E": -0.044691943128,
+    "CPS8": -0.044691943128,
+    "CPS8R": -0.044691943128,
+    "NISTParallel": -0.044691943128,
+    "CPS4TL": -0.04504291239215
+   },
+   "note": "CPS4TL uses Green strain, so the small-strain hand formula does not apply to it"
+  },
+  "other_callers": "computePlaneStress is called only by the two Python displacement elements, implicit and explicit. Both assign a view of the trial state just before and pass the old total stress, which is what the patch needs. LinearElastic and the Marmot materials have their own routine; the gradient-enhanced base class has none.",
+  "right_place": "Yes. The fault is in the base class's routine, and this is the first point of the maintainer's own proposal. Storing the state vars in the base class is needed because the abstract method kept no reference to them.",
+  "not_done": "The trace behind existing_coverage and the formatting hooks were not re-run."
+ }
 }

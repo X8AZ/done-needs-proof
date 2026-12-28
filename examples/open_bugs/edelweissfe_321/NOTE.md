@@ -49,8 +49,8 @@ central differences every time.
 
 - **Other materials.** A Python material that has state vars and uses the base class's plane stress must now call
   `super().assignCurrentStateVars(...)`. If it does not, plane stress raises an `AttributeError` about
-  `_currentStateVars`. In this repository only von Mises is affected. EdelweissMeshfree was not checked, and the
-  skeleton in `.agents/skills/ew-add-material/SKILL.md` does not make the call.
+  `_currentStateVars`. In this repository only von Mises is affected. A text search of EdelweissMeshfree (`f869641682a0`)
+  found no use of this base class or of plane stress; it was not run. The skeleton in `.agents/skills/ew-add-material/SKILL.md` does not make the call.
 - **Documentation.** `materials.rst` and the class docstring list only 3D and plane strain for von Mises. The patch
   leaves them alone.
 
@@ -58,12 +58,19 @@ central differences every time.
 
 - Marmot was not built, so `testfiles/marmot` was not run. Marmot materials use their own plane stress routine.
 - Python 3.14 standard build on Linux, not the free-threaded build the project targets.
-- In kPa, plastic steps still fail, in 3D as well: von Mises has an absolute tolerance of 1e-12. Not touched here.
-- The issue was read only as a summary. It proposes a fix that was not seen, so this one may differ.
+- **Part of the issue is left open.** It proposes three things. The first, iterating on the total stress and state, is
+  this patch. The second, a relative tolerance for stress 33 (also issue #322), is not done: the absolute 1e-11 / 1e-8
+  stays. The third is a deck, included, and a test of every Python material against the 3D routine, not included:
+  `other_inputs.py` does that for von Mises only.
+- So plastic steps in kPa and Pa can still end in a cutback request. In both units von Mises's own absolute tolerance of
+  1e-12 fails, in 3D as well; in Pa the stress 33 tolerance fails too. In both units there are more such requests than
+  before the patch, probably because the material now really yields (last lines of `review_inputs.txt`).
+- The issue was read through a page-reading model, not directly.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6) wrote the patch, the deck and this note. No person has reviewed them, and nothing has been sent
+An AI (Claude Opus 5.6) wrote the patch, the deck and this note. No person has reviewed them (a second
+agent has, below), and nothing has been sent
 to the project. The reporter is a maintainer and may fix this first: **check the issue again before sending.**
 
 `CONTRIBUTING.md` says nothing about AI-written patches; the repository has an `AGENTS.md` with guidance for AI agents.
@@ -71,3 +78,16 @@ It asks for a pull request to `master` from a branch such as `fix/materials-plan
 title such as `fix(materials): start plane stress iterations from the old state`, a regression deck for a bug fix
 (included), and a clean `pre-commit run --all-files`. Of those hooks only black, isort and flake8 were run, on the two
 changed Python files, and they pass. The licence is LGPL-2.1.
+
+## Second agent's check
+
+A second agent (also Claude Opus 5.6), which did not write the patch, tried to break it on 28 December 2026. It found no
+error in the patch and corrected only this note. In a fresh clone and environment `reproduce.py` failed before and passed
+after, and every test id had the outcome recorded in `outcomes.json`, both ways. On that day the issue was open, with no
+linked pull request, and none of the pull requests found for it or for plane stress fixed it.
+
+It added 15 inputs in `review_inputs.py`, among them pure shear and equal biaxial tension against closed forms, unloading,
+reversed loading, softening, and a second material with 7 state vars. Eleven are right after the patch. The other four
+stop with an error: a material that does not call `super()`, plastic steps in kPa or Pa (both described above), and two
+cases of very large strain steps, where von Mises's own iteration fails, as it did before the patch. The new deck also gives the hand formula's value with CPS4R, CPS4E, CPS8, CPS8R and NISTParallel.
+See them with `python check_patch.py review_inputs.py` at the end of the command above.

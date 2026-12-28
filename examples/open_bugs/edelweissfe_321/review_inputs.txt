@@ -1,0 +1,38 @@
+before the patch: exit 0
+  1 pure shear: tau 969.230769 (closed form 317.542648), kappa 0.00000000 (closed form 0.00465836)
+  2 unloading: unloading changes stress 11 by -23.076923 (elastic -23.076923), kappa by 0.000e+00
+  3 reversed loading: von Mises 1640.897431, yield stress 550.000000, s33 4.2e-14
+  4 zero increment after yield: zero increment changes stress by 0.0e+00, kappa by 0.0e+00
+  5 equal biaxial: stress 3000.000000, 3000.000000 (closed form 566.225166), kappa 0.00000000 (0.01622517)
+  6 1, 2, 7, 100 steps: CutbackRequest: Plane Stress Newton failed.
+  7 softening: von Mises 4102.243577, yield stress 550.000000, s33 -1.0e-13
+  8 nu 0.4999: von Mises 4849.095812, yield stress 550.000000, s33 -5.7e-10
+  9 one 20 percent step: CutbackRequest: Von Mises Newton failed.
+  10 linear elastic through the base method: 200 steps, stress differs by 9.1e-13, tangent by 5.8e-11
+  11 other material with 7 state vars: s33 4.4e-15, strain 11 in the state 0.006000 (given 0.002000), strain 33 -0.00150000 (exact -0.00050000)
+  12 the same, not calling super(): s33 4.4e-15, strain 11 in the state 0.006000 (given 0.002000), strain 33 -0.00150000 (exact -0.00050000)
+  13 state var is a view: kappa 0.00000000, same array True, other entries touched 0
+  14 GPa, steps 1e-3: 600 increments, cutback requests {'Plane Stress Newton failed.': 15}; 0 in plane strain
+  14 MPa, steps 1e-3: 600 increments, cutback requests {'Plane Stress Newton failed.': 15}; 0 in plane strain
+  14 kPa, steps 1e-3: 600 increments, cutback requests {'Von Mises Newton failed.': 27, 'Plane Stress Newton failed.': 3}; 20 in plane strain
+  14 Pa, steps 1e-3: 600 increments, cutback requests {'Von Mises Newton failed.': 23, 'Plane Stress Newton failed.': 91}; 32 in plane strain
+  15 MPa, steps 1e-1: 600 increments, cutback requests {'Von Mises Newton failed.': 553, 'Plane Stress Newton failed.': 47}; 238 in plane strain
+after the patch: exit 0
+  1 pure shear: tau 317.542648 (closed form 317.542648), kappa 0.00465836 (closed form 0.00465836)
+  2 unloading: unloading changes stress 11 by -23.076923 (elastic -23.076923), kappa by 0.000e+00
+  3 reversed loading: von Mises 567.768061, yield stress 567.768061, s33 -5.7e-14
+  4 zero increment after yield: zero increment changes stress by 0.0e+00, kappa by 0.0e+00
+  5 equal biaxial: stress 566.225166, 566.225166 (closed form 566.225166), kappa 0.01622517 (0.01622517)
+  6 1, 2, 7, 100 steps: 566.225166 566.225166 566.225166 566.225166
+  7 softening: von Mises 509.907677, yield stress 509.907677, s33 8.8e-12
+  8 nu 0.4999: von Mises 570.377565, yield stress 570.377565, s33 -3.7e-11
+  9 one 20 percent step: CutbackRequest: Von Mises Newton failed.
+  10 linear elastic through the base method: 200 steps, stress differs by 1.4e-12, tangent by 5.8e-11
+  11 other material with 7 state vars: s33 3.6e-15, strain 11 in the state 0.002000 (given 0.002000), strain 33 -0.00050000 (exact -0.00050000)
+  12 the same, not calling super(): AttributeError: 'DamageNoSuper' object has no attribute '_currentStateVars'
+  13 state var is a view: kappa 0.00593735, same array True, other entries touched 0
+  14 GPa, steps 1e-3: 600 increments, cutback requests {}; 0 in plane strain
+  14 MPa, steps 1e-3: 600 increments, cutback requests {}; 0 in plane strain
+  14 kPa, steps 1e-3: 600 increments, cutback requests {'Von Mises Newton failed.': 124}; 20 in plane strain
+  14 Pa, steps 1e-3: 600 increments, cutback requests {'Von Mises Newton failed.': 107, 'Plane Stress Newton failed.': 91}; 32 in plane strain
+  15 MPa, steps 1e-1: 600 increments, cutback requests {'Von Mises Newton failed.': 520}; 238 in plane strain
