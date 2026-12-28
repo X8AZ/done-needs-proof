@@ -28,8 +28,8 @@ returned there also depend on the library versions. On the oldest versions pingo
 | After | 207 + 78 | 0 | 0 |
 
 No test changed outcome. There is no new test name because the regression test is six lines added to `test_rmcorr`,
-where the project keeps its `rm_corr` checks. With those lines and without the fix, `test_rmcorr` fails. `python
-compare.py` recounts this from the outcome of every test, in `outcomes.json`.
+where the project keeps its `rm_corr` checks. With those lines and without the fix, `test_rmcorr` fails.
+`python compare.py` recounts this from the outcome of every test, in `outcomes.json`.
 
 ## Cause and fix
 
