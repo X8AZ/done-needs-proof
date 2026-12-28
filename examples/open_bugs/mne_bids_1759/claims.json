@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "id": "MNEBIDS-1759-1",
+      "claim": "Released mne-bids 0.21.0 stops with a ValueError when anonymize_dataset meets a made-up MEG dataset whose recording and empty-room recording are both split in two files; with patch.diff applied the copy is whole, with its trigger codes, InstitutionName and a working link to the empty-room file",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with mne-bids==0.21.0 --with mne==1.13.2 --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL anonymize_dataset: ValueError: Passing a BIDSPath fname with `fname.split='02'` is unsafe as it can unexpectedly lead to invalid BIDS split naming",
+        "after the patch: exit 0",
+        "ok   samples in: 40000, samples out: 40000",
+        "ok   data unchanged",
+        "ok   recording date moved back",
+        "ok   InstitutionName carried over",
+        "ok   trigger codes carried over",
+        "ok   the sidecar names an empty-room file that exists",
+        "ok   the empty-room recording is whole"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                        split=None,",
+        "replace": "+                        split=bp_er_in.split,"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MNEBIDS-1759-2",
+      "claim": "In the recorded runs of the whole test suite no test id changed outcome, appeared or disappeared (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 568 passed, 1 failed, 3 skipped",
+        "after: 568 passed, 1 failed, 3 skipped",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 0, of which passed: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"mne_bids.tests.test_write::test_split_size_write\": [\"passed\", \"passed\"]",
+        "replace": "\"mne_bids.tests.test_write::test_split_size_write\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

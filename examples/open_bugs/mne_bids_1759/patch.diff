@@ -1,0 +1,88 @@
+diff --git a/mne_bids/tests/test_write.py b/mne_bids/tests/test_write.py
+index ddd9bde..9f1e720 100644
+--- a/mne_bids/tests/test_write.py
++++ b/mne_bids/tests/test_write.py
+@@ -4661,7 +4661,14 @@ def test_split_size_write(tmp_path):
+ 
+     extra_params = dict(split_size="10MB")
+ 
+-    bp = write_raw_bids(raw, bids_path, empty_room=erm, extra_params=extra_params)
++    bp = write_raw_bids(
++        raw,
++        bids_path,
++        events=np.array([[raw.first_samp + 100, 0, 100]]),
++        event_id={"Foo": 100},
++        empty_room=erm,
++        extra_params=extra_params,
++    )
+ 
+     # check for saved splits in both task and empty room data
+     f_erm = bp.find_empty_room()
+@@ -4676,6 +4683,21 @@ def test_split_size_write(tmp_path):
+     assert bp2.exists()
+     assert erm2.exists()
+ 
++    # split recordings can be anonymized, with their sidecars and empty-room recording
++    meg_json = bids_path.copy().update(extension=".json")
++    update_sidecar_json(meg_json, {"InstitutionName": "Foo"})
++    bids_root_anon = tmp_path / "bids-anonymized"
++    anonymize_dataset(bids_root, bids_root_anon, random_state=42)
++    bids_path.update(subject="1", root=bids_root_anon)
++    assert read_raw_bids(bids_path).n_times == raw.n_times
++    assert read_raw_bids(bids_path.find_empty_room()).n_times == erm.n_times
++    meg_json = json.loads(
++        meg_json.update(subject="1", root=bids_root_anon).fpath.read_text("utf-8")
++    )
++    assert meg_json["InstitutionName"] == "Foo"
++    events_tsv = _from_tsv(bids_path.copy().update(suffix="events", extension=".tsv"))
++    assert events_tsv["value"] == ["100"]
++
+ 
+ @testing.requires_testing_data
+ def test_deface_mri_errors(t1_image, mri_landmarks):
+diff --git a/mne_bids/write.py b/mne_bids/write.py
+index 902551e..3120d49 100644
+--- a/mne_bids/write.py
++++ b/mne_bids/write.py
+@@ -3726,6 +3726,8 @@ def anonymize_dataset(
+     bids_paths_in = []
+     for f in matches:
+         bids_path = get_bids_path_from_fname(f, verbose="error")
++        if bids_path.split is not None and int(bids_path.split) != 1:
++            continue  # reading the first split loads all parts of the recording
+         if bids_path.datatype in requested_datatypes and (
+             (
+                 bids_path.suffix in allowed_suffixes
+@@ -3814,7 +3816,7 @@ def anonymize_dataset(
+     # Actual processing starts here
+     for bp_in in ProgressBar(iterable=bids_paths_in, mesg="Anonymizing"):
+         bp_out = bp_in.copy().update(
+-            subject=subject_mapping[bp_in.subject], root=bids_root_out
++            subject=subject_mapping[bp_in.subject], split=None, root=bids_root_out
+         )
+ 
+         bp_er_in = bp_er_out = None
+@@ -3852,6 +3854,7 @@ def anonymize_dataset(
+                     bp_er_out = bp_er_in.copy().update(
+                         subject=subject_mapping["emptyroom"],
+                         session=er_session_out,
++                        split=None,
+                         root=bp_out.root,
+                     )
+ 
+@@ -3893,10 +3896,12 @@ def anonymize_dataset(
+                 verbose="error",
+             )
+ 
+-        # Enrich sidecars
+-        bp_in_json = bp_in.copy().update(extension=".json")
++        # Enrich sidecars (split recordings share one set, without a split entity)
++        bp_in_json = bp_in.copy().update(split=None, extension=".json")
+         bp_out_json = bp_out.copy().update(extension=".json")
+-        bp_in_events = bp_in.copy().update(suffix="events", extension=".tsv")
++        bp_in_events = bp_in.copy().update(
++            split=None, suffix="events", extension=".tsv"
++        )
+         bp_out_events = bp_out.copy().update(suffix="events", extension=".tsv")
+ 
+         # Enrich the JSON file
