@@ -58,12 +58,18 @@ CASES = [
     ("passphrase for the key is \"violin sparrow paddle puffin\"", "violin sparrow paddle puffin"),
     ("staging admin, its marit / waffleKestrel93! thanks", "waffleKestrel93!"),
     ("my recovery codes:\n\n- vxzp8-6c07r\n- hcqcq-euspz\n- em5nn-di3dk\n", "hcqcq-euspz"),
+    ("http_proxy=http://build:pT78XS.e34tde@proxy.example:3128", "pT78XS.e34tde"),
+    ("Password (input is visible): Saffron?63489", "Saffron?63489"),
+    (f'"SessionToken": "{r(576)}"', None),
+    ("sqlplus yard/Cactus_755@DB @x.sql", "Cactus_755"),
+    ("these too\n\nfvu2d-94qwo\nh4fai-4si35\n51hlw-ea7bo\njgkoe-666f4\n", "jgkoe-666f4"),
     ("seed phrase: " + " ".join(["apple", "river", "stone", "cloud", "tiger", "piano"] * 2), "apple river stone cloud"),
 ]
 
 
 @pytest.mark.parametrize("text,secret", CASES)
 def test_removed_from_text_and_from_json(text, secret):
+    secret = secret or text.split('"')[3]
     assert secret not in clean(text)[0]
     line = json.dumps({"type": "user", "message": {"content": [{"type": "tool_result", "content": text}]}})
     out, removed = clean(line, "jsonl")

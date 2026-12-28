@@ -46,7 +46,7 @@ PROMPT = re.compile(r"^[\w.-]+@[\w.-]+:\S*[$#%>]$")
 
 
 def dull(v: str) -> bool:
-    return v.lower().strip("\"'`,;:.!?") in DULL or bool(PLACEHOLDER.search(v) or CODE.match(v) and sum(c.isdigit() for c in v) < 8 or PUBLIC.search(v) or PROMPT.match(v))
+    return v.lower().strip("\"'`,;:.!?") in DULL or bool(PLACEHOLDER.search(v) or CODE.match(v) and sum(c.isdigit() for c in v) < 3 or PUBLIC.search(v) or PROMPT.match(v))
 
 
 def classes(v: str) -> str:
@@ -131,7 +131,7 @@ ASSIGN = re.compile(rf"""(?ix)
     (?P<name>(?P<strong>{STRONG})|{MEDIUM})(?P<tail>[\w.-]{{0,40}}?)
     (?:{QUOTE})?\]?[ \t]{{0,40}}(?::\s?[A-Za-z_][\w\[\], |]{{0,30}}?\s?=(?!=)|=>|:=|={{1,3}}|::?|<-)[ \t]{{0,20}}
     (?:[A-Za-z]{{1,2}}(?=["']))?
-    (?:(?P<q>{QUOTE})(?P<quoted>[^\n]{{3,400}}?)(?P=q)|(?P<bare>[^\s"'`,;<>(){{}}\[\]\\|]{{4,}}))""")
+    (?:(?P<q>{QUOTE})(?P<quoted>[^\n]{{3,4000}}?)(?P=q)|(?P<bare>[^\s"'`,;<>(){{}}\[\]\\|]{{4,}}))""")
 ENV_LINE = re.compile(r"""(?m)(?:^|(?<=[\s"'`]))(?P<name>[A-Z][A-Z0-9_]{2,60})=(?!["'`\s])(?P<bare>[^\s\\]{4,}?)(?=["'`]?(?:\\|\s|$))""")
 SECRET_ENV = re.compile(r"PASS(?!ED|ES|THR)|PWD.|SECRET|TOKEN|_KEY$|KEY_|APIKEY|CREDENTIAL|AUTH(?!OR)|_PSK|DSN|_PAT$|COOKIE|SALT|_SK$|^PGPASS|_PW$")
 FLAG = re.compile(rf"""(?ix)(?<![\w-])--?(?P<name>(?:[a-z0-9]+[-_])*(?P<strong>passw(?:or)?d|passwd|passphrase|pass|secret|pw)(?:[-_][a-z]+)*
@@ -146,6 +146,7 @@ AS_PASSWORD = re.compile(r"""(?i)["'`]?(?P<bare>[^\s"'`]{6,60})["'`]?,?\s(?:as|i
 WORDS = re.compile(r"""(?i)\bpass(?:phrase|word)\b[^\n:=]{0,40}?(?:\bis\b|:)\s{1,2}["'`]?((?:[A-Za-z0-9'-]+ ){3,9}[A-Za-z0-9'-]*\d[A-Za-z0-9'-]*)(?=["'`.,;(\n]| \(|$)""")
 CODES = re.compile(r"(?i)\b(?:recovery|backup|2fa|mfa|one[- ]time|emergency)[-_ ]?(?:codes?|keys?)\b[^\n]*\n\s{0,4}((?:[ \t>*|\d.)-]{0,6}[a-z0-9]{4,10}(?:[- ][a-z0-9]{4,10}){0,3}[ \t]*(?:\n|$)){2,20})")
 TYPED = re.compile(r"""(?m)^(?:[\w./-]*sh: (?:line )?(?:\d+: )?)?([^\s:"'`]{8,64}): (?:command )?not found""")
+CODE_LIST = re.compile(r"(?m)(?:^[ \t>*-]{0,6}[a-z0-9]{4,6}-[a-z0-9]{4,6}[ \t]*(?:\n|\Z)){4,}")
 FOREIGN = re.compile(r"""(?i)(?:contrase[nñ]a|clave|passwort|kennwort|mot de passe|senha|palavra-passe|wachtwoord|lösenord|adgangskode|passord|has[lł]o|пароль)
     \b[^\n]{0,30}?(?:\b(?:es|est|ist|é|is|är|er|to|to jest)\b|[:=—-])\s*["'`«]?([^\s"'`»]{5,60})""", re.X)
 QUOTED_WORDS = re.compile(r"""(?i)\bpass(?:phrase|word)\b[^\n"]{0,40}?(?:\bis\b|:)\s{1,2}(["'`])([^"'`\n]{8,120})\1""")
@@ -176,6 +177,8 @@ COMMANDS = [(kind, needle, re.compile(p)) for kind, needle, p in [
     ("password in a command", "pass:", r"""\bpass:([^\s"'\\]{4,})"""),
     ("password in a command", "AUTH", r"""(?m)(?:^|[>\s])AUTH\s+(?:\w+\s+)?["']?([^\s"'\\]{6,})"""),
     ("password in a command", "send", r"""\bsend\s+(?:--\s+)?\\*["'](?=[^"'\\\s]*\d)(?=[^"'\\\s]*[A-Za-z])([^"'\\\s]{6,60})\\+[rn]"""),
+    ("password at a prompt", ":", r"""(?im)^[^\n:]{0,60}\b(?:password|passphrase|passcode)\b[^\n:]{0,60}:[ \t]+(?=\S*[\d!#$%&*?])(?=\S*[a-z])(\S{5,60})[ \t]*$"""),
+    ("password in a command", "/", r"""\b(?:sqlplus|expdp|impdp|rman|sqlldr)\b[^\n]*?\s["']?\w+/([^\s"'@/]{3,60})@"""),
     ("password in a mail login", "334 ", r"""(?m)^[^\n]{0,12}334 UGFzc3dvcmQ6[^\n]*\n[^\w\n]{0,12}(?:C: )?([A-Za-z0-9+/=]{4,})"""),
     ("password typed as a name", "nvalid user", r"""\b[Ii]nvalid user (?=\S*[A-Z!#$%&*?])(?=\S*\d)([^\s\\]{8,64}) from\b"""),
     ("wallet private key", "0x", r"""\b(?:accounts?|mnemonic|deployer|signer|wallet|key)\w*\\*["']?\s*[:=]\s*\[?\s*\\*["']?(0x[0-9a-fA-F]{64})\b"""),
@@ -260,7 +263,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
             hits.append((a, b, kind))
 
     strength = secret_name(key) if key and not ids else ""
-    if strength and 3 < len(text) < 500 and "\n" not in text and worth(text, strength == "strong", True, name=key) \
+    if strength and 3 < len(text) < 5000 and "\n" not in text and worth(text, strength == "strong", True, name=key) \
             and (" " not in text or strength == "strong" and text.count(" ") < 6):
         return [(0, len(text), f"value of {strength_label(key)}")]
     for a, b, _ in key_blocks(text) if "PRIVATE KEY" in text or "PuTTY" in text else ():
@@ -317,6 +320,11 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
     for m in AS_PASSWORD.finditer(text):
         if re.search(r"\d", m["bare"]) and re.search(r"[A-Za-z]", m["bare"]) and not dull(m["bare"]) and not re.search(r"[/=]", m["bare"]):
             add(*m.span("bare"), "password in a sentence")
+    for m in CODE_LIST.finditer(text):
+        codes = m[0].split("\n")
+        if sum(bool(re.search(r"\d", c)) for c in codes) * 2 > len(codes):
+            for c in re.finditer(r"[a-z0-9]{4,6}-[a-z0-9]{4,6}", m[0]):
+                add(m.start() + c.start(), m.start() + c.end(), "recovery code")
     for m in FOREIGN.finditer(text):
         if re.search(r"\d", m[1]) and re.search(r"[A-Za-z]", m[1]) and not dull(m[1]):
             add(*m.span(1), "password in a sentence")
@@ -334,7 +342,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
     for m in TYPED.finditer(text):
         if typed_password(m[1]):
             add(*m.span(1), "password typed as a command")
-    if key == "command" and typed_password(text):
+    if key in ("command", "content", "text") and typed_password(text):
         add(0, len(text), "password typed as a command")
     for m in CODES.finditer(text):
         codes = list(re.finditer(r"[a-z0-9]{4,}(?:[- ][a-z0-9]{4,})*", m[1], re.I))
@@ -361,7 +369,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
                 add(*m.span(1), "login header")
     if "://" in text:
         for m in URL_LOGIN.finditer(text):
-            if not dull(m["bare"]) or m["bare"].lower() in ("secret", "changeme", "password", "admin", "root", "test"):
+            if not dull(m["bare"]) or m["bare"] in ("secret", "changeme", "password", "admin", "root", "test"):
                 add(*m.span("bare"), "password in an address")
         for m in URL_USER.finditer(text):
             if tokenish(m[1]):
@@ -429,7 +437,7 @@ def random_or_hex(v: str) -> bool:
 def typed_password(v: str) -> bool:
     """One word that no program is called: letters, a digit, and a capital or a sign that names do not have."""
     return bool(re.fullmatch(r"[^\s/\\]{8,64}", v) and re.search(r"\d", v) and re.search(r"[a-z]", v) and re.search(r"[A-Z]|[!#%^&*?@$]", v)
-                and not re.search(r"[=<>|()]|^\W|\.\w{1,5}$", v) and not dull(v))
+                and not re.search(r"[=<>|()]|^\W|\.\w{1,5}$", v) and not dull(v) and not IDS.match(v))
 
 
 def strength_label(key: str) -> str:
