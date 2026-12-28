@@ -1,0 +1,141 @@
+{
+  "ran_at": "2026-12-28T17:01:18+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/dynamics_lib_359/claims.json",
+    "sha256": "e5103943bf064950611f4721f5040981ca5737e6be68e6ee6bffae7c651e84b8"
+  },
+  "tree": "git commit 7e8b57b85352, plus 1 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 4,
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "DYNAMICS-359-1",
+      "claim": "At commit df75b40e3ce8 the report's Gaussian evaluates to 0.39894228 at x=0 and to 398.9422804 once its area is written in ueV; with patch.diff applied both are 0.39894228",
+      "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with easyscience==3.0.2 --with numpy==2.5.5 --with scipy==1.18.1 --with scipp==26.11.0 --with plopp==26.11.0 --with matplotlib==3.11.2 --with h5py==3.16.0 --with sympy==1.14.0 --with ipython==9.19.1 --with ipywidgets==8.1.9 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "area 1000 \u00b5eV: [398.9422804]",
+        "after the patch: exit 0",
+        "area 1000 \u00b5eV: [0.39894228]"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        eval_unit = detected_unit if detected_unit is not None else self.x_unit",
+        "replace": "+        eval_unit = detected_unit"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  area 1000 \u00b5eV: [398.9422804]\nafter the patch: exit 0\n  area 1 meV: [0.39894228]\n  area 1000 \u00b5eV: [0.39894228]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        eval_unit = detected_unit if detected_unit is not None else self.x_unit' replaced by '+        eval_unit = detected_unit' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 22.4
+    },
+    {
+      "id": "DYNAMICS-359-2",
+      "claim": "Converting any one unit-carrying parameter of eight components, or three in a ComponentCollection, to an equivalent unit changes the evaluated curve in 49 of 75 checks before patch.diff and in none after it",
+      "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with easyscience==3.0.2 --with numpy==2.5.5 --with scipy==1.18.1 --with scipp==26.11.0 --with plopp==26.11.0 --with matplotlib==3.11.2 --with h5py==3.16.0 --with sympy==1.14.0 --with ipython==9.19.1 --with ipywidgets==8.1.9 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "checks failed: 49 of 75",
+        "FAIL Exponential.amplitude in 1/ueV (plain, scipp meV, scipp ueV)",
+        "after the patch: exit 0",
+        "checks failed: 0 of 75",
+        "ok   Voigt.gaussian_width in ueV"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        amplitude = self._resolve_param_value(self._amplitude, self.y_unit)",
+        "replace": "+        amplitude = self._amplitude.value"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   DiffusionDampedMittagLeffler.damping in ueV \n  ok   DiffusionDampedMittagLeffler.scale in percent \n  ok   ComponentCollection, a width, a center and a rate \n  checks failed: 0 of 75",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        amplitude = self._resolve_param_value(self._amplitude, self.y_unit)' replaced by '+        amplitude = self._amplitude.value' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 26.0
+    },
+    {
+      "id": "DYNAMICS-359-3",
+      "claim": "In the recorded runs of the project's whole tests/ folder on the default branch (df75b40e3ce8) no test id changed outcome or disappeared; the four new ids are the cases of the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "default branch, before: 2598 passed, 0 failed, 0 skipped",
+        "default branch, after: 2602 passed, 0 failed, 0 skipped",
+        "default branch, ids whose outcome changed: 0",
+        "default branch, ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "develop, new id: TestModelComponent::test_evaluate_unchanged_by_converting_a_parameter[Exponential-amplitude-1/microeV] (passed)\ndevelop, new id: TestModelComponent::test_evaluate_unchanged_by_converting_a_parameter[Gaussian-area-percent] (passed)\ndevelop, new id: TestModelComponent::test_evaluate_unchanged_by_converting_a_parameter[Gaussian-center-microeV] (passed)\ndevelop, new id: TestModelComponent::test_evaluate_unchanged_by_converting_a_parameter[Gaussian-width-microeV] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"passed\"]' replaced by '\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
+    },
+    {
+      "id": "DYNAMICS-359-4",
+      "claim": "In the recorded runs of the project's whole tests/ folder on develop (cbdf50b6b5f9) no test id changed outcome or disappeared; the four new ids are the cases of the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "develop, before: 2600 passed, 0 failed, 0 skipped",
+        "develop, after: 2604 passed, 0 failed, 0 skipped",
+        "develop, ids whose outcome changed: 0",
+        "develop, ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes_develop.json",
+        "find": "\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "develop, new id: TestModelComponent::test_evaluate_unchanged_by_converting_a_parameter[Exponential-amplitude-1/microeV] (passed)\ndevelop, new id: TestModelComponent::test_evaluate_unchanged_by_converting_a_parameter[Gaussian-area-percent] (passed)\ndevelop, new id: TestModelComponent::test_evaluate_unchanged_by_converting_a_parameter[Gaussian-center-microeV] (passed)\ndevelop, new id: TestModelComponent::test_evaluate_unchanged_by_converting_a_parameter[Gaussian-width-microeV] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"passed\"]' replaced by '\"tests.unit.easydynamics.sample_model.components.test_gaussian.TestGaussian::test_evaluate\": [\"passed\", \"failed\"]' in outcomes_develop.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
+    }
+  ]
+}
