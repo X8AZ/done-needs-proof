@@ -1,0 +1,42 @@
+{
+  "claims": [
+    {
+      "id": "PYNWB-2220-1",
+      "claim": "Waveforms built in the order documented by released pynwb 4.3.0 are stored with electrodes and samples swapped; built in the order documented after patch.diff they are stored correctly",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with pynwb==4.3.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL stored 14 waveforms of 4 samples, expected 8 of 7",
+        "FAIL first stored waveform holds values from electrodes [0, 1, 2, 3], expected one electrode",
+        "after the patch: exit 0",
+        "ok   stored 8 waveforms of 7 samples, expected 8 of 7",
+        "ok   first stored waveform holds values from electrodes [0], expected one electrode"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                      '(num_spikes, num_electrodes, num_samples), where",
+        "replace": "+                      '(num_spikes, num_samples, num_electrodes), where"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYNWB-2220-2",
+      "claim": "In the recorded runs of the project's unit, integration, back_compat and validation tests no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 882 passed, 0 failed, 22 skipped, 0 xfailed, 0 xpassed",
+        "after: 883 passed, 0 failed, 22 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.integration.hdf5.test_misc.TestUnitsIO::test_waveforms_dimension_order (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.integration.hdf5.test_misc.TestUnitsIO::test_get_spike_times\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests.integration.hdf5.test_misc.TestUnitsIO::test_get_spike_times\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

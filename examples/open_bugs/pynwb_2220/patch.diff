@@ -1,0 +1,95 @@
+diff --git a/src/pynwb/misc.py b/src/pynwb/misc.py
+index d8e0158..648c0ad 100644
+--- a/src/pynwb/misc.py
++++ b/src/pynwb/misc.py
+@@ -157,8 +157,9 @@ class Units(DynamicTable):
+         'resolution'
+     )
+ 
+-    waveforms_desc = ('Individual waveforms for each spike. If the dataset is three-dimensional, the third dimension '
+-                      'shows the response from different electrodes that all observe this unit simultaneously. In this'
++    waveforms_desc = ('Individual waveforms for each spike. If the dataset is three-dimensional, its shape is '
++                      '(num_spikes, num_electrodes, num_samples), where the second dimension shows the response from '
++                      'different electrodes that all observe this unit simultaneously. In this'
+                       ' case, the `electrodes` column of this Units table should be used to indicate which electrodes '
+                       'are associated with this unit, and the electrodes dimension here should be in the same order as'
+                       ' the electrodes referenced in the `electrodes` column of this table.')
+diff --git a/tests/integration/hdf5/test_misc.py b/tests/integration/hdf5/test_misc.py
+index c48c3ab..7e84c3e 100644
+--- a/tests/integration/hdf5/test_misc.py
++++ b/tests/integration/hdf5/test_misc.py
+@@ -19,12 +19,13 @@ class TestUnitsIO(AcquisitionH5IOMixin, TestCase):
+         ut.add_unit(spike_times=[0., 1., 2.], obs_intervals=[[0., 1.], [2., 3.]],
+                     waveform_mean=[1., 2., 3.], waveform_sd=[4., 5., 6.],
+                     waveforms=[
+-                        [  # elec 1
+-                            [1, 2, 3],
++                        [  # spike 1
++                            [1, 2, 3],  # elec 1, [sample 1, sample 2, sample 3]
++                            [1, 2, 3]   # elec 2
++                        ], [  # spike 2
+                             [1, 2, 3],
+                             [1, 2, 3]
+-                        ], [  # elec 2
+-                            [1, 2, 3],
++                        ], [  # spike 3
+                             [1, 2, 3],
+                             [1, 2, 3]
+                         ]
+@@ -32,21 +33,21 @@ class TestUnitsIO(AcquisitionH5IOMixin, TestCase):
+         ut.add_unit(spike_times=[3., 4., 5.], obs_intervals=[[2., 5.], [6., 7.]],
+                     waveform_mean=[1., 2., 3.], waveform_sd=[4., 5., 6.],
+                     waveforms=np.array([
+-                        [     # elec 1
+-                            [1, 2, 3],  # spike 1, [sample 1, sample 2, sample 3]
+-                            [1, 2, 3],  # spike 2
+-                            [1, 2, 3],  # spike 3
+-                            [1, 2, 3]   # spike 4
+-                        ], [  # elec 2
+-                            [1, 2, 3],  # spike 1
+-                            [1, 2, 3],  # spike 2
+-                            [1, 2, 3],  # spike 3
+-                            [1, 2, 3]   # spike 4
+-                        ], [  # elec 3
+-                            [1, 2, 3],  # spike 1
+-                            [1, 2, 3],  # spike 2
+-                            [1, 2, 3],  # spike 3
+-                            [1, 2, 3]   # spike 4
++                        [     # spike 1
++                            [1, 2, 3],  # elec 1, [sample 1, sample 2, sample 3]
++                            [1, 2, 3],  # elec 2
++                            [1, 2, 3],  # elec 3
++                            [1, 2, 3]   # elec 4
++                        ], [  # spike 2
++                            [1, 2, 3],  # elec 1
++                            [1, 2, 3],  # elec 2
++                            [1, 2, 3],  # elec 3
++                            [1, 2, 3]   # elec 4
++                        ], [  # spike 3
++                            [1, 2, 3],  # elec 1
++                            [1, 2, 3],  # elec 2
++                            [1, 2, 3],  # elec 3
++                            [1, 2, 3]   # elec 4
+                         ]
+                     ]))
+         ut.waveform_rate = 40000.
+@@ -71,6 +72,19 @@ class TestUnitsIO(AcquisitionH5IOMixin, TestCase):
+         np.testing.assert_array_equal(received, [[2., 5.], [6., 7.]])
+         np.testing.assert_array_equal(ut['obs_intervals'][:], [[[0., 1.], [2., 3.]], [[2., 5.], [6., 7.]]])
+ 
++    def test_waveforms_dimension_order(self):
++        """ Test that 3-D waveforms are stored, and described, as (num_spikes, num_electrodes, num_samples) """
++        ut = self.roundtripContainer()
++        waveforms_index_index = ut['waveforms']
++        waveforms_index = waveforms_index_index.target
++        waveforms = waveforms_index.target
++        # one element per unit: 3 spikes in each unit
++        np.testing.assert_array_equal(waveforms_index_index.data[:], [3, 6])
++        # one element per spike: 2 electrodes for the first unit, 4 electrodes for the second unit
++        np.testing.assert_array_equal(waveforms_index.data[:], [2, 4, 6, 10, 14, 18])
++        self.assertEqual(waveforms.data.shape, (18, 3))
++        self.assertIn('(num_spikes, num_electrodes, num_samples)', waveforms.description)
++
+ 
+ class TestUnitsWaveformsOnlyIO(AcquisitionH5IOMixin, TestCase):
+     """Test roundtripping waveform metadata when only waveforms are present."""

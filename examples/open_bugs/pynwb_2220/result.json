@@ -1,0 +1,84 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/NeurodataWithoutBorders/pynwb",
+  "licence": "BSD-3-Clause",
+  "commit": "ad05f8c5342f15d9f7bb4a9e0011f5fc6e51cb94",
+  "commit_date": "2026-12-21T15:14:11-08:00",
+  "issue": {
+    "id": "NeurodataWithoutBorders/pynwb#2220",
+    "opened": "2026-07-09",
+    "source_read": "the row in ../candidates.jsonl and a second page-reading model's summary of the issue page; not the reporter's own words. The issue page was open (unresolved) on 2026-12-28 according to that summary."
+  },
+  "contamination_controls": [
+    "No pull request page or comment was opened and no search for a fix was made. The summary of the issue names the corrections the reporter asks for, so the direction of the fix comes from the report.",
+    "The project's tests/ folder was moved out of the working copy before any source was read and put back only for the first baseline run and after the fix to misc.py was written. The fixture and the new test were edited after that."
+  ],
+  "cause": "Units.waveforms_desc says the third dimension of 3-D waveforms is electrodes. add_unit adds two levels of index, so the first dimension is spikes, the second electrodes and the third samples. The text is the add_unit argument documentation and is also written to files as the column description.",
+  "patch": {
+    "diff": "patch.diff",
+    "source": "src/pynwb/misc.py: 3 lines added, 2 removed (one description string; no behaviour changed)",
+    "test": "tests/integration/hdf5/test_misc.py: 33 lines added, 19 removed (TestUnitsIO fixture relabelled, its first unit given 3 spikes to match its 3 spike times, one test added)"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "pynwb": "editable install of the commit, version set to 4.3.0 by hand because a depth-1 clone has no tags",
+    "packages": [
+      "attrs==26.1.0",
+      "codespell==2.4.3",
+      "coverage==7.18.1",
+      "h5py==3.16.0",
+      "hdmf==6.3.0",
+      "iniconfig==2.3.1",
+      "jsonschema==4.26.0",
+      "jsonschema-specifications==2025.9.1",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "platformdirs==4.16.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "referencing==0.37.0",
+      "rpds-py==2026.12.2",
+      "ruamel-yaml==0.19.1",
+      "ruff==0.17.8",
+      "tzdata==2026.6"
+    ]
+  },
+  "suite": {
+    "command": "python -m pytest -p no:cacheprovider tests/unit tests/integration tests/back_compat tests/validation -q -rf --junitxml=FILE",
+    "scope": "every test folder except tests/read_dandi (needs the network); the example gallery (python test.py --example) was not run; no zarr, termset or streaming extras installed",
+    "baseline": {
+      "passed": 882,
+      "failed": 0,
+      "skipped": 22,
+      "seconds": 607
+    },
+    "after": {
+      "passed": 883,
+      "failed": 0,
+      "skipped": 22,
+      "seconds": 553
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests.integration.hdf5.test_misc.TestUnitsIO::test_waveforms_dimension_order"
+    ],
+    "regressions": 0,
+    "discarded_first_baseline": "868 passed, 14 failed, 22 skipped. All 14 failures were in TestValidateCLI, because the environment lacked the `coverage` package from the project's own test group. It was installed and the baseline run again on the unpatched commit; that second run is the one recorded."
+  },
+  "new_test_without_the_fix": "fails: with the new tests/integration/hdf5/test_misc.py and the old misc.py, 1 failed (test_waveforms_dimension_order), 27 passed. Only its last assertion, on the description, fails; its layout assertions hold with and without the fix.",
+  "style": "ruff check src tests: all checks passed. codespell on the two changed files: nothing reported.",
+  "not_done": [
+    "warning when the electrode count and the waveforms disagree (the report calls it optional)",
+    "2-D waveforms input, see NOTE.md",
+    "the same wrong labels in three other test fixtures, see NOTE.md",
+    "CHANGELOG.md line, which needs a pull request number",
+    "no check for an existing pull request",
+    "no review by a second agent or a person"
+  ],
+  "sent_upstream": false
+}
