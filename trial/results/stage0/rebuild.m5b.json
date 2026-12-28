@@ -1,0 +1,28 @@
+{
+ "same": [
+  "MDAnalysis__mdanalysis-03eef459dd",
+  "MDAnalysis__mdanalysis-13e8664f62",
+  "MDAnalysis__mdanalysis-225019523e",
+  "MDAnalysis__mdanalysis-2a3d7b218f",
+  "MDAnalysis__mdanalysis-3189d484fa",
+  "MDAnalysis__mdanalysis-488eac49a5",
+  "MDAnalysis__mdanalysis-4c2c32564c",
+  "MDAnalysis__mdanalysis-550e3ac57e",
+  "MDAnalysis__mdanalysis-83b8db31a6",
+  "MDAnalysis__mdanalysis-8b8875c737",
+  "MDAnalysis__mdanalysis-94b44618b2",
+  "MDAnalysis__mdanalysis-a26df042ec",
+  "MDAnalysis__mdanalysis-a5153a3c5d",
+  "MDAnalysis__mdanalysis-c32fe45f9d",
+  "MDAnalysis__mdanalysis-c882e5cd20",
+  "MDAnalysis__mdanalysis-cec335fa0c",
+  "Unidata__MetPy-699fa774c0",
+  "lmfit__uncertainties-a63baeeb30",
+  "mwaskom__seaborn-886c4a2c34",
+  "mwaskom__seaborn-92d1a7e1b3"
+ ],
+ "different": {
+  "MDAnalysis__mdanalysis-4a525ee3b1": "fail_to_pass: 34 here, 34 published; pass_to_pass: 134 here, 132 published",
+  "MDAnalysis__mdanalysis-9cbc8ead7f": "pass_to_pass: 110 here, 104 published"
+ }
+}
