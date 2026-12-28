@@ -28,6 +28,9 @@ until then `n` is simply their count. After that it moves to `(2-r)/r`, about tw
 The patch adds `ewa_n_eff(state)` beside `ewa_update` in `precise/_state.py` (13 lines) and calls it in `precise/oas.py`
 (2 lines in, 3 out). It needs nothing new in the state, so old checkpoints still load. One test and a changelog line are added.
 
+The issue suggests the count during burn-in and a tracked `sum_w2` after it. The patch gives the same number from a formula
+instead of a new state key; `review_inputs.py` tracks `sum_w2` step by step and the results agree.
+
 ## For the maintainer to know
 
 - **Every `OASCovariance` result changes**, not only early ones: a settled stream is now shrunk by about half as much.
@@ -40,16 +43,16 @@ The patch adds `ewa_n_eff(state)` beside `ewa_update` in `precise/_state.py` (13
 - `LedoitWolfCovariance` also uses `1/r`, and does not shrink at all during burn-in. Not touched.
 - The lower limit of 2 is gone: for `r` above 2/3 the true size is below 2. At `r=1` the result is now a multiple of the identity.
 - The model behind `suggest()` was fitted with the old `OASCovariance`. It was not refitted, nor were the scripts in
-  `research/` or any figures in the papers rerun.
+  `research/` or any figures in the papers rerun. The online spectral calibration paper has an OAS column in a results table.
 
 ## What this does not show
 
 - OAS is derived for equally weighted Gaussian data. Putting an effective size into it after burn-in is an approximation,
   before and after this patch.
 - All data here are made up. One platform (Linux): the project's tests on Python 3.14, `check_patch.py` on 3.13.
-- The issue was read through a summary by a page-reading model, not word for word. It suggests a direction for the fix, which
-  was not in the summary, so the patch may differ from it.
-- No person has reviewed this.
+- The issue was read through summaries by a page-reading model, not word for word.
+- No person has reviewed this. A second AI agent, which did not write the patch, re-ran everything and tried 11 more inputs:
+  9 wrong before, none after (`python check_patch.py review_inputs.py`, in the same environment as above).
 
 ## Who wrote it, and the project's rules
 

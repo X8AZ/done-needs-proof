@@ -9,7 +9,7 @@
   "id": "microprediction/precise#92",
   "title": "OASCovariance assumes 1/r observations during burn-in and misstates mature ESS",
   "opened": "2026-09-25",
-  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue suggests a direction for the fix but not which; the patch was written without knowing it."
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. The patch was written without knowing the direction the issue suggests; the reviewer read that later through another summary (the count during burn-in, a tracked sum_w2 after it)."
  },
  "contamination_controls": [
   "No pull request page, comment or search for a fix was opened.",
@@ -74,5 +74,33 @@
  },
  "regression_test_without_fix": "All 7 cases fail. With the fix: 7 pass.",
  "lint": "ruff check precise tests research: passed. mypy precise: no issues.",
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the patch",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "why": "The patch is right, in the right place, and was not changed. NOTE.md did not say how it compares with the fix the issue suggests, nor that a published table has an OAS column; it now does.",
+  "corrected": [
+   "NOTE.md: the issue's suggested fix, the published table, the second agent's check.",
+   "review_inputs.py and claim PRECISE-92-3 added."
+  ],
+  "upstream": "Read through page summaries: issue open, no comment, no linked pull request. The 25 newest pull requests (#74 to #150) were listed by title and none is a fix for this; #148 (DiagonalCovariance burn-in, issue 98) was opened and does not touch these files. The default branch is still the recorded commit.",
+  "re_run": {
+   "reproduce.py": "exit 1 without the patch, exit 0 with it",
+   "suite_before": "838 passed",
+   "suite_after": "845 passed",
+   "against_record": "every id and outcome as in outcomes.json",
+   "new_test_without_the_fix": "all 7 cases fail",
+   "lint": "ruff check and mypy pass"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py",
+   "graded": 11,
+   "wrong_before": 9,
+   "wrong_after": 0,
+   "by_hand_not_kept": "scikit-learn's batch oas on 8 observations of 20 variables shrinks by 0.824 (its formula leaves out small terms); OASCovariance(r=0.01) by 0.072 before and 0.819 after."
+  },
+  "other_callers": "Nothing else in the package reads the sample size OASCovariance used. Three research scripts and suggest() use its output; NOTE.md says they were not rerun.",
+  "right_fix": "Yes. The weights are set in ewa_update, so their effective size belongs beside it, and it equals the tracked sum of squared weights the issue asks for. LedoitWolfCovariance still uses 1/r; the issue does not cover it."
+ }
 }

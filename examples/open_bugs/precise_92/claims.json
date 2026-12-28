@@ -49,6 +49,34 @@
         "replace": "\"tests/test_assessment.py::test_capability_flags\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PRECISE-92-3",
+      "claim": "Eleven more inputs chosen by the reviewer, graded against a sum of squared weights tracked one observation at a time: 9 are wrong without the patch and none with it; EwaNonlinearShrinkageCovariance and SchurConditionalCovariance do not change on the one stream compared",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'precise @ git+https://github.com/microprediction/precise@6ad2b4861e9fe0b7a6d9cbb34b4e868bfda896ec' --with numpy==2.5.5 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL read after every one of 120 single observations, r=0.03, 30 correlated variables: 119 wrong",
+        "FAIL checkpoint through JSON into an estimator with another r",
+        "after the patch: exit 0",
+        "ok   read after every one of 120 single observations, r=0.03, 30 correlated variables: 0 wrong",
+        "ok   diff=True, 9 levels are 8 observations",
+        "ok   the first step after the burn-in, r=0.05, 21 observations",
+        "ok   r=1e-12, 1000 observations (250 burn-in)",
+        "ok   set_params(r=...) after fitting",
+        "ok   checkpoint through JSON into an estimator with another r",
+        "ok   one variable: the variance, unshrunk",
+        "ok   one observation, and 50 identical ones: zeros, no NaN",
+        "  EwaNonlinearShrinkageCovariance",
+        "  SchurConditionalCovariance"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        n = ewa_n_eff(state)",
+        "replace": "+        n = max(1.0 / state[\"r\"], 2.0)"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
