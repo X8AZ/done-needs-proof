@@ -1,0 +1,121 @@
+{
+  "ran_at": "2026-12-28T16:08:32+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/znh5md_195/claims.json",
+    "sha256": "e18021e601bf2ab5ac27e1ac1ae8f8f7f1c708d70162ca158361ff72eec9f824"
+  },
+  "tree": "git commit 61a6bec6fafa, plus 5 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "ZNH5MD-195-1",
+      "claim": "At commit 29117a587562 three batches of 10 frames written with store=\"time\" give 30 values but 20 steps and 20 times in every group; with patch.diff all three are 30 long and hold the right numbers",
+      "cmd": "uv run --quiet --no-project --python 3.11 --with znh5md==0.4.8 --with ase==3.25.0 --with h5py==3.14.0 --with numpy==1.26.4 --with mdanalysis==2.9.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL particles/atoms/position: value 30 step 20 time 20",
+        "FAIL particles/atoms/species: value 30 step 20 time 20",
+        "after the patch: exit 0",
+        "ok   particles/atoms/box/edges: value 30 step 30 time 30",
+        "ok   particles/atoms/box/pbc: value 30 step 30 time 30",
+        "ok   particles/atoms/position: value 30 step 30 time 30",
+        "ok   particles/atoms/species: value 30 step 30 time 30"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        n_frames = len(grp[\"value\"])",
+        "replace": "+        n_frames = ref_length"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   particles/atoms/box/edges: value 30 step 30 time 30\n  ok   particles/atoms/box/pbc: value 30 step 30 time 30\n  ok   particles/atoms/position: value 30 step 30 time 30\n  ok   particles/atoms/species: value 30 step 30 time 30",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        n_frames = len(grp[\"value\"])' replaced by '+        n_frames = ref_length' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 3.2
+    },
+    {
+      "id": "ZNH5MD-195-2",
+      "claim": "In the recorded runs of the project's test suite no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 515 passed, 0 failed, 1 skipped, 0 xfailed, 0 xpassed",
+        "after: 516 passed, 0 failed, 1 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/test_extend.py::test_extend_store_time (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/test_extend.py::test_extend_store_time\": [\nnull,\n\"passed\"",
+        "replace": "\"tests/test_extend.py::test_extend_store_time\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 516 passed, 0 failed, 1 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/test_extend.py::test_extend_store_time (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests/test_extend.py::test_extend_store_time\": [\\nnull,\\n\"passed\"' replaced by '\"tests/test_extend.py::test_extend_store_time\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "ZNH5MD-195-3",
+      "claim": "MDAnalysis reads 4 of 5 frames appended one by one without the patch and all 5 with it; a file already cut short is repaired by the next batch; a file started with store=\"time\" and extended with store=\"linear\" still ends up with too few steps",
+      "cmd": "uv run --quiet --no-project --python 3.11 --with znh5md==0.4.8 --with ase==3.25.0 --with h5py==3.14.0 --with numpy==1.26.4 --with mdanalysis==2.9.0 python check_patch.py --more",
+      "expect_all": [
+        "MDAnalysis 2.9.0, 5 appended frames: times [0.5, 1.0, 1.5, 2.0]",
+        "after the patch: exit 0",
+        "append one by one: position 5/5/5 ok",
+        "number that starts in batch 2: position 9/9/9 ok, val 9/9/9 ok",
+        "number missing in batch 2: position 9/9/9 ok, val 9/9/9 ok",
+        "open file handle: position 5/5/5 ok",
+        "the cut file after one more batch: position 7/7/7 ok",
+        "MDAnalysis 2.9.0, 5 appended frames: times [0.5, 1.0, 1.5, 2.0, 2.5]",
+        "time, then linear: position 5/2/2 WRONG"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        n_frames = len(grp[\"value\"])",
+        "replace": "+        n_frames = ref_length"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  the cut file after one more batch: position 7/7/7 ok\n  MDAnalysis 2.9.0, 5 appended frames: times [0.5, 1.0, 1.5, 2.0, 2.5]\n  linear, then time: position 2/single number\n  linear, then time: TypeError: Only chunked datasets can be resized",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        n_frames = len(grp[\"value\"])' replaced by '+        n_frames = ref_length' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 8.0
+    }
+  ]
+}
