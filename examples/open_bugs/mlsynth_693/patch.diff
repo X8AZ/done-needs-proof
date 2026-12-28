@@ -1,0 +1,80 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index cc4da3d..014379b 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -286,6 +286,10 @@ now returns and the back-compat guarantee.
+   `mlsynth.utils.fscm_helpers.bilevel` is a different package and is unchanged.
+ 
+ ### Fixed
++- `GEOX` accepts its configuration as a plain `dict`, as every other estimator
++  does, and an invalid one raises `MlsynthConfigError` at construction. The
++  dict was stored as given, so `fit()` raised `AttributeError: 'dict' object
++  has no attribute 'inference'`, also for an estimator returned by `load_spec`.
+ - PANGEO's percents on an outcome whose level is negative (a net margin, a
+   change on the year before). The design-based percent MDE was
+   `mde / baseline * 100` with the baseline's sign kept, so it was negative
+diff --git a/mlsynth/estimators/geox.py b/mlsynth/estimators/geox.py
+index 44456e4..7fbaddc 100644
+--- a/mlsynth/estimators/geox.py
++++ b/mlsynth/estimators/geox.py
+@@ -32,6 +32,11 @@ analysis will use, and the power table behind the choice -- not a treatment
+ effect. The ``report`` slot stays ``None`` until the experiment has run.
+ """
+ 
++from typing import Union
++
++from pydantic import ValidationError
++
++from ..exceptions import MlsynthConfigError
+ from ..utils.geox_helpers.config import GEOXConfig
+ from ..utils.geox_helpers.orchestration import run_design
+ from ..utils.geox_helpers.structures import GEOXResults
+@@ -42,7 +47,7 @@ class GEOX:
+ 
+     Parameters
+     ----------
+-    config : GEOXConfig
++    config : GEOXConfig or dict
+         Panel, candidate-region constraints, scoring engine, simulation grid,
+         and decision rule.
+ 
+@@ -61,8 +66,15 @@ class GEOX:
+     ['chicago', 'portland']
+     """
+ 
+-    def __init__(self, config: GEOXConfig) -> None:
+-        self.config = config
++    def __init__(self, config: Union[GEOXConfig, dict]) -> None:
++        if isinstance(config, dict):
++            try:
++                config = GEOXConfig(**config)
++            except ValidationError as exc:
++                raise MlsynthConfigError(
++                    f"Invalid GEOX configuration: {exc}"
++                ) from exc
++        self.config: GEOXConfig = config
+ 
+     def fit(self) -> GEOXResults:
+         """Run the design search and return the chosen test region.
+diff --git a/mlsynth/tests/test_geox.py b/mlsynth/tests/test_geox.py
+index b86298e..0e7c2b3 100644
+--- a/mlsynth/tests/test_geox.py
++++ b/mlsynth/tests/test_geox.py
+@@ -343,6 +343,17 @@ class TestEndToEnd:
+         b = GEOX(GEOXConfig(**kw)).fit()
+         assert a.selected_units == b.selected_units
+ 
++    def test_dict_config_is_validated_and_gives_the_same_design(self, panel):
++        kw = dict(df=panel, unitid="location", time="date", outcome="Y",
++                  treatment_size=2, durations=[14], effect_sizes=[0.0, 0.15],
++                  n_backtests=2, n_draws=15, seed=3)
++        from_dict = GEOX(kw).fit()
++        from_config = GEOX(GEOXConfig(**kw)).fit()
++        assert from_dict.selected_units == from_config.selected_units
++        pd.testing.assert_frame_equal(from_dict.power, from_config.power)
++        with pytest.raises(MlsynthConfigError, match="not_a_real_option"):
++            GEOX({**kw, "not_a_real_option": 1})
++
+     def test_forced_and_forbidden_markets_are_respected(self, panel):
+         units = sorted(panel["location"].unique())
+         forced, banned = units[0], units[1]

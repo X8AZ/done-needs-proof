@@ -1,0 +1,62 @@
+{
+  "claims": [
+    {
+      "id": "MLSYNTH-693-1",
+      "claim": "At commit 49713e75a958 the report's GEOX(cfg).fit() with a plain dict raises AttributeError: 'dict' object has no attribute 'inference'; with patch.diff applied it chooses ['u1', 'u4'], the same as with GEOXConfig(**cfg)",
+      "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with numpy==2.5.5 --with pandas==3.1.2 --with scipy==1.18.1 --with numba==0.68.1 --with matplotlib==3.11.2 --with scikit-learn==1.10.0 --with scikit-optimize==0.10.2 --with statsmodels==0.15.0 --with cvxpy==1.10.0 --with ecos==2.0.14 --with pydantic==2.14.4 --with pyarrow==27.0.0 --with PyYAML==6.0.5 --with threadpoolctl==3.8.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "GEOX(cfg).fit(): AttributeError: 'dict' object has no attribute 'inference'",
+        "after the patch: exit 0",
+        "GEOX(cfg).fit(): ['u1', 'u4']"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                config = GEOXConfig(**config)",
+        "replace": "+                GEOXConfig(**config)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MLSYNTH-693-2",
+      "claim": "With patch.diff bad dicts are refused when GEOX is built, with the project's own errors, and a GEOX read from a specification file fits; before it, five bad dicts and an empty one were accepted and the file's GEOX raised AttributeError",
+      "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with numpy==2.5.5 --with pandas==3.1.2 --with scipy==1.18.1 --with numba==0.68.1 --with matplotlib==3.11.2 --with scikit-learn==1.10.0 --with scikit-optimize==0.10.2 --with statsmodels==0.15.0 --with cvxpy==1.10.0 --with ecos==2.0.14 --with pydantic==2.14.4 --with pyarrow==27.0.0 --with PyYAML==6.0.5 --with threadpoolctl==3.8.0 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL misspelled field, when built: accepted",
+        "FAIL save_spec, load_spec, fit: AttributeError",
+        "after the patch: exit 0",
+        "ok   misspelled field, when built: MlsynthConfigError",
+        "ok   column not in the panel, when built: MlsynthDataError",
+        "ok   dict and config give the same design, engine augsynth: True",
+        "ok   save_spec, load_spec, fit: True"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                raise MlsynthConfigError(",
+        "replace": "+                raise ValueError("
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MLSYNTH-693-3",
+      "claim": "In the recorded runs of the 24 test files nearest the change no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1084 passed, 0 failed, 16 skipped, 0 xfailed, 0 xpassed",
+        "after: 1085 passed, 0 failed, 16 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: mlsynth.tests.test_geox.TestEndToEnd::test_dict_config_is_validated_and_gives_the_same_design (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"mlsynth.tests.test_geox.TestEndToEnd::test_reproducible\": [\"passed\", \"passed\"]",
+        "replace": "\"mlsynth.tests.test_geox.TestEndToEnd::test_reproducible\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
