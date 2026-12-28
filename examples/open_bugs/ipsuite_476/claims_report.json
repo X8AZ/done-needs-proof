@@ -1,0 +1,115 @@
+{
+  "ran_at": "2026-12-28T22:57:26+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/ipsuite_476/claims.json",
+    "sha256": "01f2332f159bba811e5b5673a8a74b6923f8704c1856d1adef9df6f9f4703bb2"
+  },
+  "tree": "git commit 95e803d24748, working files match it",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "IPSUITE-476-1",
+      "claim": "At commit 236f4acb1f40 an ideal gas at constant pressure gets a mean volume 1.96 times the exact one; with patch.diff the ratio is 1.00 (the report's system, 50000 steps, seed 1)",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with ase==3.29.0 --with numpy==2.6.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL <V>/exact = 1.962 +- 0.020, Var(V)/exact = 2.30 (50000 steps, seed 1)",
+        "after the patch: exit 0",
+        "ok   <V>/exact = 0.997 +- 0.013, Var(V)/exact = 1.04 (50000 steps, seed 1)"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "@@ -111,7 +111,6 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\n \n         volume = self.atoms.cell.volume\n         pint = -stress.trace() / 3\n-        pint",
+        "replace": "@@ -111,7 +111,7 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\n \n         volume = self.atoms.cell.volume\n         pint = -stress.trace() / 3\n         pint"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "before the patch: exit 1\n  FAIL <V>/exact = 1.962 +- 0.020, Var(V)/exact = 2.30 (50000 steps, seed 1) \nafter the patch: exit 0\n  ok   <V>/exact = 0.997 +- 0.013, Var(V)/exact = 1.04 (50000 steps, seed 1) ",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'@@ -111,7 +111,6 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\\n \\n         volume = self.atoms.cell.volume\\n         pint = -stress.trace() / 3\\n-        pint' replaced by '@@ -111,7 +111,7 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\\n \\n         volume = self.atoms.cell.volume\\n         pint = -stress.trace() / 3\\n         pint' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 93.0
+    },
+    {
+      "id": "IPSUITE-476-2",
+      "claim": "In the recorded runs of the project's test suite no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 75 passed, 16 failed, 3 skipped, 2 error",
+        "after: 76 passed, 16 failed, 3 skipped, 2 error",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.unit_tests.calculators.test_u_integrators::test_svcr_kinetic_pressure_counted_once (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_svcr_kinetic_pressure_counted_once\": [\nnull,\n\"passed\"",
+        "replace": "test_svcr_kinetic_pressure_counted_once\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 76 passed, 16 failed, 3 skipped, 2 error\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.unit_tests.calculators.test_u_integrators::test_svcr_kinetic_pressure_counted_once (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'test_svcr_kinetic_pressure_counted_once\": [\\nnull,\\n\"passed\"' replaced by 'test_svcr_kinetic_pressure_counted_once\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "IPSUITE-476-3",
+      "claim": "Read back from one step without noise, the barostat counts the kinetic term twice before the patch and once after, for five other systems with real forces",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with ase==3.29.0 --with numpy==2.6.0 python check_patch.py --more",
+      "expect_all": [
+        "FAIL copper, cubic cell: kinetic term counted 2.0000 times",
+        "after the patch: exit 0",
+        "ok   copper, cubic cell: kinetic term counted 1.0000 times",
+        "ok   copper, slanted cell: kinetic term counted 1.0000 times",
+        "ok   copper, 3x3 stress: kinetic term counted 1.0000 times",
+        "ok   copper, 3 atoms fixed: kinetic term counted 1.0000 times",
+        "ok   argon, Lennard-Jones: kinetic term counted 1.0000 times"
+      ],
+      "timeout": 300,
+      "control": {
+        "file": "patch.diff",
+        "find": "@@ -111,7 +111,6 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\n \n         volume = self.atoms.cell.volume\n         pint = -stress.trace() / 3\n-        pint",
+        "replace": "@@ -111,7 +111,7 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\n \n         volume = self.atoms.cell.volume\n         pint = -stress.trace() / 3\n         pint"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   copper, slanted cell: kinetic term counted 1.0000 times\n  ok   copper, 3x3 stress: kinetic term counted 1.0000 times\n  ok   copper, 3 atoms fixed: kinetic term counted 1.0000 times\n  ok   argon, Lennard-Jones: kinetic term counted 1.0000 times ",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'@@ -111,7 +111,6 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\\n \\n         volume = self.atoms.cell.volume\\n         pint = -stress.trace() / 3\\n-        pint' replaced by '@@ -111,7 +111,7 @@ class StochasticVelocityCellRescaling(MolecularDynamics):\\n \\n         volume = self.atoms.cell.volume\\n         pint = -stress.trace() / 3\\n         pint' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 3.4
+    }
+  ]
+}
