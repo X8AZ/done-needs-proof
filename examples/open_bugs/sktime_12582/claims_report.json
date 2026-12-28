@@ -1,0 +1,116 @@
+{
+  "ran_at": "2026-12-28T07:28:51+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/sktime_12582/claims.json",
+    "sha256": "edf48761c5c211fe7ccd2a89b6b6c51c188540efcd9450c58b290ff23d8fbf12"
+  },
+  "tree": "git commit 846a4ce88139, working files match it",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "SKTIME-12582-1",
+      "claim": "At commit eeb1f3207a6c the Macroeconomic dataset's n_dimensions tag says 14 while y has 12 columns; with patch.diff applied it says 12. For the other seven forecasting datasets that need no download the tag is right before and after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'sktime @ git+https://github.com/sktime/sktime@eeb1f3207a6c5061a4b5c201f8204acde85e8341' --with pandas==3.1.2 --with statsmodels==0.15.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL Macroeconomic(): n_dimensions tag 14, columns 12",
+        "after the patch: exit 0",
+        "ok   Macroeconomic(): n_dimensions tag 12, columns 12",
+        "ok   USChange(): n_dimensions tag 1, columns 1",
+        "note statsmodels table: 14 columns; not in y: ['year', 'quarter']"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        \"n_dimensions\": 12,",
+        "replace": "+        \"n_dimensions\": 13,"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   ShampooSales(): n_dimensions tag 1, columns 1\n  ok   USChange(): n_dimensions tag 1, columns 1\n  ok   USChange({'y_name': 'Income'}): n_dimensions tag 1, columns 1\n  note statsmodels table: 14 columns; not in y: ['year', 'quarter']",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        \"n_dimensions\": 12,' replaced by '+        \"n_dimensions\": 13,' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 22.4
+    },
+    {
+      "id": "SKTIME-12582-2",
+      "claim": "In the recorded runs of the chosen test files (no network) no test id changed outcome or disappeared; the 18 new ids are the added test, of which 15 pass and 3 fail because their data must be downloaded (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 626 passed, 32 failed, 13 skipped, 4 xfailed, 0 xpassed",
+        "after: 641 passed, 35 failed, 13 skipped, 4 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 18",
+        "test_tag_n_dimensions[Macroeconomic] (passed)",
+        "test_tag_n_dimensions[Solar-1] (failed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"sktime/datasets/tests/test_loaders.py::test_load_macroeconomic\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"sktime/datasets/tests/test_loaders.py::test_load_macroeconomic\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "test_tag_n_dimensions[Solar-0] (passed)\ntest_tag_n_dimensions[Solar-1] (failed)\ntest_tag_n_dimensions[USChange-0] (passed)\ntest_tag_n_dimensions[USChange-1] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"sktime/datasets/tests/test_loaders.py::test_load_macroeconomic\": [\\n\"passed\",\\n\"passed\"' replaced by '\"sktime/datasets/tests/test_loaders.py::test_load_macroeconomic\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
+    },
+    {
+      "id": "SKTIME-12582-3",
+      "claim": "With the downloads replaced by made-up data in the columns the loaders use, the comparison made by the new test holds for the Solar and ForecastingData test cases that cannot be downloaded here",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'sktime @ git+https://github.com/sktime/sktime@eeb1f3207a6c5061a4b5c201f8204acde85e8341' --with pandas==3.1.2 --with statsmodels==0.15.0 python downloads_simulated.py",
+      "expect_all": [
+        "ok   Solar(return_full_df=False): n_dimensions tag 1, columns 1",
+        "ok   Solar(return_full_df=True): n_dimensions tag 3, columns 3",
+        "ok   ForecastingData(cif_2016_dataset): n_dimensions tag 1, columns 1",
+        "ok   ForecastingData(hospital_dataset): n_dimensions tag 1, columns 1"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "simulated_solar.csv",
+        "find": "generation_mw,capacity_mwp\n",
+        "replace": "generation_mw,capacity_mwp,another\n"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "ok   Solar(return_full_df=False): n_dimensions tag 1, columns 1\nok   Solar(return_full_df=True): n_dimensions tag 3, columns 3\nok   ForecastingData(cif_2016_dataset): n_dimensions tag 1, columns 1\nok   ForecastingData(hospital_dataset): n_dimensions tag 1, columns 1",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'generation_mw,capacity_mwp\\n' replaced by 'generation_mw,capacity_mwp,another\\n' in simulated_solar.csv",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 7.7
+    }
+  ]
+}
