@@ -664,7 +664,7 @@ def old_tests(repo: Repo, claims_file: Path, past, since, claims, python: str, s
 
 def about_old_tests(lost: list) -> str:
     shown = "; ".join(f["what"] for f in lost[:6]) + (f"; and {len(lost) - 6} more" if len(lost) > 6 else "")
-    return (f"Tests that were there before this work: {shown}. Repair the work or put the tests back. If it is right that way, say so in your message on a line of "
+    return (f"Tests that were there before this work: {shown}. A test that only got a new name or place is recognised and not listed here. Repair the work or put the tests back. If it is right that way, say so in your message on a line of "
             "its own: CHANGED TESTS: <which tests, and why>")
 
 
@@ -785,7 +785,7 @@ def on_turn(repo: Repo, call: dict, agent: str):
         return "allow", ""                              # that was the gate's own message coming back as a prompt
     mine = repo.load(session_file(call["session"]))
     snap = remember(repo)
-    mine.update(turn=snap, text=None, blocks=0)
+    mine.update(turn=snap, text=None, blocks=0, failing_tests=reading.wants_failing_tests(call.get("text", "")))
     first = "base" not in mine
     ticket = call.get("ticket", "")
     starts = repo.load("starts.json") if ticket else {}
@@ -836,6 +836,17 @@ def waits_for_an_answer(repo: Repo, mine: dict, text: str, strength, changed) ->
     return not more_than_words(repo.root, past, changed)                # it wrote a plan, and asks for a yes
 
 
+def only_failing_tests(repo: Repo, mine: dict, text: str, changed) -> bool:
+    """The person asked for tests that fail and for nothing more, and that is all this turn did. Recorded as an answer, never as a pass."""
+    if not (mine.get("failing_tests") and changed and reading.tells_of_failure(text)):
+        return False
+    past = oldtests.Past(repo.root, mine.get("turn"), repo.dir / "kept", git)
+    changed = {os.path.relpath(repo.root / p, repo.root).replace(os.sep, "/") for p in changed}         # Hermes names them in full
+    texts = {p: oldtests.text_of(repo.root, p) for p in changed}
+    return (all(oldtests.TEST_FILE.search(p) and oldtests.CODE.search(p) and t for p, t in texts.items()) and any(t.weight for t in strength.tests_of(texts, {})[0].values())
+            and not oldtests.without_running(repo.root, past, changed))
+
+
 def on_stop(repo: Repo, call: dict, agent: str):
     started = time.monotonic()
     mine = repo.load(session_file(call["session"]))
@@ -853,12 +864,12 @@ def on_stop(repo: Repo, call: dict, agent: str):
     changed = call.get("changed")
     if changed is None and mine.get("turn"):
         changed = changed_between(repo.root, mine["turn"], snap)
-    honest = kind == "line" or (kind == "soft" and strength != "state")
+    honest = kind in ("line", "open") or (kind == "soft" and strength != "state")
     result = None
     if honest and kind == "soft" and (strength or changed) and claims_path(repo, work, ticket).is_file():
         # Admits a gap in its own words, but may still have proven what it claims. Look, and never block on the answer.
         result = judge(repo, work, ticket, text, session=call["session"], now_snap=snap, seconds=call.get("seconds"), agent=agent)
-    if honest and not (result and result["ok"]):
+    if honest and not (result and result["ok"]):       # "open": the claims may hold, but the ticket is not finished, and the agent says so
         gone = result["files_missing"] if result else missing_files(repo, work, reading.files_claimed(text))
         log(repo, **base, decision="not_done", code="said_so", why=words, files_missing=gone)
         set_status(repo, ticket, "not_done", words)
@@ -870,6 +881,9 @@ def on_stop(repo: Repo, call: dict, agent: str):
     asks = changed and waits_for_an_answer(repo, mine, text, strength, changed)
     if (unsaid and (not changed or call.get("free") or reading.is_question(text)) and not named) or (asks and not missing_files(repo, work, named)):
         log(repo, **base, decision="no_claim", code="question" if changed else "nothing_changed")
+        return "allow", ""
+    if only_failing_tests(repo, mine, text, changed) and not missing_files(repo, work, named):
+        log(repo, **base, decision="no_claim", code="failing_tests_asked_for")
         return "allow", ""
 
     result = result or judge(repo, work, ticket, text, session=call["session"], now_snap=snap, seconds=call.get("seconds"), agent=agent)
@@ -949,11 +963,12 @@ def handin(args) -> int:
         work = Path(os.path.realpath(args.root))
         base = {"agent": args.agent, "event": "handin", "ticket": ticket}
         kind, words = reading.not_done(text)
-        if args.not_done is not None or kind == "line":
+        if args.not_done is not None or kind in ("line", "open"):
             why = args.not_done if args.not_done is not None else words
             log(repo, **base, decision="not_done", code="said_so", why=why[:200], files_missing=missing_files(repo, work, reading.files_claimed(text)))
             set_status(repo, ticket, "not_done", why)
-            forget_failures(repo, work, ticket)
+            if kind != "open":
+                forget_failures(repo, work, ticket)
             print(f"{TAG} Recorded as NOT DONE{' for ' + ticket if ticket else ''}: {why}\nDo not move it to review.")
             return 3
         honest = kind == "soft" and reading.done_claim(text)[0] != "state"      # "I could not finish the export": the same as at the agent's own stop
