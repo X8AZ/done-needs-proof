@@ -1,0 +1,88 @@
+{
+  "ran_at": "2026-12-28T12:06:33+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/qclib_221/claims.json",
+    "sha256": "040b3d6294750cd9a8f680efbc460ba74cd866a2c4c09bb6c9dba45d8eda4053"
+  },
+  "tree": "git commit 4ddc1f77ece3, plus 4 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "QCLIB-221-1",
+      "claim": "At commit a0969be42048 LdMcSpecialUnitary with num_controls=0 raises TypeError when its definition is built; with patch.diff applied the definition is the given SU(2) matrix, for the report's matrix and 100 random ones, and gates with 1 and 3 controls are right before and after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'qclib @ https://github.com/qclib/qclib/archive/a0969be42048b408bc48c4306c4d72fd971aae6c.zip' --with numpy==2.5.5 --with qiskit==2.6.3 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report's matrix, 0 controls: 0 of 1 right; TypeError: 'numpy.ndarray' object is not callable",
+        "FAIL 100 random SU(2) matrices, 0 controls: 0 of 100 right; TypeError: 'numpy.ndarray' object is not callable",
+        "after the patch: exit 0",
+        "ok   the report's matrix, 0 controls: 1 of 1 right",
+        "ok   100 random SU(2) matrices, 0 controls: 100 of 100 right",
+        "ok   the same through ldmcsu() and transpile: 100 of 100 right",
+        "ok   the same with 1 control: 100 of 100 right",
+        "ok   the same with 3 controls: 100 of 100 right"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            self.definition.unitary(self.unitary, self.target_qubit)",
+        "replace": "+            self.definition.unitary(self.unitary.T, self.target_qubit)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   100 random SU(2) matrices, 0 controls: 100 of 100 right\n  ok   the same through ldmcsu() and transpile: 100 of 100 right\n  ok   the same with 1 control: 100 of 100 right\n  ok   the same with 3 controls: 100 of 100 right",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            self.definition.unitary(self.unitary, self.target_qubit)' replaced by '+            self.definition.unitary(self.unitary.T, self.target_qubit)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 11.0
+    },
+    {
+      "id": "QCLIB-221-2",
+      "claim": "In the recorded runs of qclib's whole test/ folder no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 182 passed, 0 failed, 19 skipped, 0 xfailed, 0 xpassed",
+        "after: 183 passed, 0 failed, 19 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: test.gates.test_ldmcsu.TestLcMcSpecialUnitary::test_lcmcsu_op_without_controls (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"test.gates.test_ldmcsu.TestLcMcSpecialUnitary::test_lcmcsu_cnot_count\": [\"passed\", \"passed\"]",
+        "replace": "\"test.gates.test_ldmcsu.TestLcMcSpecialUnitary::test_lcmcsu_cnot_count\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 183 passed, 0 failed, 19 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: test.gates.test_ldmcsu.TestLcMcSpecialUnitary::test_lcmcsu_op_without_controls (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"test.gates.test_ldmcsu.TestLcMcSpecialUnitary::test_lcmcsu_cnot_count\": [\"passed\", \"passed\"]' replaced by '\"test.gates.test_ldmcsu.TestLcMcSpecialUnitary::test_lcmcsu_cnot_count\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
