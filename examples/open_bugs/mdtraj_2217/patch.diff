@@ -1,0 +1,42 @@
+diff --git a/mdtraj/core/topology.py b/mdtraj/core/topology.py
+index 3b06141..45f2b15 100644
+--- a/mdtraj/core/topology.py
++++ b/mdtraj/core/topology.py
+@@ -306,9 +306,10 @@ class Topology:
+ 
+         # I need this in order to have the resSeq of the
+         # new residues to continue from the one of the
+-        # las residue of this topology
++        # las residue of this topology (or start from 1 if
++        # this topology has no residues)
+         if not keep_resSeq:
+-            out_resSeq = out.atom(-1).residue.resSeq
++            out_resSeq = out.residue(-1).resSeq if out.n_residues > 0 else 0
+ 
+         atom_mapping: dict[Atom, Atom] = {}
+         for chain in other.chains:
+diff --git a/tests/test_topology.py b/tests/test_topology.py
+index bf25c8d..7444a06 100644
+--- a/tests/test_topology.py
++++ b/tests/test_topology.py
+@@ -495,6 +495,20 @@ def test_topology_join_keep_resSeq(get_fn):
+     eq(out_resSeq_keepId_False, expected_resSeq_keepId_False)
+ 
+ 
++def test_topology_join_keep_resSeq_empty():
++    # Joining onto a topology without atoms or residues raised an IndexError (#2217)
++    other = md.Topology()
++    other.add_atom("C", md.element.carbon, other.add_residue("LIG", other.add_chain(), 42))
++
++    joined = md.Topology().join(other, keep_resSeq=False)
++    assert [residue.resSeq for residue in joined.residues] == [1]
++
++    no_atoms = md.Topology()
++    no_atoms.add_residue("GLY", no_atoms.add_chain(), 7)
++    joined = no_atoms.join(other, keep_resSeq=False)
++    assert [residue.resSeq for residue in joined.residues] == [7, 8]
++
++
+ def test_topology_join_formal_charge():
+     top1 = md.Topology()
+     c1 = top1.add_chain()

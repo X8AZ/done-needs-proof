@@ -1,0 +1,54 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-27 to 2026-12-28",
+  "repo": "https://github.com/mdtraj/mdtraj",
+  "licence": "LGPL-2.1-or-later",
+  "commit": "6e1a2ee1f36e8d410ef1d7837748bfdc6a97d09e",
+  "commit_date": "2026-12-14T12:09:23-05:00",
+  "issue": {
+    "id": "mdtraj/mdtraj#2217",
+    "title": "Topology.join crashes for empty left topology with keep_resSeq=False",
+    "opened": "2026-10-29",
+    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened"
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "The project's tests/ folder was moved out of the working copy before any code was read and put back after the fix was written. The regression test was added after that, so its author had seen the neighbouring join tests.",
+    "Both graded runs used the same copy location and environment; only topology.py and the one new test differ."
+  ],
+  "cause": "Topology.join read the last residue number through out.atom(-1), which raises IndexError when the left topology has no atoms.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "mdtraj/core/topology.py: 3 lines added, 2 removed (1 code line and 1 comment line changed, 1 comment line added)",
+    "test": "tests/test_topology.py: 14 lines added (1 test)"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "compiled_parts": "taken from the mdtraj 1.11.2 wheel, not built. Every C, C++ and Cython source in the 1.11.2 source release was identical to the commit's; the only differing Python files were formats/pdbx/pdbxfile.py and _version.py, and the commit's versions were the ones tested.",
+    "packages": ["blosc2==4.18.0", "certifi==2026.11.20", "cftime==1.6.7", "execnet==2.1.2", "gsd==5.0.1", "iniconfig==2.3.1", "mdtraj==1.11.2", "msgpack==1.2.4", "ndindex==1.10.1", "netcdf4==1.7.6", "networkx==3.7", "numexpr==2.14.2", "numpy==2.5.5", "openmm==8.6.1", "packaging==26.4", "pandas==3.1.2", "pluggy==1.7.0", "py-cpuinfo==9.0.0", "pyarrow==27.0.0", "pygments==2.21.1", "pyparsing==3.3.4", "pytest==9.2.0", "pytest-recording==0.15.0", "pytest-rerunfailures==16.7", "pytest-xdist==3.9.0", "python-dateutil==4.0.0", "pyyaml==6.0.5", "scipy==1.18.1", "tables==3.11.1", "threadpoolctl==3.8.0", "tzdata==2026.6", "vcrpy==10.0.0", "wrapt==2.5.2"]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -n0 -p no:cacheprovider tests/ -q -rfE --durations=5 --junitxml=FILE",
+    "scope": "the whole tests/ folder, which is what the project's CI runs; the notebooks under examples/ were not run",
+    "baseline": {"passed": 1030, "failed": 0, "skipped": 92, "xfailed": 61, "seconds": 574},
+    "after": {"passed": 1031, "failed": 0, "skipped": 92, "xfailed": 61, "seconds": 415},
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": ["tests/test_topology.py::test_topology_join_keep_resSeq_empty"],
+    "regressions": 0,
+    "discarded_first_baseline": "1013 passed, 17 failed, 92 skipped, 61 xfailed: 7 failures because gsd was not installed and 10 because mdconvert was not on PATH. Both were my environment; I fixed them and re-ran the baseline before changing any code."
+  },
+  "new_test_without_the_fix": "tests/test_topology.py: 1 failed (the new test, IndexError), 38 passed. With the fix: 39 passed.",
+  "style": "ruff check and ruff format, with the project's settings, report nothing on the two files",
+  "behaviour_change_beyond_the_crash": {
+    "what": "If the left topology ends in residues without atoms (delete_atom_by_index can leave these), numbering now continues from the last residue instead of the last residue that has an atom.",
+    "example": "residues 1 and 2, the only atom of residue 2 deleted, joined to itself: [1, 2, 2, 3] on 1.11.2, [1, 2, 3, 4] with the patch"
+  },
+  "limits": [
+    "Starting at 1 for an empty left side follows the summary of the report; the project's documentation does not say what the number should be.",
+    "92 skipped tests are not passes; several need programs that were not installed (VMD, pymol, cpptraj, SPARTA+, PPM, SHIFTX2, obabel).",
+    "One platform and one Python version. Trajectory.stack passes keep_resSeq to this method and was not tested separately with an empty topology.",
+    "No reviewer other than the author has checked this yet."
+  ],
+  "nothing_sent_upstream": true
+}

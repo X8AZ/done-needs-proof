@@ -1,0 +1,41 @@
+{
+  "claims": [
+    {
+      "id": "MDTRAJ-2217-1",
+      "claim": "Joining onto an empty topology with keep_resSeq=False fails on released mdtraj 1.11.2 and gives residue numbers starting at 1 with patch.diff applied",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with mdtraj==1.11.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL left is empty (the report): residue numbers IndexError: list index out of range, expected [1]",
+        "after the patch: exit 0",
+        "ok   left is empty (the report): residue numbers [1], expected [1]",
+        "ok   left has residue 7 but no atoms: residue numbers [7, 8], expected [7, 8]"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "if out.n_residues > 0 else 0",
+        "replace": "if out.n_residues > 0 else 1"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MDTRAJ-2217-2",
+      "claim": "In the recorded runs of the project's tests/ folder no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1030 passed, 0 failed, 92 skipped, 61 xfailed, 0 xpassed",
+        "after: 1031 passed, 0 failed, 92 skipped, 61 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.test_topology::test_topology_join_keep_resSeq_empty (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_topology::test_topology_join_keep_resSeq\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_topology::test_topology_join_keep_resSeq\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
