@@ -62,7 +62,9 @@
       "expect_all": [
         "before: 151 passed, 3 failed, 2 skipped",
         "after: 161 passed, 0 failed, 2 skipped",
-        "before: 34 passed, 0 failed, 0 skipped\n  after: 41 passed, 0 failed, 0 skipped\n  ids whose outcome changed: 0",
+        "before: 34 passed, 0 failed, 0 skipped",
+        "after: 41 passed, 0 failed, 0 skipped",
+        "ids whose outcome changed: 0",
         "after: 5 passed, 3 failed, 0 skipped"
       ],
       "control": {

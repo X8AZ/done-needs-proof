@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for label in ("before", "after"):
         if label == "after":
             git("apply", str(HERE / "patch.diff"))
-        run = subprocess.run([sys.executable, str(SCRIPT)], env=env, capture_output=True, text=True)
+        run = subprocess.run([sys.executable, str(SCRIPT)], cwd=tmp, env=env, capture_output=True, text=True)
         if f"vayesta from {tmp}" not in run.stdout:
             sys.exit("the checkout was not the one tested\n" + run.stdout + run.stderr)
         codes.append(run.returncode)
