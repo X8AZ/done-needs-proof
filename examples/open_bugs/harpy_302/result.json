@@ -9,7 +9,7 @@
     "id": "saeyslab/harpy#302",
     "title": "`bin_counts` fails on labels with ≤ 255 instances: spatialdata rejects the `uint8` instance key",
     "opened": "2026-12-04",
-    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary says the report suggests a fix, but not what it is, so this patch may differ from it."
+    "source_read": "Patch written from the row in ../candidates_2.jsonl, a page-reading model's summary that says a fix is suggested but not which. The reviewer read the issue page through a page-reading model: it suggests at least uint16, or uint64 to match aggregate_points."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
@@ -21,7 +21,7 @@
   "patch": {
     "diff": "patch.diff",
     "code": "src/harpy/table/_allocation.py: 4 lines added (2 of them comment)",
-    "test": "src/harpy/_tests/test_table/test_allocation.py: 31 lines added (1 test, 2 cases)"
+    "test": "src/harpy/_tests/test_table/test_allocation.py: 31 lines added (1 test, 2 cases); 2 comment lines deleted by the reviewer, untrue after the fix"
   },
   "reproduction": {
     "script": "reproduce.py (13 cases; the first is the issue's example)",
@@ -216,5 +216,54 @@
   "new_test_without_the_fix": "2 failed (TypeError, Dtype found to be uint8 / int8). With the fix: 2 passed.",
   "other_checks": "Run once before and once after the patch, no file left: uint64 ids with int64 ids appended, or the reverse, and uint64 with int8, fail the same way before and after (float64). int16 with uint8 appended works in both, but gives int32 ids where it gave int16.",
   "style": "ruff 0.14.8 (the project's pinned version) check and format report nothing on the two files touched; the other pre-commit hooks were not run",
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "patch.diff: source change unchanged. The two-line test comment saying bin_counts rejects uint8 labels, which the fix makes untrue, is now deleted; the first version left it and said so.",
+      "NOTE.md said the issue's suggested fix was unknown. It is at least uint16, or uint64; the patch does the first.",
+      "NOTE.md did not mention that hp.tb.concat refuses tables with different id types, nor that appending to a table just returned by aggregate_points fails for another reason. Added.",
+      "check_patch.py takes an optional script name, so that it can run review_inputs.py."
+    ],
+    "issue_page": "Read through a page-reading model on 2026-12-28: open, no comments, no assignee, no linked branch or pull request. The three open pull requests (#298, #176, #161) are about other things; pull request searches for 302 and for bin_counts give no results. The recorded commit is the tip of main, and no commit since 2026-12-01 on any branch mentions uint8, bin_counts or 302 in its message.",
+    "setup": "fresh clone at the recorded commit, fresh Python 3.12.3 environment with the recorded package versions",
+    "reproduce": {
+      "without_patch": "exit 1, 4 of 13 fail",
+      "with_patch": "exit 0, 0 of 13 fail"
+    },
+    "regression_test": {
+      "without_source_change": "2 failed",
+      "with_patch": "2 passed"
+    },
+    "suite": {
+      "before": {
+        "passed": 229,
+        "failed": 0,
+        "error": 31
+      },
+      "after": {
+        "passed": 231,
+        "failed": 0,
+        "error": 31
+      },
+      "compared_with_outcomes_json": "the same outcome for all 262 test ids, before and after, with the corrected patch.diff",
+      "errors": "all 31 are the blocked download from objectstor.vib.be"
+    },
+    "lint": "ruff 0.14.8 check and format --check: nothing to report on the two changed files",
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "output": "review_inputs.txt",
+      "count": 24,
+      "result": "18 judged: 15 fail without the patch, none with it. 6 recorded, not judged."
+    },
+    "other_callers": "No code in harpy calls bin_counts except its tests. 8-bit labels alone always raised, so nobody can rely on that; the one working case that changes is uint8 appended to an int16 table (int32 ids).",
+    "right_place": "Yes. The labels are right to be small; bin_counts is where their type leaks into a table. aggregate_points (uint64) and add_feature_matrix (int64) already set their own id type; so does aggregate_image (int64) according to the issue, which was not checked here. The reason given for 16 bits holds: uint8 labels can be appended to a stored aggregate_points table (uint64) before and after, and int64 ids cannot.",
+    "not_done": [
+      "test_bin_counts on the real Visium HD data: the download is blocked here.",
+      "The rest of the test suite was not run.",
+      "The issue was read through a page-reading model, not word for word."
+    ]
+  }
 }

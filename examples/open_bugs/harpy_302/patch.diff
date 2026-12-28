@@ -1,8 +1,17 @@
 diff --git a/src/harpy/_tests/test_table/test_allocation.py b/src/harpy/_tests/test_table/test_allocation.py
-index 551ce5a..9a3be37 100644
+index 551ce5a..5844982 100644
 --- a/src/harpy/_tests/test_table/test_allocation.py
 +++ b/src/harpy/_tests/test_table/test_allocation.py
-@@ -1947,3 +1947,34 @@ def test_bin_counts_assigns_points_to_the_pixel_that_contains_them():
+@@ -1928,8 +1928,6 @@ def test_bin_counts_assigns_points_to_the_pixel_that_contains_them():
+     )
+     adata.obsm[_SPATIAL] = xy
+     sdata = SpatialData(tables={"spots": TableModel.parse(adata)})
+-    # 400 squares, so that the labels are not uint8, which bin_counts rejects for an
+-    # unrelated reason.
+     sdata = hp.im.add_grid_labels(
+         sdata,
+         shape=(200, 200),
+@@ -1947,3 +1945,34 @@ def test_bin_counts_assigns_points_to_the_pixel_that_contains_them():
      )
      square_of_point = counts.idxmax(axis=0)
      assert square_of_point[names].to_list() == [1, 1, 2, 2]

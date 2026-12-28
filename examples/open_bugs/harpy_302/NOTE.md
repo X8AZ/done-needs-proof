@@ -29,8 +29,10 @@ please run that one. `python compare.py` recounts this from `outcomes.json`.
 
 `bin_counts` stored the ids in the type of the labels, and SpatialData accepts no 8-bit ids. The patch widens 8-bit ids
 to 16 bits before the table is made: four lines in `src/harpy/table/_allocation.py`, two of them comment, plus one test.
+It also deletes a two-line comment in a neighbouring test, "so that the labels are not uint8, which bin_counts rejects",
+which the fix makes untrue. The issue suggests this fix: at least `uint16`, or `uint64` to match `aggregate_points`.
 
-Why not `uint64`, as `aggregate_points` uses, or `int64`? Appending would break. pandas turns a mix of `uint64` and
+Why not `uint64`, or `int64`? Appending would break. pandas turns a mix of `uint64` and
 `int64` ids into floats, which SpatialData also rejects. Today `uint8` labels can be appended to either kind of table,
 and with 16 bits they still can.
 
@@ -38,24 +40,29 @@ and with 16 bits they still can.
 
 - **One id type for all tables?** Appending `int64` labels to a `uint64` table, or the reverse, fails before and after
   this patch, for the reason above. A single type everywhere would solve both problems, but it changes existing tables.
-- **A comment that is now out of date.** `test_bin_counts_assigns_points_to_the_pixel_that_contains_them` uses 400
-  squares "so that the labels are not uint8, which bin_counts rejects". It still passes and was left alone.
+- **`hp.tb.concat` needs one id type in all its tables.** It asks for a cast when a small sample gave `uint16` ids and a
+  larger one `uint32`. That rule is not new, and the patch does not change it.
 - **One type changes.** `uint8` labels appended to an `int16` table now give `int32` ids instead of `int16`.
+- **Not touched: another append failure.** Appending to the table `aggregate_points` has just returned fails for labels of
+  any type tried (`uint8`, `uint16`), before and after, because its counts are still on disk. After reading the store
+  again, `uint8` labels can be appended.
 
 ## What this does not show
 
 - One Python version on one platform (3.12, Linux). Most of the suite was not run, including `test_table/test_io`.
-- The cases use two spots and tables in memory. The issue's example was also run once on a store on disk, with the
-  patch, and read back correctly; that run left no file.
+- `reproduce.py` uses two spots and tables in memory. `review_inputs.py` adds up to 255 ids, 4000 spots and stores on disk.
 - Only `bin_counts` was checked. The issue says `aggregate_points` and `aggregate_image` accept the same labels; other
   functions that make tables were not tried with 8-bit labels.
-- The issue was read only as a page-reading model's summary. It says the report suggests a fix, but not which, so this
-  patch may differ from it.
-- No person has reviewed this.
+- The issue was read through a page-reading model, not word for word.
+- No person has reviewed this. A second AI agent re-ran everything in a fresh clone and tried 24 more inputs
+  (`python check_patch.py review_inputs.py` in the environment above, output in `review_inputs.txt`). 18 are judged: 15
+  fail without the patch, none with it. The other 6 are only recorded. It left the source change as it was, removed the
+  untrue comment and corrected this note.
 
 ## Who wrote it, and the project's rules
 
 An AI (Claude Opus 5.6) wrote the patch, the test and this note. Nothing has been sent to the project.
+On 28 December 2026 the issue was open with no reply, and no pull request for it was found.
 
 No policy on AI-written contributions was found in the repository. It does carry instructions for coding agents
 (`agents.md`), which ask for focused tests only and for `pre-commit` on the changed files. `ruff`, at the project's

@@ -41,6 +41,26 @@
         "replace": "\"src.harpy._tests.test_table.test_allocation::test_bin_counts_assigns_points_to_the_pixel_that_contains_them\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "HARPY-302-3",
+      "claim": "On 18 judged inputs chosen by a second agent, 15 fail without patch.diff and none with it: 8-bit labels give the same ids, counts and centres as the same labels in 32 or 64 bits, on disk and appended too",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'harpy-analysis @ git+https://github.com/saeyslab/harpy@5759046d8edecf1813c06a9512380940ca1f8e02' --with numpy==2.5.5 --with anndata==0.13.5 --with spatialdata==0.9.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "15 of 18 judged cases fail; 6 more recorded",
+        "after the patch: exit 0",
+        "ok   uint8 labels, ids 1 to 255: 255 ids up to 255 as uint16, equal to the wide table",
+        "ok   store on disk, two uint8 elements in one table, read back: 510 ids as uint16",
+        "0 of 18 judged cases fail; 6 more recorded"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "astype(np.uint16 if",
+        "replace": "astype(np.uint8 if"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
