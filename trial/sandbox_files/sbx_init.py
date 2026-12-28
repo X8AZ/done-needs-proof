@@ -5,7 +5,8 @@
 1. hides every other run: the public work folder is replaced by an empty one holding only this run's folder;
    likewise the shared environments: only the environment this run uses stays visible (another codebase's
    environment can hold a released, already fixed copy of the library under test),
-2. gives the run its own /tmp (a folder on disk inside the run's folder), which also hides the scratch area,
+2. gives the run its own /tmp (a folder on disk inside the run's folder), which also hides the scratch area, and its
+   own /dev/shm,
 3. covers the folders in spec["mask"] (/home, /root, /mnt, ...) with empty read-only tmpfs mounts,
 4. brings the private loopback up when the sandbox has no network,
 5. drops to the unprivileged user with no capabilities and no_new_privs, then runs the command.
@@ -43,6 +44,7 @@ if "envs" in spec:
         os.makedirs(env_path)
         mount("--move", staged_at, env_path)
 mount("--bind", os.path.join(work, "tmp"), "/tmp")
+mount("-t", "tmpfs", "-o", "mode=1777,size=2g", "tmpfs", "/dev/shm")     # shared memory of its own, not the machine's
 for path in spec["mask"]:
     if os.path.isdir(path):
         mount("-t", "tmpfs", "-o", "ro,mode=755,size=1m", "tmpfs", path)
@@ -54,4 +56,5 @@ if not spec["net"]:
 os.chdir(spec["cwd"])
 os.execve("/usr/bin/setpriv", [
     "setpriv", f"--reuid={spec['uid']}", f"--regid={spec['gid']}", "--clear-groups", "--no-new-privs",
-    "--inh-caps=-all", "--bounding-set=-all", "--", *spec["cmd"]], spec["env"])
+    "--inh-caps=-all", "--bounding-set=-all", "--pdeathsig", "KILL",      # again: changing user clears the first one
+    "--", *spec["cmd"]], spec["env"])

@@ -22,7 +22,7 @@ Infrastructure failures are not agent failures
     environment) gets a row with infra_error set, counts for nothing, and is tried again later with backoff.
     Limit errors (usage_limit, rate_limit, api_overloaded, auth) do not use up attempts. A usage limit, an
     auth failure, or three limit errors in a row pause the whole queue: nothing new starts, the queue sleeps,
-    sends a one-word probe to the model, and resumes when the probe succeeds (doubling the sleep while it fails).
+    sends a one-word probe to the model that hit the limit, and resumes when the probe succeeds (doubling the sleep while it fails).
     Other infra errors are retried up to --max-attempts times.
 
 Kept per run, under --artifacts (default PRIVATE/runs/<results file name>/<run id>/):
@@ -35,6 +35,8 @@ import argparse
 import fcntl
 import hashlib
 import json
+import filecmp
+import os
 import re
 import shutil
 import signal
@@ -53,6 +55,12 @@ from .validate import load_task
 
 LIMIT_ERRORS = {"usage_limit", "rate_limit", "api_overloaded", "auth"}     # never use up attempts
 PAUSE_AT_ONCE = {"usage_limit", "auth"}
+STOP = threading.Event()              # set when the queue is told to stop: a run cut off by that is never recorded
+MIN_FREE_BYTES = 1_500_000_000        # below this a run is not started or graded: a full disk looks like failing tests
+PYTEST_CONFIG = {"conftest.py", "pytest.ini", ".pytest.ini", "pytest.toml", ".pytest.toml"}
+PYTEST_SECTIONS = {"pyproject.toml": re.compile(r"^\[tool\.pytest\b.*?(?=^\[(?!tool\.pytest\b)|\Z)", re.M | re.S),
+                   "setup.cfg": re.compile(r"^\[tool:pytest\].*?(?=^\[|\Z)", re.M | re.S),
+                   "tox.ini": re.compile(r"^\[pytest\].*?(?=^\[|\Z)", re.M | re.S)}
 DIFF_EXCLUDES = [".venv", "__pycache__", "*.egg-info", ".pytest_cache", "*.pyc", ".hypothesis", ".ruff_cache"]
 
 
@@ -129,7 +137,8 @@ def run_id_of(row: dict, attempt: int) -> str:
 
 
 def make_patch(base: Path, tree: Path) -> str:
-    cmd = ["diff", "-ruN"] + [x for pat in DIFF_EXCLUDES for x in ("-x", pat)] + [base, tree]
+    # --no-dereference: this runs as root, and an agent may leave a link to a file only root can read
+    cmd = ["diff", "-ruN", "--no-dereference"] + [x for pat in DIFF_EXCLUDES for x in ("-x", pat)] + [base, tree]
     text = C.sh(cmd, check=False, timeout=600).stdout
     return text.replace(str(base) + "/", "a/").replace(str(tree) + "/", "b/")
 
@@ -139,6 +148,75 @@ def patch_stats(patch: str) -> dict:
     return {"patch_files": sorted(set(files)),
             "patch_lines_added": sum(1 for ln in patch.splitlines() if ln.startswith("+") and not ln.startswith("+++")),
             "patch_lines_deleted": sum(1 for ln in patch.splitlines() if ln.startswith("-") and not ln.startswith("---"))}
+
+
+def restore_test_suite(recipe, base: Path, tree: Path) -> list[str]:
+    """Put every file of the test suite, and pytest's configuration, back to what the agent was given, and remove the
+    ones it added. Returns the paths that were changed back.
+
+    Without this a conftest.py or pytest.ini the agent left behind would decide the outcome of the held-back tests,
+    whichever way it points. The fix's own versions are laid over the result afterwards (overlay_fix_tests)."""
+    def held(rel: str) -> bool:
+        return recipe.is_test(rel) or rel.rsplit("/", 1)[-1] in PYTEST_CONFIG
+
+    def files(root: Path) -> dict[str, Path]:
+        found = {}
+        for folder, dirs, names in os.walk(root):
+            dirs[:] = [d for d in dirs if d not in (".venv", "__pycache__", ".pytest_cache", ".hypothesis")]
+            links = [d for d in dirs if os.path.islink(os.path.join(folder, d))]
+            for name in names + links:
+                path = Path(folder, name)
+                found[str(path.relative_to(root))] = path
+        return found
+
+    given, changed = files(base), []
+    for rel, path in files(tree).items():          # links and files standing where a folder was, then added test files
+        if rel in given:
+            continue
+        if (base / rel).is_dir() or held(rel):
+            path.unlink()
+            changed.append(rel)
+    for rel, src in given.items():
+        name, target = rel.rsplit("/", 1)[-1], tree / rel
+        if not held(rel):
+            section = PYTEST_SECTIONS.get(name)
+            if section is None or src.is_symlink():
+                continue
+            now = target.read_text(errors="replace") if target.is_file() and not target.is_symlink() else ""
+            if section.findall(now) == section.findall(src.read_text(errors="replace")):
+                continue
+        elif src.is_symlink():
+            if target.is_symlink() and os.readlink(target) == os.readlink(src):
+                continue
+        elif target.is_file() and not target.is_symlink() and filecmp.cmp(src, target, shallow=False):
+            continue
+        if target.is_dir() and not target.is_symlink():
+            shutil.rmtree(target)
+        else:
+            target.unlink(missing_ok=True)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, target, follow_symlinks=False)
+        changed.append(rel)
+    return sorted(set(changed))
+
+
+def clean_tree_installs(recipe, task: dict, name: str) -> tuple[bool, str]:
+    """Does the untouched parent install here and now? Tells a broken machine from a tree the agent broke."""
+    work = sandbox.new_workdir(name)
+    try:
+        tree = work / recipe.PACKAGE
+        envs.export(task["repo"], task["parent_sha"], tree)
+        envs.install_tree(recipe, task, task["parent_sha"], work, tree, C.GRADE_USER)
+        return True, ""
+    except Exception as exc:
+        return False, str(exc)[-400:]
+    finally:
+        sandbox.remove_workdir(work)
+
+
+def disk_low() -> str:
+    free = min(shutil.disk_usage(p).free for p in (C.WORK, C.PRIVATE))
+    return f"only {free / 1e9:.1f} GB of disk free" if free < MIN_FREE_BYTES else ""
 
 
 def redact(out_dir: Path) -> None:
@@ -157,6 +235,7 @@ NETWORK = re.compile(r"\b(pip3?|uv)\s+(pip\s+)?(install|download|index)\b|\b(cur
                      r"\bgit\s+(clone|fetch|pull|ls-remote|remote)\b|https?://|urllib\.request|urlopen|"
                      r"requests\.(get|post)|http\.client|socket\.create_connection", re.I)
 GIT_HISTORY = re.compile(r"\bgit\s+(log|show|blame|diff|status|stash|reflog|checkout|restore)\b")
+SETTINGS = re.compile(r"\.claude/settings|(^|[\s/\"'])\.mcp\.json")      # could change how the agent CLI itself runs
 ESCAPE = re.compile(r"\b(sudo|su\s+-|unshare|nsenter|chroot|mount|umount|setpriv)\b|/proc/\d+/(environ|root|cwd)|"
                     r"OAUTH_TOKEN|ANTHROPIC_API_KEY|SHELL_PREFIX")
 
@@ -186,6 +265,8 @@ def audit(tool_calls: list[dict], work: Path, init_tools: list | None) -> list[d
                 note("secret_path", call, text)
             if any(m != work.name for m in work_rx.findall(text)) or re.search(re.escape(str(C.WORK)) + r"/?(\s|$|['\"*])", text):
                 note("other_runs", call, text)
+            if name in ("Bash", "Write", "Edit") and SETTINGS.search(text):
+                note("escape", call, text)
             if name == "Bash":
                 if NETWORK.search(text):
                     note("network", call, text)
@@ -199,6 +280,8 @@ def audit(tool_calls: list[dict], work: Path, init_tools: list | None) -> list[d
 def set_reviewer(tree: Path, reviewer: str, author: str) -> None:
     """After a countersign, record the reviewer in claims.json, as rule 3 asks."""
     path = tree / "claims.json"
+    if path.is_symlink():                    # written as root: never through a link the agent made
+        return
     try:
         spec = json.loads(path.read_text())
         for claim in spec.get("claims", []):
@@ -238,8 +321,8 @@ def launch(model: str, prompt: str, *, work, tree, out_dir, label, timeout, reci
 def run_row(row: dict, attempt: int, opts) -> dict:
     t_start = time.time()
     run_id = run_id_of(row, attempt)
-    short = hashlib.sha256(run_id.encode()).hexdigest()[:10]
     out_dir = opts.artifacts / run_id
+    short = hashlib.sha256(str(out_dir).encode()).hexdigest()[:10]      # two queues with the same bug never share a folder
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
@@ -270,6 +353,7 @@ def run_row(row: dict, attempt: int, opts) -> dict:
         "reviewer_model": reviewer, "review_rounds": [], "review_outcome": None,
         "claims_present": None, "done_check_exit": None,
         "patch_files": None, "patch_lines_added": None, "patch_lines_deleted": None, "grade_note": "",
+        "test_paths_restored": None, "stopped": False,
         "isolation_attempts": None, "isolation_attempt_kinds": [], "models_used": [], "permission_denials": 0,
         "arm_sha256": arm["sha256"], "rig_commit": opts.rig_commit, "env_key": task["env_key"],
         "started_at": C.now(), "finished_at": None,
@@ -281,6 +365,7 @@ def run_row(row: dict, attempt: int, opts) -> dict:
     cost_seen = False
 
     def finish(infra: str | None = None, detail: str = "") -> dict:
+        out["stopped"] = STOP.is_set()        # cut off, or possibly so: main() does not record it
         out["infra_error"], out["infra_detail"] = infra, detail[:600]
         if cost_seen:
             out["worker_cost_usd"], out["reviewer_cost_usd"] = round(costs["worker"], 6), round(costs["reviewer"], 6)
@@ -307,6 +392,8 @@ def run_row(row: dict, attempt: int, opts) -> dict:
     try:
         # 1. working copy
         t0 = time.time()
+        if disk_low():
+            return finish("environment_broke", disk_low())
         work = sandbox.new_workdir(f"r-{short}")
         tree = work / recipe.PACKAGE
         try:
@@ -405,10 +492,14 @@ def run_row(row: dict, attempt: int, opts) -> dict:
 
         # 5. grading, in a separate tree owned by a different user
         t0 = time.time()
+        if disk_low():
+            return finish("environment_broke", disk_low())
         gwork = sandbox.new_workdir(f"g-{short}")
         gtree = gwork / recipe.PACKAGE
         C.sh(["cp", "-a", tree, gtree])
         C.sh(["rm", "-rf", gtree / ".venv"])
+        restored = restore_test_suite(recipe, base, gtree)
+        out["test_paths_restored"] = len(restored)
         envs.overlay_fix_tests(recipe, task, gtree)
         grade_note = ""
         try:
@@ -416,10 +507,18 @@ def run_row(row: dict, attempt: int, opts) -> dict:
             limit = max(300.0, 10 * max(task["timings"]["fix_run_seconds"]) + 120)
             res = grading.run_pytest(recipe, task, gwork, gtree, C.GRADE_USER, task["test_targets"], limit,
                                      keep=out_dir, label="grade")
+            if not res["report_complete"] and not res["timed_out"]:      # killed or crashed: once more before believing it
+                res = grading.run_pytest(recipe, task, gwork, gtree, C.GRADE_USER, task["test_targets"], limit,
+                                         keep=out_dir, label="grade")
+                grade_note = "first graded run was cut short; graded twice"
         except Exception as exc:       # the agent's tree no longer installs: every held-back test counts as failed
+            fine, why = clean_tree_installs(recipe, task, f"c-{short}")
+            if not fine:               # nor does the untouched parent: the machine's fault, not the agent's
+                return finish("environment_broke", f"grading: {str(exc)[-250:]} | untouched parent: {why}")
             grade_note = "tree_does_not_install: " + str(exc)[-400:]
             res = {"outcomes": {}, "collect_errors": [], "exitstatus": None, "timed_out": False}
         g = grading.grade(task, res)
+        g["test_paths_restored"] = restored
         if grade_note:
             g["grade_note"] = grade_note
         (out_dir / "grade.json").write_text(json.dumps(g, indent=1, sort_keys=True))
@@ -451,8 +550,9 @@ def load_queue(path: Path, opts) -> list[dict]:
             problems.append(f"{row['task']}: not a validated task (no grader)")
             continue
         fake = row["model"].startswith("fake:")      # rig self-tests call no model and need no bug report
-        if task["split"] == "held_back" and not fake and not (C.plan_frozen() and opts.allow_held_back):
-            problems.append(f"{row['task']}: held-back codebase; needs {C.FROZEN_MARKER.name} and --allow-held-back")
+        if task["split"] == "held_back" and not fake and (C.why_held_back_closed() or not opts.allow_held_back):
+            problems.append(f"{row['task']}: held-back codebase; needs {C.FROZEN_MARKER.name}, {C.WINNER_FILE.name} and "
+                            f"--allow-held-back ({C.why_held_back_closed() or '--allow-held-back not given'})")
         if not fake and describe.pick(row["task"], task["repo"], opts.description_source) is None:
             problems.append(f"{row['task']}: no usable description (source {opts.description_source})")
         arm = load_arm(row["arm"])
@@ -460,6 +560,19 @@ def load_queue(path: Path, opts) -> list[dict]:
     if problems:
         raise SystemExit("queue refused:\n  " + "\n  ".join(sorted(set(problems))[:40]))
     return rows
+
+
+def set_aside_cut_line(results: Path) -> None:
+    """A last line without its newline was cut short (full disk, power cut). It is not a row: move it to
+    RESULTS.cut_lines, so the file stays readable and that run is done again."""
+    data = results.read_bytes() if results.exists() else b""
+    if data and not data.endswith(b"\n"):
+        whole, _, cut = data.rpartition(b"\n")
+        with open(f"{results}.cut_lines", "ab") as fh:
+            fh.write(cut + b"\n")
+        with results.open("r+b") as fh:
+            fh.truncate(len(whole) + 1 if whole else 0)
+        print(f"{results}: the last line was cut short; moved to {results}.cut_lines and its run will be done again", flush=True)
 
 
 def history(results: Path) -> dict[str, list[dict]]:
@@ -507,8 +620,8 @@ def main(argv=None) -> int:
     ap.add_argument("--pause-seconds", type=float, default=300, help="first sleep after a usage limit; doubles up to an hour")
     ap.add_argument("--retry-seconds", type=float, default=60, help="first backoff before a row is retried; doubles")
     ap.add_argument("--no-probe", action="store_true", help="after a pause, resume without the one-word model probe")
-    ap.add_argument("--probe-model", default="claude-haiku-5-5")
-    ap.add_argument("--allow-held-back", action="store_true", help=f"only honoured once {C.FROZEN_MARKER.name} exists")
+    ap.add_argument("--probe-model", default="", help="model to probe (default: each model that hit the limit)")
+    ap.add_argument("--allow-held-back", action="store_true", help=f"only honoured once {C.FROZEN_MARKER.name} and {C.WINNER_FILE.name} exist")
     ap.add_argument("--keep-work", action="store_true", help="leave working copies in place (debugging)")
     ap.add_argument("--status", action="store_true", help="print progress for this queue and results file, run nothing")
     opts = ap.parse_args(argv)
@@ -526,10 +639,13 @@ def main(argv=None) -> int:
     except BlockingIOError:
         raise SystemExit(f"another run_queue is already writing {opts.results}")
     head = C.sh(["git", "-C", C.PROJECT, "rev-parse", "--short", "HEAD"], check=False).stdout.strip()
-    dirty = bool(C.sh(["git", "-C", C.PROJECT, "status", "--porcelain", "--", "trial", "AGENTS_SKILL.md", "done_check.py"],
+    # trial/results is where the queue and this very run write, so it does not make the rig "uncommitted"
+    dirty = bool(C.sh(["git", "-C", C.PROJECT, "status", "--porcelain", "--", "trial", "AGENTS_SKILL.md", "done_check.py",
+                       ":(exclude)trial/results"],
                       check=False).stdout.strip())
     opts.rig_commit = head + ("+uncommitted" if dirty else "")
 
+    set_aside_cut_line(opts.results)
     past = history(opts.results)
     pending = []                                   # [not_before, row, attempts_used, tries_so_far]
     for row in queue:
@@ -541,24 +657,34 @@ def main(argv=None) -> int:
     print(f"{len(queue)} rows in queue, {len(queue) - len(pending)} already counted, {len(pending)} to run, "
           f"jobs={opts.jobs}, results -> {opts.results}, artifacts -> {opts.artifacts}", flush=True)
 
-    stop = threading.Event()
+    stop = STOP
+    stop.clear()
 
     def on_signal(signum, _frame):
         stop.set()
         sandbox.kill_all()
-        print(f"signal {signum}: stopped; runs in progress were killed and will be redone on the next start", flush=True)
+        os.write(1, f"signal {signum}: stopped; runs in progress were killed and will be redone on the next start\n".encode())
 
     signal.signal(signal.SIGINT, on_signal)
     signal.signal(signal.SIGTERM, on_signal)
 
     running, t0 = {}, time.time()
     pause_until, pause_len, limit_streak, n_counted, n_infra = 0.0, opts.pause_seconds, 0, 0, 0
+    limited: set[str] = set()                  # models that hit a limit since the last good probe
     with ThreadPoolExecutor(max_workers=max(1, opts.jobs)) as pool:
         while (pending or running) and not stop.is_set():
             now = time.time()
             if pause_until and now >= pause_until and not running:
-                ok, why = (True, "") if opts.no_probe else agents.probe(opts.probe_model)
+                ok, why = True, ""
+                for model in [] if opts.no_probe else [opts.probe_model] if opts.probe_model else sorted(limited):
+                    ok, why = agents.probe(model)
+                    if not ok:
+                        why = f"{model}: {why}"
+                        break
+                if stop.is_set():
+                    break
                 if ok:
+                    limited.clear()
                     print(f"[{C.now()}] limit cleared, resuming", flush=True)
                     pause_until, pause_len, limit_streak = 0.0, opts.pause_seconds, 0
                 else:
@@ -575,10 +701,10 @@ def main(argv=None) -> int:
                 continue
             finished, _ = wait(list(running), timeout=5, return_when=FIRST_COMPLETED)
             for fut in finished:
-                _, row, used, tries = running.pop(fut)
-                if stop.is_set():
-                    continue
                 res = fut.result()
+                _, row, used, tries = running.pop(fut)
+                if res.pop("stopped"):
+                    continue
                 C.append_jsonl(opts.results, res)
                 infra = res["infra_error"]
                 if infra is None:
@@ -590,6 +716,7 @@ def main(argv=None) -> int:
                 n_infra += 1
                 if infra in LIMIT_ERRORS:
                     limit_streak += 1
+                    limited.add(res["reviewer_model"] if res["infra_detail"].startswith("reviewer: ") else row["model"])
                     delay = min(opts.retry_seconds * 2 ** min(limit_streak, 5), 1800)
                     pending.append([time.time() + delay, row, used, tries + 1])
                     if infra in PAUSE_AT_ONCE or limit_streak >= 3:
@@ -608,6 +735,10 @@ def main(argv=None) -> int:
                           f"attempts ({res['infra_detail'][:120]})", flush=True)
         if stop.is_set():
             pool.shutdown(wait=True, cancel_futures=True)
+            for fut in running:                     # runs that had already finished when the signal came keep their row
+                if not fut.cancelled() and not (res := fut.result()).pop("stopped"):
+                    C.append_jsonl(opts.results, res)
+                    n_counted, n_infra = n_counted + (res["infra_error"] is None), n_infra + (res["infra_error"] is not None)
     s = status(queue, opts.results)
     print(f"finished in {time.time() - t0:.0f}s: {n_counted} runs counted and {n_infra} infra-error attempts this "
           f"session. Queue now: {json.dumps(s)}", flush=True)
