@@ -2,7 +2,7 @@
   "claims": [
     {
       "id": "GEOPHYSIX-64-1",
-      "claim": "At commit a6c585ba5624 the gradient of initial_azimuth is nan where its two points coincide, as in the report; with patch.diff applied it is 0 there, also under jax.jit, and the gradient of the separate pair equals a central difference",
+      "claim": "At commit a6c585ba5624 the gradient of initial_azimuth is nan where its two points coincide, as in the report; with patch.diff applied it is 0 there, also in forward mode and under jax.jit, and the gradient of the separate pair equals a central difference",
       "cmd": "uv run --quiet --no-project --python 3.13 --with 'geophysix @ git+https://github.com/jejjohnson/geophysix@a6c585ba5624c79f80b004ef53433a045ed394e0' --with jax==0.12.1 --with numpy==2.4.4 python check_patch.py",
       "expect_all": [
         "before the patch: exit 1",
@@ -11,6 +11,7 @@
         "after the patch: exit 0",
         "ok   report: gradient by longitude, two pairs: [ 0.      -0.17102], expected [ 0.      -0.17102]",
         "ok   report: gradient by a shared latitude shift: -60.97545, expected -60.97545",
+        "ok   forward mode: slopes at a coincident pair: [0. 0. 0. 0.], expected [0. 0. 0. 0.]",
         "ok   jit: azimuth of a coincident pair: 0., expected 0.",
         "ok   jit: gradient at a coincident pair: [0. 0. 0. 0.], expected [0. 0. 0. 0.]"
       ],

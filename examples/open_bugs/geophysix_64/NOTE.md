@@ -10,11 +10,12 @@ It runs these cases at commit `a6c585ba5624` (version 0.0.16), then on a copy wi
 |---|---|---|---|
 | The report's two pairs, the first coincident: gradient by longitude | [0, -0.171] | **[nan, -0.171]** | [0, -0.171] |
 | The report's last line: gradient by a shared latitude shift | -60.975 | **nan** | -60.975 |
+| The coincident pair in forward mode (`jax.jacfwd`): all four slopes | 0 | **nan** | 0 |
 | The coincident pair under `jax.jit`: azimuth | 0 | **163.6** | 0 |
 | The coincident pair under `jax.jit`: gradient by the first longitude | 0 | **3.9e16** | 0 |
 
-The expected values for the separate pair are central differences of the NumPy result. The two `jit` rows are not in the
-report. Their "before" numbers are round-off and will differ on another processor.
+The expected values for the separate pair are central differences of the NumPy result. The last three rows are not in
+the report. The two "before" numbers under `jit` are round-off and will differ on another processor.
 
 **The project's own tests** (the whole suite and the doctests, one run each; Python 3.13, Linux, the project's lock file):
 

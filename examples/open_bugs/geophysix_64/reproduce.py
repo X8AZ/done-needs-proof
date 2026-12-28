@@ -1,6 +1,6 @@
 """jejjohnson/geophysix issue 64: initial_azimuth has a NaN gradient where its two points coincide.
 
-The report's own calls, then the same under jax.jit. Exit 0 = the bug is gone, exit 1 = the bug is there.
+The report's own calls, then a coincident pair in forward mode and under jax.jit. Exit 0 = the bug is gone, exit 1 = the bug is there.
 The expected gradients at a coincident pair are 0, as the report asks and as great_circle_distance and wind_direction
 give. The others are central differences of the NumPy result, which does not go through the patched gradient.
 """
@@ -33,10 +33,16 @@ grad_shift = jax.grad(lambda s: initial_azimuth(jnp.asarray(start), 20.0, jnp.as
 point = (10.0, 20.0, 10.0, 20.0)
 grad_all = jax.grad(initial_azimuth, argnums=(0, 1, 2, 3))
 
+
+def forward(*point):
+    return jnp.stack(jax.jacfwd(initial_azimuth, argnums=(0, 1, 2, 3))(*point))
+
+
 checks = [
     ("report: azimuth of a coincident pair", initial_azimuth(*point), 0.0),
     ("report: gradient by longitude, two pairs", grad_lon(jnp.asarray(end)), [0.0, by_lon]),
     ("report: gradient by a shared latitude shift", grad_shift(0.0), by_lat),
+    ("forward mode: slopes at a coincident pair", forward(*point), [0.0, 0.0, 0.0, 0.0]),
     ("jit: azimuth of a coincident pair", jax.jit(initial_azimuth)(*point), 0.0),
     ("jit: gradient at a coincident pair", jnp.stack(jax.jit(grad_all)(*point)), [0.0, 0.0, 0.0, 0.0]),
 ]
