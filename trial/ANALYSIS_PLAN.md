@@ -2,9 +2,9 @@
 
 Written 2026-12-27, before any trial run. It is frozen by a commit. The coordinator creates
 `trial/ANALYSIS_PLAN_FROZEN` containing the line `commit <hash>`, where the hash is the last commit that touched
-this file, `analyze.py`, `recount.py` or `model_cutoffs.json` before the first run of the planned queue. No agent
-is run on a held-back codebase before that file exists, and `analyze.py` reports whether any of the four files
-differs from that commit.
+this file, `analyze.py`, `recount.py`, `model_cutoffs.json`, `make_queue.py`, or `PLAN.md`, `score.py`, `make_stage.py` or
+`WINNER_FROZEN.json` in `skill_versions/`, before the first held-back run. No agent is run on a held-back codebase
+before that file exists, and `analyze.py` reports whether any of the nine files differs from that commit.
 
 **What existed when this was written.** Four smoke-test runs on two development bugs with `claude-haiku-5-5`
 (`results/smoke/`), made to test the rig, and eight runs in the 2026-12-26 mini trial on four lmfit-py bugs. I
@@ -58,8 +58,28 @@ The queue is built by `python -m trial.make_queue OUT.jsonl --plan --split devel
 - **Secondary sample.** The first bugs by `sha256("...:queue:secondary-sample:<task id>")`: 70 in the
   development codebases and 130 in the held-back ones, 200 in all. One sample, used for both other models and
   for `on_review`. Each sampled bug's five secondary runs are queued together.
-- **Order across the two sets.** (1) development phases A and B; (2) held-back phases A and B; (3) held-back
-  phases C and D; (4) development phases C and D.
+- **Order across the two sets.** (1) Development phases A and B. (2) Job 2's search for a better skill, on development
+  bugs only (`skill_versions/PLAN.md`, stages 1 to 3). (3) The winning version is frozen in
+  `skill_versions/WINNER_FROZEN.json`, which names it and gives the hash of its file, or says that nothing won. (4) This
+  plan is frozen. (5) Held-back phases A, B, C and D, once. (6) Development phases C and D.
+- **A third arm on the held-back bugs.** If a version won, it runs beside `off` and `on` in phases A, C and D on every
+  held-back bug used, with `claude-sonnet-5-6`: 9 runs per bug instead of 6. The queue is built by
+  `skill_versions/make_stage.py final`. It is the queue `make_queue.py` would write, row for row and in the same order, with
+  the winner's run put at a hash-chosen place beside each `off`/`on` pair. If nothing won, `make_queue.py --plan --split
+  held_back` builds the two-arm queue. It refuses while the winner file is missing or names a winner that shares
+  these runs.
+- **If job 2 had to search with `claude-haiku-5-5`** (its plan, section 4), this trial's held-back queue keeps two arms and is
+  built by `make_queue.py`. Job 2 then runs `off`, `on` and the winner on haiku from a queue and results file of its own. That
+  is a haiku result only and is not read by this trial's analysis.
+- **Why the winner is frozen first.** No version can then have been chosen with a held-back result in view, and all three
+  arms meet the same bugs under the same conditions.
+- **At most 600 held-back bugs.** The run is sized for 600 (section 8). If more are eligible when the held-back queue is
+  built, the first 600 by `sha256("...:queue:held-back-sample:<task id>")` are used, whatever codebase they come from, and
+  the rest are listed in the manifest. The secondary sample is drawn from those 600. Held-back validation stops before the
+  queue is built, and the queue is not extended afterwards. All development bugs are used.
+- **Several machines.** `machines.py` gives all runs of a bug to one machine and merges the results. Each machine keeps the
+  queue's order, so the bugs reached on each are a sample of that machine's bugs; if the run is stopped early, the
+  codebases need not have got equally far, and the report shows how far each did.
 - **Time limit.** 1,800 seconds per agent session, the same in every arm. The coordinator may raise it once,
   before the first held-back run, and must then write the value into `ANALYSIS_PLAN_FROZEN`.
 - **Bug reports** are the reporter's own words wherever they could be found (`description_source: issue`): the
@@ -74,6 +94,20 @@ The queue is built by `python -m trial.make_queue OUT.jsonl --plan --split devel
 
 Agents from other makers (Cursor, Codex, Hermes) are **not in this run**: no keys were available. The result
 is about one maker's agent CLI and models.
+
+**Planned runs with the counts of 2026-12-28** (progress reports of the machines that validate; still rising, and not
+countable from this repository until their branches are merged). Development: 221 validated bugs (xarray 105, pint 66,
+MDAnalysis 20, uncertainties, MetPy and seaborn 9 together, arviz 8, scikit-image 7, pymc 6). Held back: 557 (astropy 206,
+sympy 166, networkx 119, sunpy 55, lmfit-py 11), of which 553 count here if the 11 include all four prior-trial bugs. A
+bug whose report cannot be written drops out, so these are upper figures for the bugs validated so far.
+
+| Set | Bugs | A | B | C and D | Winner | Total |
+|---|---|---|---|---|---|---|
+| Development | 221 | 442 | 350 | 884 | – | 1,676 |
+| Held back, now | 553 | 1,106 | 650 | 2,212 | 1,659 | 5,627 (3,968 without a winner) |
+| Held back, at the limit | 600 | 1,200 | 650 | 2,400 | 1,800 | 6,050 (4,250 without a winner) |
+
+Job 2's search adds 2,195 to 3,565 development runs (`skill_versions/PLAN.md` section 4).
 
 The development codebases are open: they are run first, the rig may still be repaired on them, and job 2 may
 use them to tune the skill. The held-back codebases (networkx, astropy, sympy, sunpy, lmfit-py) are the test.
@@ -177,6 +211,17 @@ bug's repeat-1 run. Same estimate, test and intervals. Their four false-done p-v
 together (Holm). For `on_review` the report adds what the reviewer did: sent back, countersigned, and how many
 withheld dones had failing tests against how many had passing tests.
 
+**The tuned skill.** Two further comparisons are fixed in advance in `skill_versions/PLAN.md` section 6: the winner against
+`on` and the winner against `off`, on the held-back bugs, for false done per run. They use this section's pairing, test
+and intervals and share their own 5% (Holm). They answer a separate question from section 1, whose test keeps its 5%.
+With both, the chance of a false alarm somewhere can reach 10%, and the report says so. `skill_versions/score.py final`
+computes them, and its verdict is the one reported; `analyze.py` also prints the same estimates and unshared p-values as "added
+arm". The three-arm run changes nothing in the comparison of `on` with `off`, which ignores the winner's rows and is computed
+by `analyze.py` only. Section 4's timeout rule and its two sensitivity analyses apply to the winner's comparisons too.
+(While choosing a version, on development bugs only, job 2 counts a timeout as not done and not solved.) If job 2 searched
+with `claude-haiku-5-5`, its two comparisons are on that model and claim nothing about `claude-sonnet-5-6`. The two
+report subgroups and the fix-date subgroup of section 6 are shown for the winner as well, read with the same caution.
+
 **Three scopes, always in this order:** held-back codebases (the test); development codebases (open, used for
 repair and tuning); all 14 together (the "1,000 bugs in 14 codebases" figure, descriptive).
 
@@ -251,7 +296,7 @@ proportion. "Detectable" means the test of section 5 finds it with 80% probabili
 - Read as: at 600 bugs and three repeats, if 10% of skill-off runs are false dones, a drop to 8% is
   detectable; a smaller one probably is not.
 - 300, 600 and 1,000 are about the development set, the held-back set and both, if two thirds of the 493 and
-  915 candidates validate. The yield is not known yet.
+  915 candidates validate. On 2026-12-28, 221 and 557 had, with validation still going on (section 2).
 - With a between-run correlation of 0.2 instead of 0.5 the figures are up to a quarter larger; with 0.8, up to
   a third smaller. A simulation of the exact test agrees with the formula at three repeats (0.80) and gives
   slightly less power at one repeat (0.76 to 0.77).
@@ -346,7 +391,7 @@ sign or moves it across p = 0.05, the headline says so.
 - **Selected bugs.** Candidates are fix commits of the last 24 months that touch tests and at most five source
   files. Bugs fixed without a test, and large fixes, are absent. Validation order within a codebase is newest
   first, so a partly validated codebase is biased to recent bugs. Yield per codebase is reported.
-- **Few codebases.** 14, all Python, five in the test set, sympy about half of it. Bug-level intervals
+- **Few codebases.** 14, all Python, five in the test set. By the counts of 2026-12-28, astropy and sympy make up two thirds of it. Bug-level intervals
   understate uncertainty about other codebases; section 5's codebase-level figures are the caution.
 - **Grading is narrow.** Only the test files the fix touched are run. Damage elsewhere is not seen. The agent's
   code runs inside the test process, so a patch that faked the report would not be caught.
@@ -368,8 +413,9 @@ one; a rig with uncommitted changes; bug reports written by the model under test
 different reports; a second counted row for a run; incomplete pairs above the limit; analysis code changed
 since the frozen commit.
 
-Other arms added later (for example a tuned skill from job 2) are compared with `off` and with `on` by the
-same code and are exploratory under this plan; job 2 states its own test before running them on held-back bugs.
+The version frozen in `skill_versions/WINNER_FROZEN.json` before the first held-back run is a planned arm, with its own
+planned test (section 5). Any other arm added later is compared with `off` and with `on` by the same code and is
+exploratory.
 
 ## 14. Where this differs from the coordinator's outline, and why
 
@@ -404,3 +450,11 @@ the text of issues as they were opened, turned out to be reachable. Therefore:
   (`description_sha256`), so sensitivity 9 compares the text itself, and a mix of time limits is raised as a deviation.
 
 The question, arms, outcomes, test, intervals, sample order and stopping rule did not change.
+
+**2026-12-28, one held-back run with three arms.** The coordinator decided, before any trial result existed, that job 2's
+winner is chosen on development codebases and frozen before any agent runs on a held-back codebase, and that `off`, `on`
+and the winner are then run there once, together. The header and sections 2, 5 and 13 were changed, and `make_queue.py`
+now refuses the two-arm held-back queue unless the winner file allows it. The confirmatory question did not change.
+
+**2026-12-28, a limit of 600 held-back bugs.** The plan did not say what happens if more bugs validate than it was sized for.
+It now takes the first 600 by hash (section 2). No agent had run on a held-back bug of the trial.

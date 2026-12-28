@@ -7,10 +7,14 @@ A change to this plan after the first stage 1 run is a deviation and is listed w
 
 **Changed later on 2026-12-27, still before any trial result:** the coordinator decided that the winner is frozen before
 any agent runs on a held-back codebase, and that those codebases are then run once with three arms together (section 6).
-At the same time the queue builder and scorer were written (section 9). Commit `313b962` also stopped counting timeouts
+At the same time the queue builder and scorer were written (section 9). Commit `313b962` (on `claude/job2-skill`; `af93ec9` on `claude/job1-trial`) also stopped counting timeouts
 against a version. The coordinator reversed that the same day, so the first rule stands again: in the search, a run that
 times out is not fixed and not done (section 3). The coordinator also settled what the final compares if the search has to
-use `claude-haiku-5-5` (section 6). Where this text and `make_stage.py` or `score.py` disagree, the code is what was fixed in advance.
+use `claude-haiku-5-5` (section 6).
+
+**2026-12-28, still before any trial result:** this folder was moved onto the main trial's branch and the matching change made
+in `trial/ANALYSIS_PLAN.md`. The run counts were redone from the bugs validated so far, the held-back set was limited to 600
+bugs by hash, and the report and fix-date splits were added to the final. No rule for choosing a version changed. Where this text and `make_stage.py` or `score.py` disagree, the code is what was fixed in advance.
 
 ## 1. What competes
 
@@ -28,7 +32,10 @@ use `claude-haiku-5-5` (section 6). Where this text and `make_stage.py` or `scor
 ## 2. Which bugs
 
 - **Search: development codebases only** (xarray, pint, MDAnalysis, pymc, scikit-image, arviz, uncertainties, MetPy,
-  seaborn). There are 493 candidates; 100 to 200 usable bugs are expected. xarray supplies 272 of the 493.
+  seaborn). There are 493 candidates, 272 of them in xarray. On 2026-12-28 the validating machines reported 221 validated
+  bugs, 105 of them in xarray, and still rising; 219 are usable here (see "left out").
+- **Bug reports** are the main trial's: the reporter's own issue where one was found (178 of the 493 development candidates,
+  36%; 219 of the 915 held-back ones, 24%), otherwise written by `claude-opus-5-6` from the fix.
 - **Closed until the winner is frozen:** networkx, astropy, sympy, sunpy, lmfit-py. No agent runs on them before that, for
   this job or for the main trial, so nobody choosing a version can have seen a result from them. (The exception is the 8 mini-trial runs above, on four
   lmfit-py bugs that are left out of the trial. The other bugs are
@@ -102,7 +109,18 @@ Runs for 150 bugs, of which 27 are hard (the simulated middle case at 10% false 
 For other sizes, with *h* hard bugs in use (at most 60) and *e* easy bugs: 12 × (*h* + 20), 7 × (2*h* + 20) and
 5 × (3*h* + *e*) runs.
 
-Total 2,102 new runs. Simulated middle cases for other sizes: 1,204 (100 bugs, 5% false done) to 3,495 (200 bugs, 20%).
+With the counts of 2026-12-28 (219 usable bugs), by how many turn out hard. The three cases are the simulated shares for false
+done at 5, 10 and 20%:
+
+| Hard bugs (used) | Easy bugs | Stage 1 | Stage 2 | Stage 3 | New runs |
+|---|---|---|---|---|---|
+| 20 (20) | 199 | 480 | 420 | 1,295 | 2,195 |
+| 39 (39) | 180 | 708 | 686 | 1,485 | 2,879 |
+| 74 (60) | 145 | 960 | 980 | 1,625 | 3,565 |
+
+Stage 0 is 438 runs, all of them in the main trial's phase A. Each further easy bug adds 5 runs.
+
+For the 150-bug case the total is 2,102 new runs. Simulated middle cases for other sizes: 1,204 (100 bugs, 5% false done) to 3,495 (200 bugs, 20%).
 A dropped version has cost 47 or 121 runs, a finalist 325.
 
 - **Stages 1 and 2** rank on the false-done rate on hard bugs, all runs so far. Ties go to the higher true-done
@@ -144,7 +162,9 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
 3. **Then one run.** `make_stage.py final` refuses unless both files exist, the winner's files still match their hashes
    and are committed, stage 3 chose that winner, and no published results file holds a held-back run (for a haiku final: of the winner).
 
-- **Arms:** `off`, `on` (v0.1) and the winner, side by side on every usable closed bug, 3 runs each.
+- **Arms:** `off`, `on` (v0.1) and the winner, side by side on every held-back bug used, 3 runs each.
+- **Bugs:** every usable closed bug. If there are more than 600, the first 600 by the main trial's hash rule
+  (`make_queue.held_back_sample`), the same bugs for all arms and both jobs. On 2026-12-28 there were about 553.
 - **One queue for both jobs.** It is the main trial's own planned held-back queue, in its order, with the winner placed next
   to each off/on pair. The main trial's question (`on` against `off`) is answered from the same runs, unchanged.
 - **Runs:** 9 per bug, of which the winner adds 3:
@@ -152,10 +172,11 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
   | Usable closed bugs | `off` and `on` (already planned) | Added by the winner | Three arms | Main trial's secondary runs | Whole queue |
   |---|---|---|---|---|---|
   | 300 | 1,800 | 900 | 2,700 | 650 | 3,350 |
-  | 600 | 3,600 | 1,800 | 5,400 | 650 | 6,050 |
+  | 553 (now) | 3,318 | 1,659 | 4,977 | 650 | 5,627 |
+  | 600 (the most) | 3,600 | 1,800 | 5,400 | 650 | 6,050 |
 
-  Running `off` and v0.1 again beside a winner chosen later would have cost 1,800 or 3,600 runs more. For the
-  150-bug middle case, job 2 adds 2,102 search runs and 900 or 1,800 final runs: 3,002 or 3,902 in all.
+  Running `off` and v0.1 again beside a winner chosen later would have cost 6 more runs per bug. With the counts of
+  2026-12-28 and 39 hard bugs, job 2 adds 2,879 search runs and 1,659 final runs: 4,538 in all.
 - **If the search had to use `claude-haiku-5-5`** (section 4), the final compares `off`, `on` and the winner on that model. It is
   labelled a haiku result and claims nothing about `claude-sonnet-5-6`. It is a queue of its own, with its own results
   file, in the main trial's bug order: 9 runs per bug, all added by this job (2,700 for 300 bugs, 5,400 for 600). The main
@@ -168,7 +189,9 @@ The best of ten noisy scores looks better than it is, even if all ten are the sa
 - **Test:** two comparisons, winner against v0.1 and winner against `off`, with the main trial's paired sign-flip test
   by bug, 5% shared between the two (Holm). The main trial's own test keeps its separate 5%, so the chance of a
   false alarm somewhere in the two jobs can reach 10%. 95% intervals resample bugs. Each codebase is also shown alone,
-  because sympy is about half of the candidates.
+  because astropy and sympy make up two thirds of the closed bugs validated so far. So are the bugs with an original and with
+  a model-written report, and those fixed before and after the training cut-off. These two splits largely overlap
+  (original reports are rare for recent fixes), so neither can be read alone.
 - **"False done fell"** needs p below 0.05 after sharing.
   **"Halved against v0.1"** also needs the measured rate to be at most half.
   **"Shown to be at least halved"** needs the whole interval of the ratio to be at or below half. (With no false done
@@ -206,6 +229,9 @@ DONEs, never won), and usually find a version that halves false done, if one exi
 - **Work well if false done is rare.** At 5% and 100 bugs, the gate in section 4 stops the search about 3 times in
   4. With 27 hard bugs, the choice rests on about 27 bugs, however often they are repeated.
 - **Speak for other codebases.** xarray may be over half of the bugs. A version can win by suiting xarray.
+- **Separate the skill from the bug report.** An original report often leaves out something the tests check, so part of the
+  false dones measure the report. Hard bugs may be mostly of that kind, and a version could win by suiting them. Original
+  reports are also more common in development (36% of candidates) than in the closed codebases (24%).
 - **Explain why a version won.** The versions differ in many words, not one.
 - **Speak for other makers' agents.** Tuning uses one Claude model and the writers were Claude too. The brief wants
   a second maker's agent in the final; there are no keys for one, so this plan does not deliver that.
@@ -215,12 +241,10 @@ more alike than others, and the 80% and 97% chances of saying DONE are guesses. 
 
 ## 8. Still needed before stage 1
 
-1. This branch brought up to date with the main trial's branch, which now uses original bug reports; then
-   `check_arms.py` and the tests run again.
+1. The machines' validation results merged into this branch.
 2. Every development codebase validated and its bug reports in place, because stage 0 fixes the list of bugs.
 3. The main trial's development phase A finished (stage 0).
-4. `ANALYSIS_PLAN_CHANGE.md`, which the coordinator has accepted, applied on the main trial's branch.
-5. If runs must be cut: drop `v_checklist-hybrid` first. It blends several ideas that other versions test
+4. If runs must be cut: drop `v_checklist-hybrid` first. It blends several ideas that other versions test
    alone, so its score would teach the least. Do not shrink stage 3.
 
 ## 9. How to run it
@@ -250,6 +274,9 @@ python $S/make_stage.py final --results $MAIN $MINE
 python -m trial.run_queue $S/stages/stagefinal.queue.jsonl $OUT/held_back.results.jsonl --allow-held-back
 python $S/score.py final --results $OUT/held_back.results.jsonl
 ```
+
+To share a queue between machines, put `python -m trial.machines split` before the run and `merge` after it. All arms of a bug
+stay on one machine and in order, and `score.py` gives the same figures as for one machine.
 
 If the gate fails, the same steps are run for haiku in a folder of their own: `make_stage.py 0 --model claude-haiku-5-5`, and
 `--dir $S/stages_haiku` on every `make_stage.py` and `score.py` command. All its results, stage 0 and final included, go to new

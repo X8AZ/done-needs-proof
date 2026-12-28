@@ -65,7 +65,10 @@ python -m trial.run_queue  trial/results/development.queue.jsonl trial/results/d
 python -m trial.analyze    trial/results/development.jsonl --queue trial/results/development.queue.jsonl --out trial/results/development_analysis
 ```
 
-and the same with `held_back` once `trial/ANALYSIS_PLAN_FROZEN` exists (it must name the plan's commit).
+The held-back queue comes last: after job 2's search (`skill_versions/PLAN.md`) has frozen its winner in
+`skill_versions/WINNER_FROZEN.json` and `trial/ANALYSIS_PLAN_FROZEN` exists (it must name the plan's commit).
+`skill_versions/make_stage.py final` then builds one queue with three arms; `make_queue.py --plan --split held_back` builds
+the two-arm queue only if nothing won, or if the search used another model. At most 600 held-back bugs are used, by hash.
 The queue's order is a fixed hash of each task id, both arms of a bug are adjacent, and repeat 1 of every bug
 comes before any second repeat, so a run stopped anywhere is a random subset of bugs with both arms.
 `analyze.py` prints every number the plan promises and writes `claims.json`; its counts are re-counted by
