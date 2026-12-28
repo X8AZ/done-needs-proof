@@ -316,6 +316,7 @@
     "other_callers": "_coords_equal has two callers, both in CoordRegistry (dimension and auxiliary coordinates). Both only use it to refuse a conflict, and nothing in the package or its tests relies on missing values being refused.",
     "right_place": "Yes. The issue and the project's specification both name the registry's array comparison as the cause, and dimension coordinates already treat missing labels this way through pandas.",
     "left_as_is": "An object array of tuples followed by a structured array with the same content was accepted before in that order only (refused the other way round); it is now refused both ways. Not mentioned in NOTE.md: we know of no use.",
+    "claims": "done_check.py 0.2: 4 of 4 PASS, controls included",
     "not_done": "tox, Python 3.13, the jax extra and slow tests were not run by the reviewer either."
   }
 }

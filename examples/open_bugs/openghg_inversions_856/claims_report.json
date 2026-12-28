@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T14:18:01+00:00",
+  "ran_at": "2026-12-28T16:38:08+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/openghg_inversions_856/claims.json",
-    "sha256": "54a353774721fa0e14336dfe5426273f880950fe712c51776138dc7b26f73a3d"
+    "sha256": "0b5d0a02fcddc655d7167c53ab92ebc2943b888d58708ca397b0ac2eeb2eebc1"
   },
-  "tree": "git commit a14b0a5e519d, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 74b6f17dac83, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -59,7 +59,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 16.4
+      "seconds": 214.9
     },
     {
       "id": "OPENGHG-INVERSIONS-856-2",
@@ -87,7 +87,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 8.2
+      "seconds": 58.0
     },
     {
       "id": "OPENGHG-INVERSIONS-856-3",
@@ -115,7 +115,36 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.1
+      "seconds": 0.2
+    },
+    {
+      "id": "OPENGHG-INVERSIONS-856-4",
+      "claim": "On the reviewer's 29 further registrations (stacked site and time, two-dimensional, lazy, cftime, text, nullable integers, infinities, records, a netCDF copy, two parts of one component) the patched code gives the expected answer every time; the code before it does not on 15",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'openghg_inversions @ git+https://github.com/openghg/openghg_inversions@58ba4d0bd10d35c6cf42cf10a5e2734f52488226' --with numpy==2.2.6 --with pandas==2.3.3 --with xarray==2025.9.1 --with pymc==6.3.2 python review_inputs.py",
+      "expect_all": [
+        "ok   stacked site and time, NaT in time: accepted (before: refused)",
+        "ok   stacked site and time, NaT moved: refused (before: refused)",
+        "ok   records (structured array): accepted (before: accepted)",
+        "inputs: 29, not as expected before: 15, with the patch: 0"
+      ],
+      "timeout": 1500,
+      "control": {
+        "file": "patch.diff",
+        "find": " or left.dtype.kind == \"V\"",
+        "replace": ""
+      },
+      "author": "Claude Opus 5.6 (reviewer)",
+      "exit": 0,
+      "stdout_tail": "ok   in a model: an array and its copy read from netCDF: accepted (before: refused)\nok   in a model: two parts of one component: accepted (before: refused)\nok   in a model: two parts, nan moved: refused (before: refused)\ninputs: 29, not as expected before: 15, with the patch: 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "' or left.dtype.kind == \"V\"' replaced by '' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 54.7
     }
   ]
 }
