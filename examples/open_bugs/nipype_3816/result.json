@@ -45,11 +45,153 @@
     "[np.float32(1), None], arrays of unequal length in one list, and a dict holding a bare NumPy value did not raise and still do not: they are recorded as 'Could not encode ...' with a warning, as before.",
     "A NumPy value on its own is still recorded as a pickle, as before.",
     "NaN or infinity in a list raises ValueError with simplejson 4.3.0, for plain Python floats too. A list of float32 with a NaN therefore still fails, now with that error instead of TypeError.",
-    "Complex and datetime64 scalars in a list still raise TypeError.",
+    "Complex and datetime64 scalars in a list still raise TypeError. Nanosecond datetime64 arrays and timedelta64 values are recorded as bare integers (found on review).",
     "float32 values are written as the equivalent Python float, so 0.1 appears as 0.10000000149011612. longdouble loses its extra digits.",
     "272 skipped tests are not passes; most need programs or packages that were not installed (170 need FSL).",
     "One platform and one Python version.",
-    "No reviewer other than the author has checked this yet."
+    "Rejected on review; see review."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "rejected",
+    "why": "The code does what the note says, but a commenter posted a patch with two tests on the issue on 2026-11-15. By the page summary it uses the same json.dumps default hook and also fixes NumPy values on their own and in dicts, which this patch leaves alone. Sending this one would duplicate an earlier and fuller fix.",
+    "earlier_patch_on_the_issue": {
+      "link": "https://github.com/nipy/nipype/issues/3816",
+      "read_with": "two summaries by a page-reading model on 2026-12-28; the diff itself was not seen, applied or tested",
+      "by_the_summary": "NumPy scalars converted with .item() and arrays with .tolist() in a default hook, plus unwrapping at the top of safe_encode; two new tests; no reply from a maintainer; no linked pull request; issue open",
+      "how_it_was_missed": "../candidates.jsonl said someone_offered_a_fix: no. The skip_reason naming this comment was committed at 00:25:49 UTC, 54 seconds before this fix was committed."
+    },
+    "re_run": {
+      "where": "a fresh clone (60 commits deep) at the recorded commit, a fresh environment, one process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "check_patch.py": "exit 0 on the 1.12.0 wheel",
+      "tests_before": "2824 passed, 0 failed, 271 skipped, 5 xfailed",
+      "tests_after": "2825 passed, 0 failed, 271 skipped, 5 xfailed",
+      "against_record": "every test id has the outcome in outcomes.json except tests.test_nipype::test_git_hash, which was skipped there and passes here in both runs. No outcome differs between before and after; the only new id is the regression test.",
+      "discarded_after_run": "The first run with the patch had 2 failures, the docstring examples of Directory and ExportFile. nipype's conftest.py copies test data to a fixed folder in the temporary directory and leaves it there, so that run met folders made by the run before it. Both sides were re-run, each with its own empty TMPDIR; the counts above are from those runs.",
+      "regression_test_without_the_fix": "1 failed (the new test), 4 passed"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "count": 26,
+      "not_in_the_report": 23,
+      "already_covered_by_the_report": [
+        "datetime64 nanoseconds",
+        "float32 infinity",
+        "prov_encode, two float32"
+      ],
+      "results": {
+        "half, long double": {
+          "unpatched": "TypeError: Object of type float16 is not JSON serializable",
+          "this_patch": "'[0.5, 2.0]'"
+        },
+        "uint64 above int64 range": {
+          "unpatched": "TypeError: Object of type uint64 is not JSON serializable",
+          "this_patch": "'[18446744073709551615]'"
+        },
+        "timedelta64 seconds": {
+          "unpatched": "TypeError: Object of type timedelta64 is not JSON serializable",
+          "this_patch": "TypeError: Object of type timedelta is not JSON serializable"
+        },
+        "timedelta64 nanoseconds": {
+          "unpatched": "TypeError: Object of type timedelta64 is not JSON serializable",
+          "this_patch": "'[5]'"
+        },
+        "datetime64 nanoseconds": {
+          "unpatched": "TypeError: Object of type datetime64 is not JSON serializable",
+          "this_patch": "TypeError: Object of type datetime64 is not JSON serializable"
+        },
+        "datetime64 array, nanoseconds": {
+          "unpatched": "TypeError: Object of type ndarray is not JSON serializable",
+          "this_patch": "'[[5]]'"
+        },
+        "float32 infinity": {
+          "unpatched": "TypeError: Object of type float32 is not JSON serializable",
+          "this_patch": "ValueError: Out of range float values are not JSON compliant: inf"
+        },
+        "np.str_ list": {
+          "unpatched": "'[\"a\"]'",
+          "this_patch": "'[\"a\"]'"
+        },
+        "zero-dimensional array": {
+          "unpatched": "TypeError: Object of type ndarray is not JSON serializable",
+          "this_patch": "'[3]'"
+        },
+        "empty array": {
+          "unpatched": "TypeError: Object of type ndarray is not JSON serializable",
+          "this_patch": "'[[]]'"
+        },
+        "two-dimensional arrays": {
+          "unpatched": "TypeError: Object of type ndarray is not JSON serializable",
+          "this_patch": "'[[[1.0, 0.0], [0.0, 1.0]]]'"
+        },
+        "complex array": {
+          "unpatched": "TypeError: Object of type ndarray is not JSON serializable",
+          "this_patch": "TypeError: Object of type complex is not JSON serializable"
+        },
+        "structured array": {
+          "unpatched": "TypeError: Object of type ndarray is not JSON serializable",
+          "this_patch": "'[[[1, 2.5]]]'"
+        },
+        "masked array": {
+          "unpatched": "TypeError: Object of type MaskedArray is not JSON serializable",
+          "this_patch": "'[[1.0, null]]'"
+        },
+        "dict of a float32 list": {
+          "unpatched": "TypeError: Object of type float32 is not JSON serializable",
+          "this_patch": "'{\"a\": \"[1.5]\"}'"
+        },
+        "dict with an int64 key": {
+          "unpatched": "TypeError: keys must be str, int, float, bool or None, not int64",
+          "this_patch": "TypeError: keys must be str, int, float, bool or None, not int64"
+        },
+        "list of a dict of a float32 list": {
+          "unpatched": "TypeError: Object of type float32 is not JSON serializable",
+          "this_patch": "'[\"{\\\\\"a\\\\\": \\\\\"[1.5]\\\\\"}\"]'"
+        },
+        "Python int with int64": {
+          "unpatched": "TypeError: Object of type int64 is not JSON serializable",
+          "this_patch": "'[1, 2]'"
+        },
+        "plain int, float, bool, str": {
+          "unpatched": "'[1, 2.5, true, \"a\"]'",
+          "this_patch": "'[1, 2.5, true, \"a\"]'"
+        },
+        "set in a list": {
+          "unpatched": "\"Could not encode list/tuple. 'utf-8' codec can't decode byte 0x80 in position 0: invalid ",
+          "this_patch": "\"Could not encode list/tuple. 'utf-8' codec can't decode byte 0x80 in position 0: invalid "
+        },
+        "Bunch, float64 onsets": {
+          "unpatched": "'{\"onsets\": [[1.0]]}'",
+          "this_patch": "'{\"onsets\": [[1.0]]}'"
+        },
+        "Bunch, float32 onsets": {
+          "unpatched": "TypeError: Object of type float32 is not JSON serializable",
+          "this_patch": "TypeError: Object of type float32 is not JSON serializable"
+        },
+        "Bunch in a list, float32 onsets": {
+          "unpatched": "TypeError: Object of type float32 is not JSON serializable",
+          "this_patch": "TypeError: Object of type float32 is not JSON serializable"
+        },
+        "prov_encode, one float32": {
+          "unpatched": "'gASVZgAAAAAAAACMFm51bXB5Ll9jb3JlLm11bHRpYXJyYXmUjAZzY2FsYXKUk5SMBW51bXB5lIwFZHR5cGWUk5SMA",
+          "this_patch": "'gASVZgAAAAAAAACMFm51bXB5Ll9jb3JlLm11bHRpYXJyYXmUjAZzY2FsYXKUk5SMBW51bXB5lIwFZHR5cGWUk5SMA"
+        },
+        "prov_encode, two float32": {
+          "unpatched": "TypeError: Object of type float32 is not JSON serializable",
+          "this_patch": "'[1.5, 2.0]'"
+        },
+        "prov_encode, two arrays": {
+          "unpatched": "TypeError: Object of type ndarray is not JSON serializable",
+          "this_patch": "'[[0, 1], [0, 1]]'"
+        }
+      },
+      "reading": "No input that worked before changed. Three things the note had wrong or left out, now corrected there: an object with NumPy values in its attributes (a Bunch with float32 onsets) still raises TypeError, from a second json.dumps call in safe_encode; so does a dict with a NumPy integer key; and datetime64 arrays and timedelta64 values in nanoseconds do not raise but are recorded as bare integers without their unit."
+    },
+    "other_callers": "safe_encode is called only inside provenance.py, by itself, prov_encode and ProvStore. None relied on the TypeError.",
+    "right_place": "Yes for the reported lists, but partial: the same function also mishandles NumPy values on their own, in dicts and in object attributes. Converting NumPy values at the top of safe_encode, as the earlier patch is said to do, covers more of it.",
+    "note_md": "The counts, the 170 FSL skips, the contribution guide statements and the black result were checked and hold. The datetime64 statement was wrong and is corrected. No private detail found."
+  }
 }

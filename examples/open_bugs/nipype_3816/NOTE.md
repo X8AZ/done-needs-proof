@@ -1,5 +1,14 @@
 # nipype #3816: `safe_encode` on lists of NumPy values
 
+> **REJECTED on review, 28 December 2026: do not send this.** A commenter posted a patch with two tests
+> [on the issue](https://github.com/nipy/nipype/issues/3816) on 15 November 2026. By a summary of that page, it uses the
+> same method and also fixes NumPy values on their own and in dicts, which this patch leaves alone. We have not run it.
+>
+> The patch here does what this note says. A second agent re-ran the tests below from a fresh clone: 2824 passed before,
+> 2825 after, 0 failed. One test that was skipped here ran there. It then tried 26 inputs, 23 of them new
+> (`review_inputs.py`): nothing that worked before changed, and three gaps are now listed below. Details are in
+> `result.json` under `review`.
+
 **Check it in two minutes** (needs `uv` and `git`; downloads the nipype 1.12.0 wheel, compiles nothing):
 
     uv run --no-project --python 3.13 --with nipype==1.12.0 python check_patch.py
@@ -40,7 +49,10 @@ These cases are related and the patch leaves them alone:
 - A NumPy value on its own is recorded as a pickle.
 - NaN in a list raises `ValueError` with simplejson 4.3.0, even for plain Python floats. A float32 list with a NaN
   used to stop with `TypeError` and now stops with that `ValueError`.
-- Complex and datetime64 values in a list still raise `TypeError`.
+- Complex and datetime64 values in a list still raise `TypeError`. Found on review: datetime64 arrays and timedelta64
+  values in nanoseconds do not raise, but are recorded as bare integers without their unit.
+- Found on review: an object with NumPy values in its attributes, such as `Bunch(onsets=[[np.float32(1)]])`, still raises
+  `TypeError`, and so does a dict with a NumPy integer as a key.
 
 float32 0.1 is written as 0.10000000149011612, the Python float with the same value.
 
@@ -48,8 +60,7 @@ float32 0.1 is written as 0.10000000149011612, the Python float with the same va
 
 - Skipped tests are not passes. Most need tools we did not have; 170 need FSL.
 - One Python version on one platform. fMRIPrep, where the bug was found, was not run.
-- We worked from a summary of the issue, not the issue page. Read the page before sending anything.
-- Nobody but the author has reviewed the patch.
+- We worked from a summary of the issue, not the issue page.
 
 ## Who wrote it, and the project's rules
 
