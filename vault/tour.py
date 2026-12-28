@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 from app.stamp import OpenTimestamps, library
+from vault.base import plain
 from vault.done import Claims, check_file
 from vault.memory import ssh_keygen
 from vault.seals import Carried, SealedHistory
@@ -21,7 +22,7 @@ from vault.sessions import Vault
 
 
 def show(title: str, *text: str) -> None:
-    print(f"\n== {title}\n" + "\n".join("   " + line for t in text for line in t.split("\n")), flush=True)
+    print(plain(f"\n== {title}\n" + "\n".join("   " + line for t in text for line in t.split("\n"))), flush=True)
 
 
 def tour() -> int:

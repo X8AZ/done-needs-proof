@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
-TESTS = ["vault/tests/test_attacks.py", "vault/tests/test_done.py", "vault/tests/test_sessions.py", "-k", "not recover and not storage and not price and not watch"]
+TESTS = ["vault/tests/test_attacks.py", "vault/tests/test_attacks_2.py", "vault/tests/test_done.py", "vault/tests/test_sessions.py", "-k", "not recover and not storage and not price and not watch"]
 MUTANTS = [         # (file, what stands there, what stands there instead)
     ("vault/done.py", 'or print_of(words) != claim.body["words"]:\n        found.changed', "or False:\n        found.changed"),
     ("vault/done.py", 'history.sha(there[k - 1]).hex() != s["fingerprint"]', "False"),

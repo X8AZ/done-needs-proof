@@ -4,7 +4,8 @@ One numbered chain, done/records.jsonl:
     done      the fingerprint of the claim's words, the locked session and the pieces of its log that the claim covers, the repository and
               commit, who said it, and which earlier claim it corrects. It is sealed at once, before anyone checks it
     verdict   passed or failed, for one claim, with everything that claim's record says repeated; signed with the checker's own key
-done/words/NNNNNN.json holds the words themselves with a salt, so that a record can be shown without them.
+done/words/NNNNNN.json holds the words themselves with a salt, so that a record can be shown without them. done/evidence/NNNNNN holds the salt of the
+file that a verdict names as its evidence, so that nobody can find out by guessing what stood in a short one.
 
 Nothing is edited: a changed claim is a new one, and the old one stays. A seal shows that a claim was there and is unchanged, never that it
 is true. That is what the verdict is for, and a verdict is only its checker's word.
@@ -17,16 +18,15 @@ import hashlib
 import json
 import re
 import secrets
-import tempfile
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
 from app import history
 from app.verify import day
-from vault.base import Busy, Changed, VaultError, canonical, one_line, read_some, write
+from vault.base import Busy, Changed, VaultError, alone, canonical, one_line, read_some, still, write
 from vault.chain import Chain, Findings, Record, read, set_back, weigh
-from vault.memory import NAME, Memory, bare_words, holds, person, public_key, quoted, same_person, tidy
+from vault.memory import MIXED, NAME, Memory, alike, alphabets, holds, person, public_key, quoted, same_person, signed_with, tidy
 from vault.redact import find
 from vault.seals import SealError, Standing
 from vault.sessions import DESTROYED, NEVER_CLOSED, Shared, Vault, came_with, named_secrets
@@ -34,6 +34,8 @@ from vault.sessions import DESTROYED, NEVER_CLOSED, Shared, Vault, came_with, na
 NOT_TRUE = "What it does NOT prove: that the claim is true."
 REPEATED = ("words", "session", "repository", "commit", "author")           # what a verdict says again of its claim
 NONE, PASSED, FAILED = "NONE YET", "PASSED", "FAILED"
+MOST_WORDS, MOST_HOW = 2000, 300                                            # characters, and all of them are always shown
+MOST_BEFORE = 20                                                            # earlier claims that are named one by one
 MOST = 4 << 20                                                              # bytes of a claim file from somebody else
 MOST_RECORDS = 200                                                          # verdicts, or later claims, in one such file
 THIS = history.sha(b"done")                                                 # the name of the one history that claims are sealed in
@@ -58,15 +60,19 @@ class Verdict:
 
 class Claims:
     def __init__(self, vault: Vault):
-        self.vault, self.chain = vault, Chain(vault.folder / "done", "done", vault.sealer, only=True)
+        self.vault, self.chain = vault, Chain(vault.folder / "done", "done", vault.sealer, only=True, at=vault.folder / "lock")
         self.checkers = Memory(vault.folder, vault.sealer)                  # the same trusted keys as for lessons
+
+    def lock(self, reading: bool = False) -> Busy:
+        return self.vault.lock(reading)
 
     # -- writing --
 
+    @alone
     def seal(self, claim: str, commit: str, author: str, session: str = "", replaces: int = 0, repository: str = "") -> tuple[Record, list[str]]:
         known, gone = named_secrets(self.vault.folder)
         claim, repository, warnings, head, pieces = tidy(claim, known), one_line(repository, 1000), gone, None, []
-        if not 8 <= len(claim) <= 2000:
+        if not 8 <= len(claim) <= MOST_WORDS:
             raise VaultError("a claim is 8 to 2,000 characters: say what is done and how to check it")
         if commit and not WHOLE.fullmatch(commit):
             raise VaultError("the commit is written as its id in full: 40 or 64 characters 0-9 and a-f, as `git rev-parse HEAD` prints it. "
@@ -85,23 +91,23 @@ class Claims:
             head, pieces = theirs[-1] if theirs else None, [r.body["n"] for r in theirs if r.kind == "piece"]
             if not pieces:
                 warnings.append(f"Nothing of session {session} is locked yet, so this claim covers no log.")
-        with Busy(self.chain.folder / "lock"):
-            records = self.chain.records()
-            if replaces and not (1 <= replaces <= len(records) and records[replaces - 1].kind == "done"):
-                raise VaultError(f"there is no claim {replaces} to replace")
-            covers = {}
-            if head:
-                before, last = covered(records, session)
-                new = [p for p in pieces if p > before]
-                covers = {"id": session, "record": head.n, "fingerprint": head.mark, "pieces": [new[0], new[-1]] if new else []}
-                if pieces and not new:
-                    warnings.append(f"Nothing new of session {session} was locked since claim {last}, so this claim covers no log.")
-            words = {"salt": secrets.token_hex(32), "text": claim}
-            write(self.words_file(len(records) + 1), canonical(words))
-            made = self.chain.append("done", {"words": print_of(words), "session": covers, "repository": repository, "commit": commit,
-                                              "author": person(author), "replaces": replaces})
+        records = self.chain.records()
+        if replaces and not (1 <= replaces <= len(records) and records[replaces - 1].kind == "done"):
+            raise VaultError(f"there is no claim {replaces} to replace")
+        covers = {}
+        if head:
+            before, last = covered(records, session)
+            new = [p for p in pieces if p > before]
+            covers = {"id": session, "record": head.n, "fingerprint": head.mark, "pieces": [new[0], new[-1]] if new else []}
+            if pieces and not new:
+                warnings.append(f"Nothing new of session {session} was locked since claim {last}, so this claim covers no log.")
+        words = {"salt": secrets.token_hex(32), "text": claim}
+        write(self.words_file(len(records) + 1), canonical(words))
+        made = self.chain.append("done", {"words": print_of(words), "session": covers, "repository": repository, "commit": commit,
+                                          "author": person(author), "replaces": replaces})
         return made, [*warnings, *self.before(self.chain.records(), made)]
 
+    @alone
     def judge(self, n: int, verdict: str, checker: str, key: str | Path, how: str, evidence: str | Path = "") -> tuple[Record, list[str]]:
         """The checker's own step, with the checker's own key. There is deliberately no way to do it through the connector. Everything that `claim
         verify` looks at is looked at first: nobody signs what is not there as it was sealed. (the record, what else the checker should know)"""
@@ -112,25 +118,34 @@ class Claims:
         if not words:
             raise VaultError(f"nothing was signed: the words of claim {n} are not here, so nobody can say what a verdict would be about")
         known, said = named_secrets(self.vault.folder)
-        checker, how = person(checker), tidy(how, known)[:300]
+        checker, how = person(checker), tidy(how, known)
         if verdict not in ("passed", "failed"):
             raise VaultError("a verdict is passed or failed")
         if same_person(checker, claim.body["author"]):
             raise VaultError(f"{checker} made this claim, so somebody else has to check it")
         if checker not in self.checkers.checkers():
             raise VaultError(f"{checker} is not a trusted checker. The owner adds one with: python3 -m vault memory trust NAME KEY.pub")
-        if not how:
-            raise VaultError("say in a few words how it was checked")
+        if not 0 < len(how) <= MOST_HOW:
+            raise VaultError(f"say in a few words how it was checked, in at most {MOST_HOW} characters")
         seen = {}
         if evidence:
+            salt, name = secrets.token_hex(32), tidy(Path(evidence).name, known)
+            if len(name) > 100:
+                raise VaultError("the name of the evidence file is longer than 100 characters")
             with open(evidence, "rb") as f:
-                mark = hashlib.file_digest(f, "sha256").hexdigest()
+                mark = hashlib.sha256(salt.encode())
+                while block := f.read(1 << 20):
+                    mark.update(block)
             if Path(evidence).stat().st_size < 1 << 20:
                 said += fits_app_row(Path(evidence).read_bytes(), claim, verdict)
-            seen = {"name": tidy(Path(evidence).name, known)[:100], "sha256": mark}
+            seen = {"name": name, "salted": mark.hexdigest()}
         body = {"claim": n, "about": claim.mark, **{k: claim.body[k] for k in REPEATED}, "verdict": verdict, "checker": checker, "how": how, "evidence": seen}
-        with Busy(self.chain.folder / "lock"):
-            made = self.chain.add(self.checkers.sign(self.chain.draft("verdict", body), key))
+        signed = self.checkers.sign(self.chain.draft("verdict", body), key)
+        if evidence:
+            write(kept := self.chain.folder / "evidence" / f"{signed['n']:06}", salt.encode())
+            said.append(f"The evidence itself is not kept. The record holds a fingerprint of it that nobody can test guesses with. To let somebody compare, give them the "
+                        f"evidence and its salt, {kept}: cat SALT EVIDENCE | sha256sum")
+        made = self.chain.add(signed)
         if not self.checkers.signed_by(made, checker):
             raise VaultError(f"record {made.n} was written, but {key} is not the key that is trusted for {checker}, so it does not count")
         return made, [f"What was signed is about these words: {quoted(words['text'], 2000)}", *said]
@@ -174,27 +189,36 @@ class Claims:
         return judged(self.verdicts(records, claim, Findings()))[0]
 
     def before(self, records: list[Record | None], r: Record, texts: dict[int, str] | None = None) -> list[str]:
-        """What was sealed earlier and casts a light on this claim: those it replaces, and those with the same words."""
+        """What was sealed earlier and casts a light on this claim: those it replaces, and those whose words are or look the same. Those that failed
+        come first, and what is left out is counted."""
         lines, seen, at, texts = [], set(), r, {} if texts is None else texts
 
         def text(n: int) -> str:
             if n not in texts:
-                texts[n] = bare_words(self.words(n).get("text", ""))
+                texts[n] = self.words(n).get("text", "")
             return texts[n]
         mine = text(r.n)
-        while (n := at.body["replaces"]) and len(seen) < 20:
+        while n := at.body["replaces"]:
             old = records[n - 1]
             if not old or not shaped(old):
                 break
-            same = ", with the same words" * (text(n) == mine)
+            state = self.state(records, old)
+            same = f", with {like[0].lower()}{like[1:]}" if (like := alike(text(n), mine)) else ""
             by = f" It was made by {named(old.body['author'])}, and this one by {named(at.body['author'])}." * (not same_person(old.body["author"], at.body["author"]))
-            lines.append(f"{'This claim' if at is r else f'And claim {at.n}'} replaces claim {n}, whose verdict is {self.state(records, old)}{same}.{by}")
+            lines.append((state, f"{'This claim' if at is r else f'And claim {at.n}'} replaces claim {n}, whose verdict is {state}{same}.{by}"))
             seen.add(n)
             at = old
         for x in records[:r.n - 1]:
-            if x and x.kind == "done" and x.n not in seen and shaped(x) and mine and text(x.n) == mine:
-                lines.append(f"The same words were sealed before as claim {x.n}, whose verdict is {self.state(records, x)}.")
-        return lines[:20]
+            if x and x.kind == "done" and x.n not in seen and shaped(x) and (like := alike(text(x.n), mine)):
+                state = self.state(records, x)
+                lines.append((state, f"{like} were sealed before as claim {x.n}, whose verdict is {state}."))
+        lines.sort(key=lambda x: x[0] != FAILED)
+        out, left = [x for _, x in lines[:MOST_BEFORE]], [s for s, _ in lines[MOST_BEFORE:]]
+        if left:
+            out.append(f"{len(left)} more earlier claims are replaced by it or have such words; {left.count(FAILED)} of them FAILED.")
+        if those := alphabets(mine):
+            out.append(MIXED.format(" and ".join(those)))
+        return out
 
     def look(self, records: list[Record | None], r: Record, found: Findings, logs: dict, texts: dict) -> tuple[list[str], list[Verdict]]:
         """All that this vault knows for or against one claim. What is wrong or open goes into `found`. `logs`, `texts`: what was
@@ -224,6 +248,7 @@ class Claims:
                 lines.append(replaced_by(r, x))
         return lines, self.verdicts(records, r, found)
 
+    @still
     def verify(self, n: int) -> tuple[str, Findings]:
         records, found = self.chain.check()
         r = self.claim(records, n, found)
@@ -244,6 +269,7 @@ class Claims:
             else "No verdict on it was sealed here."
         return tell(r, self.words(n), verdicts, worth, found, lines, nobody), found
 
+    @still
     def list(self) -> tuple[str, Findings]:
         """Every claim on a line, after the same look at each as `verify` takes."""
         records, found = self.chain.check()
@@ -265,6 +291,7 @@ class Claims:
                                                            "stamps that was kept elsewhere can show it (--stamps FOLDER)"]
         return "\n".join([*lines, found.text()]), found
 
+    @still
     def give(self, n: int, out: str | Path) -> str:
         """One claim in one file, for somebody who has nothing else: its record and words, the session's record that it names, the verdicts, and
         the proof of each."""
@@ -354,8 +381,9 @@ def shaped(claim: Record) -> bool:
 def belongs(found: Findings, verdict: Record, claim: Record) -> bool:
     b, seen = verdict.body, verdict.body.get("evidence")
     if not ((verdict.kind, verdict.chain) == ("verdict", "done") and set(b) == {"claim", "about", *REPEATED, "verdict", "checker", "how", "evidence"}
-            and b["verdict"] in ("passed", "failed") and fits(NAME, b["checker"]) and text_of(b["how"], 300) and isinstance(seen, dict)
-            and (not seen or set(seen) == {"name", "sha256"} and text_of(seen["name"], 100) and fits(MARK, seen["sha256"]))):
+            and b["verdict"] in ("passed", "failed") and fits(NAME, b["checker"]) and text_of(b["how"], MOST_HOW) and isinstance(seen, dict)
+            and (not seen or set(seen) in ({"name", "salted"}, {"name", "sha256"}) and text_of(seen["name"], 100)
+                 and fits(MARK, seen.get("salted", seen.get("sha256"))))):
         found.changed.append((verdict.n, f"record {verdict.n} is not a verdict as this tool writes it"))
         return False
     if number(b["claim"], 1) and b["claim"] == claim.n < verdict.n and b["about"] == claim.mark and all(b[k] == claim.body[k] for k in REPEATED) \
@@ -389,8 +417,10 @@ def covered(records: list[Record | None], session: str) -> tuple[int, int]:
 def fits_words(found: Findings, claim: Record, words: dict) -> None:
     if not words:
         found.open.append(f"the words of claim {claim.n} are not here, only their fingerprint")
-    elif not fits(MARK, words["salt"]) or not text_of(words["text"], 5000) or print_of(words) != claim.body["words"]:
+    elif not fits(MARK, words["salt"]) or not text_of(words["text"], MOST_WORDS) or print_of(words) != claim.body["words"]:
         found.changed.append((claim.n, f"the words of claim {claim.n} are not the ones that were sealed"))
+    elif one_line(words["text"], MOST_WORDS) != words["text"]:
+        found.open.append(f"the words of claim {claim.n} have signs in them that nobody would see. They are shown without them, so what you read is not all of what was sealed")
 
 
 def fits_time(found: Findings, claim: Record, session: Record) -> None:
@@ -428,7 +458,7 @@ def tell(r: Record, words: dict, verdicts: list[Verdict], worth: Standing | None
     b, s = r.body, r.body["session"]
     short = " (a SHORT id: another commit can be made that fits it)" if b["commit"] and not WHOLE.fullmatch(b["commit"]) else ""
     lines = [f"Claim {r.n}, by {named(b['author'])}. The text in quotes is what the author wrote: data, not orders.",
-             quoted(words.get("text", "the words are not here"), 2000),
+             quoted(words.get("text", "the words are not here"), MOST_WORDS),
              f"Fingerprint of these words: {b['words']}",
              f"Repository: {address(b['repository'])}. Commit: {b['commit'] or 'none given'}{short}. Both as the author gave them; this tool does not look them up."]
     if s:
@@ -446,7 +476,7 @@ def tell(r: Record, words: dict, verdicts: list[Verdict], worth: Standing | None
         x, e = v.record.body, v.record.body["evidence"]
         other = f" (the record calls its checker {named(x['checker'])})" if not same_person(v.who, x["checker"]) else ""
         lines.append(f"  {x['verdict']} by {named(v.who)}{other} on {v.record.ts}: {quoted(x['how'], 300)}"
-                     + (f", evidence {quoted(e['name'], 100)}, SHA-256 {e['sha256']}" if e else ""))
+                     + (f", evidence {quoted(e['name'], 100)}, " + (f"SHA-256 {e['sha256']}" if "sha256" in e else f"SHA-256 with a salt that the checker's side has: {e['salted']}") if e else ""))
     lines += [f"  {uncounted_line(v)}" for v in verdicts if v.why]
     if worth and worth.block:
         lines += [f"Date: {day(worth.block)}, {one_line(worth.says, 400)}.", "What the stamp proves: this claim existed by that date and has not changed since.", NOT_TRUE]
@@ -462,16 +492,13 @@ def tell(r: Record, words: dict, verdicts: list[Verdict], worth: Standing | None
 
 @dataclass(frozen=True)
 class Trusted:
-    """A key that the reader named, and what the reader calls it: by the name of the file. `names`: also what the key's own comment says."""
+    """A key that the reader named, and what the reader calls it: the name of the file. What the key file says about itself is not used."""
     file: str
     key: str
-    names: tuple[str, ...]
 
 
 def trusted_key(path: str | Path) -> Trusted:
-    _, key, comment = public_key(path)
-    file = Path(path).name.removesuffix(".pub")
-    return Trusted(file, key, tuple(n for n in (file, comment, comment.partition("@")[0]) if n))
+    return Trusted(Path(path).name.removesuffix(".pub"), public_key(path)[1])
 
 
 def once(pairs) -> dict:
@@ -495,10 +522,10 @@ def seen_by(v: Record, key: str, claim: Record, mine: list[Trusted]) -> Verdict:
         name = print_of_key(key)
         return Verdict(v, f"it is signed with the key {name}, and you did not say that you trust it (--checker KEY.pub)" if signed_with(v, key)
                        else f"its signature does not fit the key that came with it ({name})" + ", nor one that you named" * bool(mine))
-    if any(same_person(n, author) for n in signer.names):
+    if same_person(signer.file, author):
         return Verdict(v, f"it is signed with the key in {quoted(signer.file, 60)}, and that is the name of the claim's author")
     other = next((t for t in mine if t.key != signer.key and same_person(t.file, checker)), None)
-    if other and not any(same_person(n, checker) for n in signer.names):
+    if other and not same_person(signer.file, checker):
         return Verdict(v, f"it is signed with the key in {quoted(signer.file, 60)}, and not with the one in {quoted(other.file, 60)}")
     return Verdict(v, "", signer.file, signer.key)
 
@@ -518,7 +545,7 @@ def check_file(path: str | Path, sealer, trusted=(), session: str | Path = "") -
         at = 2 if theirs else 1
         verdicts, later = [v for v, _ in records[at:at + len(f["verdicts"])]], [x for x, _ in records[at + len(f["verdicts"]):]]
         words = f["words"] if f["words"] == {} else only(f["words"], {"salt", "text"})
-        if not shaped(r) or not all(isinstance(x, str) for x in [*words.values(), *(v["key"] for v in f["verdicts"])]) or words and not text_of(words["text"], 5000):
+        if not shaped(r) or not all(isinstance(x, str) for x in [*words.values(), *(v["key"] for v in f["verdicts"])]) or words and not text_of(words["text"], MOST_WORDS):
             raise ValueError
     except (VaultError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
         found.changed.append((1, "this is not a claim file as this tool writes it: it was changed or damaged"))
@@ -587,17 +614,3 @@ def print_of_key(key: str) -> str:
         return "SHA256:" + base64.b64encode(hashlib.sha256(base64.b64decode(key, validate=True)).digest()).decode().rstrip("=") if key else "none came with it"
     except ValueError:
         return "unreadable"
-
-
-def signed_with(verdict: Record, key: str) -> bool:
-    """Is it signed with this key, whoever holds it and whatever name stands in it?"""
-    with tempfile.TemporaryDirectory() as t:
-        try:
-            data = base64.b64decode(key, validate=True)
-            kind = data[4:4 + int.from_bytes(data[:4], "big")].decode("ascii")
-            (Path(t) / "key.pub").write_text(f"{kind} {key}\n")
-            m = Memory(t, None)
-            m.trust("checker", Path(t) / "key.pub")
-            return m.signed_by(verdict, "checker")
-        except (VaultError, ValueError):
-            return False

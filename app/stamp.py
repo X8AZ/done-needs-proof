@@ -289,26 +289,23 @@ def header_time(header: bytes, merkle_root: bytes, least_work: float) -> int:
 
 
 class Headers:
-    """Where block headers come from: a file with one header per line (160 hex digits, and the block's number behind it if it is known),
-    or a block explorer with the Esplora interface. An explorer is told a block number and nothing else, only when the user names one, once for
+    """Where block headers come from: a file with one header per line (160 hex digits; a number behind it is not believed, because a header does not
+    hold its number), or a block explorer with the Esplora interface. If an explorer is named, it is asked, whatever the file says. It is told a block number and nothing else, only when the user names one, once for
     each question, and at most `most` times."""
 
     def __init__(self, file: str = "", explorer: str = "", timeout: float = 20, most: int = 1000):
         self.explorer, self.timeout, self.known, self.most = explorer.rstrip("/"), timeout, {}, most
-        self.heights: dict[bytes, int] = {}             # a header does not hold its number: only somebody who has the chain can say it
+        self.heights: dict[bytes, int] = {}             # as the explorer said just now: only somebody who has the chain knows a block's number
         self.asked: dict[tuple[bytes, int], bytes | OSError] = {}
         if explorer and urllib.parse.urlparse(explorer).scheme not in ("http", "https"):
             raise ValueError("the explorer must be an http(s) address")
-        header = b""
-        for word in open(file).read().split() if file else []:
-            if header and len(word) < 20:
-                self.heights[header[36:68]] = int(word)
-            else:
-                header = bytes.fromhex(word)
+        for line in open(file).read().splitlines() if file else []:
+            if words := line.split():
+                header = bytes.fromhex(words[0])
                 self.known[header[36:68]] = header
 
     def get(self, merkle_root: bytes, height: int) -> bytes | None:
-        if merkle_root in self.heights or not self.explorer:
+        if not self.explorer:
             return self.known.get(merkle_root)
         if (about := (merkle_root, height)) not in self.asked:
             try:

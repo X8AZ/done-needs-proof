@@ -13,7 +13,7 @@ from pathlib import Path
 
 from app.history import moment
 from app.verify import DRIFT, LATE, day, spans
-from vault.base import FIRST, Changed, VaultError, append_line, canonical, now, one_line, read_some, sha, write
+from vault.base import FIRST, Busy, Changed, VaultError, alone, append_line, canonical, now, one_line, read_some, sha, write
 from vault.seals import Sealer, SealError, Standing
 
 SLACK = 600             # seconds between a record and its seal, or by which a clock may be set back, that nobody is told about
@@ -134,12 +134,16 @@ def pin(text: str) -> tuple[int, str]:
 
 class Chain:
     """`only`: there is one chain of this name in a vault. Its history is then named after it and not after its first record, so that it
-    is noticed also when the whole chain was thrown away or started over."""
+    is noticed also when the whole chain was thrown away or started over. `at`: the lock of the vault it belongs to; a chain that is part of
+    nothing larger has its own."""
 
-    def __init__(self, folder: Path, name: str, sealer: Sealer, only: bool = False):
+    def __init__(self, folder: Path, name: str, sealer: Sealer, only: bool = False, at: Path | None = None):
         self.folder, self.name, self.sealer, self.only = Path(folder), name, sealer, only
-        self.file = self.folder / "records.jsonl"
+        self.file, self.at = self.folder / "records.jsonl", at or self.folder / "lock"
         self.unsealed: list[str] = []               # what went wrong with the seal of the last record that was added
+
+    def lock(self) -> Busy:
+        return Busy(self.at)
 
     def raws(self) -> list[bytes]:
         """A last line that was never finished (the machine stopped while writing) does not count and is written over."""
@@ -164,6 +168,7 @@ class Chain:
         return {"v": 1, "chain": self.name, "n": len(records) + 1, "ts": now(), "kind": kind, "body": body, "salt": secrets.token_hex(32),
                 "prev": records[-1].mark if records else FIRST}
 
+    @alone
     def add(self, draft: dict) -> Record:
         record = read(canonical(draft))
         raws = self.raws()
@@ -175,6 +180,7 @@ class Chain:
         self.unsealed = self.seal()
         return record
 
+    @alone
     def append(self, kind: str, body: dict) -> Record:
         return self.add(self.draft(kind, body))
 
@@ -185,6 +191,7 @@ class Chain:
         f = self.proof_file(n)
         return read_some(f, MOST_PROOF) if f.is_file() else b""
 
+    @alone
     def seal(self) -> list[str]:
         """Hand over what has no proof yet, and fetch better proofs. Returns what went wrong: the records are kept either way."""
         problems, raws, of = [], self.raws(), self.history()
@@ -208,8 +215,11 @@ class Chain:
 
     def check(self, seen: tuple[int, str] | None = None, given_up: frozenset[str] = frozenset()) -> tuple[list[Record | None], Findings]:
         """Every record's own form, number and link, and its seal; and whether the sealer sealed records of this history that are not
-        here. `given_up`: missing ones that the owner has accepted as gone."""
+        here. `given_up`: missing ones that the owner has accepted as gone. What is written last, the proofs, is read first, and what is written
+        first, the records, last: then nothing that is added at this moment looks like a loss."""
         found, out, before, wrong, broken = Findings(), [], FIRST, 0, False
+        proofs = self.folder / "proofs"
+        proven = [int(p.name) for p in proofs.iterdir() if re.fullmatch("[0-9]{6,9}", p.name)] if proofs.is_dir() else []
         raws, blocks, damaged, sealed = self.raws(), [], False, 0
         of, unprotected = self.history(), {}
         for n, raw in enumerate(raws, 1):
@@ -263,10 +273,8 @@ class Chain:
             found.gone = len(missing) - wrong
             which = "some records are gone" if broken else "the last records are gone"
             found.changed.append((len(raws) + 1, f"{which}: {found.gone} more were sealed than the {len(raws)} that are here"))
-        if not found.gone and (self.folder / "proofs").is_dir():
-            extra = [int(p.name) for p in (self.folder / "proofs").iterdir() if p.name.isdigit() and int(p.name) > len(raws)]
-            if extra:
-                found.changed.append((len(raws) + 1, f"the last records are gone: there are seals up to record {max(extra)}, and records up to {len(raws)}"))
+        if not found.gone and max(proven, default=0) > len(raws):
+            found.changed.append((len(raws) + 1, f"the last records are gone: there are seals up to record {max(proven)}, and records up to {len(raws)}"))
         if seen:
             n, mark = seen
             if n > len(raws):

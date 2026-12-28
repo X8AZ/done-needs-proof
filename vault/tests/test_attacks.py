@@ -21,7 +21,7 @@ from vault.base import VaultError, canonical
 from vault.chain import Findings
 from vault.done import REPEATED, Claims, check_file
 from vault.memory import Memory, ssh_keygen
-from vault.seals import Carried
+from vault.seals import Carried, SealedHistory
 from vault.sessions import Shared, Vault
 from vault.tests.conftest import line
 from vault.tests.test_done import COMMIT, a_session, claims, looking, older_claim, ROOT, stamped      # noqa: F401 (claims is a fixture)
@@ -80,7 +80,7 @@ def test_1_no_field_of_a_record_can_write_a_line_of_the_report(vault, claims, tm
         for out in (text, own):
             assert not any(x.startswith((FORGED.strip(), "Verdict: PASSED")) for x in only_plain(out)), (field, end)
         quoted = field in ("text", "repository") and end in ENDS[-2:]     # free text, which hides nothing once it stands in quotes
-        assert (found.code, theirs.code) == ((3, 0) if quoted else (1, 1)), (field, end)
+        assert (found.code, theirs.code) == ((3, 3 if field == "text" else 0) if quoted else (1, 1)), (field, end)     # 3: that signs in the words cannot be seen is said
         only_plain(found.text()), only_plain(theirs.text())
     lines = only_plain(cli(vault, "claim", "list", ok=1))
     assert not any(x.startswith((FORGED.strip(), "Verdict: PASSED")) for x in lines)
@@ -464,9 +464,10 @@ def test_22_a_block_is_called_by_the_number_that_was_looked_up(vault, claims, ca
     (tmp_path / "c.json").write_text(json.dumps(f))
     text, found = check_file(tmp_path / "c.json", Carried(explorer=calendar.url))
     assert "Bitcoin block 9, " in text and "block 3" not in text and found.code == 0
-    (tmp_path / "headers.txt").write_text("".join(h.hex() + "\n" for h in calendar.headers))                # headers, without their numbers
-    text = check_file(tmp_path / "c.json", Carried(headers=str(tmp_path / "headers.txt")))[0]
-    assert "Bitcoin block 3, " not in text and "its number was not looked up" in text
+    assert "Bitcoin block 9, " in Claims(looking(vault, calendar)).verify(1)[0]                             # the block is kept in the vault now, and not its number
+    vault.sealer = SealedHistory(vault.folder / "history", least_work=0)
+    text = Claims(vault).verify(1)[0]
+    assert "Bitcoin block 9, " not in text and "its number was not looked up" in text and Claims(vault).verify(1)[1].code == 0
 
 
 def test_16_who_replaced_a_claim_is_told(vault, claims, tmp_path):

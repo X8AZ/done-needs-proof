@@ -22,12 +22,12 @@
     python3 -m vault claim give N FILE             one claim with its proofs in one file, for somebody else
     python3 -m vault claim check FILE [--explorer URL] [--stamps FOLDER] [--checker KEY.pub] [--session FOLDER]     what that person runs
     python3 -m vault seal                          hand over to the sealed history whatever has no seal yet
-    python3 -m vault stamp [--send]                show what an outside stamp would send; --send sends exactly that (off unless switched on)
+    python3 -m vault stamp [--send]                show what an outside stamp would send; it stays as shown until --send sends it (off unless switched on)
     python3 -m vault memory save | show | check | cancel | load | verify | trust | checkers | distrust | accept-older     (each has --help)
     python3 -m vault connector --author NAME       the MCP server
 
-list, verify, claim list, claim verify and memory verify also take --explorer URL (asked for Bitcoin blocks by number, nothing else), --headers
-FILE and --stamps FOLDER.
+list, verify, claim list, claim verify and memory verify also take --explorer URL (asked for Bitcoin blocks by number, nothing else)
+and --stamps FOLDER.
 The vault is ~/.done-vault, or --vault FOLDER before the command, or DONE_VAULT.
 Exit code: 0 good; 1 something was changed; 2 it could not be done; 3 no sign of a change, but not all of it is protected.
 """
@@ -56,7 +56,7 @@ from vault.sessions import Shared, Vault, came_with, encode, known_values, lines
 
 
 def print(*text, **options) -> None:
-    """All that this program shows goes through here, so that nothing in it can hide or colour a line, whichever file it came from."""
+    """All that this program shows goes through here, so that nothing in it can hide, colour or forge a line, whichever file it came from."""
     builtins.print(*map(plain, text), **options)
 
 
@@ -82,7 +82,6 @@ def parser() -> argparse.ArgumentParser:
     cmd("close", "session", known=known)
     cmd("removed", "session")
     look = {"explorer": {"default": "", "help": "an Esplora block explorer, for example https://blockstream.info/api"},
-            "headers": {"default": "", "help": "a file with Bitcoin block headers, 160 hex digits each"},
             "stamps": {"action": "append", "default": [], "help": "a folder with a copy of the stamps that was kept somewhere else"}}
     cmd("list", **look)
     for name in ("verify", "read"):
@@ -121,6 +120,17 @@ def parser() -> argparse.ArgumentParser:
     return ap
 
 
+def sessions(vault: Vault) -> int:
+    for s in vault.sessions():
+        pieces = vault.pieces(s)
+        state = "KEY DESTROYED" if not vault.key_file(s).exists() else "open" if vault.is_open(s) else "closed"
+        print(f"{s}  {state}, {len(pieces)} pieces, {sum(r.body['size'] for r in pieces):,} bytes locked, {one_line(vault.source(s)['log'], 500) or 'path wiped'}")
+    if (found := vault.left_over()).changed:
+        print(found.text())
+        return found.code
+    return 0
+
+
 def scan(vault: Vault, a) -> int:
     locked = a.log in vault.sessions()
     if locked:
@@ -138,18 +148,27 @@ def scan(vault: Vault, a) -> int:
         for value, number in cleaner.numbers.items():
             firsts.setdefault(number, value)
         for number in sorted(shown):
-            print(f"#{number}  {shown[number].kind}, line {shown[number].line}: {encode(firsts[number]).decode('utf-8', 'replace')!r}")
+            print(f"#{number}  {shown[number].kind}, line {shown[number].line}: {quoted(encode(firsts[number]).decode('utf-8', 'replace'), 10**6)}")
     else:
         print(("" if locked else "Nothing was locked. ") + "Add --reveal to see the values themselves, on this screen only.")
     return 0
 
 
+def open_one(vault: Vault, log: str) -> str:
+    """The session that this log is being locked as, or nothing."""
+    with vault.lock(reading=True):
+        return next((s for s in vault.sessions() if vault.source(s)["log"] == log and vault.is_open(s)), "")
+
+
 def watch(vault: Vault, a) -> int:
     log = str(Path(a.log).expanduser().absolute())
-    session = next((s for s in vault.sessions() if vault.source(s)["log"] == log and vault.is_open(s)), "") or vault.start(log, a.form)
+    session = open_one(vault, log) or vault.start(log, a.form)
     print(f"Session {session}. New lines are locked every {a.every:g} seconds. Stop with Ctrl-C.", flush=True)
     try:
         while True:
+            if not vault.is_open(session):
+                print("The session was closed, so nothing more is locked.")
+                return 0
             added = vault.add(session, known=a.known)
             if added.pieces:
                 print(added.text(), flush=True)
@@ -232,6 +251,8 @@ def outside(vault: Vault, a) -> int:
     try:
         if not a.send:
             seal, to = vault.sealer.prepare(), replace(on, stamp="opentimestamps").stamper().calendars
+            if seal and (later := len(vault.sealer.rows) - seal.seq):
+                print(f"{later} newer row{'s' * (later > 1)} of the history {'are' if later > 1 else 'is'} not in this one. Once it is sent, the next one takes them.")
             if not seal:
                 print("There is nothing new to stamp." + (" --send asks after the stamps that are still waiting." if vault.sealer.stamps else ""))
                 return 0
@@ -252,6 +273,15 @@ def outside(vault: Vault, a) -> int:
     return 0
 
 
+def a_folder(vault: Vault, name: str) -> bool:
+    """Does this mean a shared session in a folder? Not if the vault has a session of that name: a folder with such a name can lie anywhere."""
+    if name not in vault.sessions():
+        return Path(name).is_dir()
+    if Path(name).is_dir():
+        print(f"This is session {name} of your vault. There is also a folder with this name here, and it was not looked at. For that one, write ./{name}", file=sys.stderr)
+    return False
+
+
 def run(a) -> int:
     if a.what == "tour":
         from vault.tour import tour
@@ -261,19 +291,20 @@ def run(a) -> int:
             raise VaultError(str(exc)) from None
     vault, look = Vault(a.vault), {}
     if hasattr(a, "explorer"):
-        look = {"explorer": a.explorer, "headers": a.headers, "kept": a.stamps}
+        look = {"explorer": a.explorer, "kept": a.stamps}
         if a.what == "claim" and a.claim == "check":
             text, found = check_file(a.file, Carried(**look), a.checker, a.session)
             print(f"{text}\n{found.text()}")
             return found.code
-        if a.what in ("claim", "list", "memory") or not Path(a.session).is_dir():
+        folder = a.what in ("verify", "read") and a_folder(vault, a.session)
+        if not folder:
             vault.sealer = SealedHistory(vault.folder / "history", **look)
     if a.what == "scan":
         return scan(vault, a)
     if a.what == "init":
         print(vault.init(a.recovery))
     elif a.what in ("verify", "read"):
-        shared = Shared(a.session, a.key, Carried(a.history or came_with(a.session), **look)) if Path(a.session).is_dir() else None
+        shared = Shared(a.session, a.key, Carried(a.history or came_with(a.session), **look)) if folder else None
         if a.what == "read":
             data = shared.read() if shared else vault.read(a.session, a.key or None)
             if sys.stdout.isatty():                     # a log can hold what a terminal obeys; a file or another program gets every byte
@@ -298,14 +329,14 @@ def run(a) -> int:
         if a.what == "claim":
             return claim(vault, a)
         if a.what == "stamp":
-            return outside(vault, a)
+            with vault.lock():
+                return outside(vault, a)
         if a.what == "connector":
             from vault.connector import server
             server(vault, a.author, a.limit).run()
         elif a.what == "add":
             log = str(Path(a.log).expanduser().absolute())
-            session = a.log if a.log in vault.sessions() else next((s for s in vault.sessions() if vault.source(s)["log"] == log and vault.is_open(s)), "")
-            session = session or vault.start(log, a.form)
+            session = a.log if a.log in vault.sessions() else open_one(vault, log) or vault.start(log, a.form)
             print(f"Session {session}\n{vault.add(session, known=a.known).text()}")
         elif a.what == "seal":
             if code := without_seal(vault.seal_waiting()):
@@ -314,13 +345,8 @@ def run(a) -> int:
         elif a.what == "close":
             print("\n".join([vault.close(a.session, a.known).text(), *vault.doubts(a.session), "Closed."]))
         elif a.what == "list":
-            for s in vault.sessions():
-                pieces = vault.pieces(s)
-                state = "KEY DESTROYED" if not vault.key_file(s).exists() else "open" if vault.is_open(s) else "closed"
-                print(f"{s}  {state}, {len(pieces)} pieces, {sum(r.body['size'] for r in pieces):,} bytes locked, {one_line(vault.source(s)['log'], 500) or 'path wiped'}")
-            if (found := vault.left_over()).changed:
-                print(found.text())
-                return found.code
+            with vault.lock(reading=True):
+                return sessions(vault)
         elif a.what == "removed":
             print("\n".join([summary(vault.removed(a.session)), *vault.doubts(a.session),
                              f"This is what the tool noticed. To search the locked session once more: python3 -m vault scan {a.session}"]))

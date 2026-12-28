@@ -99,7 +99,7 @@ FORMATS = [(kind, needles, re.compile(p)) for kind, needles, p in [
     ("webhook address", ("hooks.slack.com", "/api/webhooks/", "webhook.office.com", "hooks.zapier.com"),
      r"(?:hooks\.slack\.com/(?:services|workflows|triggers)/|/api/webhooks/|webhook\.office\.com/|hooks\.zapier\.com/hooks/catch/)([\w/@.-]{15,})"),
     ("Stripe key", ("_live_", "_test_", "whsec_"), B + r"(?:[sr]k_(?:live|test)_[A-Za-z0-9]{10,}|whsec_[\w+/=-]{16,})"),
-    ("API key (sk-)", ("sk-",), B + r"sk-(?=[\w-]*\d)[\w-]{18,}"),
+    ("API key (sk-)", ("sk-",), B + r"sk-(?=[\w-]{0,300}\d)[\w-]{18,}"),
     ("Google key", ("AIza", "ya29.", "GOCSPX-", "1//0", "AQ.A"),
      B + r"(?:AIza[\w-]{30,}|ya29\.[\w.-]{20,}|GOCSPX-[\w-]{20,}|1//0[\w-]{25,}|AQ\.A[\w-]{30,})"),
     ("Telegram bot token", (":AA",), B + r"\d{8,10}:AA[\w-]{30,}"),
@@ -109,7 +109,9 @@ FORMATS = [(kind, needles, re.compile(p)) for kind, needles, p in [
     ("Mailgun key", ("key-",), B + r"key-[0-9a-f]{32}(?![0-9a-f])"),
     ("Mailchimp key", ("-us",), B + r"[0-9a-f]{32}-us\d{1,2}(?!\w)"),
     ("Azure key", ("Q~",), B + r"[\w.~-]{3}\dQ~[\w.~-]{30,}"),
-    ("JSON web token", ("eyJ",), r"(?:ops_)?eyJ[\w-]{8,}(?:\.[\w-]{4,}={0,2}){1,4}|ops_eyJ[\w-]{20,}={0,2}"),
+    # Only the first eyJ of a run of such characters is tried, and nothing is tried twice: a page full of "eyJeyJeyJ" once took this for ever.
+    ("JSON web token", ("eyJ",), r"(?<![\w-])(?>[\w-]*?(?=(?:ops_)?eyJ))((?:ops_)?eyJ[\w-]{8,}+(?:\.[\w-]{4,}+={0,2}){1,4})"),
+    ("JSON web token", ("ops_eyJ",), r"(?<![\w-])(?>[\w-]*?(?=ops_eyJ))(ops_eyJ[\w-]{20,}+={0,2})"),
     ("service token", ("_", "-", "."), B + r"""(?:
         (?:npm|hf|gsk|r8|dckr_pat|dckr_oat|do[opr]_v1|shp(?:at|ss|ca|pa)|sbp|sb_secret|lin_api|lin_oauth|ntn|sntry[su]|ph[xc]|
         glsa|glc|figd|fig[ou]|pul|pscale_(?:tkn|pw|oauth)|lsv2_(?:pt|sk)|nfp|vc[pkair]|cfut|cfat|cfk|CCIPAT|bk[uc]a|rnd|rubygems|CLOJARS|
@@ -227,6 +229,13 @@ KEY_LINE = re.compile(r"^[\s>+|│\-\"']*(?:\d+[\t→:|]\s*)?(?:[A-Za-z0-9+/=]{4
 PUBLIC_BLOCK = re.compile(r"-----BEGIN (?:CERTIFICATE|[A-Z ]*PUBLIC KEY(?: BLOCK)?|PGP (?:SIGNATURE|MESSAGE)|SSH SIGNATURE|AGE ENCRYPTED FILE)[A-Z ]*-----.*?(?:-----END|\Z)", re.S)
 
 
+def lines_from(text: str, at: int):
+    """The lines from here on, up to one that is too long for a key: nobody has to read a whole log again for each beginning in it."""
+    while at < len(text) and (end := text.find("\n", at, at + 20_100) + 1 or (len(text) if len(text) - at <= 20_100 else 0)):
+        yield text[at:end]
+        at = end
+
+
 def key_blocks(text: str) -> list[tuple[int, int, bool]]:
     """(from, to, whether the block is still open at the end of the text)."""
     out, at = [], 0
@@ -237,7 +246,7 @@ def key_blocks(text: str) -> list[tuple[int, int, bool]]:
             at = end.end()
             continue
         at = stop = m.end()
-        for line in text[m.end():].splitlines(keepends=True):
+        for line in lines_from(text, m.end()):
             if not KEY_LINE.match(line.replace("\\n", "")) and stop > m.end():
                 break
             if stop == m.end() and not KEY_LINE.match(line.replace("\\n", "")):

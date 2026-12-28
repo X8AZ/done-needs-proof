@@ -8,8 +8,12 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import stat
+import threading
 import unicodedata
 from datetime import datetime, timezone
+from functools import wraps
 from pathlib import Path
 
 FIRST = "0" * 64
@@ -52,8 +56,10 @@ def write(path: Path, data: bytes, mode: int = 0o600) -> None:
 
 def read_some(path: str | Path, most: int) -> bytes:
     """A file that somebody else may have made: never read further than an honest one goes, and never wait for a pipe in a folder."""
-    with open(path, "rb") as f:
-        data = f.read(most + 1)
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NONBLOCK), "rb") as f:
+        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
+            raise VaultError(f"{one_line(path, 300)} is not an ordinary file, and it was not read")
+        data = b"".join(iter(lambda: f.read(1 << 20) if f.tell() <= most else b"", b""))    # as it comes: read(most) would take that much memory at once
     if len(data) > most:
         raise VaultError(f"{one_line(path, 300)} is longer than {most:,} bytes: this tool does not write such a file, and it was not read")
     return data
@@ -78,30 +84,108 @@ def append_line(path: Path, raw: bytes) -> None:
 
 
 class Busy:
-    """One writer at a time."""
+    """One at a time, among all programs that use this path. Who has it may take it again, so a step that takes it can be part of a larger one.
+    `reading`: nothing is written while it is held. Then it is no reason to stop if the lock itself cannot be written, as on a disk that is
+    read-only, and no folder is made for it."""
 
-    def __init__(self, path: Path):
-        self.path = path
+    held = threading.local()
+
+    def __init__(self, path: Path, reading: bool = False):
+        self.path, self.reading = Path(path), reading
 
     def __enter__(self):
-        self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        self.file = open(self.path, "a")
-        fcntl.flock(self.file, fcntl.LOCK_EX)
+        self.key, mine = os.path.realpath(self.path), self.held.__dict__
+        if self.key not in mine:
+            if not self.reading:
+                self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            try:
+                file = open(self.path, "a")
+            except OSError:
+                if not self.reading:
+                    raise
+                file = None
+            if file:
+                fcntl.flock(file, fcntl.LOCK_EX)
+            mine[self.key] = [0, file]
+        mine[self.key][0] += 1
         return self
 
     def __exit__(self, *_):
-        self.file.close()
+        mine = self.held.__dict__
+        mine[self.key][0] -= 1
+        if not mine[self.key][0]:
+            file = mine.pop(self.key)[1]
+            if file:
+                file.close()
 
 
-def plain(text) -> str:
-    """The last step before a terminal: lines stay lines, and nothing is left in them that a terminal would obey or hide."""
-    return "\n".join("".join(c for c in line if unicodedata.category(c) not in ("Cc", "Cf", "Cs", "Zl", "Zp")) for line in str(text).split("\n"))
+def alone(f):
+    """For a method that reads, decides and writes: nobody else reads or writes this vault in between. There is one lock for a whole vault, because
+    sessions, claims and memory are sealed in one history and speak of each other."""
+    @wraps(f)
+    def step(self, *args, **kwargs):
+        with self.lock():
+            return f(self, *args, **kwargs)
+    return step
+
+
+def still(f):
+    """For a method that only reads: nobody writes in between, so what it reads first and last fits together."""
+    @wraps(f)
+    def step(self, *args, **kwargs):
+        with self.lock(reading=True):
+            return f(self, *args, **kwargs)
+    return step
+
+
+# -- showing text --------------------------------------------------------------------------------------------------------------------------
+# Everything that is shown goes through plain(), as the last step before the screen or the connector. Text from a file or a person is put on one
+# line with one_line() before that, and into quotation marks with memory.quoted(). All three use visible(), so there is one list of signs.
+
+BLANK = "\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0\U0001d159"       # letters and signs by their class, and nothing to see on a screen
+HIDDEN = ("Cc", "Cf", "Cs", "Co", "Cn")
+GOES_ON = "  | "                     # begins each further line of a line with a quotation in it
+
+
+def visible(text: str) -> str:
+    """The same text with nothing in it that a screen would obey, hide or show as a blank that is no space."""
+    if text.isascii() and text.isprintable():
+        return text
+    out, above = [], 0
+    for c in text:
+        kind = unicodedata.category(c)
+        if c in BLANK or c in "\n\r\t\v\f\x85" or kind in ("Zs", "Zl", "Zp"):
+            c = " "
+        elif kind in HIDDEN or c == "\u034f" or 0x180B <= ord(c) <= 0x180F or 0xFE00 <= ord(c) <= 0xFE0F or 0xE0000 <= ord(c) <= 0xE0FFF:
+            continue
+        above = above + 1 if kind in ("Mn", "Me") else 0
+        if above < 5:                                       # a tower of accents would cover the lines above it
+            out.append(c)
+    return "".join(out)
 
 
 def one_line(text: str, most: int) -> str:
-    """Text from someone else, fit to be shown: one line, no control or invisible characters, not too long."""
-    text = "".join(" " if c in "\n\r\t\v\f\x85\u2028\u2029" else c for c in str(text))
-    text = "".join(c for c in text if unicodedata.category(c) not in ("Cc", "Cf", "Cs", "Co", "Cn") and not 0xFE00 <= ord(c) <= 0xFE0F
-                   and not 0xE0000 <= ord(c) <= 0xE0FFF)
-    text = re.sub(r"\s+", " ", text).strip()
+    """Text from someone else, fit to be shown: one line, no control, invisible or blank-looking characters, not too long."""
+    text = " ".join(visible(str(text)).split())
     return text if len(text) <= most else text[:most - 3] + "..."
+
+
+def plain(text) -> str:
+    """The last step before a screen. Lines stay lines, with nothing hidden in them. A line with a quotation in it is broken here, at the width of the
+    screen (COLUMNS, or the terminal's own, or 80), and each further line begins with a mark. If the screen broke it, whoever wrote the text could
+    choose what stands at the start of a line, and make it look like one of ours. Doing it twice changes nothing."""
+    width = max(shutil.get_terminal_size((80, 24)).columns, 20) - 1
+    return "\n".join(part for line in map(visible, str(text).split("\n")) for part in (broken(line, width) if '"' in line else [line]))
+
+
+def broken(line: str, width: int) -> list[str]:
+    out, at, room = [], 0, width
+    while at < len(line) or not out:
+        used, end = 0, at
+        while end < len(line) and used + (size := 2 if unicodedata.east_asian_width(line[end]) in ("W", "F") else 1) <= room:
+            used, end = used + size, end + 1
+        if end < len(line) and (space := line.rfind(" ", at, end + 1)) > (at + end) // 2 and line[at:space].strip():
+            end = space                                     # better between two words, if there is a place for that in the second half
+        out.append(GOES_ON * bool(out) + line[at:end])
+        at, room = end + (line[end:end + 1] == " "), width - len(GOES_ON)
+    return out

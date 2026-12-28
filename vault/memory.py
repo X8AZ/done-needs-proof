@@ -12,6 +12,7 @@ What is loaded is data that earlier sessions left behind. It is shown as quoted 
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -20,10 +21,12 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import unicodedata
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
-from vault.base import Busy, Changed, VaultError, canonical, now, one_line, read_some, sha, write
+from vault.base import Busy, Changed, VaultError, alone, canonical, now, one_line, plain, read_some, sha, still, visible, write
 from vault.chain import Chain, Findings, Record, pin
 from vault.redact import Cleaner, find, forms
 from vault.seals import Sealer
@@ -33,8 +36,11 @@ NAMESPACE = "done-vault-memory"         # a signature made for something else do
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._@+-]{0,59}")
 MOST_LESSON, MOST_LINK, LIMIT, LEAST = 600, 300, 6000, 1200
 MOST_BYTES = 1.5                        # bytes for each of those characters, so that a lesson of picture signs does not fill the index
+MOST_WHY = 400                          # characters: a reason of 300, and who gave it
 LONG_LINE = 400                         # bytes
+MOST_EVIDENCE = 256 << 20               # bytes of a file that is compared
 MOST_WAITING = 100                      # unchecked lessons of one author, so that nobody can flood a memory that never forgets
+UNREADABLE = "unreadable"
 FACT, UNCHECKED, FAILED, DISPUTED, CANCELLED, SHAKY = "fact", "not checked", "failed its check", "disputed", "cancelled", "not safe to use"
 
 
@@ -45,12 +51,37 @@ def person(name: str) -> str:
     return name
 
 
-def public_key(path: str | Path) -> list[str]:
-    """An SSH public key file, as [kind, key, comment]."""
+def public_key(path: str | Path) -> tuple[str, str]:
+    """An SSH public key file, as (kind, key). The comment in it is not used: anybody can write any name there."""
     words = read_some(path, 1 << 16).decode("utf-8", "replace").split("\n")[0].split(None, 2)
-    if len(words) < 2 or not re.fullmatch(r"(?:sk-)?(?:ssh-|ecdsa-)[\w@.-]+", words[0]):
+    if len(words) < 2 or not kind_of(words[1]) or words[0] != kind_of(words[1]):
         raise VaultError(f"{path} is not an SSH public key (a file that ends in .pub)")
-    return [*words, ""][:3]
+    return words[0], words[1]
+
+
+def kind_of(key: str) -> str:
+    """What the key itself says that it is, such as ssh-ed25519; "" if it is no SSH key."""
+    try:
+        data = base64.b64decode(key, validate=True)
+        kind = data[4:4 + int.from_bytes(data[:4], "big")].decode("ascii")
+    except ValueError:
+        return ""
+    return kind if re.fullmatch(r"(?:sk-)?(?:ssh-|ecdsa-)[A-Za-z0-9@.-]{1,60}", kind) else ""
+
+
+def signed_with(record: Record, key: str) -> bool:
+    """Is it signed with this one key, whoever holds it and whatever name stands in it? ssh-keygen gets to see no other key and no name."""
+    if not record.sig or not kind_of(key):
+        return False
+    unsigned = json.loads(record.raw)
+    unsigned.pop("sig")
+    with tempfile.TemporaryDirectory() as t:
+        sig, one = Path(t) / "sig", Path(t) / "key"
+        sig.write_text(record.sig)
+        one.write_text(f'checker namespaces="{NAMESPACE}" {kind_of(key)} {key}\n')
+        p = subprocess.run([ssh_keygen(), "-Y", "verify", "-f", str(one), "-I", "checker", "-n", NAMESPACE, "-s", str(sig)],
+                           input=canonical(unsigned), capture_output=True, timeout=60)
+    return p.returncode == 0
 
 
 def same_person(a: str, b: str) -> bool:
@@ -97,11 +128,15 @@ class Lesson:
 class Memory:
     def __init__(self, folder: str | Path, sealer: Sealer):
         self.folder = Path(folder)
-        self.chain = Chain(self.folder / "memory", "memory", sealer)
+        self.chain = Chain(self.folder / "memory", "memory", sealer, at=self.folder / "lock")
         self.trusted = self.folder / "checkers"             # in the "allowed signers" form of ssh-keygen
         self.signatures: dict[tuple, bool] = {}             # checked once in the life of this object
         self.unreadable = 0
         self.unread: list[str] = []                         # files with known secrets that could not be read for the last thing written here
+
+    def lock(self, reading: bool = False) -> Busy:
+        """The one lock of the vault, as in Vault.lock."""
+        return Busy(self.folder / "lock", reading)
 
     # -- what this machine remembers, outside the vault, so that an older copy of the whole vault is noticed --
 
@@ -135,11 +170,13 @@ class Memory:
         except OSError:
             return False
 
+    @still
     def held(self) -> Findings:
         """The chain against its seals and against what this machine has seen."""
         r = self.remembered()
         return self.chain.check(pin(r["seen"]) if r else None, frozenset(r.get("given up", ())))[1]
 
+    @alone
     def accept_older(self) -> str:
         """After an older copy was put back on purpose."""
         missing = self.chain.missing()
@@ -151,18 +188,20 @@ class Memory:
 
     # -- who may check --
 
+    @alone
     def trust(self, name: str, key_file: str | Path) -> str:
         """Only the owner does this. There is deliberately no way to do it through the connector."""
-        name, words = person(name), public_key(key_file)
+        name, (kind, new) = person(name), public_key(key_file)
         if " " in name:
             raise VaultError("a checker's name must be one word, for example bob or bob@example.org")
         for other, key in self.checkers().items():
-            if same_person(other, name) or key == words[1]:
+            if same_person(other, name) or key == new:
                 raise VaultError(f"that name or key is trusted already, as {other}")
         old = self.trusted.read_text() if self.trusted.exists() else ""
-        write(self.trusted, f'{old}# {name} trusted since {now()[:10]}\n{name} namespaces="{NAMESPACE}" {words[0]} {words[1]}\n'.encode())
+        write(self.trusted, f'{old}# {name} trusted since {now()[:10]}\n{name} namespaces="{NAMESPACE}" {kind} {new}\n'.encode())
         return f"{name} may now check lessons that somebody else wrote."
 
+    @alone
     def distrust(self, name: str) -> str:
         """Every verdict made with this key stops counting. The name can then be given a new key."""
         if name not in self.checkers():
@@ -177,8 +216,19 @@ class Memory:
         return {name: dates.get(name, "nobody wrote down when") for name in self.checkers()}
 
     def checkers(self) -> dict[str, str]:
-        rows = [line.split() for line in self.trusted.read_text().splitlines() if line.strip()] if self.trusted.exists() else []
-        return {r[0]: r[3] for r in rows if len(r) == 4}
+        """{name: key}. This is the only place that reads the list, and a line that `trust` does not write stops everything that rests on it: whoever
+        looks at the list and whatever checks a signature must never see two different ones."""
+        out: dict[str, str] = {}
+        for n, line in enumerate(self.trusted.read_text("utf-8", "replace").split("\n") if self.trusted.exists() else [], 1):
+            if not line or re.fullmatch(r"# \S{1,60} trusted since \d{4}-\d\d-\d\d", line):
+                continue
+            m = re.fullmatch(rf'(\S{{1,60}}) namespaces="{NAMESPACE}" (\S+) (\S+)', line)
+            if not m or not NAME.fullmatch(m[1]) or not kind_of(m[3]) or kind_of(m[3]) != m[2] or m[3] in out.values() or any(same_person(m[1], x) for x in out):
+                raise VaultError(f"line {n} of the list of trusted checkers is not one that this tool writes, or names a checker or a key twice. Somebody may have added "
+                                 f"a key by hand. No verdict is looked at until it is gone. Look at {self.trusted}, take the line out, and trust the checker again "
+                                 "with: python3 -m vault memory trust NAME KEY.pub")
+            out[m[1]] = m[3]
+        return out
 
     def sign(self, draft: dict, key: str | Path) -> dict:
         with tempfile.TemporaryDirectory() as t:
@@ -193,37 +243,28 @@ class Memory:
         checkers = self.checkers()
         if not record.sig or name not in checkers:
             return False
-        about = record.raw, name, checkers[name]
+        about = record.raw, checkers[name]
         if about not in self.signatures:
-            self.signatures[about] = self.verify_signature(record, name)
+            self.signatures[about] = signed_with(record, checkers[name])
         return self.signatures[about]
-
-    def verify_signature(self, record: Record, name: str) -> bool:
-        unsigned = json.loads(record.raw)
-        unsigned.pop("sig")
-        with tempfile.TemporaryDirectory() as t:
-            f = Path(t) / "sig"
-            f.write_text(record.sig)
-            p = subprocess.run([ssh_keygen(), "-Y", "verify", "-f", str(self.trusted), "-I", name, "-n", NAMESPACE, "-s", str(f)],
-                               input=canonical(unsigned), capture_output=True, timeout=60)
-        return p.returncode == 0
 
     # -- writing --
 
+    @alone
     def add(self, make) -> Record:
         """`make` gives the draft of the next block. Nothing is written on top of a memory that does not hold."""
-        with Busy(self.folder / "memory" / "lock"):
-            found = self.held()
-            if found.changed:
-                raise Changed("nothing was saved, because the memory was changed:\n" + found.text())
-            made = self.chain.add(make())
-            self.remember()
-            return made
+        found = self.held()
+        if found.changed:
+            raise Changed("nothing was saved, because the memory was changed:\n" + found.text())
+        made = self.chain.add(make())
+        self.remember()
+        return made
 
     def known(self) -> tuple[str, ...]:
         values, self.unread = named_secrets(self.folder)
         return values
 
+    @alone
     def save(self, lesson: str, evidence: str, author: str, builds_on=(), replaces: str = "") -> Record:
         known = self.known()
         author, lesson, link = person(author), tidy(lesson, known), link_of(evidence, known)
@@ -236,10 +277,11 @@ class Memory:
         settled = {r.body.get("about") for r in records if r.kind != "lesson"}
         if sum(r.kind == "lesson" and r.mark not in settled and same_person(str(r.body.get("author")), author) for r in records) >= MOST_WAITING:
             raise VaultError(f"{MOST_WAITING} lessons by {author} wait for a check already. Have some of them checked first")
-        body = {"lesson": lesson, "evidence": {"link": link, "fingerprint": self.fingerprint_of(link, True)}, "author": author,
+        body = {"lesson": lesson, "evidence": {"link": link, "fingerprint": self.seen_now(link)}, "author": author,
                 "builds on": [self.find(b).mark for b in builds_on], "replaces": self.find(replaces).mark if replaces else ""}
         return self.add(lambda: self.chain.draft("lesson", body))
 
+    @alone
     def judge(self, block: str, verdict: str, checker: str, key: str | Path, how: str, cancels: str = "", keeps: str = "") -> Record:
         """The checker's own step, with the checker's own key. If the lesson is meant to replace another one, a checker who passes it
         has to say what happens to that one: `cancels` ends it for good, `keeps` does not."""
@@ -252,8 +294,8 @@ class Memory:
             raise VaultError(f"{checker} is not a trusted checker. The owner adds one with: python3 -m vault memory trust NAME KEY.pub")
         if lesson.cancelled:
             raise VaultError("this lesson is cancelled; write a new one instead")
-        if not how:
-            raise VaultError("say in a few words how it was checked")
+        if not 0 < len(how) <= MOST_LINK:
+            raise VaultError(f"say in a few words how it was checked, in at most {MOST_LINK} characters")
         if verdict == "passed" and self.moved(lesson.link, lesson.fingerprint):
             raise VaultError(f"the evidence {lesson.link} is not what it was when the lesson was written")
         if (cancels or keeps) and (verdict == "failed" or not lesson.old or str(cancels or keeps) != str(lesson.old) or cancels and keeps):
@@ -263,18 +305,22 @@ class Memory:
                              f"Is that one wrong? Then add --cancels {lesson.old}: it is cancelled for good.\nIf it is right, add --keeps {lesson.old}, and pass block "
                              f"{lesson.old} again if it had been a fact.")
         body = {"about": r.mark, "lesson": lesson.text, "evidence": {"link": lesson.link, "fingerprint": lesson.fingerprint},
-                "author": lesson.author, "builds on": lesson.builds_on, "replaces": lesson.replaces, "verdict": verdict, "checker": checker, "how": how[:MOST_LINK],
-                "evidence seen": self.fingerprint_of(lesson.link, True), "cancels": lesson.replaces if cancels else ""}
+                "author": lesson.author, "builds on": lesson.builds_on, "replaces": lesson.replaces, "verdict": verdict, "checker": checker, "how": how,
+                "evidence seen": self.seen_now(lesson.link), "cancels": lesson.replaces if cancels else ""}
         made = self.add(lambda: self.sign(self.chain.draft("verdict", body), key))
         if not self.signed_by(made, checker):
             raise VaultError(f"the block was written, but {key} is not the key that is trusted for {checker}, so it does not count")
         return made
 
+    @alone
     def cancel(self, block: str, reason: str, by: str, key: str | Path = "") -> Record:
-        """With a trusted checker's key: for good. Without: the lesson stops loading until a checker passes it again."""
-        body = {"about": self.find(block).mark, "reason": tidy(reason, self.known())[:MOST_LINK], "by": person(by)}
-        if not body["reason"]:
-            raise VaultError("say why")
+        """With a trusted checker's key: for good. Without: the lesson stops loading until a checker passes it again. Anybody may do that, but not in
+        the name of a checker."""
+        body = {"about": self.find(block).mark, "reason": tidy(reason, self.known()), "by": person(by)}
+        if not 0 < len(body["reason"]) <= MOST_LINK:
+            raise VaultError(f"say why, in at most {MOST_LINK} characters")
+        if not key and (name := next((x for x in self.checkers() if same_person(x, body["by"])), "")):
+            raise VaultError(f"{name} is a trusted checker, so nothing is written in that name without the checker's key (--key). Object in your own name")
         made = self.add(lambda: self.sign(self.chain.draft("cancel", body), key) if key else self.chain.draft("cancel", body))
         if key and not self.signed_by(made, body["by"]):
             raise VaultError(f"the block was written, but {key} is not the key that is trusted for {body['by']}. It counts as an objection, not as the end: "
@@ -291,6 +337,7 @@ class Memory:
 
     # -- reading --
 
+    @still
     def look(self, block: str) -> tuple[Record, Lesson]:
         r = self.find(block)
         if r.mark not in (lessons := self.state()):
@@ -298,15 +345,17 @@ class Memory:
         return r, lessons[r.mark]
 
     def fingerprint_of(self, link: str, make: bool = False) -> str:
-        """For evidence that is an ordinary file on this machine; "" for anything else. Records can be read without a key, and a plain
+        """For evidence that is an ordinary file on this machine; UNREADABLE if something is there that is not, or is too big; "" if nothing is there. Records can be read without a key, and a plain
         fingerprint of a short file could be guessed from, so it is keyed with a secret kept with the other keys."""
         path = path_of(link)
+        if not path:
+            return UNREADABLE if any(map(there, names_in(link))) else ""
         try:
-            if not path or path.resolve().parts[1:2] in (("proc",), ("sys",), ("dev",)) or not stat.S_ISREG(path.stat().st_mode) or path.stat().st_size > 256 << 20:
-                return ""
-            data = path.read_bytes() if path.stat().st_size else b""
-        except (OSError, ValueError, RuntimeError):
-            return ""
+            if path.resolve().parts[1:2] in (("proc",), ("sys",), ("dev",)):
+                return UNREADABLE
+            data = read_some(path, MOST_EVIDENCE)
+        except (OSError, ValueError, RuntimeError, VaultError):
+            return UNREADABLE
         key = self.folder / "keys/evidence.key"
         if make and not key.exists():
             with Busy(self.folder / "lock"):
@@ -314,9 +363,15 @@ class Memory:
                     write(key, secrets.token_hex(32).encode())
         return salted(key.read_text(), data) if key.exists() else "no key"
 
+    def seen_now(self, link: str) -> str:
+        """What a new block says about its evidence: "" if nobody will be able to compare it later, and remarks() says so."""
+        return "" if (now := self.fingerprint_of(link, True)) == UNREADABLE else now
+
     def moved(self, link: str, before: str) -> str:
         """Why the evidence no longer counts: it is a file on this machine and not the same any more. A file that is not here says nothing."""
         now = self.fingerprint_of(link) if before else ""
+        if now == UNREADABLE:
+            return "its evidence is there, but cannot be compared: it is too big, cannot be read, or is no ordinary file any more"
         if now == "no key":
             return "its evidence cannot be compared, because keys/evidence.key is missing"
         return "its evidence has changed since it was checked" if now and now != before else ""
@@ -330,6 +385,8 @@ class Memory:
             try:
                 if r.kind == "lesson":
                     ev = b["evidence"]
+                    if len(str(b["lesson"])) > MOST_LESSON or len(str(ev["link"])) > MOST_LINK:
+                        raise TypeError                     # never longer than what is shown of it
                     new = Lesson(r, str(b["lesson"]), str(ev["link"]), str(ev["fingerprint"]), str(b["author"]), list(b["builds on"]), str(b["replaces"]), unsealed=bare)
                     if not NAME.fullmatch(new.author):
                         raise TypeError                     # the tool never writes such a name: it is there to look like something else
@@ -352,10 +409,12 @@ class Memory:
                                 if about.status == FACT:    # a lesson that is itself not safe to use cancels nothing: the other one stays disputed
                                     old.cancelled = f"corrected by block {about.record.n}"
                 elif r.kind == "cancel" and (about := lessons.get(b["about"])):
-                    if self.signed_by(r, str(b["by"])):
-                        about.cancelled = about.cancelled or f"by {one_line(b['by'], 60)}: {one_line(b['reason'], 100)}"
+                    if not NAME.fullmatch(b["by"]) or len(b["reason"]) > MOST_LINK:
+                        raise TypeError
+                    if self.signed_by(r, b["by"]):
+                        about.cancelled = about.cancelled or f"by {b['by']}: {b['reason']}"
                     else:
-                        about.object(f"by {one_line(b['by'], 60)}: {one_line(b['reason'], 100)}")
+                        about.object(f"by somebody who called himself {b['by']} and did not sign: {b['reason']}")
             except (KeyError, TypeError, AttributeError, ValueError):
                 self.unreadable += 1                        # a block that says nothing readable changes nothing
         for lesson in lessons.values():                     # what a lesson builds on always stands before it, so one round is enough
@@ -386,6 +445,7 @@ class Memory:
             else:
                 lesson.status = FACT
 
+    @still
     def check(self, seen: str = "") -> Findings:
         found = self.held()
         if seen:
@@ -394,6 +454,7 @@ class Memory:
             self.remember()
         return found
 
+    @still
     def verify(self, seen: str = "") -> Findings:
         """The same, with what only a look at each block shows."""
         found = self.check(seen)
@@ -415,17 +476,23 @@ class Memory:
             if (base := lessons.get(mark)) is None or base.status != FACT:
                 out.append(f"It builds on block {n or '?'}, which is {base.status if base else 'missing'}. As long as that is so, it does not load, passed or not.")
         for x in lessons.values():
-            if x.record.n != lesson.record.n and bare_words(x.text) == bare_words(lesson.text) and x.status not in (FACT, UNCHECKED):
-                out.append(f"The same words are in memory as block {x.record.n}, which is {x.status}{': ' + quoted(x.why, 160) if x.why else ''}.")
+            if x.record.n != lesson.record.n and x.status not in (FACT, UNCHECKED) and (same := alike(x.text, lesson.text)):
+                out.append(f"{same} are in memory as block {x.record.n}, which is {x.status}{': ' + quoted(x.why, MOST_WHY) if x.why else ''}.")
         if not (lesson.at_check or lesson.fingerprint):
-            out.append("Its evidence is not a file on this machine, so nobody will notice if the evidence changes.")
+            out.append("Its evidence is not a file on this machine that can be compared, so nobody will notice if the evidence changes.")
+        if len(those := alphabets(lesson.text)) > 1:
+            out.append(MIXED.format(' and '.join(those)))
         return out
 
+    @still
     def show(self, block: str) -> str:
-        """All there is to know about one lesson, for the person who checks it."""
+        """All there is to know about one lesson, for the person who checks it. As with load(): nothing is shown of a memory that does not hold."""
+        if (found := self.check()).changed:
+            raise Changed("NOT SHOWN. This is not the memory that was saved, so nothing in it can be used.\n" + found.text())
         _, x = self.look(block)
         return "\n".join([line_of(x), *self.remarks(x, self.state())])
 
+    @still
     def load(self, limit: int = LIMIT, about: str = "", others: bool = False, seen: str = "") -> str:
         """The short text for the start of a session, at most `limit` bytes. First the chain is checked: if it does not hold, nothing
         is loaded. `others` adds the lessons that are NOT facts, apart and labelled."""
@@ -452,10 +519,18 @@ class Memory:
         if self.unreadable:
             top.append(f"{self.unreadable} blocks were not written by this tool and are ignored.")
         trusted, before = {f"{name} {sha(key.encode()).hex()[:16]}": name for name, key in self.checkers().items()}, self.remembered().get("checkers")
-        since = self.since()
+        since, unsaid = self.since(), []
+        fresh = [t for t in trusted if before and t not in before]
+        said = []
+        for t in [*fresh, *(t for t in trusted if t not in fresh)]:                     # the new ones first, and none is left out without a word
+            one = f"{trusted[t]} (since {since[trusted[t]]}{', NEW since the last load' if t in fresh else ''})"
+            if len(", ".join([*said, one])) <= 240 and not unsaid:
+                said.append(one)
+            else:
+                unsaid.append(t)
         if trusted:
-            top.append(one_line("Checkers trusted here: " + ", ".join(
-                f"{name} (since {since[name]}{', NEW since the last load' if before and t not in before else ''})" for t, name in trusted.items()), 300))
+            top.append("Checkers trusted here: " + ", ".join(said) + (f", and {len(unsaid)} more, {sum(t in fresh for t in unsaid)} of them NEW. See them all: python3 -m vault memory "
+                                                                      "checkers" if unsaid else ""))
         end = [f"Kept apart, NOT facts: {apart or 'none'}."]
         if held := [x.record.n for x in lessons if x.status == DISPUTED and x.passed_once]:
             end.append(f"Had passed their check, then somebody objected; a checker has to look again: {numbers(held)}.")
@@ -467,29 +542,71 @@ class Memory:
             if i and group:
                 lines.append(f"--- {mark}: from here on NOT facts ---")
                 room -= len(lines[-1]) + 1
-            fit = choose([len(line_of(x).encode()) + 1 for x in group], room)
-            lines += [line_of(x) for x, yes in zip(group, fit) if yes]
+            rows = [plain(line_of(x)) for x in group]               # as they will be shown, with the marks where a line is broken
+            fit = choose([len(row.encode()) + 1 for row in rows], room)
+            lines += [row for row, yes in zip(rows, fit) if yes]
             out += [x.record.n for x, yes in zip(group, fit) if not yes]
-            room -= sum(len(line_of(x).encode()) + 1 for x, yes in zip(group, fit) if yes)
+            room -= sum(len(row.encode()) + 1 for row, yes in zip(rows, fit) if yes)
         if out:
             end.insert(0, f"{len(out)} more did not fit: {numbers(out)}. Ask for them by number or by a word they are about, or with a larger limit.")
-        if not self.remember(checkers=sorted(trusted)):
+        if not self.remember(checkers=sorted(t for t in trusted if t not in fresh or t not in unsaid)):
             end.append("This machine could not write down which block it has seen, so it will not notice if later blocks are cut off.")
         text = "\n".join([*top, f"--- {mark} begins ---", *lines, f"--- {mark} ends ---", *end])
         return clip(text, limit)
 
 
 def quoted(text: str, most: int) -> str:
-    """JSON quoting, so that no text can end its own quotation."""
-    return json.dumps(one_line(text, most), ensure_ascii=False)
+    """JSON quoting, so that no text can end its own quotation. If it is too long, that is said outside the quotation marks."""
+    whole = one_line(text, 10**9)
+    return json.dumps(whole[:most], ensure_ascii=False) + " (cut short)" * (len(whole) > most)
 
 
 def size(text: str) -> int:
     return len(quoted(text, 10**6).encode())
 
 
+@lru_cache(10_000)
 def bare_words(text: str) -> str:
     return " ".join(re.findall(r"\w+", text.lower()))
+
+
+# Letters of other alphabets, and signs, that look like a small Latin letter or a digit on a screen. Capitals are made small first.
+LOOK = str.maketrans({c: small for small, others in {
+    "a": "\u0430\u03b1\u0251", "b": "\u0432\u03b2\u044c", "c": "\u0441\u03f2", "d": "\u0501", "e": "\u0435\u03b5", "g": "\u0261", "h": "\u04bb\u043d\u03b7", "j": "\u0458",
+    "k": "\u043a\u03ba", "l": "\u0456\u04cf\u03b9\u0131i1|", "m": "\u043c", "o": "\u043e\u03bf0", "p": "\u0440\u03c1", "q": "\u051b", "s": "\u0455", "t": "\u0442\u03c4", "u": "\u03bc\u03c5",
+    "v": "\u03bd", "w": "\u051d", "x": "\u0445\u03c7", "y": "\u0443"}.items() for c in others})
+
+
+@lru_cache(10_000)
+def looks(text: str) -> str:
+    """The text as an eye takes it in: without accents, capitals and punctuation, and with look-alike letters as one."""
+    text = "".join(c for c in unicodedata.normalize("NFKD", visible(text)).casefold() if unicodedata.category(c) != "Mn")
+    return bare_words(text.translate(LOOK)).replace("rn", "m")
+
+
+def alike(a: str, b: str) -> str:
+    """"The same words", "Words that look the same", or "" if they are others. A letter that is not Latin and not in the list above counts as any letter,
+    if at least half of the rest is the same: no list of look-alikes is complete."""
+    if (x := bare_words(a)) and x == bare_words(b):
+        return "The same words"
+    x, y = looks(a), looks(b)
+    if not x or len(x) != len(y) or x != y and x.isascii() == y.isascii() == True:      # noqa: E712
+        return ""
+    odd = [(p, q) for p, q in zip(x, y) if p != q]
+    good = all(p.isascii() != q.isascii() and " " not in (p, q) for p, q in odd) and len(odd) * 2 <= len(x)
+    return "Words that look the same" if good else ""
+
+
+MIXED = "Its letters come from more than one alphabet ({}). One that looks like another can hide in it: compare it letter by letter if that matters."
+
+
+def alphabets(text: str) -> list[str]:
+    """Which alphabets stand together within single words, if any do. Whole words of another language are nothing to wonder about."""
+    for word in re.findall(r"[^\W\d_]+", visible(text)):
+        those = sorted({unicodedata.name(c, "UNKNOWN").split()[0] for c in word if not c.isascii() or c.isalpha()} - {"FEMININE", "MASCULINE", "MICRO"})
+        if len(those) > 1 and not set(those) <= {"CJK", "HIRAGANA", "KATAKANA", "KATAKANA-HIRAGANA"}:
+            return those
+    return []
 
 
 def numbers(ns: list[int]) -> str:
@@ -517,7 +634,7 @@ def line_of(x: Lesson) -> str:
         checkers = ", ".join(f"{c} (block {r.n})" for c, (_, r) in x.verdicts.items())
         return f"[{x.record.n}] {text} {who}, checked by {checkers}, evidence {link}{more}"
     more += f", meant to replace block {x.old}" if x.old else ""
-    return f"[{x.record.n}] {x.status.upper()}{': ' + quoted(x.why, 160) if x.why else ''}. {text} {who}, evidence {link}{more}"
+    return f"[{x.record.n}] {x.status.upper()}{': ' + quoted(x.why, MOST_WHY) if x.why else ''}. {text} {who}, evidence {link}{more}"
 
 
 def clip(text: str, limit: int) -> str:
@@ -545,10 +662,22 @@ def link_of(evidence: str, known: tuple[str, ...] = ()) -> str:
     return link
 
 
-def path_of(link: str) -> Path | None:
-    """The file on this machine that a link means: FILE, file://FILE, FILE#part, FILE:LINE or FILE:LINE-LINE."""
+def names_in(link: str) -> tuple[str, str, str]:
+    """The files that a link may mean: FILE, file://FILE, FILE#part, FILE:LINE or FILE:LINE-LINE."""
     whole = str(link).removeprefix("file://")
-    for name in (whole, whole.split("#")[0], re.sub(r"(?::\d+(?:-\d+)?){1,2}$", "", whole.split("#")[0])):
+    return whole, whole.split("#")[0], re.sub(r"(?::\d+(?:-\d+)?){1,2}$", "", whole.split("#")[0])
+
+
+def there(name: str) -> bool:
+    try:
+        return bool(name) and Path(name).is_absolute() and os.path.lexists(name)
+    except (OSError, ValueError):
+        return False
+
+
+def path_of(link: str) -> Path | None:
+    """The file on this machine that a link means."""
+    for name in names_in(link):
         try:
             if name and Path(name).expanduser().is_file():
                 return Path(name).expanduser()
@@ -562,5 +691,5 @@ def full_path(link: str) -> str:
     path, whole = path_of(link), str(link).removeprefix("file://")
     if not path:
         return str(link)
-    name = next(n for n in (whole, whole.split("#")[0], re.sub(r"(?::\d+(?:-\d+)?){1,2}$", "", whole.split("#")[0])) if Path(n).expanduser() == path)
+    name = next(n for n in names_in(link) if Path(n).expanduser() == path)
     return f"{path.absolute()}{whole[len(name):]}"
