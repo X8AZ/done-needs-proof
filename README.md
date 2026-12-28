@@ -40,6 +40,7 @@ so a wider count gives a different number for a reason you can see rather than a
 | `.github/workflows/done-check.yml` | Runs the checker on every pull request |
 | `tests/` | Tests for the checker |
 | `examples/lmfit_1072/` | Worked example: the method run once on a public research codebase, with its limits |
+| `audit/` | An audit of 137,777 public repositories: what their agent instruction files say about proof ([results](audit/RESULTS.md)), with the tools and data |
 | `examples/board_review_log.json` | The review log behind the numbers above, stripped to ticket ids and verdicts |
 
 ## Try it (2 minutes)
@@ -48,9 +49,9 @@ so a wider count gives a different number for a reason you can see rather than a
 python done_check.py
 ```
 
-Expected: `PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5` and exit code 0. Break something, for example
-change an `expect` value in `claims.json`, and it fails with the reason. Two of those five claims re-count the headline
-numbers above, so the figure this project argues from is itself re-checked on every run.
+Expected: `PASS 9   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 9` and exit code 0 (about two minutes; needs `pytest`). Break something, for example
+change an `expect` value in `claims.json`, and it fails with the reason. Two of those nine claims re-count the headline
+numbers above, and three re-count the audit's figures, so the figure this project argues from is itself re-checked on every run.
 
 A claim looks like this:
 
@@ -62,8 +63,8 @@ A claim looks like this:
 
 ## Status
 
-Version 0.1, extracted from a working private system. Planned: an audit of public agent instruction files for what
-they say about testing, a measured trial on three public research codebases (agents work real open issues with the skill off and on, graded by each repository's own held-out test suite), and published before/after results.
+Version 0.1, extracted from a working private system. Done: [an audit of public agent instruction files](audit/RESULTS.md) for what
+they say about proof. Planned: a measured trial on three public research codebases (agents work real open issues with the skill off and on, graded by each repository's own held-out test suite), and published before/after results.
 
 ## Licence
 

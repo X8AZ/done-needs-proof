@@ -2,7 +2,8 @@
 
 What do the instruction files that public repositories give to AI coding agents (`AGENTS.md`, `CLAUDE.md`,
 `.github/copilot-instructions.md`, `.cursor/rules/`, ...) say about proof? Seven yes/no questions per file,
-defined in [RULES.md](RULES.md). This folder holds the tools; fetched files and results are not committed.
+defined in [RULES.md](RULES.md). **The results are in [RESULTS.md](RESULTS.md).** This folder holds the tools, the checks and the
+compact data; the text of the fetched files is not committed.
 
 | File | What it does |
 |---|---|
@@ -10,6 +11,10 @@ defined in [RULES.md](RULES.md). This folder holds the tools; fetched files and 
 | `RULES.md` | The seven rules, each with examples that count and examples that do not |
 | `classify.py` | Stage 1 keywords; stage 2 a model reads each distinct text against RULES.md and must quote its evidence |
 | `report.py` | Every headline rate by group, with intervals, per repository and per distinct text; the strongest files |
+| `RESULTS.md` | The results of the full run: 137,777 repositories, December 2026 |
+| `data/` | Every repository with its commit, every file with its git hash, every label; no file contents. `publish.py` describes the columns |
+| `publish.py` | Writes `data/` from a finished run, turns it back into input for `report.py`, or lists the repositories for a re-run |
+| `recount.py` | Counts every figure of `RESULTS.md` again from `data/` and `validation/` |
 | `agreement.py` | Agreement between hand labels and the classifier, per rule |
 | `validation/` | First check: the 40 hand-labelled files (which, not their text), the hand labels, the classifier's answers, a precision check |
 | `validation/second_read/` | Second check: 320 texts (which, not their text) labelled by two readers, the rulings on their disagreements, the settled labels, each classifier's answers |

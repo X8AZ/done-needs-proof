@@ -1,0 +1,201 @@
+list	group	repo	verdict
+conda-forge	general	pycqa/mccabe	right
+conda-forge	general	tr11/python-configuration	right
+conda-forge	general	zuinnote/scrapy-contrib-bigexporters	right
+conda-forge	general	brsynth/rpviz	wrong
+conda-forge	general	permafrostdiscoverygateway/viz-staging	wrong
+conda-forge	general	magmax/python-inquirer	right
+conda-forge	general	datafold/data-diff	right
+conda-forge	general	zarf-dev/zarf	right
+conda-forge	general	pcmsolver/pcmsolver	wrong
+conda-forge	general	python-lsp/python-lsp-black	right
+conda-forge	general	robotology/human-dynamics-estimation	wrong
+conda-forge	general	e3sm-project/mosaic	wrong
+conda-forge	general	aliyun/alibabacloud-python-sdk	right
+conda-forge	general	xolox/python-property-manager	right
+conda-forge	general	hwanseung/pylatte	right
+conda-forge	general	limix/chi2comb	wrong
+conda-forge	general	pytest-dev/pytest-timeout	right
+conda-forge	general	sylvainhalle/textidote	right
+conda-forge	general	c-bata/mypyc_ipython	right
+conda-forge	general	bradbell/dismod_at	wrong
+conda-forge	general	starkbank/ecdsa-python	right
+conda-forge	general	mbed-tls/mbedtls	right
+conda-forge	general	python/python-docs-theme	right
+conda-forge	general	theislab/sparsecca	wrong
+conda-forge	general	opera-adt/dist-s1	wrong
+conda-forge	general	pygridgen/pygridgen	wrong
+conda-forge	general	ericmccowan/ckan-editor-utils	right
+conda-forge	general	lu-zero/cargo-c	right
+conda-forge	general	fedora-sysv/chkconfig	right
+conda-forge	general	ffy00/python-pep621	right
+conda-forge	general	colcon/colcon-meson	right
+conda-forge	general	lucidrains/product-key-memory	wrong
+conda-forge	general	stefankoegl/kdtree	right
+conda-forge	general	plizonczyk/noiseprotocol	right
+conda-forge	general	tapis-project/tapipy	unclear
+conda-forge	general	johannesbuchner/imagehash	right
+conda-forge	general	fhpythonutils/licensecheck	right
+conda-forge	general	mithaystack/madrigalweb	wrong
+conda-forge	general	ndparker/rcssmin	right
+conda-forge	general	betatim/notebook-as-pdf	right
+conda-forge	general	radio-astro-tools/radio-beam	wrong
+conda-forge	general	jaraco/configparser	right
+conda-forge	general	tortoise/pypika-tortoise	right
+conda-forge	general	jcrist/quickle	right
+conda-forge	general	scikit-rf/scikit-rf	wrong
+conda-forge	general	taipanrex/pyvisgraph	right
+conda-forge	general	jupyterhub/ldapauthenticator	right
+conda-forge	general	thelabnyc/python-versiontag	right
+conda-forge	general	pycqa/flake8-docstrings	right
+conda-forge	general	jkriege2/jkqtplotter	unclear
+conda-forge	general	humanoid-path-planner/hpp-corbaserver	wrong
+conda-forge	general	jtesta/ssh-audit	right
+conda-forge	general	salemharrache/pylink	right
+conda-forge	general	facebookresearch/hydra	right
+conda-forge	general	dev-petrov/pytest-lazy-fixtures	right
+conda-forge	general	vuejs/vue	right
+conda-forge	general	inducer/pudb	right
+conda-forge	general	repo-helper/pypi-json	right
+conda-forge	general	iris-hep/func_adl_xaod	wrong
+conda-forge	general	tzinfo/tzinfo-data	right
+conda-forge	research	facebookresearch/crypten	right
+conda-forge	research	emeryyi/gglasso	right
+conda-forge	research	gatenlp/wpextract	unclear
+conda-forge	research	fatiando/fatiando	right
+conda-forge	research	gagolews/genieclust	right
+conda-forge	research	adtzlr/felupe	right
+conda-forge	research	ufs-community/uwtools	right
+conda-forge	research	rinterface/argonr	wrong
+conda-forge	research	merck/sapiens	right
+conda-forge	research	hendersontrent/rcatch22	right
+conda-forge	research	google-deepmind/treescope	right
+conda-forge	research	smodels/smodels	right
+conda-forge	research	carbonplan/xarray-schema	right
+conda-forge	research	josesho/bootstrap_contrast	right
+conda-forge	research	materialsvirtuallab/pyhull	right
+conda-forge	research	mr-superonion/xlens	right
+conda-forge	research	openwateranalytics/swmm-python	right
+conda-forge	research	raphaelvallat/antropy	right
+conda-forge	research	statnet/ergm.multi	right
+conda-forge	research	shixiangwang/ezcox	right
+conda-forge	research	jarrodhadfield/mcmcglmm	right
+conda-forge	research	azure/azurermr	wrong
+conda-forge	research	mlr-org/mlr3extralearners	right
+conda-forge	research	tad-mctc/tad-mctc	right
+conda-forge	research	r-lib/pkgconfig	wrong
+conda-forge	research	cwru-sdle/kgcpy	right
+conda-forge	research	dfm/acor	right
+conda-forge	research	nco/nco	right
+conda-forge	research	pranjaldhole/napari-labelling-assistant	right
+conda-forge	research	mjskay/ggblend	wrong
+conda-forge	research	isofit/isofit	right
+conda-forge	research	boost-r/gamboostlss	right
+conda-forge	research	bukosabino/ta	unclear
+conda-forge	research	reconverse/reportfactory	unclear
+conda-forge	research	santandermetgroup/loader.java	right
+conda-forge	research	continuumio/intake-astro	right
+conda-forge	research	floability/floability-cli	right
+conda-forge	research	fermisurfaces/ifermi	right
+conda-forge	research	rdrr1990/kerasformula	right
+conda-forge	research	autodeployai/pypmml	right
+conda-forge	research	ubermag/discretisedfield	right
+conda-forge	research	facebookresearch/xformers	right
+conda-forge	research	eo-tools/eozilla	right
+conda-forge	research	opengeos/leafmap	right
+conda-forge	research	aws/amazon-redshift-python-driver	wrong
+conda-forge	research	deepmodeling/reacnetgenerator	right
+conda-forge	research	nvidia/nvalchemi-toolkit-ops	right
+conda-forge	research	schapirolabor/spot2cell	right
+conda-forge	research	gwdetchar/seismon	right
+conda-forge	research	ropensci/emld	right
+conda-forge	research	geant4/geant4	right
+conda-forge	research	jrbourbeau/pyunfold	right
+conda-forge	research	limix/ndarray-listener	right
+conda-forge	research	natashabatalha/picaso	right
+conda-forge	research	scikit-hep/fastjet	right
+conda-forge	research	scikit-hep/mplhep_data	right
+conda-forge	research	ucberkeleyseti/blimpy	right
+conda-forge	research	olafmersmann/mco	right
+conda-forge	research	johli/isolearn	right
+conda-forge	research	jacob-long/jtools	right
+Julia registry	research	sergiocs147/harmonicpolya.jl	right
+Julia registry	research	nivanorge/fjordsim.jl	right
+Julia registry	research	juliapsychometricsbazzar/psychometricsbazzarbase.jl	right
+Julia registry	research	equicirco/jcgecalibrate.jl	right
+Julia registry	research	harrisonritz/statespaceanalysis.jl	right
+Julia registry	research	adeyemiadeoye/selfconcordantsmoothoptimization.jl	right
+Julia registry	research	meese-wj/telegraphnoise.jl	right
+Julia registry	research	theogf/determinantalpointprocesses.jl	right
+Julia registry	research	seung-lab/bigarrays.jl	unclear
+Julia registry	research	chifisource/oliveprofiler.jl	wrong
+Julia registry	research	maurergroup/lightmatter.jl	right
+Julia registry	research	yuehhua/graphlaplacians.jl	right
+Julia registry	research	avinashresearch1/comphens.jl	right
+Julia registry	research	nuzhat07/formfactor.jl	right
+Julia registry	research	gescholt/globtimplots.jl	right
+Julia registry	research	sandreza/statespacepartitions.jl	right
+Julia registry	research	quantumengineeredsystems/harmonicbalance.jl	right
+Julia registry	research	firefly-cpp/narmviz.jl	right
+Julia registry	research	georegionsecosystem/era5reanalysis.jl	right
+Julia registry	research	joeltrent/ellipsesampling.jl	right
+Julia registry	general	brendanjohnharris/normalization.jl	unclear
+Julia registry	general	eben60/lvserver.jl	right
+Julia registry	general	fedeclaudi/objectivepaths.jl	right
+Julia registry	general	uoftactuarial/lrmoe.jl	wrong
+Julia registry	general	chengchingwen/ohmyartifacts.jl	right
+Julia registry	general	pdeffebach/addtofield.jl	right
+Julia registry	general	dfdx/umlaut.jl	right
+Julia registry	general	lampspuc/forecastaccuracy.jl	wrong
+Julia registry	general	jishnub/legendrepolynomials.jl	wrong
+Julia registry	general	julia-xai/relevancepropagation.jl	wrong
+Julia registry	general	rratic/lightlearn.jl	right
+Julia registry	general	ctrekker/plutopublish.jl	right
+Julia registry	general	juliaversioncontrol/gitrepl.jl	right
+Julia registry	general	jmboehm/keplerglbase.jl	right
+Julia registry	general	ptsolvers/justrelax.jl	wrong
+Julia registry	general	kimikage/coloredllcodes.jl	right
+Julia registry	general	mohdibntarek/convergenceplots.jl	right
+Julia registry	general	bifurcationkit/asymptoticnumericalmethod.jl	wrong
+Julia registry	general	jeffreysarnoff/fastrounding.jl	unclear
+Julia registry	general	afrouzi/drips.jl	wrong
+R packages	research	muhammedalkhalaf/xtfifevd	right
+R packages	research	bblodfon/fastvoter	right
+R packages	research	medewitt/tidyqwi	right
+R packages	research	r4epi/sitrep	right
+R packages	research	devon7y/semanticfa	right
+R packages	research	alrobles/sobol	right
+R packages	research	hneth/ds4psy	right
+R packages	research	niekdt/latrend	right
+R packages	research	const-ae/tidygenomics	right
+R packages	research	tdaverse/tdaunif	right
+R packages	research	abindoff/fibr	right
+R packages	research	cxy0714/u-statistics-r	right
+R packages	research	stephenturner/qqman	right
+R packages	research	friveramariani/sporelag	right
+R packages	research	gaoyu19920914/betastability	right
+R packages	research	lassehjort/cure	right
+R packages	research	adokter/biorad	right
+R packages	research	c-rutter/imabc	right
+R packages	research	dbdahl/bamboo	right
+R packages	research	sangkyustat/vcpb	right
+R packages	general	american-soccer-analysis/itscalledsoccer-r	right
+R packages	general	romanzenka/runit	right
+R packages	general	chronopsychiatry/ambient-bd-nocturn	wrong
+R packages	general	symbolixau/googlepolylines	right
+R packages	general	rnuske/komaletter	right
+R packages	general	selesnow/rtiktokads	right
+R packages	general	gagolews/realtest	right
+R packages	general	patrickroocks/listcompr	right
+R packages	general	caprice-j/ggconf	right
+R packages	general	nlmixr2/rxode2random	unclear
+R packages	general	fsolt/gesisdata	unclear
+R packages	general	xuan-liang/ggmatplot	right
+R packages	general	colearendt/xlsxjars	right
+R packages	general	tdhock/nc	right
+R packages	general	dusadrian/admisc	right
+R packages	general	etiennebacher/astgrepr	right
+R packages	general	tudo-r/batchjobs	right
+R packages	general	b-rodrigues/michelrodange	right
+R packages	general	bldavies/nberwp	unclear
+R packages	general	jhrcook/ggasym	right

@@ -152,3 +152,38 @@ def test_settled_labels_are_the_agreement_the_rulings_and_the_recheck():
     readers = settle.load("readers.jsonl")
     s = settle.apply_recheck(settle.settle(readers, settle.load("rulings.jsonl")), readers, settle.load("recheck.jsonl"))
     assert {r["id"]: r["labels"] for r in settle.load("settled.jsonl")} == s and len(s) == 320
+
+
+def test_registry_names_and_groups():
+    import publish
+    assert publish.families(["cran-archived:cran-to-git", "julia-general-jll", "pypi-top15000+numfocus-sponsored"]) == "cran-archived,julia-jll,numfocus-scipy,pypi-science"
+    assert publish.families(["awesome:a/b"]) == ""
+    assert publish.group_of(["general", "research"]) == "research" and publish.group_of(["general"]) == "general"
+    root = lambda p, kind="core": publish.is_root({"path": p, "kind": kind})
+    assert root("AGENTS.md") and root(".github/copilot-instructions.md") and root("docs/x.md", "pointer_target")
+    assert not root("src/AGENTS.md") and not root(".cursor/rules/a.mdc", "rules")
+
+
+def test_committed_data_is_complete_small_and_holds_no_text():
+    import publish
+    size = {n: os.path.getsize(os.path.join(publish.DATA, n)) for n in os.listdir(publish.DATA)}
+    assert max(size.values()) < 5e6 and sum(size.values()) < 15e6
+    repos, texts = publish.load()                              # fails if a file names a repository or a text that is not there
+    assert len(repos) == 92795 + 44982 and len({t["text_sha"] for t in texts}) == len(texts)
+    for r in repos:
+        assert r["status"] in ("files", "no_files", "not_found", "empty", "error") and bool(r["files"]) == (r["status"] == "files")
+        assert len(r["commit"]) == 40 or r["status"] not in ("files", "no_files")
+        assert all(len(f["blob"]) == 40 for f in r["files"])
+    assert set(next(publish.read("texts.tsv.xz"))) == {"text_sha", "chars", "pointer", "keywords", "final", "by", "dropped"}
+
+
+def test_recount_uses_the_same_correction_as_the_report():
+    """The extra question (at least one of B to F) must not move the random draws of the seven rules."""
+    import json, recount
+    with open(os.path.join(recount.HERE, "validation", "second_read", "accuracy.json"), encoding="utf-8") as fh:
+        plain = report.Correction(json.load(fh), "weight_to_full_lists")
+    D = recount.Data.__new__(recount.Data)
+    D._corr = {}
+    C = D.correction()
+    assert all(C.draws[k] == v and C.shares[k] == plain.shares[k] for k, v in plain.draws.items()) and C.noise == plain.noise
+    assert {k[1] for k in C.draws if k not in plain.draws} == {"any"}
