@@ -51,6 +51,13 @@ CASES = [
     ("echo -n 'admin:sorrel.thunder.31' | base64", "sorrel.thunder.31"),
     ("root pw is still \"Meadow!Glacier84\", change it", "Meadow!Glacier84"),
     (f"Bearer pat{r(14)}.{'0a1b2c3d' * 8}", "0a1b2c3d" * 8),
+    ("signing key: the pin is 89399323, touch it twice", "89399323"),
+    ("id,login,pwd,office\n7,ann,Thistle1967,Lerwick\n8,bob,picklevelvet,Kirkwall\n", "picklevelvet"),
+    ("la contraseña es Walnut-igloo-11, gracias", "Walnut-igloo-11"),
+    ('send "Marmot49xnectar\\r"', "Marmot49xnectar"),
+    ("passphrase for the key is \"violin sparrow paddle puffin\"", "violin sparrow paddle puffin"),
+    ("staging admin, its marit / waffleKestrel93! thanks", "waffleKestrel93!"),
+    ("my recovery codes:\n\n- vxzp8-6c07r\n- hcqcq-euspz\n- em5nn-di3dk\n", "hcqcq-euspz"),
     ("seed phrase: " + " ".join(["apple", "river", "stone", "cloud", "tiger", "piano"] * 2), "apple river stone cloud"),
 ]
 

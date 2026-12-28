@@ -37,10 +37,10 @@ DULL = set("""none null nil true false undefined yes no on off str string bytes 
     await new import const let var os sys env config settings request response input prompt getpass sensitive bearer basic
     append store_true store_false""".split())
 PLACEHOLDER = re.compile(r"""^[$%]|^\W*$|^(.)\1+$|^[<\[{(].*[>\]})]$|^\{\{|[xX*•.]{4,}|(?i:^(?:<|\[)?(?:your|my|some|insert|enter|the)[-_ ])|
-    (?i:example$|placeholder|redacted|\bremoved\b|changeme|change-me|replace[-_ ]?me|not[-_ ]?a[-_ ]?real|dummy|generate[-_ ]with)""", re.X)
+    (?i:example$|placeholder|redacted|\bremoved\b|changeme|change-me|replace[-_ ](?:me|with|this)|not[-_ ]?a[-_ ]?real|dummy|generate[-_ ]with)""", re.X)
 CODE = re.compile(r"^[A-Za-z_]\w*(?:(?:\.|->|::)[A-Za-z_]\w*)+$|^(?:os|process|self|this|config|settings|env|secrets|vars|args)\b[.\[(]")
 IDS = re.compile(r"^(?:toolu|srvtoolu|msg|req|session|cse|file|trig|env|event|chatcmpl|resp|run|thread|asst|call)[_-]")
-SUMS = re.compile(r"(?:(?:sha(?:1|224|256|384|512)|md5|h1|blake2b|blake3)[-:=]|\betag\\*[\"']?: ?(?:W/)?\\*[\"']?|public[-_ ]?key\W{1,6})$", re.I)
+SUMS = re.compile(r"(?:(?:sha(?:1|224|256|384|512)|md5|h1|blake2b|blake3)[-:=]|\betag\\*[\"']?: ?(?:W/)?\\*[\"']?|public[-_ ]?key\W{1,6}|image/\w{3,8};base64,)$", re.I)
 PUBLIC = re.compile(r"^(?:pk_(?:live|test)_|AC[0-9a-f]{32}$|age1|ssh-|AAAA[BCE])|/AC[0-9a-f]{32}\b")        # made to be shown around
 PROMPT = re.compile(r"^[\w.-]+@[\w.-]+:\S*[$#%>]$")
 
@@ -111,7 +111,7 @@ FORMATS = [(kind, needles, re.compile(p)) for kind, needles, p in [
         tgp_v1|tfp|key|sk|rk|ek|api|apify_api|PMAK|duffel_(?:test|live)|flwseck|sq0(?:csp|atp|idp)|whk|oy2|cio|akm|wandb_v1|secret)_[A-Za-z0-9_=-]{16,}
         |(?:pypi|nvapi|pplx|xai|tvly|fw|dapi|NRAK|PMAK|CFPAT|sq0csp|sq0atp|tskey-[a-z]+|p8e|rpa|dp\.[a-z]{2})-[\w-]{16,}
         |dapi[0-9a-f]{32}|hv[sbr]\.[\w-]{20,}|dp\.[a-z]{2,5}\.[\w.-]{20,}|AT(?:ATT|CTT|BB|STT)[\w=-]{16,}|AKCp[A-Za-z0-9]{16,}
-        |EAA[A-Za-z0-9]{30,}|EZ[AT]K[a-f0-9]{30,}|fm[12]_[\w+/=-]{20,}|[A-Za-z0-9]{14}\.atlasv1\.[\w-]{30,}|sl\.[\w-]{60,})"""),
+        |pat[A-Za-z0-9]{14}\.[0-9a-f]{40,}|EAA[A-Za-z0-9]{30,}|EZ[AT]K[a-f0-9]{30,}|fm[12]_[\w+/=-]{20,}|[A-Za-z0-9]{14}\.atlasv1\.[\w-]{30,}|sl\.[\w-]{60,})"""),
 ]]
 FORMATS[-1] = (*FORMATS[-1][:2], re.compile(FORMATS[-1][2].pattern, re.X))
 
@@ -144,8 +144,13 @@ PAIR = re.compile(r"(?i)\b(?:login|log in|creds?|credentials?|sign in|user(?:nam
 DEFAULT = re.compile(rf"""(?ix)\b(?:get|getenv|env|config|setdefault|getproperty|getordefault|fetch)\(\s*{QUOTE}(?P<name>[\w.-]{{2,60}}){QUOTE}\s*,\s*(?P<q>{QUOTE})(?P<quoted>[^\n]{{4,300}}?)(?P=q)""")
 AS_PASSWORD = re.compile(r"""(?i)["'`]?(?P<bare>[^\s"'`]{6,60})["'`]?,?\s(?:as|is|for|was)\s(?:the|my|your|our|its|a)\s(?:\w+\s){0,2}(?:password|passphrase|passcode|pin|secret)\b""")
 WORDS = re.compile(r"""(?i)\bpass(?:phrase|word)\b[^\n:=]{0,40}?(?:\bis\b|:)\s{1,2}["'`]?((?:[A-Za-z0-9'-]+ ){3,9}[A-Za-z0-9'-]*\d[A-Za-z0-9'-]*)(?=["'`.,;(\n]| \(|$)""")
-CODES = re.compile(r"(?i)\b(?:recovery|backup|2fa|mfa|one[- ]time|emergency)[-_ ]?(?:codes?|keys?)\b[^\n]*\n((?:[ \t>*|\d.)-]{0,6}[a-z0-9]{4,10}(?:[- ][a-z0-9]{4,10}){0,3}[ \t]*(?:\n|$)){2,20})")
+CODES = re.compile(r"(?i)\b(?:recovery|backup|2fa|mfa|one[- ]time|emergency)[-_ ]?(?:codes?|keys?)\b[^\n]*\n\s{0,4}((?:[ \t>*|\d.)-]{0,6}[a-z0-9]{4,10}(?:[- ][a-z0-9]{4,10}){0,3}[ \t]*(?:\n|$)){2,20})")
 TYPED = re.compile(r"""(?m)^(?:[\w./-]*sh: (?:line )?(?:\d+: )?)?([^\s:"'`]{8,64}): (?:command )?not found""")
+FOREIGN = re.compile(r"""(?i)(?:contrase[nñ]a|clave|passwort|kennwort|mot de passe|senha|palavra-passe|wachtwoord|lösenord|adgangskode|passord|has[lł]o|пароль)
+    \b[^\n]{0,30}?(?:\b(?:es|est|ist|é|is|är|er|to|to jest)\b|[:=—-])\s*["'`«]?([^\s"'`»]{5,60})""", re.X)
+QUOTED_WORDS = re.compile(r"""(?i)\bpass(?:phrase|word)\b[^\n"]{0,40}?(?:\bis\b|:)\s{1,2}(["'`])([^"'`\n]{8,120})\1""")
+BARE_PAIR = re.compile(r"""(?<![\w/])[\w.@-]{2,40} / ([^\s"'`<>/\\]{8,60})""")
+CSV_HEAD = re.compile(r"""(?mi)^[^\n,;\t]{0,60}?(?:[\w "-]*[,;\t])*"?(?:password|passwd|pwd|pass|secret|token|api_?key)"?(?:[,;\t][\w "-]*)*$""")
 LONE_WORDS = re.compile(r"""(?m)(?:^|["'`])((?:[a-z]{3,8} ){11,23}[a-z]{3,8})(?=["'`]|\s*$)""")
 TABLE = re.compile(r"""\b(?P<name>[A-Z0-9_]{0,50}(?:PASSWORD|PASS|SECRET|TOKEN|KEY|CREDENTIALS?)[A-Z0-9_]{0,50}(?=["'`]?(?:[ ]{2}|\t|[ ]?[|│]))|[a-z0-9_]{0,50}(?:password|passwd|secret|token|api_key)[a-z0-9_]{0,50}(?=["'`]?\s{0,30}[|│]))["'`]?(?:\s*[|│]\s*|[ ]{2,}|\t+)["'`]?(?P<bare>[^\s"'`|│\\]{6,})""")
 NAMED_ENTRY = re.compile(rf"""(?ix)\b(?:name|key|parametername)(?:{QUOTE})?\s*[:=]\s*(?:{QUOTE})?(?P<name>[\w./-]{{2,80}})(?:{QUOTE})?\s*,?\s*(?:\\n|\n)?[\s-]*
@@ -170,6 +175,10 @@ COMMANDS = [(kind, needle, re.compile(p)) for kind, needle, p in [
     ("password in a command", "chpasswd", r"""(?<![\w.-])[\w.-]{1,64}:([^\s"'|\\]{3,200})["']?\s{0,9}\|\s{0,9}(?:sudo\s+)?chpasswd"""),
     ("password in a command", "pass:", r"""\bpass:([^\s"'\\]{4,})"""),
     ("password in a command", "AUTH", r"""(?m)(?:^|[>\s])AUTH\s+(?:\w+\s+)?["']?([^\s"'\\]{6,})"""),
+    ("password in a command", "send", r"""\bsend\s+(?:--\s+)?\\*["'](?=[^"'\\\s]*\d)(?=[^"'\\\s]*[A-Za-z])([^"'\\\s]{6,60})\\+[rn]"""),
+    ("password in a mail login", "334 ", r"""(?m)^[^\n]{0,12}334 UGFzc3dvcmQ6[^\n]*\n[^\w\n]{0,12}(?:C: )?([A-Za-z0-9+/=]{4,})"""),
+    ("password typed as a name", "nvalid user", r"""\b[Ii]nvalid user (?=\S*[A-Z!#$%&*?])(?=\S*\d)([^\s\\]{8,64}) from\b"""),
+    ("wallet private key", "0x", r"""\b(?:accounts?|mnemonic|deployer|signer|wallet|key)\w*\\*["']?\s*[:=]\s*\[?\s*\\*["']?(0x[0-9a-fA-F]{64})\b"""),
     ("password in SQL", "'", r"""(?i)\b(?:identified\s+(?:with\s+\w+\s+)?by|password)\s*(?:=\s*)?(?:password\s*\(\s*)?\\*'([^'\n]{3,100}?)\\*'"""),
     (".pgpass line", ":", r"""(?m)(?:^|["'`\s])[\w.*-]+:(?:\d{4,5}|\*):[\w.*-]+:[\w.*@-]+:([^\s"'`:/\\]{4,})(?=["'`\\]|\s|$)"""),
 ]]
@@ -293,7 +302,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
         v = m[part].rstrip(".,;:!?)")
         weak = m["strong"].lower() in ("token", "key", "login", "secret", "cred", "creds", "credential", "credentials")
         mixed = re.search(r"\d", v) and re.search(r"[A-Za-z]", v) or re.search(r"\w[!@#$%^&*+?]+\w|\w[!#$%^*?]$", m[part])
-        if re.fullmatch(r"[0-9a-f]{7,12}|[0-9a-f]{40}", v) and "password" not in m[0].lower():
+        if m["strong"].lower() != "pin" and re.fullmatch(r"[0-9a-f]{7,12}|[0-9a-f]{40}", v) and "password" not in m[0].lower():
             continue                                            # a commit id, or the short name of something in a cache
         if m["strong"].lower() == "pin" and re.fullmatch(r"\d{4,8}", v):
             add(*m.span(part), "PIN in a sentence")
@@ -303,6 +312,18 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
     for m in AS_PASSWORD.finditer(text):
         if re.search(r"\d", m["bare"]) and re.search(r"[A-Za-z]", m["bare"]) and not dull(m["bare"]) and not re.search(r"[/=]", m["bare"]):
             add(*m.span("bare"), "password in a sentence")
+    for m in FOREIGN.finditer(text):
+        if re.search(r"\d", m[1]) and re.search(r"[A-Za-z]", m[1]) and not dull(m[1]):
+            add(*m.span(1), "password in a sentence")
+    for m in QUOTED_WORDS.finditer(text):
+        if not dull(m[2]):
+            add(*m.span(2), "password in a sentence")
+    for m in BARE_PAIR.finditer(text):
+        if typed_password(m[1].rstrip(".,;:?)")) and re.search(r"[!#$%&*?@^]", m[1]):
+            add(*m.span(1), "password in a sentence")
+    for m in CSV_HEAD.finditer(text) if re.search(r"[,;\t]", text) else ():
+        for a, b in csv_column(text, *m.span()):
+            add(a, b, "column of secrets in a table")
     for m in WORDS.finditer(text):
         add(*m.span(1), "password in a sentence")
     for m in TYPED.finditer(text):
@@ -311,8 +332,9 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
     if key == "command" and typed_password(text):
         add(0, len(text), "password typed as a command")
     for m in CODES.finditer(text):
-        for c in re.finditer(r"[a-z0-9]{4,}(?:[- ][a-z0-9]{4,})*", m[1], re.I):
-            if re.search(r"\d", c[0]):
+        codes = list(re.finditer(r"[a-z0-9]{4,}(?:[- ][a-z0-9]{4,})*", m[1], re.I))
+        if sum(bool(re.search(r"\d", c[0])) for c in codes) * 2 > len(codes):
+            for c in codes:
                 add(m.start(1) + c.start(), m.start(1) + c.end(), "recovery code")
     for m in PAIR.finditer(text):
         if re.search(r"\d", m[1]) and re.search(r"[A-Za-z]", m[1]) and not dull(m[1]):
@@ -373,6 +395,26 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
         elif random_looking(v.strip("=-_/")):
             add(start, m.end(), "random-looking text")
     return merge(hits)
+
+
+def csv_column(text: str, a: int, b: int):
+    """Where the values stand in the rows under a heading such as `id,login,password`."""
+    head = text[a:b]
+    sep = max(",;\t", key=head.count)
+    names = [n.strip().strip('"').lower() for n in head.split(sep)]
+    which = [i for i, n in enumerate(names) if re.fullmatch(r"(?:[\w -]*[_ -])?(?:password|passwd|pwd|pass|secret|token|api_?key)", n)]
+    if len(names) < 2 or not which:
+        return
+    at = b + 1
+    for row in text[b + 1:b + 200_000].split("\n"):
+        cells = row.split(sep)
+        if len(cells) != len(names):
+            return
+        for i in which:
+            start = at + sum(len(c) + 1 for c in cells[:i])
+            if len(cells[i].strip()) > 3 and not dull(cells[i].strip()):
+                yield start, start + len(cells[i].rstrip())
+        at += len(row) + 1
 
 
 def random_or_hex(v: str) -> bool:

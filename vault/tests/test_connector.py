@@ -1,5 +1,6 @@
 """The connector as a client sees it: started as a program, spoken to with the official MCP client."""
 import asyncio
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -25,7 +26,7 @@ runpy.run_module("vault", run_name="__main__")
 
 def talk(vault, *calls, author="ann"):
     async def go():
-        server = mcp.StdioServerParameters(command=sys.executable, args=["-c", GUARD, "--vault", str(vault.folder), "connector", "--author", author], cwd=str(ROOT))
+        server = mcp.StdioServerParameters(command=sys.executable, args=["-c", GUARD, "--vault", str(vault.folder), "connector", "--author", author], cwd=str(ROOT), env=dict(os.environ))
         async with mcp.Client(server) as client:
             tools = (await client.list_tools()).tools
             out = []

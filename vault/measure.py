@@ -2,19 +2,28 @@
 
     python3 -m vault.measure secrets SET...      a planted set: a folder with session.jsonl, session.txt, answers.json, or a .json.gz of one
     python3 -m vault.measure pack FOLDER OUT.json.gz
-    python3 -m vault.measure logs FILE...        time and size on real logs; prints totals only, never their content
-    python3 -m vault.measure memory              size of the memory index beside the logs it replaces
+    python3 -m vault.measure logs FILE...        [--piece=BYTES] time and size on real logs; prints totals only, never their content
+    python3 -m vault.measure memory OUT.txt      make a memory of 100 made-up checked lessons, time it, write its index to OUT.txt
+    python3 -m vault.measure words LOG           print what was said and shown in a session, without the log's own bookkeeping
 """
 
 from __future__ import annotations
 
 import gzip
 import json
+import lzma
+import os
+import statistics
+import subprocess
 import sys
+import tempfile
+import time
 from collections import Counter
 from pathlib import Path
 
+from vault.memory import Memory, ssh_keygen
 from vault.redact import Cleaner
+from vault.sessions import PIECE, Vault, lines_of
 
 FILES = ("session.jsonl", "session.txt")
 
@@ -84,6 +93,107 @@ def secrets(where: list[str], show: bool) -> dict:
     return out
 
 
+def cpu() -> float:
+    """Seconds of processor time, of this program and of the age programs it started. Unlike the clock, a busy machine does not inflate it much."""
+    t = os.times()
+    return t.user + t.system + t.children_user + t.children_system
+
+
+def words(raw: bytes) -> str:
+    out = []
+
+    def content(c):
+        if isinstance(c, str):
+            out.append(c)
+        for b in c if isinstance(c, list) else []:
+            if isinstance(b, dict):
+                out.extend(v for k, v in b.items() if k in ("text", "thinking") and isinstance(v, str))
+                if "input" in b:
+                    out.append(json.dumps(b["input"], ensure_ascii=False))
+                content(b.get("content"))
+    for line in raw.splitlines():
+        try:
+            thing = json.loads(line)
+            content(thing["message"]["content"])
+        except (ValueError, KeyError, TypeError):
+            continue
+    return "\n".join(out)
+
+
+def held(raw: bytes) -> int:
+    """The most tokens the model itself reported holding at once in this session."""
+    most = 0
+    for line in raw.splitlines():
+        try:
+            u = json.loads(line)["message"]["usage"]
+            most = max(most, sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens", "output_tokens")))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return most
+
+
+def logs(files: list[str], piece: int = PIECE) -> dict:
+    """Totals only: nothing in the result says what is in the logs."""
+    t = Counter()
+    kinds, sizes, tokens = Counter(), [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        vault = Vault(Path(tmp) / "v")
+        vault.init(Path(tmp) / "recovery.key")
+        for f in files:
+            raw = Path(f).read_bytes()
+            at = cpu()
+            _, removed = Cleaner("jsonl").feed(lines_of(raw))
+            t["seconds to find secrets"] += cpu() - at
+            at = cpu()
+            s = vault.start(f, "jsonl")
+            added = vault.add(s, last=True, piece=piece)
+            t["seconds for everything"] += cpu() - at
+            at = cpu()
+            assert vault.verify(s).changed == []
+            t["seconds to check and unlock"] += cpu() - at
+            t["bytes"] += len(raw)
+            t["locked bytes"] += added.locked
+            t["pieces"] += added.pieces
+            t["bytes as one xz file, not locked"] += len(lzma.compress(raw, preset=6))
+            t["bytes of words"] += len(words(raw).encode())
+            t["removals"] += len(removed)
+            t["different values removed"] += len({r.number for r in removed})
+            t["logs with a removal"] += bool(removed)
+            kinds.update(r.kind if not r.kind.startswith("value of") else "value under a secret name" for r in removed)
+            sizes.append((len(raw), added.locked))
+            tokens.append(held(raw))
+            vault.destroy(s)
+    mb = t["bytes"] / 1e6
+    return {"logs": len(files), "piece size": piece, **{k: round(v, 2) for k, v in t.items()},
+            "for each MB of log": {k: round(t[k] / mb, 3) for k in ("seconds to find secrets", "seconds for everything", "seconds to check and unlock")}
+            | {"locked KB": round(t["locked bytes"] / 1e3 / mb, 1), "removals": round(t["removals"] / mb, 1)},
+            "median log": {"bytes": int(statistics.median(a for a, _ in sizes)), "locked bytes": int(statistics.median(b for _, b in sizes)),
+                           "tokens the model held at most": int(statistics.median(tokens))},
+            "tokens the model held at most, all logs": sum(tokens), "removals by kind": dict(kinds.most_common())}
+
+
+def memory(out: str, n: int = 100) -> dict:
+    with tempfile.TemporaryDirectory() as tmp:
+        vault, key = Vault(Path(tmp) / "v"), Path(tmp) / "bob"
+        vault.init(Path(tmp) / "recovery.key")
+        subprocess.run([ssh_keygen(), "-q", "-t", "ed25519", "-N", "", "-f", str(key)], check=True)
+        m = Memory(vault.folder, vault.sealer)
+        m.trust("bob", f"{key}.pub")
+        parts = ("the parser", "the build", "the date code", "the cache", "the release script"), ("fails when", "is slow when", "is safe when", "needs a retry when"), \
+            ("the input is empty.", "two runs start at once.", "the locale is not English.", "the disk is nearly full.", "the clock moves back.")
+        for i in range(n):
+            text = f"In module {i}, {parts[0][i % 5]} {parts[1][i % 4]} {parts[2][i // 5 % 5]} Seen in {i % 7 + 2} runs out of 10."
+            r = m.save(text, f"runs/{i:03}/output.txt", "ann")
+            m.judge(r.n, "passed", "bob", key, "ran it again")
+        m = Memory(vault.folder, vault.sealer)              # as a new session would, with nothing remembered
+        at = time.perf_counter()
+        text = m.load()
+        spent = time.perf_counter() - at
+        Path(out).write_text(text)
+        return {"checked lessons": n, "blocks": 2 * n, "index bytes": len(text.encode()), "lessons shown": text.count("\n["), "seconds to check and load": round(spent, 2),
+                "everything, bytes": len(m.load(10**7).encode())}
+
+
 def main(argv: list[str]) -> int:
     what, rest = argv[0] if argv else "", argv[1:]
     if what == "secrets" and rest:
@@ -91,6 +201,13 @@ def main(argv: list[str]) -> int:
         print(json.dumps(secrets([r for r in rest if r != "--missed"], show), indent=1))
     elif what == "pack" and len(rest) == 2:
         Path(rest[1]).write_bytes(gzip.compress(json.dumps(load_set(rest[0])).encode(), mtime=0))
+    elif what == "logs" and rest:
+        size = int(rest.pop(0).partition("=")[2]) if rest[0].startswith("--piece=") else PIECE
+        print(json.dumps(logs(rest, size), indent=1))
+    elif what == "memory" and rest:
+        print(json.dumps(memory(rest[0]), indent=1))
+    elif what == "words" and rest:
+        print(words(Path(rest[0]).read_bytes()))
     else:
         print(__doc__)
         return 2

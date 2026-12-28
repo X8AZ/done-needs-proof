@@ -79,6 +79,7 @@ class Memory:
         self.folder = Path(folder)
         self.chain = Chain(self.folder / "memory", "memory", sealer)
         self.trusted = self.folder / "checkers"             # in the "allowed signers" form of ssh-keygen
+        self.signatures: dict[tuple, bool] = {}             # checked once in the life of this object
         self.seen = self.folder / "seen.json"               # the newest block this machine has loaded; not in the memory folder on purpose
 
     # -- who may check --
@@ -111,8 +112,15 @@ class Memory:
             return {**draft, "sig": Path(f"{f}.sig").read_text()}
 
     def signed_by(self, record: Record, name: str) -> bool:
-        if not record.sig or name not in self.checkers():
+        checkers = self.checkers()
+        if not record.sig or name not in checkers:
             return False
+        about = record.raw, name, checkers[name]
+        if about not in self.signatures:
+            self.signatures[about] = self.verify_signature(record, name)
+        return self.signatures[about]
+
+    def verify_signature(self, record: Record, name: str) -> bool:
         unsigned = json.loads(record.raw)
         unsigned.pop("sig")
         with tempfile.TemporaryDirectory() as t:
