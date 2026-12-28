@@ -108,7 +108,69 @@
     "MPI",
     "unyt 2.9.2 with an older NumPy",
     "no check for an existing pull request",
-    "no review by a second agent or a person"
+    "no review by a person"
   ],
-  "sent_upstream": false
+  "sent_upstream": false,
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "NOTE.md said only that arrays assigned to x_bins are now ignored. In-place edits and subclasses that set x_bins are ignored too, without a warning; now stated with measured numbers.",
+      "NOTE.md did not mention that a field whose output_units differ from its units is binned wrongly without any unit change, nor that set_x_unit(output unit), which used to correct it, no longer does (unyt 3.1.0). Now stated.",
+      "NOTE.md called ProfilePlot.set_xlim 'not checked'. Checked: 33 of 81 calls after a unit change alter the totals, with and without the patch.",
+      "The patch itself was not changed. check_patch.py now accepts script names, and claim YT-5608-4 was added."
+    ],
+    "setup": "fresh clone at the recorded commit, built in place with -O1, fresh Python 3.13 environment with the recorded package versions; the script checks used the yt 4.4.4 wheel, whose profiles.py is byte-identical",
+    "reproduce": {
+      "without_patch": "exit 1, 4 FAIL lines of 4",
+      "with_patch": "exit 0, 4 ok lines of 4"
+    },
+    "regression_test": {
+      "without_source_change": "fails with unyt 3.1.0 (build) and 3.2.0 (wheel)",
+      "with_patch": "passes with both"
+    },
+    "suite": {
+      "scope": "the same files and command as under suite",
+      "before": {
+        "passed": 175,
+        "failed": 0,
+        "skipped": 19
+      },
+      "after": {
+        "passed": 176,
+        "failed": 0,
+        "skipped": 19
+      },
+      "test_ids_whose_outcome_changed": [],
+      "new_test_ids": 1,
+      "compared_with_outcomes_json": "the same outcome for every test id, before and after"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "count": 18,
+      "unyt_3.1.0": {
+        "wrong_before": 16,
+        "wrong_after": 0,
+        "calls_outside_the_array_before": 15,
+        "calls_outside_the_array_after": 0
+      },
+      "unyt_3.2.0": {
+        "wrong_before": 6,
+        "wrong_after": 0,
+        "calls_outside_the_array_before": 1,
+        "calls_outside_the_array_after": 0
+      }
+    },
+    "not_counted": "set_x_unit('degC') and ('degF') raise in unyt before any binning, patched or not. A profile reloaded from a file still loads and changes unit; add_fields on it raises AttributeError, patched or not.",
+    "other_callers": "No code in yt outside profiles.py writes to x_bins, y_bins or z_bins of a profile. yt_astro_analysis only calls create_profile; ytree and trident do not use these classes.",
+    "right_place": "Yes. The public edges have two jobs, display and binning, and only display should follow a unit change. Converting the data or the edges back would round the outer edges and lose cells again. A maintainer could still object that hand-edited x_bins are now ignored in silence.",
+    "not_done": [
+      "full suite",
+      "sample-data tests",
+      "image comparison",
+      "MPI",
+      "any other platform or Python version"
+    ]
+  }
 }

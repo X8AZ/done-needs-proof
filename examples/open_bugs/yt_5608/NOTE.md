@@ -55,11 +55,20 @@ drop the outermost cells again.
 
 ## What to know before merging
 
-- Code that assigns its own array to `profile.x_bins` and then calls `add_fields` used to bin with that array. It now
-  bins with the original edges. We found no such use in yt or its documentation.
+- **Editing the edges by hand no longer has any effect on binning, and there is no warning.** Assigning to
+  `profile.x_bins`, changing it in place, or setting it in a subclass after `super().__init__()` used to change where
+  `add_fields` put the data. Now the original edges are used, while `x_bins` shows the edited ones. In one test with an
+  edge moved from 0.5 to 0.25 the two bins went from 515.22 and 1525.04 to 1021.71 and 1018.55. `override_bins` is the
+  supported way and still works. We found no such edit in yt or its
+  documentation, nor in yt_astro_analysis, ytree or trident.
+- **A related fault is not fixed.** A mesh field whose `output_units` differ from its `units` is binned wrongly with
+  unyt 3.1.0 even when no unit was changed: the edges are in one unit, the data in the other. Before the patch,
+  `set_x_unit(<output unit>)` happened to correct this; after it, that no longer helps. With unyt 3.2.0 the case is
+  right with and without the patch.
 - The report leaves open whether an error would be better than binning correctly. This patch bins correctly.
-- `ProfilePlot.set_xlim` and similar calls rebuild a profile from edges already converted, so they may lose outermost
-  cells in the same way. Not checked and not touched.
+- `ProfilePlot.set_xlim()` rebuilds a profile from edges already converted and can lose outermost cells in the same
+  way: after a unit change, 33 of 81 calls with no limits given changed the totals, with and without the patch. It is
+  a separate place in the code and not touched here.
 
 ## What this does not show
 
@@ -73,8 +82,11 @@ drop the outermost cells again.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6) wrote the patch, the test and this note. No person or second agent has reviewed it, and nothing
-has been sent to the project.
+An AI (Claude Opus 5.6) wrote the patch, the test and this note. A second agent (same model) that did not write the
+patch repeated the checks in a fresh clone and build, with the same outcome for every test, and tried 18 more inputs:
+16 were wrong before the patch and none after (`python check_patch.py review_inputs.py`, unyt 3.1.0). It found the
+patch sound and added the first three points under "What to know before merging". No person has reviewed it, and
+nothing has been sent to the project.
 
 yt accepts AI-written patches on conditions (`CONTRIBUTING.rst`, "Generative AI Policy", and `AGENTS.md`):
 

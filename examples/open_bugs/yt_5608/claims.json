@@ -61,6 +61,27 @@
         "replace": "\"yt.data_objects.tests.test_profiles::test_profile_zero_weight\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "YT-5608-4",
+      "claim": "With unyt 3.1.0, 18 further inputs chosen by a second agent (other units, bin fields, data, weights, plots): 16 give wrong results after a unit change before patch.diff and none after it. Hand-edited edges stop having an effect, and ProfilePlot.set_xlim() still loses cells",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with yt==4.4.4 --with unyt==3.1.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch, review_inputs.py: exit 1",
+        "part 1, unyt 3.1.0: 18 inputs, 16 wrong, 15 calls outside the array",
+        "part 2, edge assigned at 0.25: [515.22, 1525.04]",
+        "after the patch, review_inputs.py: exit 0",
+        "part 1, unyt 3.1.0: 18 inputs, 0 wrong, 0 calls outside the array",
+        "part 2, edge assigned at 0.25: [1021.71, 1018.55]",
+        "part 3, set_unit then set_xlim(): 33 of 81 changed the totals"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        bin_ind = np.digitize(bf_x, self._bin_edges[0]) - 1",
+        "replace": "+        bin_ind = np.digitize(bf_x, self.x_bins) - 1"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)"
     }
   ]
 }
