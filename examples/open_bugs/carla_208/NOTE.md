@@ -34,14 +34,30 @@ uses the factual to compute noise: it draws new noise. One file, 9 lines added a
 The new argument is optional, so code that already calls `sample_true_m2` with three arguments, such as the workaround in
 the report, keeps working.
 
+A second AI agent, which did not write the patch, tried 12 more inputs: other causal models, six kinds of noise, two
+actions at once, a wrapper like the report's. Before, 9 are wrong; after, none (`review_inputs.txt`; add `review_inputs.py`
+to the command at the top to run it again). It also repeated both test runs in a fresh clone, with the same outcomes.
+
 ## What to know before merging
 
-**`CausalRecourse` now runs with `sample_true_m2`, but its answer depends on the random seed.** Before, it stopped with
-the same `TypeError`. The default `point_constraint` accepts an action after looking at a single sample, and the
-`num_samples` setting is stored but never used. With `sample_true_m0` one sample is enough, because it has no randomness.
-With `sample_true_m2` it is one random draw: for three factuals, two seeds gave different actions for two of them
-(`end_to_end.txt`, made by `end_to_end.py` in the full environment). The patch does not change that; whoever wants
-stable actions needs a constraint that averages over several samples.
+**`CausalRecourse` now runs with `sample_true_m2`, but the actions it picks are often poor.** Before, it stopped with
+the same `TypeError`. The default `point_constraint` accepts an action after a single sample. With `sample_true_m0` one
+sample is enough, because it has no randomness. With `sample_true_m2` it is one random draw, and the search keeps the
+cheapest action that was lucky once:
+
+- The answer depends on the random seed (`end_to_end.txt`).
+- For ten factuals and two seeds, 9 of the 20 chosen actions gave the wanted class in fewer than half of 2,000 fresh
+  samples, the worst in 3 percent (`review_end_to_end.txt`). With `sample_true_m0` every action gave it every time.
+
+The patch does not change that. The `num_samples` setting, which could, is never read: that is **issue #211**. Calls to
+`Sampler.sample` itself are not affected.
+
+**The rows `CausalRecourse` returns are wrong with either sampler: issue #207.** The search treats an action as the new
+value, but the returned row adds it to the old value and leaves the other variables alone. In the same run, 5 of 10 rows
+returned with the default sampler were not of the wanted class. The patch neither causes nor repairs this.
+
+**Open draft #200**, untouched since May 2023, removes causal recourse, this file included; a commit title there says
+"temporarily".
 
 ## What this does not show
 
@@ -49,9 +65,11 @@ stable actions needs a constraint that averages over several samples.
   and a CPU build of the XGBoost 1.4.2 library, not the PyPI wheels.
 - The data files were downloaded first and put in CARLA's own cache folder, because the page CARLA reads the list of
   dataset names from could not be reached here.
-- `sanity-3-lin` is the only causal model CARLA has. Other models were not tried, apart from the report's.
-- We read the issue through a page-reading model's summary, not word for word. It said the issue contains a suggested
-  fix; we did not see it. On 28 December 2026 the issue was open and no pull request for it was found.
+- `sanity-3-lin` is the only causal model CARLA has. The others tried here were made up for the test.
+- We read the issue through a page-reading model's summary, not word for word. The patch was written before its suggested
+  fix was seen; it is the first of the two the report offers, a common signature with an unused factual argument. The
+  report also asks for a test of each sampler through `Sampler.sample`; the new test covers `sample_true_m2` only.
+- On 28 December 2026 the issue was open with no comments, and no pull request for it was found.
 - No person has reviewed this.
 
 ## Who wrote it, and the project's rules

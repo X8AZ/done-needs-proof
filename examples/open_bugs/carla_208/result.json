@@ -9,9 +9,9 @@
     "id": "carla-recourse/CARLA#208",
     "title": "sample_true_m2 callback is incompatible with Sampler.sample dispatch",
     "opened": "2026-10-29",
-    "source_read": "only the row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue has a suggested fix; its content was not in the row and was not looked up."
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary, when the patch was written; the suggested fix was not in it. The reviewer read a summary of the issue page afterwards."
   },
-  "is_it_intended": "No. CausalRecourse documents sampler_handle as the method used to sample, and Sampler.sample, the only caller of a handle, always passes four arguments. sample_true_m2 is one of the two handles in samplers.py and could never be used as one.",
+  "is_it_intended": "No. CausalRecourse documents sampler_handle as the method used to sample, and Sampler.sample, the only caller of a handle, always passes four arguments. sample_true_m2 is one of the two handles in samplers.py and raised as soon as it was called as one.",
   "contamination_controls": [
     "No pull request, comment or search for a fix was opened.",
     "test/ was moved out of the working copy before any code was read. It was put back for a moment to copy the baseline clone, and its file names and a listing were seen, not its contents. The source fix was written before any test was opened; afterwards only a comment in the fix was reworded and its line merged with the one next to it.",
@@ -142,14 +142,55 @@
   "new_test_without_the_fix": "fails on the unpatched source: TypeError: sample_true_m2() takes 3 positional arguments but 4 were given",
   "lint": "black 22.3.0, isort 5.11.5 (profile black), mypy 0.812 (--ignore-missing-imports), flake8 7.4.1 on the two changed files: no findings",
   "behaviour_changes": [
-    "CausalRecourse with sampler_handle=sample_true_m2 now returns counterfactuals instead of raising. They depend on the random seed, because point_constraint looks at one sample (end_to_end.txt)."
+    "CausalRecourse with sampler_handle=sample_true_m2 now returns counterfactuals instead of raising. They depend on the random seed and are often poor, because point_constraint looks at one sample (end_to_end.txt, review_end_to_end.txt; upstream issue 211)."
   ],
   "limits": [
     "Two test files not run.",
     "One platform, CPU only.",
-    "sanity-3-lin and the report's model are the only causal models tried.",
-    "Not reviewed by a person or a second agent yet."
+    "sanity-3-lin is the only causal model CARLA ships; the report's and the reviewer's models are made up.",
+    "Not reviewed by a person."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed; not yet reviewed by a second agent"
+  "status": "fixed; checked by a second agent; not sent",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right, in the right place and unchanged. NOTE.md understated what happens next: through CausalRecourse the chosen actions are often poor with this sampler, and the returned rows are wrong with either sampler because of issue 207.",
+    "corrected": [
+      "NOTE.md: how often the chosen actions fail; issues 207 and 211, already open upstream; draft pull request 200 deletes this code; the report's suggested fix, which had not been seen.",
+      "result.json: 'could never be used as one' was too strong. When no variable is left to sample, the handle is not called and nothing failed.",
+      "review_inputs.py, review_end_to_end.py and claim CARLA-208-3 were added; check_patch.py takes a script name."
+    ],
+    "already_fixed_upstream": "No. The issue is open with no comments or linked pull request; no pull request numbered above 203 exists (git ls-remote); main is still the recorded commit. sample_true_m2 still takes three arguments in open pull request 199, closed pull request 203 and branch feature/EXPECT. Open draft 200, untouched since May 2023, deletes the file; a commit title there says 'temporarily'. Open pull requests 154, 178, 179, 185 and 195 were judged by title only.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with every recorded package version, one test process, a separate home folder per run",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": "84 passed, 0 failed, 0 skipped",
+      "tests_after": "85 passed, 0 failed, 0 skipped",
+      "against_record": "every test id has the outcome in outcomes.json, in both runs",
+      "new_test_without_the_fix": "1 failed (the TypeError), 1 passed",
+      "end_to_end.py": "the same output as end_to_end.txt",
+      "style": "black 22.3.0, isort 5.11.5 and flake8 7.4.1 report nothing on the two changed files; mypy was not repeated",
+      "not_run": "test_benchmark.py and test_cfmodel.py, as in the record; a text search finds neither 'causal' nor 'sampler' in them"
+    },
+    "extra_inputs": {
+      "tried": 12,
+      "files": [
+        "review_inputs.py",
+        "review_inputs.txt"
+      ],
+      "result": "9 wrong before, 0 after; the other 3 are the same before and after"
+    },
+    "end_to_end": {
+      "files": [
+        "review_end_to_end.py",
+        "review_end_to_end.txt"
+      ],
+      "result": "sample_true_m2, ten factuals, two seeds: 9 of 20 chosen actions give class 1 in fewer than half of 2000 fresh samples, the worst in 0.03. sample_true_m0: 1.0 for all. Rows returned that are class 1: 5 of 10 with sample_true_m0, 2 and 4 of 10 with sample_true_m2."
+    },
+    "other_callers": "None. Sampler.sample is the only place a handle is called, and nothing in the package, tests, docs or notebooks calls sample_true_m2. Three-argument callers and wrappers keep working.",
+    "right_place": "Yes. The two samplers should share a signature, and sample_true_m0 needs the factual, so the caller has to keep passing it. Making the caller choose the arguments would be the patch over the symptom.",
+    "for_whoever_sends_it": "The same reporter opened issues 207 to 212 except 206 on the same day, five of them about CausalRecourse. Name 207 and 211 when sending this one."
+  }
 }

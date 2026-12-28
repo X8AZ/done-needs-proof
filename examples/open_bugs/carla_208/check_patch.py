@@ -1,4 +1,4 @@
-"""Run reproduce.py on a copy of CARLA at the recorded commit, without and then with patch.diff.
+"""Run reproduce.py, or the script named as argument, on CARLA at the recorded commit, without and with patch.diff.
 
 Needs git and the light packages named in NOTE.md; TensorFlow and PyTorch are not needed.
 """
@@ -11,6 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 COMMIT = "24db00aa8616eb2faedea0d6edf6e307cee9d192"
+SCRIPT = HERE / (sys.argv[1] if len(sys.argv) > 1 else "reproduce.py")
 
 with tempfile.TemporaryDirectory() as tmp:
     env = {**os.environ, "MPLBACKEND": "agg"}
@@ -26,7 +27,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for label in ("before", "after"):
         if label == "after":
             git("apply", str(HERE / "patch.diff"))
-        run = subprocess.run([sys.executable, str(HERE / "reproduce.py"), tmp], env=env, capture_output=True, text=True)
+        run = subprocess.run([sys.executable, str(SCRIPT), tmp], env=env, capture_output=True, text=True)
         if run.stderr:
             sys.exit(run.stderr)
         codes.append(run.returncode)

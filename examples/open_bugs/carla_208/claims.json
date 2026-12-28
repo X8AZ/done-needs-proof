@@ -40,6 +40,24 @@
         "replace": "\"test.test_sampler::test_abduction\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "CARLA-208-3",
+      "claim": "Of the reviewing agent's 12 inputs, 9 are wrong at commit 24db00aa8616 and none with patch.diff applied",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with numpy==1.26.4 --with pandas==2.2.3 --with scipy==1.13.1 --with scikit-learn==1.5.2 --with matplotlib==3.9.4 --with networkx==3.2.1 --with causalgraphicalmodels==0.0.4 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "9 of 12 wrong",
+        "after the patch: exit 0",
+        "0 of 12 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    factual_instance: Optional[dict] = None,",
+        "replace": "+    factual_instance: Optional[dict],"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
