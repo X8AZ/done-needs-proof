@@ -1,0 +1,2 @@
+# Only for the connector (python3 -m vault connector). Everything else in vault/ uses Python alone.
+mcp>=2.3,<3

@@ -1,0 +1,80 @@
+"""Small things every part uses. Records are written down and fingerprinted the same way as in the sealed history of app/:
+JSON with sorted keys and no spaces, SHA-256, a random salt in every record, and the fingerprint of the record before."""
+
+from __future__ import annotations
+
+import fcntl
+import hashlib
+import json
+import os
+import re
+import unicodedata
+from datetime import datetime, timezone
+from pathlib import Path
+
+FIRST = "0" * 64
+
+
+class VaultError(Exception):
+    """Something the user can read and act on."""
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def canonical(thing) -> bytes:
+    return json.dumps(thing, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def sha(data: bytes) -> bytes:
+    return hashlib.sha256(data).digest()
+
+
+def write(path: Path, data: bytes, mode: int = 0o600) -> None:
+    """All of it or nothing, also when the power goes."""
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    part = path.with_name(f".{path.name}.{os.getpid()}.part")
+    fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(part, path)
+    finally:
+        part.unlink(missing_ok=True)
+
+
+def append_line(path: Path, raw: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    with os.fdopen(fd, "wb") as f:
+        f.write(raw + b"\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+class Busy:
+    """One writer at a time."""
+
+    def __init__(self, path: Path):
+        self.path = path
+
+    def __enter__(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.file = open(self.path, "a")
+        fcntl.flock(self.file, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *_):
+        self.file.close()
+
+
+def one_line(text: str, most: int) -> str:
+    """Text from someone else, fit to be shown: one line, no control or invisible characters, not too long."""
+    text = "".join(" " if c in "\n\r\t\v\f\x85\u2028\u2029" else c for c in str(text))
+    text = "".join(c for c in text if unicodedata.category(c) not in ("Cc", "Cf", "Cs", "Co", "Cn") and not 0xFE00 <= ord(c) <= 0xFE0F
+                   and not 0xE0000 <= ord(c) <= 0xE0FFF)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text if len(text) <= most else text[:most - 3] + "..."

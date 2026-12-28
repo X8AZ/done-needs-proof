@@ -34,25 +34,33 @@ class Removed:
 DULL = set("""none null nil true false undefined yes no on off str string bytes int integer bool boolean any object optional
     text char varchar required missing empty unset set default hidden secret password passwd token key value admin user root
     username test example changeme change_me placeholder redacted removed masked todo tbd n/a self this function return
-    await new import const let var os sys env config settings request response input prompt getpass sensitive""".split())
+    await new import const let var os sys env config settings request response input prompt getpass sensitive bearer basic
+    append store_true store_false""".split())
 PLACEHOLDER = re.compile(r"""^[$%]|^\W*$|^(.)\1+$|^[<\[{(].*[>\]})]$|^\{\{|[xX*•.]{4,}|(?i:^(?:<|\[)?(?:your|my|some|insert|enter|the)[-_ ])|
     (?i:example$|placeholder|redacted|\bremoved\b|changeme|change-me|replace[-_ ]?me|not[-_ ]?a[-_ ]?real)""", re.X)
 CODE = re.compile(r"^[A-Za-z_]\w*(?:(?:\.|->|::)[A-Za-z_]\w*)+$|^(?:os|process|self|this|config|settings|env|secrets|vars|args)\b[.\[(]")
 IDS = re.compile(r"^(?:toolu|srvtoolu|msg|req|session|cse|file|trig|env|event|chatcmpl|resp|run|thread|asst|call)[_-]")
-SUMS = re.compile(r"(?:sha(?:1|224|256|384|512)|md5|h1|blake2b|blake3)[-:=]$", re.I)
+SUMS = re.compile(r"(?:(?:sha(?:1|224|256|384|512)|md5|h1|blake2b|blake3)[-:=]|\betag\\*[\"']?: ?(?:W/)?\\*[\"']?|public[-_ ]?key\W{1,6})$", re.I)
+PUBLIC = re.compile(r"^(?:pk_(?:live|test)_|AC[0-9a-f]{32}$|age1|ssh-|AAAA[BCE])|/AC[0-9a-f]{32}\b")        # made to be shown around
+PROMPT = re.compile(r"^[\w.-]+@[\w.-]+:\S*[$#%>]$")
 
 
 def dull(v: str) -> bool:
-    return v.lower().strip("\"'`,;:.!?") in DULL or bool(PLACEHOLDER.search(v)) or bool(CODE.match(v))
+    return v.lower().strip("\"'`,;:.!?") in DULL or bool(PLACEHOLDER.search(v) or CODE.match(v) or PUBLIC.search(v) or PROMPT.match(v))
 
 
 def classes(v: str) -> str:
     return "".join("a" if c.islower() else "A" if c.isupper() else "0" if c.isdigit() else "." for c in v)
 
 
+def changes(v: str) -> float:
+    c = classes(v)
+    return sum(x != y for x, y in zip(c, c[1:])) / max(len(c) - 1, 1)
+
+
 def random_looking(v: str, least: int = 20) -> bool:
     """Upper case, lower case and digits, changing all the time: words and paths do not do that, keys do."""
-    if len(v) < least or IDS.match(v):
+    if len(v) < least or IDS.match(v) or PUBLIC.search(v):
         return False
     c = classes(v)
     if not {"a", "A", "0"} <= set(c):
@@ -60,8 +68,7 @@ def random_looking(v: str, least: int = 20) -> bool:
     parts = [p for p in re.split(r"[/_.\-+=~]", v) if p]
     if sum(len(p) for p in parts if re.fullmatch(r"[A-Z]?[a-z]{2,}|[A-Z]{3,}|\d+", p)) > len(v) * 0.35:
         return False                                            # mostly whole words: a path or a long name
-    changes = sum(x != y for x, y in zip(c, c[1:])) / (len(c) - 1)
-    return changes >= 0.36 and len(set(v)) >= min(12, len(v) * 0.5)
+    return changes(v) >= 0.36 and len(set(v)) >= min(12, len(v) * 0.5)
 
 
 def tokenish(v: str) -> bool:
@@ -122,7 +129,7 @@ HARMLESS_TAIL = re.compile(r"""^s?[-_ .]?(?:count|type|limit|budget|name|file|fi
 QUOTE = r"""\\*["'`]"""
 ASSIGN = re.compile(rf"""(?ix)
     (?P<name>(?P<strong>{STRONG})|{MEDIUM})(?P<tail>[\w.-]{{0,40}}?)
-    (?:{QUOTE})?\]?\s{{0,3}}(?::\s?[A-Za-z_][\w\[\], |]{{0,30}}?\s?=(?!=)|=>|:=|={{1,3}}|::?|<-)\s{{0,3}}
+    (?:{QUOTE})?\]?[ \t]{{0,3}}(?::\s?[A-Za-z_][\w\[\], |]{{0,30}}?\s?=(?!=)|=>|:=|={{1,3}}|::?|<-)[ \t]{{0,3}}
     (?:[A-Za-z]{{1,2}}(?=["']))?
     (?:(?P<q>{QUOTE})(?P<quoted>[^\n]{{3,400}}?)(?P=q)|(?P<bare>[^\s"'`,;<>(){{}}\[\]\\|]{{4,}}))""")
 ENV_LINE = re.compile(r"""(?m)(?:^|(?<=[\s"'`]))(?P<name>[A-Z][A-Z0-9_]{2,60})=(?!["'`\s])(?P<bare>[^\s\\]{4,}?)(?=["'`]?(?:\\|\s|$))""")
@@ -134,7 +141,13 @@ PROSE = re.compile(rf"""(?ix)\b(?P<strong>password|passwd|passphrase|passcode|pa
     (?:[^\n:=]{{0,40}}?(?:\b(?:is|was|to|are|as|now|use|with)\b|:|=|->)|\s)\s{{0,3}}
     (?:(?P<q>{QUOTE})(?P<quoted>[^\s"'`]{{4,100}})(?P=q)|(?P<bare>[^\s"'`<>\\]{{4,100}}))""")
 PAIR = re.compile(r"(?i)\b(?:login|log in|creds?|credentials?|sign in|user(?:name)?|account)\b[^\n/]{0,50}?[\w.@+-]{2,}\s{0,2}/\s{0,2}([^\s\"'`<>\\/]{5,60})(?=[\s\"'`\\),.]|$)")
-TABLE = re.compile(r"""\b(?P<name>[A-Z0-9_]{0,50}(?:PASSWORD|PASS|SECRET|TOKEN|KEY|CREDENTIALS?)[A-Z0-9_]{0,50})["'`]?(?:[ ]{2,}|\t+|\s*[|│]\s*)["'`]?(?P<bare>[^\s"'`|│\\]{6,})""")
+DEFAULT = re.compile(rf"""(?ix)\b(?:get|getenv|env|config|setdefault|getproperty|getordefault|fetch)\(\s*{QUOTE}(?P<name>[\w.-]{{2,60}}){QUOTE}\s*,\s*(?P<q>{QUOTE})(?P<quoted>[^\n]{{4,300}}?)(?P=q)""")
+AS_PASSWORD = re.compile(r"""(?i)["'`]?(?P<bare>[^\s"'`]{6,60})["'`]?,?\s(?:as|is|for|was)\s(?:the|my|your|our|its|a)\s(?:\w+\s){0,2}(?:password|passphrase|passcode|pin|secret)\b""")
+WORDS = re.compile(r"""(?i)\bpass(?:phrase|word)\b[^\n:=]{0,40}?(?:\bis\b|:)\s{1,2}["'`]?((?:[A-Za-z0-9'-]+ ){3,9}[A-Za-z0-9'-]*\d[A-Za-z0-9'-]*)(?=["'`.,;(\n]| \(|$)""")
+CODES = re.compile(r"(?i)\b(?:recovery|backup|2fa|mfa|one[- ]time|emergency)[-_ ]?(?:codes?|keys?)\b[^\n]*\n((?:[ \t>*|\d.)-]{0,6}[a-z0-9]{4,10}(?:[- ][a-z0-9]{4,10}){0,3}[ \t]*(?:\n|$)){2,20})")
+TYPED = re.compile(r"""(?m)^(?:[\w./-]*sh: (?:line )?(?:\d+: )?)?([^\s:"'`]{8,64}): (?:command )?not found""")
+LONE_WORDS = re.compile(r"""(?m)(?:^|["'`])((?:[a-z]{3,8} ){11,23}[a-z]{3,8})(?=["'`]|\s*$)""")
+TABLE = re.compile(r"""\b(?P<name>[A-Z0-9_]{0,50}(?:PASSWORD|PASS|SECRET|TOKEN|KEY|CREDENTIALS?)[A-Z0-9_]{0,50}(?=["'`]?(?:[ ]{2}|\t|[ ]?[|│]))|[a-z0-9_]{0,50}(?:password|passwd|secret|token|api_key)[a-z0-9_]{0,50}(?=["'`]?\s{0,30}[|│]))["'`]?(?:\s*[|│]\s*|[ ]{2,}|\t+)["'`]?(?P<bare>[^\s"'`|│\\]{6,})""")
 NAMED_ENTRY = re.compile(rf"""(?ix)\b(?:name|key|parametername)(?:{QUOTE})?\s*[:=]\s*(?:{QUOTE})?(?P<name>[\w./-]{{2,80}})(?:{QUOTE})?\s*,?\s*(?:\\n|\n)?[\s-]*
     (?:{QUOTE})?(?:value|stringvalue|parametervalue)(?:{QUOTE})?\s*[:=]\s*(?:(?P<q>{QUOTE})(?P<quoted>[^\n]{{3,400}}?)(?P=q)|(?P<bare>[^\s"'`,;\\]{{3,}}))""")
 HEADER = re.compile(rf"""(?ix)\b(?:proxy-)?authorization(?:{QUOTE})?\s*[:=,]\s*(?:{QUOTE})?(?:(?:bearer|basic|token|apikey|api-key|digest|key|negotiate|splunk|bot|ssws)\s+)?
@@ -244,7 +257,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
         if any(n in text for n in needles):
             for m in pattern.finditer(text):
                 g = 1 if pattern.groups else 0
-                if m[g] and not dull(m[g]) and (kind != "service token" or tokenish(m[g])):
+                if m[g] and not dull(m[g]) and (kind != "service token" or tokenish(m[g]) or changes(m[g]) >= 0.3):
                     add(*m.span(g), kind)
     if ids:
         return merge(hits)
@@ -257,7 +270,9 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
             if HARMLESS_TAIL.match(d.get("tail") or ""):
                 continue
             strong = bool(d.get("strong")) if "strong" in d else secret_name(name) == "strong" if name else True
-            if pattern in (NAMED_ENTRY, TABLE) and not (secret_name(name) or SECRET_ENV.search(name)):
+            if pattern is DEFAULT and not secret_name(name) and random_or_hex(v):
+                add(*m.span(part), kind)
+            if pattern in (NAMED_ENTRY, TABLE, DEFAULT) and not (secret_name(name) or SECRET_ENV.search(name)):
                 continue
             if worth(v, strong, part == "quoted", text[m.end():m.end() + 1], name + (d.get("tail") or "")):
                 add(*m.span(part), kind)
@@ -265,6 +280,7 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
     named(ASSIGN, "value next to a secret name")
     named(NAMED_ENTRY, "value next to a secret name")
     named(TABLE, "value next to a secret name")
+    named(DEFAULT, "value next to a secret name")
     if "-" in text:
         named(FLAG, "secret in a command")
     for m in ENV_LINE.finditer(text):
@@ -276,11 +292,27 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
         v = m[part].rstrip(".,;:!?)")
         weak = m["strong"].lower() in ("token", "key", "login", "secret", "cred", "creds", "credential", "credentials")
         mixed = re.search(r"\d", v) and re.search(r"[A-Za-z]", v) or re.search(r"\w[!@#$%^&*+?]+\w|\w[!#$%^*?]$", m[part])
+        if re.fullmatch(r"[0-9a-f]{7,12}|[0-9a-f]{40}", v) and "password" not in m[0].lower():
+            continue                                            # a commit id, or the short name of something in a cache
         if m["strong"].lower() == "pin" and re.fullmatch(r"\d{4,8}", v):
             add(*m.span(part), "PIN in a sentence")
         elif len(v) >= 6 and not dull(v) and not re.search(r"^\W|://|^[\d.,:/%-]+$|[()]", v) and \
                 (tokenish(v) and not re.search(r"[/=:]", v) if weak else mixed or part == "quoted"):
             add(*m.span(part), "password in a sentence")
+    for m in AS_PASSWORD.finditer(text):
+        if re.search(r"\d", m["bare"]) and re.search(r"[A-Za-z]", m["bare"]) and not dull(m["bare"]) and not re.search(r"[/=]", m["bare"]):
+            add(*m.span("bare"), "password in a sentence")
+    for m in WORDS.finditer(text):
+        add(*m.span(1), "password in a sentence")
+    for m in TYPED.finditer(text):
+        if typed_password(m[1]):
+            add(*m.span(1), "password typed as a command")
+    if key == "command" and typed_password(text):
+        add(0, len(text), "password typed as a command")
+    for m in CODES.finditer(text):
+        for c in re.finditer(r"[a-z0-9]{4,}(?:[- ][a-z0-9]{4,})*", m[1], re.I):
+            if re.search(r"\d", c[0]):
+                add(m.start(1) + c.start(), m.start(1) + c.end(), "recovery code")
     for m in PAIR.finditer(text):
         if re.search(r"\d", m[1]) and re.search(r"[A-Za-z]", m[1]) and not dull(m[1]):
             add(*m.span(1), "password in a sentence")
@@ -316,18 +348,21 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
                 if not dull(m[1]) and (kind != ".pgpass line" or re.search(r"[A-Za-z]", m[1])):
                     add(*m.span(1), kind)
     for m in KEY_ALONE.finditer(text):
-        if tokenish(m[1]):
+        if tokenish(m[1]) and not dull(m[1]):
             add(*m.span(1), "value next to a secret name")
     if re.search(r"seed|mnemonic|recovery|backup|wallet", lower):
         for m in SEED.finditer(text):
+            add(*m.span(1), "wallet words")
+    for m in LONE_WORDS.finditer(text):
+        if m[1].count(" ") in (11, 14, 17, 20, 23) and len(set(m[1].split())) >= 11 and not re.search(r"\b(?:the|and|for|with|that|this|are|was)\b", m[1]):
             add(*m.span(1), "wallet words")
     for m in HEX_KEY.finditer(text):
         add(*m.span(1), "value next to a secret name")
     public = [m.span() for m in PUBLIC_BLOCK.finditer(text)] if "-----BEGIN" in text else []
     for m in LONG.finditer(text):
         v = m[0]
-        if len(v) > 400 or any(a <= m.start() < b for a, b in public) or SUMS.search(text[max(0, m.start() - 9):m.start()]) \
-                or re.match(r"(?i)sha\d{1,3}-|AAAA[BCE]", v):
+        if len(v) > 400 or any(a <= m.start() < b for a, b in public) or SUMS.search(text[max(0, m.start() - 20):m.start()]) \
+                or re.match(r"(?i)sha\d{1,3}-", v) or PUBLIC.search(v):
             continue
         if hidden := inside(v):
             if hidden == "secret":
@@ -335,6 +370,16 @@ def find(text: str, key: str = "", ids: bool = False) -> list[tuple[int, int, st
         elif random_looking(v.strip("=-_/")):
             add(*m.span(), "random-looking text")
     return merge(hits)
+
+
+def random_or_hex(v: str) -> bool:
+    return random_looking(v) or bool(re.fullmatch(r"[0-9a-f]{32,128}", v) and len(set(v)) > 8)
+
+
+def typed_password(v: str) -> bool:
+    """One word that no program is called: letters, a digit, and a capital or a sign that names do not have."""
+    return bool(re.fullmatch(r"[^\s/\\]{8,64}", v) and re.search(r"\d", v) and re.search(r"[a-z]", v) and re.search(r"[A-Z]|[!#%^&*?@$]", v)
+                and not re.search(r"[=<>|()]|^\W|\.\w{1,5}$", v) and not dull(v))
 
 
 def strength_label(key: str) -> str:
