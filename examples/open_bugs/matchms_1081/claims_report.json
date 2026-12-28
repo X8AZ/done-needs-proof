@@ -1,0 +1,90 @@
+{
+  "ran_at": "2026-12-28T18:19:46+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/matchms_1081/claims.json",
+    "sha256": "c092ec221f5067ec3441dc1063e50f9308b26afc29798043a13f75a2cd74018e"
+  },
+  "tree": "git commit 70cdaaf7dc8c, plus 2 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "MATCHMS-1081-1",
+      "claim": "At commit 025630587d91 a scan stored in minutes in mzML, or stored in mzXML, gets a retention_time 60 times too small; with patch.diff applied the same scan gives 359.43 s from mzML in minutes, mzML in seconds and mzXML, as a spectrum, in a collection and on the command line",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'matchms @ git+https://github.com/matchms/matchms@025630587d917434cd641d1fd2cebf4adb36e368' --with numpy==2.4.6 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL mzML in minutes, single spectrum: 5.9905, expected 359.43",
+        "FAIL mzXML, collection: 5.9905, expected 359.43",
+        "FAIL matchms filter run on the file in minutes, written to mgf: 5.9905, expected 359.43",
+        "after the patch: exit 0",
+        "ok   mzML in minutes, single spectrum: 359.43, expected 359.43",
+        "ok   mzML in minutes, collection: 359.43, expected 359.43",
+        "ok   mzML in seconds, single spectrum: 359.43, expected 359.43",
+        "ok   mzML in seconds, collection: 359.43, expected 359.43",
+        "ok   mzXML, single spectrum: 359.43, expected 359.43",
+        "ok   mzXML, collection: 359.43, expected 359.43",
+        "ok   matchms filter run on the file in minutes, written to mgf: 359.43, expected 359.43"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return value * 60 if",
+        "replace": "+    return value * 1 if"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   mzXML, single spectrum: 359.43, expected 359.43\n  ok   mzXML, collection: 359.43, expected 359.43\n  ok   require_retention_time(minimum_rt=300) keeps the scan in minutes: True\n  ok   matchms filter run on the file in minutes, written to mgf: 359.43, expected 359.43",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    return value * 60 if' replaced by '+    return value * 1 if' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 72.4
+    },
+    {
+      "id": "MATCHMS-1081-2",
+      "claim": "In the recorded runs of the project's whole test suite (no network) no test id changed outcome or disappeared; the twelve new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 4069 passed, 5 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "after: 4081 passed, 5 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/importing/test_load_from_mzml.py::test_load_from_mzml_2\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/importing/test_load_from_mzml.py::test_load_from_mzml_2\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "ml-0.616304-False-spectrum] (passed) tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzml-0.616304-True-collection] (passed) tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[testdata.mzml-0.616304-True-spectrum] (passed) tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[tiny.pwiz.1.1.mzML-359.43-False-collection] (passed) tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[tiny.pwiz.1.1.mzML-359.43-False-spectrum] (passed) tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[tiny.pwiz.1.1.mzML-359.43-True-collection] (passed) tests/filtering/test_add_retention.py::test_add_retention_time_imported_unit[tiny.pwiz.1.1.mzML-359.43-True-spectrum] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests/importing/test_load_from_mzml.py::test_load_from_mzml_2\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests/importing/test_load_from_mzml.py::test_load_from_mzml_2\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
