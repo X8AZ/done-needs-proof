@@ -36,7 +36,7 @@ def read_config(raw: bytes | None) -> dict:
         return config
     try:
         given = json.loads(raw)
-    except ValueError as exc:
+    except (ValueError, RecursionError) as exc:
         raise BadConfig(f"{CONFIG} on the base branch is not valid JSON: {exc}") from None
     good = {
         "setup": lambda v: isinstance(v, list) and all(

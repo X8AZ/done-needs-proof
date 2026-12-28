@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import os
 import secrets
@@ -24,12 +25,17 @@ create table if not exists runs (at real, repo text, pr int, head text, base tex
                                  review_model text);
 create table if not exists history (book text, seq int, row blob, primary key (book, seq)) without rowid;
 create table if not exists open_runs (job int primary key, book text, seq int);
-create table if not exists stamps (seq int primary key, seal blob, proof blob);
-create table if not exists wishes (repo text primary key, stamp int);
+create table if not exists stamps (seq int primary key, seal blob, proof blob, sent real);
 """
 
 
+class InUse(Exception):
+    """Another app is running on this data folder."""
+
+
 class Store:
+    lock = None
+
     def __init__(self, folder):
         self.path = Path(folder) / "done-check.sqlite3"
         self.work = Path(folder) / "work"           # one folder per running job, deleted when it ends
@@ -64,14 +70,26 @@ class Store:
             db.executemany("insert or ignore into jobs (installation, repo, pr) values (?, ?, ?)", jobs)
             return True
 
+    def own(self) -> None:
+        """Take the folder for this process until it ends, however it ends; InUse if another process has it."""
+        if self.lock is None:
+            lock = open(self.path.parent / "app.lock", "ab")
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                lock.close()
+                raise InUse(f"another app is running on {self.path.parent}") from None
+            self.lock = lock
+
     def recover(self) -> None:
-        """At start-up: jobs a previous process was killed in the middle of go back in the queue. One app per data
-        folder, please: a second one would take the first one's running jobs for abandoned."""
+        """At start-up: jobs a previous process was killed in the middle of go back in the queue. Only the one app that holds
+        the folder's lock may do this: a second one would take the first one's running jobs for abandoned."""
+        self.own()
         shutil.rmtree(self.work, ignore_errors=True)
         self.work.mkdir()
         with self.db() as db:
             for run in db.execute("select job from open_runs").fetchall():
-                self._end(db, run["job"], "interrupted")
+                self._end(db, {"id": run["job"]}, "interrupted")
             db.execute("update or ignore jobs set state = 'waiting' where state = 'running'")
             db.execute("delete from jobs where state = 'running'")
 
@@ -92,12 +110,12 @@ class Store:
 
     def done(self, job: dict, why: str = "") -> None:
         with self.db() as db:
-            self._end(db, job["id"], "failed try", why=why)
+            self._end(db, job, "failed try", why=why)
             db.execute("delete from jobs where id = ?", (job["id"],))
 
     def retry(self, job: dict, wait: float, why: str = "") -> None:
         with self.db() as db:
-            self._end(db, job["id"], "failed try", why=why)
+            self._end(db, job, "failed try", why=why)
             n = db.execute("update or ignore jobs set state = 'waiting', not_before = ? where id = ?",
                            (time.time() + wait, job["id"])).rowcount
             if not n:                               # a newer job for the same pull request is already waiting
@@ -132,44 +150,40 @@ class Store:
         db.execute("insert into history values (?, ?, ?)", (book, row["seq"], raw))
         return row, history.sha(raw).hex()
 
-    def _end(self, db, job: int, kind: str, salt: str = "", **body):
+    def _end(self, db, job: dict, kind: str, salt: str = "", **body):
         """Close the job's open run, if it has one. Every way out of the queue comes through here in the same
-        transaction, so a run that was started cannot leave it without a word."""
-        run = db.execute("select * from open_runs where job = ?", (job,)).fetchone()
-        if run is None:
+        transaction, so a run that was started cannot leave it without a word. A worker that has started a run (`run` in the
+        job) can only end that one, never one that somebody else has started since."""
+        run = db.execute("select * from open_runs where job = ?", (job["id"],)).fetchone()
+        if run is None or job.get("run", (run["book"], run["seq"])) != (run["book"], run["seq"]):
             return None
-        db.execute("delete from open_runs where job = ?", (job,))
+        db.execute("delete from open_runs where job = ?", (job["id"],))
         began = history.read_row(db.execute("select row from history where book = ? and seq = ?", (run["book"], run["seq"])).fetchone()["row"])
         about = {k: v for k, v in began["body"].items() if k in ("repo", "pr", "head")}     # so that this row can be handed out alone
         return self._add(db, run["book"], kind, {"run": run["seq"], **about, **body}, salt)
 
-    def started(self, job: dict, public: bool, **body) -> tuple[dict, str]:
-        """Write the "started" row. It is on the disk when this returns, and only then may the check begin."""
+    def started(self, job: dict, may_stamp: bool, **body) -> tuple[dict, str]:
+        """Write the "started" row. It is on the disk when this returns, and only then may the check begin. `may_stamp`: whether
+        the repository lets its rows be covered by the outside stamp."""
         with self.db() as db:
-            wish = db.execute("select stamp from wishes where repo = ?", (job["repo"],)).fetchone()
-            book = "shared" if (bool(wish["stamp"]) if wish else public) else "private"
-            self._end(db, job["id"], "interrupted")
+            book = "shared" if may_stamp else "private"
+            self._end(db, {"id": job["id"]}, "interrupted")
             row, mark = self._add(db, book, "started", {"repo": job["repo"], "pr": job["pr"], "try": job["tries"], **body})
             db.execute("insert into open_runs values (?, ?, ?)", (job["id"], book, row["seq"]))
-            return row, mark
+        job["run"] = book, row["seq"]
+        return row, mark
 
-    def verdict(self, job: dict, evidence: bytes, logs: list[str], **body) -> tuple[dict, str]:
-        """Write the verdict row, before the verdict is posted. `logs` are the team's own fingerprints of its session logs."""
+    def verdict(self, job: dict, evidence: bytes, logs: list[str], **body) -> tuple[dict, str] | None:
+        """Write the verdict row, before the verdict is posted. `logs` are the team's own fingerprints of its session logs. None:
+        no row was written, because this run is not open. If it was started, its verdict must then not be posted."""
         salt = secrets.token_hex(32)
         with self.db() as db:
-            return self._end(db, job["id"], "verdict", salt, evidence=history.salted(salt, "evidence", evidence),
+            return self._end(db, job, "verdict", salt, evidence=history.salted(salt, "evidence", evidence),
                              logs=[history.salted(salt, "log", bytes.fromhex(f)) for f in logs], **body)
 
     def not_posted(self, verdict: dict) -> None:
         with self.db() as db:
             self._add(db, verdict["book"], "not posted", {"run": verdict["body"]["run"]})
-
-    def wish(self, repo: str, stamp: bool | None) -> None:
-        """What the repository's base branch says about stamping. It counts from the next run on."""
-        with self.db() as db:
-            db.execute("delete from wishes where repo = ?", (repo,))
-            if stamp is not None:
-                db.execute("insert into wishes values (?, ?)", (repo, int(stamp)))
 
     def rows(self, book: str, first: int = 1, last: int = 1 << 62) -> list[bytes]:
         with self.db() as db:
@@ -180,24 +194,32 @@ class Store:
         with self.db() as db:
             return [(history.Seal.read(r["seal"]), r["proof"]) for r in db.execute("select * from stamps order by seq")]
 
-    def keep_stamp(self, seal: history.Seal, proof: bytes) -> None:
+    def keep_stamp(self, seal: history.Seal, proof: bytes, sent_now: bool = True) -> None:
         with self.db() as db:
-            db.execute("insert into stamps values (?, ?, ?) on conflict (seq) do update set proof = excluded.proof "
-                       "where seal = excluded.seal", (seal.seq, seal.written(), proof))
+            db.execute("insert into stamps (seq, seal, proof, sent) values (?, ?, ?, ?) on conflict (seq) do update set "
+                       "proof = excluded.proof, sent = iif(?, excluded.sent, sent) where seal = excluded.seal",
+                       (seal.seq, seal.written(), proof, time.time(), sent_now))
+
+    def sent(self) -> dict[int, float]:
+        """When each stamp was last given to the calendars, by the number of its last row."""
+        with self.db() as db:
+            return {r["seq"]: r["sent"] or 0 for r in db.execute("select seq, sent from stamps")}
 
     def save_stamps(self, folder) -> list[str]:
         """Copy the stamps out to files that can be kept elsewhere: they hold the four fields and the proof, nothing about
-        any repository. A file already there about something else is never replaced; its name is returned."""
-        folder, clash = Path(folder), []
+        any repository. No file is ever replaced by one about something else. Returns the names of stamps this database does
+        not know: they were written from another one, for example from a newer one than a backup that was put back."""
+        folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
+        strange = {str(f) for f in folder.glob("rows-to-*.json")}
         for seal, proof in self.stamps():
             base = folder / f"rows-to-{seal.seq:08d}.json"
             if base.exists() and base.read_bytes() != seal.written():
-                clash.append(str(base))
                 continue
+            strange.discard(str(base))
             for path, data in ((base, seal.written()), (Path(f"{base}.ots"), proof)):
                 if not path.exists() or path.read_bytes() != data:
                     part = Path(f"{path}.part")
                     part.write_bytes(data)
                     os.replace(part, path)
-        return clash
+        return sorted(strange)

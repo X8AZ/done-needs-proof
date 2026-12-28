@@ -72,8 +72,8 @@ class LocalRunner:
         groups = make_groups(self.memory_mb << 20, self.processes)
         settings["cgroup_procs"] = [str(g / "cgroup.procs") for g in groups]
         p = subprocess.Popen([sys.executable, "-I", str(CAGE), "job", str(job.folder), json.dumps(settings)],
-                             env={"CAGE_UID": str(self.uid), **self.cage_env()}, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
-                             cwd="/", start_new_session=True)
+                             env={"CAGE_UID": str(self.uid), "CAGE_APP": str(os.getpid()), **self.cage_env()},
+                             stdin=subprocess.DEVNULL, stdout=out, stderr=err, cwd="/", start_new_session=True)
         p.groups = groups
         return p
 

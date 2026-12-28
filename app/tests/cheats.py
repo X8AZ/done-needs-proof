@@ -10,8 +10,8 @@ is tests/fake_calendar.py. Each result is looked at by four checkers:
             rows. Nobody kept anything.
   line      the same, but one person kept the last line of one check (the newest one).
 
-"shown" is a definite CHANGED (exit 1), "doubt" is LATE (exit 4: no proof, but a rewrite is not ruled out), "missed" is
-anything else: the checker says no more than it would about an honest history. Writes app/results/history_cheats.json."""
+"shown" is a definite CHANGED (exit 1), "fault" is FAULTY (exit 5: a date or a stamp is false, by mistake or on purpose), "doubt"
+is LATE (exit 4: no proof, but a rewrite is not ruled out), "missed" is anything else: the checker says no more than it would about an honest history. Writes app/results/history_cheats.json."""
 
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ class World:
             db.executemany("insert into history values ('shared', ?, ?)", enumerate(rows, 1))
             if stamps is not None:
                 db.execute("delete from stamps")
-                db.executemany("insert into stamps values (?, ?, ?)", [(s.seq, s.written(), p) for s, p in stamps])
+                db.executemany("insert into stamps (seq, seal, proof) values (?, ?, ?)", [(s.seq, s.written(), p) for s, p in stamps])
         db.close()
         if stamps is not None:
             shutil.rmtree(data / "stamps")
@@ -206,6 +206,9 @@ def cheats(w: World):
     for n in range(1, total + 1):
         yield all_in("rewrite from a row on, re-link, date it today", n, relink(rows, n, lambda m, r: (
             flip(r) if m == n else None, r.update(ts=ts(END - 7200)))))
+    for n in range(1, total + 1):                   # a verdict for a day that has not come yet
+        yield all_in("rewrite from a row on, re-link, date it a year ahead", n, relink(rows, n, lambda m, r: (
+            flip(r) if m == n else None, r.update(ts=ts(END + 365 * 86400)))))
     for n, row in enumerate(kinds, 1):
         if row["kind"] == "started":                # the run and whatever ended it, as if it had never happened
             gone = {n} | {m for m, r in enumerate(kinds, 1) if r["body"].get("run") == n}
@@ -270,7 +273,7 @@ def guess(rows: list[bytes], log: list[dict]) -> dict:
 
 
 def word(code: int) -> str:
-    return {1: "shown", 4: "doubt"}.get(code, "missed")
+    return {1: "shown", 5: "fault", 4: "doubt"}.get(code, "missed")
 
 
 def measure(folder) -> dict:
@@ -287,13 +290,13 @@ def measure(folder) -> dict:
                        "nothing": word(w.look(everything).code()), "line": word(w.look(everything, seen=[line]).code())})
     names = list(dict.fromkeys(t["cheat"] for t in trials))
     count = {name: {"places": sum(t["cheat"] == name for t in trials), **{
-        who: {s: n for s in ("shown", "doubt", "missed") if (n := sum(t["cheat"] == name and t[who] == s for t in trials))}
+        who: {s: n for s in ("shown", "fault", "doubt", "missed") if (n := sum(t["cheat"] == name and t[who] == s for t in trials))}
         for who in ("plain", "copy", "nothing", "line")}} for name in names}
     # A copy of the stamps protects what they cover. Which misses are only rows that were never stamped?
     covered = max(s.seq for s, _ in Store(w.data).stamps())
     return {"honest_history": {"rows": len(rows), "stamped_up_to_row": covered, "exit_code": honest.code(), "changed": honest.changed,
                                "late": honest.late, "plain_holds": plain_holds(plain(rows))},
-            "copy_not_shown_at": {name: [t["at"] for t in trials if t["cheat"] == name and t["copy"] != "shown"] for name in names},
+            "copy_not_shown_at": {name: [t["at"] for t in trials if t["cheat"] == name and t["copy"] not in ("shown", "fault")] for name in names},
             "summary": count, "guess_a_row_from_its_fingerprint": guess(rows, plain(rows)), "trials": trials}
 
 

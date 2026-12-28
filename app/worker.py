@@ -19,6 +19,7 @@ from app.store import MAX_TRIES
 
 log = logging.getLogger("done-check")
 MOST_LOGS = 100
+MOST_SUMMARY = 64_000       # characters; as_posted cuts at 65,000, and the line about the history has to fit in between
 
 
 @dataclass
@@ -99,7 +100,6 @@ def check(settings, github: GitHub, pull: dict, runner, client, work: Path, fact
         config = rules.read_config(co.read(old_files, rules.CONFIG))
     except rules.BadConfig as exc:
         raise CannotCheck(str(exc)) from None
-    facts["stamp_history"] = config["stamp_history"]
 
     raw_old, raw_new = co.read(old_files, rules.CLAIMS), co.read(new_files, rules.CLAIMS)
     approvers = github.approvers(pull)
@@ -164,10 +164,22 @@ def describe_review(r: Review, wanted: str) -> str:
             f"{told}): {r.status.replace('_', ' ')}.{found}\n  This opinion does not change any claim's verdict.")
 
 
+def may_stamp(github: GitHub, public: bool) -> bool:
+    """Whether this repository's rows may be covered by the outside stamp. Only its default branch is asked, whichever branch
+    the pull request is for, and it is asked before the first row is written. What was stamped cannot be called back, so a
+    setting that cannot be read counts as a no."""
+    try:
+        said = rules.read_config(github.on_default_branch(rules.CONFIG))["stamp_history"]
+    except rules.BadConfig:
+        return False
+    return public if said is None else said
+
+
 def fenced(text: str) -> str:
     """As a literal block. Claims, output and file names are the author's text: no link, image, mention or heading of
     theirs may take effect in our report."""
-    text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]", "?", text)[:60_000]
+    text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]", "?", text)
+    text = re.sub("`{101,}", lambda m: f"[{len(m[0])} backticks]", text)[:60_000]        # or the fence would fill the report
     fence = "`" * max(4, 1 + max((len(m) for m in re.findall(r"`+", text)), default=0))
     return f"{fence}text\n{text}\n{fence}"
 
@@ -188,7 +200,8 @@ def history_note(settings, row: dict, mark: str) -> str:
     n, book = row["seq"], row["book"]
     what = f"row {n} (started)" if row["kind"] == "started" else f"row {n} ({row['body']['conclusion']}; started in row {row['body']['run']})"
     if book == "private":
-        after = "This private repository has not asked for outside stamps, so its rows get none."
+        after = ("Rows of this repository get no outside stamp (a private one has to ask for it, a public one can refuse), so only this "
+                 "line protects it.")
     elif settings.stamper_on():
         after = "It is not stamped yet: until a later stamp is in a Bitcoin block, only this line protects it."
     else:
@@ -207,8 +220,9 @@ def process(settings, store, job: dict, runner, client) -> Outcome | None:
             store.done(job)
             return None
         head, base_ref = pull["head"]["sha"], pull["base"]["ref"]
-        # Before anything is fetched or run: from here on this try cannot end without leaving a second row.
-        note = history_note(settings, *store.started(job, pull["base"]["repo"].get("private") is False, head=head, base=base_ref))
+        stamped = may_stamp(github, pull["base"]["repo"].get("private") is False)
+        # Before any code is fetched or run: from here on this try cannot end without leaving a second row.
+        note = history_note(settings, *store.started(job, stamped, head=head, base=base_ref))
         if job.get("head") != head:
             # The base branch is part of the name. Check runs belong to a commit, not a pull request, so without it a
             # pass earned against a branch with no claims would count for the same commit against the main one.
@@ -232,17 +246,25 @@ def process(settings, store, job: dict, runner, client) -> Outcome | None:
                            "Use Re-run to try again."])
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    if "stamp_history" in facts:
-        store.wish(job["repo"], facts["stamp_history"])
     counts = {"total": outcome.report.get("total"), **outcome.report.get("counts", {})}
     counts = {k: v if type(v) is int and 0 <= v < 1 << 31 else 0 for k, v in counts.items()}    # the base branch's checker wrote them
     tally = dict(conclusion=outcome.conclusion, claims=counts["total"], failed=counts.get("FAIL", 0),
                  unverified=counts.get("UNVERIFIED", 0))
-    posted = as_posted(outcome.title, *render(outcome))
+    summary, text = render(outcome)
+    posted = as_posted(outcome.title, summary[:MOST_SUMMARY], text)
     # The verdict is in the history before anyone sees it. Without a started row (the last try never got that far) there is
     # nothing to record: nothing was fetched or run.
     row = store.verdict(job, history.evidence(outcome.conclusion, **posted), facts.get("logs", []), **tally,
                         **{k: facts[k] for k in ("base_commit", "tree") if k in facts})
+    if row is None and "run" in job:                # started, but somebody else has closed it: nobody may see a verdict
+        log.error("the run of %s#%s was closed in the history by something else; its result is not posted", job["repo"], job["pr"])
+        if job["tries"] < MAX_TRIES:
+            store.retry(job, 20 * job["tries"])
+            return None
+        outcome = Outcome("cancelled", "Could not be checked: a problem on our side")
+        tally = dict(conclusion="cancelled", claims=0, failed=0, unverified=0)
+        posted = {"summary": "How this run ended could not be written into the app's history, so the result is not shown. This is not a "
+                             "verdict on the change. Use Re-run to try again.", "text": ""}
     try:
         github.finish_check(job["check_id"], outcome.conclusion, outcome.title,
                             posted["summary"] + (history_note(settings, *row) if row else ""), posted["text"])

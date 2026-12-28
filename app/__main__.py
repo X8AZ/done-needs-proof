@@ -17,7 +17,7 @@ from app import cost, history, stamp, web, worker
 from app.review import client_from
 from app.selftest import selftest
 from app.settings import Settings
-from app.store import Store
+from app.store import InUse, Store
 
 
 def serve(settings: Settings) -> int:
@@ -31,7 +31,11 @@ def serve(settings: Settings) -> int:
         return 1
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     store, wake, stop = Store(settings.data_dir), threading.Event(), threading.Event()
-    store.recover()
+    try:
+        store.recover()
+    except InUse as exc:                            # and touch nothing of the runs it has under way
+        print(f"not started; {exc}", file=sys.stderr)
+        return 1
     runner, client = settings.runner(), client_from(settings)
     threads = [threading.Thread(target=worker.loop, args=(settings, store, runner, client, wake, stop), daemon=True)
                for _ in range(max(1, settings.workers))]
@@ -87,7 +91,11 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["receipt"] and len(argv) > 2:
         return receipt(Store(settings.data_dir), argv[1], argv[2:])
     if argv == ["stamp"]:
-        stamper = settings.stamper()
+        try:
+            stamper = settings.stamper()
+        except stamp.StampError as exc:
+            print(exc, file=sys.stderr)
+            return 1
         if stamper is None:
             print("outside stamping is off; DONE_CHECK_STAMP=opentimestamps turns it on (read DEPLOY.md first)", file=sys.stderr)
             return 1

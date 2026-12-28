@@ -1,33 +1,39 @@
 {
- "measured_at": "2026-12-28T05:07:55+00:00",
+ "measured_at": "2026-12-28T05:40:18+00:00",
  "rows, empty history": {
   "times": 300,
-  "median_ms": 12.03,
-  "p95_ms": 23.7,
-  "worst_ms": 32.0
+  "median_ms": 14.19,
+  "p95_ms": 27.97,
+  "worst_ms": 44.28
  },
  "rows, 100,000 rows before": {
   "times": 300,
-  "median_ms": 11.79,
-  "p95_ms": 22.64,
-  "worst_ms": 31.24
+  "median_ms": 14.23,
+  "p95_ms": 27.48,
+  "worst_ms": 39.52
  },
  "log lines, 20 commits": {
   "times": 50,
-  "median_ms": 12.15,
-  "p95_ms": 24.01,
-  "worst_ms": 29.74
+  "median_ms": 16.5,
+  "p95_ms": 29.88,
+  "worst_ms": 49.25
+ },
+ "the repository's choice, stand-in for GitHub": {
+  "times": 50,
+  "median_ms": 8.51,
+  "p95_ms": 20.16,
+  "worst_ms": 27.55
  },
  "not part of a check": {
-  "seal and stamp 100,600 rows, one round, seconds": 0.76,
-  "check a history of 100,600 rows, seconds": 11.18,
+  "seal and stamp 100,600 rows, one round, seconds": 0.74,
+  "check a history of 100,600 rows, seconds": 13.6,
   "database bytes per run (two rows)": 907,
   "bytes of one stamp": 109
  },
  "load_average": [
-  20.55419921875,
-  19.318359375,
-  17.22314453125
+  20.6328125,
+  19.646484375,
+  18.58349609375
  ],
  "cpus": 4,
  "note": "shared machine, busy with other jobs; the calendar is a stand-in on the same machine"

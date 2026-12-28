@@ -2,7 +2,8 @@
 
 "rows": the two rows of a run, written by the app's own code with every commit forced to the disk, 300 runs each into an empty
 history and into one of 100,000 rows. "log lines": reading the commit messages for Session-Log lines, one git call, 50 times.
-"stamping" and "checking" are not part of a check: a thread of its own and a command of its own do them."""
+"the repository's choice": the one more question to GitHub before the first row, here to a stand-in on the same machine, 50 times;
+the way to the real GitHub and back comes on top. "stamping" and "checking" are not part of a check: a thread of its own and a command of its own do them."""
 
 import json
 import os
@@ -14,9 +15,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app import history, stamp, verify
+from app.github import GitHub
+from app.settings import Settings
 from app.store import Store
 from app.tests.fake_calendar import FakeCalendar
-from app.worker import session_logs
+from app.tests.fake_github import APP_ID, INSTALLATION, FakeGitHub
+from app.worker import may_stamp, session_logs
 
 
 def ms(seconds: list[float]) -> dict:
@@ -70,6 +74,13 @@ with tempfile.TemporaryDirectory(prefix="done-check-cost-") as folder:
                        check=True)
     repo = Repo(folder / "repo.git/.git")
     result["log lines, 20 commits"] = ms([timed(lambda: session_logs(repo, "main~19", "main")) for _ in range(50)])
+
+    (folder / "github").mkdir()
+    fake = FakeGitHub(folder / "github")
+    fake.pull("owner/repo", {".done-check.json": '{"stamp_history": true}'}, {"n": "1"})
+    github = GitHub(Settings(app_id=APP_ID, private_key_file=str(fake.key), api_url=fake.url), INSTALLATION, "owner/repo")
+    assert github.pull(1) and may_stamp(github, False)
+    result["the repository's choice, stand-in for GitHub"] = ms([timed(lambda: may_stamp(github, False)) for _ in range(50)])
 
     calendar = FakeCalendar()
     stamper = stamp.OpenTimestamps([calendar.url])

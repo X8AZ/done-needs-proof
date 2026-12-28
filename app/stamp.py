@@ -28,6 +28,9 @@ WHERE = "pip install -r app/requirements-stamp.txt"
 # below this line, real blocks are refused here (loudly), and the number has to be lowered.
 LEAST_WORK = 5e13
 MAX_PROOF = 1 << 20
+DEEPEST = 160               # the library reads 256 steps in a row, and a row's own proof puts up to 90 more in front
+RESEND = 86400              # a stamp that is in no block after this long is given to the calendars again
+LEAST_WAIT = 60             # seconds between two rounds, whatever is set: the calendars are a free public service
 
 
 class StampError(Exception):
@@ -64,45 +67,61 @@ class OpenTimestamps:
     def stamp(self, seal: Seal) -> bytes:
         if type(seal) is not Seal:
             raise TypeError("only a Seal may leave this machine")
-        stamp = library()[4].Timestamp(sha(seal.written()))         # 32 bytes: not even the four fields themselves
+        digest, proof = sha(seal.written()), b""                    # 32 bytes: not even the four fields themselves
         for url in self.calendars:
             try:
-                stamp.merge(self.lib.RemoteCalendar(url).submit(stamp.msg, timeout=self.timeout))
+                proof = add(proof, digest, self.lib.RemoteCalendar(url).submit(digest, timeout=self.timeout))
             except Exception as exc:                                # the library raises plain Exceptions
                 log.warning("calendar %s did not take the stamp: %s", url, exc)
-        if not stamp.ops and not stamp.attestations:
+        if not proof:
             raise StampError("no calendar took the stamp")
-        return write(stamp)
+        return proof
 
     def upgrade(self, proof: bytes) -> bytes | None:
-        stamp = read(proof)
-        for node, uri in waiting(stamp):
+        new = proof
+        for at, uri in sorted({(node.msg, uri) for node, uri in waiting(read(proof))}):
             # The address comes out of a calendar's answer: ask only calendars we know, not wherever it points.
             if uri in self.calendars or uri in self.lib.DEFAULT_CALENDAR_WHITELIST:
                 try:
-                    node.merge(self.lib.RemoteCalendar(uri).get_timestamp(node.msg, timeout=self.timeout))
+                    new = add(new, at, self.lib.RemoteCalendar(uri).get_timestamp(at, timeout=self.timeout))
                 except self.lib.CommitmentNotFoundError:
                     pass                                            # not in a block yet
                 except Exception as exc:
-                    log.warning("calendar %s did not answer: %s", uri, exc)
-        new = write(stamp)
+                    log.warning("calendar %s gave no usable answer: %s", uri, exc)
         return new if new != proof else None
 
 
 # -- the operator's side: what the app does every hour, and `python -m app stamp` does once --------------------------------------
 
+def chase(store, stamper: Stamper, seal: Seal, proof: bytes, sent: float) -> None:
+    """Complete one proof if a calendar can by now. If no block has it a day after it was sent, send the same seal again (then
+    after two days, four, ...): a calendar may have lost it, and the rows of a batch can be proven to a team by its stamp only."""
+    now, made = time.time(), history.moment(seal.ts)
+    # After a week with a block, the other calendars' promises are not chased any longer.
+    if waiting(read(proof)) and (not blocks(read(proof)) or now - made < 7 * 86400):
+        if better := stamper.upgrade(proof):
+            proof = better
+            store.keep_stamp(seal, proof, sent_now=False)
+    if not blocks(read(proof)) and not 0 <= now - sent < max(RESEND, sent - made):
+        digest = sha(seal.written())
+        store.keep_stamp(seal, add(proof, digest, read(stamper.stamp(seal), seal.written())))
+
+
 def stamp_round(store, stamper: Stamper, folder, every: float = 0) -> list[str]:
     """Complete the waiting proofs, stamp the rows written since the last stamp if that is `every` seconds ago, and copy all
     stamps to the folder. Returns what went wrong, in words. Only the "shared" book is ever stamped."""
-    problems, stamps = [], store.stamps()
+    problems, stamps, sent = [], store.stamps(), store.sent()
     for seal, proof in stamps:
-        stamp = read(proof)
-        # After a week with a block, the other calendars' promises are not chased any longer.
-        if waiting(stamp) and (not blocks(stamp) or time.time() - history.moment(seal.ts) < 7 * 86400):
-            if better := stamper.upgrade(proof):
-                store.keep_stamp(seal, better)
+        try:
+            chase(store, stamper, seal, proof, sent.get(seal.seq, 0))
+        except Exception as exc:                    # one bad stamp must not keep the newer rows from getting theirs
+            problems.append(f"the stamp for rows {seal.first} to {seal.seq} could not be completed: {exc}")
     last = stamps[-1][0] if stamps else None
-    if last is None or time.time() - history.moment(last.ts) >= every:
+    age = time.time() - history.moment(last.ts) if last else every
+    if age < 0:
+        problems.append(f"the last stamp is dated {last.ts}, which is still to come: the machine's clock is or was wrong. Rows dated by it "
+                        "will be called FAULTY by the checker")
+    if not 0 <= age < every:                        # a date still to come must not hold up the next stamp
         rows = store.rows("shared", last.seq + 1 if last else 1)
         try:
             if rows:
@@ -110,7 +129,7 @@ def stamp_round(store, stamper: Stamper, folder, every: float = 0) -> list[str]:
                 store.keep_stamp(seal, stamper.stamp(seal))     # not saved before it is out: a failed try leaves no trace
         except StampError as exc:
             problems.append(f"{len(rows)} rows are still without a stamp: {exc}")
-    problems += [f"{name} belongs to another history and was left as it is: has an old database been put back?"
+    problems += [f"{name} is a stamp of a history this database does not have, and was left as it is: has an old database been put back?"
                  for name in store.save_stamps(folder)]
     return problems
 
@@ -122,7 +141,7 @@ def loop(store, stamper: Stamper, folder, every: float, stop) -> None:
                 log.error("sealed history: %s", problem)
         except Exception:                           # checking goes on; the next round tries again
             log.exception("sealed history: this round of stamping failed")
-        stop.wait(min(every, 3600))
+        stop.wait(max(LEAST_WAIT, min(every, 3600)))
 
 
 # -- reading and writing proofs -------------------------------------------------------------------------------------------
@@ -146,6 +165,23 @@ def read(proof: bytes, of: bytes | None = None):
     if file.file_hash_op != op.OpSHA256() or (of is not None and file.file_digest != sha(of)):
         raise ValueError("the proof is about something else")
     return file.timestamp
+
+
+def depth(stamp) -> int:
+    return 1 + max(map(depth, stamp.ops.values()), default=0)
+
+
+def add(proof: bytes, at: bytes, answer) -> bytes:
+    """The proof (or none yet) with a calendar's answer joined on at the step `at`. ValueError if the result could not be read
+    again, also as part of a row's proof: two answers that are each short enough can be too long together."""
+    whole = read(proof) if proof else library()[4].Timestamp(at)
+    for node in [n for n in nodes(whole) if n.msg == at]:
+        node.merge(answer)
+    if depth(whole) > DEEPEST:
+        raise ValueError(f"the proof would be more than {DEEPEST} steps long")
+    new = write(whole)
+    read(new)
+    return new
 
 
 def nodes(stamp):

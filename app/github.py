@@ -118,6 +118,16 @@ class GitHub:
                     names.append(login)
         return sorted(names)
 
+    def on_default_branch(self, path: str) -> bytes | None:
+        """A small file of the repository's default branch as it is now; None if there is none, b"" if it is not a small file."""
+        try:
+            got = self.request("GET", f"/repos/{self.repo}/contents/{path}")
+        except GitHubError as exc:
+            if exc.code != 404:
+                raise
+            return None
+        return base64.b64decode(got["content"]) if isinstance(got, dict) and got.get("encoding") == "base64" else b""
+
     def start_check(self, name: str, sha: str, summary: str) -> int:
         return self.request("POST", f"/repos/{self.repo}/check-runs", {
             "name": name, "head_sha": sha, "status": "in_progress",
