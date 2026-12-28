@@ -1,4 +1,4 @@
-"""Run reproduce.py twice: on the released pingouin 0.7.0 as it is, then on a copy with patch.diff applied.
+"""Run reproduce.py (or the script named on the command line) twice: on the released pingouin 0.7.0 as it is, then on a copy with patch.diff applied.
 
 Needs git and an environment with pingouin 0.7.0:
     uv run --isolated --no-project --python 3.13 --with pingouin==0.7.0 --with scipy==1.18.1 python check_patch.py
@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SCRIPT = sys.argv[1] if len(sys.argv) > 1 else "reproduce.py"
 installed = Path(importlib.util.find_spec("pingouin").origin).parent
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -24,7 +25,7 @@ with tempfile.TemporaryDirectory() as tmp:
         if label == "after":
             only_code = ["--include=src/pingouin/nonparametric.py", str(HERE / "patch.diff")]
             subprocess.run(["git", "apply", *only_code], cwd=tmp, env=env, check=True)
-        run = subprocess.run([sys.executable, str(HERE / "reproduce.py")], env=env, capture_output=True, text=True)
+        run = subprocess.run([sys.executable, str(HERE / SCRIPT)], env=env, capture_output=True, text=True)
         if f"pingouin from {tmp}" not in run.stderr:
             sys.exit("the copy was not the one tested\n" + run.stdout + run.stderr)
         codes.append(run.returncode)

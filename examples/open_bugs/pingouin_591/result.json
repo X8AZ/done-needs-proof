@@ -149,9 +149,49 @@
   "limits": [
     "It matters only when the largest value is around 1e12 times the estimate or more.",
     "Weights below about 1e-308 are still 0.",
-    "Not compared with R, Matlab or another Harrell-Davis implementation. The reference is exact fractions.",
+    "Not compared with R or Matlab. The reference is exact fractions, and mpmath in review_inputs.py. SciPy's own estimator has the same fault.",
     "One platform. The documentation was not built."
   ],
   "nothing_sent_upstream": true,
-  "review": null
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "rejected",
+    "why": "The patch is correct, but it is not worth a maintainer's time: the maintainer closed the issue as not planned on 2026-12-28, rated it P3 and said there is no capacity to review P3 changes. The guide says P3 pull requests are closed without review. The reporter had already proposed the same method.",
+    "upstream_state": "Read on 2026-12-28 through a page-reading model, not the page itself: issue closed as not planned, one comment (the maintainer's), no linked pull request. The 25 newest pull requests were checked by title only; none concerns harrelldavis. main was still at the recorded commit.",
+    "corrected": [
+      "NOTE.md: marked rejected at the top; review status, SciPy's result, and the overlap check updated.",
+      "check_patch.py: takes an optional script name; its default is unchanged.",
+      "review_inputs.py and claim PINGOUIN-591-3 were added.",
+      "patch.diff, reproduce.py, other_inputs.py, outcomes.json and claims 1 and 2: unchanged."
+    ],
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment, wheels only, the same package versions as recorded",
+    "reproduce": {
+      "without_patch": "exit 1, 4 FAIL of 7",
+      "with_patch": "exit 0, 7 ok of 7"
+    },
+    "suite": {
+      "before": "267 + 79 passed, 0 failed, 0 skipped",
+      "new_test_on_old_code": "tests/test_nonparametric.py: 1 failed, 8 passed",
+      "after": "267 + 79 passed, 0 failed, 0 skipped",
+      "against_outcomes_json": "all 346 test ids and outcomes the same as recorded, before and after"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "tried": 15,
+      "wrong_before": 10,
+      "wrong_after": 0,
+      "note": "On the first run one row (200 zeros and 1e70) looked wrong after the patch. The reference was at fault: 60 digits were too few. Exact fractions agree with the patch, and the reference now uses 400 digits."
+    },
+    "other_callers": "None. In the repository only the tests, the docstring examples and the docs use harrelldavis.",
+    "right_place": "Yes. The weights are computed on one line in harrelldavis, and the patch computes them without the subtraction from 1. scipy.stats.mstats.hdquantiles has the same fault (0.0 on the report's data).",
+    "new_side_effect": "The RuntimeWarning on empty input is real, new and stated in NOTE.md. The value, 0.0, is unchanged.",
+    "rechecked_claims": "5400 random calls: largest change 4.1e-15 of the largest value. 10000 values: 2.9 ms before and after. ruff check and format: clean.",
+    "private_details": "none found in the folder",
+    "not_done": [
+      "comparison with R or Matlab",
+      "the oldest supported versions were not re-run",
+      "macOS and Windows, which the CI covers"
+    ]
+  }
 }
