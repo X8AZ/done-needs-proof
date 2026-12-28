@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T12:27:44+00:00",
+  "ran_at": "2026-12-28T12:41:14+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/hdmf_1625/claims.json",
-    "sha256": "e9d55994091656ed1534967e3b5295328219272e812cf7b95debe594d3177b87"
+    "sha256": "cbf5b6a354deadc6d12d578378d7c7dcff97f2f62c63c61f6e9d6909621178c4"
   },
-  "tree": "git commit 40b16106cee4, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit b25ea6813937, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -53,7 +53,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 2.9
+      "seconds": 2.5
     },
     {
       "id": "HDMF-1625-2",
@@ -83,7 +83,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 4.3
+      "seconds": 4.2
     },
     {
       "id": "HDMF-1625-3",
@@ -116,6 +116,39 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "HDMF-1625-4",
+      "claim": "In 22 further kinds of lookup chosen by a reviewer (random rows, triply ragged, EnumData, HDF5 and Zarr files, PyNWB's Units.get_unit_obs_intervals and others), every index from before the first row to past the last behaves as on a plain Python list with the patch; without it 16 kinds are wrong",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with hdmf==6.3.0 --with hdmf-zarr==0.14.1 --with pynwb==4.3.0 --with zarr==3.5.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "inputs that are wrong: 16",
+        "FAIL 128 rows, np.int8(-128): 0 of 1 right; wrong: [[]]",
+        "after the patch: exit 0",
+        "inputs that are wrong: 0",
+        "ok   300 random rows, some empty, more values than fit in uint8: 606 of 606 right",
+        "ok   Zarr file, column: 12 of 12 right",
+        "ok   PyNWB Units.get_unit_obs_intervals: 12 of 12 right"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        start = 0 if is_first else self.data[arg - 1]",
+        "replace": "+        start = 0 if arg == 0 else self.data[arg - 1]"
+      },
+      "author": "Claude Opus 5.6 (reviewer)",
+      "exit": 0,
+      "stdout_tail": "  ok   Zarr file, whole row: 12 of 12 right\n  ok   HDF5 file opened with 'a', after add_row: 14 of 14 right\n  ok   PyNWB Units.get_unit_obs_intervals: 12 of 12 right\n  inputs that are wrong: 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        start = 0 if is_first else self.data[arg - 1]' replaced by '+        start = 0 if arg == 0 else self.data[arg - 1]' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 4.9
     }
   ]
 }
