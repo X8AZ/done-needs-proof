@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T10:39:21+00:00",
+  "ran_at": "2026-12-28T10:58:45+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/anndata_2363/claims.json",
-    "sha256": "9b5f344a84f7baf58f083f95b3206ca461bf964d4cc814d4d1d1692f059ba93b"
+    "sha256": "536a6d4c16c81a81a085de40f1ba98acc2be79ef836b45dff742e3e196e9de68"
   },
-  "tree": "git commit c7f243ef2ac6, working files match it",
+  "tree": "git commit 64a580b3864d, plus 2 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -50,7 +50,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 34.7
+      "seconds": 33.1
     },
     {
       "id": "ANNDATA-2363-2",
@@ -112,7 +112,37 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 10.8
+      "seconds": 10.3
+    },
+    {
+      "id": "ANNDATA-2363-4",
+      "claim": "Of the reviewer's 26 inputs in three formats, 5 of 78 writes work before the patch and 40 after; scanpy's filter result is written when it keeps no gene, and still fails when one group keeps some genes and the other none",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'anndata @ git+https://github.com/scverse/anndata@6a610ff24394ced8cb18bdc06afe27bab75afc89' --with numpy==2.5.5 --with pandas==3.1.2 --with h5py==3.16.0 --with zarr==3.5.0 --with scanpy==1.13.1 python -W ignore check_patch.py review_inputs.py",
+      "expect_all": [
+        "after the patch: exit 0",
+        "5 of 78 writes worked (26 inputs)",
+        "40 of 78 writes worked (26 inputs)",
+        "scanpy, genes kept in groups A and B: 5 and 0 of 20 | h5ad | TypeError: Can't implicitly convert non-string objects to strings",
+        "scanpy, genes kept in groups A and B: 0 and 0 of 20 | h5ad | 20 rows ['<f8', '<f8']"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return infer_dtype(values.ravel(), skipna=False) == \"floating\"",
+        "replace": "+    return infer_dtype(values.ravel(), skipna=False) == \"never\""
+      },
+      "author": "Claude Opus 5.6 (reviewer)",
+      "exit": 0,
+      "stdout_tail": "  scanpy, genes kept in groups A and B: 0 and 0 of 20 | h5ad | 20 rows ['<f8', '<f8']\n  scanpy, genes kept in groups A and B: 0 and 0 of 20 | zarr v2 | 20 rows ['<f8', '<f8']\n  scanpy, genes kept in groups A and B: 0 and 0 of 20 | zarr v3 | 20 rows ['<f8', '<f8']\n  40 of 78 writes worked (26 inputs)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    return infer_dtype(values.ravel(), skipna=False) == \"floating\"' replaced by '+    return infer_dtype(values.ravel(), skipna=False) == \"never\"' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 32.5
     }
   ]
 }
