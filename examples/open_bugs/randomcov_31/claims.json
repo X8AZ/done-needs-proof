@@ -42,6 +42,29 @@
         "replace": "\"tests/corrgens/test_block_equicorr_psd.py::test_defaults_are_psd_and_unchanged_by_the_guard\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "RANDOMCOV-31-3",
+      "claim": "Ten more inputs chosen by the reviewer: 5 are wrong without the patch and none with it, and 3000 random finite Matern matrices do not change by a bit",
+      "cmd": "uv run --quiet --no-project --python 3.11 --with 'randomcov @ git+https://github.com/microprediction/randomcov@e6dafcbf3f9d208d8af5afa6befe8dceddaa9447' --with numpy==2.4.6 --with scipy==1.17.1 --with scikit-learn==1.9.1 --with statsmodels==0.15.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL some pairs overflow, length_scale 5.6e-309: 28844 NaN",
+        "FAIL random_covariance_matrix is diagonal: 30 NaN",
+        "after the patch: exit 0",
+        "ok   some pairs overflow, length_scale 5.6e-309: 0 NaN",
+        "ok   points that coincide (d=0) stay fully correlated: 0 NaN",
+        "ok   random_covariance_matrix is diagonal: 0 NaN",
+        "  3000 random n, d and length scales from 1e-307.5 to 1e8",
+        "  length scales inf, nan, -0.5 and -1e-309 (issue 8)"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        s = np.minimum(np.sqrt(3) * r, 1000.0)",
+        "replace": "+        s = np.sqrt(3) * r"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

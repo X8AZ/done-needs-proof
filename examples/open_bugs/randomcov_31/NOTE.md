@@ -28,9 +28,13 @@ already exactly 0.0 in double precision, so the cap cannot change a result that 
 ## For the maintainer to know
 
 - numpy's overflow warning from the division is still given, as it is for rbf. The invalid-value warning is gone.
-- `length_scale=0` also gave NaN with Matern and now gives the identity, as rbf already did. It is still not rejected.
-- Negative length scales are still accepted, and with Matern still give impossible values, as before.
-- The issue contains a suggested fix. It was not read, so this patch may differ from it.
+- **Issue #8 is separate and still open.** It asks for a `ValueError` on zero, negative, NaN and infinite length scales, and
+  this patch does not add one. Negative scales with Matern still give impossible values, as before.
+- One of issue #8's symptoms changes: `length_scale=0` with Matern gave NaN and now gives the identity without an error, as
+  rbf already did. The check #8 asks for would still be needed.
+- The issue suggests evaluating the Matern line only where the scaled distance is finite and setting the rest to zero. The
+  patch was written without reading that; the cap gives the same matrix in one line.
+- With a `np.longdouble` length scale (80-bit), `exp(-1000)` is not 0: entries that were smaller become about 5e-432.
 
 ## What this does not show
 
@@ -38,7 +42,9 @@ already exactly 0.0 in double precision, so the cap cannot change a result that 
   in this repository.
 - One platform (Linux) and Python 3.11, the version the project's CI uses.
 - The issue was read through a summary by a page-reading model, not word for word.
-- No person has reviewed this.
+- No person has reviewed this. A second AI agent, which did not write the patch, re-ran the example and the whole suite in a
+  new copy and tried 10 more cases (`python check_patch.py review_inputs.py`): 5 wrong before, none after. Its findings are
+  under "review" in `result.json`.
 
 ## Who wrote it, and the project's rules
 

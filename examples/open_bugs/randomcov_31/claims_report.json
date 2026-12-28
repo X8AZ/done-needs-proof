@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T17:37:22+00:00",
+  "ran_at": "2026-12-28T17:47:22+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,17 +7,17 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/randomcov_31/claims.json",
-    "sha256": "3aa6f7af9367be793b181c494fc02b341a994d963ba9de9e567641f45f14e4ef"
+    "sha256": "1bdeb42dd4f1d8e09e21582d08bf90dd316a6c48a84e8bc31f5a081e5f485ae3"
   },
-  "tree": "git commit 544ef808d9b0, plus 5 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 2f6a8ed51724, plus 9 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
     "PASS": 2,
     "FAIL": 0,
-    "UNVERIFIED": 0
+    "UNVERIFIED": 1
   },
   "skipped_ids": [],
   "results": [
@@ -55,7 +55,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 11.9
+      "seconds": 12.4
     },
     {
       "id": "RANDOMCOV-31-2",
@@ -84,7 +84,41 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 0.1
+      "seconds": 0.2
+    },
+    {
+      "id": "RANDOMCOV-31-3",
+      "claim": "Ten more inputs chosen by the reviewer: 5 are wrong without the patch and none with it, and 3000 random finite Matern matrices do not change by a bit",
+      "cmd": "uv run --quiet --no-project --python 3.11 --with 'randomcov @ git+https://github.com/microprediction/randomcov@e6dafcbf3f9d208d8af5afa6befe8dceddaa9447' --with numpy==2.4.6 --with scipy==1.17.1 --with scikit-learn==1.9.1 --with statsmodels==0.15.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL some pairs overflow, length_scale 5.6e-309: 28844 NaN",
+        "FAIL random_covariance_matrix is diagonal: 30 NaN",
+        "after the patch: exit 0",
+        "ok   some pairs overflow, length_scale 5.6e-309: 0 NaN",
+        "ok   points that coincide (d=0) stay fully correlated: 0 NaN",
+        "ok   random_covariance_matrix is diagonal: 0 NaN",
+        "  3000 random n, d and length scales from 1e-307.5 to 1e8",
+        "  length scales inf, nan, -0.5 and -1e-309 (issue 8)"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        s = np.minimum(np.sqrt(3) * r, 1000.0)",
+        "replace": "+        s = np.sqrt(3) * r"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   random_covariance_matrix is diagonal: 0 NaN\nmatrices bit for bit the same before and after:\n  3000 random n, d and length scales from 1e-307.5 to 1e8\n  length scales inf, nan, -0.5 and -1e-309 (issue 8)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        s = np.minimum(np.sqrt(3) * r, 1000.0)' replaced by '+        s = np.sqrt(3) * r' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "UNVERIFIED",
+      "detail": "passes here, but review_inputs.py is not committed (untracked or git-ignored), so nobody else can re-run this",
+      "seconds": 14.0
     }
   ]
 }

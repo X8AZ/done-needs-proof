@@ -94,5 +94,34 @@
   "per_id": "outcomes.json"
  },
  "regression_test_without_fix": "matern case failed, rbf case passed (rbf is the control and was never broken). With the fix: both pass.",
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the patch",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "why": "The patch is right and was not changed. NOTE.md did not name issue #8, which asks for zero and negative length scales to be rejected and one of whose symptoms (NaN at zero) this patch turns into a silent identity; it now does.",
+  "corrected": [
+   "NOTE.md: issue #8, how the patch compares with the issue's suggested fix, and the np.longdouble case.",
+   "review_inputs.py and claim RANDOMCOV-31-3 added."
+  ],
+  "upstream": "Read through page summaries: issue open, no comment, no linked pull request. The pull request list has two: #33 (open, fixes #32, about is_valid_corr) and #19 (merged, sparse_precision_corr). Neither is a fix for this. The default branch is still the recorded commit.",
+  "re_run": {
+   "reproduce.py": "exit 1 without the patch, exit 0 with it",
+   "suite_before": "121 passed",
+   "suite_after": "123 passed",
+   "against_record": "every id and outcome as in outcomes.json",
+   "new_test_without_the_fix": "matern case fails, rbf case passes",
+   "flake8": "0 errors on the two changed files with the selection the workflow fails on"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py",
+   "graded": 10,
+   "wrong_before": 5,
+   "wrong_after": 0,
+   "unchanged_bit_for_bit": "3000 random finite matrices; length scales inf, nan, -0.5 and -1e-309",
+   "by_hand_not_kept": "nu=1.5 and an 80-bit length scale of 1e-4940: NaN before, identity after. float16 6e-8: identity both times. np.longdouble 1e-309: identity before; after, off-diagonal entries that are tiny but not exactly 0."
+  },
+  "callers": "Within the repository kernel_corr is reached only through its export and the generator table in allcorrgens.py. Nothing relies on the NaN.",
+  "right_place": "Yes: the undefined product is in that line, and capping its argument removes it for every caller. Input checks (issue #8) are a different change, which would not fix this one, since 1e-309 is a valid positive scale. The input is extreme, so the practical value is small; it was the maintainer's own report."
+ }
 }
