@@ -47,8 +47,8 @@
         "before the patch: exit 1",
         "after the patch: exit 0",
         "8 compiled block under a control equals the controlled original: True",
-        "TrappedIonOptimizerPlugin level 3: largest phase error 0.0000",
-        "gphase in the text: False",
+        "9 30 pairs of U, compiled, then TrappedIonOptimizerPlugin level 3: largest phase error 0.0000",
+        "11 mid-circuit measurement, sent as OpenQASM 3: circuit global_phase 4.3916, gphase in the text: False",
         "12 ch(): largest phase error 0.2500"
       ],
       "timeout": 600,
