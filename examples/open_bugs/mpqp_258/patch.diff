@@ -1,0 +1,13 @@
+diff --git a/mpqp/execution/vqa/qaoa.py b/mpqp/execution/vqa/qaoa.py
+index 941d221..c6f2510 100644
+--- a/mpqp/execution/vqa/qaoa.py
++++ b/mpqp/execution/vqa/qaoa.py
+@@ -97,7 +97,7 @@ class QaoaMixer:
+             result = np.zeros((2**qubits, 2**qubits), dtype=np.complex128)
+             identity = np.eye(2**qubits)
+             x_matrix = np.array([[0, 1], [1, 0]])
+-            z_matrix = np.array([[1, 0], [0, 1]])
++            z_matrix = np.array([[1, 0], [0, -1]])
+ 
+             for vertex in self.graph.nodes:
+                 degree = len(self.graph[vertex])
