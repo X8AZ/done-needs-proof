@@ -23,7 +23,8 @@
     "diff": "patch.diff",
     "code": "uxarray/grid/geometry.py: 2 lines added, 198 removed",
     "comment": "benchmarks/geometry_samebody_gcagca.py: 1 line added, 3 removed; its docstring named a removed function",
-    "test": "test/grid/geometry/test_geometry.py: 16 lines added, one new test"
+    "test": "test/grid/geometry/test_geometry.py: 18 lines added, one new test (its equator-crossing case was added by the second reviewer)",
+    "docs": "docs/user-guide/spherical-geometry-accuracy.ipynb: 1 table row, which said geometry.py uses gca_gca_intersection (added by the second reviewer)"
   },
   "environment": {
     "python": "3.13, Linux x86_64",
@@ -133,5 +134,47 @@
     "Faces larger than half the sphere are read as the smaller side, as grid.bounds does.",
     "The random test covers faces with 3 to 5 nodes, float64 coordinates, and nodes at least 5 degrees from the poles; faces crossing the equator are triangles only.",
     "One platform, one set of library versions; released versions were not tested."
-  ]
+  ],
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The two added lines are right and in the right place, and were not changed. The patch left a user guide table row describing the removed method, its test had no equator-crossing face, and NOTE.md did not say that no public method reaches the function or that open pull request #1790 rewrites the same lines.",
+    "corrected": [
+      "patch.diff: one table row in the user guide; one more assertion in the regression test, which fails on the old code by itself: (True, True) == (False, True).",
+      "NOTE.md: the points above; gca_gca_intersection left without a caller; faces of exactly half the sphere; wide lat-lon boxes; the GEOS-CS grid; new timing; the issue's state; who reviewed it.",
+      "review_inputs.py, its output review_inputs.txt and claim UXARRAY-1963-4 were added."
+    ],
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one test process",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 1435,
+        "failed": 8,
+        "skipped": 1
+      },
+      "tests_after": {
+        "passed": 1436,
+        "failed": 8,
+        "skipped": 1
+      },
+      "patch_tested": "the corrected patch.diff",
+      "against_record": "every test id has the outcome in outcomes.json, in both runs; the 8 failures are the same ids",
+      "new_test_without_the_fix": "1 failed: (True, False) == (False, False)",
+      "numba_cache_warning_in_the_note": "seen: with a cache filled before the patch, is_latlonface=True bounds stay [40, 90] after it",
+      "style": "ruff 0.17.8 check and format report nothing on geometry.py"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, output of both versions in review_inputs.txt",
+      "count": 12,
+      "graded": "items 1 to 3 and 5 to 8, 22000 answers against a different exact test: 2265 wrong before, 0 after",
+      "not_graded": "4: coordinates in km, which break the unit-vector requirement: 892 of 3000 wrong before, 2 after. 9: the band around an edge shrinks as the note says. 10: half the sphere or more. 11: lat-lon boxes, same counts before and after. 12: 13 of the project's grids; only ICON R02B04 and GEOS-CS c12 change, and both then agree with grid.bounds."
+    },
+    "other_callers": "pole_point_inside_polygon is called only by _construct_face_bounds (bounds.py) and the wrapper _pole_point_inside_polygon_cartesian, which only tests call. _construct_face_bounds is reached only through _populate_face_bounds with is_latlonface or is_face_GCA_list set; Grid.bounds sets neither. The removed helpers have no other user in the package, tests, docs or benchmarks.",
+    "right_place": "Yes. The two pole tests disagreed, and grid.bounds had already moved to the point-in-face code on 2026-12-24; this moves the last caller to it.",
+    "timing": "CPU time per call, best of 30 passes, before and after: ICON R02B04 344 and 361 ns, outCSne30 412 and 485 ns, MPAS QU480 591 and 647 ns, on a busy machine; the script was not kept",
+    "upstream": "Read on 2026-12-28 through a page-reading model's summaries: issue open, no comments, no linked pull request; the titles of the 29 open pull requests name no fix. #1790 (open since 2026-09-25) edits the same function and conflicts with main without this patch. The patch applies on top of #1806, which edits point_in_face.py. main was still the recorded commit.",
+    "note_checked": "No private detail found in the folder. The timing line was replaced by a new measurement.",
+    "not_done": "No other platform or library versions; test_plot.py, test_optional_deps/, docstring examples, the notebook and the ASV benchmarks were not run."
+  }
 }

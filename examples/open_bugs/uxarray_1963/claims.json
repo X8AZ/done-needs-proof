@@ -66,6 +66,36 @@
         "replace": "\"test.grid.geometry.test_geometry::test_pole_point_inside_polygon_from_vertice_south\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "UXARRAY-1963-4",
+      "claim": "A second reviewer's 22000 answers on other random faces (concave, up to 10 nodes, clockwise, near a pole, repeated nodes, float32, a pole on the boundary), graded by a different exact test: 2265 wrong at commit 161dbdcb8b09, none with patch.diff applied",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'uxarray @ https://github.com/UXARRAY/uxarray/archive/161dbdcb8b09202821be81c5ed35837cdeb76a1f.zip' --with numba==0.68.1 --with numpy==2.5.5 --with xarray==2026.12.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "1 concave faces, 4 to 10 nodes, crossing the equator: 3000 answers, 380 inside, 417 wrongly inside, 38 wrongly outside",
+        "2 small faces (0.1 to 2 degrees) around or beside a pole: 3000 answers, 634 inside, 0 wrongly inside, 0 wrongly outside",
+        "3 the same faces as 1 in kind, clockwise: 3000 answers, 386 inside, 401 wrongly inside, 28 wrongly outside",
+        "5 nodes at 0, 90, 180, 270; edges exactly along lon 0: 4000 answers, 1000 inside, 0 wrongly inside, 1000 wrongly outside",
+        "6 a node on the pole, an edge over the pole (counts as inside): 4000 answers, 2000 inside, 0 wrongly inside, 0 wrongly outside",
+        "7 nodes repeated (zero-length edges): 2000 answers, 330 inside, 135 wrongly inside, 12 wrongly outside",
+        "8 float32 coordinates: 3000 answers, 519 inside, 227 wrongly inside, 7 wrongly outside",
+        "after the patch: exit 0",
+        "1 concave faces, 4 to 10 nodes, crossing the equator: 3000 answers, 380 inside, 0 wrongly inside, 0 wrongly outside",
+        "2 small faces (0.1 to 2 degrees) around or beside a pole: 3000 answers, 634 inside, 0 wrongly inside, 0 wrongly outside",
+        "3 the same faces as 1 in kind, clockwise: 3000 answers, 386 inside, 0 wrongly inside, 0 wrongly outside",
+        "5 nodes at 0, 90, 180, 270; edges exactly along lon 0: 4000 answers, 1000 inside, 0 wrongly inside, 0 wrongly outside",
+        "6 a node on the pole, an edge over the pole (counts as inside): 4000 answers, 2000 inside, 0 wrongly inside, 0 wrongly outside",
+        "7 nodes repeated (zero-length edges): 2000 answers, 330 inside, 0 wrongly inside, 0 wrongly outside",
+        "8 float32 coordinates: 3000 answers, 519 inside, 0 wrongly inside, 0 wrongly outside"
+      ],
+      "timeout": 1800,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return _point_in_face((0.0, 0.0, 1.0 * pole),",
+        "replace": "+    return _point_in_face((0.0, 0.0, -1.0 * pole),"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

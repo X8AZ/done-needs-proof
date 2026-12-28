@@ -1,0 +1,82 @@
+before the patch: exit 1
+  1 concave faces, 4 to 10 nodes, crossing the equator: 3000 answers, 380 inside, 417 wrongly inside, 38 wrongly outside
+  2 small faces (0.1 to 2 degrees) around or beside a pole: 3000 answers, 634 inside, 0 wrongly inside, 0 wrongly outside
+  3 the same faces as 1 in kind, clockwise: 3000 answers, 386 inside, 401 wrongly inside, 28 wrongly outside
+  4 the same, coordinates in km, not unit vectors: 3000 answers, 402 inside, 571 wrongly inside, 321 wrongly outside
+  5 nodes at 0, 90, 180, 270; edges exactly along lon 0: 4000 answers, 1000 inside, 0 wrongly inside, 1000 wrongly outside
+  6 a node on the pole, an edge over the pole (counts as inside): 4000 answers, 2000 inside, 0 wrongly inside, 0 wrongly outside
+  7 nodes repeated (zero-length edges): 2000 answers, 330 inside, 135 wrongly inside, 12 wrongly outside
+  8 float32 coordinates: 3000 answers, 519 inside, 227 wrongly inside, 7 wrongly outside
+  9 pole outside a triangle by d radians from its nearest edge, called inside (1000 random triangles each):
+    d = 1e-06: 0
+    d = 1e-07: 0
+    d = 1e-08: 0
+    d = 1e-09: 937
+    d = 1e-10: 992
+    d = 1e-11: 999
+    d = 1e-13: 1000
+  10 faces of half the sphere or more, (north, south):
+    three nodes on the equator: (False, False)
+    the same turned by 7 degrees: (False, False)
+    one node at 5 S, the rest on the equator: (True, True)
+    band of nodes alternating 10 N and 5 S: (True, True)
+  11 bounds of lat-lon boxes (is_latlonface=True), wrong beyond 1e-6 degrees of the box itself:
+    up to 170 degrees wide: latitude wrong in 0 of 500, longitude in 0
+    185 to 350 degrees wide: latitude wrong in 0 of 500, longitude in 228
+    up to 170 degrees wide, top side on the pole: latitude wrong in 0 of 500, longitude in 0
+  12 the project's own test grids: faces said to contain the (north, south) pole | bounds that reach 90 N, 90 S
+     with grid.bounds | with is_latlonface=True
+    ugrid/outCSne30/outCSne30.ug: 5400 faces, (4, 4) | (4, 4) | (4, 4)
+    ugrid/outRLL1deg/outRLL1deg.ug: 64800 faces, (360, 360) | (360, 360) | (360, 360)
+    ugrid/ov_RLL10deg_CSne4/ov_RLL10deg_CSne4.ug: 856 faces, (8, 8) | (8, 8) | (8, 8)
+    ugrid/geoflow-small/grid.nc: 3840 faces, (5, 5) | (5, 5) | (5, 5)
+    mpas/QU/480/grid.nc: 1791 faces, (1, 0) | (1, 0) | (1, 0)
+    mpas/QU/oQU480.231010.nc: 1791 faces, (1, 0) | (1, 0) | (1, 0)
+    scrip/outCSne8/outCSne8.nc: 384 faces, (4, 4) | (4, 4) | (4, 4)
+    scrip/ne30pg2/grid.nc: 21600 faces, (4, 4) | (4, 4) | (4, 4)
+    exodus/outCSne8/outCSne8.g: 384 faces, (4, 4) | (4, 4) | (4, 4)
+    esmf/ne30/ne30pg3.grid.nc: 48600 faces, (4, 4) | (4, 4) | (4, 4)
+    geos-cs/c12/test-c12.native.nc4: 864 faces, (6, 6) | (4, 4) | (6, 4)
+    icon/R02B04/icon_grid_0010_R02B04_G.nc: 20480 faces, (30, 6) | (5, 5) | (30, 5)
+    fesom/soufflet-netcdf/grid.nc: 5700 faces, (0, 0) | (0, 0) | (0, 0)
+after the patch: exit 0
+  1 concave faces, 4 to 10 nodes, crossing the equator: 3000 answers, 380 inside, 0 wrongly inside, 0 wrongly outside
+  2 small faces (0.1 to 2 degrees) around or beside a pole: 3000 answers, 634 inside, 0 wrongly inside, 0 wrongly outside
+  3 the same faces as 1 in kind, clockwise: 3000 answers, 386 inside, 0 wrongly inside, 0 wrongly outside
+  4 the same, coordinates in km, not unit vectors: 3000 answers, 402 inside, 1 wrongly inside, 1 wrongly outside
+  5 nodes at 0, 90, 180, 270; edges exactly along lon 0: 4000 answers, 1000 inside, 0 wrongly inside, 0 wrongly outside
+  6 a node on the pole, an edge over the pole (counts as inside): 4000 answers, 2000 inside, 0 wrongly inside, 0 wrongly outside
+  7 nodes repeated (zero-length edges): 2000 answers, 330 inside, 0 wrongly inside, 0 wrongly outside
+  8 float32 coordinates: 3000 answers, 519 inside, 0 wrongly inside, 0 wrongly outside
+  9 pole outside a triangle by d radians from its nearest edge, called inside (1000 random triangles each):
+    d = 1e-06: 0
+    d = 1e-07: 0
+    d = 1e-08: 0
+    d = 1e-09: 0
+    d = 1e-10: 0
+    d = 1e-11: 0
+    d = 1e-13: 1000
+  10 faces of half the sphere or more, (north, south):
+    three nodes on the equator: (True, False)
+    the same turned by 7 degrees: (True, False)
+    one node at 5 S, the rest on the equator: (False, True)
+    band of nodes alternating 10 N and 5 S: (True, False)
+  11 bounds of lat-lon boxes (is_latlonface=True), wrong beyond 1e-6 degrees of the box itself:
+    up to 170 degrees wide: latitude wrong in 0 of 500, longitude in 0
+    185 to 350 degrees wide: latitude wrong in 0 of 500, longitude in 228
+    up to 170 degrees wide, top side on the pole: latitude wrong in 0 of 500, longitude in 0
+  12 the project's own test grids: faces said to contain the (north, south) pole | bounds that reach 90 N, 90 S
+     with grid.bounds | with is_latlonface=True
+    ugrid/outCSne30/outCSne30.ug: 5400 faces, (4, 4) | (4, 4) | (4, 4)
+    ugrid/outRLL1deg/outRLL1deg.ug: 64800 faces, (360, 360) | (360, 360) | (360, 360)
+    ugrid/ov_RLL10deg_CSne4/ov_RLL10deg_CSne4.ug: 856 faces, (8, 8) | (8, 8) | (8, 8)
+    ugrid/geoflow-small/grid.nc: 3840 faces, (5, 5) | (5, 5) | (5, 5)
+    mpas/QU/480/grid.nc: 1791 faces, (1, 0) | (1, 0) | (1, 0)
+    mpas/QU/oQU480.231010.nc: 1791 faces, (1, 0) | (1, 0) | (1, 0)
+    scrip/outCSne8/outCSne8.nc: 384 faces, (4, 4) | (4, 4) | (4, 4)
+    scrip/ne30pg2/grid.nc: 21600 faces, (4, 4) | (4, 4) | (4, 4)
+    exodus/outCSne8/outCSne8.g: 384 faces, (4, 4) | (4, 4) | (4, 4)
+    esmf/ne30/ne30pg3.grid.nc: 48600 faces, (4, 4) | (4, 4) | (4, 4)
+    geos-cs/c12/test-c12.native.nc4: 864 faces, (4, 4) | (4, 4) | (4, 4)
+    icon/R02B04/icon_grid_0010_R02B04_G.nc: 20480 faces, (5, 5) | (5, 5) | (5, 5)
+    fesom/soufflet-netcdf/grid.nc: 5700 faces, (0, 0) | (0, 0) | (0, 0)

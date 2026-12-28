@@ -13,11 +13,24 @@ index cc8d681..88119ec 100644
  
  Factoring (identical to ``geometry_samebody.py``)::
  
+diff --git a/docs/user-guide/spherical-geometry-accuracy.ipynb b/docs/user-guide/spherical-geometry-accuracy.ipynb
+index 31fd529..1fb3f01 100644
+--- a/docs/user-guide/spherical-geometry-accuracy.ipynb
++++ b/docs/user-guide/spherical-geometry-accuracy.ipynb
+@@ -342,7 +342,7 @@
+     "| Arc-arc intersection (remapping, antimeridian) | `grid/intersections.py` | [`accucross`](https://uxarray.readthedocs.io/en/latest/generated/uxarray.utils.computing.accucross.html), [`accucross_pair`](https://uxarray.readthedocs.io/en/latest/generated/uxarray.utils.computing.accucross_pair.html), [`on_minor_arc`](https://uxarray.readthedocs.io/en/latest/generated/uxarray.grid.arcs.on_minor_arc.html) |\n",
+     "| Arc-latitude intersection (zonal averages) | `grid/intersections.py` | [`accucross`](https://uxarray.readthedocs.io/en/latest/generated/uxarray.utils.computing.accucross.html), [`acc_sqrt_re`](https://uxarray.readthedocs.io/en/latest/generated/uxarray.utils.computing.acc_sqrt_re.html), [`on_minor_arc`](https://uxarray.readthedocs.io/en/latest/generated/uxarray.grid.arcs.on_minor_arc.html) |\n",
+     "| Great-circle face bounds (`Grid.bounds`, bounding-box subsets) | `grid/bounds.py` | [`accucross`](https://uxarray.readthedocs.io/en/latest/generated/uxarray.utils.computing.accucross.html) for each edge's latitude extremum and pole crossing; the point-in-face predicate for enclosed poles |\n",
+-    "| Antimeridian detection and splitting | `grid/geometry.py` | via `gca_gca_intersection` and the point-in-face predicate |\n",
++    "| Antimeridian detection and splitting | `grid/geometry.py` | via the point-in-face predicate |\n",
+     "| Zonal means (`UxDataArray.zonal_mean`) | `core/zonal.py` | via `gca_const_lat_intersection` |\n",
+     "| Face area integration | `grid/integrate.py` | via `gca_const_lat_intersection` |\n",
+     "\n",
 diff --git a/test/grid/geometry/test_geometry.py b/test/grid/geometry/test_geometry.py
-index 9d6a6eb..bd0dc0e 100644
+index 9d6a6eb..6e283a3 100644
 --- a/test/grid/geometry/test_geometry.py
 +++ b/test/grid/geometry/test_geometry.py
-@@ -75,6 +75,22 @@ def test_pole_point_inside_polygon_cartesian_ignores_fill_padding():
+@@ -75,6 +75,24 @@ def test_pole_point_inside_polygon_cartesian_ignores_fill_padding():
      assert not _pole_point_inside_polygon_cartesian('South', face_edge_cart)
  
  
@@ -35,6 +48,8 @@ index 9d6a6eb..bd0dc0e 100644
 +    # the face surrounds a pole and has a node at lon=0
 +    assert contains_poles([[0, 80], [120, 80], [240, 80]]) == (True, False)
 +    assert contains_poles([[0, -80], [120, -80], [240, -80]]) == (False, True)
++    # the face surrounds a pole and crosses the equator
++    assert contains_poles([[10, 5], [130, -20], [250, -20]]) == (False, True)
 +
 +
  def test_pole_point_inside_polygon_from_vertice_south():
