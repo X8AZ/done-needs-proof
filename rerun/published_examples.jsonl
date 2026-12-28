@@ -256,7 +256,7 @@
 {"package": "csvw", "version": "4.2.0", "state": "extract_only", "stated_outputs": 9, "files": 1, "docs_origin": "repo", "readme_code_blocks_without_prompts": 3, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "ctranslate2", "version": "4.9.5", "state": "extract_only", "stated_outputs": 1, "files": 1, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "cu2qu", "version": "1.6.7.post2", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": "no repository link on a supported host"}
-{"package": "cua-bench", "version": "0.4.51", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": "no tag for version 0.4.51 among 1871 tags"}
+{"package": "cua-bench", "version": "0.4.51", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": "no tag for version 0.4.51 among 1875 tags"}
 {"package": "cuda-bindings", "version": "13.5.1", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "cuda-core", "version": "1.3.1", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "cuda-python", "version": "13.5.1", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
@@ -556,7 +556,7 @@
 {"package": "gs-madrona", "version": "0.0.11", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "gseapy", "version": "1.3.2", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 4, "notebooks_not_read": 2, "docs_note": ""}
 {"package": "gspread-dataframe", "version": "4.0.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 3, "notebooks_not_read": 0, "docs_note": ""}
-{"package": "gspread-formatting", "version": "1.2.1", "state": "extract_only", "stated_outputs": 6, "files": 1, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
+{"package": "gspread-formatting", "version": "1.2.1", "state": "extract_only", "stated_outputs": 7, "files": 1, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "gspread-pandas", "version": "4.2.1", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "gspread", "version": "6.2.1", "state": "extract_only", "stated_outputs": 6, "files": 1, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 14, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "gstools", "version": "1.7.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 10, "notebooks_not_read": 0, "docs_note": ""}
@@ -1256,7 +1256,7 @@
 {"package": "primer3-py", "version": "2.4.0", "state": "extract_only", "stated_outputs": 8, "files": 2, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "probableparsing", "version": "0.0.1", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": "no tag for version 0.0.1 among 0 tags"}
 {"package": "probablepeople", "version": "0.5.6", "state": "extract_only", "stated_outputs": 9, "files": 1, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
-{"package": "probe-research", "version": "0.1019.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 6, "notebooks_not_read": 0, "docs_note": "no tag for version 0.1019.0 among 539 tags"}
+{"package": "probe-research", "version": "0.1019.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 6, "notebooks_not_read": 0, "docs_note": "no tag for version 0.1019.0 among 540 tags"}
 {"package": "problog", "version": "2.3.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": "no repository link on a supported host"}
 {"package": "pronouncing", "version": "0.3.0", "state": "extract_only", "stated_outputs": 19, "files": 3, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "pronto", "version": "2.7.4", "state": "extract_only", "stated_outputs": 3, "files": 1, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 1, "docs_note": ""}
@@ -1356,7 +1356,7 @@
 {"package": "pymatgen-analysis-defects", "version": "2026.10.24", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 7, "docs_note": ""}
 {"package": "pymatgen-core", "version": "2026.12.15", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "pymatgen-io-validation", "version": "0.1.4", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
-{"package": "pymatgen", "version": "2026.10.24", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
+{"package": "pymatgen", "version": "2026.10.24", "state": "extract_only", "stated_outputs": 1, "files": 1, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "pymavlink", "version": "2.4.50", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "PyMaxflow", "version": "1.3.2", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "pymc-extras", "version": "0.20.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
@@ -1382,7 +1382,7 @@
 {"package": "pynmea2", "version": "1.19.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": "no tag for version 1.19.0 among 12 tags"}
 {"package": "pynmeagps", "version": "1.2.3", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 13, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "pynndescent", "version": "0.8.2", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 3, "notebooks_not_read": 7, "docs_note": ""}
-{"package": "pynrrd", "version": "1.1.4", "state": "extract_only", "stated_outputs": 1, "files": 1, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
+{"package": "pynrrd", "version": "1.1.4", "state": "extract_only", "stated_outputs": 4, "files": 1, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "pynteny", "version": "1.3.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 4, "docs_note": ""}
 {"package": "pynwb", "version": "4.3.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 6, "docs_note": ""}
 {"package": "pyocd", "version": "0.47.0", "state": "extract_only", "stated_outputs": 10, "files": 1, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
@@ -1535,7 +1535,7 @@
 {"package": "qwix", "version": "0.1.10", "state": "extract_only", "stated_outputs": 5, "files": 3, "docs_origin": "repo", "readme_code_blocks_without_prompts": 4, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "ragged", "version": "0.3.0", "state": "extract_only", "stated_outputs": 12, "files": 1, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 2, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "rainflow", "version": "3.3.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 4, "notebooks_not_read": 0, "docs_note": ""}
-{"package": "ranx", "version": "0.3.21", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 6, "notebooks_not_read": 0, "docs_note": "no tag for version 0.3.21 among 1 tags"}
+{"package": "ranx", "version": "0.3.21", "state": "extract_only", "stated_outputs": 1, "files": 1, "docs_origin": "none", "readme_code_blocks_without_prompts": 6, "notebooks_not_read": 0, "docs_note": "no tag for version 0.3.21 among 1 tags"}
 {"package": "rapids-logger", "version": "0.3.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "rasterio", "version": "1.5.2", "state": "extract_only", "stated_outputs": 114, "files": 14, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 3, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "rasterstats", "version": "0.23.0", "state": "extract_only", "stated_outputs": 18, "files": 2, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 5, "docs_note": ""}
@@ -1561,7 +1561,7 @@
 {"package": "rfdetr", "version": "1.14.1", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 5, "notebooks_not_read": 19, "docs_note": ""}
 {"package": "rhino3dm", "version": "9.2.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "rio-cogeo", "version": "7.0.4", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
-{"package": "rio-tiler", "version": "9.6.1", "state": "extract_only", "stated_outputs": 19, "files": 6, "docs_origin": "repo", "readme_code_blocks_without_prompts": 8, "notebooks_not_read": 7, "docs_note": ""}
+{"package": "rio-tiler", "version": "9.6.1", "state": "extract_only", "stated_outputs": 38, "files": 6, "docs_origin": "repo", "readme_code_blocks_without_prompts": 8, "notebooks_not_read": 7, "docs_note": ""}
 {"package": "rioxarray", "version": "0.25.3", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 16, "docs_note": ""}
 {"package": "riskfolio-lib", "version": "8.0.2", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": "no tag for version 8.0.2 among 0 tags"}
 {"package": "river", "version": "0.27.0", "state": "extract_only", "stated_outputs": 3, "files": 2, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 28, "docs_note": ""}
@@ -1689,7 +1689,7 @@
 {"package": "skops", "version": "0.16.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "skorch", "version": "1.4.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 3, "notebooks_not_read": 0, "docs_note": "no repository link on a supported host"}
 {"package": "skrub", "version": "0.12.0", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
-{"package": "sktime", "version": "1.3.0", "state": "extract_only", "stated_outputs": 2, "files": 1, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 42, "docs_note": ""}
+{"package": "sktime", "version": "1.3.0", "state": "extract_only", "stated_outputs": 5, "files": 3, "docs_origin": "sdist", "readme_code_blocks_without_prompts": 0, "notebooks_not_read": 42, "docs_note": ""}
 {"package": "skyfield", "version": "1.55", "state": "extract_only", "stated_outputs": 168, "files": 17, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "sleplet", "version": "1.5.5", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "repo", "readme_code_blocks_without_prompts": 1, "notebooks_not_read": 0, "docs_note": ""}
 {"package": "sling", "version": "1.6.10.post1", "state": "no_stated_output", "stated_outputs": 0, "files": 0, "docs_origin": "none", "readme_code_blocks_without_prompts": 14, "notebooks_not_read": 0, "docs_note": "no tag for version 1.6.10.post1 among 0 tags"}

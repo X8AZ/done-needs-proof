@@ -1,0 +1,180 @@
+{
+ "claims": [
+  {
+   "id": "RR-L01",
+   "claim": "The package list holds 2000 packages, each with how it was chosen",
+   "cmd": "python3 -c \"import json;r=[json.loads(l) for l in open('packages.jsonl') if l.strip()];print('list =', sum(1 for x in r if x['how_chosen'] and x['version']))\"",
+   "expect_regex": "= 2000$"
+  },
+  {
+   "id": "RR-L02",
+   "claim": "Of the listed packages, 1499 publish no example with a stated output that the rig reads",
+   "cmd": "python3 count_published.py --get no_stated_output",
+   "expect_regex": "= 1499$"
+  },
+  {
+   "id": "RR-L03",
+   "claim": "Of the listed packages, 501 publish at least one",
+   "cmd": "python3 count_published.py --get with_stated_output",
+   "expect_regex": "= 501$"
+  },
+  {
+   "id": "RR-L04",
+   "claim": "The listed packages publish 27372 stated outputs in all",
+   "cmd": "python3 count_published.py --get stated_outputs",
+   "expect_regex": "= 27372$"
+  },
+  {
+   "id": "RR-S01",
+   "claim": "Sample: 200 packages were put through the rig",
+   "cmd": "python3 report.py --run sample --get packages.attempted",
+   "expect_regex": "= 200$"
+  },
+  {
+   "id": "RR-S02",
+   "claim": "Sample: 153 packages publish no example with a stated output that the rig reads",
+   "cmd": "python3 report.py --run sample --get packages.no_stated_output",
+   "expect_regex": "= 153$"
+  },
+  {
+   "id": "RR-S03",
+   "claim": "Sample: 45 packages had their examples run",
+   "cmd": "python3 report.py --run sample --get packages.ran",
+   "expect_regex": "= 45$"
+  },
+  {
+   "id": "RR-S04",
+   "claim": "Sample: 3404 stated outputs, one row each",
+   "cmd": "python3 report.py --run sample --get outputs.stated",
+   "expect_regex": "= 3404$"
+  },
+  {
+   "id": "RR-S05",
+   "claim": "Sample: 2136 stated outputs reproduce exactly",
+   "cmd": "python3 report.py --run sample --get outputs.status.exact",
+   "expect_regex": "= 2136$"
+  },
+  {
+   "id": "RR-S06",
+   "claim": "Sample: 223 reproduce within the stated numeric tolerance",
+   "cmd": "python3 report.py --run sample --get outputs.status.tolerance",
+   "expect_regex": "= 223$"
+  },
+  {
+   "id": "RR-S07",
+   "claim": "Sample: 279 differ",
+   "cmd": "python3 report.py --run sample --get outputs.status.differs",
+   "expect_regex": "= 279$"
+  },
+  {
+   "id": "RR-S08",
+   "claim": "Sample: 86 raise an error",
+   "cmd": "python3 report.py --run sample --get outputs.status.errors",
+   "expect_regex": "= 86$"
+  },
+  {
+   "id": "RR-S09",
+   "claim": "Sample: 680 were not run, each with a reason",
+   "cmd": "python3 report.py --run sample --get outputs.status.not_run",
+   "expect_regex": "= 680$"
+  },
+  {
+   "id": "RR-S10-differs-cosmetic",
+   "claim": "Sample: 226 rows are 'differs' of kind 'cosmetic'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.differs.cosmetic",
+   "expect_regex": "= 226$"
+  },
+  {
+   "id": "RR-S10-differs-environment",
+   "claim": "Sample: 4 rows are 'differs' of kind 'environment'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.differs.environment",
+   "expect_regex": "= 4$"
+  },
+  {
+   "id": "RR-S10-differs-incomplete",
+   "claim": "Sample: 1 rows are 'differs' of kind 'incomplete'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.differs.incomplete",
+   "expect_regex": "= 1$"
+  },
+  {
+   "id": "RR-S10-differs-nondeterministic",
+   "claim": "Sample: 13 rows are 'differs' of kind 'nondeterministic'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.differs.nondeterministic",
+   "expect_regex": "= 13$"
+  },
+  {
+   "id": "RR-S10-differs-result",
+   "claim": "Sample: 26 rows are 'differs' of kind 'result'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.differs.result",
+   "expect_regex": "= 26$"
+  },
+  {
+   "id": "RR-S10-differs-small_drift",
+   "claim": "Sample: 3 rows are 'differs' of kind 'small_drift'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.differs.small_drift",
+   "expect_regex": "= 3$"
+  },
+  {
+   "id": "RR-S10-differs-unclassified",
+   "claim": "Sample: 6 rows are 'differs' of kind 'unclassified'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.differs.unclassified",
+   "expect_regex": "= 6$"
+  },
+  {
+   "id": "RR-S10-errors-cosmetic",
+   "claim": "Sample: 13 rows are 'errors' of kind 'cosmetic'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.errors.cosmetic",
+   "expect_regex": "= 13$"
+  },
+  {
+   "id": "RR-S10-errors-incomplete",
+   "claim": "Sample: 46 rows are 'errors' of kind 'incomplete'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.errors.incomplete",
+   "expect_regex": "= 46$"
+  },
+  {
+   "id": "RR-S10-errors-result",
+   "claim": "Sample: 26 rows are 'errors' of kind 'result'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.errors.result",
+   "expect_regex": "= 26$"
+  },
+  {
+   "id": "RR-S10-errors-unclassified",
+   "claim": "Sample: 1 rows are 'errors' of kind 'unclassified'",
+   "cmd": "python3 report.py --run sample --get outputs.kind.errors.unclassified",
+   "expect_regex": "= 1$"
+  },
+  {
+   "id": "RR-S11",
+   "claim": "Every text verdict in the sample recomputes from the row itself: 2558 recomputed, all agree",
+   "cmd": "python3 report.py --run sample --recheck",
+   "expect": "recheck: 2558 rows recomputed, 2558 agree, 0 disagree"
+  },
+  {
+   "id": "RR-H01",
+   "claim": "Hand-check round 1, 30 sample rows marked 'differs' or 'errors': cosmetic=11 page_incomplete=3 real_change=8 rig_mistake=8",
+   "cmd": "python3 -c \"import json,collections;h=[json.loads(l) for l in open('sample/handcheck.jsonl') if l.strip()];h=[x for x in h if x['round']==1];c=collections.Counter(x['hand_verdict'] for x in h);print(len(h), ' '.join(f'{k}={v}' for k,v in sorted(c.items())))\"",
+   "expect": "30 cosmetic=11 page_incomplete=3 real_change=8 rig_mistake=8"
+  },
+  {
+   "id": "RR-H02",
+   "claim": "Hand-check round 2, 30 sample rows marked 'differs' or 'errors': cosmetic=18 page_incomplete=3 real_change=8 rig_mistake=1",
+   "cmd": "python3 -c \"import json,collections;h=[json.loads(l) for l in open('sample/handcheck.jsonl') if l.strip()];h=[x for x in h if x['round']==2];c=collections.Counter(x['hand_verdict'] for x in h);print(len(h), ' '.join(f'{k}={v}' for k,v in sorted(c.items())))\"",
+   "expect": "30 cosmetic=18 page_incomplete=3 real_change=8 rig_mistake=1"
+  },
+  {
+   "id": "RR-T01",
+   "claim": "The extractor, rule and grader tests pass",
+   "cmd": "python3 -m pytest -q tests",
+   "expect_regex": "\\d+ passed",
+   "reject_regex": "\\d+ (failed|error)"
+  },
+  {
+   "id": "RR-T02",
+   "claim": "The sandbox holds against hostile examples (needs root, about a minute)",
+   "cmd": "python3 tests/sandbox_selftest.py",
+   "expect_regex": "sandbox selftest: \\d+ passed, 0 failed",
+   "tier": "slow"
+  }
+ ]
+}

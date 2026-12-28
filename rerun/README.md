@@ -25,7 +25,7 @@ Every number in a report re-counts from that file of rows.
 ## The full run
 
 ```
-python3 rerun/rig.py run --packages rerun/packages.jsonl --out /path/to/scratch/full --jobs 2
+python3 rerun/rig.py run --packages rerun/packages.jsonl --out /path/to/scratch/full --jobs 2 --cache-max-gb 5
 python3 rerun/report.py --run /path/to/scratch/full
 ```
 
@@ -34,12 +34,22 @@ resumable: each finished package is one file under `OUT/done/`; kill the run, st
 and it continues. `OUT/run.log` has one line per package. Everything large (environments, the run's own uv
 cache) lives under `--out` and is deleted or capped as the run goes (`--cache-max-gb`, `--min-free-gb`).
 
+Expected cost, scaled up from the 200 packages of the sample: 4 to 9 hours with `--jobs 2`. The sample took 22 minutes of
+wall time with an earlier version on a quieter machine and about 56 minutes with this one while three other jobs kept
+the load near 30 on 4 CPUs. Rate limiting by PyPI adds to that. Disk: allow 15 GB while it runs (the cache overshoots
+its cap by a package or two, plus two environments) and well under 1 GB afterwards. Time limits are wall-clock, so a
+busier machine turns a few more rows into `not_run`. One CPU-bound process runs per job.
+
 ## What counts as a published example with a stated output
 
 - the README as published on PyPI for that exact release (the long description), and
 - the documentation text files (`docs/`, `doc/`, `documentation/`; `.rst`, `.md`, `.txt`) shipped in the sdist,
   or, when the sdist ships none, read from a shallow git clone of the repository at the release tag;
-- in those: `>>>` transcripts, IPython `In [n]:` / `Out[n]:` transcripts, and Sphinx `testcode` / `testoutput` pairs.
+- in those: `>>>` transcripts, IPython `In [n]:` / `Out[n]:` transcripts, and Sphinx `testcode` / `testoutput` pairs;
+- pages that type the code bare and put `>>>` before the output (`accuracy_score(y, p)`, then `>>> 0.8679`).
+
+Of the 2,000 listed packages, 1,499 publish no such example; the 501 that do state 27,372 outputs
+(`count_published.py`; `rig.py run --extract-only` makes the counts without installing anything).
 
 Not read, and counted per package so the gap is visible: notebooks, code blocks whose output is given in a
 comment or in prose, figures, numbers in running text, module docstrings, documentation websites.
@@ -98,6 +108,46 @@ the author's skip mark, a limit of the rig, or a release that did not install.
 PyPI answering 429 is never a result: all workers wait and probe until it answers again, and a package that
 still could not be fetched goes to `OUT/failed/`, not `OUT/done/`, so the next start of the same command tries it.
 
-## Limits (measured on the sample; see `sample/HANDCHECK.md`)
+## The sample and its hand-check
 
-Stated in the hand-check file rather than here, so they are tied to rows that can be looked at.
+`sample/packages.jsonl` holds 200 packages drawn from the list, none of them among the 27 of the first trial; 47 publish
+a stated output. They went through the same command as the full run. `sample/results.jsonl` and
+`sample/packages_run.jsonl` are what `report.py` counts.
+
+`sample/handcheck.jsonl` has 60 rows the rig marked `differs` or `errors`, picked by `handcheck.py` and judged by reading
+the page they come from. There were two rounds of 30, because the first found much to fix:
+
+| | round 1 (seed 1) | round 2 (seed 2, after the fixes of round 1) |
+|---|---:|---:|
+| real change | 8 | 8 |
+| cosmetic | 11 | 18 |
+| the page leaves something out | 3 | 3 |
+| the rig's mistake | 8 | 1 |
+
+Five rows are in both rounds. The nine mistakes had seven causes, all fixed: code above the first prompt of a block was
+dropped; a `~~~` heading underline was read as a code fence; MyST `{code-block}` was not read as python; a time limit
+was reported as an undefined name; a missing optional module in unusual words was called an error; a number that
+depends on a step the author marked skip was called a change; `'x'` against `b'x'` was called a change. The round 2
+mistake was fixed after round 2, and no third round was drawn, so the rate left over is not known: 1 in 30 is what the
+second round found. The verdicts in the file (`rig_*`) are those at the time of checking; `*_now` are the present ones.
+
+The packages whose pages the later extractor fixes read differently (astropy, gspread-formatting, lasio, traits,
+numpydantic, param) were run again. Every row was graded again with the final rules.
+
+## Limits
+
+- Wheels only: 78 of the 2,000 packages have none, and one dependency without a wheel stops a package too. In the sample
+  that is 2 of 47 packages and 80 of the not-run rows.
+- Not read: notebooks, outputs given in comments or prose, docstrings, figures, websites. Most packages that "publish no
+  stated output" do publish code; it just states no output in a form read here.
+- Repository documentation is read only when a tag matches the release, and only for GitHub, GitLab and Codeberg.
+- Examples that need the network, credentials, another program or a file that is not shipped are not run. That includes
+  almost every example that downloads a model or a data set.
+- A difference is measured against the latest release of the package *and* of all its dependencies. The row does not say
+  which of them caused it.
+- A page can omit a step in a way no rule sees, and then its rows look like a change. Read the page before reporting a
+  row to anyone.
+- `result` rows come in groups: one failed statement near the top of a page fails everything after it
+  (`cascade_from_earlier_failure`, with `root`). Count roots, or packages, before quoting a rate.
+- "Research package" is what a registry or a classifier says. The list holds about 44 nvidia-* libraries and other
+  infrastructure because their authors chose a scientific classifier.

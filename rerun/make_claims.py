@@ -62,12 +62,14 @@ def main() -> int:
     hc = a.run / "handcheck.jsonl"
     if hc.exists():
         h = [json.loads(ln) for ln in hc.read_text(encoding="utf-8").split("\n") if ln.strip()]
-        cnt = collections.Counter(x["hand_verdict"] for x in h)
-        text = " ".join(f"{k}={v}" for k, v in sorted(cnt.items()))
-        claims.append({"id": "RR-H01", "claim": f"Hand-check of {len(h)} sample rows marked 'differs' or 'errors' (was the rig's verdict right?): {text}",
-                       "cmd": "python3 -c \"import json,collections;h=[json.loads(l) for l in open('%s/handcheck.jsonl') if l.strip()];"
-                              "c=collections.Counter(x['hand_verdict'] for x in h);print(len(h), ' '.join(f'{k}={v}' for k,v in sorted(c.items())))\"" % run,
-                       "expect": f"{len(h)} {text}"})
+        for rnd in sorted({x["round"] for x in h}):
+            part = [x for x in h if x["round"] == rnd]
+            text = " ".join(f"{k}={v}" for k, v in sorted(collections.Counter(x["hand_verdict"] for x in part).items()))
+            claims.append({"id": f"RR-H0{rnd}", "claim": f"Hand-check round {rnd}, {len(part)} sample rows marked 'differs' or 'errors': {text}",
+                           "cmd": "python3 -c \"import json,collections;h=[json.loads(l) for l in open('%s/handcheck.jsonl') if l.strip()];"
+                                  "h=[x for x in h if x['round']==%d];c=collections.Counter(x['hand_verdict'] for x in h);"
+                                  "print(len(h), ' '.join(f'{k}={v}' for k,v in sorted(c.items())))\"" % (run, rnd),
+                           "expect": f"{len(part)} {text}"})
     claims.append({"id": "RR-T01", "claim": "The extractor, rule and grader tests pass",
                    "cmd": "python3 -m pytest -q tests", "expect_regex": r"\d+ passed", "reject_regex": r"\d+ (failed|error)"})
     claims.append({"id": "RR-T02", "claim": "The sandbox holds against hostile examples (needs root, about a minute)",

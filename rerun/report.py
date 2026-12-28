@@ -77,9 +77,11 @@ def count(rows: list[dict], pkgs: list[dict]) -> dict:
 
 
 def dig(d, path: str):
-    for k in path.split("."):
-        d = d[k] if isinstance(d, dict) else d[int(k)]
-    return d
+    if isinstance(d, dict) and path in d:      # some keys hold a dot themselves: 'differs.cosmetic'
+        return d[path]
+    k, _, rest = path.partition(".")
+    d = d[k]
+    return dig(d, rest) if rest else d
 
 
 def table(c: dict, rows: list[dict], pkgs: list[dict]) -> str:
