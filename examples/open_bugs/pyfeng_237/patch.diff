@@ -1,0 +1,56 @@
+diff --git a/pyfeng/bsm.py b/pyfeng/bsm.py
+index 3fd17cc..a4e1e29 100644
+--- a/pyfeng/bsm.py
++++ b/pyfeng/bsm.py
+@@ -600,9 +600,20 @@ class BsmDisp(Bsm):
+         return self.beta*super().gamma(strike, spot, texp, cp=cp)
+ 
+     def theta(self, strike, spot, texp, cp=1):
+-        spot = self.disp_spot(spot)
+-        strike = self.disp_strike(strike, texp)
+-        return (1/self.beta)*super().theta(strike, spot, texp, cp=cp)
++        """
++        Displaced BSM option theta (∂C/∂t, same convention as `Bsm.theta`):
++
++            Θ = q·C − (r−q)·cp·K·e^(−rT)·N(cp·d₂) − σ/(2T)·𝒱
++
++        or Θ = r·C − σ/(2T)·𝒱 when is_fwd=True (F₀ is held fixed).
++
++        `Bsm.theta` can't be reused: it holds the displaced strike fixed, although it depends on T,
++        and it calls `self.price` and `self.delta`, which would displace spot and strike twice.
++        """
++        carry, drift = (self.intr, 0.0) if self.is_fwd else (self.divr, self.intr - self.divr)
++        return carry * self.price(strike, spot, texp, cp) \
++               - drift * cp * strike * np.exp(-self.intr*texp) * self.cdf(strike, spot, texp, cp) \
++               - self.sigma_disp / (2 * texp) * self.vega(strike, spot, texp, cp)
+ 
+     def impvol(self, price_in, strike, spot, texp, cp=1, setval=False):
+         spot = self.disp_spot(spot)
+diff --git a/tests/test_bsm_norm.py b/tests/test_bsm_norm.py
+index 6b145cc..b5c552f 100644
+--- a/tests/test_bsm_norm.py
++++ b/tests/test_bsm_norm.py
+@@ -174,6 +174,23 @@ class TestBsmMethods(unittest.TestCase):
+         p2 = pf.Norm(v1, intr=0.05, divr=0.1).price(strike, 100, 2.5)
+         np.testing.assert_almost_equal(p1, p2)
+ 
++    def test_BsmDisp_theta(self):
++        # -dP/dT from an independent displaced-diffusion formula
++        m = pf.BsmDisp(sigma=0.2, beta=0.5, pivot=100, intr=0.05, divr=0.1)
++        self.assertAlmostEqual(m.theta(100, 100, 1), -1.202253, places=6)
++        m = pf.BsmDisp(sigma=0.2, beta=0.25, pivot=100, intr=0.05, divr=0.01)
++        self.assertAlmostEqual(m.theta(90, 100, 1, cp=-1), -2.166017, places=6)
++
++        strike = np.arange(80, 126, 5)
++        for is_fwd in (False, True):
++            for beta in (0.2, 0.6, 1):
++                for cp in (1, -1):
++                    with self.subTest(is_fwd=is_fwd, beta=beta, cp=cp):
++                        m = pf.BsmDisp(0.2, beta=beta, pivot=125, intr=0.05, divr=0.1, is_fwd=is_fwd)
++                        theta1 = m.theta(strike, 100, 2.5, cp)
++                        theta2 = m.theta_numeric(strike, 100, 2.5, cp)
++                        np.testing.assert_allclose(theta1, theta2, rtol=0, atol=1e-6)
++
+ 
+ if __name__ == "__main__":
+     print(f"Pyfeng loaded from {pf.__path__}")

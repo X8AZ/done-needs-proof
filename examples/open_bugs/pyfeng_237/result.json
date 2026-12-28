@@ -1,0 +1,103 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/quants-net/PyFENG",
+  "licence": "GPL-3.0 (LICENSE file; the classifier in pyproject.toml says GPLv2)",
+  "commit": "c3e2e21fdcb0a54e2f82186524a98321f1802b5c",
+  "commit_date": "2026-08-07T19:31:16-04:00",
+  "issue": {
+    "id": "quants-net/PyFENG#237",
+    "title": "BsmDisp.theta has the wrong sign and size (it does not match the decay of BsmDisp.price)",
+    "opened": "2026-12-13",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary says the issue contains a suggested fix but does not say what it is, so this fix was derived from the code and may or may not match it. The report's numbers all reproduced to the last digit given."
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "The project's tests/ folder was moved out of the working copy before any code was read and put back after the first version of the fix was written and checked. After that the fix was only reworded (a docstring instead of a comment, a variable renamed); the regression test was written then.",
+    "The baseline ran in a separate, unpatched copy in the same environment."
+  ],
+  "cause": [
+    "Bsm.theta uses self.price and self.delta. Called from BsmDisp.theta with inputs already displaced, these are the BsmDisp versions, so spot and strike are displaced twice.",
+    "BsmDisp.disp_strike contains the forward of the pivot, so the displaced strike moves with texp unless is_fwd=True or intr=divr. Bsm.theta holds the strike fixed. Removing only the first cause gives 0.520998 for the report's call, where -1.202253 is right."
+  ],
+  "patch": {
+    "diff": "patch.diff",
+    "code": "pyfeng/bsm.py: 14 lines added (10 of them docstring), 3 removed",
+    "test": "tests/test_bsm_norm.py: 17 lines added (1 test)"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "wheels only; the project was not installed, tests ran from the root of the clone. statsmodels is imported by pyfeng/util.py but missing from the project's dependencies, so it was added by hand; a first run without it stopped at import and is not counted.",
+    "packages": [
+      "et-xmlfile==2.0.0",
+      "execnet==2.1.2",
+      "formulaic==1.2.2",
+      "iniconfig==2.3.1",
+      "interface-meta==2.0.1",
+      "mathpf==0.7.9",
+      "narwhals==2.31.0",
+      "numpy==2.5.5",
+      "openpyxl==3.1.5",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "patsy==1.0.3",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pytest==9.2.0",
+      "pytest-xdist==3.9.0",
+      "python-dateutil==4.0.0",
+      "scipy==1.18.1",
+      "statsmodels==0.15.0",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6",
+      "wrapt==2.5.2"
+    ]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -n0 -p no:cacheprovider -q -rfEs --junitxml=FILE tests",
+    "scope": "the project's whole suite (14 test files), one process; doctests are not part of it",
+    "baseline": {
+      "passed": 135,
+      "failed": 6,
+      "skipped": 0,
+      "seconds": 81
+    },
+    "after": {
+      "passed": 136,
+      "failed": 6,
+      "skipped": 0,
+      "seconds": 66
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/test_bsm_norm.py::TestBsmMethods::test_BsmDisp_theta"
+    ],
+    "regressions": 0,
+    "failed_in_both": [
+      "tests.test_assetalloc.TestRiskParitySCA::test_tight_cap_objective",
+      "tests.test_bsm_norm.TestBsmMethods::test_bsm_iv_greeks",
+      "tests.test_heston.TestHestonMc::test_price_mc",
+      "tests.test_multiasset.TestMultiAsset::test_BsmBasketLevy1992",
+      "tests.test_multiasset.TestMultiAsset::test_BsmBasketMilevsky1998",
+      "tests.test_nsvh.TestNsvhPriceVsk::test_fit_roundtrip"
+    ],
+    "failed_in_both_note": "The same six, with the same error messages, before and after. None touches BsmDisp."
+  },
+  "new_test_without_the_fix": "1 failed (1.262386 != -1.202253). With the fix: 1 passed, 12 subtests included.",
+  "existing_coverage": "No existing test calls BsmDisp.theta, so the unchanged suite does not show that the fix is right. The evidence is reproduce.py, the new test and other_inputs.py.",
+  "reporters_versions": "claims.json runs reproduce.py with numpy 2.3.5 and scipy 1.16.3, the report's versions. The patched tests/test_bsm_norm.py was also run with them: 5 passed, 1 failed (test_bsm_iv_greeks, as above).",
+  "other_inputs": "other_inputs.py, output in other_inputs.txt",
+  "seen_and_not_fixed": [
+    "Bsm.impvol raises TypeError ('return arrays must be of ArrayType') for plain scalar inputs: np.reciprocal(kk, out=kk) needs an array. This is why test_bsm_iv_greeks fails, before it reaches its own check of Bsm.theta.",
+    "statsmodels is missing from the dependencies in pyproject.toml.",
+    "Norm.theta carries a comment saying it is not exact for divr or is_fwd; not examined."
+  ],
+  "limits": [
+    "One platform and one Python version.",
+    "beta <= 0 and texp = 0 were not tested.",
+    "No second agent and no person has reviewed this."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not reviewed"
+}
