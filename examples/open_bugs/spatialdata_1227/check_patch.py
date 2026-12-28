@@ -1,8 +1,8 @@
 """Run reproduce.py twice: on spatialdata as installed, then on a copy with patch.diff applied.
 
 Needs git and an environment with spatialdata at the commit the patch was made on (pure Python, nothing is compiled).
-The command is in NOTE.md and claims.json. Give another script's name to run that one instead: it is only run on both
-versions, and the exit code says whether it finished.
+The command is in NOTE.md and claims.json. Give another script's name to run that one instead: review_inputs.py must also
+fail before and pass after, other_inputs.py only prints and must finish on both.
 """
 
 import importlib.util
@@ -33,4 +33,4 @@ with tempfile.TemporaryDirectory() as tmp:
         print(f"{label} the patch: exit {run.returncode}")
         print("\n".join("  " + line for line in run.stdout.splitlines() if not line.startswith("spatialdata from")))
 
-sys.exit(0 if codes == ([1, 0] if script == "reproduce.py" else [0, 0]) else 1)
+sys.exit(0 if codes == ([0, 0] if script == "other_inputs.py" else [1, 0]) else 1)

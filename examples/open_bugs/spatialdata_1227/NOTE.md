@@ -45,6 +45,11 @@ Seven lines added and two removed, docstring included, plus one test.
 - **`left` changes too, in one case.** If one element has no matching table row, `how="left"` used to raise the "Regions"
   error. It now returns the elements and the matching rows; if no row matches at all, a table with 0 rows. That
   follows from the third change above, and fits the documented rule "a table with 0 rows is returned".
+- **`element_names` hides the leftover rows.** `filter_by_table_query(..., element_names=["b"], how="right_exclusive")`
+  returns an empty result even when table rows for `b` have no shape. With the default `filter_tables=True`,
+  `SpatialData.subset` drops those rows before the join (`how="right"` loses them the same way, with or without this
+  patch). Before, this call raised. `filter_tables=False`, plus a query that keeps only `b`'s rows, returns them. Not
+  changed here, because it is `subset`'s behaviour.
 - **Labels are not filtered by `left_exclusive`.** They come back whole, with the existing "not supported" warning.
 
 ## What this does not show
@@ -55,7 +60,10 @@ Seven lines added and two removed, docstring included, plus one test.
 - The 9 skipped tests are not passes; `result.json` names them.
 - The issue was read only as a page-reading model's summary, not word for word. The report was itself written by an AI
   agent and says no person had checked it.
-- Nobody but the author, an AI, has reviewed this patch. Search the project's pull requests before sending it.
+- A query that matches no table row at all still raises an unhelpful `AssertionError` for all five joins, as before.
+- No person has reviewed this patch. A second AI agent re-ran the tests both ways with the same result and tried 15 more
+  checks (`review_inputs.py`): all fail before and pass after. On 28 December 2026 it found no pull request for this
+  issue, judging by titles and searches. Search again before sending.
 
 ## Who wrote it, and the project's rules
 
@@ -63,6 +71,6 @@ An AI (Claude Opus 5.6) wrote the patch, the test and this note. Nothing has bee
 
 spatialdata's contributing guide and `AGENTS.md` have no rule on AI-written patches. spatialdata is a scverse project, and
 [scverse's AI policy](https://github.com/scverse/scverse.github.io/blob/main/content/about/ai_policy/_index.md) welcomes
-AI-assisted code but says "a human must review it", and asks that AI use be disclosed. The policy was read for this
-collection's other scverse fixes, not again here. The guide asks for tests with every added function and for the
+AI-assisted code but says "a human must review it", and asks contributors to "clearly mark which parts of your PR comments
+are just speculation or AI output". The guide asks for tests with every added function and for the
 pre-commit checks: `ruff` (0.16.9, the project pins 0.17.6) reports nothing on the two files; the other hooks were not run.

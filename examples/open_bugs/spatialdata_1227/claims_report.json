@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T23:15:50+00:00",
+  "ran_at": "2026-12-28T23:29:59+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/spatialdata_1227/claims.json",
-    "sha256": "3ac0a5620342e3bc0f26faa27bd2cf09f2c31ce0aa410a2df4bab784b15ea442"
+    "sha256": "c662c47dfbad235fc4f1f8f20c801d880fd8f4e9c122ecfeb2d7e6593cb8f3bb"
   },
-  "tree": "git commit 5294ab84f367, plus 5 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit ca8f53526432, plus 6 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 10.4
+      "seconds": 9.2
     },
     {
       "id": "SPATIALDATA-1227-2",
@@ -113,7 +113,38 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 12.4
+      "seconds": 11.7
+    },
+    {
+      "id": "SPATIALDATA-1227-4",
+      "claim": "The reviewer's 15 extra checks (string ids, interleaved regions, 3D and multiscale labels, queries, zarr round trip and others) all fail without patch.diff and all pass with it; element_names with right_exclusive gives an empty result",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'spatialdata @ git+https://github.com/scverse/spatialdata@924a186c6e07293dbd38644b86c02a8c01b0713a' --with numpy==2.5.5 --with pandas==3.1.2 --with anndata==0.14.0 python -W ignore check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  15 wrong",
+        "after the patch: exit 0",
+        "  0 wrong",
+        "note element_names=['b'], right_exclusive: {}",
+        "ok   interleaved regions, row order: {'t': [('b', 9), ('a', 8), ('b', 7)]}"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        region=SpatialData.get_annotated_regions(filtered_table),",
+        "replace": "+        region=annotated_regions,"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)",
+      "exit": 0,
+      "stdout_tail": "  ok   points with a scale, saved and read, left: ({'p': [1, 2]}, [2.0, 2.0])\n  ok   points with a scale, saved and read, right: ({'t': [('p', 9)]}, None)\n  ok   no row matches, saved and read, plain left join: ({'p': [0, 1, 2], 't': []}, [2.0, 2.0])\n  0 wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        region=SpatialData.get_annotated_regions(filtered_table),' replaced by '+        region=annotated_regions,' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 11.8
     }
   ]
 }

@@ -188,5 +188,33 @@
   },
   "sent_upstream": "nothing",
   "written_by": "Claude Opus 5.6",
-  "reviewed_by_a_person": false
+  "reviewed_by_a_person": false,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the patch",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right, in the right place and unchanged. NOTE.md missed that right_exclusive with element_names silently returns an empty result, and said scverse's AI policy asks for disclosure of AI use, which its text does not say in those words.",
+    "corrected": [
+      "NOTE.md: the element_names case, the query that matches nothing, the policy sentence (policy re-read at its source), and the review status.",
+      "review_inputs.py and claim SPATIALDATA-1227-4 added; check_patch.py expects review_inputs.py to fail before and pass after."
+    ],
+    "upstream": "Read through page summaries: issue open, no comment, no linked pull request. The 50 open pull requests were read by title, and searches for 1227, left_exclusive, match_sdata_to_table and exclusive were read; none is a fix. #1312, #1266 (both merged, both in the graded commit) and #1195 (open, tests only) touch the joins, not this function. The graded commit is still the head of the default branch.",
+    "re_run": {
+      "environment": "fresh clone and environment, same package versions as listed above",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "suite_before": "1458 passed, 9 skipped, 8 xfailed",
+      "suite_after": "1462 passed, 9 skipped, 8 xfailed",
+      "against_outcomes.json": "all 1479 ids have the same outcomes in both runs",
+      "new_tests_without_the_fix": "4 failed"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "graded": 15,
+      "wrong_before": 15,
+      "wrong_after": 0,
+      "expectations_changed_after_seeing_results": "A table naming an element that is not in the object was expected to work; it raises KeyError for all five joins, before and after, so it is printed ungraded. element_names with right_exclusive was expected to return the leftover row and returns nothing; it is printed ungraded and described in NOTE.md. A duplicate-id input was removed because TableModel.parse refuses it."
+    },
+    "other_callers": "In src/, match_sdata_to_table is called only by filter_by_table_query, which only the SpatialData method of the same name calls. The other users of the joins call join_spatialelement_table, which is not changed.",
+    "right_fix": "Yes. join_spatialelement_table documents None for the side an exclusive join leaves out, and this caller did not handle it. Using the regions left in the joined table also mends how='left' with an unmatched element, which is a behaviour change NOTE.md states."
+  }
 }

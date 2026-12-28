@@ -60,6 +60,26 @@
         "replace": "+        if how in (\"left_exclusives\", \"right_exclusives\"):"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SPATIALDATA-1227-4",
+      "claim": "The reviewer's 15 extra checks (string ids, interleaved regions, 3D and multiscale labels, queries, zarr round trip and others) all fail without patch.diff and all pass with it; element_names with right_exclusive gives an empty result",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'spatialdata @ git+https://github.com/scverse/spatialdata@924a186c6e07293dbd38644b86c02a8c01b0713a' --with numpy==2.5.5 --with pandas==3.1.2 --with anndata==0.14.0 python -W ignore check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  15 wrong",
+        "after the patch: exit 0",
+        "  0 wrong",
+        "note element_names=['b'], right_exclusive: {}",
+        "ok   interleaved regions, row order: {'t': [('b', 9), ('a', 8), ('b', 7)]}"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        region=SpatialData.get_annotated_regions(filtered_table),",
+        "replace": "+        region=annotated_regions,"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)"
     }
   ]
 }
