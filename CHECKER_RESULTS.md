@@ -384,8 +384,8 @@ the second row is from an earlier day's run: `test_round2.py` has not changed si
 | All attack suites together (39 holes, 4 held, 9 open, 17 of round 1, 203 of round 2, 1 sandbox) | 61 pass, 9 xfailed (without round 2) | 264 pass, 9 xfailed, 0 fail |
 | Unit tests | 217 pass | 285 pass |
 | Unit tests on Python 3.9.25 | not run | 285 pass |
-| Planted breaks (81 from before, 41 new) | 81 of 81 red | run in progress when this was committed |
-| The repository's own claims | 9 of 9 PASS | run in progress when this was committed |
+| Planted breaks (81 from before, 41 new) | 81 of 81 red | 122 of 122 red, each noticed by a claim, none by a timeout |
+| The repository's own claims | 9 of 9 PASS | 9 of 9 PASS, exit 0 |
 | Two claims on the lmfit example | 2 of 2 PASS with the patch; without it the claim about the issue is FAIL | the same |
 
 **The planted breaks had stopped measuring.** At `fef13cd` all 121 of them were red (the run of all claims there is
@@ -412,6 +412,10 @@ busy machine. DNP-001 then timed out, and in the simulated CI every planted brea
 notices it or not; the unbroken repository was red too, which is how it showed. That run was thrown away. DNP-001 has
 30 minutes now, and `test_mutants.py` refuses a break that is red only because a claim ran out of time (field
 `timed_out`).
+
+**Two suites are now slow.** The run of all nine claims took 3 hours 47 minutes here, most of it DNP-007 and DNP-008. DNP-008
+now has a limit of four hours; its first version was allowed two and came close.
+`r2_mutants.jsonl` has 251 lines for 122 breaks: two whole runs, and 7 lines from the run under the control, which stops at the first failure.
 
 ### Tests that were changed, not only added
 
