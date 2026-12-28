@@ -138,5 +138,58 @@
     "the doc/whats_new.rst line, which needs a pull request number and an author",
     "no review by a person"
   ],
-  "sent_upstream": false
+  "sent_upstream": false,
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "NOTE.md said it was not checked whether a pull request exists. The row in ../candidates.jsonl says linked pull requests were looked at on 2026-12-27 through a page summary, and records none. The note now says that, and that it is not settled.",
+      "NOTE.md said NIRS and the previous MNE release were not tried. Both now were, in part; the note says how far.",
+      "NOTE.md did not say that the validator compares this count only for EEG, that the same function already adds DBS to SEEGChannelCount, or that a second NihonKohden file is off by 7. Now stated.",
+      "The patch was not changed. review_inputs.py, review_inputs.txt and claim MNEBIDS-1762-4 were added."
+    ],
+    "setup": "fresh clone at the recorded commit (still the tip of main), fresh Python 3.13 environment with the recorded package versions, wheels only, the same testing data commit",
+    "reproduce": {
+      "without_patch": "exit 1 (count 2, rows 3)",
+      "with_patch": "exit 0 (count 3, rows 3)"
+    },
+    "extended_test_without_the_fix": "test_eegieeg: 1 failed (NihonKohden, 2 == 3), 5 passed",
+    "suite": {
+      "before": {
+        "passed": 568,
+        "failed": 1,
+        "skipped": 3
+      },
+      "after": {
+        "passed": 568,
+        "failed": 1,
+        "skipped": 3
+      },
+      "compared_with_outcomes.json": "the same outcome for all 572 test ids, before and after",
+      "note": "The first run before the patch gave 567 passed and 2 failed: the reviewer had not downloaded CTF/catch-alp-good-f.ds. With it added, that one test (test_get_head_mri_trans_ctf) was run again on the unpatched code and passed; the other 571 were not run again. The run after the patch was one whole run."
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py; output in review_inputs.txt",
+      "lines": 16,
+      "wrong_before": 12,
+      "wrong_after": 0,
+      "also": "the same output with Python 3.12.3, MNE 1.12.1 and numpy 2.3.5"
+    },
+    "real_files": {
+      "how": "seven files of the MNE testing data written to BIDS with write_raw_bids before and after, then checked with bids-validator-deno 3.1.1; the script was not kept",
+      "NihonKohden/MB0400FU.EEG": "1 bio: count 2 then 3, rows 3; MISC_CHANNEL_COUNT_MISMATCH before only",
+      "NihonKohden/DA00100E.EEG": "7 bio: count 2 then 9, rows 9; MISC_CHANNEL_COUNT_MISMATCH before only",
+      "no_bio_channels": "sample_audvis_trunc_raw.fif, testdata_ctf.ds, test_egi.mff, chtypes_edf.edf, test_bdf_stim_channel Curry 8.cdt: nothing changed",
+      "whole_output": "diff -r of the two output folders shows only the two MiscChannelCount values"
+    },
+    "other_callers": "n_miscchan is used once, for this key. Nothing in mne_bids reads MiscChannelCount back; config.py only lists its name. No test or example expects the old value.",
+    "right_place": "Yes. channels.tsv turns bio into MISC on purpose (documented in _get_ch_type_mapping), and the validator compares the two files, so the sidecar count is the side that was wrong. Deriving it from the mapping would also be right and would protect against later additions; the sum is smaller and follows n_seegchan + n_dbschan in the same function.",
+    "seen_nearby": "_channels_tsv raises IndexError for a recording with fnirs_cw_amplitude channels and any other type (tried with and without the patch: 2 fnirs_cw_amplitude and 1 misc), because source and detector are sized by the NIRS channels only. That code is not touched by the patch.",
+    "worth_sending": "Yes: small, visible to users as a validator warning, and in the project's own style. The submitter must write the description.",
+    "not_done": [
+      "Upstream pages were not opened: the instructions for this job leave that to another agent, so a pull request opened since 2026-12-27 would be missed.",
+      "No other platform. The gallery examples and pre-commit were not run."
+    ]
+  }
 }
