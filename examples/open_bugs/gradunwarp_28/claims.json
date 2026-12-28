@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "id": "GRADUNWARP-28-1",
+      "claim": "On master the report's call and Unwarper.run() give 1.274 where 1.1*1.2*1.3 = 1.716 is right, and the correction does not keep total intensity; with patch.diff all five checks are right",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pytest --with \"gradunwarp @ git+https://github.com/Washington-University/gradunwarp@da4ceba7c16c8db2b53846bd455b53b24f840447\" python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "WRONG report's call, min to max: 1.274 to 1.274, right answer 1.716",
+        "WRONG image of ones, interior, min to max: 1.274 to 1.274, right answer 1.716",
+        "WRONG total intensity after / before, linear field: 0.744, right answer 1.000",
+        "WRONG total intensity after / before, curved field: 1.035, right answer 1.000",
+        "after the patch: exit 0",
+        "ok    report's call, min to max: 1.716 to 1.716, right answer 1.716",
+        "ok    image of ones, interior, min to max: 1.716 to 1.716, right answer 1.716",
+        "ok    total intensity after / before, linear field: 1.002, right answer 1.000",
+        "ok    total intensity after / before, curved field: 0.999, right answer 1.000"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    dFydy, dFydx, dFydz = np.gradient(F.y, d1, d0, d2)",
+        "replace": "+    dFydx, dFydy, dFydz = np.gradient(F.y, d0, d1, d2)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "GRADUNWARP-28-2",
+      "claim": "On 200 random smooth fields with a hand-derived Jacobian, 199 were wrong by more than 2 % before the patch and none after; on the project's dummy coefficients the error before was as large on average as the correction",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pytest --with \"gradunwarp @ git+https://github.com/Washington-University/gradunwarp@da4ceba7c16c8db2b53846bd455b53b24f840447\" python check_patch.py other_inputs",
+      "expect_all": [
+        "random smooth fields: 199 of 200 wrong, largest error 182.7 %",
+        "project's dummy coefficients, within 100 mm: correction up to 0.0245, mean 0.0061; error up to 0.0231, mean 0.0064",
+        "random smooth fields: 0 of 200 wrong, largest error 0.1 %",
+        "project's dummy coefficients, within 100 mm: correction up to 0.0245, mean 0.0061; error up to 0.0000, mean 0.0000"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    dFydy, dFydx, dFydz = np.gradient(F.y, d1, d0, d2)",
+        "replace": "+    dFydx, dFydy, dFydz = np.gradient(F.y, d0, d1, d2)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "GRADUNWARP-28-3",
+      "claim": "The project's whole test suite passes before and after (2 tests, then 3); the new test fails on the old code",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pytest --with \"gradunwarp @ git+https://github.com/Washington-University/gradunwarp@da4ceba7c16c8db2b53846bd455b53b24f840447\" python check_patch.py suite",
+      "expect_all": [
+        "before the patch: exit 0",
+        "new test on the old code: exit 1",
+        "gradunwarp/core/tests/test_regression.py::test_siemens_jacobian FAILED",
+        "after the patch: exit 0",
+        "gradunwarp/core/tests/test_gradient_unwarp.py::test_trivial_unwarp PASSED",
+        "gradunwarp/core/tests/test_regression.py::test_siemens_B PASSED",
+        "gradunwarp/core/tests/test_regression.py::test_siemens_jacobian PASSED"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    dFydy, dFydx, dFydz = np.gradient(F.y, d1, d0, d2)",
+        "replace": "+    dFydx, dFydy, dFydz = np.gradient(F.y, d0, d1, d2)"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

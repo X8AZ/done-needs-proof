@@ -1,0 +1,90 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/Washington-University/gradunwarp",
+  "licence": "MIT",
+  "commit": "da4ceba7c16c8db2b53846bd455b53b24f840447",
+  "commit_date": "2026-09-28T16:48:47-05:00",
+  "issue": {
+    "id": "Washington-University/gradunwarp#28",
+    "title": "Jacobian swaps x/y derivatives, corrupting default intensity correction",
+    "opened": "2026-10-21",
+    "source_read": "the row in ../candidates_2.jsonl only: a page-reading model's summary, with the report's script. It says the issue contains a suggested fix but does not give it. The title names the cause, so the diagnosis is the reporter's."
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "gradunwarp/core/tests/ was moved out of the working copy before any code was read and put back after the source fix was written. The source fix was not changed afterwards.",
+    "The baseline ran in a separate copy; only its totals were looked at before the fix was written."
+  ],
+  "cause": "The field is sampled on np.meshgrid's default grid (y along axis 0, x along axis 1). np.gradient returns derivatives in axis order; eval_siemens_jacobian_mult named the first d/dx and the second d/dy.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "4 lines added, 3 removed in gradunwarp/core/unwarp_resample.py (one is a comment)",
+    "tests": "16 lines added, 1 removed in gradunwarp/core/tests/test_regression.py: 1 test and its imports"
+  },
+  "reproduce": {
+    "command": "PYTHONPATH=<clone> python reproduce.py",
+    "without_patch": "exit 1, 5 WRONG of 5",
+    "with_patch": "exit 0, 5 ok of 5"
+  },
+  "environment": {
+    "python": "3.12.3, Linux x86_64",
+    "install": "wheels only, newest versions; gradunwarp imported from the clone",
+    "packages": [
+      "iniconfig==2.3.1",
+      "nibabel==5.5.0",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pytest==9.2.0",
+      "scipy==1.18.1",
+      "setuptools==84.2.1",
+      "typing-extensions==4.16.0"
+    ]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python -m pytest -p no:cacheprovider -q -rfEs --junitxml=FILE gradunwarp",
+    "scope": "the whole suite (gradunwarp/core/tests/, 2 files), one process",
+    "baseline": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "after": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "outcomes_by_id": {
+      "gradunwarp.core.tests.test_gradient_unwarp::test_trivial_unwarp": [
+        "passed",
+        "passed"
+      ],
+      "gradunwarp.core.tests.test_regression::test_siemens_B": [
+        "passed",
+        "passed"
+      ],
+      "gradunwarp.core.tests.test_regression::test_siemens_jacobian": [
+        null,
+        "passed"
+      ]
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": 1,
+    "regressions": 0
+  },
+  "new_test_without_the_fix": "1 failed",
+  "seen_and_not_fixed": [
+    "With -w (warp), vjacdet_lps is inverted inside the slice loop, so every other slice gets the Jacobian instead of its inverse. warp_slices.py shows it: 1.274, 0.785, ... on master, 1.716, 0.583, ... with the patch, where 0.583 is right throughout."
+  ],
+  "limits": [
+    "No scanner data and no real coil coefficients.",
+    "One platform and Python 3.12; the CI also covers 2.7 and 3.6 to 3.11.",
+    "Only linear interpolation was run.",
+    "The two existing tests do not check a Jacobian other than 1.",
+    "No person and no second agent has reviewed this."
+  ],
+  "nothing_sent": true
+}
