@@ -1,0 +1,89 @@
+{
+  "ran_at": "2026-12-28T17:49:51+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/mne_bids_1759/claims.json",
+    "sha256": "ca2d44d3965f81b5998015de642ac2f2112793025f3598afbf4375826f1a7b55"
+  },
+  "tree": "git commit 35551a80332b, plus 3 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "MNEBIDS-1759-1",
+      "claim": "Released mne-bids 0.21.0 stops with a ValueError when anonymize_dataset meets a made-up MEG dataset whose recording and empty-room recording are both split in two files; with patch.diff applied the copy is whole, with its trigger codes, InstitutionName and a working link to the empty-room file",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with mne-bids==0.21.0 --with mne==1.13.2 --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL anonymize_dataset: ValueError: Passing a BIDSPath fname with `fname.split='02'` is unsafe as it can unexpectedly lead to invalid BIDS split naming",
+        "after the patch: exit 0",
+        "ok   samples in: 40000, samples out: 40000",
+        "ok   data unchanged",
+        "ok   recording date moved back",
+        "ok   InstitutionName carried over",
+        "ok   trigger codes carried over",
+        "ok   the sidecar names an empty-room file that exists",
+        "ok   the empty-room recording is whole"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                        split=None,",
+        "replace": "+                        split=bp_er_in.split,"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   InstitutionName carried over\n  ok   trigger codes carried over\n  ok   the sidecar names an empty-room file that exists\n  ok   the empty-room recording is whole",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+                        split=None,' replaced by '+                        split=bp_er_in.split,' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 11.0
+    },
+    {
+      "id": "MNEBIDS-1759-2",
+      "claim": "In the recorded runs of the whole test suite no test id changed outcome, appeared or disappeared (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 568 passed, 1 failed, 3 skipped",
+        "after: 568 passed, 1 failed, 3 skipped",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 0, of which passed: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"mne_bids.tests.test_write::test_split_size_write\": [\"passed\", \"passed\"]",
+        "replace": "\"mne_bids.tests.test_write::test_split_size_write\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 568 passed, 1 failed, 3 skipped\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: 0, of which passed: 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"mne_bids.tests.test_write::test_split_size_write\": [\"passed\", \"passed\"]' replaced by '\"mne_bids.tests.test_write::test_split_size_write\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
