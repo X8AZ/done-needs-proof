@@ -1,0 +1,52 @@
+before the patch: exit 1
+  FAIL uint8 labels, ids 1 to 255: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL int8 labels, ids 1 to 127: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... dtype for instance_key column in obs. Dtype found to be int8
+  FAIL uint8 labels scaled by 3 in the coordinate system: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL uint8 labels with two scales: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL uint8 labels, one square whose spots have no counts: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL uint8 labels, other key names, chunks=16: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL 33 hexagons from add_grid_labels: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL store on disk, two uint8 elements in one table, read back: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL uint8 labels twice, append=False, overwrite=True: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL uint8 then uint8: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL uint8 then int8: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL uint8 then int64: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  ok   uint16 then uint8: ids as uint16
+  ok   int16 then uint8: ids as int16
+  FAIL spatialdata uses the uint8 labels' table: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL add_feature_matrix on the uint8 labels' table: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  FAIL hp.tb.concat of two uint8 labels' tables: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  ok   aggregate_points table read back, then uint8: 510 ids as uint64
+  note aggregate_points table read back, then int64: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... pe for instance_key column in obs. Dtype found to be float64
+  note aggregate_points table as returned, then uint8: ValueError: scipy.sparse does not support dtype object. The only support ... 32, float64, longdouble, complex64, complex128, clongdouble.
+  note aggregate_points table as returned, then uint16: ValueError: scipy.sparse does not support dtype object. The only support ... 32, float64, longdouble, complex64, complex128, clongdouble.
+  note int8 then uint64: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... dtype for instance_key column in obs. Dtype found to be int8
+  note uint64 then int8: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... pe for instance_key column in obs. Dtype found to be float64
+  note hp.tb.concat of a uint8 and a uint32 labels' table: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... type for instance_key column in obs. Dtype found to be uint8
+  15 of 18 judged cases fail; 6 more recorded
+after the patch: exit 0
+  ok   uint8 labels, ids 1 to 255: 255 ids up to 255 as uint16, equal to the wide table
+  ok   int8 labels, ids 1 to 127: 127 ids up to 127 as int16, equal to the wide table
+  ok   uint8 labels scaled by 3 in the coordinate system: 255 ids up to 255 as uint16, equal to the wide table
+  ok   uint8 labels with two scales: 255 ids up to 255 as uint16, equal to the wide table
+  ok   uint8 labels, one square whose spots have no counts: 254 ids up to 255 as uint16, equal to the wide table
+  ok   uint8 labels, other key names, chunks=16: 255 ids as uint16
+  ok   33 hexagons from add_grid_labels: 33 ids up to 33 as uint16, equal to the wide table
+  ok   store on disk, two uint8 elements in one table, read back: 510 ids as uint16
+  ok   uint8 labels twice, append=False, overwrite=True: 255 ids as uint16
+  ok   uint8 then uint8: ids as uint16
+  ok   uint8 then int8: ids as int32
+  ok   uint8 then int64: ids as int64
+  ok   uint16 then uint8: ids as uint16
+  ok   int16 then uint8: ids as int32
+  ok   spatialdata uses the uint8 labels' table: match, get_values and bounding_box_query find the rows
+  ok   add_feature_matrix on the uint8 labels' table: every row gets its features
+  ok   hp.tb.concat of two uint8 labels' tables: 510 ids as uint16
+  ok   aggregate_points table read back, then uint8: 510 ids as uint64
+  note aggregate_points table read back, then int64: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... pe for instance_key column in obs. Dtype found to be float64
+  note aggregate_points table as returned, then uint8: ValueError: scipy.sparse does not support dtype object. The only support ... 32, float64, longdouble, complex64, complex128, clongdouble.
+  note aggregate_points table as returned, then uint16: ValueError: scipy.sparse does not support dtype object. The only support ... 32, float64, longdouble, complex64, complex128, clongdouble.
+  note int8 then uint64: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... pe for instance_key column in obs. Dtype found to be float64
+  note uint64 then int8: TypeError: Only integer (int, np.int16, np.int32, np.int64, and uint eq ... pe for instance_key column in obs. Dtype found to be float64
+  note hp.tb.concat of a uint8 and a uint32 labels' table: ValueError: obs column 'cell_ID' is uint16 in tables[0] and uint32 in ta ... int16'). Categorical columns may differ in their categories.
+  0 of 18 judged cases fail; 6 more recorded
