@@ -36,7 +36,8 @@
   },
   "also_tried": {
     "output split again": "the default split size set to 10 MB, so that the anonymized files are split too: all 7 checks of reproduce.py ok",
-    "bids_validator": "bids-validator-deno 3.1.1 on the report's file with itself as empty-room, input, output and output split again: warnings only (AGE_UNITS, JSON_KEY_RECOMMENDED, SIDECAR_KEY_RECOMMENDED, EVENTS_TSV_MISSING), the same four codes in all three"
+    "bids_validator": "bids-validator-deno 3.1.1 on the report's file with itself as empty-room, input, output and output split again: warnings only (AGE_UNITS, JSON_KEY_RECOMMENDED, SIDECAR_KEY_RECOMMENDED, EVENTS_TSV_MISSING), the same four codes in all three",
+    "split-01 deleted from the input": "before: the report's ValueError; after: no error, no output for that recording, no message"
   },
   "seen_nearby": "anonymize_dataset stops with a bare AssertionError when one trial type has two different trigger codes in events.tsv. It does so for unsplit data without the patch too. Not changed.",
   "environment": {
