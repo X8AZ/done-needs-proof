@@ -284,7 +284,7 @@
   "default_output_unchanged": "with no indices, 150 CML/CJSON/XYZ outputs written from the repository's own geometry optimisation and NH3 logs had the same sha256 before and after (144 with Open Babel hidden)",
   "real_log": "data/ORCA/basicORCA5.0/dvb_gopt.out has 4 geometries: CJSON with indices=0 wrote geometry 3 before, geometry 0 after",
   "index_out_of_range": "99 or -4 of 3 geometries: CML and CJSON wrote the last geometry before; now IndexError / ValueError, as the XYZ writer already did",
-  "side_effect": "Molden with an out-of-range index wrote the last geometry before; with Open Babel installed it now raises IndexError, without it nothing changes. WFX is built the same way but was not run"
+  "side_effect": "Molden and WFX with an out-of-range index wrote the last geometry before; with Open Babel installed they now raise IndexError / ValueError, without it nothing changes (WFX was run by the reviewer, not by the author)"
  },
  "not_run": [
   "test/regression*.py (needs a large download)",
@@ -326,5 +326,100 @@
    "tzdata": "2026.6"
   }
  },
- "sent_upstream": false
+ "sent_upstream": false,
+ "review": {
+  "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+  "ran_at": "2026-12-28 UTC",
+  "verdict": "corrected",
+  "corrected": [
+   "NOTE.md and side_effect said WFX 'should' raise on an out-of-range index but had not been run. It was run: it does raise with Open Babel, and is unchanged without it. The patch itself was not changed."
+  ],
+  "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment with the recorded versions of numpy, scipy, openbabel, periodictable, ase and matplotlib",
+  "reproduce": {
+   "without_patch": "exit 1, 4 WRONG lines of 8",
+   "with_patch": "exit 0, 8 ok lines of 8"
+  },
+  "regression_test": {
+   "without_source_change": "4 failed, 3 passed",
+   "with_patch": "7 passed"
+  },
+  "suites": {
+   "wide": {
+    "before": {
+     "passed": 4849,
+     "failed": 3,
+     "error": 144,
+     "skipped": 1031
+    },
+    "after": {
+     "passed": 4854,
+     "failed": 3,
+     "error": 144,
+     "skipped": 1031
+    },
+    "test_ids_whose_outcome_changed": {},
+    "new_test_ids": 5
+   },
+   "method": {
+    "before": {
+     "passed": 51,
+     "failed": 14,
+     "skipped": 2
+    },
+    "after": {
+     "passed": 51,
+     "failed": 14,
+     "skipped": 2
+    },
+    "test_ids_whose_outcome_changed": {},
+    "new_test_ids": 0
+   }
+  },
+  "claims": "done_check.py --committed: 4 of 4 PASS, controls included",
+  "default_output": {
+   "authors_150_outputs": "same sha256 before and after (and for the 144 with Open Babel hidden)",
+   "wider_set": "945 default writes tried (189 logs from data/ in 5 formats: cjson, cml, xyz, molden, wfx): 762 written and 183 refused, the same ones with and without the patch",
+   "differences": "3 CJSON hashes differed between the first two runs. The patch did not cause them: the unpatched code also differs from itself on these files. (a) data/NWChem/basicNWChem7.0/dvb_ir.out: the last Hessian element is uninitialised memory (numpy.empty in nwchemparser.py), a separate bug. (b) dvb_un_sp_ghost.out in GAMESS and GAMESSDAT, one geometry each: Open Babel's SVG diagram varies with what was written earlier in the process; in 120 repeated writes of the GAMESS log, patched and unpatched code gave the same two hashes with the same counts (1 and 119)"
+  },
+  "extra_inputs": [
+   "CML and CJSON: numpy.array([1]) writes geometry 1",
+   "CML and CJSON: range(2) writes geometry 1",
+   "CML and CJSON: a generator of 0, 1 writes geometry 1",
+   "CML and CJSON: numpy.int64(0) writes geometry 0",
+   "CML and CJSON: -3 of 3 geometries writes geometry 0",
+   "CML and CJSON: [] writes the last geometry, as before",
+   "CML and CJSON: {1, -2}, two names for one geometry, writes geometry 1",
+   "CML and CJSON: (2, 0), unsorted, writes geometry 2: the highest index, not the last one given",
+   "CML and CJSON: True raises IndexError; it wrote the last geometry before",
+   "CML and CJSON: 1.0 raises IndexError; it wrote the last geometry before",
+   "CML and CJSON: '1' raises TypeError, as before",
+   "atomcoords as a plain list of arrays: TypeError with Open Babel (AttributeError before); written without it, as before",
+   "atomcoords with zero geometries: ValueError (IndexError before)",
+   "no atomcoords: CML with and without indices=[1], and CJSON without, are written as before",
+   "data/ORCA/basicORCA6.0/dvb_scan_relaxed.out, 116 geometries, first, middle and last index: right geometry each time, always the last before",
+   "data/ORCA/basicORCA5.0/dvb_scan_unrelaxed.out, 12 geometries, first, middle and last index: right geometry each time, always the last before",
+   "data/Gaussian/basicGaussian16/dvb_gopt.out, 5 geometries, first, middle and last index: right geometry each time, always the last before",
+   "data/QChem/basicQChem5.4/dvb_gopt.out, 5 geometries, first, middle and last index: right geometry each time, always the last before",
+   "data/NWChem/basicNWChem7.0/dvb_gopt_ks.out, 6 geometries, first, middle and last index: right geometry each time, always the last before",
+   "data/Psi4/basicPsi4-1.7/dvb_gopt_rks.out, 3 geometries, first, middle and last index: right geometry each time, always the last before",
+   "data/GAMESS/basicGAMESS-US2018/dvb_gopt_a.out, 7 geometries, first, middle and last index: right geometry each time, always the last before",
+   "data/Jaguar/basicJaguar8.3/dvb_scan_relaxed.out, 156 geometries, first, middle and last index: right geometry each time, always the last before",
+   "data/Turbomole/basicTurbomole5.9/dvb_gopt/dvb_gopt.out, 1 parsed geometry: same default output as before",
+   "ccData.writejson(file, indices=0) writes geometry 0; geometry 3 before",
+   "ccData.writecml(file, indices=1) writes geometry 1; geometry 3 before",
+   "command line, ccwrite cml|cjson LOG -i 0: writes geometry 0",
+   "indices=1 on data read back from a multi-frame XYZ file, which cclib reads as one geometry: IndexError; CML wrote geometry 0 before",
+   "Open Babel hidden, ORCA scan log: only CML and CJSON with an out-of-range index change",
+   "XYZ, Molden, WFX and Trexio with indices 0, 99, -99 and (not Trexio) [0, 99]: 0 is unchanged in all; out of range, Molden and WFX now raise with Open Babel, XYZ and Trexio raised already (error text or type differs for -99)"
+  ],
+  "other_callers": "The only other users of Writer.indices are the XYZ and Trexio writers, which add to it after __init__ and gave the same output. No code or test found in the repository relies on CML or CJSON ignoring the index; a caller outside it that passes an out-of-range index will now get an error.",
+  "right_fix": "Yes. The selector is resolved and the bonds are computed in the shared Writer class, so the fix has to reach there: changing only the two [-1] lines would write one geometry's atoms with another's bonds. A maintainer may still question that CJSON with an early geometry carries the final energy, and that Molden and WFX raise only when Open Babel is installed; NOTE.md says both.",
+  "private_details": "none found in the folder",
+  "not_run": [
+   "test/regression*.py",
+   "PySCF data tests",
+   "any Python but 3.13",
+   "the 'near' selection on its own ('wide' includes it)"
+  ]
+ }
 }
