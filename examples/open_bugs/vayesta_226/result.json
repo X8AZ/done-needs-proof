@@ -119,5 +119,30 @@
   ]
  },
  "timing": "compress_low_rank, one thread, busy machine: 200 x 4000 factors 0.13 s before, 0.28 s after; 800 x 8000 4.5 s before, 5.6 s after",
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a second agent (Claude Opus 5.6), which did not write the patch",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "corrected": "NOTE.md only: compared with the issue's suggested fix, UHF check now kept in a file, HHT fallback stated, review recorded. patch.diff, claims.json and the tests are unchanged.",
+  "duplicate_check": "Issue page and pull request list read with WebFetch: issue open, no linked pull request, none addressing it among those listed. In the repository's own branches energy_NI.py has the fix nowhere; compress_low_rank uses an SVD only in older development branches, by a method the project replaced in 2023.",
+  "rerun": {
+   "reproduce.py": "exit 1 before, 0 after, PySCF 2.15.1 with NumPy 2.6.0",
+   "tests": [
+    "PySCF 2.15.1: 151 passed, 3 failed, 2 skipped before; 161 passed, 0 failed, 2 skipped after",
+    "PySCF 2.14.0, rpa: 34 passed before; 41 passed after",
+    "all four runs equal outcomes.json by test id",
+    "PySCF 2.14.0, old graphene number with the patch: 5 passed, 3 failed"
+   ]
+  },
+  "extra_inputs": {
+   "script": "review_probe.py",
+   "tried": 12,
+   "right_after_patch": 12,
+   "environment": "PySCF 2.14.0, NumPy 2.4.6"
+  },
+  "other_callers": "compress_low_rank is called only in RIRPA.py and RIdRRPA.py, and only with compress above 0. _hht_mom0_spinindependent needs both sides of A+B exactly equal, which the patch does not keep for compress above 3; it then falls back to the frequency integral, as documented, with moments still right to 1e-6.",
+  "right_place": "Yes. Both faults are fixed in the function that has them. For the energy, (1 + R F L^T)^-1 sits between L^T and R, so the trace needs its transpose, as the patch has it. The two fixes belong together: compression alone turns the TypeError into a wrong energy.",
+  "not_done": "pyright was not re-run; no real xc kernel; timing not re-measured"
+ }
 }

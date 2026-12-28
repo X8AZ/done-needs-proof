@@ -57,16 +57,28 @@ what happens if you take the code and not the number. `python compare.py` recoun
 
 - Most of the suite was not run: the rest of `core` and `ewf`, and `dmet`, `latt` and `solver`.
 - The kernels and the negative CDERIs in `reproduce.py` are made up. No real xc kernel was tried. Graphene is real.
-- UHF was compared with dense matrices only in a side check that is not kept here, apart from the graphene UHF test.
+- UHF was compared with dense matrices for one molecule, the OH radical, in `review_probe.py`.
 - Compression is somewhat slower: 5.6 s against 4.5 s for 800 x 8000 factors, one thread, on a busy machine.
 - `svd_tol` now cuts singular values, not eigenvalues. For equal sides these are the same.
 - `kernel_moms` ignoring `alpha` (#225) is not touched.
-- No person and no second agent has reviewed this.
+- With `compress` above 3 the two sides of A+B are no longer bit-for-bit equal, so the moments normally use the
+  frequency integral and log a warning, as the `ssRIdRRPA` docstring says, instead of the faster HHT route.
+- No person has reviewed this. A second agent has (below).
+
+## Second agent's check
+
+A different agent repeated the first two test rows above in a new clone: every test id had the recorded outcome, and so
+did the old-number run. It then tried 12 new inputs in `review_probe.py`: 7 pairs of factors, and N2, H2, the OH radical
+(UHF), water with a kernel of -0.1 (pq|rs), and graphene, each at `compress` 0, 1, 4 and 6 against dense matrices. All
+are right after the patch. Run it by putting `review_probe.py` at the end of the command above (several minutes).
 
 ## Who wrote it, and the project's rules
 
 An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the tests, the scripts and this note, from a summary of the issue.
-The issue is said to contain a suggested fix; it was not read, so compare before using this one. Nothing has been sent.
+The second agent read the issue through a page summary. It suggests an SVD of `ri_l @ ri_r.T` and projecting both sides.
+Read literally, that does not keep the product either (last line of `review_probe.py`), so the patch differs from it.
+On 2026-12-28 the issue was open with no linked pull request, and none in the project's list addressed it. Nothing has
+been sent.
 
 `AGENTS.md` sends AI agents to `CONTRIBUTING.md`, which sets no rule on disclosing AI use. It asks for a regression test
 with each bug fix, plain pytest functions, `assert_allclose` from `vayesta.tests.common`, the shared test systems, and
