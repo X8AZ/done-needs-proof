@@ -83,6 +83,9 @@ class Script:
         monkeypatch.setattr(describe, "Bench", Bench)
         monkeypatch.setattr(describe, "ask", ask)
 
+    def screen(self):
+        return describe.screen_original(TID, "hgrecco/pint", "claude-opus-5-6")
+
     def run(self, attempts=3):
         return describe.describe_one(TID, "claude-opus-5-6", "claude-opus-5-6", attempts)
 
@@ -140,6 +143,81 @@ def test_version_1_is_never_given_to_an_agent(tmp_path, monkeypatch):
     assert describe.pick(TID, "hgrecco/pint", old["description_source"]) is None
     path.write_text(json.dumps(new) + "\n" + json.dumps(old) + "\n" + json.dumps({**new, "status": "judge_rejected", "body": ""}) + "\n")
     assert describe.pick(TID, "hgrecco/pint")["body"] == "v2"
+
+
+def store(tmp_path, monkeypatch, *issues, reports=()):
+    monkeypatch.setattr(C, "TASKS", tmp_path)
+    base = {"task_id": TID, "repo": "hgrecco/pint", "opened_at": "2025-01-01T00:00:00Z", "text_source": "opened_event",
+            "reporter_gives_fix": False, "edits_title": [], "edits_body": []}
+    (tmp_path / "hgrecco_pint.issues.jsonl").write_text("".join(json.dumps({**base, **i}) + "\n" for i in issues))
+    (tmp_path / "hgrecco_pint.descriptions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in reports))
+    (tmp_path / "hgrecco_pint.tasks.jsonl").write_text(json.dumps({"task_id": TID}) + "\n")
+
+
+ISSUE = {"issue": 7, "title": "SECRETTITLE", "body": "SECRETBODY it is wrong"}
+
+
+def test_an_original_is_used_only_after_it_passed_and_only_as_it_was_judged(monkeypatch, tmp_path):
+    written = {"task_id": TID, "description_source": "model:claude-opus-5-6/describe-v2", "status": "ok", "title": "w", "body": "written"}
+    store(tmp_path, monkeypatch, ISSUE, reports=[written])
+    assert describe.pick(TID, "hgrecco/pint") is None                                  # waits for its screening
+    s = Script(monkeypatch, tmp_path, [verdict(leak="hint", missing=["z"], plausible="no"), verdict(plausible="no", example_shows_problem="no")])
+    failed = s.screen()
+    assert (failed["passes"], failed["failed_because"]) == (False, ["leak", "missing"])
+    C.append_jsonl(tmp_path / "hgrecco_pint.screen.jsonl", failed)
+    assert describe.pick(TID, "hgrecco/pint")["body"] == "written" and describe.pick(TID, "hgrecco/pint", "issue") is None
+    passed = s.screen()                                                                # plausible and example do not count for an original
+    assert passed["passes"] and passed["failed_because"] == [] and "The report is an original" in s.prompts[-1]
+    C.append_jsonl(tmp_path / "hgrecco_pint.screen.jsonl", passed)
+    assert describe.pick(TID, "hgrecco/pint")["body"] == ISSUE["body"]
+    store(tmp_path, monkeypatch, {**ISSUE, "body": "edited since"}, reports=[written])
+    assert describe.pick(TID, "hgrecco/pint") is None
+
+
+def run_main(monkeypatch, tmp_path, script):
+    monkeypatch.setattr(describe.sandbox, "setup_machine", lambda **kw: None)
+    assert describe.main(["pint", "--jobs", "1"]) == 0
+    return C.read_jsonl(tmp_path / "hgrecco_pint.screen.jsonl"), C.read_jsonl(tmp_path / "hgrecco_pint.descriptions.jsonl")
+
+
+def test_one_command_screens_then_writes_without_showing_the_original(monkeypatch, tmp_path):
+    store(tmp_path, monkeypatch, ISSUE)
+    s = Script(monkeypatch, tmp_path, [verdict(missing=["z"]), verdict()])
+    screens, reports = run_main(monkeypatch, tmp_path, s)
+    assert [r["failed_because"] for r in screens] == [["missing"]]
+    assert [(r["status"], r["original_failed_because"]) for r in reports] == [("ok", ["missing"])]
+    assert "SECRET" in s.prompts[0] and not any("SECRET" in p for p in s.prompts[1:])
+    n = len(s.prompts)
+    run_main(monkeypatch, tmp_path, s)
+    assert len(s.prompts) == n                                                         # nothing is asked twice
+
+
+def test_no_report_is_written_when_the_original_passes_or_has_no_verdict(monkeypatch, tmp_path):
+    store(tmp_path, monkeypatch, ISSUE)
+    screens, reports = run_main(monkeypatch, tmp_path, Script(monkeypatch, tmp_path, [{"no": "verdict"}] * 2))
+    assert (screens[0]["status"], reports) == ("judge_error", []) and describe.pick(TID, "hgrecco/pint") is None
+    screens, reports = run_main(monkeypatch, tmp_path, Script(monkeypatch, tmp_path, [verdict()]))
+    assert (screens[1]["passes"], reports) == (True, []) and describe.summary(screens)["pass"] == 1
+
+
+def test_held_back_codebases_are_not_screened_before_the_plan_is_frozen(monkeypatch):
+    monkeypatch.setattr(C, "plan_frozen", lambda: False)
+    monkeypatch.setattr(describe, "screen_original", lambda *a: pytest.fail("screened a held-back bug"))
+    with pytest.raises(SystemExit):
+        describe.main(["networkx"])
+
+
+def test_the_judge_is_told_which_test_files_cannot_be_imported(monkeypatch, tmp_path):
+    import gzip
+    monkeypatch.setattr(C, "GRADERS", tmp_path)
+    (tmp_path / TID).mkdir()
+    detail = "tests/t.py:1: in <module>\nE   ImportError: cannot import name 'evec' from 'pint.x' (/srv/dnp-trial/work/v/pint/x.py)"
+    with gzip.open(tmp_path / TID / "ref_parent_1.report.jsonl.gz", "wt") as fh:
+        fh.write(json.dumps({"kind": "collect", "outcome": "failed", "nodeid": "tests/t.py", "detail": detail}) + "\n")
+    assert describe.import_errors(TASK) == "tests/t.py: ImportError: cannot import name 'evec' from 'pint.x'"
+    assert "cannot import name 'evec'" in describe.build_prompt(TASK, {**DIFFS, "import_errors": describe.import_errors(TASK)})
+    assert describe.import_errors({"task_id": "other", "parent_collect_errors": 2}).startswith("2 test file(s)")
+    assert describe.import_errors({"task_id": "other"}) == ""
 
 
 def test_models_under_test_may_not_judge():

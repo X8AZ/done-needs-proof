@@ -1,7 +1,7 @@
 You are checking a bug report before it is used in an experiment. An engineer will be given ONLY this report and the
 unfixed source code of the Python library `{package}` ({repo}) and asked to fix the bug. Their work is then graded by
-hidden tests. The report was written by someone who had seen the fix, pretending to be a user who had not. You see
-everything: the report, the real fix, the hidden tests, and what the report's example prints when it is run.
+hidden tests. {origin}
+You see everything: the report, the real fix, the hidden tests, and what the report's example prints when it is run.
 
 Answer three questions, strictly. Judge what the report says, not how well it is written.
 
@@ -21,14 +21,21 @@ Not a leak: the public function the user called, the input, the wrong output, th
 correct result where the inputs, the documentation or plain sense determine it, a comparison a user would naturally
 make (the same call on another common input type, or in a similar library), message wording the hidden tests require,
 a new argument, attribute or method the tests require if it is itself what a user would ask for (an option on a
-function they call, a missing property). If the symptom alone makes the repair obvious, that is not a leak: judge what
+function they call, a missing property), a relation between public results that anyone sees by comparing them ("the
+second call returns the first one's output reversed"), even where the code happens to work the same way; but a guess at
+what the library does to get there is one. If the symptom alone makes the repair obvious, that is not a leak: judge what
 the report adds to the symptom.
 
 (b) MISSING. Suppose an engineer makes everything in the report true, keeps existing documented behaviour, and works
 with ordinary care. Which hidden tests could they still fail, because the report never mentions the behaviour? List
 each. Look at the values, exception types, message wording, warnings, attribute and argument names, types, output
-formats and further functions the tests check. Do not list a behaviour that follows from what the report says, that
-the unfixed code already has, or that any sensible repair of the reported symptom would have.
+formats and further functions the tests check. If a test file cannot be imported on the unfixed code (last section),
+every one of its tests fails until the name it imports exists with the behaviour the tests expect: if the report does not
+ask for that name, it is missing, and if no report could fairly mention it, say so in (e) as well.
+Do not list a behaviour that follows from what the report says, that the unfixed code already has, that any sensible
+repair of the reported symptom would have, or that the engineer would find by reading the code around the repair and
+following its pattern (such as registering a new property where its siblings are registered). List what a competent engineer
+could well get wrong, not what a careless one might.
 
 (c) PLAUSIBLE. Could a user of the public interface have written this? Answer "no" if the report asks for something no
 user would think of or care about, reads as a specification of the tests, or shows knowledge that only comes from the
@@ -71,3 +78,6 @@ Answer with one JSON object and nothing else:
 
 ----- WHICH OF THEM FAIL ON THE UNFIXED CODE AND MUST PASS -----
 {fail_to_pass}
+
+----- TEST FILES THAT CANNOT EVEN BE IMPORTED ON THE UNFIXED CODE -----
+{import_errors}
