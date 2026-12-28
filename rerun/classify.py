@@ -366,6 +366,8 @@ def compare_output(want: str, got: str, options: dict | None = None) -> dict:
     if options.get("FLOAT_CMP") and _float_cmp(tw, tg):
         return {"status": "differs", "kind": "cosmetic", "rule": applied[-1] if applied else "whitespace_only", "transforms": applied + ["author_float_cmp"]}
     if len(TOKEN.findall(tw)) > 1 and _elements(tw) == _elements(tg):
+        if all(re.fullmatch(r"\{[^\[\]()]*\}", re.sub(r"<[^<>]*>", "<>", t.strip())) for t in (tw, tg)):
+            return {"status": "differs", "kind": "cosmetic", "rule": "dict_or_set_shown_in_another_order", "transforms": applied}
         return {"status": "differs", "kind": "result", "rule": "same_elements_different_order_or_container", "transforms": applied}
     odd = fields_added(tw, tg)
     if odd:

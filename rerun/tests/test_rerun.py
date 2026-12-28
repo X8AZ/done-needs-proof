@@ -228,6 +228,16 @@ def test_a_skipped_step_taints_what_follows_from_it():
     assert c.compare_output("'abc'", "b'abd'")["kind"] == "result"
 
 
+def test_myst_code_block_directive_is_python():
+    e = x.extract("```{code-block} python\n:caption: x\n\nclass B:\n    b = 1\n```\n\n```{code-block} python\n>>> B().b\n1\n```\n", True)
+    assert [(r["style"], r["code"], r["want"]) for r in e] == [("block", "class B:\n    b = 1", ""), ("doctest", "B().b", "1")]
+
+
+def test_dict_order_is_cosmetic_and_list_order_is_not():
+    assert c.compare_output("{'a': <X at 0x7f01020304>, 'b': <Y at 0x7f01020305>}", "{'b': <Y at 0x7f01020306>, 'a': <X at 0x7f01020307>}")["kind"] == "cosmetic"
+    assert c.compare_output("[<X a>, <Y b>]", "[<Y b>, <X a>]")["kind"] == "result"
+
+
 def test_file_listing_and_attribute_taint():
     assert c.file_flags([{"code": s} for s in ("import os", "f = os.listdir('.')", "g = sorted(f)", "g", "h = 1", "h")]) == [False, True, True, True, False, False]
     assert c.taint_flags([{"code": s} for s in ("a = A()", "a.val = lambda: time()", "a.val")]) == [False, True, True]

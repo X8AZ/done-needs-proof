@@ -35,6 +35,7 @@ SKIP_FILE = re.compile(r"(change|whatsnew|whats_new|release|history|news|migrat|
                        r"neps|apes|biaps|skips|xips|jeps)/|(?:^|/)new[-_]in[-_]", re.I)
 PLUS_DIRECTIVE = re.compile(r"^(\s*)\.\. doctest-(skip-all|skip|remote-data|requires|requires-all)::(.*)$")
 CODE_DIRECTIVE = re.compile(r"^(\s*)\.\. (?:(?:code-block|code|sourcecode)::[ ]*(?:python|py|python3|ipython|ipython3)|ipython::[ ]*(?:python|python3)?)[ ]*$", re.I)
+MYST_CODE = re.compile(r"^\s*(?:```+|~~~+)\s*\{(?:(?:code-block|code|sourcecode)\}\s*(?:python3?|py|ipython3?)|code-cell\})\s*(?:\w+\s*)?$", re.I)
 PY_FENCE = ("python", "py", "python3", "pycon")
 DOC_DIRS = ("docs", "doc", "documentation")
 DOC_SUFFIX = (".rst", ".md", ".txt", ".myst", ".rst.txt", ".inc")
@@ -208,10 +209,14 @@ def extract(text: str, markdown: bool = False) -> list[dict]:
                 i += 1
                 continue
         f = fence.match(ln)
-        if f and fence_lang is None and f.group(2).lower() in PY_FENCE:
+        myst = MYST_CODE.match(ln)
+        if f and fence_lang is None and (f.group(2).lower() in PY_FENCE or myst):
             j = i + 1
             while j < n and not (fence.match(lines[j]) and not fence.match(lines[j]).group(2)):
                 j += 1
+            if myst:
+                while i + 1 < j and re.match(r"\s*:[\w-]+:|\s*$", lines[i + 1]):
+                    i += 1       # the directive's options
             src = _plain_block(lines[i + 1:j])
             if src and j < n:
                 out.append({"code": src, "want": "", "style": "block", "line": i + 1, "options": {}})
