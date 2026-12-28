@@ -1,8 +1,8 @@
 diff --git a/allocation/keyed.py b/allocation/keyed.py
-index 8f5a922..0b9ea6b 100644
+index 8f5a922..3463ddf 100644
 --- a/allocation/keyed.py
 +++ b/allocation/keyed.py
-@@ -437,6 +437,11 @@ class StreamingRiskParity:
+@@ -437,6 +437,13 @@ class StreamingRiskParity:
      warm-start from their previous coordinate (smooth, low turnover) while a new
      name starts from an inverse-volatility default. Parameters mirror
      :class:`allocation.RiskParity`.
@@ -10,11 +10,13 @@ index 8f5a922..0b9ea6b 100644
 +    ``budgets`` is best given as a dict ``{id: budget}``. An array is matched, in
 +    sorted id order, to the names in the observation that gives the first
 +    portfolio, and each name keeps its budget from then on. The budgets of the
-+    active names are renormalised; an active name without one is a ``ValueError``.
++    active names are renormalised. An active name without a budget, or budgets that
++    are negative, not finite or all zero, raise ``ValueError`` before the
++    observation is used.
      """
  
      def __init__(self, *, budgets=None, halflife: float = 60.0, min_obs: int = 20):
-@@ -445,19 +450,39 @@ class StreamingRiskParity:
+@@ -445,19 +452,44 @@ class StreamingRiskParity:
          self.min_obs = min_obs
          self._cov = KeyedEwmaCovariance(halflife=halflife)
          self._x: dict = {}  # asset_id -> last unnormalised ERC coordinate (warm start)
@@ -22,11 +24,14 @@ index 8f5a922..0b9ea6b 100644
          self._weights: dict = {}
  
      def learn_one(self, x: dict) -> "StreamingRiskParity":
++        # names warm once x is counted; budgets are checked before x changes any state
++        warm = [k for k in sorted(x) if self._cov.count.get(k, 0) + 1 >= self.min_obs]
++        budgets = self._budgets_for(warm, sorted(x)) if len(warm) >= 2 else None
          self._cov.learn_one(x)
-         warm = [k for k in sorted(x) if self._cov.count.get(k, 0) >= self.min_obs]
+-        warm = [k for k in sorted(x) if self._cov.count.get(k, 0) >= self.min_obs]
          if len(warm) >= 2:
 -            self._recompute(warm)
-+            self._recompute(warm, self._budgets_for(warm, sorted(x)))
++            self._recompute(warm, budgets)
          return self
  
 -    def _recompute(self, ids) -> None:
@@ -47,7 +52,10 @@ index 8f5a922..0b9ea6b 100644
 +        missing = [k for k in ids if k not in keyed]
 +        if missing:
 +            raise ValueError(f"no budget for {missing}; pass budgets as a dict {{id: budget}}.")
-+        return np.array([keyed[k] for k in ids], dtype=float)
++        b = np.array([keyed[k] for k in ids], dtype=float)
++        if not np.isfinite(b).all() or (b < 0).any() or b.sum() <= 0:
++            raise ValueError(f"budgets of {ids} must be finite, non-negative and not all zero.")
++        return b
 +
 +    def _recompute(self, ids, budgets) -> None:
          cov = self._cov.matrix(ids)
@@ -59,10 +67,10 @@ index 8f5a922..0b9ea6b 100644
  
 diff --git a/tests/test_issue_101.py b/tests/test_issue_101.py
 new file mode 100644
-index 0000000..83ffd1e
+index 0000000..5bc5f2c
 --- /dev/null
 +++ b/tests/test_issue_101.py
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,37 @@
 +"""#101: a risk budget belongs to a name, not to a position in the active set.
 +
 +``StreamingRiskParity`` passed its budgets on by position, so when a name left
@@ -91,3 +99,12 @@ index 0000000..83ffd1e
 +        assert est.weights == pytest.approx(_expected(ids))
 +    with pytest.raises(ValueError, match="no budget for"):
 +        est.learn_one({k: 0.0 for k in "BCDEF"})
++    assert est._cov.count["B"] == 3  # the refused observation was not used
++
++
++@pytest.mark.parametrize("bad", [float("nan"), -0.1, 0.0])
++def test_unusable_budgets_raise_instead_of_giving_equal_weights(bad):
++    est = StreamingRiskParity(budgets={"A": 1.0, "B": bad, "C": 0.0}, min_obs=1)
++    est.learn_one({"A": 0.0, "C": 0.0})
++    with pytest.raises(ValueError, match="must be finite"):
++        est.learn_one({"B": 0.0, "C": 0.0})

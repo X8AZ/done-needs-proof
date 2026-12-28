@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T17:59:13+00:00",
+  "ran_at": "2026-12-28T18:08:55+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,17 +7,17 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/allocation_101/claims.json",
-    "sha256": "2871fadf76afd5a0e4e03ed2f7df97250aeba93500dee01202202e858f34e8f5"
+    "sha256": "ad0185253f3af7db192f26940c1cb4a83d79f99b81e5f40370a737db7a884f23"
   },
-  "tree": "git commit fa893bb6da00, plus 6 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 22f13e7bf511, plus 9 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
     "PASS": 2,
     "FAIL": 0,
-    "UNVERIFIED": 0
+    "UNVERIFIED": 1
   },
   "skipped_ids": [],
   "results": [
@@ -56,18 +56,18 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 11.0
+      "seconds": 9.2
     },
     {
       "id": "ALLOCATION-101-2",
-      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 2 new ids are the cases of the added regression test (this recounts the record, it does not re-run the suite)",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 5 new ids are the cases of the 2 added regression tests (this recounts the record, it does not re-run the suite)",
       "cmd": "python compare.py",
       "expect_all": [
         "before: 339 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed",
-        "after: 341 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed",
+        "after: 344 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed",
         "ids whose outcome changed: 0",
         "ids that disappeared: 0",
-        "new ids: tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[array] (passed) tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[dict] (passed)"
+        "new ids: tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[array] (passed) tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[dict] (passed) tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[-0.1] (passed) tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[0.0] (passed) tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[nan] (passed)"
       ],
       "control": {
         "file": "outcomes.json",
@@ -76,7 +76,7 @@
       },
       "author": "Claude Opus 5.6",
       "exit": 0,
-      "stdout_tail": "after: 341 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[array] (passed) tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[dict] (passed)",
+      "stdout_tail": "after: 344 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[array] (passed) tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[dict] (passed) tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[-0.1] (passed) tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[0.0] (passed) tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[nan] (passed)",
       "stderr_tail": "",
       "control_run": {
         "broke": "'\"tests/test_backtest.py::test_box_constraint_caps_concentration_through_backtest\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests/test_backtest.py::test_box_constraint_caps_concentration_through_backtest\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
@@ -86,6 +86,38 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "ALLOCATION-101-3",
+      "claim": "Of 11 more inputs chosen by a second agent (names leaving and joining, unusual ids, unusable budgets), all are wrong without patch.diff and none with it; an observation refused with an error is not used",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'allocation @ git+https://github.com/microprediction/allocation@f4a4de3fa50bbb82cca3b2299465689a77627294' --with numpy==2.5.5 --with winning==1.7.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL list, middle name leaves: weights A=0.3333 C=0.6667",
+        "FAIL NaN budget: weights A=0.3333 B=0.3333 C=0.3333",
+        "after the patch: exit 0",
+        "ok   list, middle name leaves: weights A=0.2500 C=0.7500",
+        "ok   the only name with a budget leaves: ValueError: budgets of ['B', 'C'] must be finite, non-negative and not all zero.",
+        "ok   name without a budget joins: ValueError: no budget for ['C']; pass budgets as a dict {id: budget}."
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "or b.sum() <= 0:",
+        "replace": "or b.sum() < 0:"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   negative budget: ValueError: budgets of ['A', 'B', 'C'] must be finite, non-negative and not all zero.\n  ok   the only name with a budget leaves: ValueError: budgets of ['B', 'C'] must be finite, non-negative and not all zero.\n  ok   array longer than the names: ValueError: 4 budgets for 3 assets; pass budgets as a dict {id: budget}.\n  ok   name without a budget joins: ValueError: no budget for ['C']; pass budgets as a dict {id: budget}.",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'or b.sum() <= 0:' replaced by 'or b.sum() < 0:' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "UNVERIFIED",
+      "detail": "passes here, but review_inputs.py is not committed (untracked or git-ignored), so nobody else can re-run this",
+      "seconds": 6.0
     }
   ]
 }

@@ -527,6 +527,18 @@ null,
 null,
 "passed"
 ],
+"tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[-0.1]": [
+null,
+"passed"
+],
+"tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[0.0]": [
+null,
+"passed"
+],
+"tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[nan]": [
+null,
+"passed"
+],
 "tests/test_issue_49.py::test_asset_returns_shape_is_checked": [
 "passed",
 "passed"

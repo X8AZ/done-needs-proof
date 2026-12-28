@@ -28,19 +28,40 @@
     },
     {
       "id": "ALLOCATION-101-2",
-      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 2 new ids are the cases of the added regression test (this recounts the record, it does not re-run the suite)",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 5 new ids are the cases of the 2 added regression tests (this recounts the record, it does not re-run the suite)",
       "cmd": "python compare.py",
       "expect_all": [
         "before: 339 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed",
-        "after: 341 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed",
+        "after: 344 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed",
         "ids whose outcome changed: 0",
         "ids that disappeared: 0",
-        "new ids: tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[array] (passed) tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[dict] (passed)"
+        "new ids: tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[array] (passed) tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[dict] (passed) tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[-0.1] (passed) tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[0.0] (passed) tests/test_issue_101.py::test_unusable_budgets_raise_instead_of_giving_equal_weights[nan] (passed)"
       ],
       "control": {
         "file": "outcomes.json",
         "find": "\"tests/test_backtest.py::test_box_constraint_caps_concentration_through_backtest\": [\n\"passed\",\n\"passed\"",
         "replace": "\"tests/test_backtest.py::test_box_constraint_caps_concentration_through_backtest\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "ALLOCATION-101-3",
+      "claim": "Of 11 more inputs chosen by a second agent (names leaving and joining, unusual ids, unusable budgets), all are wrong without patch.diff and none with it; an observation refused with an error is not used",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'allocation @ git+https://github.com/microprediction/allocation@f4a4de3fa50bbb82cca3b2299465689a77627294' --with numpy==2.5.5 --with winning==1.7.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL list, middle name leaves: weights A=0.3333 C=0.6667",
+        "FAIL NaN budget: weights A=0.3333 B=0.3333 C=0.3333",
+        "after the patch: exit 0",
+        "ok   list, middle name leaves: weights A=0.2500 C=0.7500",
+        "ok   the only name with a budget leaves: ValueError: budgets of ['B', 'C'] must be finite, non-negative and not all zero.",
+        "ok   name without a budget joins: ValueError: no budget for ['C']; pass budgets as a dict {id: budget}."
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "or b.sum() <= 0:",
+        "replace": "or b.sum() < 0:"
       },
       "author": "Claude Opus 5.6"
     }
