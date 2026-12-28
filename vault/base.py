@@ -98,9 +98,12 @@ def plain(text) -> str:
     return "\n".join("".join(c for c in line if unicodedata.category(c) not in ("Cc", "Cf", "Cs", "Zl", "Zp")) for line in str(text).split("\n"))
 
 
+BLANK = "\u115f\u1160\u2800\u3164\uffa0"       # letters and signs by their class, and nothing to see on a screen
+
+
 def one_line(text: str, most: int) -> str:
     """Text from someone else, fit to be shown: one line, no control or invisible characters, not too long."""
-    text = "".join(" " if c in "\n\r\t\v\f\x85\u2028\u2029" else c for c in str(text))
+    text = "".join(" " if c in "\n\r\t\v\f\x85\u2028\u2029" + BLANK else c for c in str(text))
     text = "".join(c for c in text if unicodedata.category(c) not in ("Cc", "Cf", "Cs", "Co", "Cn") and not 0xFE00 <= ord(c) <= 0xFE0F
                    and not 0xE0000 <= ord(c) <= 0xE0FFF)
     text = re.sub(r"\s+", " ", text).strip()

@@ -61,6 +61,7 @@ def walk(here: Path, calendar) -> bool:
          votes.show(1)[0])
 
     kept = {name: votes.cast(1, name, here / name, vote)[0] for name, vote in VOTES.items()}
+    votes.receive(1, "mallory", here / "mallory")               # her tool signs a receipt before it shows her anything
     text = votes.show(1, judge="mallory")[0]
     held.append(not any(v["reasons"] in text or v["model"] in text for v in VOTES.values()))
     show("2. Four judges lock their votes   python3 -m vault vote cast 1 --judge ann --key ann --from ann.json", "What Mallory sees now:", *text.split("\n")[5:])
@@ -75,10 +76,11 @@ def walk(here: Path, calendar) -> bool:
     copied = Votes(Vault(here / "copy", SealedHistory(here / "copy/history", **practice)))
     chain = copied.chain(1)
     chain.add(Memory(here / "copy", None).sign(chain.draft("lock", {**kept["ann"].body, "judge": "mallory"}), here / "mallory"))
-    _, found = copied.show(1)
-    held.append(found.code == 1)
+    copied.give(1, here / "copied.json")                        # any command that writes also writes the incident down
+    lock = next(x for x in copied.look(1)[2].locks if x.judge == "mallory")
+    held.append(lock.void == "copied" and lock.incident is not None)
     show("3. Mallory has not looked at the file and tries to copy", *said,
-         "With a program of her own she locks a copy of Ann's locked vote under her own name (done here in a copy of the vault). The next look says:", found.text().split("\n")[0],
+         "With a program of her own she locks a copy of Ann's locked vote under her own name (done here in a copy of the vault). It is void, and an incident is sealed:", str(lock.incident.body),
          "And had nobody looked: Ann's name is part of the fingerprint of Ann's vote, so Mallory could never have opened it.")
 
     while now() < deadline:
@@ -101,15 +103,20 @@ def walk(here: Path, calendar) -> bool:
     votes.give(1, here / "ballot.json")
     keys, reader = [here / f"{n}.pub" for n in names], Carried(**practice)
     text, found = check_file(here / "ballot.json", reader, keys, thing_of(here / "totals.py"), (closed.n, closed.mark))
-    held += [found.code != 1, "bob: LOCKED A VOTE AND HAS NOT OPENED IT" in text, "mallory: DID NOT VOTE IN TIME" in text, "carol and dave report the same model" in text,
+    held += [found.code != 1, "bob: REFUSED TO OPEN" in text, "mallory: REFUSED TO OPEN" in text, "LATE" in text, "'ready': 2".replace("'", '"') in text,
+             "'ready' 1, 'not ready' 1".replace("'", '"') in text, "DRILL ONLY" not in text, "carol and dave report the same model" in text,
              "nearly the same words" in text]
     show("6. Somebody else gets one file and checks it   python3 -m vault vote check ballot.json --judge ann.pub ... --thing totals.py --seen LINE", text, found.text())
+
+    text = check_file(here / "ballot.json", Carried(), keys)[0]
+    held.append(text.startswith("DRILL ONLY"))
+    show("7. The same file, checked without the kept line and without looking at the stamp. Its first line now is", text.split("\n")[0])
 
     edited = json.loads((here / "ballot.json").read_bytes())
     edited["ballot"][-5]["record"] = edited["ballot"][-5]["record"].replace('"answer":"not ready"', '"answer":"ready"')
     (here / "ballot.json").write_text(json.dumps(edited))
     text, found = check_file(here / "ballot.json", reader, keys)
     held.append(found.code == 1 and "VOTED" not in text)
-    show("7. Now the file is changed: Ann's opened vote becomes \"ready\". The same check again", text.split("\n")[-1], found.text())
+    show("8. Now the file is changed: Ann's opened vote becomes \"ready\". The same check again", text.split("\n")[-1], found.text())
     return all(held)
 

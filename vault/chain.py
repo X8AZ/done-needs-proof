@@ -210,6 +210,8 @@ class Chain:
         """Every record's own form, number and link, and its seal; and whether the sealer sealed records of this history that are not
         here. `given_up`: missing ones that the owner has accepted as gone."""
         found, out, before, wrong, broken = Findings(), [], FIRST, 0, False
+        proofs = self.folder / "proofs"         # listed before the records are read: a record is written before its proof, so what somebody adds meanwhile is not taken for a loss
+        there = [int(p.name) for p in proofs.iterdir() if p.name.isdigit()] if proofs.is_dir() else []
         raws, blocks, damaged, sealed = self.raws(), [], False, 0
         of, unprotected = self.history(), {}
         for n, raw in enumerate(raws, 1):
@@ -263,9 +265,8 @@ class Chain:
             found.gone = len(missing) - wrong
             which = "some records are gone" if broken else "the last records are gone"
             found.changed.append((len(raws) + 1, f"{which}: {found.gone} more were sealed than the {len(raws)} that are here"))
-        if not found.gone and (self.folder / "proofs").is_dir():
-            extra = [int(p.name) for p in (self.folder / "proofs").iterdir() if p.name.isdigit() and int(p.name) > len(raws)]
-            if extra:
+        if not found.gone:
+            if extra := [n for n in there if n > len(raws)]:
                 found.changed.append((len(raws) + 1, f"the last records are gone: there are seals up to record {max(extra)}, and records up to {len(raws)}"))
         if seen:
             n, mark = seen

@@ -25,7 +25,7 @@
     python3 -m vault stamp [--send]                show what an outside stamp would send; --send sends exactly that (off unless switched on)
     python3 -m vault memory save | show | check | cancel | load | verify | trust | checkers | distrust | accept-older     (each has --help)
     python3 -m vault connector --author NAME       the MCP server
-    python3 -m vault vote new | cast | close | open | show | list | give | check | connector | tour     sealed blind votes of several judges
+    python3 -m vault vote new | packet | cast | close | open | missed | show | list | give | check | connector | tour     sealed blind votes
                                                    (each has --help)
 
 list, verify, claim list, claim verify and memory verify also take --explorer URL (asked for Bitcoin blocks by number, nothing else), --headers
