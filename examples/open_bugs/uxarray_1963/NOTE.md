@@ -56,7 +56,7 @@ compares with exact fractions:
 
 ## What to know before merging
 
-- A pole just outside a face but within 1e-8 radians of its edge used to count as inside. The band is now 1e-12, or
+- A pole just outside a face but within 1e-8 radians of its boundary could count as inside. The band is now 1e-12, or
   4.8e-7 for float32 coordinates, as in the rest of `point_in_face.py`.
 - A face larger than half the sphere is read as the smaller side, as `grid.bounds` does.
 - Numba does not notice that a cached function's callee changed in another file. After applying the patch, clear the

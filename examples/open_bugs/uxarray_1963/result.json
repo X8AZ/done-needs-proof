@@ -127,7 +127,7 @@
   },
   "style": "ruff 0.17.8, the version the project pins: geometry.py passes check and format. The project excludes test/ and benchmarks/.",
   "behaviour_that_also_changes": [
-    "A pole just outside a face, within 1e-8 (radians) of a node or edge, used to count as inside. The band is now 1e-12 (4.8e-7 for float32 nodes)."
+    "A pole just outside a face, within 1e-8 (radians) of its boundary, could count as inside (seen with a node 1.7e-9 from the pole). The band is now 1e-12 (4.8e-7 for float32 nodes)."
   ],
   "limits": [
     "Faces larger than half the sphere are read as the smaller side, as grid.bounds does.",
