@@ -1,0 +1,137 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-28",
+  "repo": "https://github.com/UXARRAY/uxarray",
+  "licence": "Apache-2.0",
+  "commit": "161dbdcb8b09202821be81c5ed35837cdeb76a1f",
+  "commit_date": "2026-12-24T10:35:41-06:00",
+  "issue": {
+    "id": "UXARRAY/uxarray#1963",
+    "title": "Wrong bounds and pole_point_in_polygon for faces near lon=0",
+    "opened": "2026-12-15",
+    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary; the issue page itself was not opened"
+  },
+  "still_open_on_the_commit": "In part. The commit itself (#1627) gave grid.bounds a new method that no longer calls pole_point_inside_polygon, so the report's grid.bounds example is already right. The function in the report is still wrong, and so are bounds of faces with constant-latitude edges, which still call it.",
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened. The commit on the default branch that repaired grid.bounds was read as part of the code.",
+    "test/ and test_optional_deps/ were moved out of the working copy before any code was read; test imports, file names and fixture file names were listed. Test files were read only after the fix was written, to add the regression test.",
+    "Both graded runs used the same copy, path and environment; only patch.diff differs. The numba cache was emptied before the second run, because numba does not notice a changed function in another file."
+  ],
+  "cause": "pole_point_inside_polygon counted how often the lon=0 meridian, from the pole to the equator, meets the face's edges; an odd count meant inside. Meetings at or within a tolerance of a node were miscounted: the report's face is met once properly (45.44 degrees) and touched at both nodes of the edge (40 and 50), which makes 3. If the only meeting is at a node, it was counted as 0, so a face around the pole with a node at lon 0 was said not to contain it. For a face crossing the equator, both poles were given the same answer.",
+  "fix": "pole_point_inside_polygon now calls _point_in_face, the winding-number test already used for point queries and by grid.bounds. Three helper functions that only the old method used are removed.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "uxarray/grid/geometry.py: 2 lines added, 198 removed",
+    "comment": "benchmarks/geometry_samebody_gcagca.py: 1 line added, 3 removed; its docstring named a removed function",
+    "test": "test/grid/geometry/test_geometry.py: 16 lines added, one new test"
+  },
+  "environment": {
+    "python": "3.13, Linux x86_64",
+    "install": "uv pip install -e ./repo pytest pooch healpix 'geopandas>=1.0' cartopy pyproj spatialpandas",
+    "packages": [
+      "antimeridian==0.5.0",
+      "cartopy==0.26.0",
+      "certifi==2026.11.20",
+      "cftime==1.6.7",
+      "charset-normalizer==3.5.3",
+      "click==8.5.1",
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "dask==2026.11.0",
+      "fonttools==4.69.1",
+      "fsspec==2026.9.0",
+      "geopandas==1.2.1",
+      "healpix==2025.1",
+      "idna==3.22",
+      "iniconfig==2.3.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "llvmlite==0.50.0",
+      "locket==1.0.0",
+      "matplotlib==3.11.2",
+      "narwhals==2.31.0",
+      "netcdf4==1.7.6",
+      "numba==0.68.1",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "partd==1.4.2",
+      "pillow==13.0.0",
+      "platformdirs==4.16.0",
+      "pluggy==1.7.0",
+      "polars-runtime-32==2.2.0",
+      "polars==2.2.0",
+      "pooch==1.9.0",
+      "pyarrow==27.0.0",
+      "pygments==2.21.1",
+      "pyogrio==0.13.0",
+      "pyparsing==3.3.4",
+      "pyproj==3.8.0",
+      "pyshp==3.2.0",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "pyyaml==6.0.5",
+      "requests==2.34.2",
+      "retrying==1.4.2",
+      "scikit-learn==1.10.0",
+      "scipy==1.18.1",
+      "shapely==2.2.0",
+      "spatialpandas==0.6.0",
+      "threadpoolctl==3.8.0",
+      "toolz==1.2.0",
+      "tzdata==2026.6",
+      "urllib3==2.8.1",
+      "xarray==2026.12.0"
+    ]
+  },
+  "suite": {
+    "command": "NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg python -m pytest -p no:cacheprovider -q -rfEsx --junitxml=FILE --ignore=test/test_plot.py",
+    "scope": "the whole test/ folder except test_plot.py, which needs holoviews and hvplot (not installed). test_optional_deps/ and the docstring examples were not run. One process (pytest-xdist not installed).",
+    "baseline": {
+      "passed": 1435,
+      "failed": 8,
+      "skipped": 1
+    },
+    "after": {
+      "passed": 1436,
+      "failed": 8,
+      "skipped": 1
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "test.grid.geometry.test_geometry::test_pole_point_inside_polygon_near_lon0 (passed)"
+    ],
+    "regressions": 0,
+    "failures_in_both_runs": [
+      "test.core.test_dataarray::test_to_geodataframe_preserves_antimeridian_faces",
+      "test.io.test_structured::test_from_xarray_fails_with_grid_from_latlon",
+      "test.io.test_structured::test_read_structured_grid_from_ds[air_temperature]",
+      "test.io.test_structured::test_read_structured_grid_from_ds[ersstv5]",
+      "test.io.test_structured::test_read_structured_grid_from_latlon[air_temperature]",
+      "test.io.test_structured::test_read_structured_grid_from_latlon[ersstv5]",
+      "test.io.test_structured::test_read_structured_uxds_from_ds[air_temperature]",
+      "test.io.test_structured::test_read_structured_uxds_from_ds[ersstv5]"
+    ],
+    "why_they_fail": "7 download xarray tutorial files, which this machine's network refuses (HTTP 403); 1 needs hvplot",
+    "skipped_in_both_runs": "test/test_remap_yac.py: yac.core is not available"
+  },
+  "new_test_without_the_fix": "failed at its first assertion: (True, False) == (False, False)",
+  "icon_grid": {
+    "file": "test/meshfiles/icon/R02B04/icon_grid_0010_R02B04_G.nc, 20480 faces",
+    "command": "python other_inputs.py FILE, once on each version",
+    "before": "north pole in 30 faces, south pole in 6",
+    "after": "5 and 5",
+    "grid.bounds": "reaches 90 degrees in 5 faces in both"
+  },
+  "style": "ruff 0.17.8, the version the project pins: geometry.py passes check and format. The project excludes test/ and benchmarks/.",
+  "behaviour_that_also_changes": [
+    "A pole just outside a face, within 1e-8 (radians) of a node or edge, used to count as inside. The band is now 1e-12 (4.8e-7 for float32 nodes)."
+  ],
+  "limits": [
+    "Faces larger than half the sphere are read as the smaller side, as grid.bounds does.",
+    "The random test covers faces with 3 to 5 nodes, float64 coordinates, and nodes at least 5 degrees from the poles; faces crossing the equator are triangles only.",
+    "One platform, one set of library versions; released versions were not tested."
+  ]
+}

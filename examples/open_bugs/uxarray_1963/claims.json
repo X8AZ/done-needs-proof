@@ -1,0 +1,71 @@
+{
+  "claims": [
+    {
+      "id": "UXARRAY-1963-1",
+      "claim": "At commit 161dbdcb8b09 the report's triangle at 40 to 50 degrees north is said to contain the north pole, and a triangle around the pole with a node at longitude 0 is said not to; with patch.diff applied both answers are right, and so are the report's latitude bounds",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'uxarray @ https://github.com/UXARRAY/uxarray/archive/161dbdcb8b09202821be81c5ed35837cdeb76a1f.zip' --with numba==0.68.1 --with numpy==2.5.5 --with xarray==2026.12.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report, contains (north, south) pole: (True, False), expected (False, False)",
+        "FAIL triangle around the north pole, node at lon 0, contains (north, south) pole: (False, False), expected (True, False)",
+        "FAIL triangle around the south pole, crossing the equator, contains (north, south) pole: (True, True), expected (False, True)",
+        "FAIL the report, latitude bounds with is_latlonface=True: [40.0, 90.0], expected [40.0, 50.0]",
+        "after the patch: exit 0",
+        "ok   the report, contains (north, south) pole: (False, False), expected (False, False)",
+        "ok   the report, southern hemisphere, contains (north, south) pole: (False, False), expected (False, False)",
+        "ok   triangle around the north pole, node at lon 0, contains (north, south) pole: (True, False), expected (True, False)",
+        "ok   triangle around the south pole, crossing the equator, contains (north, south) pole: (False, True), expected (False, True)",
+        "ok   the report, latitude bounds from grid.bounds: [40.0, 50.0], expected [40.0, 50.0]",
+        "ok   the report, latitude bounds with is_latlonface=True: [40.0, 50.0], expected [40.0, 50.0]"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return _point_in_face((0.0, 0.0, 1.0 * pole),",
+        "replace": "+    return _point_in_face((0.0, 0.0, -1.0 * pole),"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "UXARRAY-1963-2",
+      "claim": "On 8000 random faces checked with exact arithmetic (16000 answers) the code at commit 161dbdcb8b09 gives 2863 wrong answers; with patch.diff applied it gives none",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'uxarray @ https://github.com/UXARRAY/uxarray/archive/161dbdcb8b09202821be81c5ed35837cdeb76a1f.zip' --with numba==0.68.1 --with numpy==2.5.5 --with xarray==2026.12.0 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "one node at lon 0: 4000 answers, 942 poles inside, 0 wrongly inside, 942 wrongly outside",
+        "one edge within 1e-8 degrees of lon 0: 4000 answers, 0 poles inside, 988 wrongly inside, 0 wrongly outside",
+        "triangles crossing the equator: 4000 answers, 515 poles inside, 772 wrongly inside, 161 wrongly outside",
+        "after the patch: exit 0",
+        "random longitudes: 4000 answers, 941 poles inside, 0 wrongly inside, 0 wrongly outside",
+        "one node at lon 0: 4000 answers, 942 poles inside, 0 wrongly inside, 0 wrongly outside",
+        "one edge within 1e-8 degrees of lon 0: 4000 answers, 0 poles inside, 0 wrongly inside, 0 wrongly outside",
+        "triangles crossing the equator: 4000 answers, 515 poles inside, 0 wrongly inside, 0 wrongly outside"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    return _point_in_face((0.0, 0.0, 1.0 * pole),",
+        "replace": "+    return _point_in_face((0.0, 0.0, -1.0 * pole),"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "UXARRAY-1963-3",
+      "claim": "In the recorded runs of uxarray's test/ folder without test_plot.py no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1435 passed, 8 failed, 1 skipped, 0 xfailed, 0 xpassed",
+        "after: 1436 passed, 8 failed, 1 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: test.grid.geometry.test_geometry::test_pole_point_inside_polygon_near_lon0 (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"test.grid.geometry.test_geometry::test_pole_point_inside_polygon_from_vertice_south\": [\"passed\", \"passed\"]",
+        "replace": "\"test.grid.geometry.test_geometry::test_pole_point_inside_polygon_from_vertice_south\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
