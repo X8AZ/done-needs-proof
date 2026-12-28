@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
     rng = np.random.default_rng(0)
     for group in ("no duplicates", "rounded to a grid", "mostly flat"):
-        tally = Counter()
+        tally, sizes = Counter(), [0.0]
         for _ in range(2000):
             n, m, d = rng.integers(3, 200), rng.integers(3, 200), rng.integers(1, 4)
             scale = 10.0 ** rng.integers(-8, 4)
@@ -79,8 +79,11 @@ with tempfile.TemporaryDirectory() as tmp:
                 x, y = x.round(1), y.round(1)
             if group == "mostly flat":
                 x, y = np.where(rng.random((n, 1)) < 0.95, 0.5, x), np.where(rng.random((m, 1)) < 0.95, 0.5, y)
-            tally[kind(x * scale, y * scale)] += 1
-        print(f"{group}: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())))
+            x, y = x * scale, y * scale
+            tally[kind(x, y)] += 1
+            if np.isfinite(old(x, y)):
+                sizes.append(abs(new(x, y) - old(x, y)))
+        print(f"{group}: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + f"; largest change of a finite value {max(sizes):.4f}")
 
     for label in ("before", "after"):
         shutil.copytree(Path(tmp, f"sts_{label}"), Path(tmp, label, "similarity_ts"))

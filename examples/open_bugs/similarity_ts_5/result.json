@@ -9,7 +9,7 @@
     "id": "alejandrofdez-us/similarity-ts#5",
     "title": "Kl.kl_divergence returns NaN for finite inputs with duplicate samples",
     "opened": "2026-08-04",
-    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page was not opened. The summary says the issue contains a suggested fix but does not show it."
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary. The reviewer had the issue page read again the same way: it offers two options (a finite value or a documented ValueError) and no code."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
@@ -97,9 +97,39 @@
   "limits": [
     "One platform and one Python version.",
     "The finite value is not shown to be a good estimate: eps is fixed at 1e-6 whatever the scale of the data.",
-    "606 of 6,000 random inputs had a finite value before and a different one after; in all of them the old code divided a negative distance by a negative distance.",
+    "606 of 6,000 random inputs had a finite value before and a different one after; in all of them the old code divided a negative distance by a negative distance. The largest change was 0.6648.",
+    "A distance just above the amount taken off still gives an extreme value, as before the patch (kl 24.0 against 12.2 exactly at it, for three samples).",
     "No person has reviewed this."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not reviewed by a second agent or a person"
+  "status": "fixed, reviewed by a second agent (corrected: note and evidence, not the patch), not by a person",
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right, in the only place both kl and js use, and unchanged. NOTE.md missed the worst effect of the bug, a silently wrong window choice, and a jump in value that the patch leaves in place.",
+    "corrected": [
+      "NOTE.md: the wrong window choice on partly flat data and that the chosen window can change after the patch; the size of the 606 changes; the jump just above the discount; an infinite result when a distance equals the discount; the report proposes no code (the note said an unseen fix existed).",
+      "other_inputs.py prints the largest change of a finite value; its other output is as recorded.",
+      "review_inputs.py, review_inputs.txt and claim SIMILARITYTS-5-4 were added."
+    ],
+    "already_fixed_upstream": "No. The issue is open with no comments or linked pull request, the pull request list is empty (open and closed), and main is still the recorded commit with no other branch (git ls-remote). Both pages were read through a page-reading model.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with every recorded package version",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": "no tests ran, the project has none",
+      "tests_after": "1 passed (2 subtests)",
+      "new_test_without_the_fix": "fails for both inputs; with only the division guarded it fails for the report's input, on the invalid logarithm",
+      "usage_examples": "all 8 run again both ways: 0 changed, all equal to examples_before_after.json",
+      "other_inputs.py": "the same counts as recorded"
+    },
+    "extra_inputs": {
+      "tried": 18,
+      "file": "review_inputs.py, output in review_inputs.txt",
+      "result": "16 pairs of samples: the 5 that gave nan or inf are finite after the patch, 10 are unchanged and 1 (a single sample) still raises ZeroDivisionError. 2 runs of the whole tool: one chose a wavy window for flat data and one stopped; both choose a flat window after the patch."
+    },
+    "other_callers": "Only Kl.compute, Kl.compute_distance and Js call kl_divergence. The window sampler keeps the smallest distance and skips nan, so it relied on the old behaviour only by never choosing such windows. No usage example or README passage relies on a nan.",
+    "right_place": "Yes. nan is made inside kl_divergence; a check in Js or the window sampler would hide it. Clipping every distance at eps would also change data without duplicates at small scales; the patch does not.",
+    "note_checked": "Every number in NOTE.md comes from check_patch.py, other_inputs.py or review_inputs.py, or was re-run by the reviewer. No private detail found."
+  }
 }

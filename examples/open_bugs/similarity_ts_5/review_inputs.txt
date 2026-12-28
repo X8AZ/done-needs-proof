@@ -1,0 +1,18 @@
+on/off square wave against a sine: unchanged, kl 2.3475, js 3.3462
+sensor rounded to 0.1, three columns: unchanged, kl 0.6259, js 0.2055
+integer counts: unchanged, kl -0.2211, js 0.2675
+float32 rounded to 0.01: unchanged, kl 0.2006, js -0.4221
+constant against another constant: unchanged, kl 28.1212, js 28.3469
+series against itself: unchanged, kl -7.9258, js -7.9258
+every sample twice, against itself: unchanged, kl 0.0025, js 0.0025
+square wave and sine in units of 1e-9: kl nan, js nan -> kl 0.0050, js 6.4012
+square wave and sine in units of 1e9: unchanged, kl 12.7137, js 8.4775
+nearly flat, two columns: kl nan, js nan -> kl 18.9426, js 12.5259
+the same rows shuffled: kl nan, js nan -> kl 18.9426, js 12.5259
+two equal, one at half the discount: kl nan, js nan -> kl 12.2195, js 5.8242
+two equal, one exactly at the discount: kl inf, js inf -> kl 12.2196, js 5.8242
+two equal, one a rounding step above it: unchanged, kl 24.0189, js 11.7238
+two equal, one at twice the discount: unchanged, kl 11.9886, js 5.7087
+one sample in x: unchanged, ZeroDivisionError
+window chosen by kl: starts at 110, spread 0.25795, nan windows 11 of 31 -> starts at 10, spread 0.00003, nan windows 0 of 31
+window chosen by js: the tool stops: Both samples must be consistent in shape. -> starts at 0, spread 0.00002, nan windows 0 of 31

@@ -12,9 +12,12 @@ It runs three inputs on `main` (`8db2ac4f726b`), then on a copy with `patch.diff
 | 999 equal readings and one 0.0005 away, against 50 spread-out ones | **nan, nan**, 2 warnings | 6.235761, 5.740899, no warning |
 | Three equal samples | 0.405465, 0.405465, 6 warnings | 0.405465, 0.405465, no warning |
 
-It also stops the whole tool. With `window_selection_metric='kl'` and a nearly flat `ts1`, every window scores nan, none is
-selected, and the run ends with "Both samples must be consistent in shape." After the patch it gives a value
-(`other_inputs.py`, same command).
+In the whole tool, a window of `ts1` that scores nan can never be selected:
+
+- With `window_selection_metric='kl'` and a nearly flat `ts1`, every window scores nan and the run ends with "Both samples
+  must be consistent in shape." After the patch it gives a value (`other_inputs.py`, same command).
+- If only part of `ts1` is flat, there is no error, only a wrong choice. For a nearly flat `ts2`, 11 of 31 windows score nan
+  and the tool picks a window with a wave in it. After the patch it picks a flat one (`review_inputs.py`, same command).
 
 **The project has no tests**, so there is no suite to compare with. Instead, the eight scripts in `usage_examples` were
 run before and after with a fixed seed: same exit codes, same printed output, same number of figures. They use random
@@ -25,8 +28,8 @@ data without duplicates, so they show that nothing else broke, not that the fix 
 The report blames the division by zero. That is only a warning: with three equal samples the division happens and the
 result is still finite. The nan comes one step later. Zero distances are replaced by `eps`, and to make up for it a small
 amount (`pr`, `ps`) is taken off every other distance. If a distance is smaller than that amount it goes negative, and its
-logarithm is nan. The amount grows with the share of duplicates: in the second row above it is 0.000999, larger than the
-0.0005 distance.
+logarithm is nan (if exactly equal, the result is infinite). The amount grows with the share of duplicates: in the second
+row above it is 0.000999, larger than the 0.0005 distance.
 
 The patch treats a distance that is no larger than the amount like a zero one, and guards the division: four lines
 changed and one comment added in `src/similarity_ts/metrics/kl.py`. It also adds `tests/test_kl.py` (standard `unittest`,
@@ -44,12 +47,14 @@ logarithm, if only the division is guarded.
 | 95% of samples equal | 1,258 | 136 | 606 |
 
 In all 606 the old code had divided one negative distance by another, which happens to give a positive number. Those old
-values were accidents, but they were finite and they do change.
+values were accidents, but they were finite and they do change, by 0.66 at most in this run.
+
+Because flat windows are no longer skipped, the window chosen by `kl` or `js` can also change on such data.
 
 ## For the maintainer to decide
 
-- The report accepts either a finite value or a clear `ValueError`. This patch gives a finite value, because the code
-  already replaces zero distances by `eps`.
+- The report accepts either a finite value or a clear, documented `ValueError`; it proposes no code. This patch
+  gives a finite value, because the code already replaces zero distances by `eps`.
 - The amount taken off comes from a recipe for probabilities, which must add up to 1. Distances need not. Dropping
   `pr` and `ps` would be simpler, but would also change results that are fine today.
 
@@ -62,12 +67,14 @@ values were accidents, but they were finite and they do change.
 
 ## What this does not show
 
+- That the finite values are smooth. A distance a hair above the amount taken off still leaves almost nothing, as before:
+  with two equal samples and a third at that point, `kl` is 24.0, against 12.2 exactly at the amount and 12.0 at twice the amount.
 - That the finite values are good estimates. `eps` is a fixed 0.000001 whatever the scale of the data, so with many
   duplicates or very small numbers the result depends on that choice.
 - Any other platform or Python version than 3.13 on Linux.
-- The issue was read only as a page-reading model's summary. It contains a suggested fix that was not seen, so this patch
-  may differ from it.
-- No person has reviewed this.
+- The issue was read only through a page-reading model's summaries, not in its own words.
+- A second AI agent checked this in a fresh environment and tried 18 more inputs (`review_inputs.py`). No person has
+  reviewed it.
 
 ## Who wrote it, and the project's rules
 

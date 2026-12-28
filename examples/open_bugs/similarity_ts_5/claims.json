@@ -30,6 +30,7 @@
         "no duplicates: 2000 same value",
         "rounded to a grid: 447 not finite before, finite after, 1553 same value",
         "mostly flat: 606 changed, was negative / negative, 136 not finite before, finite after, 1258 same value",
+        "1258 same value; largest change of a finite value 0.6648",
         "whole tool before: AssertionError: Both samples must be consistent in shape.",
         "whole tool after: kl 8.537155"
       ],
@@ -54,6 +55,25 @@
         "file": "examples_before_after.json",
         "find": "\"cc_plot.py\": [\n   {\n    \"exit\": 0",
         "replace": "\"cc_plot.py\": [\n   {\n    \"exit\": 1"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SIMILARITYTS-5-4",
+      "claim": "On a second agent's 16 inputs patch.diff changes only the five that gave nan or inf; choosing a window by kl for a nearly flat ts2, the unpatched tool silently skips 11 of 31 windows and picks a wavy one, the patched tool picks a flat one",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'similarity_ts @ git+https://github.com/alejandrofdez-us/similarity-ts@8db2ac4f726be5d02c461c09212cb5bd6018d05f' --with numpy==2.5.5 --with scipy==1.18.1 python review_inputs.py",
+      "expect_all": [
+        "nearly flat, two columns: kl nan, js nan -> kl 18.9426, js 12.5259",
+        "two equal, one exactly at the discount: kl inf, js inf -> kl 12.2196, js 5.8242",
+        "two equal, one a rounding step above it: unchanged, kl 24.0189, js 11.7238",
+        "window chosen by kl: starts at 110, spread 0.25795, nan windows 11 of 31 -> starts at 10, spread 0.00003, nan windows 0 of 31",
+        "window chosen by js: the tool stops: Both samples must be consistent in shape. -> starts at 0, spread 0.00002, nan windows 0 of 31"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "r_i - pr if r_i > pr else eps",
+        "replace": "r_i - pr if r_i >= pr else eps"
       },
       "author": "Claude Opus 5.6"
     }
