@@ -21,3 +21,8 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 - **What:** the last 22 bugs of this machine's queue, in the random order fixed before the start, now run on machine 5
   (`results/stage0/m5b.queue.jsonl`). None of them had a finished run. Both arms of each bug still run on one machine, and the
   move does not depend on any outcome. Machine 5 first rebuilds their graders and must find the same tests.
+
+## 4. The rest of machine 0's bugs moved too (28 December 2026, about 15:15 UTC)
+- **What:** the 14 bugs of machine 0 that had no finished run now go to machine 3 (`results/stage0/m3b.queue.jsonl`), under the
+  same conditions as in section 3. Machine 0 keeps the 3 bugs it had begun.
+- **Why:** machine 0 also does other work and is seldom quiet enough for the time limit to be fair.
