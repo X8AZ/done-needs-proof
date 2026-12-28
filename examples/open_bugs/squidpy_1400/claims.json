@@ -37,6 +37,29 @@
         "replace": "\"tests.graph.test_ripley::test_ripley_modes[F]\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SQUIDPY-1400-3",
+      "claim": "On 17 inputs the report did not mention: with the patch, random points agree with the simulations for n_neigh up to 20 when n_observations is the cluster size; with clusters of 2000 and the default n_observations of 1000 the gap is larger with the patch than without it; n_neigh above n_observations now raises an error",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'squidpy @ git+https://github.com/scverse/squidpy@9a25c6687c19be800b69658afa3a03de4423b234' --with numpy==2.5.5 --with scipy==1.18.1 --with scikit-learn==1.10.0 python -W ignore check_patch.py review_inputs.py",
+      "expect_all": [
+        "after the patch: exit 0",
+        "1 n_neigh=5 | F | per cluster: bins outside [9, 9] of 10, largest gap to the simulated mean [0.476, 0.453], bins with p = 0 where every curve is 1 [1, 1]",
+        "1 n_neigh=5 | F | per cluster: bins outside [0, 0] of 10, largest gap to the simulated mean [0.023, 0.016], bins with p = 0 where every curve is 1 [1, 1]",
+        "2 n_neigh=20 | G | per cluster: bins outside [8, 9] of 10, largest gap to the simulated mean [0.783, 0.783], bins with p = 0 where every curve is 1 [2, 1]",
+        "2 n_neigh=20 | G | per cluster: bins outside [0, 2] of 10, largest gap to the simulated mean [0.014, 0.028], bins with p = 0 where every curve is 1 [1, 1]",
+        "10 clusters of 2000, all defaults | F | per cluster: bins outside [2, 2] of 49, largest gap to the simulated mean [0.072, 0.077], bins with p = 0 where every curve is 1 [44, 44]",
+        "10 clusters of 2000, all defaults | F | per cluster: bins outside [3, 3] of 49, largest gap to the simulated mean [0.242, 0.247], bins with p = 0 where every curve is 1 [44, 44]",
+        "14 n_neigh=10, n_observations=5 | G | per cluster: bins outside [5, 6] of 10, largest gap to the simulated mean [0.199, 0.219], bins with p = 0 where every curve is 1 [1, 1]",
+        "14 n_neigh=10, n_observations=5 | G | ValueError: Expected n_neighbors <= n_samples_fit, but n_neighbors = 10, n_samples_fit = 5, n_samples = 1000"
+      ],
+      "timeout": 1500,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=n_neigh)",
+        "replace": "+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=1)"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

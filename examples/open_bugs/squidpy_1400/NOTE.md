@@ -23,7 +23,8 @@ With `n_neigh=1` nothing changes.
 
 No test changed outcome. The four extra passes are the new test, whose two `n_neigh=2` cases fail without the fix. The 5
 errors are tests that download data, which this machine blocks. `python compare.py` recounts this from `outcomes.json`.
-The existing `ripley` tests check shapes and seeds, not values, so they could not have caught this bug.
+The existing `ripley` tests check shapes and seeds, not values, and the plot tests allow a wide image difference, so
+neither caught this bug. The reference images do not need redrawing.
 
 ## Cause and fix
 
@@ -40,8 +41,9 @@ range of 99 simulations should miss about 4 of 200 bins by chance.
 | F, clumped points | 141 of 200 | 115 of 200 |
 | G, clumped points | 137 of 200 | 109 of 200 |
 
-So real clumping is still found. G stays above 4 with `n_neigh=1` as well (14 of 200, before and after). A likely reason,
-not tested: the observed G is measured from the other clusters' points only, the simulated G from all points.
+So real clumping is still found. G stays above 4 with `n_neigh=1` as well (14 of 200, before and after). The reason: the
+observed G is measured from the other clusters' points only, the simulated G from all points. Measuring both from the
+other clusters' points, on top of this patch, gave 3 of 200 for each `n_neigh`. That change is not in the patch.
 
 ## For the maintainers to decide
 
@@ -52,6 +54,15 @@ not tested: the observed G is measured from the other clusters' points only, the
   simulation has, whatever the cluster's size. If the two differ, random points still look structured: with 200 points
   and `n_observations=400`, 151 of 200 bins were outside, before and after, even with `n_neigh=1`. The report's example
   avoids this by setting `n_observations` to the cluster's size.
+- **For large clusters this patch alone makes that second cause more visible.** The two errors partly cancelled. With
+  two random clusters of 2000 points and all defaults, the largest gap between observed and simulated F was 0.07 to 0.08
+  before and is 0.24 to 0.25 after. With clusters of 1000 it fell from 0.17 or 0.18 to about 0.01. Drawing as many
+  simulated points as the cluster has should fix this, but it changes what `n_observations` means.
+- **p-values at long distances are still 0 for random points.** Once the cluster and every simulation have reached 1, all
+  simulations count as "at least as large", and the final `min(p, 1 - p)` turns that into 0. With the default distances
+  this covers 41 to 44 of 49 bins, before and after. It is a separate bug.
+- **A new error.** `n_neigh` above `n_observations` now raises scikit-learn's `ValueError`. Before, it ran, comparing
+  different quantities. `n_neigh` above a cluster's size already raised the same error.
 - **Stored results change.** With `n_neigh` above 1, the simulated curves and p-values for F and G will differ from
   earlier versions. Observed curves, and mode L, do not change.
 
@@ -59,9 +70,15 @@ not tested: the observed G is measured from the other clusters' points only, the
 
 - One Python version on one platform (3.13, Linux). The image, experimental, reading, tools, datasets and other plotting
   tests were not run, nor was `tests/utils/test_parallelize.py`, where an earlier baseline ran out of time.
-- `calibration.py` covers one cluster size, one kind of clumping and `n_neigh` 1 and 2.
+- `calibration.py` covers one cluster size, one kind of clumping and `n_neigh` 1 and 2. `review_inputs.py` adds 17 single
+  datasets (output in `review_inputs.txt`): `n_neigh` up to 20, another metric, a disc, unequal clusters, a regular
+  pattern and the cases above. With `n_observations` at the cluster's size, random points stay within 0.03 of the
+  simulated mean.
+- Points on a grid are not random points in a continuous area. On hexagonal spots with random labels, G is still outside
+  in 5 of 10 bins, and with whole-pixel positions too. The patch narrows those gaps but cannot remove them.
 - The issue was read only as a page-reading model's summary, not word for word.
-- No second reviewer, AI or human, has checked this patch.
+- A second AI agent, which did not write the patch, repeated the runs above in a fresh copy, with the same result for
+  every test id, and left the patch unchanged. No person has reviewed it.
 
 ## Who wrote it, and the project's rules
 

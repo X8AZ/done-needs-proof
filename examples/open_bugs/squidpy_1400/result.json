@@ -212,5 +212,36 @@
   "new_test_without_the_fix": "2 failed (n_neigh=2, F and G; largest gaps 0.179 and 0.199, limit 0.1), 2 passed (n_neigh=1). With the fix: 4 passed.",
   "calibration": "calibration.py, output of one run before and one after in calibration.txt",
   "style": "ruff 0.17.6 (the project's pinned version) check and format report nothing on the two files touched",
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch is right and in the right place and was not changed. NOTE.md left out that, for clusters well above n_observations, the patch alone widens the gap for random points, because two errors had partly cancelled; that p-values at long distances are still 0; and that n_neigh above n_observations now raises an error.",
+    "corrected": [
+      "NOTE.md: the three points above; hexagonal and whole-pixel positions; the reason G stays slightly above chance, which was marked not tested, is now tested; the plot tests are named among those that could not catch the bug; the line on who has reviewed it.",
+      "check_patch.py accepts a script name; review_inputs.py, its output and claim SQUIDPY-1400-3 were added."
+    ],
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one test process at a time",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it, same numbers as NOTE.md",
+      "tests_before": "620 passed, 5 errors, 1 xfailed",
+      "tests_after": "624 passed, 5 errors, 1 xfailed",
+      "against_record": "every test id has the outcome in outcomes.json, in both runs; the 5 errors are the same ids",
+      "new_test_without_the_fix": "2 failed (n_neigh=2; largest gaps 0.179 and 0.199), 2 passed",
+      "calibration.py": "all 14 counts the same as in calibration.txt",
+      "plot images": "RMS difference from the reference images: F 29.66 before, 29.57 after; F without palette 25.60, 25.47; G 26.45, 26.49; L 23.91, 23.91. The limit is 50, and L, which the patch does not touch, is as far off, so the difference is not the patch's.",
+      "style": "ruff 0.17.6 check and format report nothing on the two files"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, output in review_inputs.txt",
+      "count": 17,
+      "reading": "1 to 4: no gap above 0.03 with the patch, 0.17 to 0.79 without. 8 and 9: the regular and the clumped cluster stay outside, the random one no longer is. 5, 10, 11, 13: n_observations differs from the cluster's size, still outside; for the clusters larger than n_observations the gap grows with the patch. 6 and 7: positions on a grid, G still outside. 12: clusters of 1000 with all defaults, no bin outside. 14: new ValueError. 15: too few points to mean anything. 16: the same ValueError before and after. 17: mode L unchanged.",
+      "unchanged_values": "In a run that kept the arrays, all observed curves, and everything for n_neigh=1 and mode L, were identical before and after."
+    },
+    "other_callers": "None. gr.ripley has no other caller in src/; pl.ripley only draws the stored curves. The n_neighbors=1 in the simulations dates from the commit that added the function (c141365, 2021), with no comment explaining it.",
+    "right_place": "Yes. The alternative, using one neighbour for the observed curves, would make the documented n_neigh argument do nothing. A maintainer may prefer to settle the default and n_observations in the same change; NOTE.md raises both.",
+    "default_branch": "main was still at the recorded commit on 2026-12-28 (git ls-remote). The issue page and pull requests were not opened in this check.",
+    "private_details": "none found in the folder"
+  }
 }

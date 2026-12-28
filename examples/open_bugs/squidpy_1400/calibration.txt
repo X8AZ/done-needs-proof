@@ -16,3 +16,7 @@ G n_neigh=1 random points:   14 of 200
 G n_neigh=2 random points:   12 of 200
 G n_neigh=2 clumped points:  109 of 200
 F n_neigh=1 random points, n_observations=400:  151 of 200
+== second check: after the patch, with the simulated G measured from the other clusters' points, as the observed G is
+   (tree_i.kneighbors(coordinates[cluster_idx != 0], ...) in the copy tested; not part of patch.diff)
+G n_neigh=1 random points:    3 of 200
+G n_neigh=2 random points:    3 of 200
