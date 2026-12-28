@@ -1,0 +1,62 @@
+{
+  "claims": [
+    {
+      "id": "SKTIME-12582-1",
+      "claim": "At commit eeb1f3207a6c the Macroeconomic dataset's n_dimensions tag says 14 while y has 12 columns; with patch.diff applied it says 12. For the other seven forecasting datasets that need no download the tag is right before and after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'sktime @ git+https://github.com/sktime/sktime@eeb1f3207a6c5061a4b5c201f8204acde85e8341' --with pandas==3.1.2 --with statsmodels==0.15.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL Macroeconomic(): n_dimensions tag 14, columns 12",
+        "after the patch: exit 0",
+        "ok   Macroeconomic(): n_dimensions tag 12, columns 12",
+        "ok   USChange(): n_dimensions tag 1, columns 1",
+        "note statsmodels table: 14 columns; not in y: ['year', 'quarter']"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        \"n_dimensions\": 12,",
+        "replace": "+        \"n_dimensions\": 13,"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SKTIME-12582-2",
+      "claim": "In the recorded runs of the chosen test files (no network) no test id changed outcome or disappeared; the 18 new ids are the added test, of which 15 pass and 3 fail because their data must be downloaded (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 626 passed, 32 failed, 13 skipped, 4 xfailed, 0 xpassed",
+        "after: 641 passed, 35 failed, 13 skipped, 4 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 18",
+        "test_tag_n_dimensions[Macroeconomic] (passed)",
+        "test_tag_n_dimensions[Solar-1] (failed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"sktime/datasets/tests/test_loaders.py::test_load_macroeconomic\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"sktime/datasets/tests/test_loaders.py::test_load_macroeconomic\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SKTIME-12582-3",
+      "claim": "With the downloads replaced by made-up data in the columns the loaders use, the comparison made by the new test holds for the Solar and ForecastingData test cases that cannot be downloaded here",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'sktime @ git+https://github.com/sktime/sktime@eeb1f3207a6c5061a4b5c201f8204acde85e8341' --with pandas==3.1.2 --with statsmodels==0.15.0 python downloads_simulated.py",
+      "expect_all": [
+        "ok   Solar(return_full_df=False): n_dimensions tag 1, columns 1",
+        "ok   Solar(return_full_df=True): n_dimensions tag 3, columns 3",
+        "ok   ForecastingData(cif_2016_dataset): n_dimensions tag 1, columns 1",
+        "ok   ForecastingData(hospital_dataset): n_dimensions tag 1, columns 1"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "simulated_solar.csv",
+        "find": "generation_mw,capacity_mwp\n",
+        "replace": "generation_mw,capacity_mwp,another\n"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

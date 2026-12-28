@@ -1,0 +1,2774 @@
+{
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[ACSF1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[ArrowHead]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[GunPoint]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[ItalyPowerDemand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[JapaneseVowels]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[OSULeaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[PLAID]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[UCRUEADataset-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_is_univariate[UCRUEADataset-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[ACSF1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[ArrowHead]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[GunPoint]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[ItalyPowerDemand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[JapaneseVowels]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[OSULeaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[PLAID]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[UCRUEADataset-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_classification_datasets.py::TestAllClassificationDatasets::test_tag_n_classes[UCRUEADataset-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[ACSF1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[ArrowHead]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[ForecastingData-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[ForecastingData-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[GunPoint]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[ItalyPowerDemand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[JapaneseVowels]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[OSULeaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[PLAID]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Solar-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[Tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[UCRUEADataset-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[UCRUEADataset-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_load_output_type[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[ACSF1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[ArrowHead]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[ForecastingData-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[ForecastingData-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[GunPoint]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[ItalyPowerDemand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[JapaneseVowels]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[OSULeaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[PLAID]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Solar-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[Tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[UCRUEADataset-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[UCRUEADataset-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[ACSF1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[ArrowHead]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[ForecastingData-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[ForecastingData-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[GunPoint]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[ItalyPowerDemand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[JapaneseVowels]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[OSULeaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[PLAID]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Solar-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[Tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[UCRUEADataset-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[UCRUEADataset-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_test[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[ACSF1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[ArrowHead]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[ForecastingData-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[ForecastingData-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[GunPoint]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[ItalyPowerDemand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[JapaneseVowels]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[OSULeaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[PLAID]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Solar-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[Tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[UCRUEADataset-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[UCRUEADataset-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_instances_train[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[ACSF1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[ArrowHead]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[ForecastingData-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[ForecastingData-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[GunPoint]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[ItalyPowerDemand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[JapaneseVowels]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[OSULeaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[PLAID]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Solar-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[Tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[UCRUEADataset-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[UCRUEADataset-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_datasets.py::TestAllDatasets::test_tag_n_splits[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[ForecastingData-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[ForecastingData-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[Solar-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_constraints[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[ForecastingData-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[ForecastingData-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[Solar-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_one_series[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[ForecastingData-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[ForecastingData-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[Solar-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_is_univariate[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Airline]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[ForecastingData-0]": [
+null,
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[ForecastingData-1]": [
+null,
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[HierarchicalSalesToydata]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Longley-0]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Longley-1]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Longley-2]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Longley-3]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Longley-4]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Longley-5]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Lynx]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Macroeconomic]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[PBS]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[ShampooSales]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Solar-0]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[Solar-1]": [
+null,
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[USChange-0]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_dimensions[USChange-1]": [
+null,
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[ForecastingData-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[ForecastingData-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[Solar-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_hierarchy_levels[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Airline]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[ForecastingData-0]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[ForecastingData-1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[HierarchicalSalesToydata]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Longley-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Longley-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Longley-2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Longley-3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Longley-4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Longley-5]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Lynx]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[PBS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[ShampooSales]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Solar-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[Solar-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[USChange-0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_forecasting_datasets.py::TestAllForecastingDatasets::test_tag_n_panels[USChange-1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_all_regression_datasets.py::TestAllRegressionDatasets::test_tag_is_univariate[Tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_data_loaders[uschange]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_list_available_datasets[None]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_list_available_datasets[forecastingorg]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_UCR_UEA_dataset": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_UCR_UEA_local": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_basic_motions[df-list-False]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_basic_motions[df-list-True]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_basic_motions[nested_univ-False]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_basic_motions[nested_univ-True]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_basic_motions[numpy3D-False]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_basic_motions[numpy3D-True]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_basic_motions[pd-multiindex-False]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_basic_motions[pd-multiindex-True]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_provided_dataset[df-list-False]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_provided_dataset[df-list-True]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_provided_dataset[nested_univ-False]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_provided_dataset[nested_univ-True]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_provided_dataset[numpy3D-False]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_provided_dataset[numpy3D-True]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_provided_dataset[pd-multiindex-False]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_data_io.py::test_load_provided_dataset[pd-multiindex-True]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_check_link_downloadable[fred_md_dataset]": [
+"xfailed",
+"xfailed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_check_link_downloadable[rideshare_dataset_with_missing_values]": [
+"xfailed",
+"xfailed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_check_link_downloadable[saugeenday_dataset]": [
+"xfailed",
+"xfailed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_UEA": [
+"xfailed",
+"xfailed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_forecasting_data_invalid_name[invalid_name]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_forecastingdata": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_forecastingdata_check_freq_for_hier_data": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_forecastingdata_hier[australian_electricity_demand_dataset]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_forecastingdata_hier[m4_hourly_dataset]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_forecastingdata_hier[solar_10_minutes_dataset]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_forecastingdata_hier[wind_4_seconds_dataset]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_fpp3_private": [
+"skipped",
+"skipped"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_fpp3_public": [
+"skipped",
+"skipped"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_m5": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_datadownload.py::test_load_solar": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_dataset_downloader.py::test_downloader_strategy_behavior[strategy0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_dataset_downloader.py::test_downloader_strategy_behavior[strategy1]": [
+"failed",
+"failed"
+],
+"sktime/datasets/tests/test_hierarchical_demo.py::test_load_hierarchical_sales_toydata": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_loaders.py::test_load_macroeconomic": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_convert_tsf_to_multiindex[None]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_convert_tsf_to_multiindex[YS]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_load_from_long_incorrect_format": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_load_from_long_to_dataframe": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_load_from_tsfile": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_load_from_tsfile_to_dataframe": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_load_tsf_to_dataframe[datasets/data/UnitTest/UnitTest_Tsf_Loader.tsf-default_tsf-output_df0]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_load_tsf_to_dataframe[datasets/data/UnitTest/UnitTest_Tsf_Loader.tsf-pd-multiindex-output_df2]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_load_tsf_to_dataframe[datasets/data/UnitTest/UnitTest_Tsf_Loader_hierarchical.tsf-pd_multiindex_hier-output_df1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_load_tsf_to_dataframe[datasets/data/UnitTest/UnitTest_Tsf_Loader_no_start_timestamp.tsf-default_tsf-output_df3]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_load_tsf_to_dataframe[datasets/data/UnitTest/UnitTest_Tsf_Loader_no_start_timestamp.tsf-pd-multiindex-output_df4]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_write_dataframe_to_ts_fail": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_write_dataframe_to_ts_success[BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_write_dataframe_to_ts_success[ItalyPowerDemand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_write_panel_to_tsfile_equal_length[nested_univ-BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_write_panel_to_tsfile_equal_length[nested_univ-UnitTest]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_write_panel_to_tsfile_equal_length[numpy3d-BasicMotions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_write_panel_to_tsfile_equal_length[numpy3d-UnitTest]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_write_panel_to_tsfile_unequal_length[JapaneseVowels]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_readers_writers.py::test_write_panel_to_tsfile_unequal_length[PLAID]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_dataframe[load_acsf1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_dataframe[load_arrow_head]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_dataframe[load_basic_motions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_dataframe[load_italy_power_demand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_dataframe[load_japanese_vowels]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_dataframe[load_osuleaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_dataframe[load_plaid]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_dataframe[load_tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_dataframe[load_unit_test]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy2d_multivariate_raises[load_basic_motions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy2d_univariate[load_acsf1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy2d_univariate[load_arrow_head]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy2d_univariate[load_italy_power_demand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy2d_univariate[load_osuleaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy2d_univariate[load_tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy2d_univariate[load_unit_test]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[None-load_acsf1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[None-load_arrow_head]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[None-load_basic_motions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[None-load_italy_power_demand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[None-load_osuleaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[None-load_tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[None-load_unit_test]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TEST-load_acsf1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TEST-load_arrow_head]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TEST-load_basic_motions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TEST-load_italy_power_demand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TEST-load_osuleaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TEST-load_tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TEST-load_unit_test]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TRAIN-load_acsf1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TRAIN-load_arrow_head]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TRAIN-load_basic_motions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TRAIN-load_italy_power_demand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TRAIN-load_osuleaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TRAIN-load_tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[TRAIN-load_unit_test]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[test-load_acsf1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[test-load_arrow_head]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[test-load_basic_motions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[test-load_italy_power_demand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[test-load_osuleaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[test-load_tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[test-load_unit_test]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[train-load_acsf1]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[train-load_arrow_head]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[train-load_basic_motions]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[train-load_italy_power_demand]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[train-load_osuleaf]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[train-load_tecator]": [
+"passed",
+"passed"
+],
+"sktime/datasets/tests/test_single_problem_loaders.py::test_load_numpy3d[train-load_unit_test]": [
+"passed",
+"passed"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels (--only_vm_estimators True)": [
+"passed",
+"passed"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels_2": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels_2 (--only_vm_estimators True)": [
+"passed",
+"passed"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels_3": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels_3 (--only_vm_estimators True)": [
+"passed",
+"passed"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels_4": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels_4 (--only_vm_estimators True)": [
+"passed",
+"passed"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels_5": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_ardl.py::test_against_statsmodels_5 (--only_vm_estimators True)": [
+"passed",
+"passed"
+],
+"sktime/forecasting/tests/test_ardl.py::test_auto_ardl": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_ardl.py::test_auto_ardl (--only_vm_estimators True)": [
+"passed",
+"passed"
+],
+"sktime/forecasting/tests/test_varmax.py::test_VARMAX_against_statsmodels": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_varmax.py::test_VARMAX_against_statsmodels (--only_vm_estimators True)": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_varmax.py::test_VARMAX_against_statsmodels_with_exog": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_varmax.py::test_VARMAX_against_statsmodels_with_exog (--only_vm_estimators True)": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_varmax.py::test_VARMAX_with_integer_index": [
+"skipped",
+"skipped"
+],
+"sktime/forecasting/tests/test_varmax.py::test_VARMAX_with_integer_index (--only_vm_estimators True)": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[False-Detrender(ExponentialSmoothing(sp=12)) * LTSFLinearForecaster(seq_len=10, pred_len=3)]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[False-Imputer() * NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[False-NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[False-VAR(trend='ct')]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[False-spec1]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[False-spec4]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[True-Detrender(ExponentialSmoothing(sp=12)) * LTSFLinearForecaster(seq_len=10, pred_len=3)]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[True-Imputer() * NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[True-NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[True-VAR(trend='ct')]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[True-spec1]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft[True-spec4]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[(NaiveForecaster() for _ in range(1))]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[(NaiveForecaster())()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[(lambda: NaiveForecaster())()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster() < NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster() == NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster() and NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster() if True else NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster() or NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster()()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster().__class__]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster().__dict__]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster().fit]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster().foo()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster(); NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster(**{})]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster(lam=lambda: 1)]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[NaiveForecaster.__init__]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[[NaiveForecaster() for _ in range(1)]]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[__builtins__]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[__import__('os')]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[eval('NaiveForecaster()')]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[exec('x = 1')]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[from os import path]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[getattr(NaiveForecaster(), 'fit')]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[getattr]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[if True:\\n    return NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[import os]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[lambda: NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[open('foo')]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[x = NaiveForecaster()]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[{NaiveForecaster() for _ in range(1)}]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_craft_safe_rejects_unsafe_specs[{i: NaiveForecaster() for i in range(1)}]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_deps": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_deps_with_disjunction": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_imports": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_craft.py::test_sklearn_imports": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[None-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[None-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[aligner-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[aligner-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[benchmark_analyzer-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[benchmark_analyzer-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[catalogue-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[catalogue-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[classifier-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[classifier-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[clusterer-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[clusterer-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[dataset-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[dataset-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[dataset_classification-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[dataset_classification-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[dataset_forecasting-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[dataset_forecasting-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[dataset_regression-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[dataset_regression-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[detector-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[detector-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[early_classifier-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[early_classifier-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype27-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype27-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype28-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype28-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype29-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype29-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype30-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype30-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype31-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype31-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype32-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype32-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype33-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype33-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype34-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype34-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype35-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype35-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype36-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype36-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype37-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype37-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype38-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype38-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype39-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype39-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype40-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype40-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype41-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype41-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype42-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype42-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype43-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype43-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype44-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype44-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype45-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype45-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype46-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype46-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype47-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype47-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype48-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype48-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype49-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype49-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype50-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype50-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype51-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype51-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype52-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[estimator_scitype52-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[forecaster-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[forecaster-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[metric-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[metric-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[metric_detection-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[metric_detection-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[metric_forecasting-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[metric_forecasting-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[metric_forecasting_proba-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[metric_forecasting_proba-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[network-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[network-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[object-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[object-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[param_est-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[param_est-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[reconciler-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[reconciler-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[regressor-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[regressor-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[splitter-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[splitter-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[transformer-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[transformer-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[transformer-pairwise-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[transformer-pairwise-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[transformer-pairwise-panel-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_by_scitype[transformer-pairwise-panel-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_exclude_estimators[NaiveForecaster]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_exclude_estimators[exclude_estimators1]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_names[False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_names[True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags[False-X-y-must-have-same-index]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags[False-capability:pred_int]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags[False-return_tags3]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags[False-skip-inverse-transform]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags[True-X-y-must-have-same-index]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags[True-capability:pred_int]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags[True-return_tags3]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags[True-skip-inverse-transform]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags_bad_arg[12]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_return_tags_bad_arg[return_tags1]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_tag_filter[False-capability:missing_values]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_tag_filter[False-capability:pred_int]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_tag_filter[True-capability:missing_values]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_estimators_tag_filter[True-capability:pred_int]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[None]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[aligner]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[benchmark_analyzer]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[catalogue]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[classifier]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[clusterer]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[dataset]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[dataset_classification]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[dataset_forecasting]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[dataset_regression]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[detector]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[early_classifier]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype27]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype28]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype29]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype30]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype31]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype32]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype33]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype34]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype35]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype36]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype37]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype38]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype39]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype40]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype41]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype42]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype43]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype44]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype45]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype46]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype47]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype48]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype49]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype50]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype51]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[estimator_scitype52]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[forecaster]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[metric]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[metric_detection]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[metric_forecasting]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[metric_forecasting_proba]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[network]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[object]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[param_est]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[reconciler]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[regressor]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[splitter]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[transformer-pairwise-panel]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[transformer-pairwise]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_all_tags[transformer]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[aligner]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[benchmark_analyzer]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[catalogue]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[classifier]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[clusterer]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[dataset]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[dataset_classification]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[dataset_forecasting]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[dataset_regression]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[detector]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[early_classifier]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[estimator]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[forecaster]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[metric]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[metric_detection]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[metric_forecasting]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[metric_forecasting_proba]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[network]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[object]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[param_est]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[reconciler]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[regressor]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[splitter]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[transformer-pairwise-panel]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[transformer-pairwise]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_lookup.py::test_scitype_inference[transformer]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_scitype.py::test_is_scitype": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_scitype.py::test_scitype[False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_scitype.py::test_scitype[True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_scitype.py::test_scitype_generic[False-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_scitype.py::test_scitype_generic[False-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_scitype.py::test_scitype_generic[True-False]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_scitype.py::test_scitype_generic[True-True]": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_scitype.py::test_sklearn_scitypes": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_shorthands.py::test_shorthand_simple_craft": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_shorthands.py::test_shorthands_craftable": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_shorthands.py::test_shorthands_pipe_craft": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_shorthands.py::test_shorthands_unique": [
+"passed",
+"passed"
+],
+"sktime/registry/tests/test_tags.py::test_tag_register_type": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllEstimators::test_dl_constructor_initializes_deeply[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_class_has_doctest_example[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_class_tags_match_mro[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_clone[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_constructor[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_create_test_instance[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_create_test_instances_and_names[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_deepcopy[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_doctest_examples[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_get_params[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_get_test_params[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_get_test_params_coverage[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_has_common_interface[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_inheritance[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_no_cross_test_side_effects_part1[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_no_cross_test_side_effects_part2[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_obj_vs_cls_signature[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_object_tags[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_random_tags[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_repr[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_repr_html[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_set_params[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_set_params_sklearn[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_shorthands[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_valid_object_class_tags[Macroeconomic]": [
+"passed",
+"passed"
+],
+"sktime/tests/test_all_estimators.py::TestAllObjects::test_valid_object_tags[Macroeconomic]": [
+"passed",
+"passed"
+]
+}
