@@ -1,0 +1,14 @@
+{
+ "exact_rows": 7077,
+ "same_text": 6642,
+ "other_by_rule": {
+  "stated_ellipsis": 245,
+  "exception_type_and_message": 137,
+  "exact_text_common_indent_removed": 7,
+  "author_ignore_exception_detail": 12,
+  "author_ellipsis_normalize_whitespace": 2,
+  "author_normalize_whitespace": 16,
+  "exact_text_authors_comment_removed": 11,
+  "exact_text_up_to_blank_line": 5
+ }
+}

@@ -11,6 +11,8 @@ such example it could read against the latest release, and compared the output w
   of the misses are harmless: one omitted import or one failed step can fail the rest of its page.
 - **The tool alone is not reliable enough to report anyone. Of the 125 packages with a marked output that were read by hand,
   51 (40.8%) were false alarms.**
+- **The tool also misses changes.** In the 246 packages it did not mark, an estimated 12.8% of the outputs that did not match (95% interval 7.8 to 26.5%)
+  hide a change it did not report, about 160 outputs. An AI read 200 of them; no person has checked its labels.
 - 70 packages have a finding on which two readers agree: 12 real ones, and 58 where the software is right and the page is not.
 - None of this has been sent to any project.
 
@@ -74,10 +76,97 @@ Each figure is a claim in `claims.json` and is counted again by `python3 rerun/f
   Packages with a true finding also held harmless marked outputs, so the share of marked *outputs* that were wrong is higher than the
   outputs counted there; it was not counted exactly.
 - **Misses:** in seven of the packages read, the finding rests on something the tool had *not* marked as a changed result of its own.
-  They were found only because a reader had the page open. Packages that were not read can hide more of these, so 70 is a count of what was
+  They were found only because a reader had the page open. Packages that were not read hide more of these (next section), so 70 is a count of what was
   confirmed, not an estimate of how many packages have a problem.
 - **The readers:** the second changed the first's label on 4 of the 100 packages both read. Those 4 are not named here.
   Far more often the label stood but the proposed fix was wrong or incomplete; the fixes below are the corrected ones.
+
+## What the tool misses
+
+The packages the tool did *not* mark were measured separately: 200 outputs, drawn at random from the 8,597 that ran in those 246 packages, at most 3 per
+package, judged from the page, the code and the two outputs before the tool's verdict was shown. A miss is an output where the release gives a different answer than
+published in a way that could matter to a user, or where page and code disagree in substance. The [plan](full/unflagged/PLAN.md) was committed before the draw.
+
+**The reader is an AI (Claude), from the same family as the authors of the tool. No person has checked its labels**, so a blind spot they share would not show.
+[60 of the rows](full/unflagged/for_a_person/README.md) are laid out for a person to label in under an hour.
+
+- **All 20 misses are in outputs the tool had seen not to match and then called something harmless, incomplete or unclassified.** None of the 75 outputs read that it
+  called a match was a miss. That does not prove there are none.
+- The label "unclassified" hides the most: 11 of the 36 read. "Incomplete" hid 5 of 33, "cosmetic" 3 of 42, and "shows the author's own machine" 1 of 3.
+- 8 of the 20 are of consequence, for example an error where the page shows a result, or money read as weight. The other 12 are small: a longer list, bytes for text.
+- Three belong to an example that a slip in the page stops at an earlier step.
+- In at least 15 of the 246 packages there is a miss. The weighted share below is a lower bound, because at most 3 outputs of a package were read.
+
+<!-- unflagged:start -->
+| Figure | Value |
+|---|---:|
+| Outputs that ran in the unmarked packages | 8,597 |
+| Outputs read | 200 |
+| Packages they come from | 105 |
+| Misses among the outputs read | 20 |
+| &nbsp;&nbsp;a wrong or missing result for somebody following the page | 8 |
+| &nbsp;&nbsp;the answer changed, but little follows from it | 12 |
+| &nbsp;&nbsp;of all misses: the cause is an earlier step on the page | 3 |
+| Misses per output, weighted, % | 1.9 |
+| &nbsp;&nbsp;95% interval | 1.6 to 12.5 |
+| &nbsp;&nbsp;only those of consequence, % | 0.6 |
+| &nbsp;&nbsp;without the inherited ones, % | 1.6 |
+| &nbsp;&nbsp;weighted by group size only, ignoring the limit of 3 per package, % | 2.0 |
+| &nbsp;&nbsp;95% interval of that | 1.6 to 5.9 |
+| Outputs of the unmarked packages that did not match | 1,250 |
+| &nbsp;&nbsp;read | 125 |
+| &nbsp;&nbsp;misses among them | 20 |
+| &nbsp;&nbsp;misses, weighted, % | 12.8 |
+| &nbsp;&nbsp;95% interval | 7.8 to 26.5 |
+| &nbsp;&nbsp;that is, outputs | 160 |
+| &nbsp;&nbsp;95% interval of that | 98 to 331 |
+| &nbsp;&nbsp;only those of consequence, % | 3.9 |
+| &nbsp;&nbsp;95% interval of that | 2.8 to 15.5 |
+| &nbsp;&nbsp;weighted by group size only, % | 13.7 |
+| &nbsp;&nbsp;95% interval of that | 9.4 to 23.2 |
+| Misses among the outputs read that the tool called a match | 0 |
+| &nbsp;&nbsp;read | 75 |
+| Packages read in which one of the at most 3 outputs is a miss | 15 |
+| &nbsp;&nbsp;weighted, % of the unmarked packages (a lower bound) | 8.7 |
+| &nbsp;&nbsp;95% interval | 1.2 to 30.1 |
+| &nbsp;&nbsp;packages with a miss of consequence | 6 |
+| &nbsp;&nbsp;weighted, % | 3.4 |
+| &nbsp;&nbsp;95% interval of that | 0.2 to 22.1 |
+| Wrong label, no harm, among the outputs read | 13 |
+| &nbsp;&nbsp;weighted, % | 3.1 |
+| &nbsp;&nbsp;95% interval | 2.4 to 13.6 |
+| 'Unclassified' and harmless, among the outputs read | 25 |
+| Outputs the reader could not settle | 0 |
+| Of the 7,077 outputs called exact, those a second program finds to be the same text | 6,642 |
+
+| What the tool said | Outputs | Read | Misses | Wrong label, no harm |
+|---|---:|---:|---:|---:|
+| exact | 7,077 | 60 | 0 | 0 |
+| errors, incomplete | 531 | 28 | 5 | 6 |
+| tolerance | 270 | 15 | 0 | 0 |
+| differs, cosmetic | 267 | 25 | 3 | 1 |
+| errors, cosmetic | 237 | 17 | 0 | 2 |
+| differs, unclassified | 77 | 22 | 9 | 0 |
+| errors, unclassified | 69 | 14 | 2 | 0 |
+| differs, nondeterministic | 36 | 7 | 0 | 1 |
+| differs, incomplete | 20 | 5 | 0 | 3 |
+| differs, environment | 8 | 3 | 1 | 0 |
+| differs, small_drift | 3 | 2 | 0 | 0 |
+| errors, nondeterministic | 2 | 2 | 0 | 0 |
+<!-- unflagged:end -->
+
+How to read the intervals:
+
+- For all outputs the interval (1.6 to 12.5%) is wide on its upper side almost only because 60 outputs stand for 7,077 exact ones, many of them in a few large packages. A second program
+  compared those 7,077 texts again: 6,642 are the same text; the others were accepted for the author's own `...` or doctest marks, or because the error type and message agree. If a match is taken as a match,
+  the misses are 98 to 331 outputs, 1.1 to 3.9% of all that ran.
+- The method adds a little to every group, so its intervals lean upwards. For the misses of consequence among *all* outputs it even gave an interval (0.7 to 11.2%) that leaves out
+  its own estimate of 0.6%; that interval is not used. The one among outputs that did not match is.
+- What counts as mattering is a judgement. Four or five of the 12 small ones could be called harmless (for example a bytearray where the page shows bytes, or another module path in a printed class name).
+- The reader knew the plan, the tool's published rules and how large each group is, and saw error texts. It did not see which row was in which group.
+- 35 rows were settled by running the example again, 25 more by reading the whole page or the source, the rest from the sheet.
+
+These rows are not confirmed findings: one reader, no second one. The packages are not named here for that reason; the [files](full/unflagged/README.md) hold the row ids so that the count can be checked.
 
 ## What was confirmed
 
@@ -173,7 +262,7 @@ pyteomics, tables, ibis-substrait); the draft says so.
   independent repeat.
 - **Not every marked package was read.** In 44 packages every mark follows from an earlier failed step on the page, and none of those was read. At
   least one confirmed finding (ibis-substrait) came from a failing step of just that kind, so some of the 44 may be real.
-- The outputs the tool calls "unclassified" were not read as a group. Some of the misses above came from there.
+- The outputs the tool calls "unclassified" were not read as a group, only a sample of those in unmarked packages.
 - 25 false alarms rest on one reader only.
 - Of the stated outputs, 27% were not run: network, files that are not shipped, releases without a wheel, time and memory limits. Nothing is
   known about those.

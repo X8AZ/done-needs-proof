@@ -23,6 +23,7 @@ The full run over 2,000 packages is finished: **[RESULTS.md](RESULTS.md)** has t
 | `full/` | The full run: one row per output (`rows.jsonl.gz`), one per package, the readers' verdicts, the plain summaries |
 | `fixes/` | One draft fix per confirmed package; none has been sent |
 | `pack_full.py`, `make_fixes.py`, `full_counts.py` | Make `full/`; make `fixes/`; count every figure in `RESULTS.md` |
+| `unflagged.py`, `full/unflagged/` | What the tool misses: 200 outputs of unmarked packages, read without its verdict |
 | `handcheck.py` | Picks the rows for a hand-check |
 | `trial_27.txt` | The 27 packages of the first trial, kept out of the sample |
 | `sample/` | Results of the proof run, the hand-check and the second reader's 40 rows |

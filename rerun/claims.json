@@ -403,6 +403,240 @@
    "expect": "RESULTS.md agrees with the counts"
   },
   {
+   "id": "RR-U01",
+   "claim": "What the tool misses, one AI reader, no person: Outputs that ran in the unmarked packages: 8597",
+   "cmd": "python3 unflagged.py count --get population",
+   "expect_regex": "= 8597$"
+  },
+  {
+   "id": "RR-U02",
+   "claim": "What the tool misses, one AI reader, no person: Outputs read: 200",
+   "cmd": "python3 unflagged.py count --get read",
+   "expect_regex": "= 200$"
+  },
+  {
+   "id": "RR-U03",
+   "claim": "What the tool misses, one AI reader, no person: Packages they come from: 105",
+   "cmd": "python3 unflagged.py count --get packages_read",
+   "expect_regex": "= 105$"
+  },
+  {
+   "id": "RR-U04",
+   "claim": "What the tool misses, one AI reader, no person: Misses among the outputs read: 20",
+   "cmd": "python3 unflagged.py count --get misses",
+   "expect_regex": "= 20$"
+  },
+  {
+   "id": "RR-U05",
+   "claim": "What the tool misses, one AI reader, no person: a wrong or missing result for somebody following the page: 8",
+   "cmd": "python3 unflagged.py count --get misses_high",
+   "expect_regex": "= 8$"
+  },
+  {
+   "id": "RR-U06",
+   "claim": "What the tool misses, one AI reader, no person: the answer changed, but little follows from it: 12",
+   "cmd": "python3 unflagged.py count --get misses_low",
+   "expect_regex": "= 12$"
+  },
+  {
+   "id": "RR-U07",
+   "claim": "What the tool misses, one AI reader, no person: of all misses: the cause is an earlier step on the page: 3",
+   "cmd": "python3 unflagged.py count --get misses_inherited",
+   "expect_regex": "= 3$"
+  },
+  {
+   "id": "RR-U08",
+   "claim": "What the tool misses, one AI reader, no person: Misses per output, weighted, %: 1.9",
+   "cmd": "python3 unflagged.py count --get miss_pct",
+   "expect_regex": "= 1\\.9$"
+  },
+  {
+   "id": "RR-U09",
+   "claim": "What the tool misses, one AI reader, no person: 95% interval: 1.6 to 12.5",
+   "cmd": "python3 unflagged.py count --get miss_ci",
+   "expect_regex": "= 1\\.6\\ to\\ 12\\.5$"
+  },
+  {
+   "id": "RR-U10",
+   "claim": "What the tool misses, one AI reader, no person: only those of consequence, %: 0.6",
+   "cmd": "python3 unflagged.py count --get miss_high_pct",
+   "expect_regex": "= 0\\.6$"
+  },
+  {
+   "id": "RR-U11",
+   "claim": "What the tool misses, one AI reader, no person: without the inherited ones, %: 1.6",
+   "cmd": "python3 unflagged.py count --get miss_own_pct",
+   "expect_regex": "= 1\\.6$"
+  },
+  {
+   "id": "RR-U12",
+   "claim": "What the tool misses, one AI reader, no person: weighted by group size only, ignoring the limit of 3 per package, %: 2.0",
+   "cmd": "python3 unflagged.py count --get miss_group_pct",
+   "expect_regex": "= 2\\.0$"
+  },
+  {
+   "id": "RR-U13",
+   "claim": "What the tool misses, one AI reader, no person: 95% interval of that: 1.6 to 5.9",
+   "cmd": "python3 unflagged.py count --get miss_group_ci",
+   "expect_regex": "= 1\\.6\\ to\\ 5\\.9$"
+  },
+  {
+   "id": "RR-U14",
+   "claim": "What the tool misses, one AI reader, no person: Outputs of the unmarked packages that did not match: 1250",
+   "cmd": "python3 unflagged.py count --get off_population",
+   "expect_regex": "= 1250$"
+  },
+  {
+   "id": "RR-U15",
+   "claim": "What the tool misses, one AI reader, no person: read: 125",
+   "cmd": "python3 unflagged.py count --get off_read",
+   "expect_regex": "= 125$"
+  },
+  {
+   "id": "RR-U16",
+   "claim": "What the tool misses, one AI reader, no person: misses among them: 20",
+   "cmd": "python3 unflagged.py count --get off_misses",
+   "expect_regex": "= 20$"
+  },
+  {
+   "id": "RR-U17",
+   "claim": "What the tool misses, one AI reader, no person: misses, weighted, %: 12.8",
+   "cmd": "python3 unflagged.py count --get off_miss_pct",
+   "expect_regex": "= 12\\.8$"
+  },
+  {
+   "id": "RR-U18",
+   "claim": "What the tool misses, one AI reader, no person: 95% interval: 7.8 to 26.5",
+   "cmd": "python3 unflagged.py count --get off_miss_ci",
+   "expect_regex": "= 7\\.8\\ to\\ 26\\.5$"
+  },
+  {
+   "id": "RR-U19",
+   "claim": "What the tool misses, one AI reader, no person: that is, outputs: 160",
+   "cmd": "python3 unflagged.py count --get off_miss_count",
+   "expect_regex": "= 160$"
+  },
+  {
+   "id": "RR-U20",
+   "claim": "What the tool misses, one AI reader, no person: 95% interval of that: 98 to 331",
+   "cmd": "python3 unflagged.py count --get off_miss_count_ci",
+   "expect_regex": "= 98\\ to\\ 331$"
+  },
+  {
+   "id": "RR-U21",
+   "claim": "What the tool misses, one AI reader, no person: only those of consequence, %: 3.9",
+   "cmd": "python3 unflagged.py count --get off_miss_high_pct",
+   "expect_regex": "= 3\\.9$"
+  },
+  {
+   "id": "RR-U22",
+   "claim": "What the tool misses, one AI reader, no person: 95% interval of that: 2.8 to 15.5",
+   "cmd": "python3 unflagged.py count --get off_miss_high_ci",
+   "expect_regex": "= 2\\.8\\ to\\ 15\\.5$"
+  },
+  {
+   "id": "RR-U23",
+   "claim": "What the tool misses, one AI reader, no person: weighted by group size only, %: 13.7",
+   "cmd": "python3 unflagged.py count --get off_miss_group_pct",
+   "expect_regex": "= 13\\.7$"
+  },
+  {
+   "id": "RR-U24",
+   "claim": "What the tool misses, one AI reader, no person: 95% interval of that: 9.4 to 23.2",
+   "cmd": "python3 unflagged.py count --get off_miss_group_ci",
+   "expect_regex": "= 9\\.4\\ to\\ 23\\.2$"
+  },
+  {
+   "id": "RR-U25",
+   "claim": "What the tool misses, one AI reader, no person: Misses among the outputs read that the tool called a match: 0",
+   "cmd": "python3 unflagged.py count --get match_misses",
+   "expect_regex": "= 0$"
+  },
+  {
+   "id": "RR-U26",
+   "claim": "What the tool misses, one AI reader, no person: read: 75",
+   "cmd": "python3 unflagged.py count --get match_read",
+   "expect_regex": "= 75$"
+  },
+  {
+   "id": "RR-U27",
+   "claim": "What the tool misses, one AI reader, no person: Packages read in which one of the at most 3 outputs is a miss: 15",
+   "cmd": "python3 unflagged.py count --get package_misses",
+   "expect_regex": "= 15$"
+  },
+  {
+   "id": "RR-U28",
+   "claim": "What the tool misses, one AI reader, no person: weighted, % of the unmarked packages (a lower bound): 8.7",
+   "cmd": "python3 unflagged.py count --get package_pct",
+   "expect_regex": "= 8\\.7$"
+  },
+  {
+   "id": "RR-U29",
+   "claim": "What the tool misses, one AI reader, no person: 95% interval: 1.2 to 30.1",
+   "cmd": "python3 unflagged.py count --get package_ci",
+   "expect_regex": "= 1\\.2\\ to\\ 30\\.1$"
+  },
+  {
+   "id": "RR-U30",
+   "claim": "What the tool misses, one AI reader, no person: packages with a miss of consequence: 6",
+   "cmd": "python3 unflagged.py count --get package_high",
+   "expect_regex": "= 6$"
+  },
+  {
+   "id": "RR-U31",
+   "claim": "What the tool misses, one AI reader, no person: weighted, %: 3.4",
+   "cmd": "python3 unflagged.py count --get package_high_pct",
+   "expect_regex": "= 3\\.4$"
+  },
+  {
+   "id": "RR-U32",
+   "claim": "What the tool misses, one AI reader, no person: 95% interval of that: 0.2 to 22.1",
+   "cmd": "python3 unflagged.py count --get package_high_ci",
+   "expect_regex": "= 0\\.2\\ to\\ 22\\.1$"
+  },
+  {
+   "id": "RR-U33",
+   "claim": "What the tool misses, one AI reader, no person: Wrong label, no harm, among the outputs read: 13",
+   "cmd": "python3 unflagged.py count --get wrong_label",
+   "expect_regex": "= 13$"
+  },
+  {
+   "id": "RR-U34",
+   "claim": "What the tool misses, one AI reader, no person: weighted, %: 3.1",
+   "cmd": "python3 unflagged.py count --get wrong_label_pct",
+   "expect_regex": "= 3\\.1$"
+  },
+  {
+   "id": "RR-U35",
+   "claim": "What the tool misses, one AI reader, no person: 95% interval: 2.4 to 13.6",
+   "cmd": "python3 unflagged.py count --get wrong_label_ci",
+   "expect_regex": "= 2\\.4\\ to\\ 13\\.6$"
+  },
+  {
+   "id": "RR-U36",
+   "claim": "What the tool misses, one AI reader, no person: 'Unclassified' and harmless, among the outputs read: 25",
+   "cmd": "python3 unflagged.py count --get no_label",
+   "expect_regex": "= 25$"
+  },
+  {
+   "id": "RR-U37",
+   "claim": "What the tool misses, one AI reader, no person: Outputs the reader could not settle: 0",
+   "cmd": "python3 unflagged.py count --get unsure",
+   "expect_regex": "= 0$"
+  },
+  {
+   "id": "RR-U38",
+   "claim": "What the tool misses, one AI reader, no person: Of the 7,077 outputs called exact, those a second program finds to be the same text: 6642",
+   "cmd": "python3 unflagged.py count --get exact_same_text",
+   "expect_regex": "= 6642$"
+  },
+  {
+   "id": "RR-U90",
+   "claim": "The table of misses in RESULTS.md is exactly the one counted from full/unflagged/",
+   "cmd": "python3 unflagged.py check",
+   "expect": "RESULTS.md agrees with full/unflagged"
+  },
+  {
    "id": "RR-F91",
    "claim": "Every fix file says that nothing has been sent",
    "cmd": "grep -L 'Nothing has been sent to the project' fixes/*.md; echo files=$(ls fixes/*.md | wc -l)",

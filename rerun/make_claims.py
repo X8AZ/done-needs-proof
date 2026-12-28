@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 import count_published  # noqa: E402
 import full_counts  # noqa: E402
 import report  # noqa: E402
+import unflagged  # noqa: E402
 
 
 def main() -> int:
@@ -84,6 +85,11 @@ def main() -> int:
         add(f"RR-F{i:02d}", f"Full run: {text.removeprefix('- ')}: {v}", f"python3 full_counts.py --get {key}", re.escape(str(v)))
     claims.append({"id": "RR-F90", "claim": "The figures and the table of findings in RESULTS.md are exactly those counted from full/",
                    "cmd": "python3 full_counts.py --check", "expect": "RESULTS.md agrees with the counts"})
+    for i, (key, (text, v)) in enumerate(unflagged.figures().items(), 1):
+        add(f"RR-U{i:02d}", f"What the tool misses, one AI reader, no person: {text.removeprefix('- ')}: {v}",
+            f"python3 unflagged.py count --get {key}", re.escape(str(v)))
+    claims.append({"id": "RR-U90", "claim": "The table of misses in RESULTS.md is exactly the one counted from full/unflagged/",
+                   "cmd": "python3 unflagged.py check", "expect": "RESULTS.md agrees with full/unflagged"})
     claims.append({"id": "RR-F91", "claim": "Every fix file says that nothing has been sent",
                    "cmd": "grep -L 'Nothing has been sent to the project' fixes/*.md; echo files=$(ls fixes/*.md | wc -l)",
                    "expect_regex": rf"\Afiles={full_counts.figures()['confirmed'][1]}\s*\Z"})

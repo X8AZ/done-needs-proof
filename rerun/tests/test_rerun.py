@@ -403,3 +403,37 @@ def test_results_page_check_notices_a_changed_figure():
     assert full_counts.fill(text, F) == text
     F["match"] = (F["match"][0], F["match"][1] + 1)
     assert full_counts.fill(text, F) != text
+
+
+def test_unflagged_draw_keeps_the_limit_and_the_plan():
+    import collections
+    import random
+    import unflagged as u
+    groups = [(g, [(f"{g}{i}", f"p{i % 100}") for i in range(200)]) for g in sorted(u.DRAW)]
+    d = u.one_draw(groups, random.Random(1))
+    assert max(collections.Counter(p for _, p, _ in d).values()) <= u.CAP
+    assert collections.Counter(g for _, _, g in d)["exact"] == u.DRAW["exact"]
+    s = u.lines(u.OUT / "sample.jsonl")
+    assert collections.Counter(r["group"] for r in s) == u.DRAW
+    assert max(collections.Counter(r["package"] for r in s).values()) <= u.CAP
+
+
+def test_unflagged_outcomes():
+    import unflagged as u
+    assert u.outcome("changed", "exact") == u.outcome("changed", "errors/incomplete") == "miss"
+    assert u.outcome("cosmetic", "differs/unclassified") == "no_label_given"
+    assert u.outcome("same", "exact") == u.outcome("omitted_import", "errors/cosmetic") == "label_fits"
+    assert u.outcome("rig", "errors/incomplete") == "wrong_label_no_harm"
+    judged = {j["n"]: j["label"] for j in u.lines(u.OUT / "judgements.jsonl")}
+    assert all(r["label"] == judged[r["n"]] and r["outcome"] == u.outcome(r["label"], r["group"]) for r in u.lines(u.OUT / "joined.jsonl"))
+
+
+def test_unflagged_interval_and_the_rows_for_a_person():
+    import unflagged as u
+    lo, hi = u.interval([(1.0, 0.1, 100.0)], 20_000)
+    assert 4 < lo < 6 and 16 < hi < 18
+    d = u.OUT / "for_a_person"
+    rows = (d / "rows.md").read_text(encoding="utf-8")
+    assert rows.count("\n## ") + 1 == 60 == len((d / "labels.csv").read_text(encoding="utf-8").split()) - 1
+    rules = {r["rule"] for r in u.lines(u.OUT / "joined.jsonl")}
+    assert not [x for x in rules | {"unclassified", "small_drift", "nondeterministic"} if x in rows]
