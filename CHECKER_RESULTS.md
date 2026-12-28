@@ -373,8 +373,9 @@ The same nine tests, two of them in the weaker form just mentioned. Also not cov
 
 ### The numbers
 
-Measured at `e043516`, on the same machine as before with other heavy jobs running (load 6 to 11 on 4 CPUs). Only the first column of
-the second row is from an earlier day's run: `test_round2.py` has not changed since.
+Measured at `e043516`, on the same machine as before with other heavy jobs running (load 6 to 11 on 4 CPUs). The first row of
+the 0.2.1 column was run again the same day; its other rows are earlier runs, from round 1 and (second row) from that
+morning, and `test_round2.py` has not changed since.
 
 | Suite | 0.2.1 (`0b9538a`) | 0.3.0 |
 |---|---|---|
