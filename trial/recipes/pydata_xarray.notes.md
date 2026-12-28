@@ -1,0 +1,52 @@
+# pydata/xarray: recipe notes (2026-12-27)
+
+Recipe: `trial/recipes/pydata_xarray.py`. The numbers re-count from `trial/tasks/pydata_xarray.tasks.jsonl`,
+`.rejected.jsonl` and `.testids.jsonl.gz`.
+
+**Status.** Proving stopped at 7 decided candidates of the 12 planned (272 in all), because xarray was handed to
+an extra cloud machine (branch `claude/trial-m2`). The recipe needed no change after its first run. Full
+validation has not been run here.
+
+## Proof so far: 6 validated of 7 decided
+
+| Task | Fix date | Source files | F2P | P2P | Flaky | Skipped | Seconds | Environment |
+|---|---|---|---|---|---|---|---|---|
+| e28f1714bc | 2025-01-29 | 1 | 6 | 1032 | 0 | 209 | 338.1 | 44927a83afc8 |
+| 7e4b43b55d | 2026-02-06 | 1 | 2 | 511 | 0 | 2 | 138.9 | f966a62cad16 |
+| a635d86b7d | 2026-04-13 | 2 | 2 | 1046 | 0 | 20 | 310.9 | a2773674c2aa |
+| abdc46498d | 2026-08-14 | 2 | 3 | 218 | 0 | 3 | 402.1 | 8e25dd4a9530 |
+| 4b0ab62db6 | 2026-10-07 | 1 | 1 | 29 | 0 | 0 | 142.2 | b54eafce2fe3 |
+| 6e744ed3d3 | 2026-12-17 | 3 | 1 | 698 | 0 | 35 | 363.9 | 57fdc6ebc70c |
+
+- Rejected: c3a398e856 (2026-06-03), `no_fail_to_pass`: every changed test already passes on the parent, with
+  1049 passing before and after. A property of the bug, not of the environment.
+- Interrupted, not decided: 15f9b9b785. Not started: 1e1938fa76, c0dc71b170, 4d05aa84fb, 58f26f99ed.
+- **Gap in the spread:** nothing between 2025-01-29 and 2026-02-06 is decided here.
+- Seconds are whole-candidate wall time at `--jobs 1` on a busy shared machine, including the environment build.
+
+## Cross-check on a second machine
+
+Machine m2 validated the same six again (commit a704a09 on `claude/trial-m2`). Same environment keys, and the
+same fail-to-pass, pass-to-pass, flaky and skipped ids for all six. The free text of the skip/xfail reasons
+differs for four of them. m2 took 39 to 136 s a bug (620.7 s for the six).
+
+## Skips
+
+The 209 skips of e28f1714bc are the tests' own parameter combinations ("dim not in this test", "numpy does not
+support this"), not missing packages. Missing optional packages that do cause skips: iris (13 each in
+6e744ed3d3 and a635d86b7d), polars (3 in 6e744ed3d3), cupy (1 and 2). The `skipped` count also includes xfails.
+
+## Environments
+
+- One per 30-day window. The 272 candidates fall in 25 windows, so expect at least 25 environments; a change
+  in a commit's own dependency list inside a window adds another.
+- Each is 961 to 1050 MB by `env.json`, but files are hard links into uv's cache: only about 1 MB each is not
+  shared with the cache, so deleting one frees almost nothing until the cache is pruned.
+- The six above are kept (5.2 GB by `du`). The two behind the rejected and the interrupted candidate were deleted.
+
+## A rig behaviour to know about
+
+`validate.py` writes the test-id file only at the end of a run. The interrupted run had left ids for 1 of its 6
+tasks, and that file went into the extra machines' starting point (cb4edb9). It is rebuilt here from the saved
+grader records with `validate.write_testids`; no test was re-run for it. Any other codebase whose run was cut
+off can have the same gap.

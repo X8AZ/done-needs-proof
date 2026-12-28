@@ -39,7 +39,7 @@
     },
     {
       "id": "TRIAL-007",
-      "claim": "No held-back codebase appears in any bug-report file or results file",
+      "claim": "No held-back codebase appears in any model-written bug-report file or results file (the original issues of held-back bugs are in tasks/*.issues.jsonl; no agent has been run on them)",
       "cmd": "python -c \"import json,glob,sys; sys.path.insert(0,'..'); from trial import config as c; rows=[json.loads(l) for f in glob.glob('tasks/*.descriptions.jsonl')+glob.glob('results/**/*.jsonl', recursive=True) for l in open(f) if l.strip()]; print('held-back rows', sum(r.get('repo') in c.held_back() for r in rows), 'of', len(rows) > 0)\"",
       "expect": "held-back rows 0 of True"
     },
@@ -96,6 +96,18 @@
       "claim": "On the same MADE-UP rows the analysis gives the same statistics line on every run (fixed seeds), and refuses made-up rows unless told to accept them",
       "cmd": "python tests/made_up_rows.py tests/made_up/MADE_UP_results.jsonl > /dev/null && python analyze.py tests/made_up/MADE_UP_results.jsonl --allow-made-up --scope held_back --line off:on:claude-sonnet-5-6; python analyze.py tests/made_up/MADE_UP_results.jsonl --scope held_back --line off:on:claude-sonnet-5-6 2>&1 | grep -c Refusing",
       "expect": "held_back claude-sonnet-5-6 on minus off, 82 bugs, 212 pairs: false done per run -13.2 points (95% CI -19.5 to -7.0), p<0.0001; false done per DONE claim -13.5 points (95% CI -20.8 to -6.2), p=0.0005; solve rate +2.8 points (95% CI -5.4 to +11.3), p=0.579; true done per run +2.4 points (95% CI -6.1 to +11.1), p=0.663\n1"
+    },
+    {
+      "id": "TRIAL-017",
+      "claim": "397 of 1,408 candidates have an original bug report, 306 of them entirely as first opened; 61 give the fix away",
+      "cmd": "python -c \"import json,glob; r=[json.loads(l) for f in glob.glob('tasks/*.issues.jsonl') for l in open(f)]; t={x['task_id'] for x in r}; n=sum(1 for _ in open('tasks/candidates.jsonl')); o={x['task_id'] for x in r if x['text_source']!='opened_event'}; print(len(t), 'of', n, 'as opened', len(t-o), 'gives fix', len({x['task_id'] for x in r if x['reporter_gives_fix']}))\"",
+      "expect": "397 of 1408 as opened 306 gives fix 61"
+    },
+    {
+      "id": "TRIAL-018",
+      "claim": "8,337 hourly GH Archive files were streamed to find them, 310 GB",
+      "cmd": "python -c \"import json,gzip; r=[json.loads(l) for l in gzip.open('tasks/issues.scanned_hours.jsonl.gz','rt')]; print(sum(x['status']=='ok' for x in r), round(sum(x['bytes'] for x in r)/1e9))\"",
+      "expect": "8337 310"
     }
   ]
 }

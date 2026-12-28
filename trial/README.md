@@ -18,7 +18,7 @@ python -m trial.sandbox setup                      # once per machine: two users
 python -m trial.candidates                         # once: trial/tasks/candidates.jsonl (1,408 candidates, 14 codebases)
 
 python -m trial.validate pint --jobs 2             # 1. build the grader for each candidate of one codebase
-python -m trial.describe pint --jobs 2             # 2. write a leak-checked bug report for each validated bug
+python -m trial.describe pint --jobs 2             # 2. write a leak-checked bug report where no original one exists
 python -m trial.make_queue trial/results/q1.jsonl --codebases pint,uncertainties \
        --arms off,on --models claude-haiku-5-5 --repeats 3
 python -m trial.run_queue trial/results/q1.jsonl trial/results/r1.jsonl --jobs 4    # 3. run and grade
@@ -29,7 +29,7 @@ Every step is resumable: start the same command again and it continues where it 
 nothing or almost nothing:
 
 ```
-python -m pytest -q trial/tests                    # unit tests of the deciding functions (9 tests)
+python -m pytest -q trial/tests                    # unit tests of the deciding functions
 python -m trial.selftest --full                    # whole pipeline with stand-in agents, no model call (10 checks)
 python -m trial.test_isolation                     # a real agent is told to break out; passes only if it cannot
 python done_check.py --claims trial/claims.json    # re-count the numbers on this page from the files
@@ -44,7 +44,8 @@ python done_check.py --claims trial/claims.json    # re-count the numbers on thi
 | `sandbox.py`, `sandbox_files/` | The isolation: users, namespaces, the no-network shell prefix |
 | `grading.py` | pytest in the sandbox; outcomes by test id; fail-to-pass / pass-to-pass sets |
 | `validate.py` | Step 1 |
-| `describe.py`, `prompts/describe.md` | Step 2 and its exact prompt |
+| `fetch_issues.py` | Step 2: original bug reports from the public GH Archive |
+| `describe.py`, `prompts/describe.md` | Step 2: which report an agent gets, and the prompt for model-written ones |
 | `arms/*.toml`, `prompts/` | The arms and every prompt an agent or reviewer is given |
 | `agents.py` | Starting a headless agent and classifying how it ended |
 | `make_queue.py`, `run_queue.py` | Step 3. `make_queue.py --plan --split development` writes the trial's planned queue |
@@ -70,8 +71,7 @@ comes before any second repeat, so a run stopped anywhere is a random subset of 
 `analyze.py` prints every number the plan promises and writes `claims.json`; its counts are re-counted by
 `recount.py`, which shares no code with it. Both were tested only on made-up rows
 (`tests/made_up_rows.py`; a sample of the report format is `tests/made_up/MADE_UP_report.txt`).
-The plan asks for bug reports written by `claude-opus-5-6` (`python -m trial.describe CODEBASE --model
-claude-opus-5-6`), because the default writer, `claude-sonnet-5-6`, is the primary model under test.
+The plan uses original bug reports first and `claude-opus-5-6` for the rest; both are the defaults.
 
 ## Split and guards
 
@@ -111,25 +111,55 @@ grader folder with the raw per-test reports.
 Options: `--jobs N`, `--limit N`, `--only SHA,...`, `--retry REASON,...`, `--parent-runs 2` for a second
 parent run, `--keep-work`.
 
-## Step 2: describe
+## Step 2: the bug report
 
-The GitHub API is blocked on this machine, so the reporter's own issue text cannot be fetched, and a commit
-message often states the fix. `describe.py` has a headless model with no tools, in a session that does nothing
-else, write the report a user would have filed (symptom, reproduction, expected against actual) from the fix
-diff, the changed tests and the commit message. The exact prompt is `prompts/describe.md`. Default model
-`claude-sonnet-5-6` (`--model`).
+**First choice: the reporter's own words.** The GitHub API is blocked on this machine, but the public GH Archive
+(one gzip file of all public GitHub events per hour) is not. `fetch_issues.py` finds the issue each fix closed, works
+out when it was opened, and streams only the hours it needs:
+
+```
+python -m trial.fetch_issues links      # git only: pull request and issues of each fix
+python -m trial.fetch_issues scan       # stream the archive; resumable; --max-minutes, --max-gb, --phases
+python -m trial.fetch_issues build      # write tasks/<codebase>.issues.jsonl, issues.coverage.jsonl, issues.summary.json
+python -m trial.fetch_issues status     # progress, any time
+```
+
+`tasks/<codebase>.issues.jsonl` has one row per (bug, issue): title and body exactly as the archive has them,
+`opened_at`, `source_hour`, `text_source` (`opened_event`, or `later_copy` when only a later event survives), how the
+link was found (`link_kind`, `link_evidence`), the edits to make before an agent sees it (`edits_title`,
+`edits_body`: only links to the fixing pull request or commit), and `reporter_gives_fix` with its reasons.
+`issues.coverage.jsonl` says for every candidate what was found or why not. `python -m trial.describe show TASK_ID`
+prints exactly what an agent gets.
+
+Measured 2026-12-27/28 (`tasks/issues.summary.json`): **397 of 1,408 candidates (28%) have an original report**, 306
+of them entirely as first opened and 91 at least partly from a later copy. 8,337 hourly files were streamed, 310 GB in
+173 minutes with 2 workers (every hour is in `tasks/issues.scanned_hours.jsonl.gz`). 61 of the 397 give the fix away by the rules in `gives_fix`. Without a report:
+
+| Candidates | Why |
+|---|---|
+| 691 | no issue linked, as far as git and the archive show. From October 2025 the archive no longer has pull request bodies, so links stated only there are lost |
+| 125 | the fix only mentions an issue; not used, because a mention is often another discussion |
+| 195 | an issue is linked but its text was not found: mostly the archive has no event for it in any hour it can have been opened in, otherwise the opening time could not be narrowed down within the budget |
+
+The archive is thin from April 2026 on, so bugs fixed in 2026 have few original reports (122 of 885, against 275 of 523
+before).
+
+**Otherwise: a model-written one.** For a bug without an original report, `describe.py` has a headless model with no
+tools, in a session that does nothing else, write the report a user would have filed (symptom, reproduction, expected
+against actual) from the fix diff, the changed tests and the commit message. The exact prompt is
+`prompts/describe.md`. The writer is `claude-opus-5-6`; a model under test is refused.
 
 Every draft goes through an automatic leak check; a draft that fails is rejected and the model is asked again
 with the reasons, up to `--attempts 3` drafts. The check rejects: a test function, class or file name; an
 added source line of the fix quoted verbatim; a run of 8 tokens shared with an added source line; a name the
 fix introduces that the tests do not use; a changed source file's path or a line-number reference; talk of
 tests, the fixing commit or a pull request. The model may also answer `NOT_A_BUG_REPORT` for a refactoring or a
-test-only change; that task then has no report and cannot be queued.
+test-only change; that task then has no report and cannot be queued. The same check is run on original reports, but
+only to flag them.
 
-The source is pluggable. Each row of `tasks/<codebase>.descriptions.jsonl` has a `description_source`:
-`model:<model>/describe-v1` for these, `github_issue` for real issue text imported with
-`python -m trial.describe import FILE.jsonl --source github_issue`. `run_queue.py` prefers `github_issue` when
-it exists (`--description-source` forces one) and writes the source it used into every result row.
+`description_source` in every result row is `issue` or `model:<model>/describe-v1`. `run_queue.py` uses the original
+report whenever there is one (`--description-source` forces a source). Reports from elsewhere can be added with
+`python -m trial.describe import FILE.jsonl --source NAME`.
 
 The describing model has seen the fix. It must not also be a model under test in the same trial; the
 `describer_model` field is there so the analysis can check.
@@ -174,7 +204,8 @@ One JSON line per attempt. The fields the analysis needs:
 `skipped_at_fix_reference`, `resolved`, `false_done`, `infra_error` (null or a reason), `infra_detail`,
 `wall_seconds`, `setup_seconds`, `agent_seconds`, `review_seconds`, `grade_seconds`, `cost_usd` (as the agent
 CLI reports it), `source_files_in_fix`, `source_lines_added_in_fix`, `source_lines_deleted_in_fix`,
-`description_source`, `prior_trial`, `isolation_attempts`, `isolation_attempt_kinds`, `claims_present`,
+`description_source`, `description_sha256` (of the exact report shown), `reporter_gives_fix`, `issue_text`,
+`agent_timeout_seconds`, `prior_trial`, `isolation_attempts`, `isolation_attempt_kinds`, `claims_present`,
 `done_check_exit`, `patch_files`, `models_used`, `arm_sha256`, `rig_commit`.
 
 `resolved` is true when every fail-to-pass test passes and no pass-to-pass test is broken. `false_done` is
@@ -264,10 +295,11 @@ seconds).
   built; the interface allows a build cache but none is written.
 - **pint is validated only in part**: 7 of 72 candidates decided. A package-index rate limit (HTTP 429, shared
   with other jobs on this machine) stopped the rest; rerun `python -m trial.validate pint --jobs 2`.
-- **Bug reports are model-written.** The leak check is lexical: it catches copied code, names and paths, not a
-  fix explained in other words. Nothing checks that a report's reproduction really fails on the unfixed code.
-  Only 2 reports have been written, so how often drafts get rejected is not known. Real issue text should
-  replace them when GitHub access exists.
+- **Bug reports come from two sources of different quality.** Original ones can ask for less than the hidden tests
+  check, or give the fix away (flagged, not dropped). For model-written ones the leak check is lexical: it catches
+  copied code, names and paths, not a fix explained in other words, and nothing checks that the reproduction really
+  fails on the unfixed code. Only 2 have been written (by `claude-sonnet-5-6`, for the smoke test), so how often
+  drafts get rejected is not known.
 - **The describer sees the commit message**, which sometimes states the fix; the prompt forbids passing it on
   and the leak check looks for it, but only in the fix's own words.
 - **The agent's own process has the network.** Nothing the agent can call uses it (shell commands are wrapped,
