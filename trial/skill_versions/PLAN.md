@@ -40,10 +40,10 @@ the history (commit `dae25d8`). It was never run. The simulation was redone for 
   seaborn). There are 493 candidates, 272 of them in xarray. On 2026-12-28 the validating machines reported 221 validated
   bugs, 105 of them in xarray, and still rising; 219 are usable here (see "left out"). Bugs validated after 28 December
   04:00 UTC are not used (12:00 UTC for the closed codebases). Both times were set before any trial run.
-- **Bug reports** are the main trial's: the reporter's own issue where one was found (178 of the 493 development candidates,
-  36%; 219 of the 915 held-back ones, 24%), otherwise written by `claude-opus-5-6` from the fix
-  and checked by a second call of it (version 2, `trial/ANALYSIS_PLAN.md` section 2). Bugs without a fair report are dropped, so fewer
-  than the counts below may be usable.
+- **Bug reports** are the main trial's (`trial/ANALYSIS_PLAN.md` section 2): the reporter's own issue where one was found (178 of
+  the 493 development candidates, 36%; 219 of the 915 held-back ones, 24%) and the judge passed it, otherwise one written by
+  `claude-opus-5-6` and passed by the same judge. Bugs without a fair report are left out, and so are all but one of the bugs that close the
+  same issue, so fewer than the counts below may be usable.
 - **Closed until the winner is frozen:** networkx, astropy, sympy, sunpy, lmfit-py. No agent runs on them before that, for
   this job or for the main trial, so nobody choosing a version can have seen a result from them. (The exception is the 8 mini-trial runs above, on four
   lmfit-py bugs that are left out of the trial. The other bugs are
@@ -239,9 +239,9 @@ DONEs, never won), and usually find a version that halves false done, if one exi
 - **Work well if false done is rare.** At 5% and 100 bugs, the gate in section 4 stops the search about 3 times in
   4. With 27 hard bugs, the choice rests on about 27 bugs, however often they are repeated.
 - **Speak for other codebases.** xarray may be over half of the bugs. A version can win by suiting xarray.
-- **Separate the skill from the bug report.** An original report often leaves out something the tests check, so part of the
-  false dones measure the report. Hard bugs may be mostly of that kind, and a version could win by suiting them. Original
-  reports are also more common in development (36% of candidates) than in the closed codebases (24%), so the winner is
+- **Separate the skill from the bug report.** Every report must pass the same judge, but where the judge misses something the tests
+  check, a false done still measures the report. Most reports will be written by a model. The share of originals may also
+  differ between development and the closed codebases (36% and 24% of candidates have one, before the judge), so the winner may be
   chosen on a different mix from the one it is tested on. The coordinator accepted this as a stated limit.
 - **Explain why a version won.** The versions differ in many words, not one.
 - **Speak for other makers' agents.** Tuning uses one Claude model and the writers were Claude too. The brief wants

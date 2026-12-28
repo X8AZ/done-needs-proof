@@ -71,6 +71,7 @@ queue comes last, after job 2's search (`skill_versions/PLAN.md`) has frozen its
 `skill_versions/WINNER_FROZEN.json`. Bugs count only if validated by the cut-offs in `config.py`.
 `skill_versions/make_stage.py final` then builds one queue with three arms; `make_queue.py --plan --split held_back` builds
 the two-arm queue only if nothing won, or if the search used another model. At most 600 held-back bugs are used, by hash.
+Of several bugs whose fixes close the same issue, only the first by hash is used; the manifest lists the others.
 Held-back bugs get three repeats of each arm with `claude-sonnet-5-6`; repeat 3 is last and may be left unfinished. 130 of them
 also get `off` and `on` once with `claude-haiku-5-5`. No reviewer arm and no other model is run.
 The queue's order is a fixed hash of each task id, both arms of a bug are adjacent, and repeat 1 of every bug
@@ -356,7 +357,8 @@ seconds).
   3), 7 are too vague for the held-back tests to be a fair check, 5 are fair. One reader's judgement. Since then the
   judge screens originals, and none that fails is used.
 - **The grader trusts the test process.** The agent's code runs inside the pytest process that writes the
-  report; a patch written to fake the report would not be caught.
+  report; a patch written to fake the report would not be caught by it. `ANALYSIS_PLAN.md` section 12 fixes a blind reading of 50
+  resolved patches per arm to look for this.
 - **A run that hits the wall-clock limit is an infra error**, retried, and if it never finishes stays an infra
   error. An agent that loops forever is therefore not counted as a failure; count `timeout` rows separately.
 - **Environments are pinned by date, not byte for byte.** Python packages are resolved with
