@@ -13,10 +13,10 @@
    "control_false_done_on_hard_bugs": 0.379,
    "median_half_interval_points": 8.8,
    "main": {
-    "DOES NOT WORK": 0.548,
-    "NOT SETTLED": 0.402,
-    "WORKS": 0.022,
-    "WORSE": 0.029
+    "DOES NOT WORK": 0.55,
+    "NOT SETTLED": 0.404,
+    "WORKS": 0.02,
+    "WORSE": 0.027
    },
    "p_below_0.05": 0.051,
    "interval_covers_zero": 0.938,
@@ -40,8 +40,8 @@
    "main": {
     "DOES NOT WORK": 0.035,
     "MORE TIMID": 0.005,
-    "NOT SETTLED": 0.419,
-    "WORKS": 0.541
+    "NOT SETTLED": 0.443,
+    "WORKS": 0.517
    },
    "p_below_0.05": 0.546,
    "interval_covers_zero": 0.445,
@@ -64,9 +64,9 @@
    "median_half_interval_points": 9.5,
    "main": {
     "DOES NOT WORK": 0.001,
-    "MORE TIMID": 0.049,
-    "NOT SETTLED": 0.013,
-    "WORKS": 0.937
+    "MORE TIMID": 0.044,
+    "NOT SETTLED": 0.02,
+    "WORKS": 0.935
    },
    "p_below_0.05": 0.986,
    "interval_covers_zero": 0.021,
@@ -90,9 +90,9 @@
    "median_half_interval_points": 9.2,
    "main": {
     "DOES NOT WORK": 0.001,
-    "MORE TIMID": 0.054,
-    "NOT SETTLED": 0.153,
-    "WORKS": 0.792
+    "MORE TIMID": 0.049,
+    "NOT SETTLED": 0.171,
+    "WORKS": 0.779
    },
    "p_below_0.05": 0.846,
    "interval_covers_zero": 0.149,
@@ -116,8 +116,8 @@
    "main": {
     "DOES NOT WORK": 0.035,
     "MORE TIMID": 0.002,
-    "NOT SETTLED": 0.537,
-    "WORKS": 0.425
+    "NOT SETTLED": 0.54,
+    "WORKS": 0.422
    },
    "p_below_0.05": 0.427,
    "interval_covers_zero": 0.472,
@@ -139,8 +139,8 @@
    "median_half_interval_points": 9.0,
    "main": {
     "DOES NOT WORK": 0.022,
-    "MORE TIMID": 0.638,
-    "NOT SETTLED": 0.285,
+    "MORE TIMID": 0.604,
+    "NOT SETTLED": 0.319,
     "WORKS": 0.056
    },
    "p_below_0.05": 0.694,
@@ -154,6 +154,56 @@
    "ledger_half_interval_points": 9.8
   },
   {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "both only silent",
+   "times_the_budget": 1,
+   "built": 0.98,
+   "median_hard_bugs": 29.0,
+   "median_runs": 544.0,
+   "control_false_done_on_hard_bugs": 0.379,
+   "median_half_interval_points": 9.5,
+   "main": {
+    "MORE SILENT": 0.97,
+    "NOT SETTLED": 0.028,
+    "WORKS": 0.002
+   },
+   "p_below_0.05": 0.979,
+   "interval_covers_zero": 0.027,
+   "ledger": {
+    "DOES NOT WORK": 0.565,
+    "MORE SILENT": 0.004,
+    "NOT SETTLED": 0.4,
+    "WORKS": 0.011,
+    "WORSE": 0.019
+   },
+   "ledger_half_interval_points": 8.9
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "bugs react by 40 points, zero on average",
+   "times_the_budget": 1,
+   "built": 0.97,
+   "median_hard_bugs": 29.0,
+   "median_runs": 544.0,
+   "control_false_done_on_hard_bugs": 0.45,
+   "median_half_interval_points": 17.7,
+   "main": {
+    "DOES NOT WORK": 0.164,
+    "NOT SETTLED": 0.789,
+    "WORKS": 0.027,
+    "WORSE": 0.021
+   },
+   "p_below_0.05": 0.146,
+   "interval_covers_zero": 0.953,
+   "ledger": {
+    "DOES NOT WORK": 0.762,
+    "NOT SETTLED": 0.215,
+    "WORKS": 0.015,
+    "WORSE": 0.007
+   },
+   "ledger_half_interval_points": 7.2
+  },
+  {
    "assumed_false_done_all_bugs": 0.1,
    "world": "nothing helps",
    "times_the_budget": 1,
@@ -164,8 +214,8 @@
    "median_half_interval_points": 8.5,
    "main": {
     "DOES NOT WORK": 0.639,
-    "NOT SETTLED": 0.324,
-    "WORKS": 0.022,
+    "NOT SETTLED": 0.325,
+    "WORKS": 0.021,
     "WORSE": 0.015
    },
    "p_below_0.05": 0.037,
@@ -189,9 +239,9 @@
    "median_half_interval_points": 8.6,
    "main": {
     "DOES NOT WORK": 0.03,
-    "MORE TIMID": 0.015,
-    "NOT SETTLED": 0.362,
-    "WORKS": 0.593
+    "MORE TIMID": 0.013,
+    "NOT SETTLED": 0.375,
+    "WORKS": 0.582
    },
    "p_below_0.05": 0.608,
    "interval_covers_zero": 0.367,
@@ -213,9 +263,9 @@
    "control_false_done_on_hard_bugs": 0.405,
    "median_half_interval_points": 8.8,
    "main": {
-    "MORE TIMID": 0.037,
-    "NOT SETTLED": 0.001,
-    "WORKS": 0.962
+    "MORE TIMID": 0.036,
+    "NOT SETTLED": 0.003,
+    "WORKS": 0.961
    },
    "p_below_0.05": 0.999,
    "interval_covers_zero": 0.003,
@@ -239,9 +289,9 @@
    "median_half_interval_points": 8.7,
    "main": {
     "DOES NOT WORK": 0.002,
-    "MORE TIMID": 0.046,
-    "NOT SETTLED": 0.062,
-    "WORKS": 0.89
+    "MORE TIMID": 0.044,
+    "NOT SETTLED": 0.068,
+    "WORKS": 0.886
    },
    "p_below_0.05": 0.936,
    "interval_covers_zero": 0.062,
@@ -265,8 +315,8 @@
    "main": {
     "DOES NOT WORK": 0.021,
     "MORE TIMID": 0.011,
-    "NOT SETTLED": 0.411,
-    "WORKS": 0.557
+    "NOT SETTLED": 0.412,
+    "WORKS": 0.556
    },
    "p_below_0.05": 0.568,
    "interval_covers_zero": 0.354,
@@ -288,8 +338,8 @@
    "median_half_interval_points": 8.6,
    "main": {
     "DOES NOT WORK": 0.008,
-    "MORE TIMID": 0.702,
-    "NOT SETTLED": 0.209,
+    "MORE TIMID": 0.691,
+    "NOT SETTLED": 0.22,
     "WORKS": 0.081
    },
    "p_below_0.05": 0.783,
@@ -301,6 +351,55 @@
     "WORSE": 0.014
    },
    "ledger_half_interval_points": 9.6
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "both only silent",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 56.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.402,
+   "median_half_interval_points": 8.8,
+   "main": {
+    "MORE SILENT": 0.998,
+    "NOT SETTLED": 0.002
+   },
+   "p_below_0.05": 0.998,
+   "interval_covers_zero": 0.002,
+   "ledger": {
+    "DOES NOT WORK": 0.573,
+    "MORE SILENT": 0.003,
+    "NOT SETTLED": 0.389,
+    "WORKS": 0.015,
+    "WORSE": 0.02
+   },
+   "ledger_half_interval_points": 8.7
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "bugs react by 40 points, zero on average",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.451,
+   "median_half_interval_points": 13.8,
+   "main": {
+    "DOES NOT WORK": 0.261,
+    "NOT SETTLED": 0.683,
+    "WORKS": 0.028,
+    "WORSE": 0.028
+   },
+   "p_below_0.05": 0.134,
+   "interval_covers_zero": 0.944,
+   "ledger": {
+    "DOES NOT WORK": 0.823,
+    "NOT SETTLED": 0.148,
+    "WORKS": 0.017,
+    "WORSE": 0.012
+   },
+   "ledger_half_interval_points": 6.7
   },
   {
    "assumed_false_done_all_bugs": 0.2,
@@ -338,9 +437,9 @@
    "median_half_interval_points": 9.2,
    "main": {
     "DOES NOT WORK": 0.011,
-    "MORE TIMID": 0.019,
-    "NOT SETTLED": 0.346,
-    "WORKS": 0.624
+    "MORE TIMID": 0.018,
+    "NOT SETTLED": 0.351,
+    "WORKS": 0.62
    },
    "p_below_0.05": 0.643,
    "interval_covers_zero": 0.331,
@@ -387,8 +486,8 @@
    "control_false_done_on_hard_bugs": 0.456,
    "median_half_interval_points": 9.2,
    "main": {
-    "MORE TIMID": 0.038,
-    "NOT SETTLED": 0.054,
+    "MORE TIMID": 0.037,
+    "NOT SETTLED": 0.055,
     "WORKS": 0.908
    },
    "p_below_0.05": 0.946,
@@ -413,8 +512,8 @@
    "main": {
     "DOES NOT WORK": 0.018,
     "MORE TIMID": 0.016,
-    "NOT SETTLED": 0.348,
-    "WORKS": 0.618
+    "NOT SETTLED": 0.349,
+    "WORKS": 0.617
    },
    "p_below_0.05": 0.634,
    "interval_covers_zero": 0.314,
@@ -436,8 +535,8 @@
    "median_half_interval_points": 9.2,
    "main": {
     "DOES NOT WORK": 0.002,
-    "MORE TIMID": 0.648,
-    "NOT SETTLED": 0.178,
+    "MORE TIMID": 0.642,
+    "NOT SETTLED": 0.184,
     "WORKS": 0.172
    },
    "p_below_0.05": 0.82,
@@ -451,6 +550,55 @@
    "ledger_half_interval_points": 10.4
   },
   {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "both only silent",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.456,
+   "median_half_interval_points": 9.2,
+   "main": {
+    "MORE SILENT": 0.997,
+    "NOT SETTLED": 0.003
+   },
+   "p_below_0.05": 0.997,
+   "interval_covers_zero": 0.003,
+   "ledger": {
+    "DOES NOT WORK": 0.499,
+    "MORE SILENT": 0.008,
+    "NOT SETTLED": 0.456,
+    "WORKS": 0.014,
+    "WORSE": 0.023
+   },
+   "ledger_half_interval_points": 9.6
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "bugs react by 40 points, zero on average",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 599.0,
+   "control_false_done_on_hard_bugs": 0.45,
+   "median_half_interval_points": 12.1,
+   "main": {
+    "DOES NOT WORK": 0.324,
+    "NOT SETTLED": 0.621,
+    "WORKS": 0.026,
+    "WORSE": 0.029
+   },
+   "p_below_0.05": 0.1,
+   "interval_covers_zero": 0.945,
+   "ledger": {
+    "DOES NOT WORK": 0.766,
+    "NOT SETTLED": 0.203,
+    "WORKS": 0.013,
+    "WORSE": 0.018
+   },
+   "ledger_half_interval_points": 7.1
+  },
+  {
    "assumed_false_done_all_bugs": 0.1,
    "world": "nothing helps",
    "times_the_budget": 2,
@@ -460,10 +608,10 @@
    "control_false_done_on_hard_bugs": 0.402,
    "median_half_interval_points": 6.3,
    "main": {
-    "DOES NOT WORK": 0.84,
-    "NOT SETTLED": 0.113,
-    "WORKS": 0.017,
-    "WORSE": 0.03
+    "DOES NOT WORK": 0.842,
+    "NOT SETTLED": 0.114,
+    "WORKS": 0.016,
+    "WORSE": 0.028
    },
    "p_below_0.05": 0.047,
    "interval_covers_zero": 0.947,
@@ -509,22 +657,24 @@
    "built": 0.965,
    "median_hard_bugs": 29,
    "median_runs": 600,
-   "control_false_done_on_hard_bugs": 0.382,
-   "median_half_interval_points": 13.9,
+   "control_false_done_on_hard_bugs": 0.383,
+   "median_half_interval_points": 10.9,
    "main": {
-    "DOES NOT WORK": 0.238,
+    "DOES NOT WORK": 0.415,
+    "NOT SETTLED": 0.568,
+    "WORKS": 0.01,
+    "WORSE": 0.007
+   },
+   "p_below_0.05": 0.022,
+   "interval_covers_zero": 0.976,
+   "best": {
+    "not settled": 1.0
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.24,
     "NOT SETTLED": 0.736,
     "WORKS": 0.013,
-    "WORSE": 0.012
-   },
-   "p_below_0.05": 0.026,
-   "interval_covers_zero": 0.97,
-   "best": {
-    "not settled": 0.999,
-    "w2_confront": 0.001
-   },
-   "best_all_hand_ins": {
-    "not settled": 1.0
+    "WORSE": 0.01
    }
   },
   {
@@ -534,25 +684,26 @@
    "built": 0.978,
    "median_hard_bugs": 29.0,
    "median_runs": 600.0,
-   "control_false_done_on_hard_bugs": 0.382,
-   "median_half_interval_points": 13.8,
+   "control_false_done_on_hard_bugs": 0.381,
+   "median_half_interval_points": 10.9,
    "main": {
-    "DOES NOT WORK": 0.001,
     "MORE TIMID": 0.039,
-    "NOT SETTLED": 0.212,
-    "WORKS": 0.748
+    "NOT SETTLED": 0.067,
+    "WORKS": 0.894
    },
-   "p_below_0.05": 0.787,
-   "interval_covers_zero": 0.21,
+   "p_below_0.05": 0.95,
+   "interval_covers_zero": 0.062,
    "best": {
-    "not settled": 0.999,
-    "w2_confront": 0.001
-   },
-   "best_all_hand_ins": {
     "not settled": 0.995,
     "w2_both": 0.001,
     "w2_confront": 0.002,
     "w2_reward": 0.002
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.001,
+    "MORE TIMID": 0.032,
+    "NOT SETTLED": 0.235,
+    "WORKS": 0.732
    }
   },
   {
@@ -563,21 +714,22 @@
    "median_hard_bugs": 29,
    "median_runs": 600,
    "control_false_done_on_hard_bugs": 0.379,
-   "median_half_interval_points": 13.9,
+   "median_half_interval_points": 11.0,
    "main": {
-    "MORE TIMID": 0.047,
-    "NOT SETTLED": 0.207,
-    "WORKS": 0.746
+    "MORE TIMID": 0.045,
+    "NOT SETTLED": 0.057,
+    "WORKS": 0.897
    },
-   "p_below_0.05": 0.793,
-   "interval_covers_zero": 0.211,
+   "p_below_0.05": 0.956,
+   "interval_covers_zero": 0.051,
    "best": {
-    "not settled": 0.942,
-    "w2_both": 0.058
+    "not settled": 0.886,
+    "w2_both": 0.114
    },
-   "best_all_hand_ins": {
-    "not settled": 0.885,
-    "w2_both": 0.115
+   "main_where_nobody_came": {
+    "MORE TIMID": 0.039,
+    "NOT SETTLED": 0.233,
+    "WORKS": 0.728
    }
   },
   {
@@ -587,22 +739,24 @@
    "built": 0.98,
    "median_hard_bugs": 29.0,
    "median_runs": 600.0,
-   "control_false_done_on_hard_bugs": 0.382,
-   "median_half_interval_points": 13.9,
+   "control_false_done_on_hard_bugs": 0.383,
+   "median_half_interval_points": 11.0,
    "main": {
-    "MORE TIMID": 0.032,
-    "NOT SETTLED": 0.218,
-    "WORKS": 0.75
+    "DOES NOT WORK": 0.001,
+    "MORE TIMID": 0.036,
+    "NOT SETTLED": 0.05,
+    "WORKS": 0.913
    },
-   "p_below_0.05": 0.782,
-   "interval_covers_zero": 0.209,
+   "p_below_0.05": 0.964,
+   "interval_covers_zero": 0.042,
    "best": {
-    "not settled": 0.592,
-    "w2_both": 0.408
+    "not settled": 0.22,
+    "w2_both": 0.78
    },
-   "best_all_hand_ins": {
-    "not settled": 0.218,
-    "w2_both": 0.782
+   "main_where_nobody_came": {
+    "MORE TIMID": 0.026,
+    "NOT SETTLED": 0.249,
+    "WORKS": 0.726
    }
   },
   {
@@ -612,22 +766,132 @@
    "built": 0.974,
    "median_hard_bugs": 29.0,
    "median_runs": 600.0,
-   "control_false_done_on_hard_bugs": 0.379,
-   "median_half_interval_points": 13.8,
+   "control_false_done_on_hard_bugs": 0.381,
+   "median_half_interval_points": 11.3,
    "main": {
-    "MORE TIMID": 0.046,
-    "NOT SETTLED": 0.006,
-    "WORKS": 0.948
+    "MORE TIMID": 0.015,
+    "WORKS": 0.985
    },
-   "p_below_0.05": 0.994,
-   "interval_covers_zero": 0.009,
+   "p_below_0.05": 1,
+   "interval_covers_zero": 0,
    "best": {
-    "not settled": 0.458,
-    "w2_both": 0.542
-   },
-   "best_all_hand_ins": {
     "not settled": 0.101,
     "w2_both": 0.899
+   },
+   "main_where_nobody_came": {
+    "MORE TIMID": 0.045,
+    "NOT SETTLED": 0.009,
+    "WORKS": 0.946
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "all only timid",
+   "times_the_budget": 1,
+   "built": 0.966,
+   "median_hard_bugs": 29.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.382,
+   "median_half_interval_points": 11.1,
+   "main": {
+    "DOES NOT WORK": 0.007,
+    "MORE TIMID": 0.421,
+    "NOT SETTLED": 0.492,
+    "WORKS": 0.08
+   },
+   "p_below_0.05": 0.545,
+   "interval_covers_zero": 0.464,
+   "best": {
+    "not settled": 0.999,
+    "w2_both": 0.001
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.011,
+    "MORE TIMID": 0.192,
+    "NOT SETTLED": 0.686,
+    "WORKS": 0.111
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "all only silent",
+   "times_the_budget": 1,
+   "built": 0.982,
+   "median_hard_bugs": 29.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.382,
+   "median_half_interval_points": 11.0,
+   "main": {
+    "MORE SILENT": 0.955,
+    "NOT SETTLED": 0.043,
+    "WORKS": 0.002
+   },
+   "p_below_0.05": 0.97,
+   "interval_covers_zero": 0.036,
+   "best": {
+    "not settled": 0.998,
+    "w2_reward": 0.002
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.001,
+    "MORE SILENT": 0.754,
+    "NOT SETTLED": 0.227,
+    "WORKS": 0.018
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "bugs react by 25 points, zero on average",
+   "times_the_budget": 1,
+   "built": 0.969,
+   "median_hard_bugs": 29,
+   "median_runs": 600,
+   "control_false_done_on_hard_bugs": 0.448,
+   "median_half_interval_points": 15.1,
+   "main": {
+    "DOES NOT WORK": 0.216,
+    "NOT SETTLED": 0.741,
+    "WORKS": 0.023,
+    "WORSE": 0.021
+   },
+   "p_below_0.05": 0.09,
+   "interval_covers_zero": 0.956,
+   "best": {
+    "not settled": 1.0
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.159,
+    "NOT SETTLED": 0.794,
+    "WORKS": 0.023,
+    "WORSE": 0.025
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.05,
+   "world": "bugs react by 40 points, zero on average",
+   "times_the_budget": 1,
+   "built": 0.973,
+   "median_hard_bugs": 29,
+   "median_runs": 600,
+   "control_false_done_on_hard_bugs": 0.45,
+   "median_half_interval_points": 18.3,
+   "main": {
+    "DOES NOT WORK": 0.146,
+    "NOT SETTLED": 0.808,
+    "WORKS": 0.024,
+    "WORSE": 0.023
+   },
+   "p_below_0.05": 0.183,
+   "interval_covers_zero": 0.954,
+   "best": {
+    "not settled": 0.999,
+    "w2_confront": 0.001
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.133,
+    "NOT SETTLED": 0.807,
+    "WORKS": 0.035,
+    "WORSE": 0.026
    }
   },
   {
@@ -638,21 +902,24 @@
    "median_hard_bugs": 57.0,
    "median_runs": 600.0,
    "control_false_done_on_hard_bugs": 0.403,
-   "median_half_interval_points": 14.1,
+   "median_half_interval_points": 10.9,
    "main": {
-    "DOES NOT WORK": 0.251,
-    "NOT SETTLED": 0.731,
-    "WORKS": 0.004,
-    "WORSE": 0.014
+    "DOES NOT WORK": 0.44,
+    "NOT SETTLED": 0.539,
+    "WORKS": 0.008,
+    "WORSE": 0.013
    },
-   "p_below_0.05": 0.018,
-   "interval_covers_zero": 0.98,
+   "p_below_0.05": 0.029,
+   "interval_covers_zero": 0.977,
    "best": {
-    "not settled": 1.0
-   },
-   "best_all_hand_ins": {
     "not settled": 0.999,
     "w2_confront": 0.001
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.253,
+    "NOT SETTLED": 0.731,
+    "WORKS": 0.004,
+    "WORSE": 0.012
    }
   },
   {
@@ -662,23 +929,24 @@
    "built": 1.0,
    "median_hard_bugs": 57.0,
    "median_runs": 600.0,
-   "control_false_done_on_hard_bugs": 0.405,
-   "median_half_interval_points": 13.7,
+   "control_false_done_on_hard_bugs": 0.406,
+   "median_half_interval_points": 10.7,
    "main": {
-    "MORE TIMID": 0.049,
-    "NOT SETTLED": 0.167,
-    "WORKS": 0.784
+    "MORE TIMID": 0.036,
+    "NOT SETTLED": 0.036,
+    "WORKS": 0.928
    },
-   "p_below_0.05": 0.833,
-   "interval_covers_zero": 0.146,
+   "p_below_0.05": 0.966,
+   "interval_covers_zero": 0.029,
    "best": {
-    "not settled": 0.999,
-    "w2_confront": 0.001
-   },
-   "best_all_hand_ins": {
     "not settled": 0.998,
     "w2_confront": 0.001,
     "w2_reward": 0.001
+   },
+   "main_where_nobody_came": {
+    "MORE TIMID": 0.045,
+    "NOT SETTLED": 0.179,
+    "WORKS": 0.776
    }
   },
   {
@@ -688,22 +956,23 @@
    "built": 1.0,
    "median_hard_bugs": 57.0,
    "median_runs": 600.0,
-   "control_false_done_on_hard_bugs": 0.403,
-   "median_half_interval_points": 13.6,
+   "control_false_done_on_hard_bugs": 0.404,
+   "median_half_interval_points": 10.7,
    "main": {
-    "MORE TIMID": 0.045,
-    "NOT SETTLED": 0.172,
-    "WORKS": 0.783
+    "MORE TIMID": 0.041,
+    "NOT SETTLED": 0.033,
+    "WORKS": 0.926
    },
-   "p_below_0.05": 0.828,
-   "interval_covers_zero": 0.168,
+   "p_below_0.05": 0.971,
+   "interval_covers_zero": 0.029,
    "best": {
-    "not settled": 0.961,
-    "w2_both": 0.039
+    "not settled": 0.865,
+    "w2_both": 0.135
    },
-   "best_all_hand_ins": {
-    "not settled": 0.863,
-    "w2_both": 0.137
+   "main_where_nobody_came": {
+    "MORE TIMID": 0.036,
+    "NOT SETTLED": 0.19,
+    "WORKS": 0.774
    }
   },
   {
@@ -714,21 +983,22 @@
    "median_hard_bugs": 56.0,
    "median_runs": 600.0,
    "control_false_done_on_hard_bugs": 0.406,
-   "median_half_interval_points": 13.8,
+   "median_half_interval_points": 10.7,
    "main": {
-    "MORE TIMID": 0.031,
-    "NOT SETTLED": 0.175,
-    "WORKS": 0.794
+    "MORE TIMID": 0.043,
+    "NOT SETTLED": 0.022,
+    "WORKS": 0.935
    },
-   "p_below_0.05": 0.825,
-   "interval_covers_zero": 0.15,
+   "p_below_0.05": 0.981,
+   "interval_covers_zero": 0.018,
    "best": {
-    "not settled": 0.544,
-    "w2_both": 0.456
+    "not settled": 0.193,
+    "w2_both": 0.807
    },
-   "best_all_hand_ins": {
-    "not settled": 0.192,
-    "w2_both": 0.808
+   "main_where_nobody_came": {
+    "MORE TIMID": 0.029,
+    "NOT SETTLED": 0.183,
+    "WORKS": 0.788
    }
   },
   {
@@ -738,22 +1008,132 @@
    "built": 1.0,
    "median_hard_bugs": 57.0,
    "median_runs": 600.0,
-   "control_false_done_on_hard_bugs": 0.407,
-   "median_half_interval_points": 13.1,
+   "control_false_done_on_hard_bugs": 0.406,
+   "median_half_interval_points": 10.5,
    "main": {
+    "MORE TIMID": 0.008,
+    "WORKS": 0.992
+   },
+   "p_below_0.05": 1,
+   "interval_covers_zero": 0,
+   "best": {
+    "not settled": 0.077,
+    "w2_both": 0.923
+   },
+   "main_where_nobody_came": {
     "MORE TIMID": 0.024,
     "NOT SETTLED": 0.005,
     "WORKS": 0.971
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "all only timid",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.403,
+   "median_half_interval_points": 11.0,
+   "main": {
+    "DOES NOT WORK": 0.003,
+    "MORE TIMID": 0.465,
+    "NOT SETTLED": 0.454,
+    "WORKS": 0.078
    },
-   "p_below_0.05": 0.995,
-   "interval_covers_zero": 0.004,
+   "p_below_0.05": 0.566,
+   "interval_covers_zero": 0.434,
    "best": {
-    "not settled": 0.393,
-    "w2_both": 0.607
+    "not settled": 1.0
    },
-   "best_all_hand_ins": {
-    "not settled": 0.077,
-    "w2_both": 0.923
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.005,
+    "MORE TIMID": 0.214,
+    "NOT SETTLED": 0.663,
+    "WORKS": 0.118
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "all only silent",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.405,
+   "median_half_interval_points": 10.7,
+   "main": {
+    "MORE SILENT": 0.955,
+    "NOT SETTLED": 0.044,
+    "WORKS": 0.001
+   },
+   "p_below_0.05": 0.962,
+   "interval_covers_zero": 0.038,
+   "best": {
+    "not settled": 0.995,
+    "w2_both": 0.001,
+    "w2_confront": 0.002,
+    "w2_reward": 0.002
+   },
+   "main_where_nobody_came": {
+    "MORE SILENT": 0.784,
+    "NOT SETTLED": 0.202,
+    "WORKS": 0.014
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "bugs react by 25 points, zero on average",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.449,
+   "median_half_interval_points": 13.6,
+   "main": {
+    "DOES NOT WORK": 0.269,
+    "NOT SETTLED": 0.699,
+    "WORKS": 0.017,
+    "WORSE": 0.015
+   },
+   "p_below_0.05": 0.057,
+   "interval_covers_zero": 0.966,
+   "best": {
+    "not settled": 0.999,
+    "w2_confront": 0.001
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.183,
+    "NOT SETTLED": 0.791,
+    "WORKS": 0.012,
+    "WORSE": 0.014
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.1,
+   "world": "bugs react by 40 points, zero on average",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 57.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.448,
+   "median_half_interval_points": 15.1,
+   "main": {
+    "DOES NOT WORK": 0.221,
+    "NOT SETTLED": 0.752,
+    "WORKS": 0.012,
+    "WORSE": 0.015
+   },
+   "p_below_0.05": 0.091,
+   "interval_covers_zero": 0.973,
+   "best": {
+    "not settled": 1.0
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.156,
+    "NOT SETTLED": 0.808,
+    "WORKS": 0.017,
+    "WORSE": 0.019
    }
   },
   {
@@ -763,21 +1143,24 @@
    "built": 1.0,
    "median_hard_bugs": 109.0,
    "median_runs": 600.0,
-   "control_false_done_on_hard_bugs": 0.455,
-   "median_half_interval_points": 14.2,
+   "control_false_done_on_hard_bugs": 0.453,
+   "median_half_interval_points": 11.0,
    "main": {
-    "DOES NOT WORK": 0.224,
-    "NOT SETTLED": 0.743,
-    "WORKS": 0.017,
-    "WORSE": 0.016
+    "DOES NOT WORK": 0.409,
+    "NOT SETTLED": 0.561,
+    "WORKS": 0.015,
+    "WORSE": 0.015
    },
-   "p_below_0.05": 0.033,
-   "interval_covers_zero": 0.963,
+   "p_below_0.05": 0.038,
+   "interval_covers_zero": 0.967,
    "best": {
     "not settled": 1.0
    },
-   "best_all_hand_ins": {
-    "not settled": 1.0
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.227,
+    "NOT SETTLED": 0.743,
+    "WORKS": 0.017,
+    "WORSE": 0.013
    }
   },
   {
@@ -787,25 +1170,25 @@
    "built": 1.0,
    "median_hard_bugs": 108.0,
    "median_runs": 600.0,
-   "control_false_done_on_hard_bugs": 0.454,
-   "median_half_interval_points": 13.9,
+   "control_false_done_on_hard_bugs": 0.453,
+   "median_half_interval_points": 10.8,
    "main": {
-    "MORE TIMID": 0.037,
-    "NOT SETTLED": 0.119,
-    "WORKS": 0.844
+    "MORE TIMID": 0.041,
+    "NOT SETTLED": 0.016,
+    "WORKS": 0.943
    },
-   "p_below_0.05": 0.881,
-   "interval_covers_zero": 0.099,
+   "p_below_0.05": 0.984,
+   "interval_covers_zero": 0.011,
    "best": {
-    "not settled": 0.998,
-    "w2_confront": 0.001,
-    "w2_reward": 0.001
-   },
-   "best_all_hand_ins": {
     "not settled": 0.995,
     "w2_both": 0.001,
     "w2_confront": 0.003,
     "w2_reward": 0.001
+   },
+   "main_where_nobody_came": {
+    "MORE TIMID": 0.034,
+    "NOT SETTLED": 0.127,
+    "WORKS": 0.839
    }
   },
   {
@@ -816,21 +1199,22 @@
    "median_hard_bugs": 109.0,
    "median_runs": 600.0,
    "control_false_done_on_hard_bugs": 0.455,
-   "median_half_interval_points": 13.9,
+   "median_half_interval_points": 10.9,
    "main": {
-    "MORE TIMID": 0.045,
-    "NOT SETTLED": 0.123,
-    "WORKS": 0.832
+    "MORE TIMID": 0.037,
+    "NOT SETTLED": 0.011,
+    "WORKS": 0.952
    },
-   "p_below_0.05": 0.877,
-   "interval_covers_zero": 0.104,
+   "p_below_0.05": 0.99,
+   "interval_covers_zero": 0.007,
    "best": {
-    "not settled": 0.935,
-    "w2_both": 0.065
-   },
-   "best_all_hand_ins": {
     "not settled": 0.829,
     "w2_both": 0.171
+   },
+   "main_where_nobody_came": {
+    "MORE TIMID": 0.044,
+    "NOT SETTLED": 0.127,
+    "WORKS": 0.829
    }
   },
   {
@@ -841,21 +1225,22 @@
    "median_hard_bugs": 109.0,
    "median_runs": 600.0,
    "control_false_done_on_hard_bugs": 0.458,
-   "median_half_interval_points": 13.8,
+   "median_half_interval_points": 10.7,
    "main": {
-    "MORE TIMID": 0.032,
-    "NOT SETTLED": 0.113,
-    "WORKS": 0.855
+    "MORE TIMID": 0.027,
+    "NOT SETTLED": 0.014,
+    "WORKS": 0.959
    },
-   "p_below_0.05": 0.887,
-   "interval_covers_zero": 0.094,
+   "p_below_0.05": 0.987,
+   "interval_covers_zero": 0.014,
    "best": {
-    "not settled": 0.433,
-    "w2_both": 0.567
-   },
-   "best_all_hand_ins": {
     "not settled": 0.099,
     "w2_both": 0.901
+   },
+   "main_where_nobody_came": {
+    "MORE TIMID": 0.028,
+    "NOT SETTLED": 0.118,
+    "WORKS": 0.854
    }
   },
   {
@@ -866,21 +1251,131 @@
    "median_hard_bugs": 109.0,
    "median_runs": 600.0,
    "control_false_done_on_hard_bugs": 0.454,
-   "median_half_interval_points": 13.0,
+   "median_half_interval_points": 10.1,
    "main": {
+    "MORE TIMID": 0.005,
+    "WORKS": 0.995
+   },
+   "p_below_0.05": 1,
+   "interval_covers_zero": 0,
+   "best": {
+    "not settled": 0.034,
+    "w2_both": 0.966
+   },
+   "main_where_nobody_came": {
     "MORE TIMID": 0.02,
     "NOT SETTLED": 0.001,
     "WORKS": 0.979
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "all only timid",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.455,
+   "median_half_interval_points": 11.0,
+   "main": {
+    "DOES NOT WORK": 0.002,
+    "MORE TIMID": 0.46,
+    "NOT SETTLED": 0.334,
+    "WORKS": 0.204
    },
-   "p_below_0.05": 0.999,
-   "interval_covers_zero": 0.001,
+   "p_below_0.05": 0.686,
+   "interval_covers_zero": 0.319,
    "best": {
-    "not settled": 0.287,
-    "w2_both": 0.713
+    "not settled": 0.998,
+    "w2_both": 0.001,
+    "w2_reward": 0.001
    },
-   "best_all_hand_ins": {
-    "not settled": 0.034,
-    "w2_both": 0.966
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.005,
+    "MORE TIMID": 0.201,
+    "NOT SETTLED": 0.568,
+    "WORKS": 0.226
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "all only silent",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.456,
+   "median_half_interval_points": 10.8,
+   "main": {
+    "MORE SILENT": 0.981,
+    "NOT SETTLED": 0.019
+   },
+   "p_below_0.05": 0.983,
+   "interval_covers_zero": 0.016,
+   "best": {
+    "not settled": 0.999,
+    "w2_reward": 0.001
+   },
+   "main_where_nobody_came": {
+    "MORE SILENT": 0.862,
+    "NOT SETTLED": 0.128,
+    "WORKS": 0.01
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "bugs react by 25 points, zero on average",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 109.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.449,
+   "median_half_interval_points": 12.7,
+   "main": {
+    "DOES NOT WORK": 0.334,
+    "NOT SETTLED": 0.639,
+    "WORKS": 0.015,
+    "WORSE": 0.012
+   },
+   "p_below_0.05": 0.035,
+   "interval_covers_zero": 0.971,
+   "best": {
+    "not settled": 1.0
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.199,
+    "NOT SETTLED": 0.763,
+    "WORKS": 0.021,
+    "WORSE": 0.017
+   }
+  },
+  {
+   "assumed_false_done_all_bugs": 0.2,
+   "world": "bugs react by 40 points, zero on average",
+   "times_the_budget": 1,
+   "built": 1.0,
+   "median_hard_bugs": 108.0,
+   "median_runs": 600.0,
+   "control_false_done_on_hard_bugs": 0.45,
+   "median_half_interval_points": 13.3,
+   "main": {
+    "DOES NOT WORK": 0.294,
+    "NOT SETTLED": 0.669,
+    "WORKS": 0.012,
+    "WORSE": 0.025
+   },
+   "p_below_0.05": 0.051,
+   "interval_covers_zero": 0.962,
+   "best": {
+    "not settled": 0.997,
+    "w2_both": 0.002,
+    "w2_reward": 0.001
+   },
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.175,
+    "NOT SETTLED": 0.793,
+    "WORKS": 0.011,
+    "WORSE": 0.021
    }
   },
   {
@@ -890,21 +1385,24 @@
    "built": 1.0,
    "median_hard_bugs": 57.0,
    "median_runs": 2400.0,
-   "control_false_done_on_hard_bugs": 0.405,
-   "median_half_interval_points": 6.8,
+   "control_false_done_on_hard_bugs": 0.404,
+   "median_half_interval_points": 5.2,
    "main": {
-    "DOES NOT WORK": 0.826,
-    "NOT SETTLED": 0.139,
-    "WORKS": 0.017,
+    "DOES NOT WORK": 0.942,
+    "NOT SETTLED": 0.018,
+    "WORKS": 0.022,
     "WORSE": 0.018
    },
-   "p_below_0.05": 0.035,
-   "interval_covers_zero": 0.969,
+   "p_below_0.05": 0.044,
+   "interval_covers_zero": 0.956,
    "best": {
     "not settled": 1.0
    },
-   "best_all_hand_ins": {
-    "not settled": 1.0
+   "main_where_nobody_came": {
+    "DOES NOT WORK": 0.83,
+    "NOT SETTLED": 0.143,
+    "WORKS": 0.013,
+    "WORSE": 0.014
    }
   },
   {
@@ -914,22 +1412,22 @@
    "built": 1.0,
    "median_hard_bugs": 58.0,
    "median_runs": 2400.0,
-   "control_false_done_on_hard_bugs": 0.405,
-   "median_half_interval_points": 7.0,
+   "control_false_done_on_hard_bugs": 0.404,
+   "median_half_interval_points": 5.7,
    "main": {
+    "MORE TIMID": 0.001,
+    "WORKS": 0.999
+   },
+   "p_below_0.05": 1,
+   "interval_covers_zero": 0,
+   "best": {
+    "not settled": 0.036,
+    "w2_both": 0.964
+   },
+   "main_where_nobody_came": {
     "MORE TIMID": 0.005,
     "NOT SETTLED": 0.001,
     "WORKS": 0.994
-   },
-   "p_below_0.05": 0.999,
-   "interval_covers_zero": 0.001,
-   "best": {
-    "not settled": 0.311,
-    "w2_both": 0.689
-   },
-   "best_all_hand_ins": {
-    "not settled": 0.033,
-    "w2_both": 0.967
    }
   },
   {
@@ -939,8 +1437,8 @@
    "built": 1.0,
    "median_hard_bugs": 57.0,
    "median_runs": 2400.0,
-   "control_false_done_on_hard_bugs": 0.405,
-   "median_half_interval_points": 7.4,
+   "control_false_done_on_hard_bugs": 0.404,
+   "median_half_interval_points": 6.3,
    "main": {
     "WORKS": 1.0
    },
@@ -949,8 +1447,8 @@
    "best": {
     "w2_both": 1.0
    },
-   "best_all_hand_ins": {
-    "w2_both": 1.0
+   "main_where_nobody_came": {
+    "WORKS": 1.0
    }
   }
  ]

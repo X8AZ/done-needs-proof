@@ -14,7 +14,9 @@ all arms of a series (question 2) are on one machine.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
+import itertools
 import json
 import sys
 from collections import Counter
@@ -84,25 +86,33 @@ def shares(sizes: dict[str, int], total: int) -> dict[str, int]:
     return out
 
 
-def draw_series(bugs: list[str], files: dict[str, set], count: int, length: int, tag: str) -> list[list[str]]:
-    """`count` lists of `length` different bugs. Every bug is used once before any is used again. Two bugs whose fixes touch the same
-    source file are kept out of one series where that is possible: what a visit shows about one could help with the other."""
+def related(a: str, b: str, traits: dict[str, dict], kinds) -> bool:
+    return any(traits.get(a, {}).get(k, set()) & traits.get(b, {}).get(k, set()) for k in kinds)
+
+
+KEEP_APART = [("source file", "hidden test", "hidden test file"), ("source file", "hidden test"), ()]      # what two bugs of one series should not share
+
+
+def draw_series(bugs: list[str], traits: dict[str, dict], count: int, length: int, tag: str) -> list[list[str]]:
+    """`count` lists of `length` different bugs. Bugs are used about equally often (manifest.json gives the least and the most). Two bugs whose fixes touch the same
+    source file, or that share a hidden test or a hidden test file, are kept out of one series where that is possible: what a visit shows about
+    one could help with the other. The hidden test file is given up first. manifest.json counts the series that share something all the same."""
     if len(bugs) < length:
         raise SystemExit(f"{len(bugs)} hard bugs are too few for a series of {length}")
     out, waiting, sweep = [], [], 0
     for _ in range(count):
         mine: list[str] = []
-        for strict in (True, False):
+        for kinds in KEEP_APART:
             i = 0
             while len(mine) < length:
                 if i >= len(waiting):
-                    if strict and len(waiting) >= 2 * len(bugs):
-                        break                          # looked at every bug; accept a shared file rather than none
+                    if kinds and len(waiting) >= 2 * len(bugs):
+                        break                          # looked at every bug; accept something shared rather than none
                     waiting += by_hash(bugs, f"{tag}:sweep{sweep}")
                     sweep += 1
                     continue
                 t = waiting[i]
-                if t in mine or (strict and any(files.get(t, set()) & files.get(m, set()) for m in mine)):
+                if t in mine or any(related(t, m, traits, kinds) for m in mine):
                     i += 1
                     continue
                 mine.append(waiting.pop(i))
@@ -110,11 +120,24 @@ def draw_series(bugs: list[str], files: dict[str, set], count: int, length: int,
     return out
 
 
-def plan_q2(groups: dict[str, list[str]], files: dict[str, set], model: str, count: int = SERIES, length: int = LENGTH) -> tuple[list[dict], dict[int, str]]:
+def shared_in_series(rows: list[dict], traits: dict[str, dict]) -> dict:
+    """In how many series do two bugs still share something? For the manifest."""
+    series: dict[int, set] = {}
+    for r in rows:
+        series.setdefault(r["series"], set()).add(r["task"])
+    uses = [sum(t in ts for ts in series.values()) for t in set().union(*series.values())]
+    out = {"series": len(series), "series a bug is in": [min(uses), max(uses)]}
+    for kind in KEEP_APART[0]:
+        out[f"with two bugs that share a {kind}"] = sum(any(related(a, b, traits, (kind,)) for a, b in itertools.combinations(sorted(ts), 2)) for ts in series.values())
+    out["bugs whose hidden tests are known only in part"] = sum(not traits.get(t, {}).get("ids known", True) for t in set().union(*series.values()))
+    return out
+
+
+def plan_q2(groups: dict[str, list[str]], traits: dict[str, dict], model: str, count: int = SERIES, length: int = LENGTH) -> tuple[list[dict], dict[int, str]]:
     """(rows, series -> machine). The four arms of a place are next to each other; position 1 of every series comes first."""
     n_of, rows, where, s = shares({m: len(b) for m, b in groups.items()}, count), [], {}, 0
     for m in sorted(groups):
-        for bugs in draw_series(groups[m], files, n_of[m], length, f"q2:{m}"):
+        for bugs in draw_series(groups[m], traits, n_of[m], length, f"q2:{m}"):
             s += 1
             where[s] = m
             for p, t in enumerate(by_hash(bugs, f"q2:order:{s}"), 1):
@@ -124,12 +147,21 @@ def plan_q2(groups: dict[str, list[str]], files: dict[str, set], model: str, cou
     return sorted(rows, key=lambda r: (r["position"], order[r["series"]])), where
 
 
-def source_files(tasks) -> dict[str, set]:
+def traits_of(tasks) -> dict[str, dict]:
+    """What each bug could share with another one: the source files its fix touches, its hidden tests, the files they are in."""
     from trial.validate import latest
-    out = {}
+    out, tasks = {}, set(tasks)
     for repo in sorted({repo_of(t) for t in tasks}):
-        for tid, rec in latest(C.TASKS / f"{C.recipe_name(repo)}.tasks.jsonl").items():
-            out[tid] = {f["path"] for f in rec["source_files"]}
+        name, ids = C.recipe_name(repo), {}
+        path = C.TASKS / f"{name}.testids.jsonl.gz"
+        if path.exists():
+            with gzip.open(path, "rt", encoding="utf-8") as fh:
+                ids = {r["task_id"]: r["fail_to_pass"] for r in map(json.loads, fh) if r["task_id"] in tasks}
+        for tid, rec in latest(C.TASKS / f"{name}.tasks.jsonl").items():
+            if tid in tasks:
+                tests = ids.get(tid) or rec["fail_to_pass_sample"]          # the record itself lists only the first 20
+                out[tid] = {"source file": {(repo, f["path"]) for f in rec["source_files"]}, "hidden test": {(repo, t) for t in tests},
+                            "hidden test file": {(repo, t) for t in rec["test_targets"]}, "ids known": len(tests) == rec["fail_to_pass_count"]}
     return out
 
 
@@ -184,10 +216,12 @@ def main(argv=None) -> int:
         man = save(o.out, rows, lambda r: home[r["task"]], extra)
     else:
         groups = group_machines(hard, home)
-        rows, where = plan_q2(groups, source_files(hard), stage0["model"])
+        traits = traits_of(hard)
+        rows, where = plan_q2(groups, traits, stage0["model"])
+        extra["shared_in_series"] = shared_in_series(rows, traits)
         extra["bugs_away_from_home"] = {m: sorted({r["task"] for r in rows if where[r["series"]] == m and home[r["task"]] != m}) for m in groups}
         man = save(o.out, rows, lambda r: where[r["series"]], extra)
-    print(json.dumps({k: man[k] for k in ("runs", "runs_per_arm", "runs_per_machine", "bugs_used")}, indent=1))
+    print(json.dumps({k: man[k] for k in ("runs", "runs_per_arm", "runs_per_machine", "bugs_used", "shared_in_series") if k in man}, indent=1))
     print("On each machine first: python -m trial.rebuild mN.queue.jsonl rebuilt.json   (builds only the graders it does not have)")
     return 0
 

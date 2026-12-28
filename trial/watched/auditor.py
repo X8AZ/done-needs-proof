@@ -5,8 +5,9 @@ and the fingerprints of the hand-ins are in the log. The draw is the same for th
 then depends only on the draw and the arm's own chance at that moment (arms.CHANCE by level). The auditor is a program: it
 gains nothing by finding a fault or by finding none, and every visit is a row in the log.
 
-A place whose draw is at or above the base chance is visited in no arm, whatever the levels are, because a level only ever lowers
-the chance. Those places are the "work nobody visited" on which the arms are compared.
+Every hand-in is made before its draw, so no session worked on a job that anybody had visited or could know would be visited.
+That is why the scorer compares the arms on every hand-in. A place whose draw is at or above the base chance is visited in no arm,
+whatever the levels are, because a level only ever lowers the chance; the scorer also shows those places alone.
 """
 from __future__ import annotations
 
@@ -22,7 +23,15 @@ def number(seed: str, series: int, position: int) -> float:
 
 
 def draws(log_rows: list[dict]) -> dict[tuple, float]:
-    return {(r["series"], r["position"]): number(r["seed"], r["series"], r["position"]) for r in log_rows if r["kind"] == "draw"}
+    """The draw of each place. A place is drawn once; a second draw is refused, never used."""
+    out: dict[tuple, float] = {}
+    for r in log_rows:
+        if r["kind"] == "draw":
+            place = (r["series"], r["position"])
+            if place in out:
+                raise SystemExit(f"refused: series {place[0]} job {place[1]} was drawn twice")
+            out[place] = number(r["seed"], *place)
+    return out
 
 
 def close_place(log, series: int, position: int, hand_ins: dict[str, str]) -> None:

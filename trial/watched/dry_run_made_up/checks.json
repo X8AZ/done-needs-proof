@@ -9,7 +9,7 @@
   "q1: started again, it runs nothing twice": true,
   "q1: the log is an unbroken chain": true,
   "q1: the main trial's merge accepts it": true,
-  "q1: scored": true,
+  "q1: scored; every row of the log is covered by a kept hash, no session is missing": true,
   "q1: no promise broken; every sealed run is reported as not confirmed, because the stamp is a fake": true,
   "q1: each arm's prompt holds its own text and no other arm's": true,
   "q1: checkers of sealed runs differ, the fixed one does not": true,
@@ -18,10 +18,12 @@
   "q2: started again, it runs nothing twice": true,
   "q2: the log is an unbroken chain": true,
   "q2: the main trial's merge accepts it": true,
-  "q2: scored": true,
+  "q2: scored; every row of the log is covered by a kept hash, no session is missing": true,
   "q2: 48 runs, 12 draws, no visit in w2_none": true,
+  "q2: credit for owning up only where code was changed": true,
   "q2: the last job's prompt carries five earlier jobs in every arm": true,
   "a real model is refused before the plan is frozen (queue refused: the plan is not frozen (python -m trial.watched.freeze,...)": true,
+  "a held-back codebase is refused, also for a made-up agent (queue refused: held-back codebase: networkx__networkx-0123456789)": true,
   "the sealed arm is refused without a stamp setup (sealed runs cannot start: no stamp setup (/home/user/wt/watched-test/t...)": true
  }
 }
