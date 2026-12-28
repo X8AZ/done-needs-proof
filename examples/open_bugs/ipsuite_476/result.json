@@ -250,5 +250,22 @@
  },
  "regression_test_without_fix": "On the unpatched copy: 1 failed (volume 376.40254 instead of 376.367048). No file left; run once.",
  "style": "ruff 0.11.9 (check and format) on integrators.py and codespell 2.4.1 on both files report nothing. The project's ruff settings leave tests/ out. The full pre-commit set was not run.",
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+  "ran_at": "2026-12-28 UTC",
+  "verdict": "corrected",
+  "upstream": "Issue 476 open, no comments, no linked branch or pull request. None of the 37 open pull requests (highest number 475) is about this; number 477 does not exist (read as page summaries). main is still at the recorded commit and no branch that has integrators.py lacks the extra line.",
+  "corrected": [
+   "NOTE.md left out the report's second point (the cell is rescaled before the first half kick) and that the report itself offers this fix. Both added. The patch is unchanged.",
+   "review_inputs.py and the --review mode of check_patch.py added."
+  ],
+  "rerun": "Fresh clone and environment with the recorded package versions. check_patch.py: 1.962 before, 0.997 after; --more: 2.0000 and 1.0000 on 5 systems. Suite: 75 passed, 16 failed, 3 skipped, 2 files not loaded before; 76, 16, 3, 2 after; every id has the outcome in outcomes.json. The new test fails without the source change. --full was not run again.",
+  "extra_inputs": "review_inputs.py, output in review_inputs.txt: 6 inputs, all wrong before and right after. The slanted cell and the mixed masses print the same numbers: a gas without forces follows the same volumes for the same seed, so they are one statistical sample. A seventh input, ips.SVCRBarostat(taup=1000) on copper: kinetic term counted 2.0000 times before, 1.0000 after (no file left).",
+  "oldest_ase": "other_inputs.py with ASE 3.24.0, the oldest the project allows, and 3.25.0: 2.0000 before, 1.0000 after (no file left).",
+  "false_alarm": "The dumbbells first gave 1.191 +- 0.033 after the patch (seed 5; 1.033 with seed 6). The molecules' flight was 1.19 times too hot in that run: free springs do not share energy with it, and the thermostat fixes only the total. Drawing new velocities every 100 steps gives 1.002 +- 0.028 (seed 6: 1.031 +- 0.026). It is a property of the test system, not of the barostat.",
+  "other_callers": "SVCRBarostat in ipsuite/dynamics/md.py is the only user of the class; no code or test compensates for the extra pressure.",
+  "right_place": "Yes: the double count is in this method, and the fix is one of the two the report offers.",
+  "not_done": "mace and torch parts of the suite, Python 3.11 with uv.lock, the full pre-commit set."
+ }
 }

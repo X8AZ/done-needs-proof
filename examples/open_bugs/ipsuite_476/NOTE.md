@@ -19,6 +19,10 @@ kinetic term is counted 2.0000 times; after, 1.0000 times. This holds for copper
 a calculator that returns a 3x3 stress, and with three atoms fixed, and for Lennard-Jones argon. ASE 3.25.0, the version
 in `uv.lock`, gives the same.
 
+**Second check, by another AI agent** (`--review`, 5 minutes; output in `review_inputs.txt`): 8 atoms at 1000 K, 108 atoms
+at 50 K, a slanted cell, mixed masses, spring dumbbells and dense Lennard-Jones argon. Every one is off before (volumes
+1.87 to 2.90 times the exact one; argon held at 0.55 of the target pressure) and within its error bar of exact after.
+
 **The project's own tests** (`pytest`, `tests/` and the doctests): 75 passed, 16 failed, 3 skipped before; 76 passed, the
 same 16 failed, 3 skipped after. No test changed outcome; the extra one is the new test, which fails without the fix.
 `python compare.py` recounts this from `outcomes.json`. **The 16 failures and 2 files that could not be loaded are gaps
@@ -29,8 +33,10 @@ in this check, not passes**: `mace` and `torch` were not installed, one download
 
 `scale_positions_and_cell` asks ASE for the stress with `include_ideal_gas=True`, which already contains the kinetic part,
 and then adds `2/3 * kinetic energy / volume` again. The patch removes that one line and adds one test (35 lines, a new
-file). The report names this cause. Its script gets the same result the other way round, with `include_ideal_gas=False`
-and the line kept.
+file). The report names this cause and offers two equal fixes: this one, or `include_ideal_gas=False` with the line kept.
+
+**The report's second point is not fixed here**: `step` rescales the cell before the first half kick, so that kick uses
+forces from the old positions. The report calls the error per step small; it was not measured on its own.
 
 ## For the maintainer to know
 
@@ -42,7 +48,7 @@ and the line kept.
 
 ## What this does not show
 
-- No liquid was simulated, so the size of the error in a real density was not measured. The 3,700 bar for methanol is the
+- No molecular liquid was simulated, so the size of the error in a real density was not measured. The 3,700 bar for methanol is the
   report's estimate.
 - A 150 ps run of 32 copper atoms was tried as a second long check. Its error bar (about 930 bar) was too large to prove
   anything, so it is not used as evidence.

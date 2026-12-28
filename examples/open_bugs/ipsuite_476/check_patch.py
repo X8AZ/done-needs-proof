@@ -1,6 +1,6 @@
 """Fetch IPSuite at the commit the patch was made on, run reproduce.py on it, apply patch.diff, run it again.
 
---more runs other_inputs.py instead; --full runs the report's full 200000 steps (default: 50000).
+--more runs other_inputs.py instead; --review runs review_inputs.py on both versions (about 5 minutes); --full runs the report's full 200000 steps (default: 50000).
 Needs git, github.com, ase and numpy. IPSuite is not installed: its integrators.py is loaded on its own.
 """
 
@@ -25,11 +25,17 @@ with tempfile.TemporaryDirectory() as tmp:
     git("fetch", "-q", "--depth", "1", "https://github.com/zincware/IPSuite", COMMIT)
     git("checkout", "-q", "FETCH_HEAD")
 
+    target = Path(tmp, "ipsuite/calculators/integrators.py")
+    if mode == "--review":
+        old = Path(tmp, "before.py")
+        old.write_text(target.read_text())
+        git("apply", str(HERE / "patch.diff"))
+        sys.exit(subprocess.run([sys.executable, str(HERE / "review_inputs.py"), str(old), str(target)]).returncode)
+
     codes = []
     for label in ("before", "after"):
         if label == "after":
             git("apply", str(HERE / "patch.diff"))
-        target = Path(tmp, "ipsuite/calculators/integrators.py")
         run = subprocess.run([sys.executable, str(HERE / script), str(target), *extra], capture_output=True, text=True)
         codes.append(run.returncode)
         print(f"{label} the patch: exit {run.returncode}")

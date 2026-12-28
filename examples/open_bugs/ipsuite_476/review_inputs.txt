@@ -1,0 +1,7 @@
+ase 3.29.0; 1 is exact
+ok   8 atoms, 1000 K: before 1.871 +- 0.068, after 0.999 +- 0.047
+ok   108 atoms, 50 K: before 1.997 +- 0.015, after 1.005 +- 0.010
+ok   slanted cell: before 1.974 +- 0.027, after 1.006 +- 0.018
+ok   mixed masses (H and Xe): before 1.974 +- 0.027, after 1.006 +- 0.018
+ok   16 spring dumbbells (N2 masses): before 2.896 +- 0.052, after 1.002 +- 0.028
+ok   Lennard-Jones argon, mean pressure / target: before 0.553 +- 0.009, after 1.001 +- 0.016
