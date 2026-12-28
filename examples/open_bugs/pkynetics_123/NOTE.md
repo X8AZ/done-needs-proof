@@ -73,4 +73,5 @@ the project. The reporter is the maintainer and may fix this first: **check the 
 No rule about AI-written patches was found in `CONTRIBUTING.md`; the repository has an `AGENTS.md` for AI agents. A pull
 request should be small, target the default branch, update the changelog and pass black, isort, mypy, pytest and the docs
 build. `AGENTS.md` asks for a title like `fix: estimate the Friedman rate over a noise-dependent window`. The contributor
-certifies the Developer's Certificate of Origin, which a person has to do. The licence is MIT.
+certifies the Developer's Certificate of Origin, which a person has to do, and puts a lightning emoji at the start of the
+pull request to show that they have read the guidelines. The licence is MIT.
