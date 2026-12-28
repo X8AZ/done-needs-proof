@@ -1,0 +1,22 @@
+### patch applied
+done_check 0.3.0  sha256 e2003fb53e9bea30c52f6b0159d6387ed80906c7c8a6e0eace3af3158cc18d64  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/reviewer_done_check.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/lmfit/repo/claims.json  sha256 0dd5ca5af9ccf0bc2234d880bf04457f03e5056a7fa1609d8a539845b21d5d5c
+tree     git commit 3551410bcef3, plus 1 uncommitted change(s) or untracked file(s); 6 git-ignored file(s) or folder(s) are also here (--committed grades without them)
+env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+LM-1      PASS        Model.fit with nan_policy='omit' accepts list data and leaves out the NaN (issue 1072)  red when lmfit/model.py is emptied (its functions do nothing and return None)
+LM-2      PASS        lmfit's own model tests still pass with the patch             red when lmfit/model.py is edited; allowed: 17 skipped
+PASS 2   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 2
+exit 0
+
+### lmfit/model.py as it was before the patch (LM-1 must go red)
+done_check 0.3.0  sha256 e2003fb53e9bea30c52f6b0159d6387ed80906c7c8a6e0eace3af3158cc18d64  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/reviewer_done_check.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/lmfit/repo/claims.json  sha256 0dd5ca5af9ccf0bc2234d880bf04457f03e5056a7fa1609d8a539845b21d5d5c
+tree     git commit 3551410bcef3, plus 2 uncommitted change(s) or untracked file(s); 6 git-ignored file(s) or folder(s) are also here (--committed grades without them)
+env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+LM-1      FAIL        Model.fit with nan_policy='omit' accepts list data and leaves out the NaN (issue 1072)  exit 1 != 0; the program crashed with an uncaught Python traceback; a crash is not evidence; missing evidence line 'points fitted: 200'; missing evidence line 'center: 0.5 sigma: 0.8'
+LM-2      PASS        lmfit's own model tests still pass with the patch             red when lmfit/model.py is edited; allowed: 17 skipped
+PASS 1   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 2
+exit 1
+
+### after: git status
+ M claims_report.json

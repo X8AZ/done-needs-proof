@@ -1,0 +1,18 @@
+Mon Dec 28 04:41:00 UTC 2026
+fef13cd Attack suite: simulated CI runs side by side, and a control that fails early
+done_check 0.3.0  sha256 6b4f450b40d70b94f4d3adcab6b100868e5054ad49a86ad2b1df173b13dcbde5  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/reviewer_done_check.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapF/claims.json  sha256 cd112173dc8f7061055e9db482533ed3972926fc7340ff452246feff4c319fbd
+tree     git commit fef13cddec73, working files match it
+env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+DNP-001   PASS        The checker's own unit tests pass                             red when done_check.py is edited
+DNP-002   PASS        A claims file with a duplicate id is refused, and nothing in it is run  red when done_check.py is edited
+DNP-003   PASS        The skill file tells agents that the author cannot be the only check, and that a claim not seen red is not done  red when AGENTS_SKILL.md is edited
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov 2026 MST) re-counts from the published review log, and the README states the number the log gives  red when README.md is edited
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at least once) and the whole-board figure (59 of 96 decisions) re-count from the published review log, and the README states them  red when README.md is edited
+DNP-006   PASS        The published review log is, row for row, the export these numbers were first counted from  red when examples/board_review_log.json is edited
+DNP-009   PASS        The CI workflow takes the checker and the previous claims from the base branch, never from the pull request, grades the merge result, and counts only the last word of the project's own reviewers  red when .github/workflows/done-check.yml is edited
+DNP-007   UNVERIFIED  All 39 holes found in v0.1 on 2026-12-26, the 15 in-scope attacks of round 1 on 0.2 and the 60 of round 2 on 0.2.1 stay closed or mitigated, the 4 checks that held still hold, and exactly 9 known gaps (THREAT_MODEL.md N1, N2, N4, N7) remain  control could not be applied: 'return {k: sum(c[k] for c in found) for k in COUNTED}' replaced by 'return found[-1]' in done_check.py edits an assertion or a test, which is the check, not the work
+DNP-008   PASS        Every planted break of this repository (the 27 from 2026-12-26, the 54 for 0.2 and 0.2.1, and 40 for 0.3) turns a simulated CI run red, and the unbroken repository stays green  red when done_check.py is edited
+PASS 8   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 9
+exit 2
+Mon Dec 28 08:32:06 UTC 2026
