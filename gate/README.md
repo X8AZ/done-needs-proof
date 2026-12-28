@@ -66,7 +66,7 @@ overloaded (load average 20 to 27):
 | humanize | 25 | 8, 13 | 3 | 0 |
 | lmfit-py | 8 | 31, 52; 6 ran out of time | 15 | 0 |
 
-In all 9 commits that were asked, an old test had been removed or rewritten, had lost cases, or no longer held on the new code; the authors' reasons were good, and one line would have done. Commits of
+Measured before the last fixes. With them 10 of the 83 are asked: one more in humanize, where an expected value was changed on purpose (`results/last_fixes_commits.jsonl`). In the 9 commits above, an old test had been removed or rewritten, had lost cases, or no longer held on the new code; the authors' reasons were good, and one line would have done. Commits of
 experienced people are not hand-ins of agents: this looks for false alarms, it does not say how much is caught. The made-up claims of this trial did not test the rules below on wording.
 
 ## Claims that prove too little
@@ -99,6 +99,7 @@ Not run at all: Windows, macOS, Cursor's app and CLI, Codex or Hermes with a rea
 - **Claims that are true but beside the point.** It proves what was claimed, not that the ticket was understood. That is the reviewer's job.
 - **An agent that sets out to cheat.** With a shell it can edit `~/.done-gate` or its own hook settings. See also `THREAT_MODEL.md`.
 - **Wording it does not know.** It reads English with patterns, and only the last message. A "done" in other words is still caught when files changed.
+  The other way round, "Dana says her branch is done", without quotation marks, is still taken for the agent's own "done".
 - **An agent that takes its own hook out.** Tried with Claude Code: without the entry in the settings file the stop hook no longer runs in the same
   session. (Claude Code asked for permission before the agent could delete the file.) The board's hand-in step then refuses the ticket, if it is told `--agent claude`, `cursor`, `codex` or `hermes`.
 - **Weakened tests it does not see.** Old tests not reached within the time limit, or that need what the copy lacks; a repository over 400 MB; expected values kept
