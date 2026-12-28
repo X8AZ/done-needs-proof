@@ -19,15 +19,24 @@ It runs `reproduce.py` on 0.1.2 as released, then on a copy with `patch.diff` ap
 It then compares the old and new RA range of every tract and patch in the LSST sky map. Only the 120 tracts and 1,232
 patches with corners more than 180 degrees apart change; the other 18,818 tracts and 1,892,568 patches keep theirs.
 
-**The project's own tests** (the whole suite, default branch `e9ac20e03ed4`, Python 3.13, Linux):
+**The project's own tests** (the whole suite, default branch `e9ac20e03ed4`, Linux):
 
 | | Passed | Failed | Skipped |
 |---|---|---|---|
-| Before | 87 | 0 | 0 |
-| After | 89 | 0 | 0 |
+| Newest versions (lsdb 0.12.0, Python 3.13), before | 87 | 0 | 0 |
+| after | 89 | 0 | 0 |
+| Your oldest supported versions (lsdb 0.10.4, Python 3.11), before | 87 | 0 | 0 |
+| after | 89 | 0 | 0 |
 
 No test changed outcome. The two new passes are one new test, for a tract and a patch; both fail without the fix.
-`python compare.py` recounts this from the outcome of every test, in `outcomes.json`.
+`python compare.py` recounts this from the outcome of every test, in `outcomes.json`; add `outcomes_oldest.json` for the
+oldest versions.
+
+**A second check**, by another run of the same AI that did not write the fix (`review_inputs.py`, output with and without
+the patch in `review_inputs.txt`): of 200 random points inside each of the 120 tracts and 1,220 patches, all that lie
+between the lowest and highest corner in declination are found (before: none for the tracts, 1% for the patches). Corners
+at exactly 0 or 360, below 0, above 360 and exactly 180 degrees apart also give the right side of the sky, and so does
+`fine=False`.
 
 ## Cause and fix
 
@@ -53,11 +62,10 @@ it would cut a strip off all 1,232 patches (the last lines of the output count t
 ## What this does not show
 
 - Only 4 of the project's older tests search by tract or patch, so the other 83 passes say little about this fix.
-- Only small made-up tables were searched, no real catalog. Your oldest supported versions, which your CI tests, were not
-  run.
+- Only small made-up tables were searched, no real catalog.
 - The search still uses a box around the corners, not the exact outline. That is as before.
-- We worked from a summary of the issue page, not the page itself. The summary says the issue suggests a fix; we have not
-  seen it, so we cannot say how this one compares.
+- We worked from machine-made summaries of the issue page, not the page itself. They disagree on whether the issue suggests
+  a fix: the first said yes, a later one, asked just that, said no. If it does, we have not compared this one with it.
 
 ## Who wrote it, and the project's rules
 

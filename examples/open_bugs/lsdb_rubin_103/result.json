@@ -9,7 +9,7 @@
     "id": "astronomy-commons/lsdb-rubin#103",
     "title": "Tract/patch search failing on boundary cases.",
     "opened": "2026-11-13",
-    "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary, not the issue page. The row says the issue contains a suggested fix; its text is not in the row and was not seen."
+    "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary, not the issue page. The row says the issue contains a suggested fix; its text is not in the row and was not seen. In the review a new summary of the page, asked for a suggested fix, said the page has none."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
@@ -139,11 +139,32 @@
   "sky_map": "compare_ranges.py: 120 of 18,938 tracts and 1,232 of 1,893,800 patches have corners more than 180 degrees apart in RA. Exactly those get a new RA range.",
   "style": "ruff check on src and the changed test file, ruff format --check on src and tests: clean, with the current ruff, not the pinned pre-commit version. The other pre-commit hooks were not run.",
   "limits": [
-    "One platform and the newest dependency versions only; the project's CI also tests its oldest ones and other Pythons.",
+    "One platform. The suite was run with the newest dependency versions and, in the review, with the oldest supported ones; not on Python 3.12 or 3.14.",
     "The box is still a box around the corners: points near a slanted patch edge can be returned by two patches, as before.",
     "A tract or patch that really spans more than 180 degrees between neighbouring corners would be read the short way round. The LSST sky map has none; other sky maps were not tried.",
     "The pole tracts 0 and 18937 have all corners at RA 0 and are searched as the full circle, as before. Patch 44 of each holds the pole; its box is 225 degrees wide as before, but goes round the other side (90-315 became 315-180 in tract 0), a near tie between two gaps of 134.99 degrees.",
     "No real catalog was searched, only small tables made for the test."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "A second agent (Claude Opus 5.6) that did not write the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "corrected": [
+      "The fix itself is unchanged.",
+      "NOTE.md said the oldest supported versions were not run: they are now, and pass.",
+      "NOTE.md said the issue suggests a fix; the page summaries disagree on that, and the note now says so."
+    ],
+    "already_fixed_or_sent": "No. Read through page summaries on the review date: the issue is open with no comment, no assignee and no linked pull request; the repository has no open pull request; the closed ones numbered after the issue (104 to 108) and those that match 'tract' (8, 39) are not about this. The default branch is still the graded commit.",
+    "rerun": {
+      "newest versions (fresh clone and environment, Python 3.13, lsdb 0.12.0)": "87 passed before, 89 after; every test id has the same outcome as in outcomes.json. reproduce.py: exit 1 before, exit 0 after.",
+      "oldest supported versions (uv --resolution=lowest-direct, Python 3.11, lsdb 0.10.4)": "87 passed before, 89 after (outcomes_oldest.json). reproduce.py: 9 FAIL lines before, exit 0 after.",
+      "new tests without the source change": "2 failed, 4 passed (oldest versions)"
+    },
+    "extra_inputs": 15,
+    "extra_inputs_result": "review_inputs.py, output in review_inputs.txt. All 15 right with the patch. Same output on both version sets for 1 to 14; 15 was run on the oldest only.",
+    "other_callers": "None. The package uses the corners only in the two places the patch changes; the README and the tutorial notebook call the search from outside. lsdb and hats are not changed.",
+    "right_place": "Yes. lsdb's box search already treats a range that starts at the larger RA as crossing RA=0, so the fault is in how this package builds the range. A polygon search would follow the outline exactly but would change the result of every tract and patch, which is more than the issue asks.",
+    "seen_and_not_this_bug": "188 patches near the poles, in the 120 tracts across RA=0, have a box that misses the box of their own tract. The same number do in 120 tracts of the same rings that do not cross RA=0, so it comes from the corners in the sky map, not from the patch."
+  }
 }

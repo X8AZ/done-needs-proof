@@ -1,10 +1,14 @@
-"""Recount the graded runs from outcomes.json (every test id with its outcome before and after the patch)."""
+"""Recount the graded runs from outcomes.json (every test id with its outcome before and after the patch).
+
+`python compare.py outcomes_oldest.json` recounts the runs with the oldest supported versions.
+"""
 
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
-ids = json.loads(Path(__file__).with_name("outcomes.json").read_text())
+ids = json.loads(Path(__file__).with_name((sys.argv[1:] or ["outcomes.json"])[0]).read_text())
 before = {k: v[0] for k, v in ids.items() if v[0]}
 after = {k: v[1] for k, v in ids.items() if v[1]}
 order = ("passed", "failed", "skipped", "xfailed", "xpassed")

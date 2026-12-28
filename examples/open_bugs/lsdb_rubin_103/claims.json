@@ -43,6 +43,23 @@
         "replace": "test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "LSDB-RUBIN-103-3",
+      "claim": "The same holds in the recorded runs with the project's oldest supported versions, lsdb 0.10.4 on Python 3.11 (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py outcomes_oldest.json",
+      "expect_all": [
+        "before: 87 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 89 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes_oldest.json",
+        "find": "test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"passed\"]",
+        "replace": "test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
