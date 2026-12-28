@@ -1,0 +1,807 @@
+{
+"what": "outcome of every test id [before, after]; null = the test did not exist",
+"near": {
+"tests/test_analysis_tools.py::test_packed_selection_basic[uint16]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_basic[uint32]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_basic[uint64]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_basic_dak[uint16-False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_basic_dak[uint16-True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_basic_dak[uint32-False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_basic_dak[uint32-True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_basic_dak[uint64-False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_basic_dak[uint64-True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_dak_uproot_only[False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_dak_uproot_only[True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended[False-False-False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended[False-False-True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended[False-True-False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended[False-True-True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended[True-False-False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended[True-False-True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended[True-True-False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended[True-True-True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-False-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-False-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-False-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-False-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-False-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-False-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-True-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-True-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-True-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-True-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-True-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-False-True-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-False-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-False-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-False-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-False-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-False-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-False-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-True-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-True-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-True-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-True-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-True-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[False-True-True-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-False-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-False-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-False-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-False-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-False-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-False-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-True-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-True-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-True-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-True-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-True-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-False-True-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-False-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-False-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-False-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-False-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-False-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-False-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-True-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-True-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-True-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-True-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-True-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_cutflow_extended_by_mode[True-True-True-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_graphed": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_is_not_held_past_its_instance": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_dak_uproot_only[False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_dak_uproot_only[True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-False-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-False-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-False-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-False-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-False-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-False-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-True-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-True-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-True-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-True-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-True-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-False-True-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-False-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-False-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-False-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-False-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-False-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-False-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-True-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-True-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-True-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-True-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-True-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[False-True-True-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-False-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-False-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-False-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-False-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-False-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-False-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-True-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-True-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-True-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-True-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-True-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-False-True-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-False-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-False-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-False-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-False-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-False-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-False-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-True-False-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-True-False-eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-True-False-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-True-True-dask]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-True-True-eager]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_nminusone_extended_by_mode[True-True-True-True-virtual]": [
+"skipped",
+"skipped"
+],
+"tests/test_analysis_tools.py::test_packed_selection_refuses_a_second_delayed_library": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_require_returns_independent_copy": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_yieldhist_variances[2.0-False]": [
+null,
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_yieldhist_variances[2.0-True]": [
+null,
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_yieldhist_variances[None-False]": [
+null,
+"passed"
+],
+"tests/test_analysis_tools.py::test_packed_selection_yieldhist_variances[None-True]": [
+null,
+"passed"
+],
+"tests/test_analysis_tools.py::test_weight_statistics_add_returns_object": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_dak[False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_dak[True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_graphed": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_graphed_keep_the_weight_dtype_as_dask_does": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_graphed_varied": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_modifier_suffix_and_multivariation[delayed]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_modifier_suffix_and_multivariation[eager]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_multivariation": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_multivariation_dak[False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_multivariation_dak[True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_multivariation_dak_option_fill": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_partial": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_partial_dak[False]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_partial_dak[True]": [
+"passed",
+"passed"
+],
+"tests/test_analysis_tools.py::test_weights_partial_weight_prefix_collision": [
+"passed",
+"passed"
+]
+},
+"wide": {
+"tests/test_accumulators.py::test_accumulator_types": [
+"passed",
+"passed"
+],
+"tests/test_accumulators.py::test_accumulators": [
+"passed",
+"passed"
+],
+"tests/test_accumulators.py::test_new_accumulators": [
+"passed",
+"passed"
+],
+"tests/test_btag.py::test_BTagScalefactor": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_549": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_554": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_correctionlib[False]": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_correctionlib[True]": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_dense_lookup": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_doublecrystalball_large_m": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_effective_area_2d_unsupported": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_evaluate_noimpl": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_evaluator_exceptions": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_extractor_exceptions": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_histo_json_scalefactors": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_histo_json_scalefactors_multi": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_histo_json_scalefactors_multi_subset": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_jec_txt_effareas": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_jec_txt_scalefactors": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_pileup_json_named_no_nametable_corruption": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_pileup_json_wildcard": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_rochester": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_rochester_graphed": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_root_scalefactors[False]": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_root_scalefactors[True]": [
+"passed",
+"passed"
+],
+"tests/test_lookup_tools.py::test_root_scalefactors_graphed": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumidata": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumidata_eager_dask_order_and_dtype[f8-dask_first]": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumidata_eager_dask_order_and_dtype[f8-eager_first]": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumidata_eager_dask_order_and_dtype[i8-dask_first]": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumidata_eager_dask_order_and_dtype[i8-eager_first]": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumidata_eager_dask_order_and_dtype[u4-dask_first]": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumidata_eager_dask_order_and_dtype[u4-eager_first]": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumilist": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumilist_dask": [
+"passed",
+"passed"
+],
+"tests/test_lumi_tools.py::test_lumimask_graphed": [
+"passed",
+"passed"
+],
+"tests/test_processor.py::test_issue1408": [
+"passed",
+"passed"
+],
+"tests/test_processor.py::test_processorabc": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_multi_field_variation[dask]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_multi_field_variation[eager]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_multi_field_variation[virtual]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_single_and_multi_field_variation[dask]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_single_and_multi_field_variation[eager]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_single_and_multi_field_variation[virtual]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_single_field_variation[UpDownMultiSystematic-dask]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_single_field_variation[UpDownMultiSystematic-eager]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_single_field_variation[UpDownMultiSystematic-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_single_field_variation[UpDownSystematic-dask]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_single_field_variation[UpDownSystematic-eager]": [
+"passed",
+"passed"
+],
+"tests/test_systematics.py::test_single_field_variation[UpDownSystematic-virtual]": [
+"passed",
+"passed"
+],
+"tests/test_tracing.py::test_form_keys_to_columns_loadallowmissing": [
+"passed",
+"passed"
+],
+"tests/test_tracing.py::test_tracing_nanoevents": [
+"passed",
+"passed"
+],
+"tests/test_util.py::test_compress_form_is_deterministic": [
+"passed",
+"passed"
+],
+"tests/test_util.py::test_dask_property_is_picklable": [
+"passed",
+"passed"
+],
+"tests/test_util.py::test_loadsave[None]": [
+"passed",
+"passed"
+],
+"tests/test_util.py::test_loadsave[lz4]": [
+"passed",
+"passed"
+]
+}
+}

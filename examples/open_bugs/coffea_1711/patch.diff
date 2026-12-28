@@ -1,0 +1,85 @@
+diff --git a/src/coffea/analysis_tools.py b/src/coffea/analysis_tools.py
+index 2fc402f..819a16e 100644
+--- a/src/coffea/analysis_tools.py
++++ b/src/coffea/analysis_tools.py
+@@ -1194,6 +1194,15 @@ class NminusOne:
+             if do_scaled:
+                 weighttofill = [wgt * scale for wgt in weighttofill]
+             h.fill(numpy.arange(len(labels), dtype=int), weight=weighttofill)
++            if do_weighted:
++                # the fill above squares the summed yields, variances need sum(w^2)
++                weight = self._weights.weight(self._weightsmodifier)
++                if do_scaled:
++                    weight = weight * scale
++                initial = self._commonmask if do_commonmasked else slice(None)
++                h.view().variance = [
++                    numpy.sum(weight[mask] ** 2) for mask in (initial, *self._masks)
++                ]
+         elif self._delayed_mode and not do_categorical:
+             dask_awkward = _import_dask_awkward()
+ 
+@@ -1775,6 +1784,20 @@ class Cutflow:
+                 weightcutflow = [wgt * scale for wgt in weightcutflow]
+             honecut.fill(numpy.arange(len(labels), dtype=int), weight=weightonecut)
+             hcutflow.fill(numpy.arange(len(labels), dtype=int), weight=weightcutflow)
++            if do_weighted:
++                # the fills above square the summed yields, variances need sum(w^2)
++                weight = self._weights.weight(self._weightsmodifier)
++                if do_scaled:
++                    weight = weight * scale
++                initial = self._commonmask if do_commonmasked else slice(None)
++                honecut.view().variance = [
++                    numpy.sum(weight[mask] ** 2)
++                    for mask in (initial, *self._masksonecut)
++                ]
++                hcutflow.view().variance = [
++                    numpy.sum(weight[mask] ** 2)
++                    for mask in (initial, *self._maskscutflow)
++                ]
+         elif self._delayed_mode and not do_categorical:
+             dask_awkward = _import_dask_awkward()
+ 
+diff --git a/tests/test_analysis_tools.py b/tests/test_analysis_tools.py
+index 44bdb00..3bba842 100644
+--- a/tests/test_analysis_tools.py
++++ b/tests/test_analysis_tools.py
+@@ -2412,6 +2412,39 @@ def test_packed_selection_require_returns_independent_copy():
+     assert selection.all("c1") is not selection.all("c1")  # independent copies
+ 
+ 
++@pytest.mark.parametrize("commonmasked", [True, False])
++@pytest.mark.parametrize("scale", [None, 2.0])
++def test_packed_selection_yieldhist_variances(commonmasked, scale):
++    from coffea.analysis_tools import PackedSelection, Weights
++
++    # Regression (#1711): the variances used to be (sum w)^2 instead of sum(w^2)
++    w = np.array([1.0, 2.0, 3.0, -4.0])
++    c1 = np.array([True, True, True, False])
++    c2 = np.array([True, False, True, True])
++    commonmask = np.array([False, True, True, True]) if commonmasked else None
++
++    weights = Weights(4)
++    weights.add("w", w)
++    selection = PackedSelection()
++    selection.add_multiple({"c1": c1, "c2": c2})
++    kwargs = {"commonmask": commonmask, "weights": weights}
++
++    honecut, hcutflow, _ = selection.cutflow("c1", "c2", **kwargs).yieldhist(
++        scale=scale
++    )
++    hnminusone, _ = selection.nminusone("c1", "c2", **kwargs).yieldhist(scale=scale)
++
++    initial = commonmask if commonmasked else np.ones(4, dtype=bool)
++    for h, masks in [
++        (honecut, [initial, c1, c2]),
++        (hcutflow, [initial, c1, c1 & c2]),
++        (hnminusone, [initial, c2, c1, c1 & c2]),
++    ]:
++        filled = [w[initial & mask] * (scale or 1.0) for mask in masks]
++        assert np.allclose(h.values(), [np.sum(x) for x in filled])
++        assert np.allclose(h.variances(), [np.sum(x**2) for x in filled])
++
++
+ def _fill_weights(weights, w):
+     weights.add("nominal_only", w.f)
+     weights.add("sym", w.b, weightUp=w.b * 1.1)

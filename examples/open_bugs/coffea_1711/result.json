@@ -1,0 +1,133 @@
+{
+ "issue": "scikit-hep/coffea#1711",
+ "title": "Eager weighted Cutflow.yieldhist() and NminusOne.yieldhist() record variances as (sum w)^2 instead of sum(w^2)",
+ "repo": "https://github.com/scikit-hep/coffea",
+ "commit": "e9946b810274a0b43f36458895103fe236fef41b",
+ "commit_date": "2026-12-24",
+ "licence": "BSD-3-Clause",
+ "ran_at": "2026-12-28 UTC",
+ "written_by": "AI (claude-opus-5-6)",
+ "steps": [
+  "clone at depth 1; no tags at that depth, so the version was set by hand to 2026.12.0 (not a real release number)",
+  "tests/test_analysis_tools.py run once before any project code was read: 103 passed, 37 skipped, 5 of them for want of the optional package graphed; graphed was then installed",
+  "tests/ moved out of the working copy; bug reproduced; cause found; fix written; the 'before' run went on meanwhile in an untouched second copy, whose tests were not opened",
+  "tests/ put back; regression test written; the same tests run on the patched copy",
+  "patch.diff applied to the unpatched tree again; reproduce.py run on both sides; claims.json run with done_check.py"
+ ],
+ "cause": "Without a categorical axis, eager yieldhist() fills each bin once, with the already summed yield as the fill weight. hist's Weight storage adds the square of each fill weight to the variance, so it held (sum w)^2.",
+ "patch": {
+  "file": "patch.diff",
+  "source_lines": {
+   "added": 23,
+   "removed": 0
+  },
+  "test_lines": {
+   "added": 33,
+   "removed": 0
+  }
+ },
+ "reproduce": {
+  "command": "python reproduce.py",
+  "before": "exit 1, 30 WRONG lines of 54, all of them variances",
+  "after": "exit 0, 54 ok lines of 54"
+ },
+ "regression_test": {
+  "command": "python -m pytest tests/test_analysis_tools.py -k yieldhist_variances",
+  "before_fix": "4 failed",
+  "after_fix": "4 passed"
+ },
+ "suites": {
+  "record": "outcomes.json, every test id with its outcome before and after",
+  "near": {
+   "command": "python -m pytest -v -n0 --timeout 300 tests/test_analysis_tools.py",
+   "before": {
+    "passed": 108,
+    "failed": 0,
+    "skipped": 32
+   },
+   "after": {
+    "passed": 112,
+    "failed": 0,
+    "skipped": 32
+   },
+   "test_ids_whose_outcome_changed": {},
+   "test_ids_new": {
+    "tests/test_analysis_tools.py::test_packed_selection_yieldhist_variances[None-True]": "passed",
+    "tests/test_analysis_tools.py::test_packed_selection_yieldhist_variances[None-False]": "passed",
+    "tests/test_analysis_tools.py::test_packed_selection_yieldhist_variances[2.0-True]": "passed",
+    "tests/test_analysis_tools.py::test_packed_selection_yieldhist_variances[2.0-False]": "passed"
+   },
+   "why_skipped": "the project skips 32 eager and virtual cases as redundant when dask optimisation is on"
+  },
+  "wide": {
+   "command": "python -m pytest -v -n0 --timeout 180 -m \"not dask_client and not network\" tests/test_accumulators.py tests/test_btag.py tests/test_lumi_tools.py tests/test_lookup_tools.py tests/test_util.py tests/test_systematics.py tests/test_processor.py tests/test_tracing.py",
+   "before": {
+    "passed": 56,
+    "failed": 0,
+    "skipped": 0
+   },
+   "after": {
+    "passed": 56,
+    "failed": 0,
+    "skipped": 0
+   },
+   "test_ids_whose_outcome_changed": {},
+   "test_ids_new": {}
+  }
+ },
+ "totals": {
+  "passed_before": 164,
+  "failed_before": 0,
+  "passed_after": 168,
+  "failed_after": 0
+ },
+ "side_cases": {
+  "command": "python side_cases.py",
+  "before": [
+   "weighted=True, no weights given: values [1.0, 1.0], variances [1.0, 1.0]",
+   "a weight added after cutflow(): values [200.0, 100.0], variances [40000.0, 10000.0]",
+   "no events: values [0.0, 0.0], variances [0.0, 0.0]",
+   "awkward arrays, common mask: values [3.0, 1.0], variances [9.0, 1.0]",
+   "1,000,000 events, 10 cuts: cutflow() 0.16 s, yieldhist() 0.00 s"
+  ],
+  "after": [
+   "weighted=True, no weights given: AttributeError: 'NoneType' object has no attribute 'weight'",
+   "a weight added after cutflow(): values [200.0, 100.0], variances [3600.0, 1800.0]",
+   "no events: values [0.0, 0.0], variances [0.0, 0.0]",
+   "awkward arrays, common mask: values [3.0, 1.0], variances [5.0, 1.0]",
+   "1,000,000 events, 10 cuts: cutflow() 0.17 s, yieldhist() 0.09 s"
+  ]
+ },
+ "not_graded": [
+  "the whole test suite",
+  "tests/test_jetmet_tools.py: could not be imported, pyinstrument was not installed",
+  "4 tests in the wide files marked dask_client or network"
+ ],
+ "claims_check": {
+  "checker": "done_check 0.2",
+  "counts": {
+   "PASS": 4,
+   "FAIL": 0,
+   "UNVERIFIED": 0
+  },
+  "controls": "all 4 fail when the fix they depend on is taken out",
+  "tree": "checkout with patch.diff, reproduce.py and claims.json committed locally",
+  "first_try": "3 of 4 failed because an evidence line in claims.json was written as part of a line; the claims file was corrected, nothing else"
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "numpy": "2.5.5",
+  "hist": "2.12.1",
+  "boost-histogram": "1.8.1",
+  "awkward": "2.16.0",
+  "dask": "2025.3.1",
+  "dask-awkward": "2026.2.1",
+  "dask-histogram": "2026.2.0",
+  "uproot": "5.7.9",
+  "graphed": "0.0.12",
+  "numba": "0.68.1",
+  "pytest": "9.2.0"
+ },
+ "sent_upstream": false
+}

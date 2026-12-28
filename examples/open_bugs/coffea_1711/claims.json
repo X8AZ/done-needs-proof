@@ -1,0 +1,76 @@
+{
+  "claims": [
+    {
+      "id": "COFFEA-1711-1",
+      "claim": "The N-1 histogram's variances are sum(w^2) for the issue's 100 unit weights and for 1000 random events, with and without a common mask, a weight modifier and a scale, and match coffea's own event-by-event fill",
+      "cmd": "python reproduce.py",
+      "expect_all": [
+        "ok    issue, N-1 variances: got [100. 100. 100.], wanted [100 100 100]",
+        "ok    N-1 variances, commonmask=False, modifier=None, scale=None: got [1074.908  427.551  778.908  307.78 ], wanted [1074.908  427.551  778.908  307.78 ]",
+        "ok    N-1 variances, commonmask=True, modifier=wUp, scale=0.5: got [265.159 109.178 188.662  80.037], wanted [265.159 109.178 188.662  80.037]",
+        "ok    N-1 variances against coffea's own: got [265.159 109.178 188.662  80.037], wanted [265.159 109.178 188.662  80.037]",
+        "wrong: 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/analysis_tools.py",
+        "find": "                h.view().variance = [\n                    numpy.sum(weight[mask] ** 2) for mask in (initial, *self._masks)\n                ]\n",
+        "replace": ""
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1711-2",
+      "claim": "The onecut histogram's variances are sum(w^2) for the issue's 100 unit weights and for 1000 random events, with and without a common mask, a weight modifier and a scale, and match coffea's own event-by-event fill",
+      "cmd": "python reproduce.py",
+      "expect_all": [
+        "ok    issue, onecut variances: got [100. 100.], wanted [100 100]",
+        "ok    onecut variances, commonmask=False, modifier=None, scale=None: got [1074.908  778.908  427.551], wanted [1074.908  778.908  427.551]",
+        "ok    onecut variances, commonmask=True, modifier=wUp, scale=0.5: got [265.159 188.662 109.178], wanted [265.159 188.662 109.178]",
+        "ok    onecut variances against coffea's own: got [265.159 188.662 109.178], wanted [265.159 188.662 109.178]",
+        "wrong: 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/analysis_tools.py",
+        "find": "                honecut.view().variance = [\n                    numpy.sum(weight[mask] ** 2)\n                    for mask in (initial, *self._masksonecut)\n                ]\n",
+        "replace": ""
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1711-3",
+      "claim": "The cutflow histogram's variances are sum(w^2) for the issue's 100 unit weights and for 1000 random events, with and without a common mask, a weight modifier and a scale, and match coffea's own event-by-event fill",
+      "cmd": "python reproduce.py",
+      "expect_all": [
+        "ok    issue, cutflow variances: got [100. 100.], wanted [100 100]",
+        "ok    cutflow variances, commonmask=False, modifier=None, scale=None: got [1074.908  778.908  307.78 ], wanted [1074.908  778.908  307.78 ]",
+        "ok    cutflow variances, commonmask=True, modifier=wUp, scale=0.5: got [265.159 188.662  80.037], wanted [265.159 188.662  80.037]",
+        "ok    cutflow variances against coffea's own: got [265.159 188.662  80.037], wanted [265.159 188.662  80.037]",
+        "wrong: 0"
+      ],
+      "reject_regex": "^WRONG",
+      "control": {
+        "file": "src/coffea/analysis_tools.py",
+        "find": "                hcutflow.view().variance = [\n                    numpy.sum(weight[mask] ** 2)\n                    for mask in (initial, *self._maskscutflow)\n                ]\n",
+        "replace": ""
+      },
+      "author": "claude-opus-5-6"
+    },
+    {
+      "id": "COFFEA-1711-4",
+      "claim": "The new regression test passes, and fails if the cutflow variances are put back as they were",
+      "cmd": "python -m pytest -q tests/test_analysis_tools.py -k yieldhist_variances",
+      "expect_tests": {
+        "passed": 4,
+        "deselected": 140
+      },
+      "control": {
+        "file": "src/coffea/analysis_tools.py",
+        "find": "                hcutflow.view().variance = [\n                    numpy.sum(weight[mask] ** 2)\n                    for mask in (initial, *self._maskscutflow)\n                ]\n",
+        "replace": ""
+      },
+      "author": "claude-opus-5-6"
+    }
+  ]
+}
