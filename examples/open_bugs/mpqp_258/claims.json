@@ -34,7 +34,7 @@
       "expect_all": [
         "before: 1840 passed, 0 failed, 30 skipped, 0 xfailed, 0 xpassed",
         "after: 1839 passed, 1 failed, 30 skipped, 0 xfailed, 0 xpassed",
-        "ids whose outcome changed: 1 tests.execution.test_qaoa::test_qaoa[expr5-2-mixer5-",
+        "ids whose outcome changed: 1 tests.execution.test_qaoa::test_qaoa[expr5-2-mixer5-IBMDevice.AER_SIMULATOR-Optimizer.POWELL-init_params5-101]",
         "ids that disappeared: 0"
       ],
       "control": {
