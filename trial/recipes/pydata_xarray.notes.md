@@ -50,3 +50,17 @@ support this"), not missing packages. Missing optional packages that do cause sk
 tasks, and that file went into the extra machines' starting point (cb4edb9). It is rebuilt here from the saved
 grader records with `validate.write_testids`; no test was re-run for it. Any other codebase whose run was cut
 off can have the same gap.
+
+## Recipe repairs of 2026-12-28 (machine m2)
+
+Both repair the environment or the choice of test files, touch no file frozen with the plan, and were made before any
+trial run. Each is a rule that applies to every bug it fits.
+
+1. **Shared base tests (`test_targets`).** A fix that changes only `xarray/tests/backends/base.py` had no test file to
+   run (`no_test_targets`): its classes are run through the backend test files. The recipe now runs the test files in
+   that folder that import one of its `...Base` classes. It fits three bugs: ddbd474109, 59f86bf77c, 116c7e6a0c.
+   The test files of every bug validated before the change are the same as before.
+2. **Package date (`exclude_newer`).** From late September 2025 xarray requires `numba>=0.62`, whose final release is
+   later than the start of its 30-day window (2025-09-09), so nothing could be installed (`env_build_failed`). Commits
+   of that window with that requirement now use 2025-09-28T19:08:48Z, the earliest fix date among them. It fits five
+   bugs: 20d3773471, c131fbf1bb, a440558158, cbe04e61ab, c703ce4ef3. No other bug's date moved.

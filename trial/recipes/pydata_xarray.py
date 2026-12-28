@@ -7,6 +7,8 @@ conftest.py skips unless --run-network-tests is given.
 """
 import re
 
+from . import _base
+
 REPO = "pydata/xarray"
 PACKAGE = "xarray"
 PYTHON = "3.12"                      # requires-python is >=3.10, then >=3.11 (2025-07), then >=3.12 (2026-10)
@@ -33,6 +35,17 @@ ENV_STEP_DAYS = 30                   # 272 candidates over 24 months with a heav
 # cluster, a file lock) from eating the whole reference run without failing slow tests on a loaded machine.
 PYTEST_ARGS = ["-o", "addopts=", "--timeout=600"]
 TEST_TIMEOUT = 3600                  # test_backends.py and test_dataset.py are the two largest targets
+
+
+def exclude_newer(ctx) -> str:
+    """The start of the 30-day window, except where a commit requires a package that came out later in its window:
+    from late September 2025 xarray requires numba>=0.62, whose final release is later than 2025-09-09. Those commits
+    use the date of the earliest fix among them, so still no package is newer than any of the fixes."""
+    when = _base.exclude_newer(ctx)
+    if when == "2025-09-09T00:00:00Z" and "numba>=0.62" in (ctx.show("pyproject.toml") or "").replace(" ", ""):
+        return "2025-09-28T19:08:48Z"
+    return when
+
 
 _TEST_PATH = re.compile(r"^(xarray/tests/|properties/)|(^|/)conftest\.py$")
 
