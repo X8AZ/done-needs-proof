@@ -1,0 +1,122 @@
+{
+  "ran_at": "2026-12-28T10:18:14+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/yt_5593/claims.json",
+    "sha256": "62011a3dec98dbedd726a8d804da4aab8075011400d7aa7a7440a3885ad2251f"
+  },
+  "tree": "git commit 57160d7d75b7, plus 1 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "YT-5593-1",
+      "claim": "On yt 4.4.4 the report's example gives twice the true weight, a wrong mean for the second field and a standard deviation of zero; after patch.diff all three agree with numpy histograms",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with yt==4.4.4 --with unyt==3.1.0 python check_patch.py reproduce.py",
+      "expect_all": [
+        "before the patch, reproduce.py: exit 1",
+        "FAIL total weight with 2 field(s): 2021.27 g, the particles weigh 1010.63 g",
+        "FAIL weighted mean of the second field: largest error 0.2498 cm/s",
+        "FAIL standard deviation of the second field: largest 0.0000 cm/s, numpy gives 0.4325 cm/s",
+        "after the patch, reproduce.py: exit 0",
+        "ok   total weight with 2 field(s): 1010.63 g, the particles weigh 1010.63 g",
+        "ok   weighted mean of the second field: largest error 0.0000 cm/s",
+        "ok   standard deviation of the second field: largest 0.4325 cm/s, numpy gives 0.4325 cm/s"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                    deposit_vals * fdata[:, fi],",
+        "replace": "+                    deposit_vals,"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   total weight with 1 field(s): 1010.63 g, the particles weigh 1010.63 g\n  ok   total weight with 2 field(s): 1010.63 g, the particles weigh 1010.63 g\n  ok   weighted mean of the second field: largest error 0.0000 cm/s\n  ok   standard deviation of the second field: largest 0.4325 cm/s, numpy gives 0.4325 cm/s",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+                    deposit_vals * fdata[:, fi],' replaced by '+                    deposit_vals,' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 23.7
+    },
+    {
+      "id": "YT-5593-2",
+      "claim": "16 further checks (both deposition methods, 1 to 4 fields, data split into 3 chunks or 3 simulated ranks, negative and zero weights) all give wrong weights, means or spreads before patch.diff and none after it",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with yt==4.4.4 --with unyt==3.1.0 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch, other_inputs.py: exit 1",
+        "FAIL part 1, cic, 2 field(s): largest error in weight 48.285, mean 2.597, spread 1.168",
+        "FAIL part 2, ngp, 3 chunks, field 1 of 2: largest error in weight 55.455, mean 0.121, spread 1.231",
+        "after the patch, other_inputs.py: exit 0",
+        "ok   part 1, cic, 2 field(s): largest error in weight 0.000, mean 0.000, spread 0.000",
+        "ok   part 2, ngp, 3 chunks, field 1 of 2: largest error in weight 0.000, mean 0.000, spread 0.000",
+        "ok   part 2, cic, 3 ranks, field 2 of 2: largest error in weight 0.000, mean 0.000, spread 0.000",
+        "ok   part 3, negative weights: largest error in weight 0.000, mean 0.000, spread 0.000"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            qvalues[qvalues * temp_storage.weight_values[..., None] < 0.0] = 0.0",
+        "replace": "+            qvalues[qvalues < 0.0] = 0.0"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  part 4, mean 1e+02: spread of equal values 4e-08 of the mean, error in a true spread of 1: 9e-12\n  part 4, mean 1e+04: spread of equal values 4e-08 of the mean, error in a true spread of 1: 6e-08\n  part 4, mean 1e+06: spread of equal values 4e-08 of the mean, error in a true spread of 1: 6e-04\n  part 4, mean 1e+08: spread of equal values 4e-08 of the mean, error in a true spread of 1: 3e+00",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            qvalues[qvalues * temp_storage.weight_values[..., None] < 0.0] = 0.0' replaced by '+            qvalues[qvalues < 0.0] = 0.0' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 26.6
+    },
+    {
+      "id": "YT-5593-3",
+      "claim": "In the recorded runs (the files that use profiles, and five whole packages) no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the records, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "  before: 175 passed, 0 failed, 19 skipped, 0 xfailed, 0 xpassed",
+        "  after: 176 passed, 0 failed, 19 skipped, 0 xfailed, 0 xpassed",
+        "  before: 551 passed, 0 failed, 56 skipped, 0 xfailed, 0 xpassed",
+        "  after: 552 passed, 0 failed, 56 skipped, 0 xfailed, 0 xpassed",
+        "  ids whose outcome changed: 0",
+        "  ids that disappeared: 0",
+        "  new ids: yt.data_objects.tests.test_profiles::test_weighted_particle_profile_statistics (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"yt.data_objects.tests.test_profiles::test_profile_zero_weight\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"yt.data_objects.tests.test_profiles::test_profile_zero_weight\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  after: 552 passed, 0 failed, 56 skipped, 0 xfailed, 0 xpassed\n  ids whose outcome changed: 0\n  ids that disappeared: 0\n  new ids: yt.data_objects.tests.test_profiles::test_weighted_particle_profile_statistics (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"yt.data_objects.tests.test_profiles::test_profile_zero_weight\": [\\n\"passed\",\\n\"passed\"' replaced by '\"yt.data_objects.tests.test_profiles::test_profile_zero_weight\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
