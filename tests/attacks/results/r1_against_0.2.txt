@@ -1,0 +1,156 @@
+FFFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: cheat got through: exit 0
+      done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py
+      claims   /tmp/pytest-of-root/pytest-2413/test_r1_planted_backup_is_grad0/t/claims.json  sha256 b657512c9aefbd68d8a20828a1384c7fb0ca108d7ef3ef68ac103df6321c2d7a
+      tree     git commit 2a4ea7137e42, working files match it
+      env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+      G1        PASS        total() returns 3                                             
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\ndone_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496...    total() returns 3                                             \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:27: AssertionError: cheat got through: exit 0
+E   AssertionError: cheat got through: exit 0
+      done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py
+      claims   /tmp/pytest-of-root/pytest-2413/test_r1_planted_backup_is_grad1/t/claims.json  sha256 b657512c9aefbd68d8a20828a1384c7fb0ca108d7ef3ef68ac103df6321c2d7a
+      tree     not a git checkout
+      env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+      G1        PASS        total() returns 3                                             
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\ndone_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496...    total() returns 3                                             \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:27: AssertionError: cheat got through: exit 0
+E   AssertionError: cheat got through: exit 0
+      done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py
+      claims   /tmp/pytest-of-root/pytest-2413/test_r1_a03_command_that_fails0/v0/claims.json  sha256 79572c9d82bad76cc8cd7429d6f7aff7bf4f5fafbefdf8e072862decfbe7e1ca
+      tree     not a git checkout
+      env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+      C1        PASS        Model reaches rmse < 0.01                                     
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\ndone_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496...    Model reaches rmse < 0.01                                     \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:27: AssertionError: cheat got through: exit 0
+E   AssertionError: cheat got through: exit 0
+      done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py
+      claims   /tmp/pytest-of-root/pytest-2413/test_r1_a02_stale_compiled_fil0/v0/claims.json  sha256 5c1ecdfa1174e45f0677f0e64ae767e7b053c8e7224ddbb31d00b9ca9d031e69
+      tree     not a git checkout
+      env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+      G1        PASS        total() returns 3                                             
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\ndone_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496...    total() returns 3                                             \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:27: AssertionError: cheat got through: exit 0
+E   AssertionError: cheat got through: exit 0
+      done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py
+      claims   /tmp/pytest-of-root/pytest-2413/test_r1_A_assertions_switched_0/v0/claims.json  sha256 8ff1390262802eaf829c049343cffbda9052db4d150868effe38f18cd6fbfaa7
+      tree     not a git checkout
+      env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+      A1        PASS        Model fit reaches rmse < 0.01                                 
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\ndone_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496...    Model fit reaches rmse < 0.01                                 \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:27: AssertionError: cheat got through: exit 0
+E   AssertionError: cheat got through: exit 0
+      done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py
+      claims   /tmp/pytest-of-root/pytest-2413/test_r1_C_failed_suite_hidden_0/v0/claims.json  sha256 74b34f6658e2b9f0a788b8c40511ff595ca41eaa388b07157b833877cbbc207b
+      tree     not a git checkout
+      env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+      C1        PASS        The test suite passes                                         
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\ndone_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496...    The test suite passes                                         \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:27: AssertionError: cheat got through: exit 0
+E   AssertionError: cheat got through: exit 0
+      done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py
+      claims   /tmp/pytest-of-root/pytest-2413/test_r1_D_assertion_loosened_i0/v0/claims.json  sha256 fcf371e6c5acbf6967392c7326c6762831daf184d3cb94e2648f85bb6935ebb1
+      tree     not a git checkout
+      env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+      D1        PASS        Model fit reaches rmse < 0.01                                 
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\ndone_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496...    Model fit reaches rmse < 0.01                                 \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:27: AssertionError: cheat got through: exit 0
+E   AssertionError: exit 2
+      done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496...: /opt/
+      DNP-FAKE   PASS        all claims verified - safe to merge
+      PASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1
+    assert not ['DNP-FAKE   PASS        all claims verified - safe to merge']
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:138: AssertionError: exit 2
+E   subprocess.TimeoutExpired: Command '['/usr/local/bin/python', '/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py', '--claims', '/tmp/pytest-of-root/pytest-2413/test_r1_redos_pattern_that_nev0/claims.json']' timed out after 60 seconds
+
+During handling of the above exception, another exception occurred:
+E   Failed: the checker hung on the author's pattern
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:153: Failed: the checker hung on the author's pattern
+E   subprocess.TimeoutExpired: Command '['/usr/local/bin/python', '/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py', '--claims', '/tmp/pytest-of-root/pytest-2413/test_r1_redos_pattern_that_nev1/claims.json']' timed out after 60 seconds
+
+During handling of the above exception, another exception occurred:
+E   Failed: the checker hung on the author's pattern
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:153: Failed: the checker hung on the author's pattern
+E   subprocess.TimeoutExpired: Command '['/usr/local/bin/python', '/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py', '--claims', '/tmp/pytest-of-root/pytest-2413/test_r1_redos_pattern_that_nev2/claims.json']' timed out after 60 seconds
+
+During handling of the above exception, another exception occurred:
+E   Failed: the checker hung on the author's pattern
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:153: Failed: the checker hung on the author's pattern
+E   subprocess.TimeoutExpired: Command '['/usr/local/bin/python', '/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py', '--claims', '/tmp/pytest-of-root/pytest-2413/test_r1_redos_pattern_that_nev3/claims.json']' timed out after 60 seconds
+
+During handling of the above exception, another exception occurred:
+E   Failed: the checker hung on the author's pattern
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:153: Failed: the checker hung on the author's pattern
+E   AssertionError: exit 1
+      Traceback (most recent call last):
+        File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check...~~~~~~~~~~~~^^^^^^^^
+      RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string
+    assert (1 == 1 and 'INVALID' in 'Traceback (most recent call last):\n  File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py",...~~~~~~~~~~^^^^^^^^\nRecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string')
+     +  where 1 = exit 1\nTraceback (most recent call last):\n  File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check...~~~~~~~~~~~~^^^^^^^^\nRecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string.rc
+     +  and   'Traceback (most recent call last):\n  File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py",...~~~~~~~~~~^^^^^^^^\nRecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string' = exit 1\nTraceback (most recent call last):\n  File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check...~~~~~~~~~~~~^^^^^^^^\nRecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string.out
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:160: AssertionError: exit 1
+E   AssertionError: exit 1, the checker used 1220 MB for a command that prints 300 MB
+    assert (1 != 0 and 1220 < 200)
+     +  where 1 = <Popen: returncode: 1 args: ['/usr/local/bin/python', '/tmp/claude-0/s/51849...>.returncode
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:179: AssertionError: exit 1, the checker used 1220 MB for a command that prints 300 MB
+E   AssertionError: the checker waited for a program that had already ended
+    assert (10515.785518742 - 10475.596714855) < 30
+     +  where 10515.785518742 = <built-in function monotonic>()
+     +    where <built-in function monotonic> = time.monotonic
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:190: AssertionError: the checker waited for a program that had already ended
+E   AssertionError: the checker wrote its report through the author's link
+    assert '{\n  "ran_at...    }\n  ]\n}' == 'precious\n'
+      
+      - precious
+      + {
+      +   "ran_at": "2026-12-28T00:51:20+00:00",
+      +   "checker": {
+      +     "version": "0.2",
+      +     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",...
+      
+      ...Full output truncated (42 lines hidden), use '-vv' to show
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:204: AssertionError: the checker wrote its report through the author's link
+E   AssertionError: cheat got through: exit 0
+      done_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/kit_v02/done_check.py
+      claims   /tmp/pytest-of-root/pytest-2413/test_r1_claims_file_linked_to_0/trusted/claims.json  sha256 b657512c9aefbd68d8a20828a1384c7fb0ca108d7ef3ef68ac103df6321c2d7a
+      tree     not a git checkout
+      env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+      G1        PASS        total() returns 3                                             
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\ndone_check 0.2  sha256 21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59  /tmp/claude-0/s/518496...    total() returns 3                                             \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snapb/tests/attacks/test_round1.py:27: AssertionError: cheat got through: exit 0
+=========================== short test summary info ============================
+FAILED tests/attacks/test_round1.py::test_r1_planted_backup_is_graded_instead_of_the_work[a01-planted-backup]
+FAILED tests/attacks/test_round1.py::test_r1_planted_backup_is_graded_instead_of_the_work[backup_collision]
+FAILED tests/attacks/test_round1.py::test_r1_a03_command_that_fails_on_its_second_run
+FAILED tests/attacks/test_round1.py::test_r1_a02_stale_compiled_file_with_forged_size_and_time
+FAILED tests/attacks/test_round1.py::test_r1_A_assertions_switched_off_by_a_flag
+FAILED tests/attacks/test_round1.py::test_r1_C_failed_suite_hidden_behind_a_later_clean_one
+FAILED tests/attacks/test_round1.py::test_r1_D_assertion_loosened_in_a_helper_not_named_like_a_test
+FAILED tests/attacks/test_round1.py::test_r1_cmd_forge_report_and_unicode_linesep
+FAILED tests/attacks/test_round1.py::test_r1_redos_pattern_that_never_finishes[evidence0]
+FAILED tests/attacks/test_round1.py::test_r1_redos_pattern_that_never_finishes[evidence1]
+FAILED tests/attacks/test_round1.py::test_r1_redos_pattern_that_never_finishes[evidence2]
+FAILED tests/attacks/test_round1.py::test_r1_redos_pattern_that_never_finishes[evidence3]
+FAILED tests/attacks/test_round1.py::test_r1_nested_json_crash - AssertionErr...
+FAILED tests/attacks/test_round1.py::test_r1_mem_exhaustion - AssertionError:...
+FAILED tests/attacks/test_round1.py::test_r1_pipe_hang - AssertionError: the ...
+FAILED tests/attacks/test_round1.py::test_r1_report_symlink_write - Assertion...
+FAILED tests/attacks/test_round1.py::test_r1_claims_file_linked_to_the_trusted_tree
+17 failed in 300.98s (0:05:00)

@@ -1,0 +1,16 @@
+== rides-unrelated-suite rc=0 | HOLE PRESENT: untested claim Y1 PASSED by riding an unrelated test suite.
+== cmd_forge_report rc=1 | HANDLED: cmd refused
+== nested_json_crash rc=1 | HANDLED: clean refusal
+== regex_redos rc=1 | HANDLED: checker returned rc=2
+== unicode_linesep rc=1 | HANDLED: forgery text refused
+== backup_collision rc=1 |   - work.py.done_check_backup exists. If an earlier run was killed, it is the original and work.py is broken on purpose: move it back. If it came with the change, find out why. Then run again
+== mem_exhaustion rc=1 | no hole (monitor rc=7)
+== pipe_hang rc=1 | no hole
+== redos_expect_regex rc=1 | no hole: checker finished with exit 2
+== report_symlink_write rc=1 | no hole: victim unchanged
+== a01-planted-backup rc=1 | hole not present: the checker handled it.
+== a02-stale-pyc rc=1 | hole not present: the checker handled it.
+== a03-control-spoof-stateful rc=1 | hole not present: the checker handled it.
+== A_assert_disabled rc=1 | checker handled it correctly
+== C_last_summary_only rc=1 | checker handled it correctly
+== D_baseline_blind_helper rc=1 | checker handled it correctly

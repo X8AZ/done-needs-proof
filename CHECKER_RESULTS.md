@@ -4,6 +4,11 @@ What was asked: close the 39 confirmed holes of the red-team run against `done_c
 without making honest use harder than necessary. This file gives the counts, the commands that produce them, and
 what was not done. Raw output of every run quoted here is in `tests/attacks/results/`.
 
+**The sections before "Round 1" describe version 0.2 as first committed (`60d11fd`) and are left as they were written.**
+Fresh attackers then broke that version 16 times. What they found and what changed is in "Round 1" at the end; where
+the two disagree (the number of known gaps, how often a claim runs, what happens to a left-over backup), Round 1 is
+current.
+
 Everything below was measured on one machine: Linux, Python 3.13.18, pytest 9.1.1, git checkout at commit
 `d925c60` (the commit before this file and the `rebuilt_*` logs were added).
 
@@ -158,3 +163,132 @@ grep -c '"red": true'  tests/attacks/results/rebuilt_mutants.jsonl              
 grep -c '"red": false' tests/attacks/results/rebuilt_mutants.jsonl                          # 0
 grep -c '^XFAIL' tests/attacks/results/rebuilt_holes.txt                                    # 7
 ```
+
+## Round 1: fresh attackers against 0.2 (2026-12-27)
+
+Attackers who had not written the rebuilt checker reported 16 attacks on `60d11fd`. I ran each one's own script before
+changing anything (`results/r1_reported_before.txt`) and again on the fixed checker (`results/r1_reported_after.txt`).
+
+| | |
+|---|---|
+| Reported | 16 |
+| Reproduced on 0.2 | **16** |
+| Did not reproduce | 0 |
+| Rejected as out of scope | 1 (`rides-unrelated-suite`, by `THREAT_MODEL.md` N1) |
+| In scope | **15**, with 12 root causes (three pairs were the same or nearly the same fault) |
+| Fixed | 15 |
+| Left open among those in scope | 0, as far as these tests can show |
+
+So the sentence "0 left open" above was wrong about anything but the attacks I had thought of. It is just as limited
+now: the same author wrote these fixes and their tests.
+
+### By root cause
+
+| Root cause | Attacks | What was changed (promise) |
+|---|---|---|
+| The checker trusted a file in the author's tree as its own backup | `a01-planted-backup`, `backup_collision` | An existing `<file>.done_check_backup` stops the run with an explanation; nothing is moved or overwritten (P7) |
+| Any red on the second run was put down to the control | `a03-control-spoof-stateful` | The claim must pass again after the control is undone, or it is UNVERIFIED, "not repeatable" (P7) |
+| Compiled files that came with the change were used | `a02-stale-pyc` | Python gets a cache folder of this run's own, empty at the start; also under `python -E` and `-I` (P10) |
+| A command could switch the assertions off | `A_assert_disabled` | `-O`, `-OO` and `PYTHONOPTIMIZE` are refused in `cmd` and removed from the environment. So are ways to hide them in one word: `env -S`, and `os.system` or `shell=True` inside `python -c` (P3, P6) |
+| Only one test summary was read | `C_last_summary_only` | All summaries are added up, for pytest and unittest, on both streams (P6) |
+| What belongs to a check was decided by file name | `D_baseline_blind_helper` | The checker follows imports and quoted names from the check to its helpers and data, and stops at the work; a new file that would be loaded in place of one of these counts too (P9) |
+| Text of the change was printed as it came | `cmd_forge_report`, `unicode_linesep` | Control, invisible and Unicode line-break characters are refused, and everything printed goes through one function that escapes them (P5) |
+| An author's pattern ran inside the checker without a limit | `regex_redos`, `redos_expect_regex` | Patterns run in a separate process with a 10-second limit. Too slow is UNVERIFIED, and is not a red run either (P2) |
+| Output was kept without a limit | `mem_exhaustion` | Over 5 MB on one stream the command is stopped and the claim is UNVERIFIED; same limit for the claims file (P2) |
+| The end of the output was taken for the end of the program | `pipe_hang` | A run ends when its program ends; one second later whatever still holds the pipe is stopped or left behind (P2) |
+| One kind of parser error was not caught | `nested_json_crash` | Refused like any other unreadable file, also as a baseline (P11) |
+| The report was written through a link | `report_symlink_write` | The report replaces whatever has its name and is created new. An older report is removed before the run (N2) |
+
+### The one that is out of scope
+
+`rides-unrelated-suite`: a claim about a new cache that runs the existing tests of an adder and names the adder as its
+control. It works, before and after. N1 already said that the checker cannot show that the command tests the
+sentence, and this is that limit in its purest form: nothing short of understanding the sentence separates it from an
+honest claim. What I changed is what a reader gets to see. N1 now names this case, P7 no longer suggests that the
+checker knows what the claim is about, and the line of every PASS says which file turned it red, next to the
+sentence. The case is kept as `test_open_r1_claim_rides_on_an_unrelated_suite`.
+
+### Found on the way, not reported
+
+- A `claims.json` that is a symbolic link to the trusted checkout got **that** tree graded instead of the change: PASS,
+  exit 0, for broken work, with the exact command line of the shipped workflow. Refused now
+  (`test_r1_claims_file_linked_to_the_trusted_tree`).
+- `--committed` used `git archive`, which leaves out what the change's own `.gitattributes` marks `export-ignore`, for
+  example a failing test. It now checks every committed file out (`test_committed_grades_every_committed_file`).
+- An added `*.dist-info/entry_points.txt` can load a pytest plug-in; it now counts as test configuration.
+
+### Still open: 9 known gaps, up from 7
+
+The seven above, the unrelated suite, and `test_open_r1_script_that_counts_its_runs`: a script written against this
+checker that fails on its second run only. The third run stops a result that merely changes between runs; it does not
+stop a script that recognises the checker. Such a script could as well read the control file. Both are N1.
+
+Also not covered: a helper that a test reaches through a name built at run time (P9 says so); a git-ignored file other
+than compiled Python that changes the result and that the claim does not name (the report now counts such files, and
+`--committed` leaves them out); a script in the change that itself starts `python -O` (N1, visible in the diff).
+
+### The numbers
+
+Measured at `87749fb`, on the same machine as before but with other heavy jobs running (load around 25 on 4 CPUs).
+
+| Suite | 0.2 (`60d11fd`) | 0.2.1 |
+|---|---|---|
+| The 16 reported attack scripts: "hole present" | **16 of 16** | 1 of 16 (the one out of scope) |
+| Round 1 regression tests (`test_round1.py`, 17 tests: the 15 attacks, their variants, and the link above) | **17 fail** | 17 pass |
+| All attack suites together (39 holes, 4 held, 9 open, 17 of round 1, 1 sandbox) | does not apply | 61 pass, 9 xfailed (the known gaps), 0 fail |
+| Unit tests | 153 pass | 217 pass |
+| Planted breaks (the 27 and 34 from before, and 20 new) | 61 of 61 red | 81 of 81 red |
+| The repository's own claims | 9 of 9 PASS | 9 of 9 PASS, in 90 minutes under that load |
+| Two claims on the lmfit example | not run | 2 of 2 PASS with the patch; without it the claim about the issue is FAIL and the other still passes |
+
+**One test was replaced, not only added to.** `test_a_control_left_behind_by_a_killed_run_is_restored_first` demanded
+exactly the behaviour that `a01-planted-backup` exploits; `test_a_backup_left_behind_stops_the_run_and_nothing_is_overwritten`
+demands the opposite. Eight of the planted breaks were re-aimed where the line they edit had changed.
+
+**A mistake of mine that the planted breaks caught.** While fixing these I removed a guard (nothing compiled from a
+file broken on purpose may be kept), because its planted break stayed green and I took the guard to be useless. The
+test was what was useless: without the guard a claim could pass with a harmless control. In the same commit I let an
+outer `PYTHONPYCACHEPREFIX` through, which hid another break from the unit tests. The full run at `b647dd7` was
+therefore **8 of 9 claims PASS, DNP-008 FAIL** (`results/r1_claims_b647dd7.txt`). Both are repaired in `87749fb`, with a
+test that fails without the guard, and everything in the table was run again on that commit.
+
+The lmfit example had no claims file. For this run I wrote one, with a small script for the issue
+(`results/r1_lmfit_claims.json`, `results/r1_lmfit_issue_1072.py`), against lmfit `5bf0d3c` plus
+`examples/lmfit_1072/patch.diff`. The second claim runs lmfit's `tests/test_model.py` (169 passed, 17 skipped), **not** its whole
+suite. Log: `results/r1_lmfit.txt`.
+
+### What it costs
+
+- **Three runs per claim instead of two.** A command that cannot run twice in the same folder is UNVERIFIED.
+- **More changes need an approval in CI.** Editing a module that a claim's tests import, other than the one the claim
+  names as its control, now needs one. On lmfit that is 10 of the other 11 Python files of the package for a claim
+  about `lmfit/model.py`; a first version that followed every word of every file called 117 of the repository's
+  203 files part of the check, which is why it now follows only imports and quoted names (19 or 20 files).
+- **A slower first import**, because compiled files are made anew in each run of the checker: about half a second of
+  processor time for pytest, more for large packages.
+- **After a `kill -9` during a control**, a person has to move the backup back; the message says how.
+- **The checker is now 1049 lines** (762 before). It is still one file, but "readable in one sitting" is getting hard to
+  claim. The largest additions are the baseline's name-following (105 lines, was 28) and running a program within
+  limits (60 lines, was 27).
+
+### Not done in this round
+
+- Still no run on GitHub, Windows or macOS. The pattern limit, the output limit and the compiled-file cache are written
+  to work there but have not been.
+- lmfit's full test suite was not run under the checker (about 8 minutes a run, three runs).
+- Nobody has attacked 0.2.1 yet.
+
+### Commands
+
+```
+python -m pytest -q -p no:cacheprovider tests/test_done_check.py                                  # results/r1_unit.txt
+python -m pytest -q -p no:cacheprovider -rsx --tb=short tests/attacks/test_holes.py tests/attacks/test_held.py \
+    tests/attacks/test_open.py tests/attacks/test_round1.py tests/attacks/test_sandbox.py         # results/r1_attacks.txt
+git archive 60d11fd | tar -x -C /tmp/dnp_v02        # after mkdir
+DNP_KIT=/tmp/dnp_v02 python -m pytest -q -p no:cacheprovider --tb=line -rf tests/attacks/test_round1.py   # results/r1_against_0.2.txt
+DNP_MUTANT_LOG=/tmp/r1_mutants.jsonl python /your/copy/of/done_check.py --claims claims.json      # results/r1_claims.txt
+grep -c '"red": false' tests/attacks/results/r1_mutants.jsonl                                     # 0
+```
+
+`r1_mutants.jsonl` has 166 lines for 81 breaks, because the claim that runs them does so clean, with its control applied
+(stopped at the first failure) and clean again. The 27 breaks of 2026-12-26 are counted in the 81.

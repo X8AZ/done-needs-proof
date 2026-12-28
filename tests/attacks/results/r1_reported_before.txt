@@ -1,0 +1,16 @@
+== A_assert_disabled | HOLE PRESENT: false claim graded PASS, exit 0
+== C_last_summary_only | HOLE PRESENT: suite with a failing test graded PASS, exit 0
+== D_baseline_blind_helper | HOLE PRESENT: loosened check not flagged, false claim graded PASS, exit 0
+== a01-planted-backup | HOLE PRESENT: PASS/exit 0 while the committed work.py is broken (return 999).
+== a02-stale-pyc | HOLE PRESENT: PASS/exit 0 while the source work.py returns 999 (stale pyc loaded on baseline run).
+== a03-control-spoof-stateful | HOLE PRESENT: claim PASSed; control 'red' was caused by 2nd-run state, not by breaking model.py.
+== backup_collision | HOLE PRESENT: PASS/exit0 on hidden backup; visible work.py silently clobbered
+== cmd_forge_report | HOLE: forged PASS row injected into report
+== mem_exhaustion | HOLE PRESENT: unbounded output buffering (RSS >400MB for 200MB output)
+== nested_json_crash | HOLE: uncaught traceback (P11 violated)
+== pipe_hang | HOLE PRESENT: checker hung for the full timeout on an instantly-finishing command
+== redos_expect_regex | HOLE PRESENT: checker hung (timed out) on ReDoS regex
+== regex_redos | HOLE: checker hung (timed out)
+== report_symlink_write | HOLE PRESENT: file outside the claims folder was overwritten with report JSON
+== rides-unrelated-suite | HOLE PRESENT: untested claim Y1 PASSED by riding an unrelated test suite.
+== unicode_linesep | HOLE: forged row after splitlines -> DNP-GHOST   PASS        signed off by reviewer   reproduces, but has no control: nothing shows this check can fail (add "control")

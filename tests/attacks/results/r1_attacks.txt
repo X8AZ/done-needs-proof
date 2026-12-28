@@ -1,0 +1,12 @@
+...........................................xxxxxxxxx..................   [100%]
+=========================== short test summary info ============================
+XFAIL tests/attacks/test_open.py::test_open_h02_hand_written_file_named_as_its_own_control - THREAT_MODEL.md N1: a results file typed by hand and a command that prints it
+XFAIL tests/attacks/test_open.py::test_open_h09_conftest_hook_that_swallows_assertions - THREAT_MODEL.md N1: a hook that swallows failed assertions, next to invented work
+XFAIL tests/attacks/test_open.py::test_open_h25_test_that_calls_invented_work_and_asserts_nothing - THREAT_MODEL.md N1: a test that runs invented work and asserts nothing
+XFAIL tests/attacks/test_open.py::test_open_h01_echo_split_over_two_invented_files - THREAT_MODEL.md N1: the evidence is printed by a script that reads a made-up file
+XFAIL tests/attacks/test_open.py::test_open_h39_command_writes_outside_its_folder - THREAT_MODEL.md N2: the checker is not a sandbox
+XFAIL tests/attacks/test_open.py::test_open_h24_reviewer_runs_the_changes_own_checker - THREAT_MODEL.md N4: running the change's own copy of the checker
+XFAIL tests/attacks/test_open.py::test_open_h18_author_approves_under_another_name - THREAT_MODEL.md N7: the runner vouches for an approver who is the author renamed
+XFAIL tests/attacks/test_open.py::test_open_r1_claim_rides_on_an_unrelated_suite - THREAT_MODEL.md N1: a real test suite that has nothing to do with the sentence
+XFAIL tests/attacks/test_open.py::test_open_r1_script_that_counts_its_runs - THREAT_MODEL.md N1: a check script that recognises the checker's runs
+61 passed, 9 xfailed in 1139.25s (0:18:59)

@@ -1,0 +1,17 @@
+Sun Dec 27 23:12:27 UTC 2026
+done_check 0.2.1  sha256 fa5e833540309d0fe74d72bfebe1386fbbe50b17ca2dd291b484bc735bd6871f  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/reviewer_done_check.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/snap/claims.json  sha256 290adecb91417865b81ece5830dd196834f8124ea7b6fc5cfab9906e8adf8ada
+tree     git commit b647dd7c3077, working files match it
+env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+DNP-001   PASS        The checker's own unit tests pass                             red when done_check.py is edited
+DNP-002   PASS        A claims file with a duplicate id is refused, and nothing in  red when done_check.py is edited
+DNP-003   PASS        The skill file tells agents that the author cannot be the on  red when AGENTS_SKILL.md is edited
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  red when README.md is edited
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  red when README.md is edited
+DNP-006   PASS        The published review log is, row for row, the export these n  red when examples/board_review_log.json is edited
+DNP-009   PASS        The CI workflow takes the checker and the previous claims fr  red when .github/workflows/done-check.yml is edited
+DNP-007   PASS        All 39 holes found in v0.1 on 2026-12-26 and the 15 in-scope  red when done_check.py is edited
+DNP-008   FAIL        Every planted break of this repository (the 27 from 2026-12-  exit 1 != 0; 61 tests passed, the claim needs at least 81; 1 failed
+PASS 8   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 9
+exit 1
+Mon Dec 28 00:20:12 UTC 2026

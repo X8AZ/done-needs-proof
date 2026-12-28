@@ -1,0 +1,8 @@
+{"claims": [
+ {"id": "LM-1", "claim": "Model.fit with nan_policy='omit' accepts list data and leaves out the NaN (issue 1072)",
+  "cmd": "python proof/issue_1072.py", "expect_all": ["points fitted: 200", "center: 0.5 sigma: 0.8"],
+  "control": {"file": "lmfit/model.py", "find": "                data = coerce_arraylike(data)\n            mask", "replace": "                pass\n            mask"}},
+ {"id": "LM-2", "claim": "lmfit's own model tests still pass with the patch",
+  "cmd": "python -m pytest -q -p no:cacheprovider tests/test_model.py", "expect_tests": {"passed": 169, "skipped": 17},
+  "control": {"file": "lmfit/model.py", "find": "                data = data[mask]", "replace": "                data = data[mask] + 1"}, "timeout": 900}
+]}
