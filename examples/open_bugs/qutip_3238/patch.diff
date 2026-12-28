@@ -1,0 +1,126 @@
+diff --git a/doc/changes/3238.bugfix b/doc/changes/3238.bugfix
+new file mode 100644
+index 0000000..a1b7904
+--- /dev/null
++++ b/doc/changes/3238.bugfix
+@@ -0,0 +1 @@
++Fix ``ulmesolve`` and ``UL_transform`` giving wrong results or raising ``IndexError`` for weakly coupled baths: the default ``atol`` of ``jump_correlator_function`` and ``JC_options`` is now 0, so that the jump correlator's cutoff does not depend on the coupling strength.
+diff --git a/doc/guide/dynamics/dynamics-ulme.rst b/doc/guide/dynamics/dynamics-ulme.rst
+index 915075d..6623ab6 100644
+--- a/doc/guide/dynamics/dynamics-ulme.rst
++++ b/doc/guide/dynamics/dynamics-ulme.rst
+@@ -398,7 +398,7 @@ fast, spline-interpolated callable, independently of :func:`.ulmesolve`:
+ .. code-block:: python
+ 
+     g = env.jump_correlator_function(
+-        atol=1e-4, rtol=1e-3, wMax=None, wMin=None, tMax=None
++        atol=0, rtol=1e-3, wMax=None, wMin=None, tMax=None
+     )
+ 
+ Internally, :func:`.ulmesolve` uses ``env.jump_correlator_function(options["JC_options"])``
+diff --git a/src/qutip/core/environment.py b/src/qutip/core/environment.py
+index 81405c6..9846e82 100644
+--- a/src/qutip/core/environment.py
++++ b/src/qutip/core/environment.py
+@@ -162,7 +162,7 @@ class BosonicEnvironment(abc.ABC):
+ 
+     def jump_correlator_function(
+         self, *,
+-        atol: float = 1e-4,
++        atol: float = 0,
+         rtol: float = 1e-3,
+         wMax: float = None,
+         wMin: float = None,
+@@ -179,10 +179,12 @@ class BosonicEnvironment(abc.ABC):
+ 
+         Parameters
+         ----------
+-        atol, rtol: float, default: 1e-4, 1e-3
++        atol, rtol: float, default: 0, 1e-3
+             Absolute and Relative tolerance to locate the cutoff.
+             The cutoff will be placed when all further values would be smaller
+             than ``atol + rtol * abs(max(jump_correlator))``.
++            The jump_correlator scales with the coupling strength: a non-zero
++            ``atol`` cuts the correlator of weakly coupled baths too early.
+         wMin, wMax: float, optional
+             Limits of the FFT, if only wMax is provided, ``wMin = -wMax``.
+         tMax: float, optional
+@@ -1276,7 +1278,7 @@ class DrudeLorentzEnvironment(BosonicEnvironment):
+ 
+     def jump_correlator_function(
+         self, *,
+-        atol: float = 1e-4,
++        atol: float = 0,
+         rtol: float = 1e-3,
+         wMax: float = None,
+         wMin: float = None,
+diff --git a/src/qutip/solver/ulmesolve.py b/src/qutip/solver/ulmesolve.py
+index de7eb3b..b0a8d59 100644
+--- a/src/qutip/solver/ulmesolve.py
++++ b/src/qutip/solver/ulmesolve.py
+@@ -26,7 +26,7 @@ _ULME_DEFAULT_OPTIONS = {
+     "eigen_pv_integral_limits": 50,
+     "convolution_ODE_method": "tsit5",
+     "convolution_ODE_options": {},
+-    "JC_options": {"atol": 1e-4, "rtol":1e-3},
++    "JC_options": {"atol": 0, "rtol": 1e-3},
+     "conv_tol": 0,
+ }
+ 
+@@ -97,7 +97,7 @@ def ulmesolve(
+           | ODE method used for the convolution ULME_creation method.
+         - | convolution_ODE_options: dict, default: {},
+           | Options for the ODE integrator used for the convolution method.
+-        - | JC_options: dict, default: {"atol": 1e-4, "rtol":1e-3},
++        - | JC_options: dict, default: {"atol": 0, "rtol": 1e-3},
+           | Options used to build the jump correlator for the convolution
+             method.
+         - | conv_tol: float, default: 0
+@@ -278,7 +278,7 @@ class ULMESolver(MESolver):
+         convolution_ODE_options: dict, default: {}
+             Options for the ODE integrator used for the convolution ODE.
+ 
+-        JC_options: dict, default: {"atol": 1e-4, "rtol":1e-3}
++        JC_options: dict, default: {"atol": 0, "rtol": 1e-3}
+             Options used to build the jump correlator used in the convolution
+             ODE.
+ 
+@@ -351,7 +351,7 @@ def UL_transform(
+           | ODE method used for the convolution ULME_creation method.
+         - | convolution_ODE_options: dict, default: {},
+           | Options for the ODE integrator used for the convolution method.
+-        - | JC_options: dict, default: {"atol": 1e-4, "rtol":1e-3},
++        - | JC_options: dict, default: {"atol": 0, "rtol": 1e-3},
+           | Options used to build the jump correlator for the convolution
+             method.
+         - | conv_tol: float, default: 0
+diff --git a/tests/solver/test_ulme.py b/tests/solver/test_ulme.py
+index ec5803b..77e99a6 100644
+--- a/tests/solver/test_ulme.py
++++ b/tests/solver/test_ulme.py
+@@ -460,6 +460,25 @@ def test_UL_transform_no_lamb():
+     assert H == H_eff(0)
+ 
+ 
++@pytest.mark.parametrize("alpha", [1e-3, 1e-7, 1e-10])
++def test_coupling_strength_in_bath_or_operator(alpha):
++    # The bath's power spectrum is proportional to alpha, so ``alpha`` can be
++    # moved to the coupling operator without changing the physics.
++    H = 0.5 * sigmaz()
++    env = OhmicEnvironment(T=0.5, alpha=alpha, wc=5., s=1.)
++    env_unit = OhmicEnvironment(T=0.5, alpha=1., wc=5., s=1.)
++
++    H_bath, L_bath = UL_transform(H, (sigmax(), env))
++    H_oper, L_oper = UL_transform(H, (alpha**0.5 * sigmax(), env_unit))
++
++    np.testing.assert_allclose(
++        L_bath[0](0).full(), L_oper[0](0).full(), atol=1e-6 * alpha**0.5
++    )
++    np.testing.assert_allclose(
++        (H_bath(0) - H).full(), (H_oper(0) - H).full(), atol=1e-6 * alpha
++    )
++
++
+ @pytest.mark.requires_multiprocessing
+ def test_pickle(random_generator):
+     N = 3

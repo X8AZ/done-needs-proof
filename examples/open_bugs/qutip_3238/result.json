@@ -1,0 +1,98 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/qutip/qutip",
+  "licence": "BSD-3-Clause",
+  "commit": "6c23714c89c6ebbb8bacc110692091fd86206902",
+  "commit_date": "2026-12-25T16:26:00+09:00",
+  "branch": "master",
+  "issue": {
+    "id": "qutip/qutip#3238",
+    "title": "UL_transform gives different steady-state populations for equivalent coupling strengths",
+    "opened": "2026-12-27",
+    "source_read": "the row in ../candidates.jsonl, a page-reading model's summary, not the page. It names JC_options atol=0, rtol=1e-5 as a setting that gives the right value, which points towards this fix. Its numbers reproduced exactly."
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "The project's tests/ folder was moved out of the working copy before any code was read and put back after the fix was written. The fix did not change after that; the regression test was written then.",
+    "Test names were seen before the fix, in the listing of files and in the output of the baseline run."
+  ],
+  "cause": "jump_correlator_function cuts the correlator where it falls below atol + rtol * max, with a default atol of 1e-4. The correlator scales with the square root of the coupling strength, the absolute tolerance does not.",
+  "patch": {
+    "diff": "patch.diff",
+    "lines_added": 30,
+    "lines_removed": 8,
+    "behaviour": "three defaults changed from 1e-4 to 0",
+    "files": {
+      "src/qutip/core/environment.py": "+5 -3",
+      "src/qutip/solver/ulmesolve.py": "+4 -4",
+      "doc/guide/dynamics/dynamics-ulme.rst": "+1 -1",
+      "doc/changes/3238.bugfix": "+1, to be renamed to the pull request's number",
+      "tests/solver/test_ulme.py": "+19, one test at three strengths"
+    }
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "wheels only. The graded package is the qutip 5.4.0 wheel with every .py file that differs on the commit copied over it. Three compiled modules (core/_brtensor, core/data/matmul, core/data/properties) are therefore the 5.4.0 ones. The two patched files are identical in 5.4.0 and at the commit.",
+    "packages": [
+      "iniconfig==2.3.1",
+      "mpmath==1.4.1",
+      "numpy==2.4.6",
+      "packaging==26.4",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pytest==9.2.0",
+      "pytest-rerunfailures==16.7",
+      "qutip==5.4.0",
+      "scipy==1.16.3"
+    ]
+  },
+  "suite": {
+    "commands": [
+      "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -p no:cacheprovider -q -rfE --junitxml=FILE tests/solver/test_ulme.py tests/core/test_environment.py",
+      "the same with: tests/solver --ignore=tests/solver/test_ulme.py --ignore=tests/solver/heom"
+    ],
+    "scope": "Not run: tests/solver/heom, the rest of tests/core, tests/piqs and the test files directly in tests/. No other test file mentions ulme, UL_transform or jump_corr.",
+    "baseline": {
+      "passed": 2144,
+      "failed": 2,
+      "skipped": 64,
+      "xfailed": 6,
+      "seconds": 712
+    },
+    "after": {
+      "passed": 2147,
+      "failed": 2,
+      "skipped": 64,
+      "xfailed": 6,
+      "seconds": 635
+    },
+    "earlier_run_not_counted": "A first baseline of the two nearest files, without mpmath, gave 145 passed, 26 skipped, 5 xfailed. mpmath was installed and it was run again: 171 passed, 5 xfailed.",
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/solver/test_ulme.py::test_coupling_strength_in_bath_or_operator[0.001]",
+      "tests/solver/test_ulme.py::test_coupling_strength_in_bath_or_operator[1e-07]",
+      "tests/solver/test_ulme.py::test_coupling_strength_in_bath_or_operator[1e-10]"
+    ],
+    "regressions": 0,
+    "failed_in_both": [
+      "tests/solver/test_steadystate.py::test_qubit[dense-power-gmres_perm]",
+      "tests/solver/test_steadystate.py::test_qubit[csr-power-gmres_perm]"
+    ],
+    "failed_in_both_reason": "RuntimeError: scipy.sparse.linalg.gmres error: Tolerance was not reached",
+    "skipped_note": "37 need matplotlib, 9 MPI, 7 loky, 7 MKL; 4 are skipped by the project. Skipped is not passed."
+  },
+  "new_test_without_the_fix": "3 failed. With the fix: 3 passed.",
+  "other_inputs": "other_inputs.py, 48 settings against the eigen method: error depends on the strength in 15 before and 0 after, IndexError in 2 before and 0 after",
+  "cutoff_and_time": "cutoff_and_time.txt is the output of check_patch.py cutoff_and_time.py: the Drude-Lorentz default works too, and a weakly coupled narrow bath takes longer (0.3 s to 7.3 s, one run each on a busy machine)",
+  "style": "pycodestyle: no new warning (38 in test_ulme.py before and after). Docs not built.",
+  "policy": "CONTRIBUTING.md allows AI help with conditions: a person submits, understands and explains it; the AI Tools Usage Disclosure is filled in; communication is the person's own; Assisted-by trailer, not Co-authored-by; no autonomous agents.",
+  "limits": [
+    "One platform and one Python version.",
+    "No second agent and no person has reviewed this.",
+    "A maintainer may see it as a matter of settings; it changes a documented default."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not yet reviewed"
+}
