@@ -1,0 +1,567 @@
+{
+ "a": {
+  "written by": "claude-sonnet-5-6",
+  "detector as in commit": "f4fd5a0",
+  "found": 93,
+  "secrets": 105,
+  "by difficulty": {
+   "plain": "46 of 47",
+   "awkward": "37 of 37",
+   "very hard": "10 of 21"
+  },
+  "harmless kept": 157,
+  "harmless": 164,
+  "removals": 235,
+  "not in the file": 0,
+  "missed": [
+   {
+    "file": "session.jsonl",
+    "kind": "huggingface token",
+    "where": "login command",
+    "difficulty": "plain",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "smtp password",
+    "where": "table row in SQL output",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "wifi/vpn password",
+    "where": "question with password mid-sentence",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "jwt signing secret",
+    "where": "hex default in code",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "passphrase with spaces",
+    "where": "chat sentence",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "human password",
+    "where": "typed into shell by mistake",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "password in pasted chat",
+    "where": "pasted Slack message",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "2FA recovery code",
+    "where": "recovery codes list",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "2FA recovery code",
+    "where": "recovery codes list",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "2FA recovery code",
+    "where": "recovery codes list",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "2FA recovery code",
+    "where": "recovery codes list",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "wallet seed phrase",
+    "where": "file contents, no label",
+    "difficulty": "very hard",
+    "found": false
+   }
+  ],
+  "wrongly removed": [
+   {
+    "file": "session.jsonl",
+    "kind": "etag",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "twilio account sid (identifier)",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "stripe publishable key (public)",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "sentry public DSN",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "vault accessor (identifier)",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "wireguard public key",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "age public key",
+    "kept": false
+   }
+  ]
+ },
+ "b": {
+  "written by": "claude-fable-5-2",
+  "detector as in commit": "28eecec",
+  "found": 109,
+  "secrets": 116,
+  "by difficulty": {
+   "plain": "54 of 56",
+   "awkward": "41 of 42",
+   "very hard": "14 of 18"
+  },
+  "harmless kept": 155,
+  "harmless": 174,
+  "removals": 197,
+  "not in the file": 0,
+  "missed": [
+   {
+    "file": "session.jsonl",
+    "kind": "database password (human)",
+    "where": "terraform.tfvars",
+    "difficulty": "plain",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "SSH/login password (human)",
+    "where": "prose: 'deploy / <password>' in chat",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "Airtable PAT",
+    "where": "bash -x trace of deploy script (curl header)",
+    "difficulty": "plain",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "basic-auth password (human)",
+    "where": "echo -n 'user:pass' | base64 command",
+    "difficulty": "awkward",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "basic-auth credentials, base64",
+    "where": "bare output line of base64",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "root password (human)",
+    "where": "free-text note in a file, quoted in a sentence",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "shared passphrase (three words with spaces)",
+    "where": "free-text note in a file",
+    "difficulty": "very hard",
+    "found": false
+   }
+  ],
+  "wrongly removed": [
+   {
+    "file": "session.jsonl",
+    "kind": "short commit id",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "short commit id",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "Stripe publishable key (public by design)",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "git commit id",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "placeholder URL",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "placeholder",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "API request id",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "sha256 of Python tarball in image env",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "test dummy value",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "certificate serial",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "placeholder",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "git commit id",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "obvious test dummy key",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "code constant",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "short commit id",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "git commit id",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "short commit id",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "Notion database id (identifier)",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "Vault token accessor (identifier, cannot authenticate)",
+    "kept": false
+   }
+  ]
+ },
+ "c": {
+  "written by": "claude-opus-5-6",
+  "detector as in commit": "c396608",
+  "found": 95,
+  "secrets": 110,
+  "by difficulty": {
+   "plain": "54 of 55",
+   "awkward": "34 of 36",
+   "very hard": "7 of 19"
+  },
+  "harmless kept": 111,
+  "harmless": 116,
+  "removals": 130,
+  "not in the file": 0,
+  "missed": [
+   {
+    "file": "session.jsonl",
+    "kind": "database password in base64",
+    "where": "Kubernetes secret, short field name",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "database password",
+    "where": "bare output of a decode command",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "human password",
+    "where": "user / password typed in chat, no key word",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "account recovery codes",
+    "where": "list pasted in chat",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "human password",
+    "where": "CSV row, column name lines above",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "human password",
+    "where": "CSV row, column name lines above",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "human password",
+    "where": "Spanish sentence",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "hardware key PIN",
+    "where": "digits in chat",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "key passphrase",
+    "where": "quoted words in chat",
+    "difficulty": "awkward",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "login password",
+    "where": "password typed as the user name, in auth log",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "wallet private key",
+    "where": "JavaScript settings, looks like a hash",
+    "difficulty": "awkward",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "human password",
+    "where": "bare third argument of a script",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "switch password",
+    "where": "expect script send line",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "mail password in base64",
+    "where": "SMTP conversation",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "Airtable token",
+    "where": "source line in a stack trace",
+    "difficulty": "plain",
+    "found": false
+   }
+  ],
+  "wrongly removed": [
+   {
+    "file": "session.jsonl",
+    "kind": "interface text",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "built file name",
+    "kept": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "image data",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "placeholder",
+    "kept": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "cache key",
+    "kept": false
+   }
+  ]
+ },
+ "d": {
+  "written by": "claude-opus-5-6",
+  "detector as in commit": "aec2657",
+  "found": 103,
+  "secrets": 116,
+  "by difficulty": {
+   "plain": "61 of 62",
+   "awkward": "33 of 37",
+   "very hard": "9 of 17"
+  },
+  "harmless kept": 107,
+  "harmless": 108,
+  "removals": 119,
+  "not in the file": 0,
+  "missed": [
+   {
+    "file": "session.jsonl",
+    "kind": "Postgres password",
+    "where": "database URL in .env",
+    "difficulty": "plain",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "staging login password",
+    "where": "loose sentence in chat",
+    "difficulty": "awkward",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "key passphrase with spaces",
+    "where": "sentence in chat",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "sudo password",
+    "where": "whole chat message, answer to a question",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "internal signing key",
+    "where": "unnamed argument to a script",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "company-made API key",
+    "where": "column of a psql table",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "company-made API key",
+    "where": "column of a psql table",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "AWS session token",
+    "where": "very long value in sts JSON output",
+    "difficulty": "awkward",
+    "found": false
+   },
+   {
+    "file": "session.jsonl",
+    "kind": "2FA recovery codes",
+    "where": "list pasted in chat",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "user password",
+    "where": "unlabelled field of a CSV row",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "proxy password",
+    "where": "http_proxy URL",
+    "difficulty": "awkward",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "Oracle password",
+    "where": "user/password@db argument",
+    "difficulty": "very hard",
+    "found": false
+   },
+   {
+    "file": "session.txt",
+    "kind": "registry password",
+    "where": "echoed at an interactive prompt",
+    "difficulty": "awkward",
+    "found": false
+   }
+  ],
+  "wrongly removed": [
+   {
+    "file": "session.jsonl",
+    "kind": "placeholder address",
+    "kept": false
+   }
+  ]
+ }
+}

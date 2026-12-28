@@ -1,0 +1,138 @@
+{
+ "secrets, first look (see blind_scores.json)": {
+  "found, planted, harmless kept, harmless": [
+   400,
+   447,
+   530,
+   562
+  ],
+  "by difficulty": {
+   "plain": [
+    215,
+    220
+   ],
+   "awkward": [
+    145,
+    152
+   ],
+   "very hard": [
+    40,
+    75
+   ]
+  }
+ },
+ "secrets, the detector as it is now": {
+  "a": [
+   104,
+   105,
+   162,
+   164
+  ],
+  "b": [
+   115,
+   116,
+   170,
+   174
+  ],
+  "c": [
+   108,
+   110,
+   113,
+   116
+  ],
+  "d": [
+   110,
+   116,
+   107,
+   108
+  ]
+ },
+ "23 real helper logs, read only, on a busy shared machine with 4 processors; processor seconds": {
+  "logs": 23,
+  "piece size": 262144,
+  "seconds to find secrets": 31.99,
+  "seconds for everything": 38.1,
+  "seconds to check and unlock": 0.87,
+  "bytes": 24619083,
+  "locked bytes": 5603359,
+  "pieces": 121,
+  "bytes as one xz file, not locked": 4563732,
+  "bytes of words": 6950984,
+  "removals": 152,
+  "different values removed": 74,
+  "logs with a removal": 12,
+  "for each MB of log": {
+   "seconds to find secrets": 1.299,
+   "seconds for everything": 1.548,
+   "seconds to check and unlock": 0.035,
+   "locked KB": 227.6,
+   "removals": 6.2
+  },
+  "median log": {
+   "bytes": 748346,
+   "locked bytes": 175284,
+   "tokens the model held at most": 166863
+  },
+  "tokens the model held at most, all logs": 3948726,
+  "removals by kind": {
+   "random-looking text": 117,
+   "value next to a secret name": 25,
+   "password in a sentence": 5,
+   "API key (sk-)": 3,
+   "service token": 2
+  }
+ },
+ "piece size, three of those logs": {
+  "8192": {
+   "pieces": 170,
+   "bytes": 2344748,
+   "locked bytes": 999330,
+   "processor seconds for each MB": 2.499
+  },
+  "65536": {
+   "pieces": 34,
+   "bytes": 2344748,
+   "locked bytes": 622910,
+   "processor seconds for each MB": 1.766
+  },
+  "262144": {
+   "pieces": 13,
+   "bytes": 2344748,
+   "locked bytes": 529723,
+   "processor seconds for each MB": 1.736
+  },
+  "1048576": {
+   "pieces": 4,
+   "bytes": 2344748,
+   "locked bytes": 467224,
+   "processor seconds for each MB": 1.757
+  }
+ },
+ "memory of 100 made-up checked lessons": {
+  "index bytes": 5720,
+  "lessons shown": 32,
+  "seconds to check and load": 2.31,
+  "index tokens": 2318,
+  "how the tokens were counted": "input tokens reported by claude-haiku-5-5 for the index with a one-line question (25,291), minus the same question alone (22,973)"
+ },
+ "in the README": [
+  "93 of 105",
+  "109 of 116",
+  "95 of 110",
+  "103 of 116",
+  "400 of 447",
+  "530 of 562",
+  "24.6 MB",
+  "1.5 seconds",
+  "0.23 MB",
+  "0.43 MB",
+  "0.04 seconds",
+  "166,863",
+  "2,318",
+  "215 of 220",
+  "145 of 152",
+  "40 of 75",
+  "32 of the 100",
+  "152"
+ ]
+}

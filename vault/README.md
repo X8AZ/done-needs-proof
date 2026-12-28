@@ -59,7 +59,7 @@ python3 -m vault recover --with /media/usb/recovery.key --new-recovery /media/us
 
 ## Try it in five minutes
 
-You need Python 3.11 or newer on Linux or macOS, `age` and `age-keygen` 1.3 or newer (`age --version`; many systems still ship 1.1 or
+You need Python 3.11 or newer on Linux (tested with 3.13; macOS should work and was not tried; Windows does not), `age` and `age-keygen` 1.3 or newer (`age --version`; many systems still ship 1.1 or
 1.2), and for memory `ssh-keygen`. Get age from <https://github.com/FiloSottile/age/releases>, or with
 `go install filippo.io/age/cmd/...@v1.3.2`. If the tools are not on the PATH, set `DONE_VAULT_TOOLS` to their folder.
 
@@ -148,7 +148,38 @@ accept the old state.
 
 ## What was measured
 
-@@RESULTS@@
+**Secrets found and missed.** Four test sets of made-up sessions were written by other AI models that could not see the detector (their
+instructions are in `results/planted_prompt.txt`). Each was scored once before the detector's author looked at it. This is the honest number:
+
+| Set, written by | Secrets found | Harmless look-alikes kept |
+|---|---|---|
+| a, Claude Sonnet | 93 of 105 | 157 of 164 |
+| b, Claude Fable | 109 of 116 | 155 of 174 |
+| c, Claude Opus | 95 of 110 | 111 of 116 |
+| d, Claude Opus | 103 of 116 | 107 of 108 |
+| **All** | **400 of 447 (89%)** | **530 of 562 (94%)** |
+
+By difficulty: 215 of 220 plain ones, 145 of 152 awkward ones, 40 of 75 very hard ones. **So expect about one secret in ten to be missed**,
+mostly passwords with no word near them that says so: in loose sentences, in unlabelled columns, as a bare argument of a script.
+After each score the author fixed what could be fixed. The detector now finds 437 of the same 447, but that is not a blind number any more
+and says little about your logs. The four sets come from models of one company, and so does the author.
+
+**Time and size**, on 24.6 MB of real helper-agent logs (23 files; totals only, nothing from them is in this repository). For each MB of log:
+about 1.5 seconds of processor time to clean, lock and seal; 0.04 seconds to unlock and check; 0.23 MB stored in pieces of 256 KB, or 0.43 MB in
+pieces of 8 KB. Every piece carries about 1.7 KB of lock, so many tiny pieces cost space. The detector took something out 152 times, 6 for
+each MB. The author looked at the most frequent ones and nearly all were false alarms, such as links and file names. Nobody knows how many
+real secrets were in those logs, so nothing can be said about misses there.
+
+**Tokens.** The index of a memory with 100 made-up lessons is 5,720 bytes, 2,318 tokens, and shows 32 of the 100; the rest are found
+with `--about WORD`. The middle one of the 23 logs had filled 166,863 tokens of its model's context by its own count. So loading the memory costs
+about a seventieth of rereading one such session. This says nothing about whether the lessons are as useful as the session. That was not
+measured. Checking and loading those 100 lessons took 2.3 seconds.
+
+Not measured: any effect on an agent's work; other machines; logs from other tools than Claude Code. The connector was tried with the official
+Python client and once with a real Claude Haiku session.
+
+Recount: `python3 -m vault.measure secrets vault/results/planted_*.json.gz`, `python3 vault/results/rescore.py` (first looks), and
+`python3 -m vault.measure logs YOUR-LOGS...`. The raw figures are in `results/`.
 
 ## Storage places
 
