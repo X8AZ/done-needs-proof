@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T16:12:24+00:00",
+  "ran_at": "2026-12-28T17:07:33+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/pyscf_3756/claims.json",
-    "sha256": "1ff0d3cb1ccfe1f3b0b4002997b8c8ec8c768653867f7b191e53dc51cc909339"
+    "sha256": "2cf3a7081232d54d0d859d14c05adb38d2853058eab76dad66904268c3ad83a3"
   },
   "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
-    "PASS": 2,
+    "PASS": 3,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -54,7 +54,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 170.6
+      "seconds": 201.5
     },
     {
       "id": "PYSCF-3756-2",
@@ -84,6 +84,39 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "PYSCF-3756-3",
+      "claim": "17 more inputs chosen by a second agent (every block size, unequal bra and ket, MO integrals, one orbital, a 2D cell, cartesian functions, whole energies, the reporter's two cells on a coarse mesh) all crash without patch.diff and agree with the ample-memory result with it; _contract_plain, which the patch leaves alone, still stops at its assert when no memory is left",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with pyscf==2.15.1 --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "before: 1 every block size from 1 to 37 pairs, nao 8: TypeError: buffer is too small for requested array",
+        "after the patch: exit 0",
+        "after: 1 every block size from 1 to 37 pairs, nao 8: ok",
+        "after: 4b low-memory FFTDF against AFTDF (another code path), 1e-6: ok",
+        "after: 8 RHF and CASCI(6,6) energies, FFTDF max_memory 0: ok",
+        "after: 9 the reporter's equivalent cell (nao 26), max_memory 0: ok",
+        "after: not graded: four different MO sets, max_memory 0 (_contract_plain, not patched): AssertionError:"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    blksize = max(blksize, nmoi, nmok)",
+        "replace": "+    blksize = max(blksize, 1)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  after: 9 the reporter's first cell (nao 26), max_memory 0: ok\n  after: 9 the reporter's equivalent cell (nao 26), max_memory 0: ok\n  after: not graded: four different MO sets, max_memory 0 (_contract_plain, not patched): AssertionError: \n  after: not graded: peak memory in rows of 3375 doubles: ample 218.0, exactly nao pairs 57.7, none 56.8",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    blksize = max(blksize, nmoi, nmok)' replaced by '+    blksize = max(blksize, 1)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 163.8
     }
   ]
 }
