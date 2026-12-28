@@ -1,0 +1,47 @@
+{
+  "claims": [
+    {
+      "id": "PYMATGEN-4818-1",
+      "claim": "At commit 349ab92fdd81 the MP2020 correction of PdH is -0.179 eV or 0.000 eV depending on the order of the elements; with patch.diff it is -0.179 eV in both orders, no order changes any of the 2135 formulas shipped with pymatgen, and the 2130 of them without an electronegativity tie at the top keep their corrections",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pymatgen-core==2026.12.15 --with networkx==3.7 --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL PdH (the report): -0.179 eV as written, 0.000 eV reversed",
+        "ok   PdH2, where pymatgen guesses H -1: -0.358 eV as written, -0.358 eV reversed",
+        "2135 shipped formulas, order changes the correction of 3: Re2Si Re5Si3 ReSi2",
+        "after the patch: exit 0",
+        "ok   PdH (the report): -0.179 eV as written, -0.179 eV reversed",
+        "ok   Li + C + Se: -0.472 eV as written, -0.472 eV reversed",
+        "ok   Li + Tc + Si: 0.071 eV as written, 0.071 eV reversed",
+        "2135 shipped formulas, order changes the correction of 0:",
+        "formulas without a tie: corrections unchanged"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "key=lambda el: (el.X, el.symbol in self.comp_correction)",
+        "replace": "key=lambda el: el.X"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYMATGEN-4818-2",
+      "claim": "In the recorded runs of the project's whole tests/ folder no test id changed outcome or disappeared; the eight new ids are the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1573 passed, 5 failed, 124 skipped, 8 xfailed, 0 xpassed",
+        "after: 1581 passed, 5 failed, 124 skipped, 8 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ir] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Os] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Pd] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ru] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Se-C] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Si-Cu] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Si-Re] (passed) tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[Si-Tc] (passed)",
+        "failed in both: tests.analysis.test_xps.TestXPS::test_from_dos tests.cli.test_pmg_plot::test_get_chgint_plot_explicit_indices tests.cli.test_pmg_plot::test_plot_chgint tests.cli.test_pmg_plot::test_plot_dos tests.cli.test_pmg_plot::test_plot_xrd"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ir]\": [\nnull,\n\"passed\"",
+        "replace": "\"tests.analysis.compatibility.test_compatibility.TestMaterialsProjectCompatibility2020::test_equal_electronegativity[H-Ir]\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

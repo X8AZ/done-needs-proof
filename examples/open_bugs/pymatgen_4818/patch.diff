@@ -1,0 +1,47 @@
+diff --git a/src/pymatgen/analysis/compatibility/__init__.py b/src/pymatgen/analysis/compatibility/__init__.py
+index f546493..2a1e958 100644
+--- a/src/pymatgen/analysis/compatibility/__init__.py
++++ b/src/pymatgen/analysis/compatibility/__init__.py
+@@ -1101,8 +1101,11 @@ class MaterialsProject2020Compatibility(Compatibility):
+ 
+         comp = entry.composition
+         rform = comp.reduced_formula
+-        # sorted list of elements, ordered by electronegativity
+-        sorted_elements = sorted((el for el in comp.elements if comp[el] > 0), key=lambda el: el.X)
++        # sorted list of elements, ordered by electronegativity. On a tie (e.g. H and Pd) the element
++        # that has an anion correction goes last, so the result does not depend on the input order
++        sorted_elements = sorted(
++            (el for el in comp.elements if comp[el] > 0), key=lambda el: (el.X, el.symbol in self.comp_correction)
++        )
+ 
+         # Skip single elements
+         if len(comp) == 1:
+diff --git a/tests/analysis/compatibility/test_compatibility.py b/tests/analysis/compatibility/test_compatibility.py
+index b97a74b..700694a 100644
+--- a/tests/analysis/compatibility/test_compatibility.py
++++ b/tests/analysis/compatibility/test_compatibility.py
+@@ -1345,6 +1345,24 @@ class TestMaterialsProjectCompatibility2020:
+         compat = MaterialsProject2020Compatibility(check_potcar=False, strict_anions="require_exact")
+         assert self._adjustments_by_name(compat, entry) == approx(expected)
+ 
++    @pytest.mark.parametrize(
++        ("anion", "other"),
++        [("H", el) for el in ("Ru", "Pd", "Os", "Ir")] + [("Si", el) for el in ("Cu", "Tc", "Re")] + [("Se", "C")],
++    )
++    def test_equal_electronegativity(self, anion, other):
++        """The correction must not depend on the element order when two electronegativities are equal.
++
++        https://github.com/materialsproject/pymatgen/issues/4818
++        """
++        assert Element(anion).X == Element(other).X
++        per_atom = MP2020_COMPAT_CONFIG["Corrections"]["CompositionCorrections"][anion]
++        compat = MaterialsProject2020Compatibility(check_potcar=False)
++        for comp in ({anion: 1, other: 1}, {other: 1, anion: 1}):
++            entry = ComputedEntry(comp, 0, parameters={"run_type": "GGA"}, data={"oxidation_states": {}})
++            with pytest.warns(UserWarning, match="Failed to guess oxidation states"):
++                adjustments = self._adjustments_by_name(compat, entry)
++            assert adjustments == approx({f"MP2020 anion correction ({anion})": per_atom})
++
+     def test_explain(self, capsys):
+         compat = MaterialsProject2020Compatibility(check_potcar=False)
+         entry = compat.process_entry(self.entry1)
