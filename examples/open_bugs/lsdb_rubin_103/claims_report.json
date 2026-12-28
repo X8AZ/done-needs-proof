@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T04:43:32+00:00",
+  "ran_at": "2026-12-28T05:20:31+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/lsdb_rubin_103/claims.json",
-    "sha256": "0df59b93516e102b0b0a4ddabf89e8da257a05b3a62c17c539a3b25f9c910dcf"
+    "sha256": "2be737cf2f2ba3df63cc681ba5d27cf5a99b12cf23619866dedd959fb47a4983"
   },
   "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
-    "PASS": 2,
+    "PASS": 3,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -57,7 +57,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 342.5
+      "seconds": 437.7
     },
     {
       "id": "LSDB-RUBIN-103-2",
@@ -80,6 +80,34 @@
       "stderr_tail": "",
       "control_run": {
         "broke": "'test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"passed\"]' replaced by 'test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "LSDB-RUBIN-103-3",
+      "claim": "The same holds in the recorded runs with the project's oldest supported versions, lsdb 0.10.4 on Python 3.11 (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py --oldest",
+      "expect_all": [
+        "before: 87 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 89 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes_oldest.json",
+        "find": "test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"passed\"]",
+        "replace": "test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 89 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.lsdb_rubin.test_tract_patch_search::test_tract_patch_search_crosses_ra_zero[54-expected_ids1] (passed) tests.lsdb_rubin.test_tract_patch_search::test_tract_patch_search_crosses_ra_zero[None-expected_ids0] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"passed\"]' replaced by 'test_tract_patch_search::test_tract_patch_search_tract\": [\"passed\", \"failed\"]' in outcomes_oldest.json",
         "status": "ran",
         "exit": 0
       },
