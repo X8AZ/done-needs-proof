@@ -1,6 +1,7 @@
 """Recount the open-bug list: python examples/open_bugs/recount.py
 
 candidates.jsonl           one open bug per line. No bug has been run yet.
+candidates_2.jsonl         82 more, screened on 28 December 2026 and listed in the order worth trying. None has been run.
 policies.jsonl             one codebase per line: its stance on AI-assisted patches, quoted, with file and commit.
 checked_and_dropped.jsonl  issue pages that were opened and left out, with the reason.
 archive_search.json        which hours of GH Archive were searched for the reporters' own words, and what was found.
@@ -63,5 +64,16 @@ for bug in bugs:
 for policy in policies:
     if policy["policy_class"] != "silent" and not (policy["quote"] and policy["quote_file"]):
         problems.append(f"no quoted rule: {policy['codebase']}")
+second = load("candidates_2.jsonl")
+links = [b["link"].lower() for b in second]
+print("second list:", len(second), "in", len({b["codebase"] for b in second}), "codebases")
+print("first list, skipped after screening:", sum(bool(b.get("skip_reason")) for b in bugs))
+if len(set(links)) != len(links) or set(links) & {b["link"].lower() for b in bugs}:
+    problems.append("second list: a bug is listed twice")
+if set(links) & {f"https://github.com/{d['codebase']}/issues/{d['issue']}".lower() for d in dropped}:
+    problems.append("second list: a bug is both listed and dropped")
+for bug in second:
+    if stance.get(bug["codebase"]) != bug["policy_class"] or bug["codebase"] in refused or not bug["snippet"]:
+        problems.append(f"second list, policy or snippet: {bug['link']}")
 print("problems:", problems or "none")
 sys.exit(bool(problems))

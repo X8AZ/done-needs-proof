@@ -112,3 +112,115 @@
 {"codebase": "landlab/landlab", "issue": 2306, "why_dropped": "could not be reproduced by a maintainer"}
 {"codebase": "unit8co/darts", "issue": 3452, "why_dropped": "a pull request is linked or mentioned, or could not be ruled out"}
 {"codebase": "biopython/biopython", "issue": 5136, "why_dropped": "could not be reproduced by a maintainer"}
+{"codebase": "PyPortfolio/PyPortfolioOpt", "issue": 750, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "scikit-hep/pyhf", "issue": 2802, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "pynbody/pynbody", "issue": 1070, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "cornellius-gp/gpytorch", "issue": 2740, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "silx-kit/pyFAI", "issue": 2958, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "silx-kit/pyFAI", "issue": 2960, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "py4dstem/py4DSTEM", "issue": 738, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "abTEM/abTEM", "issue": 623, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "hyperspy/hyperspy", "issue": 3609, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "hyperspy/hyperspy", "issue": 3612, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "pvlib/pvlib-python", "issue": 2823, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "scikit-image/scikit-image", "issue": 8420, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "scikit-image/scikit-image", "issue": 8387, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "rdkit/rdkit", "issue": 9524, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "lmcinnes/umap", "issue": 1330, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "PyPSA/PyPSA", "issue": 1999, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "ICB-DCM/pyPESTO", "issue": 1816, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "ICB-DCM/pyPESTO", "issue": 1817, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "frazane/scoringrules", "issue": 176, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "scverse/annbatch", "issue": 300, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "recommenders-team/recommenders", "issue": 2464, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "mir-group/nequip", "issue": 621, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "underworldcode/underworld3", "issue": 1408, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "experimental-design/bofire", "issue": 779, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "cerfacs-globc/icclim", "issue": 756, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "pymc-devs/pymc", "issue": 8540, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "magpylib/magpylib", "issue": 1082, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "ecmwf/anemoi-core", "issue": 1510, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "Nixtla/mlforecast", "issue": 860, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "LuisScoccola/persistable", "issue": 58, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "pasqal-io/Pulser", "issue": 1149, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "nanograv/discovery", "issue": 307, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "arkottke/pyrotd", "issue": 9, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "adaptive-intelligent-robotics/QDax", "issue": 247, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "pastas/pastas", "issue": 1363, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "matthew-brett/transforms3d", "issue": 78, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "nrpy/nrpy", "issue": 236, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "graphistry/pygraphistry", "issue": 1967, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "pgmpy/pgmpy", "issue": 3633, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "microsoft/WeatherReal-Benchmark", "issue": 16, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "guillermo-navas-palencia/optbinning", "issue": 441, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "petrobras/ross", "issue": 1428, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "ucgmsim/qcore", "issue": 386, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "GNS-Science/toshi-hazard-post", "issue": 116, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "ttsim-dev/gettsim", "issue": 1225, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "pik-piam/flodym", "issue": 247, "why_dropped": "an open, merged or closed pull request or a fix commit covers it"}
+{"codebase": "pymor/pymor", "issue": 2700, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "skforecast/skforecast", "issue": 1506, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "pymc-labs/pymc-marketing", "issue": 3373, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "danforthcenter/plantcv", "issue": 2149, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "openforcefield/openff-toolkit", "issue": 2149, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "arviz-devs/arviz-stats", "issue": 641, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "deepchem/deepchem", "issue": 5341, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "deepchem/deepchem", "issue": 5323, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "deepchem/deepchem", "issue": 5306, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "pgmpy/pgmpy", "issue": 3767, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "scikit-hep/uproot5", "issue": 1893, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "pvlib/pvlib-python", "issue": 2956, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "scverse/pydeseq2", "issue": 521, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "PyPSA/PyPSA", "issue": 2067, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "syedhamidali/radarx", "issue": 369, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "syedhamidali/radarx", "issue": 370, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "quantumjot/btrack", "issue": 433, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "unit8co/darts", "issue": 3422, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "unit8co/darts", "issue": 3426, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "pymc-devs/pytensor", "issue": 2732, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "mesa/mesa-geo", "issue": 351, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "PlasmaControl/DESC", "issue": 2431, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "CAREamics/careamics", "issue": 1193, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "predictive-clinical-neuroscience/PCNtoolkit", "issue": 673, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "casact/chainladder-python", "issue": 1578, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "casact/chainladder-python", "issue": 1647, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "eejwa/Array_Seis_Circle", "issue": 6, "why_dropped": "someone claimed it, or the reporter has a patch"}
+{"codebase": "SciTools/iris", "issue": 7378, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "SciTools/iris", "issue": 7296, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "librosa/librosa", "issue": 2129, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "pvlib/pvlib-python", "issue": 2699, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "scikit-image/scikit-image", "issue": 8180, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "pytroll/satpy", "issue": 3504, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "openforcefield/openff-toolkit", "issue": 2152, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "openforcefield/openff-toolkit", "issue": 2254, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "modflowpy/flopy", "issue": 2814, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "SciTools/cartopy", "issue": 2643, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "SciTools/cartopy", "issue": 2644, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "ARM-DOE/pyart", "issue": 1885, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "silx-kit/pyFAI", "issue": 2955, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "UXARRAY/uxarray", "issue": 1934, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "scikit-learn/scikit-learn", "issue": 35532, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "microprediction/regimelib", "issue": 319, "why_dropped": "intended behaviour or a decision the maintainers must make first"}
+{"codebase": "pearu/pylibtiff", "issue": 235, "why_dropped": "a patch is printed in the report"}
+{"codebase": "pearu/pylibtiff", "issue": 238, "why_dropped": "a patch is printed in the report"}
+{"codebase": "jakesnell/conformal-as-bayes-quad", "issue": 2, "why_dropped": "a patch is printed in the report"}
+{"codebase": "sunpy/ndcube", "issue": 978, "why_dropped": "project policy or licence"}
+{"codebase": "quantumlib/Cirq", "issue": 8551, "why_dropped": "project policy or licence"}
+{"codebase": "NeuralEnsemble/python-neo", "issue": 1990, "why_dropped": "project policy or licence"}
+{"codebase": "QijingZheng/VASP_XDATCAR", "issue": 3, "why_dropped": "project policy or licence"}
+{"codebase": "jinzhezenggroup/RTIP", "issue": 3, "why_dropped": "project policy or licence"}
+{"codebase": "mad-lab-fau/gaitmap-bench", "issue": 17, "why_dropped": "project policy or licence"}
+{"codebase": "SpikeInterface/spikeinterface", "issue": 5042, "why_dropped": "project policy or licence"}
+{"codebase": "Qiskit/qiskit", "issue": 17695, "why_dropped": "project policy or licence"}
+{"codebase": "Qiskit/qiskit", "issue": 17698, "why_dropped": "project policy or licence"}
+{"codebase": "lanl/PyBNF", "issue": 917, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "spacetelescope/jdaviz", "issue": 4356, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "saopicc/DDFacet", "issue": 77, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "mumax/plus", "issue": 202, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "msk-access/krewlyzer", "issue": 77, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "OSUGliders/glide", "issue": 85, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "tahoebio/tahoe-x1", "issue": 92, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "TARPS-group/prob-pipe", "issue": 650, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "fundthmcalculus/clustering", "issue": 116, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "LuisScoccola/shapediscover", "issue": 6, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
+{"codebase": "ESMValGroup/ESMValCore", "issue": 3298, "why_dropped": "poor fit: no self-contained script, data or services needed, too heavy, or not on the default branch"}
