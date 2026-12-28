@@ -1,0 +1,119 @@
+{
+  "ran_at": "2026-12-28T06:00:51+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/squidpy_1400/claims.json",
+    "sha256": "b950ce1427f7b3c17ca37fbb5569b7b284de43ba35c0f4ad5ed778dafc091e2b"
+  },
+  "tree": "git commit f84413f1b1d4, plus 7 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "SQUIDPY-1400-1",
+      "claim": "At commit 9a25c6687c19, ripley modes F and G with n_neigh=2 put random points far outside squidpy's own simulations; with patch.diff applied they agree",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'squidpy @ git+https://github.com/scverse/squidpy@9a25c6687c19be800b69658afa3a03de4423b234' --with numpy==2.5.5 --with scipy==1.18.1 --with scikit-learn==1.10.0 python -W ignore check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL F n_neigh=2: at r=1 observed 0.150, simulated 0.228 to 0.295; bins outside: 5 of 7; largest gap to the simulated mean 0.169",
+        "FAIL G n_neigh=2: at r=1 observed 0.165, simulated 0.241 to 0.287; bins outside: 4 of 7; largest gap to the simulated mean 0.163",
+        "after the patch: exit 0",
+        "ok   F n_neigh=2: at r=1 observed 0.150, simulated 0.131 to 0.171; bins outside: 0 of 7; largest gap to the simulated mean 0.013",
+        "ok   G n_neigh=2: at r=1 observed 0.165, simulated 0.138 to 0.167; bins outside: 0 of 7; largest gap to the simulated mean 0.016"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=n_neigh)",
+        "replace": "+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=1)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   F n_neigh=1: at r=1 observed 0.254, simulated 0.228 to 0.295; bins outside: 0 of 7; largest gap to the simulated mean 0.015\n  ok   F n_neigh=2: at r=1 observed 0.150, simulated 0.131 to 0.171; bins outside: 0 of 7; largest gap to the simulated mean 0.013\n  ok   G n_neigh=1: at r=1 observed 0.280, simulated 0.241 to 0.287; bins outside: 1 of 7; largest gap to the simulated mean 0.018\n  ok   G n_neigh=2: at r=1 observed 0.165, simulated 0.138 to 0.167; bins outside: 0 of 7; largest gap to the simulated mean 0.016",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=n_neigh)' replaced by '+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=1)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 283.6
+    },
+    {
+      "id": "SQUIDPY-1400-2",
+      "claim": "In the recorded runs of the graph, ripley-plotting, utils and validator tests no test id changed outcome or disappeared; the four new ids are the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 620 passed, 0 failed, 5 error, 0 skipped, 1 xfailed, 0 xpassed",
+        "after: 624 passed, 0 failed, 5 error, 0 skipped, 1 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 4 tests.graph.test_ripley::test_ripley_random_points_match_simulations[1-F] (passed) tests.graph.test_ripley::test_ripley_random_points_match_simulations[1-G] (passed) tests.graph.test_ripley::test_ripley_random_points_match_simulations[2-F] (passed) tests.graph.test_ripley::test_ripley_random_points_match_simulations[2-G] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.graph.test_ripley::test_ripley_modes[F]\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.graph.test_ripley::test_ripley_modes[F]\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 624 passed, 0 failed, 5 error, 0 skipped, 1 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: 4 tests.graph.test_ripley::test_ripley_random_points_match_simulations[1-F] (passed) tests.graph.test_ripley::test_ripley_random_points_match_simulations[1-G] (passed) tests.graph.test_ripley::test_ripley_random_points_match_simulations[2-F] (passed) tests.graph.test_ripley::test_ripley_random_points_match_simulations[2-G] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.graph.test_ripley::test_ripley_modes[F]\": [\"passed\", \"passed\"]' replaced by '\"tests.graph.test_ripley::test_ripley_modes[F]\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
+    },
+    {
+      "id": "SQUIDPY-1400-3",
+      "claim": "On 17 inputs the report did not mention: with the patch, random points agree with the simulations for n_neigh up to 20 when n_observations is the cluster size; with clusters of 2000 and the default n_observations of 1000 the gap is larger with the patch than without it; n_neigh above n_observations now raises an error",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'squidpy @ git+https://github.com/scverse/squidpy@9a25c6687c19be800b69658afa3a03de4423b234' --with numpy==2.5.5 --with scipy==1.18.1 --with scikit-learn==1.10.0 python -W ignore check_patch.py review_inputs.py",
+      "expect_all": [
+        "after the patch: exit 0",
+        "1 n_neigh=5 | F | per cluster: bins outside [9, 9] of 10, largest gap to the simulated mean [0.476, 0.453], bins with p = 0 where every curve is 1 [1, 1]",
+        "1 n_neigh=5 | F | per cluster: bins outside [0, 0] of 10, largest gap to the simulated mean [0.023, 0.016], bins with p = 0 where every curve is 1 [1, 1]",
+        "2 n_neigh=20 | G | per cluster: bins outside [8, 9] of 10, largest gap to the simulated mean [0.783, 0.783], bins with p = 0 where every curve is 1 [2, 1]",
+        "2 n_neigh=20 | G | per cluster: bins outside [0, 2] of 10, largest gap to the simulated mean [0.014, 0.028], bins with p = 0 where every curve is 1 [1, 1]",
+        "10 clusters of 2000, all defaults | F | per cluster: bins outside [2, 2] of 49, largest gap to the simulated mean [0.072, 0.077], bins with p = 0 where every curve is 1 [44, 44]",
+        "10 clusters of 2000, all defaults | F | per cluster: bins outside [3, 3] of 49, largest gap to the simulated mean [0.242, 0.247], bins with p = 0 where every curve is 1 [44, 44]",
+        "14 n_neigh=10, n_observations=5 | G | per cluster: bins outside [5, 6] of 10, largest gap to the simulated mean [0.199, 0.219], bins with p = 0 where every curve is 1 [1, 1]",
+        "14 n_neigh=10, n_observations=5 | G | ValueError: Expected n_neighbors <= n_samples_fit, but n_neighbors = 10, n_samples_fit = 5, n_samples = 1000"
+      ],
+      "timeout": 1500,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=n_neigh)",
+        "replace": "+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=1)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  15 n_neigh=5, n_observations=5 | G | per cluster: bins outside [9, 9] of 10, largest gap to the simulated mean [0.966, 0.953], bins with p = 0 where every curve is 1 [1, 1]\n  16 a cluster of 3, n_neigh=5 | F | ValueError: Expected n_neighbors <= n_samples_fit, but n_neighbors = 5, n_samples_fit = 3, n_samples = 500\n  16 a cluster of 3, n_neigh=5 | G | ValueError: Expected n_neighbors <= n_samples_fit, but n_neighbors = 5, n_samples_fit = 3, n_samples = 997\n  17 mode L | L | per cluster: bins outside [0, 0] of 10, largest gap to the simulated mean [0.077, 0.067], bins with p = 0 where every curve is 1 [0, 0]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=n_neigh)' replaced by '+            distances_i, _ = tree_i.kneighbors(random, n_neighbors=1)' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 2104.5
+    }
+  ]
+}
