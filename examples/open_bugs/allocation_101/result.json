@@ -1,0 +1,67 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/microprediction/allocation",
+ "licence": "MIT",
+ "commit": "f4a4de3fa50bbb82cca3b2299465689a77627294",
+ "commit_date": "2026-11-21T22:32:07-05:00",
+ "issue": {
+  "id": "microprediction/allocation#101",
+  "title": "StreamingRiskParity silently reassigns budgets when the active universe changes",
+  "opened": "2026-10-09",
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue suggests a direction for the fix but not which; the patch was written without knowing it."
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "tests/ was moved out of the working copy before any package code was read, and put back after the source change was written. The names of the test files were seen before that. The baseline ran on a separate copy with the tests.",
+  "The before and after copies share one environment and command; only patch.diff differs."
+ ],
+ "cause": "StreamingRiskParity._recompute (allocation/keyed.py) passed self.budgets unchanged to risk_parity_weights, which reads it by position. The positions are the sorted names present at that step, so they shift when a name leaves or joins.",
+ "patch": {
+  "diff": "patch.diff",
+  "code": "allocation/keyed.py: 28 lines added, 3 removed (6 of the added are documentation)",
+  "test": "tests/test_issue_101.py: 28 lines (1 test, 2 cases)"
+ },
+ "reproduction": {
+  "script": "reproduce.py, run without and with the patch by check_patch.py",
+  "before": "exit 1: 4 of 5 cases wrong",
+  "after": "exit 0, none wrong",
+  "report_numbers": "All ten weights and the IndexError are as in the report; after the patch B, C, D are 0.27480391, 0.33656468, 0.38863141 as it expects."
+ },
+ "environment": {
+  "python": "3.13.18, Linux x86_64",
+  "install": "PyPI wheels; allocation from the graded copy (PYTHONPATH)",
+  "packages": [
+   "numpy==2.5.5",
+   "winning==1.7.1",
+   "scipy==1.18.1",
+   "pytest==9.2.0"
+  ]
+ },
+ "suite": {
+  "command": "OPENBLAS_NUM_THREADS=1 PYTHONPATH=REPO python -m pytest -q -p no:cacheprovider --junitxml=FILE",
+  "scope": "The project's whole suite, in one process. skfolio is an optional extra and was not installed, so 4 entries skip (one of them is a whole file).",
+  "baseline": {
+   "passed": 339,
+   "failed": 0,
+   "skipped": 4,
+   "seconds": 229
+  },
+  "after": {
+   "passed": 341,
+   "failed": 0,
+   "skipped": 4,
+   "seconds": 256
+  },
+  "ids_whose_outcome_changed": [],
+  "ids_that_disappeared": [],
+  "new_ids": [
+   "tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[array]",
+   "tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[dict]"
+  ],
+  "regressions": 0,
+  "per_id": "outcomes.json"
+ },
+ "regression_test_without_fix": "Both cases fail (the dict case with a TypeError, as dicts were not accepted). With the fix: 2 pass.",
+ "nothing_sent_upstream": true
+}

@@ -1,0 +1,93 @@
+diff --git a/allocation/keyed.py b/allocation/keyed.py
+index 8f5a922..0b9ea6b 100644
+--- a/allocation/keyed.py
++++ b/allocation/keyed.py
+@@ -437,6 +437,11 @@ class StreamingRiskParity:
+     warm-start from their previous coordinate (smooth, low turnover) while a new
+     name starts from an inverse-volatility default. Parameters mirror
+     :class:`allocation.RiskParity`.
++
++    ``budgets`` is best given as a dict ``{id: budget}``. An array is matched, in
++    sorted id order, to the names in the observation that gives the first
++    portfolio, and each name keeps its budget from then on. The budgets of the
++    active names are renormalised; an active name without one is a ``ValueError``.
+     """
+ 
+     def __init__(self, *, budgets=None, halflife: float = 60.0, min_obs: int = 20):
+@@ -445,19 +450,39 @@ class StreamingRiskParity:
+         self.min_obs = min_obs
+         self._cov = KeyedEwmaCovariance(halflife=halflife)
+         self._x: dict = {}  # asset_id -> last unnormalised ERC coordinate (warm start)
++        self._budget_ids: list | None = None  # asset ids that array budgets belong to
+         self._weights: dict = {}
+ 
+     def learn_one(self, x: dict) -> "StreamingRiskParity":
+         self._cov.learn_one(x)
+         warm = [k for k in sorted(x) if self._cov.count.get(k, 0) >= self.min_obs]
+         if len(warm) >= 2:
+-            self._recompute(warm)
++            self._recompute(warm, self._budgets_for(warm, sorted(x)))
+         return self
+ 
+-    def _recompute(self, ids) -> None:
++    def _budgets_for(self, ids, observed):
++        """Budgets aligned to ``ids``; ``observed`` names array budgets on first use."""
++        if self.budgets is None:
++            return None
++        keyed = self.budgets
++        if not isinstance(keyed, dict):
++            if self._budget_ids is None:
++                if len(keyed) != len(observed):
++                    raise ValueError(
++                        f"{len(keyed)} budgets for {len(observed)} assets; "
++                        "pass budgets as a dict {id: budget}."
++                    )
++                self._budget_ids = observed
++            keyed = dict(zip(self._budget_ids, keyed))
++        missing = [k for k in ids if k not in keyed]
++        if missing:
++            raise ValueError(f"no budget for {missing}; pass budgets as a dict {{id: budget}}.")
++        return np.array([keyed[k] for k in ids], dtype=float)
++
++    def _recompute(self, ids, budgets) -> None:
+         cov = self._cov.matrix(ids)
+         x0 = np.array([self._x.get(k, np.nan) for k in ids])  # NaN -> inv-vol default
+-        w, xs = risk_parity_weights(cov, budgets=self.budgets, x0=x0)
++        w, xs = risk_parity_weights(cov, budgets=budgets, x0=x0)
+         self._x = dict(zip(ids, xs))
+         self._weights = dict(zip(ids, w))
+ 
+diff --git a/tests/test_issue_101.py b/tests/test_issue_101.py
+new file mode 100644
+index 0000000..83ffd1e
+--- /dev/null
++++ b/tests/test_issue_101.py
+@@ -0,0 +1,28 @@
++"""#101: a risk budget belongs to a name, not to a position in the active set.
++
++``StreamingRiskParity`` passed its budgets on by position, so when a name left
++the universe every later name silently took over another name's budget.
++"""
++
++import numpy as np
++import pytest
++
++from allocation import StreamingRiskParity
++
++BUDGETS = {"A": 0.1, "B": 0.2, "C": 0.3, "D": 0.4}
++
++
++def _expected(ids):
++    # constant returns leave equal, uncorrelated variances: w is prop. to sqrt(budget)
++    root = {k: np.sqrt(BUDGETS[k]) for k in ids}
++    return {k: v / sum(root.values()) for k, v in root.items()}
++
++
++@pytest.mark.parametrize("budgets", [np.array(list(BUDGETS.values())), BUDGETS], ids=["array", "dict"])
++def test_risk_budgets_follow_names_through_universe_changes(budgets):
++    est = StreamingRiskParity(budgets=budgets, min_obs=1)
++    for ids in ("ABCD", "BCD", "AD", "DCBA"):  # leave, leave and return, return in another order
++        est.learn_one({k: 0.0 for k in ids})
++        assert est.weights == pytest.approx(_expected(ids))
++    with pytest.raises(ValueError, match="no budget for"):
++        est.learn_one({k: 0.0 for k in "BCDEF"})

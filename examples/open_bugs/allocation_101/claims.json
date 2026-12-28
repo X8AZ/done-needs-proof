@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "id": "ALLOCATION-101-1",
+      "claim": "At commit f4a4de3fa50b StreamingRiskParity gives names other names' risk budgets when the universe changes; with patch.diff the report's example gives the weights it expects, an asset without a budget gives a ValueError naming it, and in 20 random streams each name's share of risk matches its own budget; the two compared streams that should not change do not",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'allocation @ git+https://github.com/microprediction/allocation@f4a4de3fa50bbb82cca3b2299465689a77627294' --with numpy==2.5.5 --with winning==1.7.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report, names BCD: weights 0.2412 0.3411 0.4177, expected 0.2748 0.3366 0.3886",
+        "FAIL report, E and F join with no budget: IndexError: index 4 is out of bounds for axis 0 with size 4",
+        "FAIL 20 random streams, budgets as array: 1000 portfolios, 0 errors, largest error in a name's share of risk 87.77 points",
+        "after the patch: exit 0",
+        "ok   report, names BCD: weights 0.2748 0.3366 0.3886, expected 0.2748 0.3366 0.3886",
+        "ok   report, E and F join with no budget: ValueError: no budget for ['E', 'F']; pass budgets as a dict {id: budget}.",
+        "ok   20 random streams, budgets as array: 1000 portfolios, 0 errors, largest error in a name's share of risk 0.00 points",
+        "ok   20 random streams, budgets as dict: 1000 portfolios, 0 errors, largest error in a name's share of risk 0.00 points",
+        "weights exactly the same before and after:",
+        "  no budgets, names come and go",
+        "  array budgets, fixed names"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            if self._budget_ids is None:",
+        "replace": "+            if True:"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "ALLOCATION-101-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the 2 new ids are the cases of the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 339 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed",
+        "after: 341 passed, 0 failed, 4 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[array] (passed) tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[dict] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/test_backtest.py::test_box_constraint_caps_concentration_through_backtest\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/test_backtest.py::test_box_constraint_caps_concentration_through_backtest\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

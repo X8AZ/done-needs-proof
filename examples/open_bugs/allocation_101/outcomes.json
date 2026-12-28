@@ -1,0 +1,1382 @@
+{
+"tests.test_schur_vs_skfolio (whole file)": [
+"skipped",
+"skipped"
+],
+"tests/test_backtest.py::test_box_constraint_caps_concentration_through_backtest": [
+"passed",
+"passed"
+],
+"tests/test_backtest.py::test_compare_random_subsets_aggregates": [
+"passed",
+"passed"
+],
+"tests/test_backtest.py::test_compare_runs_all_methods": [
+"passed",
+"passed"
+],
+"tests/test_backtest.py::test_equal_weight_has_zero_turnover": [
+"passed",
+"passed"
+],
+"tests/test_backtest.py::test_max_drawdown_counts_an_initial_loss": [
+"passed",
+"passed"
+],
+"tests/test_backtest.py::test_max_drawdown_later_peak_then_loss": [
+"passed",
+"passed"
+],
+"tests/test_backtest.py::test_turnover_penalty_lowers_realized_turnover": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_batch_long_only_simplex[EqualWeight]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_batch_long_only_simplex[HierarchicalRiskParity]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_batch_long_only_simplex[InverseVariance]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_batch_long_only_simplex[RiskParity]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_equal_weight_is_uniform": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_hrp_equals_schur_gamma_zero": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_inverse_variance_matches_diagonal": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_partial_fit_is_smooth[HierarchicalRiskParity]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_partial_fit_is_smooth[InverseVariance]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_partial_fit_is_smooth[RiskParity]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_risk_parity_equalises_risk_contributions": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_risk_parity_warm_start_converges_to_cold": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_streaming_changing_universe[<lambda>0]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_streaming_changing_universe[<lambda>1]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_streaming_changing_universe[<lambda>2]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_streaming_changing_universe[<lambda>3]": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_streaming_hrp_matches_streaming_schur_gamma_zero": [
+"passed",
+"passed"
+],
+"tests/test_baselines.py::test_streaming_risk_parity_is_smooth": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_companion_vectors_give_max_diversification_and_tangency": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_estimator_fixed_labels_and_partial_fit_are_smooth": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_estimator_nests_named_methods": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_estimator_rejects_bad_dials": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_full_coupling_does_not_depend_on_the_partition": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_full_coupling_is_minimum_variance_for_any_partition[optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_full_coupling_is_minimum_variance_for_any_partition[optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_full_coupling_is_minimum_variance_for_any_partition[stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_full_coupling_is_minimum_variance_for_any_partition[stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_herc_is_the_zero_corner": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_hrp_is_gamma_zero_with_naive_fitness": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_hrp_to_min_variance_is_exact_at_both_ends_with_one_dial": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_knots_are_close_on_a_generic_covariance_and_continuous_in_gamma": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_knots_are_exact_under_a_block_one_factor_model[optimize]": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_knots_are_exact_under_a_block_one_factor_model[stack]": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_leaf_direction_floors_a_zero_variance_asset_among_positive_ones": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_leaf_direction_is_affine_between_naive_and_stevens_quantities": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_leaf_direction_is_finite_on_a_zero_variance_leaf": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_leaf_frontier_bounds_the_long_only_region": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_long_only_option_caps_eta_and_keeps_weights_nonnegative": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_named_constructors_are_exact_at_the_far_end_by_default": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_named_constructors_report_their_endpoints": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_nco_is_gamma_zero_with_the_outer_optimizer": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_on_a_flat_partition_the_split_is_the_cluster_budget_rule": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_one_factor_fit_recovers_the_factor": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_split_rules_fix_the_near_end_and_decide_the_far_end[dial-hrp]": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_split_rules_fix_the_near_end_and_decide_the_far_end[hrp-hrp]": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_split_rules_fix_the_near_end_and_decide_the_far_end[minvar-hmv]": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_stevens_path_from_inverse_variance_to_minimum_variance": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_streaming_bridge_changing_universe": [
+"passed",
+"passed"
+],
+"tests/test_bridge.py::test_streaming_bridge_fixed_clusters_and_mean_companion": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_block_diagonal_covariance_makes_gamma_idle_and_eta_exact": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_companion_with_zero_entries_gives_zero_weight_there_at_the_far_end": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_continuity_in_the_dials_and_the_covariance[all]": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_continuity_in_the_dials_and_the_covariance[factor]": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_continuity_in_the_dials_and_the_covariance[siblings]": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_duplicate_asset_is_handled_with_ridge_and_the_pair_shares_weight": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_engine_matches_the_exact_rational_certificate": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_equal_volatility_equicorrelated_cluster_makes_eta_idle": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_in_sample_variance_never_beats_the_far_end": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_nco_corner_matches_skfolio_nco_without_cv": [
+"skipped",
+"skipped"
+],
+"tests/test_bridge_properties.py::test_permutation_equivariance[all]": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_permutation_equivariance[factor]": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_permutation_equivariance[siblings]": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_scale_invariance_of_covariance_and_companion[all]": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_scale_invariance_of_covariance_and_companion[factor]": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_scale_invariance_of_covariance_and_companion[siblings]": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_streaming_equals_batch_on_a_fixed_universe": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_streaming_survives_a_constant_asset_and_a_singleton_warm_set": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_tiny_universes_and_singleton_clusters": [
+"passed",
+"passed"
+],
+"tests/test_bridge_properties.py::test_zero_corner_matches_skfolio_herc_on_two_clusters": [
+"skipped",
+"skipped"
+],
+"tests/test_constraints.py::test_box_respected_and_simplex": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_feasible_target_barely_moves": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_group_caps_disjoint": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_infeasible_box_raises": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_lower_bound_floor": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_streaming_box_caps_changing_universe": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_streaming_group_caps_by_label": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_wrapper_caps_each_name[InverseVariance]": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_wrapper_caps_each_name[MinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_wrapper_caps_each_name[SchurComplementary]": [
+"passed",
+"passed"
+],
+"tests/test_constraints.py::test_wrapper_smooth_and_predict": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_estimator_sums_to_one_and_smooth[MaximumDecorrelation]": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_estimator_sums_to_one_and_smooth[MaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_estimator_sums_to_one_and_smooth[MinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_is_singular_detects_rank_deficiency": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_max_decorrelation_on_diagonal_is_equal_weight": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_max_diversification_on_diagonal_is_inverse_vol": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_mean_variance_is_smooth_with_fixed_mu": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_mean_variance_on_diagonal": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_mean_variance_uses_ewma_mean_when_unsupplied": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_min_variance_beats_equal_weight_variance": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_min_variance_handles_singular_cov": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_min_variance_on_diagonal_is_inverse_variance": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_shrinkage_one_is_equal_weight": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_singular_flag_and_strict_raise": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_singular_flag_false_when_well_conditioned": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_streaming_changing_universe[StreamingMaximumDecorrelation]": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_streaming_changing_universe[StreamingMaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_streaming_changing_universe[StreamingMeanVariance]": [
+"passed",
+"passed"
+],
+"tests/test_convex.py::test_streaming_changing_universe[StreamingMinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_costs.py::test_alpha_and_budget": [
+"passed",
+"passed"
+],
+"tests/test_costs.py::test_cost_zero_is_identity": [
+"passed",
+"passed"
+],
+"tests/test_costs.py::test_higher_cost_means_less_turnover": [
+"passed",
+"passed"
+],
+"tests/test_costs.py::test_predict_and_get_params": [
+"passed",
+"passed"
+],
+"tests/test_costs.py::test_streaming_turnover_penalty_reduces_churn_changing_universe": [
+"passed",
+"passed"
+],
+"tests/test_costs.py::test_turnover_scaled_by_alpha": [
+"passed",
+"passed"
+],
+"tests/test_diagnostics.py::test_gain_is_signed_minus_longonly": [
+"passed",
+"passed"
+],
+"tests/test_diagnostics.py::test_long_only_method_has_no_shorts": [
+"passed",
+"passed"
+],
+"tests/test_diagnostics.py::test_signed_method_reports_short_book": [
+"passed",
+"passed"
+],
+"tests/test_diagonal_zero_variance.py::test_all_zero_variance_is_equal_weight": [
+"passed",
+"passed"
+],
+"tests/test_diagonal_zero_variance.py::test_negative_variance_is_rejected": [
+"passed",
+"passed"
+],
+"tests/test_diagonal_zero_variance.py::test_riskless_asset_takes_the_allocation_and_is_continuous_at_zero": [
+"passed",
+"passed"
+],
+"tests/test_diagonal_zero_variance.py::test_several_riskless_assets_split_equally_and_others_get_nothing": [
+"passed",
+"passed"
+],
+"tests/test_downside.py::test_downside_corr_exceeds_full_for_crash_cluster": [
+"passed",
+"passed"
+],
+"tests/test_downside.py::test_downside_lifts_the_hedge_vs_full": [
+"passed",
+"passed"
+],
+"tests/test_downside.py::test_drives_thurstone_to_a_simplex": [
+"passed",
+"passed"
+],
+"tests/test_downside.py::test_psd_and_positive_diagonal": [
+"passed",
+"passed"
+],
+"tests/test_factor.py::test_covariance_to_factors_is_positive_definite": [
+"passed",
+"passed"
+],
+"tests/test_factor.py::test_factor_min_variance_beats_equal_weight_variance": [
+"passed",
+"passed"
+],
+"tests/test_factor.py::test_factor_min_variance_well_posed_when_rank_deficient": [
+"passed",
+"passed"
+],
+"tests/test_factor.py::test_factor_modes_run_and_are_smooth": [
+"passed",
+"passed"
+],
+"tests/test_factor.py::test_uses_supplied_factor_loadings": [
+"passed",
+"passed"
+],
+"tests/test_factor.py::test_woodbury_matches_dense_inverse": [
+"passed",
+"passed"
+],
+"tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[array]": [
+null,
+"passed"
+],
+"tests/test_issue_101.py::test_risk_budgets_follow_names_through_universe_changes[dict]": [
+null,
+"passed"
+],
+"tests/test_issue_49.py::test_asset_returns_shape_is_checked": [
+"passed",
+"passed"
+],
+"tests/test_issue_49.py::test_buy_and_hold_drift_has_zero_trading": [
+"passed",
+"passed"
+],
+"tests/test_issue_49.py::test_compare_reports_drift_turnover_for_equal_weight": [
+"passed",
+"passed"
+],
+"tests/test_issue_49.py::test_constant_target_with_unequal_returns_trades": [
+"passed",
+"passed"
+],
+"tests/test_issue_49.py::test_net_sharpe_charges_drift_cost_by_hand": [
+"passed",
+"passed"
+],
+"tests/test_issue_50.py::test_absent_asset_does_not_leave_an_indefinite_matrix": [
+"passed",
+"passed"
+],
+"tests/test_issue_50.py::test_random_leave_rejoin_stays_psd": [
+"passed",
+"passed"
+],
+"tests/test_issue_50.py::test_streaming_min_variance_has_nonnegative_risk_after_absence": [
+"passed",
+"passed"
+],
+"tests/test_issue_50.py::test_synchronous_universe_matches_batch_ewma": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_caps_forcing_a_face_without_interior_raise": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_fixed_coordinate_is_eliminated": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_full_universe_cap_below_one_raises": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_infeasible_group_totals_raise": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_malformed_groups_raise[groups0-caps0-group_caps]": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_malformed_groups_raise[groups1-caps1-disjoint]": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_malformed_groups_raise[groups2-caps2-\\\\[0, 3\\\\)]": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_malformed_groups_raise[groups3-None-together]": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_nonpositive_tau_raises[-0.0001]": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_nonpositive_tau_raises[0.0]": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_nonpositive_tau_raises[nan]": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_tight_but_strictly_feasible_disjoint_groups": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_upper_bounds_summing_exactly_to_one_return_the_unique_point": [
+"passed",
+"passed"
+],
+"tests/test_issue_51.py::test_wrappers_reject_an_infeasible_cap": [
+"passed",
+"passed"
+],
+"tests/test_issue_58.py::test_high_loading_pair_is_exact_or_refused": [
+"passed",
+"passed"
+],
+"tests/test_issue_58.py::test_nonconverged_inverse_raises": [
+"passed",
+"passed"
+],
+"tests/test_issue_58.py::test_round_trip_holds_on_small_nonuniform_universes": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_estimator_raises_instead_of_returning_shorts": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_issue_example_nco_at_gamma_zero_raises[all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_issue_example_nco_at_gamma_zero_raises[siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-2-optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-2-optimize-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-2-optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-2-stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-2-stack-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-2-stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-4-optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-4-optimize-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-4-optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-4-stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-4-stack-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-4-stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-8-optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-8-optimize-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-8-optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-8-stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-8-stack-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.0-8-stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-2-optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-2-optimize-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-2-optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-2-stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-2-stack-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-2-stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-4-optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-4-optimize-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-4-optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-4-stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-4-stack-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-4-stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-8-optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-8-optimize-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-8-optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-8-stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-8-stack-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[0.5-8-stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-2-optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-2-optimize-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-2-optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-2-stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-2-stack-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-2-stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-4-optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-4-optimize-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-4-optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-4-stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-4-stack-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-4-stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-8-optimize-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-8-optimize-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-8-optimize-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-8-stack-all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-8-stack-factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_long_only_weights_are_nonnegative_or_raise[1.0-8-stack-siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_singleton_leaves_with_negative_companion_raise[all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_singleton_leaves_with_negative_companion_raise[siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_stack_at_gamma_zero_is_long_only[all]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_stack_at_gamma_zero_is_long_only[factor]": [
+"passed",
+"passed"
+],
+"tests/test_issue_60.py::test_stack_at_gamma_zero_is_long_only[siblings]": [
+"passed",
+"passed"
+],
+"tests/test_issue_79.py::test_factor_covariance_is_permutation_equivariant": [
+"passed",
+"passed"
+],
+"tests/test_issue_79.py::test_low_rank_race_weights_follow_the_relabelling": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_singular_weights_do_not_depend_on_asset_labels[T_lt_n-MaximumDecorrelation]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_singular_weights_do_not_depend_on_asset_labels[T_lt_n-MaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_singular_weights_do_not_depend_on_asset_labels[T_lt_n-MinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_singular_weights_do_not_depend_on_asset_labels[low_rank-MaximumDecorrelation]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_singular_weights_do_not_depend_on_asset_labels[low_rank-MaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_singular_weights_do_not_depend_on_asset_labels[low_rank-MinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_singular_weights_match_pseudoinverse[MaximumDecorrelation]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_singular_weights_match_pseudoinverse[MaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_singular_weights_match_pseudoinverse[MinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_strict_still_raises_and_shrinkage_restores_full_rank[MaximumDecorrelation]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_strict_still_raises_and_shrinkage_restores_full_rank[MaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_85.py::test_strict_still_raises_and_shrinkage_restores_full_rank[MinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_correct_length_target_still_fits[2-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_correct_length_target_still_fits[2-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_correct_length_target_still_fits[None-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_correct_length_target_still_fits[None-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[n+1-2-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[n+1-2-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[n+1-None-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[n+1-None-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[n-1-2-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[n-1-2-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[n-1-None-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[n-1-None-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[row-2-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[row-2-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[row-None-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[row-None-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[singleton-2-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[singleton-2-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[singleton-None-diagonal]": [
+"passed",
+"passed"
+],
+"tests/test_issue_89.py::test_wrong_shape_target_is_refused[singleton-None-market]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_base_fit_rejects_malformed_weights[_NonFinite]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_base_fit_rejects_malformed_weights[_WrongLength]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[1d_loadings-FactorMaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[1d_loadings-FactorMinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[nan_psi-FactorMaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[nan_psi-FactorMinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[negative_psi-FactorMaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[negative_psi-FactorMinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[short_psi-FactorMaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[short_psi-FactorMinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[transposed-FactorMaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_malformed_factor_metadata_raises_at_fit[transposed-FactorMinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_valid_supplied_model_returns_one_weight_per_asset[FactorMaximumDiversification]": [
+"passed",
+"passed"
+],
+"tests/test_issue_91.py::test_valid_supplied_model_returns_one_weight_per_asset[FactorMinimumVariance]": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_compute_weights_long_only_simplex": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_estimator_fit_and_partial_fit": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_gamma_out_of_range_raises": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_gamma_zero_is_hrp_ignores_cross_block": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_keep_monotonic_caps_gamma_and_bounds_variance": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_large_ridge_recovers_hrp": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_prior_blend_shifts_order": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_ridge_wellposed_on_rank_deficient_blocks": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_ridge_zero_is_unchanged": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_schur_estimator_ridge_runs_high_dim": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_seriate_is_a_permutation": [
+"passed",
+"passed"
+],
+"tests/test_schur.py::test_sparse_fiedler_matches_dense_order": [
+"passed",
+"passed"
+],
+"tests/test_skfolio.py::test_score_is_finite_float": [
+"passed",
+"passed"
+],
+"tests/test_skfolio.py::test_to_portfolio_requires_skfolio": [
+"skipped",
+"skipped"
+],
+"tests/test_streaming.py::test_streaming_changing_universe": [
+"passed",
+"passed"
+],
+"tests/test_streaming.py::test_streaming_is_smooth_step_to_step": [
+"passed",
+"passed"
+],
+"tests/test_streaming.py::test_streaming_schur_changing_universe": [
+"passed",
+"passed"
+],
+"tests/test_thurstone.py::test_fit_is_long_only_simplex": [
+"passed",
+"passed"
+],
+"tests/test_thurstone.py::test_market_calibration_runs": [
+"passed",
+"passed"
+],
+"tests/test_thurstone.py::test_partial_fit_is_smooth_vs_refit": [
+"passed",
+"passed"
+],
+"tests/test_thurstone.py::test_phi_out_of_range_raises": [
+"passed",
+"passed"
+],
+"tests/test_thurstone.py::test_predict_returns_portfolio_returns": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factor.py::test_calibration_roundtrip": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factor.py::test_contrast_fit_ignores_common_factor": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factor.py::test_forward_matches_monte_carlo": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factor.py::test_grid_jvp_matches_finite_differences": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factor.py::test_jvp_is_laplacian_on_quotient": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factors.py::test_factor_decompose_reconstructs_unit_diagonal": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factors.py::test_factor_mode_close_to_dense_on_factor_data": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factors.py::test_factor_mode_long_only_simplex_and_smooth": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factors.py::test_factor_mode_runs_on_large_universe": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factors.py::test_full_rank_tilt_matches_the_dense_race": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factors.py::test_low_rank_tilt_preserves_the_zero_confidence_anchor": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_factors.py::test_lowrank_transport_matches_dense_winprobs": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_bad_sampler_and_nu_raise": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_blockt_comonotone_limit_is_two_body_value": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_blockt_factor_variance_is_tail_invariant": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_blockt_gaussian_factor_is_exactly_the_gaussian_race": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_blockt_tail_dependence_shifts_cluster_weight_at_fixed_sigma": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_callable_custom_sampler_long_only_and_smooth": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_callable_gaussian_sampler_matches_string": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_callable_sampler_rejects_factor_mode": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_estimator_student_t_is_long_only_simplex": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_estimator_student_t_partial_fit_is_smooth": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_lowrank_t_matches_dense_t": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_race_weights_ignores_rows_without_a_finite_minimum": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_race_weights_is_a_simplex_and_counts_argmin": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_race_weights_split_exact_ties_equally": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_t_race_moves_weights_vs_gaussian_at_heavy_tail": [
+"passed",
+"passed"
+],
+"tests/test_thurstone_samplers.py::test_t_race_reduces_to_gaussian_as_nu_grows": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_abilities_are_mean_zero_and_smaller_is_stronger": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_blend_correlation_interpolates_in_the_interior": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_blend_correlation_is_the_dial": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_exact_and_simulated_agree_on_the_tilt_itself": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_exact_tilt_needs_no_paths_and_no_memory": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_exact_tilt_reproduces_the_benchmark_to_machine_precision": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_gaussian_tilt_recovers_the_benchmark_and_improves_with_paths": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_phi_outside_the_unit_interval_raises": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_rejects_weights_it_cannot_invert": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_round_trip_holds_as_a_property_not_just_for_one_vector[10-0.2]": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_round_trip_holds_as_a_property_not_just_for_one_vector[25-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_round_trip_holds_as_a_property_not_just_for_one_vector[3-0.2]": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_round_trip_holds_as_a_property_not_just_for_one_vector[3-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_round_trip_holds_as_a_property_not_just_for_one_vector[4-0.2]": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_round_trip_holds_as_a_property_not_just_for_one_vector[4-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_round_trip_holds_as_a_property_not_just_for_one_vector[6-0.15]": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_round_trip_holds_as_a_property_not_just_for_one_vector[60-1.0]": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_round_trip_is_the_advertised_one_liner": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_student_t_tilt_does_not_recover_the_benchmark": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_t_race_has_unit_variance": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_tilt_moves_the_benchmark_and_survives_a_singular_covariance": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_weights_from_abilities_is_shift_invariant": [
+"passed",
+"passed"
+],
+"tests/test_tilt_public.py::test_zero_weights_do_not_raise_and_stay_finite": [
+"passed",
+"passed"
+],
+"tests/test_winning_contract.py::test_ewma_block_updates_match_the_row_recursion": [
+"passed",
+"passed"
+],
+"tests/test_winning_contract.py::test_one_factor_matches_the_documented_model": [
+"passed",
+"passed"
+],
+"tests/test_winning_contract.py::test_winning_contract_holds": [
+"passed",
+"passed"
+],
+"tests/test_winning_contract.py::test_zero_weights_give_finite_abilities": [
+"passed",
+"passed"
+]
+}
