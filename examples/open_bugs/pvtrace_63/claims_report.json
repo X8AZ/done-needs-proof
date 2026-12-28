@@ -1,0 +1,120 @@
+{
+  "ran_at": "2026-12-28T08:26:34+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/pvtrace_63/claims.json",
+    "sha256": "2569810c87ce21619b1440f5a4357a987429038008745531314744cfe820679f"
+  },
+  "tree": "a clean export of the last commit (--committed)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "PVTRACE-63-1",
+      "claim": "At commit 788d5fffb13e the report's uneven grid gives lookup(1.0) = 0.987 and a sample mean of 0.438, and a flat 500-700 nm emission table with uneven points gives re-emitted rays averaging 544 nm; with patch.diff applied they are 0.636, 0.966 and 600 nm, the exact values within the stated tolerance",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'pvtrace @ git+https://github.com/danieljfarrell/pvtrace@788d5fffb13ec479a533e29fa4f0e04b7f293f77' --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report: lookup(1.0): 0.987, expected 0.636 within 0.002",
+        "FAIL report: mean of 200000 samples: 0.438, expected 0.966 within 0.01",
+        "FAIL flat 500-700 nm: mean of 20000 rays from Luminophore.emit: 543.618, expected 600.000 within 2",
+        "after the patch: exit 0",
+        "ok   report: lookup(1.0): 0.636, expected 0.636 within 0.002",
+        "ok   report: mean of 200000 samples: 0.966, expected 0.966 within 0.01",
+        "ok   flat 500-700 nm: mean of 20000 rays from Luminophore.emit: 600.143, expected 600.000 within 2"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "* 0.5 * np.diff(x))",
+        "replace": "* 0.5 * np.ones(len(x) - 1))"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   same function, even grid: mean: 0.963, expected 0.966 within 0.01\n  ok   flat 500-700 nm: lookup(600): 0.500, expected 0.500 within 1e-09\n  ok   flat 500-700 nm: sample(0.5): 600.000, expected 600.000 within 1e-09\n  ok   flat 500-700 nm: mean of 20000 rays from Luminophore.emit: 600.143, expected 600.000 within 2",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'* 0.5 * np.diff(x))' replaced by '* 0.5 * np.ones(len(x) - 1))' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 17.5
+    },
+    {
+      "id": "PVTRACE-63-2",
+      "claim": "1000 random spectra against exact areas: on 500 unevenly spaced grids the cumulative probability is wrong in all before patch.diff and in none after; on 500 evenly spaced grids it is right in both",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'pvtrace @ git+https://github.com/danieljfarrell/pvtrace@788d5fffb13ec479a533e29fa4f0e04b7f293f77' --with numpy==2.5.5 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "evenly spaced: 0 of 500 wrong",
+        "unevenly spaced: 500 of 500 wrong",
+        "after the patch: exit 0",
+        "unevenly spaced: 0 of 500 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "* 0.5 * np.diff(x))",
+        "replace": "* 0.5 * np.ones(len(x) - 1))"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  evenly spaced: 0 of 500 wrong\n  largest error in the probability: 3e-16\n  unevenly spaced: 0 of 500 wrong\n  largest error in the probability: 4e-16",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'* 0.5 * np.diff(x))' replaced by '* 0.5 * np.ones(len(x) - 1))' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 16.3
+    },
+    {
+      "id": "PVTRACE-63-3",
+      "claim": "In the recorded runs of the project's whole suite, with and without its compiled engine, no existing test id changed outcome or disappeared after the patch (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "without engine, before: 102 passed, 0 failed, 15 skipped",
+        "without engine, after: 103 passed, 0 failed, 15 skipped",
+        "without engine, ids whose outcome changed: 0",
+        "without engine, ids that disappeared: 0",
+        "with engine, before: 113 passed, 0 failed, 4 skipped",
+        "with engine, after: 114 passed, 0 failed, 4 skipped",
+        "with engine, ids whose outcome changed: 0",
+        "with engine, ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/test_distibution.py::TestDistribution::test_sample_range\": [\"passed\", \"passed\", \"passed\", \"passed\"]",
+        "replace": "\"tests/test_distibution.py::TestDistribution::test_sample_range\": [\"passed\", \"failed\", \"passed\", \"passed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "with engine, after: 114 passed, 0 failed, 4 skipped\nwith engine, ids whose outcome changed: 0\nwith engine, ids that disappeared: 0\nwith engine, new ids: tests/test_distibution.py::TestDistribution::test_non_uniform_grid (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests/test_distibution.py::TestDistribution::test_sample_range\": [\"passed\", \"passed\", \"passed\", \"passed\"]' replaced by '\"tests/test_distibution.py::TestDistribution::test_sample_range\": [\"passed\", \"failed\", \"passed\", \"passed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
+    }
+  ]
+}
