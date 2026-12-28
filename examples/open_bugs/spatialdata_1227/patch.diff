@@ -1,0 +1,70 @@
+diff --git a/src/spatialdata/_core/query/relational_query.py b/src/spatialdata/_core/query/relational_query.py
+index 7599890..f27a3f3 100644
+--- a/src/spatialdata/_core/query/relational_query.py
++++ b/src/spatialdata/_core/query/relational_query.py
+@@ -878,7 +878,8 @@ def match_sdata_to_table(
+ 
+     Returns
+     -------
+-    A new SpatialData object containing the table and the matched elements.
++    A new SpatialData object containing the table and the matched elements. For ``'left_exclusive'`` it contains only the
++    elements, and for ``'right_exclusive'`` only the table; a side with no rows left is omitted.
+ 
+     Notes
+     -----
+@@ -894,11 +895,15 @@ def match_sdata_to_table(
+     filtered_elements, filtered_table = join_spatialelement_table(
+         sdata, spatial_element_names=annotated_regions, table=table, how=how, filter_label_pixels=filter_label_pixels
+     )
++    # exclusive joins return `None` for the side they exclude and for elements without rows left
++    filtered_elements = {name: element for name, element in filtered_elements.items() if element is not None}
+     if filtered_table is None:
++        if how in ("left_exclusive", "right_exclusive"):
++            return SpatialData.init_from_elements(filtered_elements)
+         raise ValueError(f"No rows of the table match the elements {annotated_regions}.")
+     filtered_table = TableModel.parse(
+         filtered_table,
+-        region=annotated_regions,
++        region=SpatialData.get_annotated_regions(filtered_table),
+         region_key=region_key,
+         instance_key=instance_key,
+         overwrite_metadata=True,
+diff --git a/tests/core/query/test_relational_query_match_sdata_to_table.py b/tests/core/query/test_relational_query_match_sdata_to_table.py
+index a2af025..3117b8c 100644
+--- a/tests/core/query/test_relational_query_match_sdata_to_table.py
++++ b/tests/core/query/test_relational_query_match_sdata_to_table.py
+@@ -233,3 +233,34 @@ def test_filter_out_instances_3d_labels_not_supported(subset_func_name: str) ->
+             match_sdata_to_table(sdata, "table", filter_label_pixels=True)
+         else:
+             filter_by_table_query(sdata, "table", obs_expr=an.col("instance_id") == 1, filter_label_pixels=True)
++
++
++@pytest.mark.parametrize("subset_func_name", ["match_sdata_to_table", "filter_by_table_query"])
++@pytest.mark.parametrize("how", ["left_exclusive", "right_exclusive"])
++def test_exclusive_joins(subset_func_name: str, how: str) -> None:
++    """
++    Exclusive joins return only the unmatched instances of one side: no table (left) or no elements (right).
++    The table annotates two elements; all the instances of the first one match, so it does not appear in the result.
++    """
++    sdata = _make_test_data()
++    obs = sdata["table"].obs
++    second = "blobs_polygons-sdata2"
++    # the last instance of the second element is not annotated, and the last row of the table has no instance
++    obs["instance_id"] = [0, 1, 2, 3, 4, 0, 1, 2, 3, 100]
++
++    if subset_func_name == "match_sdata_to_table":
++        matched = match_sdata_to_table(sdata, "table", how=how)
++    else:
++        matched = filter_by_table_query(sdata, "table", obs_expr=an.col("instance_id") >= 0, how=how)
++
++    if how == "left_exclusive":
++        assert [name for _, name, _ in matched.gen_elements()] == [second]
++        assert matched[second].index.tolist() == [4]
++    else:
++        assert [name for _, name, _ in matched.gen_elements()] == ["table"]
++        assert matched["table"].obs["instance_id"].tolist() == [100]
++        assert SpatialData.get_annotated_regions(matched["table"]) == [second]
++
++    # with no unmatched instances on either side there is nothing to return
++    obs["instance_id"] = [0, 1, 2, 3, 4] * 2
++    assert not list(match_sdata_to_table(sdata, "table", how=how).gen_elements())

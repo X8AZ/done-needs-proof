@@ -1,0 +1,62 @@
+before the patch: exit 0
+  two elements, left: elements {'a': [0, 1], 'b': [0, 1]}, tables {'t': [('a', 0), ('a', 1), ('b', 1)]}
+  two elements, left_exclusive: ValueError: No rows of the table match the elements ['a', 'b'].
+  two elements, inner: elements {'a': [0, 1], 'b': [1]}, tables {'t': [('a', 0), ('a', 1), ('b', 1)]}
+  two elements, right: elements {'a': [0, 1], 'b': [1]}, tables {'t': [('a', 0), ('a', 1), ('b', 1), ('b', 7)]}
+  two elements, right_exclusive: ValueError: Regions in the AnnData object and `region` do not match.
+  all matched, left: elements {'a': [0, 1]}, tables {'t': [('a', 0), ('a', 1)]}
+  all matched, left_exclusive: ValueError: No rows of the table match the elements ['a'].
+  all matched, inner: elements {'a': [0, 1]}, tables {'t': [('a', 0), ('a', 1)]}
+  all matched, right: elements {'a': [0, 1]}, tables {'t': [('a', 0), ('a', 1)]}
+  all matched, right_exclusive: ValueError: No rows of the table match the elements ['a'].
+  none matched, left: ValueError: Regions in the AnnData object and `region` do not match.
+  none matched, left_exclusive: ValueError: No rows of the table match the elements ['a'].
+  none matched, inner: ValueError: Regions in the AnnData object and `region` do not match.
+  none matched, right: ValueError: Column `geometry` is empty. Please use ShapesModel.parse() to construct data that is guaranteed to be valid.
+  none matched, right_exclusive: TypeError: Unsupported type <class 'NoneType'>
+  points, left: elements {'p': [0, 1, 2]}, tables {'t': [('p', 0)]}
+  points, left_exclusive: ValueError: No rows of the table match the elements ['p'].
+  points, inner: elements {'p': [0]}, tables {'t': [('p', 0)]}
+  points, right: elements {'p': [0]}, tables {'t': [('p', 0), ('p', 9)]}
+  points, right_exclusive: TypeError: Unsupported type <class 'NoneType'>
+  labels, left: elements {'l': 'labels'}, tables {'t': [('l', 1)]}
+  labels, left_exclusive: ValueError: No rows of the table match the elements ['l'].
+  labels, inner: ValueError: No rows of the table match the elements ['l'].
+  labels, right: elements {'l': 'labels'}, tables {'t': [('l', 1), ('l', 9)]}
+  labels, right_exclusive: TypeError: Unsupported type <class 'NoneType'>
+  labels and unmatched shapes, left: ValueError: Regions in the AnnData object and `region` do not match.
+  labels and unmatched shapes, left_exclusive: ValueError: No rows of the table match the elements ['a', 'l'].
+  labels and unmatched shapes, inner: ValueError: Regions in the AnnData object and `region` do not match.
+  labels and unmatched shapes, right: ValueError: Column `geometry` is empty. Please use ShapesModel.parse() to construct data that is guaranteed to be valid.
+  labels and unmatched shapes, right_exclusive: ValueError: Regions in the AnnData object and `region` do not match.
+after the patch: exit 0
+  two elements, left: elements {'a': [0, 1], 'b': [0, 1]}, tables {'t': [('a', 0), ('a', 1), ('b', 1)]}
+  two elements, left_exclusive: elements {'b': [0]}, tables {}
+  two elements, inner: elements {'a': [0, 1], 'b': [1]}, tables {'t': [('a', 0), ('a', 1), ('b', 1)]}
+  two elements, right: elements {'a': [0, 1], 'b': [1]}, tables {'t': [('a', 0), ('a', 1), ('b', 1), ('b', 7)]}
+  two elements, right_exclusive: elements {}, tables {'t': [('b', 7)]}
+  all matched, left: elements {'a': [0, 1]}, tables {'t': [('a', 0), ('a', 1)]}
+  all matched, left_exclusive: elements {}, tables {}
+  all matched, inner: elements {'a': [0, 1]}, tables {'t': [('a', 0), ('a', 1)]}
+  all matched, right: elements {'a': [0, 1]}, tables {'t': [('a', 0), ('a', 1)]}
+  all matched, right_exclusive: elements {}, tables {}
+  none matched, left: elements {'a': [0, 1]}, tables {'t': []}
+  none matched, left_exclusive: elements {'a': [0, 1]}, tables {}
+  none matched, inner: ValueError: Column `geometry` is empty. Please use ShapesModel.parse() to construct data that is guaranteed to be valid.
+  none matched, right: ValueError: Column `geometry` is empty. Please use ShapesModel.parse() to construct data that is guaranteed to be valid.
+  none matched, right_exclusive: elements {}, tables {'t': [('a', 8), ('a', 9)]}
+  points, left: elements {'p': [0, 1, 2]}, tables {'t': [('p', 0)]}
+  points, left_exclusive: elements {'p': [1, 2]}, tables {}
+  points, inner: elements {'p': [0]}, tables {'t': [('p', 0)]}
+  points, right: elements {'p': [0]}, tables {'t': [('p', 0), ('p', 9)]}
+  points, right_exclusive: elements {}, tables {'t': [('p', 9)]}
+  labels, left: elements {'l': 'labels'}, tables {'t': [('l', 1)]}
+  labels, left_exclusive: elements {'l': 'labels'}, tables {}
+  labels, inner: ValueError: No rows of the table match the elements ['l'].
+  labels, right: elements {'l': 'labels'}, tables {'t': [('l', 1), ('l', 9)]}
+  labels, right_exclusive: elements {}, tables {'t': [('l', 9)]}
+  labels and unmatched shapes, left: elements {'a': [0, 1], 'l': 'labels'}, tables {'t': [('l', 1)]}
+  labels and unmatched shapes, left_exclusive: elements {'a': [0, 1], 'l': 'labels'}, tables {}
+  labels and unmatched shapes, inner: ValueError: Column `geometry` is empty. Please use ShapesModel.parse() to construct data that is guaranteed to be valid.
+  labels and unmatched shapes, right: ValueError: Column `geometry` is empty. Please use ShapesModel.parse() to construct data that is guaranteed to be valid.
+  labels and unmatched shapes, right_exclusive: elements {}, tables {'t': [('a', 9)]}
