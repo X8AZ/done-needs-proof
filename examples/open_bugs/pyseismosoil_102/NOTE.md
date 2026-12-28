@@ -1,3 +1,8 @@
+> **REJECTED on review, 2026-12-28. Do not send.** Someone has already sent a fix: pull request
+> https://github.com/Caltech-geoquake/PySeismoSoil/pull/175 is open, says "Fixes #102", and handles NumPy booleans and caps
+> at or below the surface Vs. It also makes a numeric cap work for `z1` of 2.5 m or less, which this patch does not.
+> The review stopped there: it did not re-run the reproduction or the tests, or try extra inputs.
+
 # PySeismoSoil #102: `SVM()` reads `Vs_cap=np.True_` as 1 m/s and accepts a cap below the surface Vs
 
 **Check it** (needs `uv` and `git`; took about 80 s here, most of it the first download):
@@ -43,7 +48,7 @@ into 1000.0 or `False` once, at the top, and raises a `ValueError` if the cap is
 - One platform (Linux) and Python 3.11; the project also tests 3.12 and 3.13.
 - The example notebooks were not run.
 - The issue was read through a summary by a page-reading model, not word for word.
-- No person, and no second agent, has reviewed this yet.
+- A second agent checked only for an existing fix, and found one (see the top). Nobody has reviewed the patch by running it.
 
 ## Who wrote it, and the project's rules
 
