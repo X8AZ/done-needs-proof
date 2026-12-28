@@ -8,7 +8,7 @@ index 4134f1a..2523d26 100644
  the rectangles of ``add_visual_obstruction``, without those of ``add_visual_hole``. With
 -``compute_all(obstructions=False)``, :math:`U = 1`.
 +``compute_all(obstructions=False)``, :math:`U = 1`. A sign on the face of a wall is equally close to the cell of the wall
-+and the free cell in front of it, its rays start in the free cell.
++and the free cell in front of it. Its rays start in the free cell.
  
  **Available visibility.** Jin's law gives the available visibility with the mean extinction coefficient:
  

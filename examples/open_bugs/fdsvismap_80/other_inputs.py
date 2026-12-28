@@ -58,10 +58,15 @@ for name, wall in (("wall to the left", (0, 5, 4.5, 5)), ("wall to the right", (
     m = build(20, 0.5, [wall], (5.0, 5.0), 0).get_sign_vismap(0, 0)
     print(f"note corner, {name}: visible from {int(m.sum())} of 400 cells")
 
-# The project's room_fire example, rebuilt from the walls, holes and mesh in its .fds file, in clear air
+# The project's room_fire example, rebuilt from the walls and holes in its .fds file, in clear air. Its model.out gives
+# cells of 0.2 m (25 x 25 per mesh). The .fds file next to it says 50 x 50, but the stored data were not made with that.
 vis = VisMap()
-nodes = [np.array([float(f"{i * 0.1:.5f}") for i in range(n + 1)]) for n in (200, 100)]
-vis.set_grid(*(x[:-1] + np.diff(x) / 2 for x in nodes))  # as fdsreader computes the cell centres
+vis.set_grid((np.arange(100) + 0.5) * 0.2, (np.arange(50) + 0.5) * 0.2)
+centres = []
+for low in (0, 5, 10, 15):  # float32 cell centres mesh by mesh, as fdsreader computes them
+    nodes = np.array([float(f"{low + i * 0.2:.5f}") for i in range(26)], dtype=np.float32)
+    centres.extend(nodes[:-1] + np.diff(nodes) / 2)
+vis.all_x_coords, vis.all_y_coords = np.array(centres), np.array(centres[:50])
 vis.set_uniform_extco(0.0)
 for wall in ((9.8, 10, 0, 10), (0, 9.8, 4.6, 4.8), (0, 9.8, 3, 3.2), (4.8, 5, 0, 3)):
     vis.add_visual_obstruction(*wall)
@@ -73,7 +78,7 @@ vis.add_sign(2, 9.8, 4, 3, 270)
 vis.add_sign(3, 17, 10, 3, 180)
 vis.compute_all()
 seen = [int(vis.get_sign_vismap(i, 0).sum()) for i in (1, 2, 3)]
-print(f"note room_fire rebuilt: signs 1, 2, 3 are visible from {seen} of 20000 cells")
+print(f"note room_fire rebuilt: signs 1, 2, 3 are visible from {seen} of 5000 cells")
 
 m = build(20, 0.5, [(0, 10, 4.5, 5)], (5.0, 4.8), 0).get_sign_vismap(0, 0)
 print(f"note sign inside the wall, not on its face: visible from {int(m.sum())} of 400 cells")

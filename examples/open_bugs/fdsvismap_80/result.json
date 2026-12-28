@@ -130,5 +130,24 @@
    "tests.test_vismap_example.TestSignsAndRoutes::test_complete_example_workflow"
   ]
  },
- "style_checks": "ruff check, ruff format --check, ruff --select I and mypy with the flags of .pre-commit-config.yaml report nothing on the patched copy (ruff 0.17.8 and mypy 2.5.0, not the pinned versions; pre-commit itself was not run)."
+ "style_checks": "ruff check, ruff format --check, ruff --select I and mypy with the flags of .pre-commit-config.yaml report nothing on the patched copy (ruff 0.17.8 and mypy 2.5.0, not the pinned versions; pre-commit itself was not run).",
+ "review": {
+  "by": "a second agent (Claude Opus 5.6) that did not write the patch",
+  "date_utc": "2026-12-28",
+  "verdict": "corrected",
+  "already_fixed_upstream": "No. Issue open with no linked branch or pull request; no title in the first 25 of 49 pull requests is about it, and the diffs of the open branches in the repository do not touch the sign's cell lookup.",
+  "rerun": "Fresh clone and Python 3.13.18 environment: reproduce.py exit 1 before, 0 after. Full suite 50 passed, 14 failed, 40 errors before and 54, 14, 40 after; all 108 ids have the recorded outcomes. Run again after the docs sentence was changed, with the same outcomes.",
+  "found_wrong": [
+   "NOTE.md, claims.json and other_inputs.py said the project's room_fire example goes from 0 to 4400 cells for sign 1. They used 0.1 m cells from the .fds file and float64. The project's model.out has 25 x 25 cells per mesh, 0.2 m, and with float32 coordinates the sign is 0.1000004 m from the wall cell and 0.0999999 m from the free one, the numbers in the issue. The example does not change: 1103, 347, 2423 of 5000 cells before and after.",
+   "The effect with obstructions=False was not measured; it now is.",
+   "A comma splice in the added docs sentence."
+  ],
+  "extra_inputs": "review_inputs.py, outputs in review_before.txt and review_after.txt. Nine kinds: float32 coordinates at two offsets, inner corners, oblique signs, no viewing direction, a sign between two walls, a sign inside a wall end, outer corners in 16 arrangements, 0.5 x 0.25 m cells and walls at the domain edge, smoke with and without obstructions.",
+  "still_open": [
+   "Outer corner with the wall on the side of the higher indices: the closest cell is free but behind the wall line, 94 of 400 cells against 188 (already in NOTE.md).",
+   "A sign between two walls, or on the outer boundary with a wall in the last row, still sees nothing: no free cell is equally close."
+  ],
+  "other_callers": "The other uses of get_id_of_closest_value look up observers, times and rectangles, not signs; none relied on the sign's cell. A sign and an observer at the same wall-face point can now be in different cells.",
+  "right_place": "Yes. Both lookups of the ray origin go through one method; changing get_id_of_closest_value itself would move observers and obstructions."
+ }
 }

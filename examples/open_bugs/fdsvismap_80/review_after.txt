@@ -1,0 +1,36 @@
+float32 faces offset 0 cell 0.1 : 28 of 28 blind 0
+float32 faces offset 0 cell 0.2 : 28 of 28 blind 0
+float32 faces offset 100 cell 0.1 : 28 of 28 blind 0
+float32 faces offset 100 cell 0.2 : 28 of 28 blind 0
+inner corner facing N 94 ref just off 94
+inner corner facing E 94 ref 94
+oblique 45 135 ref 134
+oblique 315 142 ref 142
+oblique 20 172 ref 172
+oblique 200 13 ref 14
+oblique 90 90 ref 91
+omni face 200 ref 200
+between two walls 0
+wall end, x tie 190 ref 187
+outer corner SW 0 188 refs [188, 188]
+outer corner SE 0 94 refs [188, 188]
+outer corner NW 0 0 refs [0, 94]
+outer corner NE 0 94 refs [94, 0]
+outer corner SW 90 188 refs [188, 188]
+outer corner SE 90 0 refs [0, 94]
+outer corner NW 90 94 refs [188, 188]
+outer corner NE 90 94 refs [94, 0]
+outer corner SW 180 94 refs [94, 0]
+outer corner SE 180 94 refs [0, 94]
+outer corner NW 180 188 refs [188, 188]
+outer corner NE 180 188 refs [188, 188]
+outer corner SW 270 94 refs [94, 0]
+outer corner SE 270 188 refs [188, 188]
+outer corner NW 270 94 refs [0, 94]
+outer corner NE 270 188 refs [188, 188]
+0.5x0.25 cells 377 ref 377
+domain edge wall 370 ref 367
+sign on outer boundary, wall behind it 0
+smoke obstructions True [14.994, 14.994] cells 176 176
+smoke obstructions False [14.994, 14.994] cells 176 176
+hole cut behind sign 10

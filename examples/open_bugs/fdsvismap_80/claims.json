@@ -21,18 +21,18 @@
     },
     {
       "id": "FDSVISMAP-80-2",
-      "claim": "With patch.diff 560 signs on wall faces have the same cells in line of sight as the same sign moved a tenth of a cell off the wall; the project's room_fire layout, rebuilt without its FDS data, goes from 0 to 4400 cells for sign 1 and keeps signs 2 and 3; the maps of 200 other signs have the same hash before and after",
+      "claim": "With patch.diff 560 signs on wall faces have the same cells in line of sight as the same sign moved a tenth of a cell off the wall; the project's room_fire layout, rebuilt without its FDS data, keeps the cells of its three signs; the maps of 200 other signs have the same hash before and after",
       "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py --more",
       "expect_all": [
         "before the patch: exit 1",
-        "note room_fire rebuilt: signs 1, 2, 3 are visible from [0, 1383, 9671] of 20000 cells",
+        "note room_fire rebuilt: signs 1, 2, 3 are visible from [1103, 347, 2423] of 5000 cells",
         "after the patch: exit 0",
         "ok   faces, 0.100 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
         "ok   faces, 0.200 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
         "ok   faces, 0.250 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
         "ok   faces, 0.333 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
         "ok   faces, 0.500 m cells: 112 of 112 like the sign moved off the wall, 0 see nothing",
-        "note room_fire rebuilt: signs 1, 2, 3 are visible from [4400, 1383, 9671] of 20000 cells",
+        "note room_fire rebuilt: signs 1, 2, 3 are visible from [1103, 347, 2423] of 5000 cells",
         "maps of 200 signs that are not on a wall face: 983f03a2ccc9f6d6"
       ],
       "timeout": 900,

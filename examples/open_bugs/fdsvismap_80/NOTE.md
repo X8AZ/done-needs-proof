@@ -16,9 +16,12 @@ It fetches `main` (`aabacebe890d`), runs the report's script, applies `patch.dif
 - 560 signs on wall faces, cells of 0.1 to 0.5 m. Each should have the same cells in line of sight as the same sign moved
   a tenth of a cell off the wall. Before, 248 do and the other 312 see nothing. After, all 560 do.
 - 200 signs that are not on a wall face give the same maps before and after, bit for bit.
-- **Your own `room_fire` example is probably affected.** Sign 1 at (8.4, 4.8) lies on the face of the added obstruction.
-  With the walls and mesh from the `.fds` file and clear air, it is visible from 0 of 20,000 cells before and 4,400 after.
-  Signs 2 and 3 do not change. This is a rebuilt layout, not the real FDS output, which could not be downloaded here.
+- **Your `room_fire` example should not change.** Rebuilt with the 0.2 m cells of its `model.out` and clear air, signs 1, 2
+  and 3 are visible from 1103, 347 and 2423 of 5000 cells, before and after. As the issue says, sign 1 already starts in
+  the free cell, by a rounding margin. This is a rebuilt layout; the real FDS output could not be downloaded here.
+- A second agent's inputs (`review_inputs.py`, output in `review_before.txt` and `review_after.txt`): `float32` coordinates
+  up to 100 m from the origin, signs turned at an angle, inner and outer corners, cells that are not square, and smoke.
+  No sign on a plain wall face sees nothing after the patch.
 
 **The project's own tests** (`pytest`, all of `tests/`): 50 passed, 14 failed, 40 errors before; 54 passed, the same 14
 failed and 40 errors after. No test changed outcome. The four extra are the cases of the new test; two of them fail
@@ -42,22 +45,22 @@ documentation and one test.
 
 - **Results will change** for signs on such faces: maps, coverage and ASET that were empty will now be filled.
 - A sign placed inside a wall, not on its face, still gives an empty map without a warning. The report offers an error or
-  warning as an alternative; that is your choice and is not in the patch.
+  warning as an alternative. That is your choice and is not in the patch.
 - A sign exactly on the corner at the end of a wall can still start its rays in a free cell behind the wall line. In one
   such case it is visible from 94 of 400 cells, before and after, against 188 in the mirrored case.
-- With `compute_all(obstructions=False)` such a sign also starts in the free cell, which can slightly change the mean
-  extinction. This was not measured.
+- With `compute_all(obstructions=False)` such a sign also starts in the free cell, which can change the visibility. In one
+  smoke test it went from 18.7 to 15.0 m, the value of the same sign just off the wall.
 
 ## What this does not show
 
 - Nothing was run on real FDS output with a wall-face sign.
-- One platform, Python 3.14 for the tests and 3.13 for the command above, newest packages; not the project's 3.11 to 3.15.
-- The issue was read through a page-reading model, not word for word. It suggests an approach that was not passed on, so
-  this patch may differ from what the reporter had in mind.
+- One platform, Python 3.13 and 3.14, newest packages; not the project's 3.11 to 3.15.
+- The issue was read through a page-reading model, not word for word. It leaves open where the rays should start (it names
+  the nearest free cell on the side the sign faces) and whether to raise, warn or move the sign. The patch takes the first.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6) wrote the patch, the test and this note. No person has reviewed it, and nothing has been sent to
+An AI (Claude Opus 5.6) wrote the patch, the test and this note, and a second AI agent checked them. No person has reviewed it, and nothing has been sent to
 the project.
 
 The repository has no contributing guide and no rule on AI-written patches. Its README asks for `uv run pre-commit run
