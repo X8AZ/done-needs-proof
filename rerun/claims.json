@@ -175,6 +175,240 @@
    "expect": "40 agree 31 rig 7"
   },
   {
+   "id": "RR-F01",
+   "claim": "Full run: Packages in the list: 2000",
+   "cmd": "python3 full_counts.py --get listed",
+   "expect_regex": "= 2000$"
+  },
+  {
+   "id": "RR-F02",
+   "claim": "Full run: Packages that state an output the tool can read: 501",
+   "cmd": "python3 full_counts.py --get checkable",
+   "expect_regex": "= 501$"
+  },
+  {
+   "id": "RR-F03",
+   "claim": "Full run: as a share of the list, %: 25.1",
+   "cmd": "python3 full_counts.py --get checkable_pct",
+   "expect_regex": "= 25\\.1$"
+  },
+  {
+   "id": "RR-F04",
+   "claim": "Full run: Outputs those packages state: 27372",
+   "cmd": "python3 full_counts.py --get stated",
+   "expect_regex": "= 27372$"
+  },
+  {
+   "id": "RR-F05",
+   "claim": "Full run: Outputs that could not be run: 7395",
+   "cmd": "python3 full_counts.py --get not_run",
+   "expect_regex": "= 7395$"
+  },
+  {
+   "id": "RR-F06",
+   "claim": "Full run: as a share of the stated outputs, %: 27.0",
+   "cmd": "python3 full_counts.py --get not_run_pct",
+   "expect_regex": "= 27\\.0$"
+  },
+  {
+   "id": "RR-F07",
+   "claim": "Full run: Outputs that ran (the base of the rates below): 19977",
+   "cmd": "python3 full_counts.py --get ran",
+   "expect_regex": "= 19977$"
+  },
+  {
+   "id": "RR-F08",
+   "claim": "Full run: Outputs that match, exactly or within the tolerance: 13945",
+   "cmd": "python3 full_counts.py --get match",
+   "expect_regex": "= 13945$"
+  },
+  {
+   "id": "RR-F09",
+   "claim": "Full run: as a share of those that ran, %: 69.8",
+   "cmd": "python3 full_counts.py --get match_pct",
+   "expect_regex": "= 69\\.8$"
+  },
+  {
+   "id": "RR-F10",
+   "claim": "Full run: the same, counting the harmless differences (first line of the list below) as a match, %: 80.6",
+   "cmd": "python3 full_counts.py --get match_or_cosmetic_pct",
+   "expect_regex": "= 80\\.6$"
+  },
+  {
+   "id": "RR-F11",
+   "claim": "Full run: Outputs that ran and do not match: 6032",
+   "cmd": "python3 full_counts.py --get no_match",
+   "expect_regex": "= 6032$"
+  },
+  {
+   "id": "RR-F12",
+   "claim": "Full run: harmless: print format, an import the page omits, a Python 2 print: 2164",
+   "cmd": "python3 full_counts.py --get no_match_cosmetic",
+   "expect_regex": "= 2164$"
+  },
+  {
+   "id": "RR-F13",
+   "claim": "Full run: the page leaves out a name or a step: 1158",
+   "cmd": "python3 full_counts.py --get no_match_incomplete",
+   "expect_regex": "= 1158$"
+  },
+  {
+   "id": "RR-F14",
+   "claim": "Full run: marked by the tool as a changed result: 1443",
+   "cmd": "python3 full_counts.py --get no_match_result",
+   "expect_regex": "= 1443$"
+  },
+  {
+   "id": "RR-F15",
+   "claim": "Full run: text changed, the tool cannot say how: 948",
+   "cmd": "python3 full_counts.py --get no_match_unclassified",
+   "expect_regex": "= 948$"
+  },
+  {
+   "id": "RR-F16",
+   "claim": "Full run: changes from run to run: 285",
+   "cmd": "python3 full_counts.py --get no_match_nondeterministic",
+   "expect_regex": "= 285$"
+  },
+  {
+   "id": "RR-F17",
+   "claim": "Full run: shows the author's own machine: 25",
+   "cmd": "python3 full_counts.py --get no_match_environment",
+   "expect_regex": "= 25$"
+  },
+  {
+   "id": "RR-F18",
+   "claim": "Full run: last decimals: 9",
+   "cmd": "python3 full_counts.py --get no_match_small_drift",
+   "expect_regex": "= 9$"
+  },
+  {
+   "id": "RR-F19",
+   "claim": "Full run: Packages with at least one output that ran: 415",
+   "cmd": "python3 full_counts.py --get packages_ran",
+   "expect_regex": "= 415$"
+  },
+  {
+   "id": "RR-F20",
+   "claim": "Full run: Packages where every output that ran matches: 82",
+   "cmd": "python3 full_counts.py --get packages_all_match",
+   "expect_regex": "= 82$"
+  },
+  {
+   "id": "RR-F21",
+   "claim": "Full run: of these, packages where every stated output also ran: 56",
+   "cmd": "python3 full_counts.py --get packages_all_stated_match",
+   "expect_regex": "= 56$"
+  },
+  {
+   "id": "RR-F22",
+   "claim": "Full run: Match rate of the middle package (median), %: 45.5",
+   "cmd": "python3 full_counts.py --get median_match_pct",
+   "expect_regex": "= 45\\.5$"
+  },
+  {
+   "id": "RR-F23",
+   "claim": "Full run: Packages with an output the tool marked as a changed result: 169",
+   "cmd": "python3 full_counts.py --get marked_packages",
+   "expect_regex": "= 169$"
+  },
+  {
+   "id": "RR-F24",
+   "claim": "Full run: read by hand: the mark is on an output of its own: 125",
+   "cmd": "python3 full_counts.py --get read_packages",
+   "expect_regex": "= 125$"
+  },
+  {
+   "id": "RR-F25",
+   "claim": "Full run: outputs so marked in the packages read: 530",
+   "cmd": "python3 full_counts.py --get read_rows",
+   "expect_regex": "= 530$"
+  },
+  {
+   "id": "RR-F26",
+   "claim": "Full run: not read by hand: every mark follows from an earlier failed step: 44",
+   "cmd": "python3 full_counts.py --get unread_packages",
+   "expect_regex": "= 44$"
+  },
+  {
+   "id": "RR-F27",
+   "claim": "Full run: False alarms among the packages read: 51",
+   "cmd": "python3 full_counts.py --get false_alarm",
+   "expect_regex": "= 51$"
+  },
+  {
+   "id": "RR-F28",
+   "claim": "Full run: as a share of the packages read, %: 40.8",
+   "cmd": "python3 full_counts.py --get false_alarm_pct",
+   "expect_regex": "= 40\\.8$"
+  },
+  {
+   "id": "RR-F29",
+   "claim": "Full run: of these, confirmed by the second reader: 26",
+   "cmd": "python3 full_counts.py --get false_alarm_two",
+   "expect_regex": "= 26$"
+  },
+  {
+   "id": "RR-F30",
+   "claim": "Full run: marked outputs in those packages: 181",
+   "cmd": "python3 full_counts.py --get false_alarm_rows",
+   "expect_regex": "= 181$"
+  },
+  {
+   "id": "RR-F31",
+   "claim": "Full run: Packages read by both readers: 100",
+   "cmd": "python3 full_counts.py --get read_twice",
+   "expect_regex": "= 100$"
+  },
+  {
+   "id": "RR-F32",
+   "claim": "Full run: Packages with a finding on which both readers agree: 70",
+   "cmd": "python3 full_counts.py --get confirmed",
+   "expect_regex": "= 70$"
+  },
+  {
+   "id": "RR-F33",
+   "claim": "Full run: real: the release does something other than its page promises: 12",
+   "cmd": "python3 full_counts.py --get confirmed_real",
+   "expect_regex": "= 12$"
+  },
+  {
+   "id": "RR-F34",
+   "claim": "Full run: docs only: the release is fine, the page is out of date or has a slip: 58",
+   "cmd": "python3 full_counts.py --get confirmed_docs",
+   "expect_regex": "= 58$"
+  },
+  {
+   "id": "RR-F35",
+   "claim": "Full run: Packages on which the readers disagree (not named): 4",
+   "cmd": "python3 full_counts.py --get disagree",
+   "expect_regex": "= 4$"
+  },
+  {
+   "id": "RR-F36",
+   "claim": "Full run: Packages read whose finding rests on something the tool had not marked: 7",
+   "cmd": "python3 full_counts.py --get missed",
+   "expect_regex": "= 7$"
+  },
+  {
+   "id": "RR-F37",
+   "claim": "Full run: Fixes written, one file per confirmed package: 70",
+   "cmd": "python3 full_counts.py --get fixes",
+   "expect_regex": "= 70$"
+  },
+  {
+   "id": "RR-F90",
+   "claim": "The figures and the table of findings in RESULTS.md are exactly those counted from full/",
+   "cmd": "python3 full_counts.py --check",
+   "expect": "RESULTS.md agrees with the counts"
+  },
+  {
+   "id": "RR-F91",
+   "claim": "Every fix file says that nothing has been sent",
+   "cmd": "grep -L 'Nothing has been sent to the project' fixes/*.md; echo files=$(ls fixes/*.md | wc -l)",
+   "expect_regex": "\\Afiles=70\\s*\\Z"
+  },
+  {
    "id": "RR-T01",
    "claim": "The extractor, rule and grader tests pass",
    "cmd": "python3 -m pytest -q tests",

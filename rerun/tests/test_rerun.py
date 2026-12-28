@@ -382,3 +382,24 @@ def test_a_class_of_the_same_name_from_another_package_is_another_class():
     assert v("mygene.MyGeneInfo", "<class 'biothings_client.client.base.MyGeneInfo'>")[1] != "cosmetic"
     assert v("<class 'pandas.core.frame.DataFrame'>", "<class 'pandas.DataFrame'>")[1] == "cosmetic"
     assert v("<type 'str'>", "<class 'str'>")[1] == "cosmetic"
+
+
+def test_full_run_names_only_what_both_readers_agree_on():
+    import full_counts
+    chk = full_counts.load("checked.jsonl")
+    for c in chk:
+        assert bool(c["package"]) == (c["second"] == c["first"])
+        assert c["package"] or not {"cause", "fix", "whose", "rows", "version"} & set(c)
+    confirmed = {c["package"] for c in chk if c["package"] and c["second"] != "false_alarm"}
+    fixes = {p.stem: p.read_text(encoding="utf-8") for p in (full_counts.HERE / "fixes").glob("*.md")}
+    assert set(fixes) == confirmed
+    assert all("Nothing has been sent" in t for t in fixes.values())
+
+
+def test_results_page_check_notices_a_changed_figure():
+    import full_counts
+    F = full_counts.figures()
+    text = (full_counts.HERE / "RESULTS.md").read_text(encoding="utf-8")
+    assert full_counts.fill(text, F) == text
+    F["match"] = (F["match"][0], F["match"][1] + 1)
+    assert full_counts.fill(text, F) != text

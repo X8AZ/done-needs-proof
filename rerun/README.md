@@ -4,6 +4,8 @@ Takes a list of packages, finds every example the project publishes with a state
 against the latest release in a fresh environment, and records what happened as one row per stated output.
 Every number in a report re-counts from that file of rows.
 
+The full run over 2,000 packages is finished: **[RESULTS.md](RESULTS.md)** has the figures, the findings and the limits.
+
 ## Files
 
 | File | What it is |
@@ -17,6 +19,10 @@ Every number in a report re-counts from that file of rows.
 | `classify.py` | The grading rules; each row records the rule that fired |
 | `report.py` | Re-counts every headline number from `results.jsonl` |
 | `make_claims.py`, `claims.json` | The headline numbers as claims for `done_check.py` |
+| `RESULTS.md` | The full run in plain words |
+| `full/` | The full run: one row per output (`rows.jsonl.gz`), one per package, the readers' verdicts, the plain summaries |
+| `fixes/` | One draft fix per confirmed package; none has been sent |
+| `pack_full.py`, `make_fixes.py`, `full_counts.py` | Make `full/`; make `fixes/`; count every figure in `RESULTS.md` |
 | `handcheck.py` | Picks the rows for a hand-check |
 | `trial_27.txt` | The 27 packages of the first trial, kept out of the sample |
 | `sample/` | Results of the proof run, the hand-check and the second reader's 40 rows |
@@ -157,6 +163,11 @@ further down the same page counts as published. Reading further rows gave two mo
 `/path/to/my/data` counts as the author's machine, and a class of the same name from another package is not the same
 class. The packages these changes can affect were run again and every row graded again. The rate that is left was not
 measured on fresh rows.
+
+## The full run's rows
+
+`full/rows.jsonl.gz` names every package the tool ran, with the tool's own grade. A grade is not a finding: of the packages
+whose marked outputs were read by hand, about four in ten were false alarms. Use `RESULTS.md` for what was confirmed.
 
 ## Limits
 

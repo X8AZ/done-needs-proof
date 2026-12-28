@@ -1,4 +1,4 @@
-"""Write rerun/claims.json: the headline numbers of a run as claims done_check.py can re-run.
+"""Write rerun/claims.json: the headline numbers of the sample and of the full run as claims done_check.py can re-run.
 
     python3 rerun/make_claims.py --run rerun/sample        (then: python3 done_check.py --claims rerun/claims.json)
 
@@ -10,12 +10,14 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import count_published  # noqa: E402
+import full_counts  # noqa: E402
 import report  # noqa: E402
 
 
@@ -78,6 +80,13 @@ def main() -> int:
                        "cmd": "python3 -c \"import json;h=[json.loads(l) for l in open('%s/second_reader.jsonl') if l.strip()];"
                               "print(len(h), 'agree', sum(x['agree'] for x in h), 'rig', sum(x.get('disagreement')=='rig' for x in h))\"" % run,
                        "expect": f"{len(h)} agree {agree} rig {wrong}"})
+    for i, (key, (text, v)) in enumerate(full_counts.figures().items(), 1):
+        add(f"RR-F{i:02d}", f"Full run: {text.removeprefix('- ')}: {v}", f"python3 full_counts.py --get {key}", re.escape(str(v)))
+    claims.append({"id": "RR-F90", "claim": "The figures and the table of findings in RESULTS.md are exactly those counted from full/",
+                   "cmd": "python3 full_counts.py --check", "expect": "RESULTS.md agrees with the counts"})
+    claims.append({"id": "RR-F91", "claim": "Every fix file says that nothing has been sent",
+                   "cmd": "grep -L 'Nothing has been sent to the project' fixes/*.md; echo files=$(ls fixes/*.md | wc -l)",
+                   "expect_regex": rf"\Afiles={full_counts.figures()['confirmed'][1]}\s*\Z"})
     claims.append({"id": "RR-T01", "claim": "The extractor, rule and grader tests pass",
                    "cmd": "python3 -m pytest -q tests", "expect_regex": r"\d+ passed", "reject_regex": r"\d+ (failed|error)"})
     claims.append({"id": "RR-T02", "claim": "The sandbox holds against hostile examples (needs root, about a minute)",
