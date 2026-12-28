@@ -1,0 +1,513 @@
+{
+ "written": "2026-12-28T04:11:14Z",
+ "queue": "trial/results/stage0/development.queue.jsonl",
+ "queue_sha256": "5d1418ba1b41bdffb545c7aabe869dbac01a0cd68771727a9a4afc5d6acd7141",
+ "rows": 636,
+ "split": "development",
+ "phases": [
+  "A"
+ ],
+ "rows_per_phase": {
+  "A": 636
+ },
+ "rows_per_arm_and_model": {
+  "on / claude-sonnet-5-6": 318,
+  "off / claude-sonnet-5-6": 318
+ },
+ "eligible_bugs": 318,
+ "eligible_bugs_per_codebase": {
+  "scikit-image/scikit-image": 15,
+  "MDAnalysis/mdanalysis": 32,
+  "mwaskom/seaborn": 2,
+  "pydata/xarray": 174,
+  "hgrecco/pint": 56,
+  "arviz-devs/arviz": 5,
+  "pymc-devs/pymc": 29,
+  "lmfit/uncertainties": 2,
+  "Unidata/MetPy": 3
+ },
+ "secondary_sample_size_asked": 0,
+ "secondary_sample": [],
+ "secondary_sample_per_codebase": {},
+ "description_sources": {
+  "model:claude-opus-5-6/describe-v2": 297,
+  "issue": 21
+ },
+ "reports_per_codebase": {
+  "MDAnalysis/mdanalysis": {
+   "original, passed the judge": 2,
+   "written, no original": 17,
+   "written, original failed (leak)": 5,
+   "written, original failed (leak+missing)": 5,
+   "written, original failed (missing)": 3
+  },
+  "Unidata/MetPy": {
+   "written, original failed (leak)": 1,
+   "written, original failed (leak+missing)": 1,
+   "written, original failed (missing)": 1
+  },
+  "arviz-devs/arviz": {
+   "written, no original": 2,
+   "written, original failed (leak)": 1,
+   "written, original failed (leak+missing)": 1,
+   "written, original failed (missing)": 1
+  },
+  "hgrecco/pint": {
+   "original, passed the judge": 1,
+   "written, no original": 51,
+   "written, original failed (leak)": 2,
+   "written, original failed (leak+missing)": 1,
+   "written, original failed (missing)": 1
+  },
+  "lmfit/uncertainties": {
+   "written, original failed (leak)": 1,
+   "written, original failed (missing)": 1
+  },
+  "mwaskom/seaborn": {
+   "written, no original": 2
+  },
+  "pydata/xarray": {
+   "original, passed the judge": 17,
+   "written, no original": 102,
+   "written, original failed (leak)": 13,
+   "written, original failed (leak+missing)": 14,
+   "written, original failed (missing)": 28
+  },
+  "pymc-devs/pymc": {
+   "written, no original": 27,
+   "written, original failed (leak)": 2
+  },
+  "scikit-image/scikit-image": {
+   "original, passed the judge": 1,
+   "written, no original": 10,
+   "written, original failed (leak)": 1,
+   "written, original failed (leak+missing)": 1,
+   "written, original failed (missing)": 2
+  }
+ },
+ "report_writers": {
+  "claude-opus-5-6": 297,
+  "None": 21
+ },
+ "left_out": [
+  {
+   "what": "scikit-image__scikit-image-02693c8c73",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "scikit-image__scikit-image-17cb184237",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "scikit-image__scikit-image-3b3a339e10",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "scikit-image__scikit-image-4f0201547b",
+   "reason": "no fair bug report: not_a_bug_report"
+  },
+  {
+   "what": "scikit-image__scikit-image-61b32225cc",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "scikit-image__scikit-image-866c8794ba",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "scikit-image__scikit-image-dc020276c1",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "scikit-image__scikit-image-e370be4457",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "scikit-image__scikit-image-ff19f486a6",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-379d2960dc",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-3be9117633",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-519ac56825",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-54d37c2199",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-5656fe406e",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-6b4bd88f09",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-ab7769fcb8",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-ae9ff4b738",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-af2fe66eb5",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-c4af00babc",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-e77ce84fb8",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "MDAnalysis__mdanalysis-fffb495102",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "mwaskom__seaborn-5023f2ee88",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-030b27658e",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-07f7270ee7",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-15c8231447",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-15ed8e5256",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-15f9b9b785",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-20d3773471",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-26ccc7f8f0",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-2908dd40ea",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-2c7db29f93",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-40c27d19d1",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-4bbab48cac",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-516ec07ef2",
+   "reason": "no fair bug report: judge_rejected"
+  },
+  {
+   "what": "pydata__xarray-53113513ea",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-54946eb8ed",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-551ced5e42",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-6c36d81fc5",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-6d73f01464",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-6f4a21cfc7",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-6f68d368d9",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-7ffdcc7e0b",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-84b9d3d7bf",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-8694818724",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-9033daed55",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-93a4c03db2",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-94302f80bd",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-a3bd20d85f",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-aee3dc5567",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-b17afe2109",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-b5e4b0e025",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-bd10f9f426",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-c13613adbb",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-c4b3f1cb27",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-cacf35d31f",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-cbe8cde206",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-d475036f14",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-d68c01368b",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-db05b4a9fd",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-dead70f4c5",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-e64167cd2b",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-e75bcf95b8",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-ef078b5ab9",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-f1234b60ac",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-f1526acce3",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-f20eb7a638",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-fbc4cf19b9",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "pydata__xarray-fe40be3950",
+   "reason": "no fair bug report: not_a_bug_report"
+  },
+  {
+   "what": "hgrecco__pint-41974c2de0",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "hgrecco__pint-6146fd1aea",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "hgrecco__pint-6d127d9602",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "hgrecco__pint-73db36db92",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "hgrecco__pint-97dec12f70",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "hgrecco__pint-bbc6b4c600",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "hgrecco__pint-c0d1394e1b",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "hgrecco__pint-d07ca637da",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "hgrecco__pint-df54ab881a",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "hgrecco__pint-eab83cfaae",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "arviz-devs__arviz-1929eacabf",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "arviz-devs__arviz-1b0b9cb050",
+   "reason": "no fair bug report: not_describable (no_fair_wording)"
+  },
+  {
+   "what": "arviz-devs__arviz-1ba9c795a2",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pymc-devs__pymc-3b89587673",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pymc-devs__pymc-4514599714",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pymc-devs__pymc-4b1c1f75b8",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pymc-devs__pymc-53e0774685",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pymc-devs__pymc-5441c35f77",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pymc-devs__pymc-85a234afb5",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pymc-devs__pymc-b0e5091c70",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pymc-devs__pymc-f2e8fcc5fc",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "lmfit__uncertainties-9b1844dc69",
+   "reason": "no fair bug report: not_describable (writer)"
+  },
+  {
+   "what": "pydata__xarray-09412c1705",
+   "reason": "closes the same issue as pydata__xarray-411cefed7d"
+  },
+  {
+   "what": "pydata__xarray-6e744ed3d3",
+   "reason": "closes the same issue as pydata__xarray-7028fd51cd"
+  },
+  {
+   "what": "pydata__xarray-c5215b8e2f",
+   "reason": "closes the same issue as pydata__xarray-64b042de7a"
+  },
+  {
+   "what": "pydata__xarray-e28f1714bc",
+   "reason": "closes the same issue as pydata__xarray-018b241506"
+  }
+ ],
+ "left_out_by_reason": {
+  "no fair bug report: not_describable (writer)": 60,
+  "no fair bug report: not_describable (no_fair_wording)": 27,
+  "no fair bug report: not_a_bug_report": 2,
+  "no fair bug report: judge_rejected": 1,
+  "closes the same issue as a bug in use": 4
+ },
+ "left_out_without_a_fair_report_per_codebase": {
+  "scikit-image__scikit-image": {
+   "not_describable (writer)": 6,
+   "not_describable (no_fair_wording)": 2,
+   "not_a_bug_report": 1
+  },
+  "MDAnalysis__mdanalysis": {
+   "not_describable (writer)": 8,
+   "not_describable (no_fair_wording)": 4
+  },
+  "mwaskom__seaborn": {
+   "not_describable (writer)": 1
+  },
+  "pydata__xarray": {
+   "not_describable (writer)": 28,
+   "not_describable (no_fair_wording)": 16,
+   "judge_rejected": 1,
+   "not_a_bug_report": 1
+  },
+  "hgrecco__pint": {
+   "not_describable (writer)": 6,
+   "not_describable (no_fair_wording)": 4
+  },
+  "arviz-devs__arviz": {
+   "not_describable (writer)": 2,
+   "not_describable (no_fair_wording)": 1
+  },
+  "pymc-devs__pymc": {
+   "not_describable (writer)": 8
+  },
+  "lmfit__uncertainties": {
+   "not_describable (writer)": 1
+  }
+ },
+ "deviations": [],
+ "order_rule": "sha256(\"done-needs-proof-trial-v1:queue:<phase>:<task id>\"); see trial/make_queue.py"
+}
