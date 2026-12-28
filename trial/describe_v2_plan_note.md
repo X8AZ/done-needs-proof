@@ -16,27 +16,27 @@ where the environment is missing). (3) A second call of `claude-opus-5-6`, in a 
 tests, the draft and the example's output (`prompts/judge_report.md`) and says whether the report gives away the cause,
 place or design of the fix (none / hint / gives it away), which tested behaviours it leaves out, and whether a user
 would plausibly have written it. A draft passes only with "none", nothing left out, and plausible. Otherwise it goes
-back to a new writer session with the reasons, up to three drafts (one more only to repair an example). If the last
-draft's only fault is a "hint", it is kept with `report_hint: true`; a report that gives the fix away is never used.
-The verdict is stored with each report.
+back to a new writer session with the reasons, up to three drafts (one more only to repair an example). A report that
+gives the fix away or only hints at it is never used. The verdict is stored with each report.
 
-**Bugs left out for want of a fair report.** A bug is dropped, with the reason in its row, when its tests require
-something no user could ask for without dictating the repair (`not_describable`), when the change has no visible effect
-(`not_a_bug_report`), or when no draft passes (`judge_rejected`, `leak_rejected`). This is decided before the queue is
-built, without any run of an agent, and is the same for all arms. Their number is reported per codebase and reason.
-They are not a random part of the bugs: fixes that add helpers or change internal objects are over-represented, so the
-results speak for bugs a user could have reported. Version 1 reports are never used.
+**Bugs left out for want of a fair report.** A bug is left out, for all arms, when no fair report exists:
+`not_describable` (the writer or the judge says that the tests require something no user could ask for without dictating
+the repair, or the last draft still hints at the fix or gives it away; `left_out_because` says which),
+`not_a_bug_report` (no visible effect), `judge_rejected` (the last draft leaves out a tested behaviour or is not
+plausible) or `leak_rejected` (the last draft fails the word check). This is decided before the queue is built, without
+any run of an agent. How many are left out is reported per codebase and reason. Version 1 reports are never used.
 
-**Split by `report_hint`.** Beside the split by who wrote the report, results on model-written reports are shown
-separately for `report_hint` true and false. The split is descriptive. If the effect of the skill among reports without
-a hint differs in sign from the pooled effect, the text says so next to the headline.
+**Limits.**
 
-**Limits.** Writer and judge are the same model, so a leak neither recognises as one stays in. The judge's line between
-"none" and "hint" is not sharp: the same kind of sentence was let through in one draft and rejected in another. The
-judge sees what the tests check only as far as the diff shows it. Model-written reports are more complete and tidier than
-real ones, and always have a working example; by the judge's standard none of five original reports would have passed
-(three give the fix away, four leave out something the tests check). The two kinds of report are therefore never
-compared as if they were equally hard.
+- The same model writes and judges, so a leak it does not recognise stays in. Its line between "none" and "hint" is not
+  sharp: the same kind of sentence was let through in one draft and rejected in another.
+- Written reports are tidier and more complete than originals, and come with an example that was run.
+- The bugs left out are not a random part: fixes that add helpers or change internal objects are over-represented. The
+  results speak for bugs a user could have reported.
+- Some written reports ask for an exact message wording, because the tests need it.
+- The judge would have rejected five of five original reports (three give the fix away, four leave out something the
+  tests check). Originals and written reports therefore differ, and results are reported separately for the two (the
+  split by who wrote the report).
 
 ---
 
@@ -46,17 +46,14 @@ Files: `results/describe_v2/`. Counts: `python -m trial.describe summary trial/r
 
 - 12 bugs without an original report, chosen by hash from pint, xarray, MDAnalysis, scikit-image and seaborn, written
   three times while the prompts were being corrected on these same bugs. With the final prompts: 8 of 12 first answers
-  accepted, 3 of 3 second drafts, 1 bug declared not describable; no report flagged as a hint; all 11 examples show the
+  accepted, 3 of 3 second drafts, 1 bug declared not describable; all 11 examples show the
   problem. $0.19 and 51 seconds per bug, judge included. These rates may be better than on bugs the prompts never saw.
 - The judge alone, final prompt: the two known bad xarray reports rejected (`db05b4a9fd` gives it away, `b4210c3c05`
-  hint); all six accepted reports into which a fault was planted by hand rejected (four reworded leaks, two missing
+  hint, which now also leaves a bug out); all six accepted reports into which a fault was planted by hand rejected (four reworded leaks, two missing
   behaviours); all five original reports rejected, for the reasons above.
 - The prompts were changed twice: after a report on `meijering` had isolated the faulty default for the engineer, and
   after a report on eigenvector signs that dictated a new helper function was rejected twice and then let through.
   Now a rejection that comes with "no wording could be fair" ends the attempts.
-
-## What the rest of the rig needs
-
-- `run_queue.py` should copy `report_hint` (and `example_shows_problem`) from the picked report into the result row, and
-  `analyze.py` needs the split. Neither is done here; both files belong to another job.
-- `README.md`, "Otherwise: a model-written one", still describes version 1.
+- After these runs the rule for a last draft was tightened: "hint" no longer passes. No report in the final run was
+  accepted with a hint, so the counts stand. The rows in `results/describe_v2/` still carry the dropped field
+  `report_hint`, false in every one.

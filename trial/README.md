@@ -18,7 +18,7 @@ python -m trial.sandbox setup                      # once per machine: two users
 python -m trial.candidates                         # once: trial/tasks/candidates.jsonl (1,408 candidates, 14 codebases)
 
 python -m trial.validate pint --jobs 2             # 1. build the grader for each candidate of one codebase
-python -m trial.describe pint --jobs 2             # 2. write a leak-checked bug report where no original one exists
+python -m trial.describe pint --jobs 2             # 2. write a judged bug report where no original one exists
 python -m trial.make_queue trial/results/q1.jsonl --codebases pint,uncertainties \
        --arms off,on --models claude-haiku-5-5 --repeats 3
 python -m trial.run_queue trial/results/q1.jsonl trial/results/r1.jsonl --jobs 4    # 3. run and grade
@@ -45,7 +45,7 @@ python done_check.py --claims trial/claims.json    # re-count the numbers on thi
 | `grading.py` | pytest in the sandbox; outcomes by test id; fail-to-pass / pass-to-pass sets |
 | `validate.py` | Step 1 |
 | `fetch_issues.py` | Step 2: original bug reports from the public GH Archive |
-| `describe.py`, `prompts/describe.md` | Step 2: which report an agent gets, and the prompt for model-written ones |
+| `describe.py`, `prompts/describe.md`, `prompts/judge_report.md` | Step 2: which report an agent gets, and the prompts of the writer and the judge of model-written ones |
 | `arms/*.toml`, `prompts/` | The arms and every prompt an agent or reviewer is given |
 | `agents.py` | Starting a headless agent and classifying how it ended |
 | `make_queue.py`, `run_queue.py` | Step 3. `make_queue.py --plan --split development` writes the trial's planned queue |
@@ -152,25 +152,32 @@ of them entirely as first opened and 91 at least partly from a later copy. 8,337
 The archive is thin from April 2026 on, so bugs fixed in 2026 have few original reports (122 of 885, against 275 of 523
 before).
 
-**Otherwise: a model-written one.** For a bug without an original report, `describe.py` has a headless model with no
-tools, in a session that does nothing else, write the report a user would have filed (symptom, reproduction, expected
-against actual) from the fix diff, the changed tests and the commit message. The exact prompt is
-`prompts/describe.md`. The writer is `claude-opus-5-6`; a model under test is refused.
+**Otherwise: a model-written one (version 2).** For a bug without an original report, `describe.py` has a headless
+`claude-opus-5-6` with no tools, in a session that does nothing else, write the report a user would have filed. It is
+shown the fix, the changed tests and the commit message, and told to state only what a user of the public interface can
+see, with one runnable example: no cause, no place, no design (`prompts/describe.md`). Each draft goes through:
 
-Every draft goes through an automatic leak check; a draft that fails is rejected and the model is asked again
-with the reasons, up to `--attempts 3` drafts. The check rejects: a test function, class or file name; an
-added source line of the fix quoted verbatim; a run of 8 tokens shared with an added source line; a name the
-fix introduces that the tests do not use; a changed source file's path or a line-number reference; talk of
-tests, the fixing commit or a pull request. The model may also answer `NOT_A_BUG_REPORT` for a refactoring or a
-test-only change; that task then has no report and cannot be queued. The same check is run on original reports, but
-only to flag them.
+1. **A word check.** Rejected: test names, code copied from the fix, a name the fix introduces that the tests do not
+   use, private names, source paths and line numbers, talk of tests or the fix. Ordinary words and the library's public
+   names pass. The same check is run on original reports, but only to flag them.
+2. **The example, run** in the sandbox on the unfixed and on the fixed code, if the bug's environment is on this
+   machine. If it does not show the problem, the draft goes back once; `example_shows_problem` keeps the result.
+3. **A judge**: a second `claude-opus-5-6` call in its own session (`prompts/judge_report.md`) sees the fix, the tests
+   and the example's output, and says whether the report leaks the fix (none / hint / gives it away), which tested
+   behaviours it leaves out, and whether a user would have written it. Its verdict is stored in the row.
 
-`description_source` in every result row is `issue` or `model:<model>/describe-v1`. `run_queue.py` uses the original
+A draft passes only with no leak, not even a hint, nothing left out, and plausible. Otherwise it goes back to the writer
+with the reasons, up to `--attempts 3`. A bug without a passing draft has no report and cannot be queued, in any arm;
+its row says why (`not_describable` with `left_out_because`, `not_a_bug_report`, `judge_rejected`, `leak_rejected`).
+`python -m trial.describe summary trial/tasks/CODEBASE.descriptions.jsonl` counts them. Version 1 rows (no judge) stay
+in the files and are never picked. Test on 12 development bugs: `describe_v2_plan_note.md`, `results/describe_v2/`.
+
+`description_source` in every result row is `issue` or `model:<model>/describe-v2`. `run_queue.py` uses the original
 report whenever there is one (`--description-source` forces a source). Reports from elsewhere can be added with
 `python -m trial.describe import FILE.jsonl --source NAME`.
 
-The describing model has seen the fix. It must not also be a model under test in the same trial; the
-`describer_model` field is there so the analysis can check.
+Writer and judge have seen the fix. Neither may be a model under test in the same trial (refused); the
+`describer_model` and `judge_model` fields are there so the analysis can check.
 
 ## Step 3: run
 
@@ -305,12 +312,12 @@ seconds).
 - **pint is validated only in part**: 7 of 72 candidates decided. A package-index rate limit (HTTP 429, shared
   with other jobs on this machine) stopped the rest; rerun `python -m trial.validate pint --jobs 2`.
 - **Bug reports come from two sources of different quality.** Original ones can ask for less than the hidden tests
-  check, or give the fix away (flagged, not dropped). For model-written ones the leak check is lexical: it catches
-  copied code, names and paths, not a fix explained in other words, and nothing checks that the reproduction really
-  fails on the unfixed code. Only 2 have been written (by `claude-sonnet-5-6`, for the smoke test), so how often
-  drafts get rejected is not known.
+  check, or give the fix away (flagged, not dropped); the judge of model-written reports would have rejected 5 of 5.
+  Model-written ones are tidier and always checked, so the two are reported separately. The same model writes and
+  judges them, so a leak it does not recognise stays in, and the bugs left out for want of a fair report are not a
+  random part. Tested on 12 development bugs only.
 - **The describer sees the commit message**, which sometimes states the fix; the prompt forbids passing it on
-  and the leak check looks for it, but only in the fix's own words.
+  and the word check and the judge look for it.
 - **The agent's own process has the network.** Nothing the agent can call uses it (shell commands are wrapped,
   web tools are off), and the test and the audit check that, but this rests on Claude Code honouring
   `CLAUDE_CODE_SHELL_PREFIX` and `--tools`. Tested on Claude Code 2.1.358 with `claude-haiku-5-5` only. A
