@@ -149,7 +149,61 @@
   "style": "ruff 0.17.8: ruff check and ruff format report nothing for mne_bids. The full pre-commit run was not done.",
   "not_done": [
     "the doc/whats_new.rst line, which needs a pull request number and an author",
-    "no review by a second agent or by a person"
+    "no review by a person"
   ],
-  "sent_upstream": false
+  "sent_upstream": false,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "corrected",
+    "why": "The patch works and was not changed. NOTE.md missed open pull request #1757, which rewrites the same lines, and did not say that a missing later part now gives a silently shortened copy.",
+    "corrected": [
+      "NOTE.md: pull request #1757 and how the patch relates to it; missing later parts; sidecars named split-01; the re-run.",
+      "review_inputs.py and claim MNEBIDS-1759-3 were added.",
+      "result.json: not_done no longer says that there was no second agent."
+    ],
+    "already_fixed_upstream": "No. main is still at the recorded commit. The issue is open with one comment (21 December, someone offering to work on it). Pull request #1757 (head f6e8ded, no reviews) says it does not fix this.",
+    "with_pull_request_1757": {
+      "alone": "reproduce.py exits 1, ValueError for split='01'",
+      "plus patch.diff": "does not apply (write.py:3726)",
+      "plus patch.diff without its first write.py hunk": "applies; reproduce.py and review_inputs.py exit 0; the 10 tests selected by -k 'anonymize or test_split_size' in test_write.py pass; the whole suite was not run there"
+    },
+    "re_run": {
+      "where": "a fresh clone at the recorded commit, a fresh Python 3.13 environment with the recorded package versions, test data downloaded again",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 568,
+        "failed": 1,
+        "skipped": 3
+      },
+      "tests_after": {
+        "passed": 568,
+        "failed": 1,
+        "skipped": 3
+      },
+      "against_record": "the same 572 test ids with the same outcomes as outcomes.json, in both runs",
+      "how_the_baseline_was_counted": "the full run gave 565 passed, 4 failed, 3 skipped: three tests lacked data files that had not been downloaded. The files were added and only the test functions concerned were run again on the unpatched commit (7 passed). The patched run was one full run with all the files.",
+      "new_test_without_the_fix": "test_split_size_write fails with the reported ValueError",
+      "style": "ruff 0.17.8 check on the two changed files and format on mne_bids report nothing"
+    },
+    "extra_inputs": {
+      "count": 9,
+      "script": "review_inputs.py",
+      "must_pass": [
+        "four parts",
+        "only the recording split",
+        "only the empty-room recording split",
+        "two subjects with several sessions and runs, some split, datatypes and daysback given",
+        "acquisition, processing and run in the name",
+        "every part a symbolic link"
+      ],
+      "shown_only": {
+        "sidecars named split-01": "InstitutionName lost and trigger codes renumbered; BIDS allows the name for _meg.json but not for events.tsv",
+        "split-01 of 3 missing": "recording left out, no warning",
+        "split-02 of 3 missing": "copy of 23000 of 60000 samples, no warning; a bare AssertionError if an event was in the lost part"
+      }
+    },
+    "other_callers": "None. The change is inside anonymize_dataset, which nothing else in the package calls. No other place in the package builds an output path from a split input path.",
+    "right_place": "Yes. The skip test is the one find_matching_paths(recordings_only=True) already uses, and #1757 moves the function to it. The split=None on the output is what the report asks for."
+  }
 }

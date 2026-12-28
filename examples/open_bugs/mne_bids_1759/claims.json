@@ -41,6 +41,30 @@
         "replace": "\"mne_bids.tests.test_write::test_split_size_write\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MNEBIDS-1759-3",
+      "claim": "Six more kinds of split dataset stop with the ValueError on released mne-bids 0.21.0 and are copied whole with patch.diff: four parts, only the recording split, only the empty-room recording split, a mixed dataset of two subjects, extra entities in the name, and symbolic links",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with mne-bids==0.21.0 --with mne==1.13.2 --with numpy==2.5.5 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL four_parts: ValueError",
+        "FAIL linked_files: ValueError",
+        "after the patch: exit 0",
+        "ok   four_parts",
+        "ok   only_recording_split",
+        "ok   only_room_split",
+        "ok   mixed_dataset",
+        "ok   other_entities",
+        "ok   linked_files"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "int(bids_path.split) != 1:",
+        "replace": "int(bids_path.split) > 9:"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
