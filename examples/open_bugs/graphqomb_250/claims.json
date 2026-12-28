@@ -1,0 +1,43 @@
+{
+  "claims": [
+    {
+      "id": "GRAPHQOMB-250-1",
+      "claim": "At commit f8b39aea412e simulating one Pattern repeatedly gives wrong states (6 of 8 seeds on the report's circuit); with the dropped patch.diff applied every state matches a freshly built Pattern",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with numpy==2.4.6 --with networkx==3.6.1 --with matplotlib==3.10.9 --with ortools==9.15.6755 --with scipy==1.18.0 --with typing-extensions==4.16.0 --with stim==1.16.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report's circuit: 6 of 8 states wrong, smallest overlap 0.000, pattern.frame changed",
+        "FAIL three-node line, Pauli corrections: 7 of 8 states wrong, smallest overlap 0.000, pattern.frame changed",
+        "FAIL three-node line, a conditional S as well: 7 of 8 states wrong, smallest overlap 0.084, pattern.frame changed",
+        "after the patch: exit 0",
+        "ok   the report's circuit: 0 of 8 states wrong, smallest overlap 1.000, pattern.frame unchanged",
+        "ok   three-node line, Pauli corrections: 0 of 8 states wrong, smallest overlap 1.000, pattern.frame unchanged",
+        "ok   three-node line, a conditional S as well: 0 of 8 states wrong, smallest overlap 1.000, pattern.frame unchanged"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        self.__frame.x_pauli = dict(pattern.frame.x_pauli)",
+        "replace": "+        self.__frame.x_pauli = pattern.frame.x_pauli"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "GRAPHQOMB-250-2",
+      "claim": "In the recorded runs the patch makes exactly five existing tests of the project fail, which is why it was dropped (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 2987 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 2984 passed, 5 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 5 tests.test_clifford_feedforward::test_s_correction_yz_to_xz_angle tests.test_clifford_feedforward::test_s_coset_moves_yz_measurement_to_xz_plane tests.test_clifford_feedforward::test_t_gadget_forced_branches[False-True] tests.test_clifford_feedforward::test_t_gadget_forced_branches[True-False] tests.test_clifford_feedforward::test_t_gadget_forced_branches[True-True]",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_clifford_feedforward::test_s_correction_yz_to_xz_angle\": [\"passed\", \"failed\"]",
+        "replace": "\"tests.test_clifford_feedforward::test_s_correction_yz_to_xz_angle\": [\"passed\", \"passed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 1e50ef6..087b3b6 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ - **Clifft feedforward**. The exporter now uses the measured record directly for conditional Clifford gates, including `CS` and `CS_DAG` for T injection. This removes the auxiliary control qubit. Use Clifft 0.15 or later and `clifft.compile(text, runtime_frame="auto")` for circuits with non-Pauli feedback.
+ 
++### Fixed
++
++- **Repeated Simulation of a Pattern**: `PatternSimulator` tracks measurement outcomes on its own copy of the correction frame. Previously a run left its corrections in `pattern.frame`, and later simulators of the same `Pattern` could return wrong states.
++
+ ## [0.8.0] - 2026-12-23
+ 
+ ### Added
+diff --git a/graphqomb/simulator.py b/graphqomb/simulator.py
+index 9bb2649..636a242 100644
+--- a/graphqomb/simulator.py
++++ b/graphqomb/simulator.py
+@@ -9,6 +9,7 @@ This module provides:
+ 
+ from __future__ import annotations
+ 
++import copy
+ import functools
+ import math
+ from enum import Enum, auto
+@@ -152,6 +153,12 @@ class PatternSimulator:
+ 
+         self.calc_prob = calc_prob
+         self.__pattern = pattern
++        # Measurement outcomes update the frame, so track them on a copy and leave the pattern reusable.
++        self.__frame = copy.copy(pattern.frame)
++        self.__frame.x_pauli = dict(pattern.frame.x_pauli)
++        self.__frame.z_pauli = dict(pattern.frame.z_pauli)
++        if isinstance(self.__frame, CliffordFrame):
++            self.__frame.coset = dict(self.__frame.coset)
+ 
+         # Pattern runnability check is done via is_runnable function
+         is_runnable(self.__pattern)
+@@ -203,7 +210,7 @@ class PatternSimulator:
+ 
+     def _updated_measurement_basis(self, cmd: M) -> MeasBasis:
+         basis = cmd.meas_basis
+-        frame = self.__pattern.frame
++        frame = self.__frame
+         x_pauli = frame.x_pauli[cmd.node]
+         z_pauli = frame.z_pauli[cmd.node]
+ 
+@@ -234,7 +241,7 @@ class PatternSimulator:
+ 
+     def _apply_output_frame(self, node: int) -> None:
+         node_id = self.node_indices.index(node)
+-        frame = self.__pattern.frame
++        frame = self.__frame
+         # Undo the frame F = D * X^a * Z^b: F^-1 = Z^b * X^a * D^-1 acts on the
+         # state with the coset inverse first, then the Pauli bits.
+         if isinstance(frame, CliffordFrame) and (coset := frame.coset[node]) != clifford_algebra.IDENTITY:
+@@ -265,7 +272,7 @@ class PatternSimulator:
+ 
+         # Measured outputs participate in feedforward like any other node.
+         if result:
+-            self.__pattern.frame.meas_flip(cmd.node)
++            self.__frame.meas_flip(cmd.node)
+ 
+     @apply_cmd.register
+     def _(self, cmd: TICK, *, rng: np.random.Generator) -> None:
+diff --git a/tests/test_frame_compatibility.py b/tests/test_frame_compatibility.py
+index a470561..14bdac2 100644
+--- a/tests/test_frame_compatibility.py
++++ b/tests/test_frame_compatibility.py
+@@ -303,6 +303,28 @@ def test_pauli_and_clifford_simulation_agree(
+     assert pattern.pauli_frame.z_pauli == other.frame.z_pauli
+ 
+ 
++@pytest.mark.parametrize("cflow", [None, {0: {2: ca.S}}])
++def test_simulation_leaves_pattern_frame_unchanged(
++    graph: GraphState,
++    cflow: dict[int, dict[int, ca.C1Element]] | None,
++) -> None:
++    """Simulators sharing one pattern match simulators of freshly compiled patterns."""
++    for node in (0, 1):
++        graph.assign_meas_basis(node, PlannerMeasBasis(Plane.XY, 0.31))
++    shared = qompile(graph, {0: {1}, 1: {2}}, {0: {2}}, cflow=cflow)
++    for seed in range(8):
++        fresh = qompile(graph, {0: {1}, 1: {2}}, {0: {2}}, cflow=cflow)
++        simulators = [PatternSimulator(item, SimulatorBackend.StateVector) for item in (shared, fresh)]
++        for simulator in simulators:
++            simulator.simulate(np.random.default_rng(seed))
++        assert simulators[0].results == simulators[1].results
++        np.testing.assert_allclose(simulators[0].state.state(), simulators[1].state.state(), atol=1e-12)
++    assert not any(shared.frame.x_pauli.values())
++    assert not any(shared.frame.z_pauli.values())
++    if isinstance(shared.frame, CliffordFrame):
++        assert set(shared.frame.coset.values()) == {ca.IDENTITY}
++
++
+ @pytest.mark.parametrize("frame_type", [PauliFrame, CliffordFrame])
+ def test_direct_frame_construction_checks_invalid_sources(graph: GraphState, frame_type: type[PauliFrame]) -> None:
+     with pytest.raises(ValueError, match="Flow source 2 is not measured"):
