@@ -152,5 +152,54 @@
     "Two other groupby calls with observed=False, GroupBy.agg and GroupBy.apply in _core/groupby.py, are unchanged; see unchanged_calls.py.",
     "One platform. The documentation was not built."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-28",
+    "verdict": "rejected",
+    "why": "The code is correct, but both of its changes are already proposed upstream in two open pull requests, #3966 and #4101.",
+    "upstream_pull_requests": {
+      "#3966": {
+        "commit": "ea5060a",
+        "commit_date": "2026-07-17",
+        "change": "observed=False to observed=True in VectorPlotter.iter_data, with a violinplot test; closes #3893. The same line as ours."
+      },
+      "#4101": {
+        "commit": "6be2f29",
+        "commit_date": "2026-12-26",
+        "change": "observed=False to observed=True in Plotter._setup_split_generator, with a comment, and one existing test extended; says it is related to #4064 and #3966. The same line as ours."
+      },
+      "#3971": {
+        "commit": "9503f0e",
+        "commit_date": "2026-08-05",
+        "change": "replaces groupby/get_group in VectorPlotter.iter_data with a comparison of the columns; closes #3922. A different fix for the same call."
+      },
+      "compared": "seaborn/_base.py of #3966 and seaborn/_core/plot.py of #4101 are identical to ours once comment lines are removed.",
+      "state": "All three open with no reviews on 2026-12-28, read through a page-reading model; the code was read with git fetch origin pull/N/head."
+    },
+    "how_it_was_missed": "../candidates.jsonl records no pull request for #4064, which is what the issue page shows. #4101 names the issue only in its description, and #3966 and #3971 name other issues with the same cause (#3893, #3922). Searching the project's pull requests for 4064 finds #4101, which leads to #3966.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh Python 3.13 environment; pandas 3.0.6, then pandas 3.1.2",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "suite_pandas_3.0.6": "before 2364 passed, 0 failed, 13 skipped, 6 xfailed; after 2366 passed, the rest the same. Every test id matches outcomes.json in both runs.",
+      "nearest_tests_pandas_3.1.2": "before 1122 passed, 2 skipped, 6 xfailed; after 1124 passed, the rest the same. Compared by totals, not by test id.",
+      "new_tests_on_the_unpatched_code": "both fail with pandas 3.0.6",
+      "other_scripts": "pandas_only.py with pandas 3.0.6 and unchanged_calls.py give the recorded counts; ruff 0.15.20 reports nothing"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, output in review_inputs.txt",
+      "count": 38,
+      "result": "pandas 3.0.6: 26 wrong without the patch, 0 with it, on the recorded commit and on 0.13.2. Pandas 3.1.2: 0 wrong with or without it.",
+      "covers": "missing values, unused categories, partial and unknown hue_order, three variables, integer, boolean, date and interval categories, one row, repeated index labels, facets in the objects interface, and the violin plots of #3893 and #3922",
+      "not_reproduced": "The string columns described in #3893: hue_order gives the right violins on pandas 3.0.6 with or without the patch (dtype str in review_inputs.py; string and string[python] tried by hand, script not kept). Only a categorical hue is drawn wrong."
+    },
+    "other_callers": "None relied on the old behaviour. All callers of iter_data and of the split generator get their keys from the plot's levels, and a missing combination goes through the existing KeyError branch: skipped, or an empty table with allow_empty=True. Both were checked.",
+    "right_place": "Yes. The fault is in pandas and is fixed there in 3.1.0 (pandas-dev/pandas#66893), so this is a workaround, but it is at the only two calls affected, and pandas need not list unobserved groups there at all.",
+    "note_md": "The claims checked hold. Removed: the line saying that no one else had checked it, and the advice to ask on the issue before sending. No private detail found; claims_report.json holds machine paths under /home/user.",
+    "not_done": [
+      "The run on the oldest supported versions was not repeated.",
+      "pandas_only.py was repeated on pandas 3.0.6 only, not on the other 13 versions.",
+      "The documentation was not built."
+    ]
+  }
 }

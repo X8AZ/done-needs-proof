@@ -1,0 +1,80 @@
+before the patch: exit 1
+  right iter_data: one categorical variable
+  right objects:   one categorical variable
+  right iter_data: one categorical variable, hue_order by hand
+  right objects:   one categorical variable, hue_order by hand
+  WRONG iter_data: categorical and plain strings
+  WRONG objects:   categorical and plain strings
+  WRONG iter_data: plain strings and categorical
+  WRONG objects:   plain strings and categorical
+  right iter_data: string dtype twice
+  right objects:   string dtype twice
+  WRONG iter_data: missing values in a categorical
+  WRONG objects:   missing values in a categorical
+  WRONG iter_data: categories with no rows
+  WRONG objects:   categories with no rows
+  WRONG iter_data: hue_order leaves one category out
+  WRONG objects:   hue_order leaves one category out
+  WRONG iter_data: hue_order names a level that is not there
+  WRONG iter_data: three categorical variables
+  WRONG objects:   three categorical variables
+  WRONG iter_data: integer categories
+  WRONG objects:   integer categories
+  WRONG iter_data: boolean categories
+  WRONG objects:   boolean categories
+  WRONG iter_data: date categories
+  WRONG objects:   date categories
+  WRONG iter_data: intervals from pd.cut, high values first
+  WRONG objects:   intervals from pd.cut, high values first
+  right iter_data: categories in order of first appearance
+  right objects:   categories in order of first appearance
+  WRONG iter_data: a single row
+  WRONG objects:   a single row
+  WRONG iter_data: every row with the same index label
+  right objects:   row and col only, no other split
+  right objects:   row, col and color
+  WRONG violinplot(split=True), hue categorical, as #3922
+  WRONG violinplot(split=False), hue categorical, as #3922
+  right violinplot(split=True), hue string, as #3893
+  right violinplot(split=False), hue string, as #3893
+  pandas 3.0.6: 26 of 38 cases wrong
+after the patch: exit 0
+  right iter_data: one categorical variable
+  right objects:   one categorical variable
+  right iter_data: one categorical variable, hue_order by hand
+  right objects:   one categorical variable, hue_order by hand
+  right iter_data: categorical and plain strings
+  right objects:   categorical and plain strings
+  right iter_data: plain strings and categorical
+  right objects:   plain strings and categorical
+  right iter_data: string dtype twice
+  right objects:   string dtype twice
+  right iter_data: missing values in a categorical
+  right objects:   missing values in a categorical
+  right iter_data: categories with no rows
+  right objects:   categories with no rows
+  right iter_data: hue_order leaves one category out
+  right objects:   hue_order leaves one category out
+  right iter_data: hue_order names a level that is not there
+  right iter_data: three categorical variables
+  right objects:   three categorical variables
+  right iter_data: integer categories
+  right objects:   integer categories
+  right iter_data: boolean categories
+  right objects:   boolean categories
+  right iter_data: date categories
+  right objects:   date categories
+  right iter_data: intervals from pd.cut, high values first
+  right objects:   intervals from pd.cut, high values first
+  right iter_data: categories in order of first appearance
+  right objects:   categories in order of first appearance
+  right iter_data: a single row
+  right objects:   a single row
+  right iter_data: every row with the same index label
+  right objects:   row and col only, no other split
+  right objects:   row, col and color
+  right violinplot(split=True), hue categorical, as #3922
+  right violinplot(split=False), hue categorical, as #3922
+  right violinplot(split=True), hue string, as #3893
+  right violinplot(split=False), hue string, as #3893
+  pandas 3.0.6: 0 of 38 cases wrong

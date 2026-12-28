@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T16:22:53+00:00",
+  "ran_at": "2026-12-28T16:51:52+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -9,7 +9,7 @@
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/seaborn_4064/claims.json",
     "sha256": "ebde976baeb93ee992cea46c05d8dc7b095061061a48f47e146390bcedeec372"
   },
-  "tree": "git commit 88a1c53506e1, plus 4 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit bcffafc681e6, plus 5 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
@@ -51,7 +51,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 7.5
+      "seconds": 12.5
     },
     {
       "id": "SEABORN-4064-2",
@@ -81,7 +81,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 43.1
+      "seconds": 75.4
     },
     {
       "id": "SEABORN-4064-3",

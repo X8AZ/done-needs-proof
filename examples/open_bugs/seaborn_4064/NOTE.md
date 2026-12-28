@@ -1,5 +1,16 @@
 # seaborn #4064: facets and colours get another group's data with pandas 3.0
 
+> **REJECTED on review, 28 December 2026: do not send this.** Two open pull requests already make exactly this change.
+> [#3966](https://github.com/mwaskom/seaborn/pull/3966) (commit of 17 July) changes the call in `_base.py`, and
+> [#4101](https://github.com/mwaskom/seaborn/pull/4101) (26 December, "related to #4064 and #3966") the one in
+> `_core/plot.py`. Together, comments aside, they are the same code as `patch.diff`.
+> [#3971](https://github.com/mwaskom/seaborn/pull/3971) fixes the first call another way. None had a review when read. A
+> fourth pull request would cost the maintainer time and add only two tests.
+>
+> The patch itself works. A second agent re-ran the whole suite from a fresh clone, got the same outcome for every test,
+> and tried 38 more cases: 26 wrong before, 0 after (`review_inputs.py`, `review_inputs.txt`). Details are in
+> `result.json` under `review`.
+
 **Check it in two minutes** (needs `uv` and `git`; nothing is compiled):
 
     uv run --no-project --python 3.13 --with seaborn==0.13.2 --with pandas==3.0.6 python check_patch.py
@@ -58,12 +69,10 @@ and adds one test for each: 36 lines added, 2 removed.
   is our inference: the reported plot appears there and on no other version we tried.
 - Anything on Windows or macOS. The type check (`ty`) and the documentation build were not run. `ruff` at the project's
   pinned version reports nothing.
-- An independent check. No one but the agent that wrote this has tried to break it yet.
 
 ## Who wrote it, and the project's rules
 
 An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the tests and this note. Nothing has been sent to the project.
 
 `.github/CONTRIBUTING.md` says nothing about AI-written code or about how to submit a fix. The README asks for `make test`
-and `make lint` to be run; we ran the same tools directly. Another user offered on the issue to work on it, so ask there
-before sending this.
+and `make lint` to be run; we ran the same tools directly. Another user offered on the issue to work on it.
