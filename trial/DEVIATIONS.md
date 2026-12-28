@@ -11,3 +11,13 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
   the first five attempts, their arm, running time, number of turns, and that one (arm `off`) had timed out.
 - **Runs already made:** about 20 attempts under the old limit are set aside in `results/stage0/old_limit/` and are not
   counted. Their bugs are run again in both arms, so no comparison mixes two limits.
+
+## 2. The coordinator saw one early tally (28 December 2026, 14:39 UTC)
+- **What:** this machine's first session was stopped by a time limit on background commands and printed its running tally:
+  5 runs (3 `off`, 2 `on`), all fixed, no false "done". Nothing was decided from it and no setting was changed.
+- **Since then:** the tally goes to a file that is not read until stage 0 is complete.
+
+## 3. 22 bugs moved to a machine that had finished (28 December 2026, about 14:50 UTC)
+- **What:** the last 22 bugs of this machine's queue, in the random order fixed before the start, now run on machine 5
+  (`results/stage0/m5b.queue.jsonl`). None of them had a finished run. Both arms of each bug still run on one machine, and the
+  move does not depend on any outcome. Machine 5 first rebuilds their graders and must find the same tests.
