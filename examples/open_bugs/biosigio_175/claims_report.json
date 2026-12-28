@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T18:59:16+00:00",
+  "ran_at": "2026-12-28T19:43:01+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,17 +7,17 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/biosigio_175/claims.json",
-    "sha256": "d864cef908ba5f2ce736e277a5251e34a582042061f2347e145dcc342d82fc15"
+    "sha256": "eec029b0a17d64cecc686305cf8ae8ffa8f740f11906f9d5319ac0678291d7f6"
   },
-  "tree": "git commit aec039a999ad, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 63516619971a, plus 7 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 3,
   "counts": {
     "PASS": 2,
     "FAIL": 0,
-    "UNVERIFIED": 0
+    "UNVERIFIED": 1
   },
   "skipped_ids": [],
   "results": [
@@ -64,7 +64,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 18.7
+      "seconds": 15.2
     },
     {
       "id": "BIOSIGIO-175-2",
@@ -93,6 +93,38 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "BIOSIGIO-175-3",
+      "claim": "14 further inputs chosen by the reviewer (other positions, the automatic format, both labels at once, the convert and lowres commands, near misses): 9 wrong before the patch, none after; a label ending in NUL is still written unreadable",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'biosigio @ git+https://github.com/neuromechanist/biosigio@547f6f03cf3af91194a2e0a30316ab99a6acfc29' --with numpy==2.5.5 --with pyedflib==0.1.42 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "wrong: 9",
+        "after the patch: exit 0",
+        "wrong: 0",
+        "ok   command line, convert to BDF, exit 4: refused, files left: []",
+        "ok   command line, lowres to BDF, exit 4: refused, files left: []",
+        "open NUL at the end, ['EDF Annotations\\x00', 'Cz'] in edf: cannot be read"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            if label.strip() == reserved:",
+        "replace": "+            if ch_name == reserved:"
+      },
+      "author": "Claude Opus 5.6 (reviewer)",
+      "exit": 0,
+      "stdout_tail": "  open NUL at the end, ['EDF Annotations\\x00', 'Cz'] in edf: cannot be read\n  open tab at the start, ['\\tEDF Annotations', 'Cz'] in edf: refused, files left: []\n  open no-break space at the end, ['EDF Annotations\\xa0', 'Cz'] in edf: refused, files left: []\n  wrong: 0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            if label.strip() == reserved:' replaced by '+            if ch_name == reserved:' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "UNVERIFIED",
+      "detail": "passes here, but review_inputs.py is not committed (untracked or git-ignored), so nobody else can re-run this",
+      "seconds": 27.3
     }
   ]
 }

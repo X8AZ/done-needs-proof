@@ -30,23 +30,30 @@ export also leaves an earlier file at that path alone. The message says to renam
 
 ## For the maintainer to decide
 
-- **Refuse or rename.** The report accepts either. The patch refuses, like the other checks in this function. The
+- **Refuse or rename.** The report accepts either and suggests a `ValueError` when a label equals the reserved one of
+  the format being written, which is what the patch does. The patch was written without having seen that suggestion. The
   exporter does rename labels that collide once cut, with a warning, so renaming would also fit.
 - **The other format's label is still allowed**, because the report says it reads back, and with pyedflib it does.
-  But MNE 1.13.2 could not open those files either: it treats both labels as annotations in both formats. Refusing both
-  labels in both formats would be a one-line change.
+  But MNE 1.13.2 could not open those files either: it treats both labels as annotations in both formats. biosigio's own
+  fallback reader (`_edf_tolerant.py`) also skips both labels. Refusing both in both formats would be a small change to
+  the check, its message and the new test.
 - With `format="auto"` the check comes after the signal analysis, because the format is not known before it.
+- **The message says to rename the channel, but `Recording` has no method for that**, and neither has the command line.
+  An EDF file with a channel `BDF Annotations` can no longer be turned into BDF by `convert` or `lowres`: they now stop
+  with exit code 4, where they reported success and wrote a file that could not be opened.
+- Two open pull requests, #176 and #177, change the same function. The patch applies on top of each without conflict.
 
 ## What this does not show
 
 - Not covered: a label with a NUL character at the end (`"EDF Annotations\x00"`) is still written and cannot be opened.
-  One with a no-break space at the end is now refused, though its file could be read.
+  One with a no-break space at the end or a tab at the start is now refused, though its file could be read.
 - The 45 skips are not passes: 19 need a downloaded recording, 1 a local one, 15 a user other than root, and the rest
   depend on the MNE version, an installed command or the fixture, or are switched off by the project.
 - One platform: Linux, Python 3.13, pyedflib 0.1.42. The signals in `reproduce.py` are made up, as in the report.
-- The issue was read through a summary by a page-reading model, not word for word. It contains a suggested fix that the
-  summary left out, so the patch may differ from it.
-- No person has reviewed this.
+- The issue was read through a page-reading model, not word for word.
+- No person has reviewed this. A second AI agent, which did not write the patch, ran everything again in a fresh clone
+  and tried 17 more inputs: `python check_patch.py review_inputs.py`, in the environment above. 9 of the 14 that count
+  were wrong before and none after; the other 3 are the labels in the first point.
 
 ## Who wrote it, and the project's rules
 

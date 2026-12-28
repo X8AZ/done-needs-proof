@@ -50,6 +50,27 @@
         "replace": "\"biosigio/tests/test_repeated_labels.py::test_edf_export_keeps_labels_distinct_after_truncation\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "BIOSIGIO-175-3",
+      "claim": "14 further inputs chosen by the reviewer (other positions, the automatic format, both labels at once, the convert and lowres commands, near misses): 9 wrong before the patch, none after; a label ending in NUL is still written unreadable",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'biosigio @ git+https://github.com/neuromechanist/biosigio@547f6f03cf3af91194a2e0a30316ab99a6acfc29' --with numpy==2.5.5 --with pyedflib==0.1.42 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "wrong: 9",
+        "after the patch: exit 0",
+        "wrong: 0",
+        "ok   command line, convert to BDF, exit 4: refused, files left: []",
+        "ok   command line, lowres to BDF, exit 4: refused, files left: []",
+        "open NUL at the end, ['EDF Annotations\\x00', 'Cz'] in edf: cannot be read"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            if label.strip() == reserved:",
+        "replace": "+            if ch_name == reserved:"
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
     }
   ]
 }
