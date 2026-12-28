@@ -1,0 +1,53 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28",
+ "repo": "https://github.com/microprediction/timemachines",
+ "licence": "MIT",
+ "commit": "54e22a5cc1739f1ad3a7905139b5e43381fbe6e4",
+ "commit_date": "2026-12-11T14:19:03-05:00",
+ "issue": {
+  "id": "microprediction/timemachines#144",
+  "title": "Finite NumPy scalars are silently treated as missing observations",
+  "opened": "2026-09-25",
+  "source_read": "The row in ../candidates_2.jsonl, a page-reading model's summary. It says the issue suggests a direction for the fix but not which."
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "tests/ was moved out of the working copy before any code was read. The baseline ran on a separate copy with the tests; its output showed no test code.",
+  "The source change was written before the test files were read, and was not changed afterwards.",
+  "The before and after copies share one environment and command; only patch.diff differs."
+ ],
+ "cause": "The gate in mahalanobis (src/timemachines/heads/mahalanobis.py) accepts a tick only if isinstance(y, (int, float)). np.float64 subclasses float; np.float32, the numpy integers and 0-d arrays subclass neither, so each tick counts as missing.",
+ "patch": {
+  "diff": "patch.diff",
+  "code": "src/timemachines/heads/mahalanobis.py: 9 lines added, 2 removed (4 of these are comment lines)",
+  "test": "tests/test_hardening.py: 27 lines added (1 test)"
+ },
+ "reproduction": {
+  "script": "reproduce.py, run without and with the patch by check_patch.py",
+  "before": "exit 1: 12 of 14 cases wrong",
+  "after": "exit 0, none wrong",
+  "report_script": "The snippet in ../candidates_2.jsonl, printing whether base is None instead of the whole state: before, 8 skipped, no body and no p-value for the three types; after, 0 skipped and a p-value.",
+  "oldest_supported": "check_patch.py was also run once with Python 3.10, skaters 0.12.1 and numpy 1.26.4: exit 1 before, exit 0 after. No file left."
+ },
+ "float64_and_large_ints": "Run once, no file left: before the patch, 4 streams of 1000 np.float64 values gave p-values that differ from those of the same Python floats in 4 to 8 ticks each, by at most 7e-14 (relative). With the patch both are Python floats inside. For 300 Python ints near 2**60, whose float conversion is not exact, 4 p-values differ from those of the converted floats, by at most 2e-15 (relative).",
+ "environment": {
+  "python": "3.13.18, Linux x86_64",
+  "install": "PyPI wheels; timemachines from the graded copy (PYTHONPATH=src)",
+  "packages": ["iniconfig==2.3.1", "numpy==2.5.5", "packaging==26.4", "pluggy==1.7.0", "pygments==2.21.1", "pytest==9.2.0", "skaters==0.17.0"]
+ },
+ "suite": {
+  "command": "PYTHONPATH=src python -m pytest -q -p no:cacheprovider --junitxml=FILE",
+  "scope": "The project's whole suite (3 files).",
+  "baseline": {"passed": 40, "failed": 0, "error": 0, "skipped": 0, "seconds": 98},
+  "after": {"passed": 41, "failed": 0, "error": 0, "skipped": 0, "seconds": 103},
+  "ids_whose_outcome_changed": [],
+  "ids_that_disappeared": [],
+  "new_ids": ["tests/test_hardening.py::test_finite_numbers_that_are_not_float_instances"],
+  "regressions": 0,
+  "per_id": "outcomes.json"
+ },
+ "regression_test_without_fix": "1 failed. With the fix: 1 passed.",
+ "nothing_sent_upstream": true,
+ "review": null
+}

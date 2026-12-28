@@ -1,0 +1,67 @@
+diff --git a/src/timemachines/heads/mahalanobis.py b/src/timemachines/heads/mahalanobis.py
+index a41c932..cce9391 100644
+--- a/src/timemachines/heads/mahalanobis.py
++++ b/src/timemachines/heads/mahalanobis.py
+@@ -360,8 +360,14 @@ def mahalanobis(base, k: int, alpha: float = 0.02, scatter: str = "factor",
+                 " states are not interchangeable across k")
+         # Harden the gate: a non-finite tick must not reach the body — a single
+         # NaN poisons (or crashes) any forecaster's state permanently. Hold the
+-        # last forecasts, emit no score, count the skip, and carry on.
+-        if not (isinstance(y, (int, float)) and math.isfinite(y)):
++        # last forecasts, emit no score, count the skip, and carry on. Same test
++        # as skaters' parade: np.float32 and the numpy integers are numbers but
++        # not int or float instances, so a type check would drop finite ticks.
++        try:
++            finite = math.isfinite(y)
++        except (TypeError, ValueError):              # None, str, ...
++            finite = False
++        if not finite:
+             state["skipped"] += 1
+             state["d2"] = None
+             state["pvalue"] = None
+@@ -369,6 +375,7 @@ def mahalanobis(base, k: int, alpha: float = 0.02, scatter: str = "factor",
+                 return state["last_dists"], state
+             from skaters.dist import Dist            # never-seen-data fallback
+             return [Dist.gaussian(0.0, 1.0)] * k, state
++        y = float(y)
+         nlp = None
+         if state["pend1"] is not None:
+             lp = state["pend1"].logpdf(y)
+diff --git a/tests/test_hardening.py b/tests/test_hardening.py
+index 6dd219d..d1fac9f 100644
+--- a/tests/test_hardening.py
++++ b/tests/test_hardening.py
+@@ -42,6 +42,33 @@ def test_nan_on_first_tick():
+     assert state["pvalue"] is None or 0.0 <= state["pvalue"] <= 1.0
+ 
+ 
++def test_finite_numbers_that_are_not_float_instances():
++    """numpy's float32 and integer scalars convert to float but subclass
++    neither float nor int. They are observations, not missing ticks (a
++    stand-in for them here, since numpy is not a dependency)."""
++    class Scalar:
++        def __init__(self, x):
++            self.x = x
++
++        def __float__(self):
++            return self.x
++
++    rng = random.Random(5)
++    f = wald(k=2)
++    state = expected = None
++    for _ in range(60):
++        y = rng.gauss(0, 1)
++        _, state = f(Scalar(y), state)
++        _, expected = f(y, expected)
++        assert state["pvalue"] == expected["pvalue"]
++    assert state["skipped"] == 0
++    assert state["pvalue"] is not None
++    for bad in (Scalar(float("nan")), None, "1.0"):
++        _, state = f(bad, state)
++        assert state["pvalue"] is None
++    assert state["skipped"] == 3
++
++
+ def test_pvalue_bounds_under_hostile_stream():
+     """Fuzz with regime chaos: huge jumps, dead-constant stretches, tiny
+     scales, exact repeats. Every emitted p-value in [0,1], every d2 finite,

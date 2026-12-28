@@ -1,0 +1,166 @@
+{
+"tests/test_extreme_inputs.py::test_bad_head_parameters_rejected_at_construction[kwargs0]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_bad_head_parameters_rejected_at_construction[kwargs1]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_bad_head_parameters_rejected_at_construction[kwargs2]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_bad_head_parameters_rejected_at_construction[kwargs3]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_bad_head_parameters_rejected_at_construction[kwargs4]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_cross_k_state_reuse_is_a_clear_error": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_custom_base_with_non_finite_z_does_not_poison_null": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_huge_finite_values_never_crash_wald[all-1e300]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_huge_finite_values_never_crash_wald[alternating]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_huge_finite_values_never_crash_wald[date-like-linear]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_huge_finite_values_never_crash_wald[ladder-down]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_huge_finite_values_never_crash_wald[ladder-up]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_huge_finite_values_never_crash_wald[near-clamp]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_huge_finite_values_never_crash_wald[recovery-from-zeros]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_huge_finite_values_never_crash_wald[spike-1e300]": [
+"passed",
+"passed"
+],
+"tests/test_extreme_inputs.py::test_spike_still_reads_as_maximal_surprise": [
+"passed",
+"passed"
+],
+"tests/test_hardening.py::test_determinism": [
+"passed",
+"passed"
+],
+"tests/test_hardening.py::test_finite_numbers_that_are_not_float_instances": [
+null,
+"passed"
+],
+"tests/test_hardening.py::test_long_constant_stream": [
+"passed",
+"passed"
+],
+"tests/test_hardening.py::test_nan_on_first_tick": [
+"passed",
+"passed"
+],
+"tests/test_hardening.py::test_nonfinite_inputs_do_not_poison_or_crash": [
+"passed",
+"passed"
+],
+"tests/test_hardening.py::test_pvalue_bounds_under_hostile_stream": [
+"passed",
+"passed"
+],
+"tests/test_hardening.py::test_scale_invariance_of_detection": [
+"passed",
+"passed"
+],
+"tests/test_hardening.py::test_state_pickles_and_resumes_identically": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_calibrated_null[factor]": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_calibrated_null[shrink]": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_chi2_ppf_roundtrip": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_chi2_sf_known_values": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_factor_scatter_detects_disagreement_anomalies": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_k1_and_constant_stream_no_crash": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_level_shift_reads_as_run_and_readapts": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_masking_resistance[factor]": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_masking_resistance[shrink]": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_multifactor_calibrated_on_two_factor_null": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_multifactor_reduces_to_single_factor": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_pass_through_and_warmup": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_point_outlier_fires_once[factor]": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_point_outlier_fires_once[shrink]": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_two_channel_pvalue_is_bonferroni_over_both_channels": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_wald_named_machine": [
+"passed",
+"passed"
+],
+"tests/test_heads.py::test_zbank_shapes_and_detection": [
+"passed",
+"passed"
+]
+}

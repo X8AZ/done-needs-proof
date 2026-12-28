@@ -1,0 +1,51 @@
+{
+  "claims": [
+    {
+      "id": "TIMEMACHINES-144-1",
+      "claim": "At commit 54e22a5cc173 wald skips every float32, int32 and int64 tick of the report's example and raises no alarm on an outlier in such a stream; with patch.diff it skips none, raises the alarm and gives the p-values of Python floats, NaN and non-numbers are still skipped, and the results for Python floats and ints do not change",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'timemachines @ git+https://github.com/microprediction/timemachines@54e22a5cc1739f1ad3a7905139b5e43381fbe6e4' --with skaters==0.17.0 --with numpy==2.5.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL report, float32: wald skipped 8 of 8, laplace skipped 0 of 8, last p-value None",
+        "FAIL report, int32: wald skipped 8 of 8, laplace skipped 0 of 8, last p-value None",
+        "FAIL report, int64: wald skipped 8 of 8, laplace skipped 0 of 8, last p-value None",
+        "FAIL outlier after 300 ticks, float32: skipped 301 of 301, no alarm, not the same as Python floats",
+        "after the patch: exit 0",
+        "ok   report, float32: wald skipped 0 of 8, laplace skipped 0 of 8, last p-value a number",
+        "ok   report, int32: wald skipped 0 of 8, laplace skipped 0 of 8, last p-value a number",
+        "ok   report, int64: wald skipped 0 of 8, laplace skipped 0 of 8, last p-value a number",
+        "ok   outlier after 300 ticks, float32: skipped 0 of 301, alarm, exactly the same as Python floats",
+        "ok   missing or not a number: skipped 14 of 14",
+        "p-values, skips and forecasts exactly the same before and after:",
+        "Python floats with gaps",
+        "Python ints",
+        "huge jumps"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            finite = math.isfinite(y)",
+        "replace": "+            finite = isinstance(y, (int, float)) and math.isfinite(y)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "TIMEMACHINES-144-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 40 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 41 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/test_hardening.py::test_finite_numbers_that_are_not_float_instances (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/test_hardening.py::test_nan_on_first_tick\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/test_hardening.py::test_nan_on_first_tick\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
