@@ -1,0 +1,92 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-28",
+  "repo": "https://github.com/Raunakg2005/qscope",
+  "licence": "MIT",
+  "commit": "50931d6d2d7778682ee82f063b66a1af31ef449d",
+  "commit_date": "2026-12-15T21:34:57+05:30",
+  "issue": {
+    "id": "Raunakg2005/qscope#27",
+    "opened": "2026-12-08",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened"
+  },
+  "reproduced_first": "yes: the report's snippet, on the commit above, raised ValueError: matmul ... (size 8 is different from 4)",
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read; only file names were listed. Test files were read after the code fix was written, to add the regression test.",
+    "The baseline ran in a separate copy of the same commit. Both graded runs used that copy and the same environment; only patch.diff differs."
+  ],
+  "cause": "_expand_operator returned multi-qubit operators unexpanded, tensored one single-qubit operator over all targets, and ordered qubits opposite to QuantumState.",
+  "fix": "Use qscope.core.quantum_state.apply_gate_tensor, sampling single-qubit noise once per target and k-qubit noise once on its targets.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "qscope/noise/stochastic_sampler.py: 37 lines added, 50 removed",
+    "test": "tests/unit/test_noise.py: 32 lines added, one new test"
+  },
+  "environment": {
+    "python": "3.12.3, Linux x86_64",
+    "install": "uv pip install --only-binary :all: numpy scipy matplotlib scikit-learn pytest 'qiskit>=2.0,<3' qiskit-aer; qscope imported from the clone",
+    "packages": [
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "dill==0.4.1",
+      "fonttools==4.69.1",
+      "iniconfig==2.3.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "matplotlib==3.11.2",
+      "narwhals==2.31.0",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "psutil==7.2.2",
+      "pygments==2.21.1",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "qiskit==2.6.3",
+      "qiskit-aer==0.18.4",
+      "rustworkx==0.18.1",
+      "scikit-learn==1.10.0",
+      "scipy==1.18.1",
+      "stevedore==5.10.0",
+      "threadpoolctl==3.8.0",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6"
+    ]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg python -m pytest -p no:cacheprovider -q -rfEsx --junitxml=FILE tests",
+    "scope": "the whole tests/ folder, one process, about 12 minutes; CI runs a part of it",
+    "baseline": {
+      "passed": 2504,
+      "failed": 0,
+      "skipped": 54,
+      "xfailed": 1
+    },
+    "after": {
+      "passed": 2505,
+      "failed": 0,
+      "skipped": 54,
+      "xfailed": 1
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests.unit.test_noise::test_stochastic_sampler_multi_qubit_targets (passed)"
+    ],
+    "regressions": 0
+  },
+  "new_test_without_the_fix": "fails; the other 19 tests in the file pass",
+  "other_checks": {
+    "other_inputs": "other_inputs.py, output before and after in other_inputs.txt",
+    "style": "black 26.12.0 --check on both changed files and flake8 --max-line-length=100 on the sampler: clean; mypy not run"
+  },
+  "limits": [
+    "The exact noise models in noise_models.py put noise on the mirrored qubit of an ordinary state; not touched.",
+    "One platform, one set of versions.",
+    "Not reviewed by a person or a second agent."
+  ]
+}

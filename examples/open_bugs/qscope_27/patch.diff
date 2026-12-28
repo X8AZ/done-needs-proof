@@ -1,0 +1,159 @@
+diff --git a/qscope/noise/stochastic_sampler.py b/qscope/noise/stochastic_sampler.py
+index 1d44036..97294a1 100644
+--- a/qscope/noise/stochastic_sampler.py
++++ b/qscope/noise/stochastic_sampler.py
+@@ -8,7 +8,10 @@ their probabilities, trading exact simulation for scalability.
+ 
+ import numpy as np
+ from typing import Optional, List
+-from qscope.core.quantum_state import QuantumState as BaseQuantumState
++from qscope.core.quantum_state import (
++    QuantumState as BaseQuantumState,
++    apply_gate_tensor,
++)
+ 
+ 
+ class StochasticNoiseSampler:
+@@ -43,9 +46,13 @@ class StochasticNoiseSampler:
+         """
+         Apply noise stochastically by sampling Kraus operators
+ 
++        Single-qubit noise is sampled independently on each qubit. A k-qubit
++        channel is sampled once: operator qubit ``j`` acts on ``qubits[j]``, as
++        for gates. Operators on the whole system may be used with any ``qubits``.
++
+         Args:
+             state: Pure quantum state (state vector representation)
+-            qubits: Qubits to apply noise to
++            qubits: Qubits to apply noise to (None = all qubits)
+         """
+         # Get Kraus operators from noise model
+         if not hasattr(self.noise_model, "get_kraus_operators"):
+@@ -53,59 +60,39 @@ class StochasticNoiseSampler:
+             return
+ 
+         kraus_ops = self.noise_model.get_kraus_operators()
+-
+-        # Calculate probabilities: p_i = Tr(K_i |ψ⟩⟨ψ| K_i†)
+-        psi = state.state_vector
+-        probabilities = []
+-
+-        for K in kraus_ops:
+-            # Expand Kraus operator to full system if needed
+-            if qubits is not None:
+-                K_full = self._expand_operator(K, qubits, state.num_qubits)
+-            else:
+-                K_full = K
+-
+-            # Calculate probability: ||K|ψ⟩||²
+-            K_psi = K_full @ psi
+-            prob = np.abs(np.vdot(K_psi, K_psi))
+-            probabilities.append(prob)
+-
+-        # Normalize probabilities
+-        probabilities = np.array(probabilities)
+-        probabilities /= np.sum(probabilities)
+-
+-        # Sample Kraus operator
+-        choice = np.random.choice(len(kraus_ops), p=probabilities)
+-        K_chosen = kraus_ops[choice]
+-
+-        # Expand and apply chosen Kraus operator
+-        if qubits is not None:
+-            K_full = self._expand_operator(K_chosen, qubits, state.num_qubits)
++        op_qubits = int(round(np.log2(kraus_ops[0].shape[0])))
++        all_qubits = list(range(state.num_qubits))
++
++        if qubits is None:
++            qubits = all_qubits
++
++        if op_qubits == 1:
++            for qubit in qubits:
++                self._sample_kraus(state, kraus_ops, [qubit])
++        elif op_qubits == len(qubits):
++            self._sample_kraus(state, kraus_ops, qubits)
++        elif op_qubits == state.num_qubits:
++            self._sample_kraus(state, kraus_ops, all_qubits)
+         else:
+-            K_full = K_chosen
++            raise ValueError(
++                f"Cannot apply {op_qubits}-qubit Kraus operators to qubits {qubits}"
++            )
++
++    def _sample_kraus(self, state, kraus_ops, targets):
++        """Sample one Kraus operator on the target qubits and apply it"""
++        # Unnormalized outcomes K_i|ψ⟩, with probabilities p_i = ||K_i|ψ⟩||²
++        outcomes = [
++            apply_gate_tensor(np, state.state_vector, K, targets, state.num_qubits)
++            for K in kraus_ops
++        ]
++        probabilities = np.array([np.vdot(psi, psi).real for psi in outcomes])
++        probabilities /= np.sum(probabilities)
+ 
+         # Apply: |ψ'⟩ = K|ψ⟩ / ||K|ψ⟩||
+-        state.state_vector = K_full @ state.state_vector
++        choice = np.random.choice(len(kraus_ops), p=probabilities)
++        state.state_vector = outcomes[choice]
+         state._normalize()
+ 
+-    def _expand_operator(self, operator, target_qubits, num_qubits):
+-        """Expand operator to full system (simplified version)"""
+-        # For single-qubit operators
+-        if operator.shape[0] == 2:
+-            identity = np.eye(2, dtype=complex)
+-            result = np.array([[1.0]], dtype=complex)
+-
+-            for qubit_idx in range(num_qubits):
+-                if qubit_idx in target_qubits:
+-                    result = np.kron(result, operator)
+-                else:
+-                    result = np.kron(result, identity)
+-
+-            return result
+-        else:
+-            # For multi-qubit operators, use as-is (simplified)
+-            return operator
+-
+ 
+ def run_with_stochastic_noise(circuit, noise_model, shots=1000):
+     """
+diff --git a/tests/unit/test_noise.py b/tests/unit/test_noise.py
+index aaf5b21..0367ca7 100644
+--- a/tests/unit/test_noise.py
++++ b/tests/unit/test_noise.py
+@@ -212,3 +212,35 @@ def test_stochastic_sampler_matches_apply():
+ 
+     # 3 sigma over 20k shots is about 0.01
+     assert np.abs(target - accumulated / shots).max() < 0.015
++
++
++def test_stochastic_sampler_multi_qubit_targets():
++    """Two-qubit operators act on their targets; one-qubit noise is independent"""
++    from quantum_debugger.core.quantum_state import QuantumState as PureState
++    from quantum_debugger.noise.stochastic_sampler import StochasticNoiseSampler
++
++    class KrausNoise:
++        def __init__(self, kraus_ops):
++            self.kraus_ops = kraus_ops
++
++        def get_kraus_operators(self):
++            return self.kraus_ops
++
++    # X on the first target, identity on the second (little-endian)
++    X = np.array([[0, 1], [1, 0]], complex)
++    state = PureState(3)
++    sampler = StochasticNoiseSampler(KrausNoise([np.kron(np.eye(2), X)]))
++    sampler.apply_stochastic_noise(state, [2, 0])
++    np.testing.assert_allclose(state.get_probabilities(), np.eye(8)[0b100])
++
++    # Bit flips on qubits 0 and 1 must occur separately as well as together
++    np.random.seed(0)
++    sampler = StochasticNoiseSampler(
++        KrausNoise([np.sqrt(0.5) * np.eye(2), np.sqrt(0.5) * X])
++    )
++    outcomes = set()
++    for _ in range(100):
++        state = PureState(3)
++        sampler.apply_stochastic_noise(state, [0, 1])
++        outcomes.add(int(np.argmax(state.get_probabilities())))
++    assert outcomes == {0b000, 0b001, 0b010, 0b011}

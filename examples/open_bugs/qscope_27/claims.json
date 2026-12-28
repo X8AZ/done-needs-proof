@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "id": "QSCOPE-27-1",
+      "claim": "At commit 50931d6d2d77 StochasticNoiseSampler raises ValueError on the report's example, puts single-qubit noise on the wrong qubit and correlates it between qubits; with patch.diff applied two-qubit operators and single-qubit noise match independently built results",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'qscope @ https://github.com/Raunakg2005/qscope/archive/50931d6d2d7778682ee82f063b66a1af31ef449d.zip' --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL X noise lands on the qubit asked for: 1 of 3 qubits right",
+        "  FAIL circuit h, cnot, toffoli with 10% depolarizing: fidelity 0.93; exact 0.57",
+        "after the patch: exit 0",
+        "  ok   the report's example: the state is unchanged",
+        "  ok   two-qubit operator, 3-qubit state: 6 of 6 ordered pairs right",
+        "  ok   X noise lands on the qubit asked for: 3 of 3 qubits right",
+        "  ok   circuit h, cnot, toffoli with 10% depolarizing: fidelity 0.56; exact 0.57"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                self._sample_kraus(state, kraus_ops, [qubit])",
+        "replace": "+                self._sample_kraus(state, kraus_ops, [qubits[0]])"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "QSCOPE-27-2",
+      "claim": "In the recorded runs of qscope's whole tests/ folder no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 2504 passed, 0 failed, 54 skipped, 1 xfailed, 0 xpassed",
+        "after: 2505 passed, 0 failed, 54 skipped, 1 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.unit.test_noise::test_stochastic_sampler_multi_qubit_targets (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.unit.test_noise::test_depolarizing_noise_bell_state\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.unit.test_noise::test_depolarizing_noise_bell_state\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+== before the patch
+X, qubits=None, 3 qubits: ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 8 is different from 2)
+X, qubits=[0, 2], 3 qubits: qubits found in 1: [0, 2]
+X, qubits=[], 3 qubits: qubits found in 1: []
+X on operator qubit 0, qubits=[1, 0], 2 qubits: qubits found in 1: [0]
+whole-system operator, qubits=[0], 2 qubits: qubits found in 1: [0]
+two-qubit operator, qubits=[0], 3 qubits: ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 8 is different from 4)
+two-qubit operator, qubits=[0, 1, 2], 4 qubits: ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 16 is different from 4)
+12-qubit state, noise on two qubits: 1 s or more
+NOT changed by the patch: exact DepolarizingNoise(1.0).apply(state, [0]), 3 qubits: qubits disturbed: [2]
+== after the patch
+X, qubits=None, 3 qubits: qubits found in 1: [0, 1, 2]
+X, qubits=[0, 2], 3 qubits: qubits found in 1: [0, 2]
+X, qubits=[], 3 qubits: qubits found in 1: []
+X on operator qubit 0, qubits=[1, 0], 2 qubits: qubits found in 1: [1]
+whole-system operator, qubits=[0], 2 qubits: qubits found in 1: [0]
+two-qubit operator, qubits=[0], 3 qubits: ValueError: Cannot apply 2-qubit Kraus operators to qubits [0]
+two-qubit operator, qubits=[0, 1, 2], 4 qubits: ValueError: Cannot apply 2-qubit Kraus operators to qubits [0, 1, 2]
+12-qubit state, noise on two qubits: under 1 s
+NOT changed by the patch: exact DepolarizingNoise(1.0).apply(state, [0]), 3 qubits: qubits disturbed: [2]
