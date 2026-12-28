@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T18:16:01+00:00",
+  "ran_at": "2026-12-28T18:16:57+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/mne_bids_1759/claims.json",
-    "sha256": "5c6ceb93464d3aa1f77ae527c0f431b58b248a6b3abc82cefd73f56164e6e1b0"
+    "sha256": "40d5f4c2600f6cd783b311dec4f98222bea693bc989a6aaa63ee3a5a249f0966"
   },
-  "tree": "git commit 14336d1e85d5, plus 2 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 7b2539c0dbac, plus 4 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 3,
   "counts": {
-    "PASS": 2,
-    "FAIL": 1,
+    "PASS": 3,
+    "FAIL": 0,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -54,7 +54,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 8.9
+      "seconds": 10.3
     },
     {
       "id": "MNEBIDS-1759-2",
@@ -91,8 +91,8 @@
       "cmd": "uv run --quiet --no-project --python 3.13 --with mne-bids==0.21.0 --with mne==1.13.2 --with numpy==2.5.5 python check_patch.py review_inputs.py",
       "expect_all": [
         "before the patch: exit 1",
-        "FAIL four_parts: ValueError",
-        "FAIL linked_files: ValueError",
+        "FAIL four_parts: ValueError: \"Passing a BIDSPath fname with `fname.split='02'` is unsafe as it can unexpectedly lead to invalid BIDS split n\"",
+        "FAIL linked_files: ValueError: \"Passing a BIDSPath fname with `fname.split='02'` is unsafe as it can unexpectedly lead to invalid BIDS split n\"",
         "after the patch: exit 0",
         "ok   four_parts",
         "ok   only_recording_split",
@@ -111,9 +111,14 @@
       "exit": 0,
       "stdout_tail": "  ok   part_01_missing\n  note part_02_missing: AssertionError: ''\n  note   60000 samples in 3 parts, part 02 deleted, events at (1, 2, 3) s: copy = ['sub-01_task-rest_meg.fif: 23000 samples'], warnings = []\n  ok   part_02_missing",
       "stderr_tail": "",
-      "verdict": "FAIL",
-      "detail": "missing evidence line 'FAIL four_parts: ValueError' (it appears only inside a longer line; evidence must be a whole line); missing evidence line 'FAIL linked_files: ValueError' (it appears only inside a longer line; evidence must be a whole line)",
-      "seconds": 15.2
+      "control_run": {
+        "broke": "'int(bids_path.split) != 1:' replaced by 'int(bids_path.split) > 9:' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 39.7
     }
   ]
 }

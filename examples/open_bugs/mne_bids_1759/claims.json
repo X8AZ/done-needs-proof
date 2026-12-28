@@ -48,8 +48,8 @@
       "cmd": "uv run --quiet --no-project --python 3.13 --with mne-bids==0.21.0 --with mne==1.13.2 --with numpy==2.5.5 python check_patch.py review_inputs.py",
       "expect_all": [
         "before the patch: exit 1",
-        "FAIL four_parts: ValueError",
-        "FAIL linked_files: ValueError",
+        "FAIL four_parts: ValueError: \"Passing a BIDSPath fname with `fname.split='02'` is unsafe as it can unexpectedly lead to invalid BIDS split n\"",
+        "FAIL linked_files: ValueError: \"Passing a BIDSPath fname with `fname.split='02'` is unsafe as it can unexpectedly lead to invalid BIDS split n\"",
         "after the patch: exit 0",
         "ok   four_parts",
         "ok   only_recording_split",
