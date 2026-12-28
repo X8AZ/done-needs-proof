@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T11:23:23+00:00",
+  "ran_at": "2026-12-28T11:26:06+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -9,7 +9,7 @@
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/pymatgen_4818/claims.json",
     "sha256": "693aa5eecaadf5d5d22b06c7541b80dc46cd6b6ac584b62ce906c0acf37f23bc"
   },
-  "tree": "git commit a2fb8bb73b81, plus 4 uncommitted change(s) or untracked file(s)",
+  "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
@@ -54,7 +54,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 74.1
+      "seconds": 74.7
     },
     {
       "id": "PYMATGEN-4818-2",
@@ -122,7 +122,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 72.1
+      "seconds": 70.6
     }
   ]
 }
