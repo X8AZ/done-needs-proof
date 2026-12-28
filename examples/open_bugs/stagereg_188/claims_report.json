@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T05:55:25+00:00",
+  "ran_at": "2026-12-28T06:00:50+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -9,15 +9,15 @@
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/stagereg_188/claims.json",
     "sha256": "b5e7a5ce99651ddb38305a5457b64d04b408fb1e33f6e3360e69db3835cecfcc"
   },
-  "tree": "git commit f159cf447b18, plus 9 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 6ae281fc7606, plus 3 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
-    "UNVERIFIED": 1
+    "UNVERIFIED": 0
   },
   "skipped_ids": [],
   "results": [
@@ -50,7 +50,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 52.8
+      "seconds": 50.1
     },
     {
       "id": "STAGEREG-188-2",
@@ -83,7 +83,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 132.5
+      "seconds": 156.0
     },
     {
       "id": "STAGEREG-188-3",
@@ -141,9 +141,9 @@
         "status": "ran",
         "exit": 1
       },
-      "verdict": "UNVERIFIED",
-      "detail": "passes here, but review_inputs.py is not committed (untracked or git-ignored), so nobody else can re-run this",
-      "seconds": 103.4
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 111.6
     }
   ]
 }
