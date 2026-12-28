@@ -1,0 +1,9 @@
+true model (normal data, normal fit), 400 fits of 300 values
+  p < 0.05 with the upper tail (patch): 11 of 400
+  p < 0.05 with the lower tail (now):   18 of 400
+  upper-tail p-values against uniform, Kolmogorov-Smirnov p = 0.32
+wrong model (exponential data, normal fit), 20 fits of 300 values
+  p < 0.05 with the upper tail (patch): 20 of 20
+  p < 0.05 with the lower tail (now):   0 of 20
+5000 exponential values, normal fit: J = 2372, p-value 0.0, AIC inf
+  warnings: ['RuntimeWarning: divide by zero encountered in log']

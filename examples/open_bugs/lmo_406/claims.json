@@ -1,0 +1,42 @@
+{
+  "claims": [
+    {
+      "id": "LMO-406-1",
+      "claim": "At commit e632879bcc4f GMMResult.j_test gives the lower chi-squared tail and AICc picks the wrong model; with patch.diff applied the p-value is the upper tail and AICc picks the right one",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'lmo @ git+https://github.com/jorenham/Lmo@e632879bcc4f9c1903029847341088e8bc12d91a' --with numpy==2.5.3 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL weibull_min: J = 5.6, p-value 0.939, expected 0.061, AICc 6.2",
+        "FAIL model with the lowest AICc: norm, expected weibull_min",
+        "after the patch: exit 0",
+        "ok   weibull_min: J = 5.6, p-value 0.061, expected 0.061, AICc 11.7",
+        "ok   model with the lowest AICc: weibull_min, expected weibull_min"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        pvalue = chdtrc(df, stat)",
+        "replace": "+        pvalue = 1 - chdtrc(df, stat)"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "LMO-406-2",
+      "claim": "In the recorded runs of the project's whole pytest suite no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 348 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 349 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.test_inference::test_gmm_j_test_upper_tail (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_diagnostic::test_l_moment_bounds_00\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_diagnostic::test_l_moment_bounds_00\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}

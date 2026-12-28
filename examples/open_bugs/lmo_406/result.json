@@ -1,0 +1,111 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_date_utc": "2026-12-28",
+  "repo": "https://github.com/jorenham/Lmo",
+  "licence": "BSD-3-Clause",
+  "commit": "e632879bcc4f9c1903029847341088e8bc12d91a",
+  "commit_date": "2025-11-17T19:42:50+01:00",
+  "issue": {
+    "id": "jorenham/Lmo#406",
+    "title": "`GMMResult.j_test` uses the χ² CDF instead of the survival function",
+    "opened": "2026-09-10",
+    "author": "the project's owner",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary says the report contains a suggested fix but does not quote it. It does name the cause (chdtr returns the lower tail) and the expected values (chi2.sf), so the diagnosis is the reporter's."
+  },
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "The project's tests/ folder was moved out of the working copy before any code was read and put back after the fix was written. The baseline ran in a separate copy. The regression test was written after that, by an author who had seen two of the project's test files.",
+    "Both graded runs used the same copy and environment; only _l_gmm.py and the new test file differ."
+  ],
+  "cause": "GMMResult.j_test used scipy.special.chdtr, the probability of a J at most as large as the one seen. A J-test needs the probability of one at least as large, scipy.special.chdtrc. AIC and AICc use this p-value, so they inherited the error.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "lmo/inference/_l_gmm.py: 2 lines added, 2 removed",
+    "test": "tests/test_inference.py: new file, 37 lines (1 test)"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "the project's uv.lock, groups dev and pandas, wheels only; Lmo itself installed editable from the graded copy. The baseline ran before the fix; the after run is from the final patch.",
+    "packages": [
+      "attrs==25.3.0",
+      "basedpyright==1.28.4",
+      "black==25.1.0",
+      "blacken-docs==1.19.1",
+      "click==8.1.8",
+      "codespell==2.4.1",
+      "hypothesis==6.130.5",
+      "iniconfig==2.1.0",
+      "markdown-it-py==3.0.0",
+      "mdurl==0.1.2",
+      "mypy-extensions==1.0.0",
+      "nodejs-wheel-binaries==22.14.0",
+      "numpy==2.2.4",
+      "optype==0.9.2",
+      "packaging==24.2",
+      "pandas==2.2.3",
+      "pandas-stubs==2.2.3.250308",
+      "pathspec==0.12.1",
+      "platformdirs==4.3.7",
+      "pluggy==1.5.0",
+      "pygments==2.19.1",
+      "pytest==8.3.5",
+      "pytest-doctestplus==1.4.0",
+      "python-dateutil==2.9.0.post0",
+      "pytz==2025.2",
+      "pyyaml==6.0.2",
+      "repo-review==0.12.1",
+      "rich==13.9.4",
+      "rich-click==1.8.8",
+      "ruff==0.11.2",
+      "scipy==1.15.2",
+      "scipy-stubs==1.15.2.1",
+      "six==1.17.0",
+      "sortedcontainers==2.4.0",
+      "sp-repo-review==2025.1.22",
+      "types-pytz==2025.2.0.20250326",
+      "typing-extensions==4.13.0",
+      "tzdata==2025.2"
+    ]
+  },
+  "suite": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -p no:cacheprovider -q -rfEs --durations=5 --junitxml=FILE",
+    "scope": "the project's whole suite: testpaths lmo and tests, doctests included, one process (pytest-xdist is not installed)",
+    "baseline": {
+      "passed": 348,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 50
+    },
+    "after": {
+      "passed": 349,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 72
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests/test_inference.py::test_gmm_j_test_upper_tail"
+    ],
+    "regressions": 0,
+    "discarded_first_baseline": "The first attempt stopped at import because Lmo was not installed and has no metadata when run from a folder. I installed it and re-ran the baseline before changing any code.",
+    "discarded_first_after": "The suite also passed (349) with an earlier version of the new test. I rewrote that test because it failed the project's strict type check, then ran the suite again; the counts here are from the second run."
+  },
+  "new_test_without_the_fix": "1 failed (p-value 0.939302, expected 0.060698). With the fix: 1 passed.",
+  "existing_coverage": "No existing test mentions l_fit, lmo.inference or GMMResult, so the unchanged suite says little about this code. The evidence for the fix is reproduce.py, the new test and calibration.py.",
+  "style": "ruff check and ruff format --check on the whole repository, codespell on the files touched, and basedpyright (the project's strict settings) on lmo/inference and the new test all report nothing",
+  "newer_versions": "reproduce.py also goes from failing to passing with numpy 2.5.3 and scipy 1.18.1 (the versions in claims.json). The suite was run only with the locked numpy 2.2.4 and scipy 1.15.2.",
+  "which_tail_is_right": "calibration.py, output in calibration.txt",
+  "seen_and_not_fixed": [
+    "l_fit passes 'random_state or self.random_state', so random_state=0 is ignored and results differ from run to run. This is why the report's numbers are not reproduced to the last digit. The script and the test use seed 1.",
+    "For very large J the p-value underflows to 0, so AIC is inf and numpy gives 'divide by zero encountered in log'. Two such models cannot be ranked. The old code did not hit this for large J."
+  ],
+  "limits": [
+    "One platform and one Python version.",
+    "calibration.py covers one true model (normal), one sample size and n_extra=2. 11 of 400 rejections is below the 20 expected.",
+    "The released 0.14.2 has the same bug according to the report. The patch is for the default branch and does not apply to 0.14.2 as it is.",
+    "No second agent and no person has reviewed this."
+  ],
+  "nothing_sent_upstream": true,
+  "status": "fixed, not reviewed"
+}
