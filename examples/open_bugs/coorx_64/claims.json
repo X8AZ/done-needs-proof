@@ -63,6 +63,26 @@
         "replace": "\"coorx/tests/test_transforms.py::CompositeTransform::test_map_order\": [\"passed\", \"failed\", \"passed\", \"passed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "COORX-64-4",
+      "claim": "21 further cases chosen by a second agent (appended, nested, copied, pickled and graph-built chains, single points and grids): 13 are wrong before patch.diff and none after",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'coorx @ git+https://github.com/campagnola/coorx@0e219f364e632fb7951cca213530cffd4d798986' --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "13 of 21 wrong",
+        "FAIL chain from the coordinate system graph: AssertionError: Transform maps to 3D, but mapping generated 2D",
+        "after the patch: exit 0",
+        "ok   chain from the coordinate system graph: ((2, 3), [[2.0, 3.0, 3.0]], [[1.0, 1.0]])",
+        "0 of 21 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        return self.transforms[0].dims[0], self.transforms[-1].dims[1]",
+        "replace": "+        return self.transforms[0].dims[0], self.transforms[-1].dims[0]"
+      },
+      "author": "Claude Opus 5.6 (second agent)"
     }
   ]
 }

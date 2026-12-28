@@ -1,0 +1,68 @@
+Second agent's own runs, 2026-12-28. Every test id not listed under a run passed in it.
+
+round 1 before:  1 failed, 567 passed, 1 skipped, 1 xfailed in 25.49s 
+coorx/tests/test_image.ipynb::notebook_execution FAILED
+coorx/tests/test_transforms.py::TTransform::test_itk_compat SKIPPED
+coorx/tests/test_transforms.py::SRT3DTransformTest::test_from_affine XFAIL
+
+round 1 after:  3 failed, 566 passed, 1 skipped, 1 xfailed in 19.43s 
+coorx/tests/test_callbacks.py::TestCallbackRegistryScaling::test_registration_scales_linearly FAILED
+coorx/tests/test_callbacks.py::TestCallbackRegistryScaling::test_weakref_cleanup_scales_linearly FAILED
+coorx/tests/test_image.ipynb::notebook_execution FAILED
+coorx/tests/test_transforms.py::TTransform::test_itk_compat SKIPPED
+coorx/tests/test_transforms.py::SRT3DTransformTest::test_from_affine XFAIL
+
+round 2 before:  1 failed, 567 passed, 1 skipped, 1 xfailed in 15.08s 
+coorx/tests/test_image.ipynb::notebook_execution FAILED
+coorx/tests/test_transforms.py::TTransform::test_itk_compat SKIPPED
+coorx/tests/test_transforms.py::SRT3DTransformTest::test_from_affine XFAIL
+
+round 2 after:  1 failed, 568 passed, 1 skipped, 1 xfailed in 16.22s 
+coorx/tests/test_image.ipynb::notebook_execution FAILED
+coorx/tests/test_transforms.py::TTransform::test_itk_compat SKIPPED
+coorx/tests/test_transforms.py::SRT3DTransformTest::test_from_affine XFAIL
+
+open pull request #66 (abb3e67), without the notebook, before: 568 passed, 1 skipped, 2 deselected, 1 xfailed in 8.24s
+open pull request #66 (abb3e67), without the notebook, after:  569 passed, 1 skipped, 2 deselected, 1 xfailed in 8.16s
+
+The two timing tests alone, 20 times on each tree in turn (up = before, patched = after)
+1 up test_registration_scales_linearly 1 failed 1 passed
+1 patched 2 passed
+2 up test_weakref_cleanup_scales_linearly 1 failed 1 passed
+2 patched 2 passed
+3 up test_registration_scales_linearly 1 failed 1 passed
+3 patched test_registration_scales_linearly 1 failed 1 passed
+4 up 2 passed
+4 patched test_registration_scales_linearly 1 failed 1 passed
+5 up 2 passed
+5 patched test_weakref_cleanup_scales_linearly 1 failed 1 passed
+6 up test_registration_scales_linearly 1 failed 1 passed
+6 patched 2 passed
+7 up test_weakref_cleanup_scales_linearly 1 failed 1 passed
+7 patched test_registration_scales_linearly 1 failed 1 passed
+8 up 2 passed
+8 patched test_registration_scales_linearly 1 failed 1 passed
+9 up test_registration_scales_linearly 1 failed 1 passed
+9 patched 2 passed
+10 up 2 passed
+10 patched test_registration_scales_linearly 1 failed 1 passed
+11 up 2 passed
+11 patched 2 passed
+12 up 2 passed
+12 patched 2 passed
+13 up 2 passed
+13 patched 2 passed
+14 up 2 passed
+14 patched 2 passed
+15 up 2 passed
+15 patched 2 passed
+16 up 2 passed
+16 patched 2 passed
+17 up test_registration_scales_linearly 1 failed 1 passed
+17 patched test_registration_scales_linearly 1 failed 1 passed
+18 up test_registration_scales_linearly 1 failed 1 passed
+18 patched 2 passed
+19 up 2 passed
+19 patched 2 passed
+20 up 2 passed
+20 patched 2 passed

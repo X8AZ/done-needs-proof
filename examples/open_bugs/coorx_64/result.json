@@ -185,8 +185,97 @@
     "One platform, one Python version.",
     "Inverse mapping of the report's own chain still fails, now with LinAlgError: AffineTransform cannot invert a matrix that is not square.",
     "Nothing checks that neighbouring transforms in a chain agree on their number of dimensions; dims reads only the two ends.",
-    "Only the author has checked this. No second agent and no person has reviewed it."
+    "No person has reviewed it. A second AI agent has; see review."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed; not yet reviewed"
+  "status": "fixed; reviewed by a second agent, which left the patch as it was and corrected NOTE.md",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "patch.diff: unchanged.",
+      "NOTE.md said the issue already refers to a fix and that this was not seen. Looked up: the issue says that fixing dims is a prerequisite for composites sharing the common mapping path; it offers no patch, branch or pull request.",
+      "NOTE.md did not mention open pull request #66, which touches composite.py. Added, with a test of the patch on top of it.",
+      "NOTE.md named one timing test as noise; a second one in the same class can fail too. Added."
+    ],
+    "already_fixed_upstream": {
+      "answer": "no",
+      "how": "Issue page and first page of the pull request list (25 of 37, newest first) read through a page-reading model. In a clone, main is still the recorded commit; the old line is in the head of every branch but nonuniform (which has no composite.py) and in #66 (abb3e67), the only open pull request."
+    },
+    "setup": "fresh clone at the recorded commit, fresh Python 3.12.3 environment with the recorded package versions",
+    "reproduce": {
+      "without_patch": "exit 1, 4 FAIL lines of 5",
+      "with_patch": "exit 0, 5 ok lines of 5"
+    },
+    "regression_test": {
+      "without_source_change": "fails",
+      "with_patch": "passes"
+    },
+    "suite": {
+      "record": "review_runs.txt",
+      "round_1": {
+        "before": {
+          "passed": 567,
+          "failed": 1,
+          "skipped": 1,
+          "xfailed": 1
+        },
+        "after": {
+          "passed": 566,
+          "failed": 3,
+          "skipped": 1,
+          "xfailed": 1
+        }
+      },
+      "round_2": {
+        "before": {
+          "passed": 567,
+          "failed": 1,
+          "skipped": 1,
+          "xfailed": 1
+        },
+        "after": {
+          "passed": 568,
+          "failed": 1,
+          "skipped": 1,
+          "xfailed": 1
+        }
+      },
+      "ids_whose_outcome_changed": {
+        "round_1": [
+          "test_registration_scales_linearly passed -> failed",
+          "test_weakref_cleanup_scales_linearly passed -> failed"
+        ],
+        "round_2": []
+      },
+      "timing_tests_alone_20_runs_each": {
+        "registration": {
+          "before": "6 failed",
+          "after": "6 failed"
+        },
+        "weakref_cleanup": {
+          "before": "2 failed",
+          "after": "1 failed"
+        }
+      },
+      "why_noise": "Both tests time CallbackRegistry on its own and build no transform; both also fail without the patch."
+    },
+    "on_top_of_pull_request_66": {
+      "suite_without_notebook": {
+        "before": "568 passed",
+        "after": "569 passed"
+      },
+      "review_inputs.py": "0 of 21 wrong"
+    },
+    "other_inputs": {
+      "file": "review_inputs.py",
+      "tried": 21,
+      "wrong_before": 13,
+      "wrong_after": 0
+    },
+    "callers": "All uses of dims outside the tests were listed. Those a chain can reach: the size checks in Transform._prepare_and_map (by imap and .inverse), HomogeneousEmbeddedTransform.__init__, InverseTransform.dims and the optional dims of TransformParameter. Each reads (input, output). CoordinateSystemGraph.add_transform reads them too: given the report's chain directly, it created coordinate systems of size 3 and 3 before and 2 and 4 after. PerspectiveTransform's affine must have dims (4, 4), which the patch leaves alone for square chains. None compensates for the swap.",
+    "right_fix_in_right_place": "Yes. The property itself was wrong; the base class documents (input, output), systems in the same class uses that order, and the issue asks for dims to be fixed.",
+    "private_details": "none found in the folder"
+  }
 }
