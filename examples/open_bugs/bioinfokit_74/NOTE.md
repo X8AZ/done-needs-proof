@@ -41,7 +41,7 @@ They download data, and our machine blocks `reneshbedre.github.io`. So we ran th
 | with the table for three of them served from a local copy | 3 passed, 1 failed | 4 passed, the same 1 failed |
 
 The one left, `test_genfam`, was never graded: we did not fetch its data. Please run it on your side. No existing test
-changed outcome. `python compare.py outcomes.json` and `python compare.py outcomes_with_table.json` recount this.
+changed outcome. `python compare.py` recounts this.
 
 ## What to know before merging
 
