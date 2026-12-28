@@ -47,7 +47,7 @@
     {
       "id": "LSDB-RUBIN-103-3",
       "claim": "The same holds in the recorded runs with the project's oldest supported versions, lsdb 0.10.4 on Python 3.11 (this recounts the record, it does not re-run the suite)",
-      "cmd": "python compare.py outcomes_oldest.json",
+      "cmd": "python compare.py --oldest",
       "expect_all": [
         "before: 87 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
         "after: 89 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",

@@ -29,8 +29,8 @@ patches with corners more than 180 degrees apart change; the other 18,818 tracts
 | after | 89 | 0 | 0 |
 
 No test changed outcome. The two new passes are one new test, for a tract and a patch; both fail without the fix.
-`python compare.py` recounts this from the outcome of every test, in `outcomes.json`; add `outcomes_oldest.json` for the
-oldest versions.
+`python compare.py` recounts this from the outcome of every test, in `outcomes.json`; `python compare.py --oldest` does the
+same for the oldest versions, from `outcomes_oldest.json`.
 
 **A second check**, by another run of the same AI that did not write the fix (`review_inputs.py`, output with and without
 the patch in `review_inputs.txt`): of 200 random points inside each of the 120 tracts and 1,220 patches, all that lie
