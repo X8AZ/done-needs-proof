@@ -61,6 +61,25 @@
         "replace": "+        result.nfev = nfev - 1"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "QALG-286-4",
+      "claim": "Of the reviewer's 16 other inputs, four of them VQE, SamplingVQE, QAOA and VQD with UMDA, 15 had a wrong count before patch.diff and none after it, and x and fun of inputs 1 to 12 are bit for bit the same",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'qiskit-algorithms @ git+https://github.com/qiskit-community/qiskit-algorithms@88c4630082eadb30ff7b1e4775e41725beb343a3' --with qiskit==2.2.3 --with numpy==2.3.5 --with scipy==1.16.3 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "right: 1, wrong: 15",
+        "after the patch: exit 0",
+        "right: 16, wrong: 0",
+        "what UMDA finds is identical before and after: True"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            nfev += len(self._generation)",
+        "replace": "+            nfev += self._size_gen"
+      },
+      "author": "Claude Opus 5.6 (reviewing agent)"
     }
   ]
 }

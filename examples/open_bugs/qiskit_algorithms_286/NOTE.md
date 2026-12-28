@@ -36,11 +36,13 @@ The patch adds up `len(self._generation)` each time a generation is evaluated an
 the release note that CONTRIBUTING.md asks for.
 
 `OptimizerResult.nfev` is documented as "the total number of function evaluations". `VQE`, `SamplingVQE` and `VQD` copy
-it into `cost_function_evals`, so their numbers were too low with UMDA as well (read in the code, not run).
+it into `cost_function_evals`, so their numbers were too low with UMDA as well (all three run, and QAOA: inputs 13 to 16
+of `review_inputs.py`).
 
 A wider check, `other_inputs.py` (add its name to the end of the command above), runs 216 settings of population size,
 `alpha`, `maxiter`, dimension and objective, including runs that stop early. Before the patch `result.nfev` was wrong in
-90 and a callback count in 58; after it, none. What UMDA finds (`x` and `fun`) is identical in all 216.
+90 and a callback count in 58; after it, none. What UMDA finds (`x` and `fun`) is identical in all 216. A second agent's
+16 other inputs, `review_inputs.py` (run the same way), had a wrong count in 15 before and in none after.
 
 ## One choice for the maintainer
 
@@ -57,8 +59,9 @@ the count.
   the other 9. A skipped test is not a passed test.
 - One platform and one Python version. `black` and `pylint` pass on the two Python files and `mypy` reports nothing in
   `umda.py`; the docs build and spell check were not run.
-- The issue was read only through a page-reading model's summary. It says the report suggests a fix, but not which.
-- Neither a person nor a second agent has reviewed this.
+- The issue was read only through a page-reading model's summary. According to it the report suggests this same fix: add
+  up the rows evaluated at each `_check_generation` call, and use that sum for the callback and the result.
+- A second agent, also an AI, has reviewed this (`result.json`, under `review`). No person has.
 
 ## Who wrote it, and the project's rules
 
@@ -73,5 +76,7 @@ done that work.**
 
 The project also asks for its pull request template, a link to the issue, and a release note (included).
 
-On 28 December 2026 the issue was open with no linked pull request, according to the screening in
-`../candidates_2.jsonl`. **Check again before sending.**
+On 28 December 2026 the issue was open with no linked pull request, and none of the 14 open pull requests changes these
+counts. **Check again, and ask on the issue first:** its author proposed this fix and has eight pull requests open here
+from 10 December for other bugs, so may be about to send it. One of them, #297, changes another line of `umda.py`; this
+patch merges with it without a conflict.

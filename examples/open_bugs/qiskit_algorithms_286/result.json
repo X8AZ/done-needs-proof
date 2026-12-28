@@ -9,7 +9,7 @@
     "id": "qiskit-community/qiskit-algorithms#286",
     "title": "UMDA undercounts objective evaluations in nfev and callback",
     "opened": "2026-12-01",
-    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page was not opened. It says the report suggests a fix but not which. Its numbers reproduced exactly."
+    "source_read": "first the row in ../candidates_2.jsonl; then, by the reviewer, the issue page. Both are a page-reading model's summary. The report suggests this same fix. Its numbers reproduced exactly."
   },
   "contamination_controls": [
     "No pull request page, comment or search for a fix was opened.",
@@ -123,9 +123,38 @@
   "policy": "No AI rule in the repository, but CONTRIBUTING.md follows the general Qiskit guidelines, whose docs/devguide/contributing.md (main, read 2026-12-28) allows AI help with conditions: a person submits and does all communication, understands and can explain the code, and discloses the use; agents may not post. ../policies.jsonl lists this repository as silent, which misses that link.",
   "limits": [
     "One platform and one Python version.",
-    "No person has reviewed this.",
-    "No second agent has reviewed this yet."
+    "No person has reviewed this."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not reviewed"
+  "status": "fixed, reviewed by a second agent, not by a person",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "already_fixed_upstream": "no: the issue is open with no linked pull request or comment seen, and main is still the recorded commit. The heads of all 14 open pull requests were fetched: only #297 (issue #289, the starting best value) changes umda.py, and not the counts. It merges with this patch without a conflict and the merged test_umda.py passes (8 passed).",
+    "corrected": [
+      "patch.diff was not changed: no fault was found in it. The corrections are to the notes and the evidence.",
+      "NOTE.md said it was not known which fix the report suggests. It suggests this one, so NOTE.md now says to ask on the issue first: its author has eight other pull requests open from 10 December.",
+      "That VQE, SamplingVQE and VQD reported too few evaluations was read in the code only. It has now been run, with QAOA as well.",
+      "review_inputs.py and claim QALG-286-4 added; NOTE.md and result.json no longer say that no second agent has reviewed this."
+    ],
+    "setup": "fresh clones at the recorded commit, fresh Python 3.12 environment with the recorded package versions",
+    "reproduce": {
+      "without_patch": "exit 1: 60 reported, 68 made",
+      "with_patch": "exit 0: 68 and 68"
+    },
+    "suite": {
+      "before": "344 passed, 0 failed, 20 skipped",
+      "after": "345 passed, 0 failed, 20 skipped",
+      "compared_with_outcomes_json": "the same outcome for all 365 test ids in both runs",
+      "new_test_without_the_fix": "1 failed, 4 passed in test_umda.py",
+      "not_run": "test/gradients and test/time_evolvers"
+    },
+    "extra_inputs": 16,
+    "extra_inputs_result": "review_inputs.py: 15 of 16 wrong without the patch, 0 with it; x and fun of inputs 1 to 12 identical",
+    "other_callers": "VQE, SamplingVQE and VQD copy nfev into cost_function_evals; nothing in the package makes a decision from it, and no doc or tutorial states a UMDA count. User code that compares UMDA's counts with a stored number will see higher ones, which the release note says.",
+    "right_place": "Yes. The count is taken from the rows that were evaluated, in the loop that evaluates them, so it stays right if size_gen changes during a run. Not evaluating the carried-over individuals again would change the search for a noisy objective.",
+    "worth_sending": "Yes, as a small fix, but only by a person who meets the Qiskit AI rules, and after asking on the issue.",
+    "privacy": "no private detail found in the folder"
+  }
 }
