@@ -82,7 +82,7 @@
     {
       "id": "FXPMATH-113-5",
       "claim": "In the recorded runs with Python 3.9 and NumPy 1.26.4 no test id changed outcome or disappeared (a recount of the record)",
-      "cmd": "python compare.py outcomes_numpy126.json",
+      "cmd": "python compare.py numpy126",
       "expect_all": [
         "before: 218 passed, 0 failed, 0 skipped, 0 error",
         "after: 219 passed, 0 failed, 0 skipped, 0 error",

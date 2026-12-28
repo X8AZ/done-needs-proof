@@ -1,11 +1,11 @@
-"""Recount the graded runs from outcomes.json, or the file named (every test id, its outcome before and after)."""
+"""Recount the graded runs from outcomes.json, or outcomes_NAME.json if a NAME is given (every test id, its outcome before and after)."""
 
 import json
 import sys
 from collections import Counter
 from pathlib import Path
 
-ids = json.loads(Path(__file__).with_name((sys.argv[1:] or ["outcomes.json"])[0]).read_text())
+ids = json.loads(Path(__file__).with_name("_".join(["outcomes", *sys.argv[1:]]) + ".json").read_text())
 before = {k: v[0] for k, v in ids.items() if v[0]}
 after = {k: v[1] for k, v in ids.items() if v[1]}
 order = ("passed", "failed", "skipped", "error")

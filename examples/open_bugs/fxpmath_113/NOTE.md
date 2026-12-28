@@ -60,7 +60,7 @@ one test.
 ## What this does not show
 
 - The full suite ran on Linux only: Python 3.14 with NumPy 2.6.0 (above), and Python 3.9 with NumPy 1.26.4, the oldest
-  supported, also 218 passed before and 219 after (`python compare.py outcomes_numpy126.json`).
+  supported, also 218 passed before and 219 after (`python compare.py numpy126`).
 - The benchmarks were not run.
 - The issue was read through a page-reading model, not word for word.
 
