@@ -68,3 +68,44 @@ build cache is needed only while new commits are built; delete it after full val
    leaving it out if it validates.
 4. Several candidates are not bug reports: 7ac3334ceb deprecates names and a6a24f58e1 adds a property. They validate because
    the new tests need the new names.
+
+## Full validation on machine 3 (2026-12-28): 24 of 29 validated, 5 rejected
+
+This section replaces "Tried: 9 of 29" and the statement that three environments were never used: all five are now
+built and used. `--jobs 3`, final recipe, build cache already warm from a first full pass: 637 s for all 29, median
+11.7 s per bug. The first pass, with an empty cache and the earlier recipe (SimpleITK not pinned, 1800 s limit), took
+2,973 s, median 260 s per bug. Both passes gave identical fail-to-pass and pass-to-pass id hashes for all 24 bugs and
+the same verdict for all 29. 0 flaky ids.
+
+| Fix | Date | Source files | F2P | P2P | Parent collection errors | Seconds |
+|---|---|---|---|---|---|---|
+| 2dc7c192a8 | 2026-12-23 | 1 | 4 | 138 | 0 | 35.5 |
+| ff19f486a6 | 2026-12-23 | 2 | 2 | 11 | 0 | 43.6 |
+| ae5a9eba9b | 2026-11-21 | 2 | 11 | 13 | 0 | 4.0 |
+| 753cf5075d | 2026-11-21 | 5 | 117 | 15 | 1 | 11.8 |
+| 1bde2058c4 | 2026-09-22 | 1 | 5 | 30 | 0 | 43.5 |
+| b6e9c5ce5a | 2026-09-09 | 2 | 4 | 672 | 0 | 36.0 |
+| aaecc921be | 2026-09-01 | 5 | 2 | 253 | 0 | 7.8 |
+| d24379184d | 2026-08-25 | 1 | 4 | 20 | 0 | 15.1 |
+| 745baa05fc | 2026-08-17 | 1 | 8 | 290 | 0 | 9.0 |
+| 8ce7e09423 | 2026-05-30 | 1 | 1 | 69 | 0 | 9.5 |
+| e370be4457 | 2026-05-15 | 2 | 2 | 136 | 0 | 7.8 |
+| f024821753 | 2026-05-14 | 1 | 1 | 16 | 0 | 5.0 |
+| 02693c8c73 | 2026-01-30 | 5 | 12 | 27 | 1 | 38.6 |
+| dc020276c1 | 2026-01-14 | 2 | 111 | 113 | 1 | 5.5 |
+| ba297773e0 | 2025-11-17 | 1 | 2 | 248 | 0 | 9.7 |
+| f331442e7e | 2025-11-11 | 1 | 1 | 249 | 0 | 11.7 |
+| 61b32225cc | 2025-08-22 | 1 | 1 | 588 | 0 | 61.8 |
+| a6a24f58e1 | 2025-05-28 | 1 | 2 | 187 | 0 | 22.2 |
+| 7ac3334ceb | 2025-05-02 | 1 | 61 | 126 | 0 | 7.5 |
+| 866c8794ba | 2025-04-04 | 2 | 93 | 0 | 1 | 10.2 |
+| 17cb184237 | 2025-03-17 | 1 | 24 | 90 | 0 | 7.1 |
+| 3b3a339e10 | 2025-02-26 | 2 | 6 | 0 | 1 | 4.8 |
+| 4f0201547b | 2025-01-31 | 1 | 1 | 82 | 0 | 30.0 |
+| 8f3dc17314 | 2025-01-24 | 1 | 1 | 37 | 0 | 19.2 |
+
+Rejected: `no_fail_to_pass` 4 (45b8345826, a6a9591dd1, c301380f6a, cf6daa9ceb) and `reference_timeout` 1 (57675d3609,
+the hang on the parent described above).
+
+List separately: f024821753 validated (1 fail-to-pass, 16 pass-to-pass), but its fix also changes `.pyx`, `.c` and `.h`
+files, and an agent's session cannot rebuild them.

@@ -1,0 +1,1 @@
+{"at": "2026-12-27T23:40:43Z", "detail": "all changed tests already pass on the parent; flaky 0, pass_to_pass 73", "fix_date": "2025-07-15T21:38:01-05:00", "fix_sha": "11f2d3df0de888983af006bb4711c450c3c5765f", "reason": "no_fail_to_pass", "repo": "lmfit/lmfit-py", "seconds": 117.2, "task_id": "lmfit__lmfit-py-11f2d3df0d"}
