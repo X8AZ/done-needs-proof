@@ -1,0 +1,121 @@
+{
+  "ran_at": "2026-12-28T20:24:35+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/pynlme_7/claims.json",
+    "sha256": "56c02dc6881301f510655551b35743a3192bd5d7cc74a7e7d7e99ffbdfb8fae5"
+  },
+  "tree": "a clean export of the last commit (--committed)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "PYNLME-7-1",
+      "claim": "With the report's data, FO and FOCE accept OptimFun 'fminunc' and 'not-a-solver' and ignore TolFun=0.01 before patch.diff; after it both names are refused and TolFun=0.01 stops the fit earlier",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pynlme==0.5.1 --with numpy==2.6.0 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL FOCE OptimFun=not-a-solver: accepted, results identical to fminsearch: True",
+        "FAIL FO TolFun=0.01: log-likelihood 0.000000 below the default fit",
+        "after the patch: exit 0",
+        "ok   FO OptimFun=fminunc: refused",
+        "ok   FOCE OptimFun=not-a-solver: refused",
+        "ok   FO TolFun=0.01: log-likelihood 0.036229 below the default fit",
+        "ok   FOCE TolFun=0.01: log-likelihood 0.000468 below the default fit"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    if optim_fun.lower() != \"fminsearch\":",
+        "replace": "+    if optim_fun.lower() != optim_fun.lower():"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   FO TolFun=0.01: log-likelihood 0.036229 below the default fit\n  ok   FOCE OptimFun=fminunc: refused\n  ok   FOCE OptimFun=not-a-solver: refused\n  ok   FOCE TolFun=0.01: log-likelihood 0.000468 below the default fit",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    if optim_fun.lower() != \"fminsearch\":' replaced by '+    if optim_fun.lower() != optim_fun.lower():' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 23.0
+    },
+    {
+      "id": "PYNLME-7-2",
+      "claim": "On the report's data, FO and FOCE fits that set no TolFun are byte-for-byte the same before and after patch.diff, for all four error models",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pynlme==0.5.1 --with numpy==2.6.0 --with scipy==1.18.1 python defaults_unchanged.py",
+      "expect_all": [
+        "default fits identical before and after: 8 of 8",
+        "before: fits where every TolFun was ignored: 8 of 8"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        parsed.setdefault(\"tol_fun\", 1e-13)",
+        "replace": "+        parsed.setdefault(\"tol_fun\", 1e-04)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  FOCE constant       -6.84e-12   4.41e-10   8.80e-04\n  FOCE proportional    4.08e-08  -1.77e-06   9.24e-06\n  FOCE combined       -3.00e-10  -2.77e-10   2.31e-09\n  FOCE exponential    -2.32e-11  -2.32e-11  -2.32e-11",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        parsed.setdefault(\"tol_fun\", 1e-13)' replaced by '+        parsed.setdefault(\"tol_fun\", 1e-04)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 259.7
+    },
+    {
+      "id": "PYNLME-7-3",
+      "claim": "In the recorded test runs no existing test id changed outcome or disappeared after the patch (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "fast suite, before: 429 passed, 0 failed, 88 skipped",
+        "fast suite, after: 431 passed, 0 failed, 88 skipped",
+        "without kernels, before: 136 passed, 0 failed, 219 skipped",
+        "without kernels, after: 138 passed, 0 failed, 219 skipped",
+        "slow MATLAB references, before: 66 passed, 0 failed, 1 skipped",
+        "slow MATLAB references, after: 66 passed, 0 failed, 1 skipped",
+        "fast suite, ids whose outcome changed: 0",
+        "fast suite, ids that disappeared: 0",
+        "without kernels, ids whose outcome changed: 0",
+        "without kernels, ids that disappeared: 0",
+        "slow MATLAB references, ids whose outcome changed: 0",
+        "slow MATLAB references, ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_jacobian::test_analytic_jacobian_matches_finite_differences[indometh]\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_jacobian::test_analytic_jacobian_matches_finite_differences[indometh]\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "slow MATLAB references, after: 66 passed, 0 failed, 1 skipped\nslow MATLAB references, ids whose outcome changed: 0\nslow MATLAB references, ids that disappeared: 0\nslow MATLAB references, new ids:",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.test_jacobian::test_analytic_jacobian_matches_finite_differences[indometh]\": [\"passed\", \"passed\"]' replaced by '\"tests.test_jacobian::test_analytic_jacobian_matches_finite_differences[indometh]\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
