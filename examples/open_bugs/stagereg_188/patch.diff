@@ -27,6 +27,21 @@ index 4f40c94..7d4c087 100644
 +- The scale is one scalar over every target element, its rows weighted by `sample_weight` when the batches carry one. A multi-output head whose outputs have very different residual sizes still leaves the smaller ones far from unit scale.
  - A default `GammaHead`'s state now holds one more variable, so checkpoints of a `GammaHead` saved before this change do not restore into it. They restore into `GammaHead(..., residual_scaling=False)`, which also trains as before.
  - `prepare` raises when a model holds a `ResidualScale` and `"train"` is not among its `splits`, or the training squared residuals' mean is not positive and finite. A model without one never reads the training split for the scale.
+diff --git a/src/stagereg/jax/distributions.py b/src/stagereg/jax/distributions.py
+index b2c312a..325b975 100644
+--- a/src/stagereg/jax/distributions.py
++++ b/src/stagereg/jax/distributions.py
+@@ -802,8 +802,8 @@ class ResidualScale(nnx.Variable):
+     ``nnx.Param``, so training leaves it alone, while checkpoints and clones
+     carry it with the rest of the model.
+     [`GammaVarianceStage`][stagereg.jax.GammaVarianceStage] sets every
+-    ``ResidualScale`` in its model to the mean training squared residual
+-    before training.
++    ``ResidualScale`` in its model to the mean training squared residual,
++    weighted by the batches' ``sample_weight``, before training.
+     """
+ 
+ 
 diff --git a/src/stagereg/jax/supervised_staged.py b/src/stagereg/jax/supervised_staged.py
 index 89342aa..4319a21 100644
 --- a/src/stagereg/jax/supervised_staged.py
@@ -102,7 +117,7 @@ index 89342aa..4319a21 100644
          without one, such as ``GammaHead(..., residual_scaling=False)``, trains
          on the raw residuals.
 diff --git a/tests/jax/test_supervised_staged.py b/tests/jax/test_supervised_staged.py
-index 4973b93..3956cd7 100644
+index 4973b93..e680a39 100644
 --- a/tests/jax/test_supervised_staged.py
 +++ b/tests/jax/test_supervised_staged.py
 @@ -662,10 +662,11 @@ def test_mean_stage_rejects_missing_checkpoint(
@@ -128,29 +143,48 @@ index 4973b93..3956cd7 100644
  
      The mean model predicts zero and never moves.
      """
-     inputs = jnp.linspace(-1.0, 1.0, targets.shape[0])[:, None]
+-    inputs = jnp.linspace(-1.0, 1.0, targets.shape[0])[:, None]
 -    source_loader = make_two_step_loader(inputs, targets)
++    inputs = jnp.linspace(-1.0, 1.0, targets.size).reshape(targets.shape)
 +    source_loader = make_two_step_loader(inputs, targets, sample_weight)
      mean_model = ZeroMeanModel()
      state = TrainingState(rng_state=jax.random.key(0))
      mean_stage = MeanStage(
-@@ -852,6 +854,21 @@ def test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residu
+@@ -852,6 +854,39 @@ def test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residu
      assert [float(scale) for scale in scales] == [4.0]
  
  
-+def test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight() -> None:
-+    # Weights 2, 1 and 0 count the squared residuals 1, 4 and 100 twice, once
-+    # and, like a padded row, not at all.
++@pytest.mark.parametrize(
++    ("targets", "sample_weight"),
++    [
++        # Weights 2, 1 and 0 count the squared residuals 1, 4 and 100 twice,
++        # once and, like a padded row, not at all.
++        ([[1.0], [2.0], [10.0]], [2.0, 1.0, 0.0]),
++        # Two padded sequences with one weight per time step.
++        ([[[1.0], [1.0]], [[2.0], [10.0]]], [[[1.0], [1.0]], [[1.0], [0.0]]]),
++    ],
++    ids=["per_row", "per_step"],
++)
++def test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight(
++    targets: list, sample_weight: list
++) -> None:
 +    head = GammaHead(1, 1, rngs=nnx.Rngs(0))
 +
 +    _prepare_variance_stage(
-+        head,
-+        jnp.array([[1.0], [2.0], [10.0]]),
-+        sample_weight=jnp.array([2.0, 1.0, 0.0]),
++        head, jnp.array(targets), sample_weight=jnp.array(sample_weight)
 +    )
 +
 +    scales = jax.tree.leaves(nnx.state(head, ResidualScale))
 +    assert [float(scale) for scale in scales] == [2.0]
++
++
++def test_gamma_variance_stage_rejects_training_weights_that_are_all_zero() -> None:
++    head = GammaHead(1, 1, rngs=nnx.Rngs(0))
++
++    with pytest.raises(ValueError, match="positive finite mean"):
++        _prepare_variance_stage(
++            head, jnp.array([[1.0], [2.0]]), sample_weight=jnp.zeros(2)
++        )
 +
 +
  def test_gamma_variance_stage_leaves_a_head_without_residual_scaling_unchanged() -> (

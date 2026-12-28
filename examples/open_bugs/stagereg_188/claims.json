@@ -44,19 +44,39 @@
     },
     {
       "id": "STAGEREG-188-3",
-      "claim": "In the recorded runs of part of the project's test suite (scope in result.json) no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the three new ids are the added regression tests (this recounts the record, it does not re-run the suite)",
       "cmd": "python compare.py",
       "expect_all": [
-        "before: 437 passed, 2 failed, 0 skipped, 0 xfailed, 0 xpassed",
-        "after: 438 passed, 2 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "before: 708 passed, 2 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "after: 711 passed, 2 failed, 2 skipped, 0 xfailed, 0 xpassed",
         "ids whose outcome changed: 0",
         "ids that disappeared: 0",
-        "new ids: tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight (passed)"
+        "new ids: tests/jax/test_supervised_staged.py::test_gamma_variance_stage_rejects_training_weights_that_are_all_zero (passed) tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_row] (passed) tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_step] (passed)"
       ],
       "control": {
         "file": "outcomes.json",
         "find": "\"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residual\": [\n\"passed\",\n\"passed\"",
         "replace": "\"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residual\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "STAGEREG-188-4",
+      "claim": "The reviewer's inputs: with patch.diff every case with one right answer is right, including the variance learned in 100 epochs with and without padded rows; a custom loss whose weights fit it but not the targets trained before and now raises",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'stagereg @ git+https://github.com/GroupiSP/stagereg@5d1e4844d5d47257f2077073f77163e4bfc31287' --with jax==0.11.1 --with flax==0.12.9 --with optax==0.2.8 --with numpy==2.5.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL 3 one batch entirely padding: got 4052.0, expected 4.0",
+        "note 14 own loss, weights (B,T), targets (B,T,3): trained, scale 0.7986",
+        "after the patch: exit 0",
+        "ok   9 variance after 100 epochs, padded or not: got [0.00091 0.00107 0.00126], expected [0.00091 0.00107 0.00126]",
+        "note 14 own loss, weights (B,T), targets (B,T,3): ValueError: sample_weight must be broadcastable to the per-example loss shape."
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            total += float(jnp.sum(residuals * sample_weight))",
+        "replace": "+            total += float(jnp.sum(residuals))"
       },
       "author": "Claude Opus 5.6"
     }

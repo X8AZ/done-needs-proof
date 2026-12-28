@@ -1,4 +1,8 @@
 {
+"README.md::[CodeFence#1][line:51]": [
+"passed",
+"passed"
+],
 "docs_site/guides/checkpoints.md::[CodeFence#1][line:36]": [
 "passed",
 "passed"
@@ -32,6 +36,10 @@
 "passed"
 ],
 "docs_site/guides/distributions-and-losses.md::[CodeFence#5][line:190]": [
+"passed",
+"passed"
+],
+"docs_site/guides/distributions-and-losses.md::[CodeFence#6][line:218]": [
 "passed",
 "passed"
 ],
@@ -103,6 +111,30 @@
 "passed",
 "passed"
 ],
+"docs_site/guides/tracking.md::[CodeFence#1][line:46]": [
+"passed",
+"passed"
+],
+"docs_site/guides/tracking.md::[CodeFence#2][line:162]": [
+"passed",
+"passed"
+],
+"docs_site/guides/tracking.md::[CodeFence#3][line:179]": [
+"passed",
+"passed"
+],
+"docs_site/guides/tracking.md::[CodeFence#4][line:203]": [
+"passed",
+"passed"
+],
+"docs_site/guides/tracking.md::[CodeFence#5][line:265]": [
+"passed",
+"passed"
+],
+"docs_site/guides/tracking.md::[CodeFence#6][line:303]": [
+"passed",
+"passed"
+],
 "docs_site/guides/training.md::[CodeFence#1][line:15]": [
 "passed",
 "passed"
@@ -124,6 +156,10 @@
 "passed"
 ],
 "docs_site/guides/validation.md::[CodeFence#1][line:41]": [
+"passed",
+"passed"
+],
+"docs_site/guides/validation.md::[CodeFence#2][line:112]": [
 "passed",
 "passed"
 ],
@@ -879,6 +915,54 @@
 "passed",
 "passed"
 ],
+"tests/jax/test_bayes_by_backprop.py::test_a_draw_is_the_same_function_at_every_input": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_a_non_positive_or_non_finite_initial_std_is_refused[-0.1]": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_a_non_positive_or_non_finite_initial_std_is_refused[0.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_a_non_positive_or_non_finite_initial_std_is_refused[inf]": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_a_non_positive_or_non_finite_initial_std_is_refused[nan]": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_an_uninitialized_method_has_no_posterior": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_draw_s_does_not_depend_on_how_many_draws_are_taken": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_draws_match_the_analytic_posterior_predictive_of_linear_regression[Monte Carlo KL]": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_draws_match_the_analytic_posterior_predictive_of_linear_regression[closed-form KL]": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_the_default_warm_start_draws_stay_close_to_the_trained_mean": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop.py::test_the_variational_posterior_is_unlimited": [
+"passed",
+"passed"
+],
+"tests/jax/test_bayes_by_backprop_stage.py::test_bayes_by_backprop_checkpoints_and_restores_through_the_posterior_stage": [
+"passed",
+"passed"
+],
 "tests/jax/test_clustered_data_compare.py::test_compare_groups_joint_and_staged_results_per_seed": [
 "passed",
 "passed"
@@ -1059,6 +1143,430 @@
 "passed",
 "passed"
 ],
+"tests/jax/test_clustered_data_joint.py::test_joint_bbb_and_mcd_are_built_as_their_staged_counterparts[BBB]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_joint_bbb_and_mcd_are_built_as_their_staged_counterparts[MCD]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_joint_draws_carry_their_own_positive_variances": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_joint_mc_dropout_draws_one_dropout_mask_per_draw": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_joint_psgld_draws_end_at_the_last_step_of_the_mean_epochs": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_joint_psgld_retains_num_draws_over_the_final_half_of_its_run": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_joint_psgld_spreads_its_draws_over_the_final_half_of_the_mean_epochs": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_joint_run_infers_both_heads_from_a_random_initialization": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_joint_run_is_reproducible": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_joint_run_updates_once_per_batch_of_its_epoch_budget": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_joint.py::test_log_likelihood_is_the_scaled_gaussian_under_the_variance_head": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_networks.py::test_normalization_maps_the_training_range_onto_minus_one_to_one[-0.2--1.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_networks.py::test_normalization_maps_the_training_range_onto_minus_one_to_one[0.4-0.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_networks.py::test_normalization_maps_the_training_range_onto_minus_one_to_one[1.0-1.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_networks.py::test_trunk_applies_its_layers_to_the_normalized_inputs": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_calibration_curve_counts_only_the_masked_points": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_calibration_curve_follows_the_diagonal_when_targets_come_from_the_predictive": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_calibration_levels_run_from_5_to_95_percent_in_steps_of_5": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_coverage_falls_far_below_the_level_for_a_far_too_narrow_predictive": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_coverage_matches_the_level_when_targets_come_from_the_predictive": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_draws_in_target_units_keep_the_pit_and_scale_the_sigma": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_pooled_chains_are_the_equal_weight_mixture_keeping_each_chains_variance": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_pooled_chains_keep_each_chains_excluded_slots_out_of_the_mixture": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_pooled_unmasked_chains_stay_unmasked": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_region_masks_partition_any_grid": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_region_masks_place_the_boundaries_as_the_glossary_defines[-0.2-in_distribution]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_region_masks_place_the_boundaries_as_the_glossary_defines[-0.5-extrapolation]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_region_masks_place_the_boundaries_as_the_glossary_defines[0.2-in_distribution]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_region_masks_place_the_boundaries_as_the_glossary_defines[0.4-gap]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_region_masks_place_the_boundaries_as_the_glossary_defines[0.6-in_distribution]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_region_masks_place_the_boundaries_as_the_glossary_defines[1.0-in_distribution]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_region_masks_place_the_boundaries_as_the_glossary_defines[1.5-extrapolation]": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_score_recovers_a_known_spread_of_means_as_epistemic_std": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_score_reports_r2_on_the_in_distribution_region_only": [
+"passed",
+"passed"
+],
+"tests/jax/test_clustered_data_scoring.py::test_score_splits_constant_means_and_equal_variances": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_draw_mask_excludes_its_slots_from_the_crps": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_draw_mask_excludes_its_slots_from_the_mixture": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_draw_mask_must_have_one_entry_per_draw": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_draw_mask_must_include_a_draw": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_masked_mixture_passes_through_a_jitted_function_unchanged": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_mixture_padded_after_its_draws_samples_like_the_unpadded_one": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_per_draw_variance_crps_matches_numerical_integration": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_per_draw_variance_equal_across_draws_is_the_shared_variance": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_per_draw_variance_mixture_passes_through_jit_as_a_pytree": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_per_draw_variance_quantile_inverts_its_cdf": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_traced_draw_mask_is_accepted_without_reading_its_values": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_variance_neither_shared_nor_per_draw_is_rejected[draws_shape0-variance_shape0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_variance_neither_shared_nor_per_draw_is_rejected[draws_shape1-variance_shape1]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_variance_neither_shared_nor_per_draw_is_rejected[draws_shape2-variance_shape2]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_variance_neither_shared_nor_per_draw_is_rejected[draws_shape3-variance_shape3]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_variance_with_a_leading_axis_of_one_is_shared_by_several_draws": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_a_variance_with_the_draw_axis_is_read_per_draw": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_an_integer_variance_crps_matches_the_float_variance_crps[per-draw]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_an_integer_variance_crps_matches_the_float_variance_crps[shared]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_batch_stays_a_single_pytree_leaf": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_distribution_passes_through_an_identity_jitted_function": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_distribution_round_trips_through_flatten_and_unflatten": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_excluded_slots_with_invalid_variances_change_nothing": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_extreme_means_in_excluded_slots_leave_the_crps_finite[-3e+38]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_extreme_means_in_excluded_slots_leave_the_crps_finite[3e+38]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_extreme_means_in_excluded_slots_leave_the_crps_finite[inf]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_extreme_means_in_excluded_slots_leave_the_crps_finite[nan]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_batch_and_event_shape": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_head_holds_a_unit_residual_scale_by_default": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_head_produces_positive_parameters_under_extreme_inputs": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_head_rejects_invalid_configuration[0-1e-06]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_head_rejects_invalid_configuration[1--1.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_head_rejects_invalid_configuration[1-0.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_head_rejects_invalid_configuration[1-inf]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_head_without_residual_scaling_holds_only_its_linear_layer": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_log_prob_matches_analytic_shape_rate_density": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_mean_and_variance_use_shape_rate_parameterization": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gamma_sample_shape_and_key_are_reproducible": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_batch_and_event_shape": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_crps_is_the_same_under_jit": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_crps_is_the_textbook_gaussian_crps": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_crps_of_one_target_per_unit_matches_the_core_function": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_crps_of_reference_samples_matches_the_core_function": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_crps_rejects_targets_of_another_rank": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_head_produces_positive_scale_under_extreme_inputs": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_head_rejects_invalid_epsilon": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_head_rejects_non_positive_out_features": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_log_prob_matches_analytic_normal_density": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_mean_and_variance": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_sample_matches_reparametrized_normal": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_gaussian_sample_shape_includes_sample_and_batch_shape": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_moment_matched_crps_matches_the_core_function": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_one_draw_with_its_own_variance_is_the_gaussian": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_only_distributions_with_a_closed_form_offer_the_closed_form_crps": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_crps_is_the_same_in_blocks_of_draws_under_jit": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_crps_is_the_same_under_jit": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_crps_matches_the_core_function": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_keeps_the_draw_axis_out_of_broadcasting": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_log_prob_is_logsumexp_of_components_minus_log_s": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_moments_obey_the_law_of_total_variance": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_quantile_compiles_once_per_shape": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_quantile_inverts_the_mixture_cdf": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_quantile_rejects_probabilities_outside_unit_interval[0.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_quantile_rejects_probabilities_outside_unit_interval[1.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_quantile_rejects_probabilities_outside_unit_interval[nan]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_requires_a_non_empty_draw_axis[draws0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_requires_a_non_empty_draw_axis[draws1]": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_sample_moments_match_its_mean_and_variance": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_posterior_predictive_with_one_draw_is_the_gaussian": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_the_moment_matched_split_matches_monte_carlo_moments_of_the_samples": [
+"passed",
+"passed"
+],
+"tests/jax/test_distributions.py::test_the_posterior_predictive_and_its_summary_offer_the_closed_form_crps": [
+"passed",
+"passed"
+],
 "tests/jax/test_epoch_loop.py::test_best_checkpoint_holds_the_snapshot_taken_at_the_last_improvement": [
 "passed",
 "passed"
@@ -1084,6 +1592,42 @@
 "passed"
 ],
 "tests/jax/test_losses.py::test_supervised_loss_propagates_training_mode": [
+"passed",
+"passed"
+],
+"tests/jax/test_mc_dropout.py::test_an_uninitialized_method_has_no_posterior": [
+"passed",
+"passed"
+],
+"tests/jax/test_mc_dropout.py::test_the_posterior_is_unlimited": [
+"passed",
+"passed"
+],
+"tests/jax/test_mc_dropout.py::test_without_dropout_it_converges_to_the_map_of_linear_regression": [
+"passed",
+"passed"
+],
+"tests/jax/test_mc_dropout_stage.py::test_an_mc_dropout_draw_is_the_same_function_on_any_input_subset": [
+"passed",
+"passed"
+],
+"tests/jax/test_mc_dropout_stage.py::test_mc_dropout_draws_differ_after_the_posterior_network_was_put_in_eval_mode": [
+"passed",
+"passed"
+],
+"tests/jax/test_mc_dropout_stage.py::test_mc_dropout_draws_differ_from_each_other": [
+"passed",
+"passed"
+],
+"tests/jax/test_mc_dropout_stage.py::test_mc_dropout_trains_with_early_stopping_and_checkpoints": [
+"passed",
+"passed"
+],
+"tests/jax/test_mc_dropout_stage.py::test_restoring_an_mc_dropout_checkpoint_gives_identical_draws": [
+"passed",
+"passed"
+],
+"tests/jax/test_mc_dropout_stage.py::test_the_same_key_gives_the_same_mc_dropout_draws": [
 "passed",
 "passed"
 ],
@@ -1212,6 +1756,490 @@
 "passed"
 ],
 "tests/jax/test_metrics.py::test_weighted_spread_is_independent_of_loader_coordinate_order": [
+"passed",
+"passed"
+],
+"tests/jax/test_mve.py::test_mve_training_decreases_loss_and_tracks_heteroscedastic_noise": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_a_keyed_draw_is_the_same_function_at_every_input": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_default_prior_is_the_standard_normal_density_at_the_origin": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_keyed_draws_differ_from_each_other[mean-field gaussian]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_keyed_draws_differ_from_each_other[retained samples]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_prior_density_does_not_depend_on_how_parameters_are_grouped": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_prior_density_falls_with_the_precision_weighted_squared_norm": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_prior_refuses_a_precision_that_is_not_positive_and_finite[-1.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_prior_refuses_a_precision_that_is_not_positive_and_finite[0.0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_prior_refuses_a_precision_that_is_not_positive_and_finite[inf]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior.py::test_prior_refuses_a_precision_that_is_not_positive_and_finite[nan]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_built_in_posterior_can_be_held_as_static_data_in_an_nnx_module[bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_built_in_posterior_can_be_held_as_static_data_in_an_nnx_module[mc dropout]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_built_in_posterior_can_be_held_as_static_data_in_an_nnx_module[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_cached_store_persists_only_the_finalized_checkpoints_of_a_full_run": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_declared_diagnostic_that_update_omits_fails_training": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_deterministic_network_gives_identical_results_for_any_key": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_diagnostic_colliding_with_a_recorded_tag_is_refused[diagnostics0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_diagnostic_colliding_with_a_recorded_tag_is_refused[diagnostics1]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_dropout_network_trains_under_the_posterior_stage": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_dropout_networks_masks_come_from_the_key": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_dropout_networks_masks_vary_across_batches": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_filter_selecting_no_param_leaf_is_refused_at_prepare[no param]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_filter_selecting_no_param_leaf_is_refused_at_prepare[rng state]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_filter_selecting_no_param_leaf_is_refused_at_prepare[unknown path]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_fresh_state_resumes_through_the_three_stage_restore": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_method_infers_only_the_inferred_subnetwork[bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_method_infers_only_the_inferred_subnetwork[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_method_without_early_stopping_writes_only_a_finalized_checkpoint": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_posterior_network_with_another_parameter_tree_is_refused": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_posterior_stage_must_be_prepared_before_training": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_refused_posterior_state_leaves_the_method_and_model_unchanged": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_refused_restore_leaves_the_state_and_live_models_unchanged[mean checkpoint]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_refused_restore_leaves_the_state_and_live_models_unchanged[no posterior state]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_refused_restore_leaves_the_state_and_live_models_unchanged[nothing restored]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_refused_restore_leaves_the_state_and_live_models_unchanged[unfinalized lifecycle]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_refused_restore_leaves_the_state_and_live_models_unchanged[unfinalized metadata]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_refused_restore_leaves_the_state_and_live_models_unchanged[variance checkpoint]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_refused_restore_leaves_the_state_and_live_models_unchanged[variance not restored]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_restored_posterior_stage_predicts_as_the_trained_one[bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_restored_posterior_stage_predicts_as_the_trained_one[mc dropout]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_restored_posterior_stage_predicts_as_the_trained_one[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_trained_posterior_predicts_through_one_compiled_call[bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_trained_posterior_predicts_through_one_compiled_call[mc dropout]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_trained_posterior_predicts_through_one_compiled_call[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_trained_posterior_stage_passes_validate": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_trained_posteriors_prediction_is_its_posterior_predictive[bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_trained_posteriors_prediction_is_its_posterior_predictive[mc dropout]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_trained_posteriors_prediction_is_its_posterior_predictive[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_validation_key_that_is_not_a_single_typed_prng_key_is_refused[batched typed keys]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_validation_key_that_is_not_a_single_typed_prng_key_is_refused[float array]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_a_validation_key_that_is_not_a_single_typed_prng_key_is_refused[raw uint32 key]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_an_early_stopper_is_refused_for_a_method_without_early_stopping": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_an_early_stopper_stops_a_method_that_supports_it": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_an_unchanged_posterior_scores_identical_metrics_every_epoch": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_an_unlimited_posterior_draws_the_configured_count_with_the_same_key_every_epoch": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_an_untrained_posterior_stage_refuses_to_predict": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_compiled_and_uncompiled_validation_agree_under_the_same_key[bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_compiled_and_uncompiled_validation_agree_under_the_same_key[mc dropout]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_compiled_and_uncompiled_validation_agree_under_the_same_key[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_declared_diagnostics_are_recorded_as_epoch_means_and_reach_trackers": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_posterior_predictive_validation_compiles_nothing_after_warmup[bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_posterior_predictive_validation_compiles_nothing_after_warmup[mc dropout]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_posterior_predictive_validation_compiles_nothing_after_warmup[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_posterior_stage_declares_its_place_in_the_lifecycle": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_posterior_stage_refuses_a_fresh_state": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_posterior_stage_refuses_to_run_without_ready_mean_and_variance[False]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_posterior_stage_refuses_to_run_without_ready_mean_and_variance[True]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restore_refuses_a_checkpoint_saved_under_other_component_names[names0]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restore_refuses_a_checkpoint_saved_under_other_component_names[names1]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restore_refuses_a_checkpoint_saved_under_other_component_names[names2]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restoring_under_another_filter_is_refused[all then kernel-bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restoring_under_another_filter_is_refused[all then kernel-psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restoring_under_another_filter_is_refused[kernel then all-bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restoring_under_another_filter_is_refused[kernel then all-psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restoring_under_another_filter_is_refused[kernel then bias-bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restoring_under_another_filter_is_refused[kernel then bias-psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restoring_under_the_same_filter_rebuilds_the_posterior[bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_restoring_under_the_same_filter_rebuilds_the_posterior[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_best_checkpoint_holds_the_method_state_and_is_finalized_as_its_posterior": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_default_crps_is_the_closed_form_crps_of_the_posterior_predictive": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_default_filter_reproduces_stagereg_0_1_0[bayes by backprop]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_default_filter_reproduces_stagereg_0_1_0[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_default_validation_needs_no_predictive_sample_count": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_default_validation_reports_the_nll_and_the_crps_without_a_grid": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_frozen_remainder_keeps_its_trained_mean_values_bit_for_bit": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_likelihood_is_scaled_by_dataset_size_over_batch_size": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_likelihood_weights_each_row_by_its_sample_weight": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_problem_carries_the_stages_aleatoric_variance": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_shipped_methods_record_only_the_training_loss[bbb]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_shipped_methods_record_only_the_training_loss[psgld]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_three_stages_of_a_posterior_run_never_share_a_tag": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_validation_key_selects_the_crps": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_warm_start_equals_the_mean_weights[42]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_the_warm_start_equals_the_mean_weights[None]": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_three_stages_sharing_a_store_never_overwrite_each_other": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_training_leaves_the_mean_and_variance_weights_unchanged": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_validation_leaves_the_training_randomness_unchanged": [
+"passed",
+"passed"
+],
+"tests/jax/test_posterior_stage.py::test_validation_scores_the_current_posterior_predictive": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_a_buffer_first_due_on_a_ragged_batch_is_sized_from_the_full_batches": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_a_chain_resumed_from_its_state_continues_as_if_uninterrupted": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_a_full_sample_buffer_grows_and_keeps_every_retained_position": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_a_posterior_is_independent_of_later_updates": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_a_psgld_posterior_stage_compiles_nothing_after_warmup_as_samples_accumulate": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_a_psgld_posterior_stage_sizes_its_sample_buffer_from_its_epochs": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_a_retained_samples_posterior_refuses_an_explicit_draw_count": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_burn_in_and_thinning_retain_exactly_the_due_positions": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_each_draw_is_the_same_function_across_inputs_and_keys": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_invalid_hyperparameters_are_refused[hyperparameters0-step_size]": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_invalid_hyperparameters_are_refused[hyperparameters1-step_size]": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_invalid_hyperparameters_are_refused[hyperparameters2-stability]": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_invalid_hyperparameters_are_refused[hyperparameters3-burn_in]": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_invalid_hyperparameters_are_refused[hyperparameters4-thinning]": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_invalid_hyperparameters_are_refused[hyperparameters5-decay]": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_invalid_hyperparameters_are_refused[hyperparameters6-decay]": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_psgld_refuses_a_non_positive_capacity": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_psgld_writes_only_a_finalized_checkpoint_that_restores_its_samples": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_retained_samples_match_the_bayesian_linear_regression_posterior": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_samples_load_before_init_without_a_tree_check": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_the_posterior_stage_refuses_an_early_stopper_for_psgld": [
+"passed",
+"passed"
+],
+"tests/jax/test_psgld.py::test_the_posterior_stage_skips_validation_until_psgld_retains_a_sample": [
 "passed",
 "passed"
 ],
@@ -1427,6 +2455,10 @@
 "passed",
 "passed"
 ],
+"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_rejects_training_weights_that_are_all_zero": [
+null,
+"passed"
+],
 "tests/jax/test_supervised_staged.py::test_gamma_variance_stage_requires_mean_role": [
 "passed",
 "passed"
@@ -1443,7 +2475,11 @@
 "passed",
 "passed"
 ],
-"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight": [
+"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_row]": [
+null,
+"passed"
+],
+"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_step]": [
 null,
 "passed"
 ],
@@ -1604,6 +2640,70 @@ null,
 "passed"
 ],
 "tests/jax/test_supervised_staged.py::test_variance_stage_without_a_store_keeps_its_last_epoch": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_run.py::test_main_writes_one_timestamped_run_of_event_files": [
+"skipped",
+"skipped"
+],
+"tests/jax/test_tracking_run.py::test_the_run_logs_grouped_parameter_paths_with_splits_as_segments": [
+"skipped",
+"skipped"
+],
+"tests/jax/test_tracking_tracker.py::test_flush_and_close_reach_the_injected_writer": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_artifact_rejects_an_unsupported_value": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_artifact_routes_a_figure_to_the_image_summary": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_artifact_routes_a_string_to_the_text_summary": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_metrics_writes_one_scalar_per_entry_at_the_given_step": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_params_keeps_the_hparams_session_in_the_run_directory": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_params_makes_a_split_a_path_segment_of_its_own": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_params_records_an_empty_group_as_a_leaf": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_params_records_only_flat_scalars_or_strings": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_params_records_the_core_parameter_paths": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_params_rejects_an_empty_or_separator_key[empty]": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_params_rejects_an_empty_or_separator_key[separator]": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_log_params_stringifies_values_the_hparams_plugin_cannot_carry": [
+"passed",
+"passed"
+],
+"tests/jax/test_tracking_tracker.py::test_the_tracker_satisfies_the_experiment_tracker_protocol": [
 "passed",
 "passed"
 ],

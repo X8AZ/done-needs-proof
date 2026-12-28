@@ -9,20 +9,20 @@
     "id": "GroupiSP/stagereg#188",
     "title": "[Bug]: GammaVarianceStage residual scale ignores sample_weight",
     "opened": "2026-11-18",
-    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The summary says the issue proposes an approach but not what it is, so this fix may or may not match it."
+    "source_read": "first the row in ../candidates_2.jsonl; the reviewer then read the issue page and the pull request list with WebFetch (a page-reading model's summary, not the text itself) on 2026-12-28. The issue proposes the same fix (weighted mean through align_sample_weight), asks for three tests, all now in the patch, and carries the form's line 'I would like to work on it'; whether that box is ticked could not be read. No linked branch or pull request; 0 open pull requests."
   },
-  "is_it_intended": "The old docstring of _mean_squared_residual and ADR 0016 (docs/adr) both called the scale 'unweighted', so by the documents alone this could be called intended. It was treated as a bug because the reporter's account name, debrevitatevitae, is also the author of the newest commit on the default branch: a maintainer reports it as a bug. The patch changes both sentences.",
+  "is_it_intended": "The old docstring of _mean_squared_residual and ADR 0016 (docs/adr) both called the scale 'unweighted', so by the documents alone this could be called intended. It was treated as a bug because the reporter's account name, debrevitatevitae, is also the author of the newest commit on the default branch: a maintainer reports it as a bug. The patch changes both sentences. The issue page, read later by the reviewer, labels it a bug and asks for the weighted mean.",
   "contamination_controls": [
-    "No pull request page, comment or search for a fix was opened.",
-    "tests/ was moved out of the working copy before any code was read and put back after the source fix was written; the regression test was written then. The source fix was not changed afterwards.",
+    "While the source fix was written, no pull request page, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read and put back after the source fix was written; the regression test was written then. The source fix was not changed afterwards. The reviewer later read the issue page, changed the tests and one more docstring, and left the source code of the fix as it was.",
     "The baseline ran in a separate, unpatched clone in the same environment."
   ],
   "cause": "_mean_squared_residual summed the squared residuals and divided by their count, and never read batch.sample_weight, which materialize_residual_loader does pass on and the training loss does use.",
   "patch": {
     "diff": "patch.diff",
     "code": "src/stagereg/jax/supervised_staged.py: 27 lines added, 14 removed, docstrings included",
-    "test": "tests/jax/test_supervised_staged.py: 1 test added; two helpers take an optional sample_weight",
-    "docs": "CHANGELOG.md: one entry; docs/adr/0016: one sentence"
+    "test": "tests/jax/test_supervised_staged.py: 3 test ids added (2 functions); two helpers take an optional sample_weight",
+    "docs": "CHANGELOG.md: one entry; docs/adr/0016: one sentence; src/stagereg/jax/distributions.py: one sentence of the ResidualScale docstring"
   },
   "environment": {
     "python": "3.13.18, Linux x86_64, CPU only",
@@ -88,41 +88,24 @@
     ]
   },
   "suite": {
-    "command": "JAX_PLATFORMS=cpu MPLBACKEND=Agg OMP_NUM_THREADS=1 python -m pytest -p no:cacheprovider -v -rfEs FILES (one process; pytest-xdist is not installed)",
-    "scope": "part of the suite, in several runs",
-    "files_run": [
-      "tests/jax/test_supervised_staged.py",
-      "tests/jax/test_losses.py",
-      "tests/core",
-      "the six top-level tests/test_*.py files",
-      "docs_site (its Python snippets)",
-      "README.md (its Python snippets)",
-      "tests/jax/test_xsin_examples.py",
-      "tests/jax/test_validation.py",
-      "tests/jax/test_supervised.py",
-      "tests/jax/test_state.py",
-      "tests/jax/test_epoch_loop.py",
-      "tests/jax/test_metrics.py",
-      "tests/jax/test_clustered_data_compare.py",
-      "tests/jax/test_clustered_data_dataset.py",
-      "tests/jax/test_clustered_data_figures.py"
-    ],
-    "why_partial": "The machine was shared with other jobs (load about 24 on 4 processors). A first run of everything had reached about 30% after 12 minutes and was stopped.",
-    "how_recorded": "Outcomes were read from pytest -v output. Of the nine files listed last, the baseline comes from two runs that were stopped in a later, slower file (test_clustered_data_joint.py, then test_distributions.py), and the after-run was split in two by a 10-minute limit. Every test of these nine files has an outcome in both. Tests of the two later files are left out of outcomes.json: their baseline is incomplete.",
+    "command": "JAX_PLATFORMS=cpu MPLBACKEND=Agg OMP_NUM_THREADS=1 PYTHONPATH=<clone>/src python -m pytest -p no:cacheprovider -v -rfEs (one process; pytest-xdist is not installed)",
+    "scope": "the whole suite, one run before and one after, in one environment; run by the reviewer on the final patch",
     "baseline": {
-      "passed": 437,
+      "passed": 708,
       "failed": 2,
-      "skipped": 0
+      "skipped": 2
     },
     "after": {
-      "passed": 438,
+      "passed": 711,
       "failed": 2,
-      "skipped": 0
+      "skipped": 2
     },
     "ids_whose_outcome_changed": 0,
     "ids_that_disappeared": 0,
     "new_ids": [
-      "tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight"
+      "tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_row]",
+      "tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_step]",
+      "tests/jax/test_supervised_staged.py::test_gamma_variance_stage_rejects_training_weights_that_are_all_zero"
     ],
     "regressions": 0,
     "failed_in_both": [
@@ -130,40 +113,48 @@
       "tests/test_built_distribution.py::test_citation_matches_the_declared_version_and_authors"
     ],
     "failed_in_both_note": "The first installs the newest JAX and Flax, and 'import stagereg.jax' then fails. An environment made here without the lock file failed too: Flax could not import '_registry' from jax._src.tree_util. The second compares CITATION.cff (one author) with pyproject.toml (two).",
-    "files_not_run_list": [
-      "tests/jax/test_bayes_by_backprop.py",
-      "tests/jax/test_bayes_by_backprop_stage.py",
-      "tests/jax/test_clustered_data_joint.py",
-      "tests/jax/test_clustered_data_networks.py",
-      "tests/jax/test_clustered_data_scoring.py",
-      "tests/jax/test_distributions.py",
-      "tests/jax/test_mc_dropout.py",
-      "tests/jax/test_mc_dropout_stage.py",
-      "tests/jax/test_mve.py",
-      "tests/jax/test_posterior.py",
-      "tests/jax/test_posterior_stage.py",
-      "tests/jax/test_psgld.py",
-      "tests/jax/test_tracking_run.py",
-      "tests/jax/test_tracking_tracker.py"
-    ]
+    "skipped_in_both": "2 tests in tests/jax/test_tracking_run.py: tensorboardX is not installed",
+    "earlier_partial_run": "The author's first runs covered part of the suite (437 passed, 2 failed before; 438 passed, 2 failed after). The reviewer's baseline gives the same outcome for every id in them."
   },
-  "new_test_without_the_fix": "1 failed (35.0 != 2.0). With the fix: passed.",
+  "new_test_without_the_fix": "All 3 new test ids fail without the source change and pass with it. The author's single test failed with 35.0 != 2.0.",
   "existing_coverage": "No existing test gives the variance stage sample weights, so the unchanged suite shows that nothing else broke, not that the fix is right.",
   "other_checks": [
-    "ruff 0.14.10 (check and format) and docformatter 1.7.7, the versions in .pre-commit-config.yaml: nothing to report on the changed Python files",
-    "mkdocs build --strict: passes with the patch"
+    "ruff 0.14.10 (check and format) and docformatter 1.7.7, the versions in .pre-commit-config.yaml: nothing to report on the three changed Python files",
+    "mkdocs build --strict: passes with the final patch"
   ],
-  "other_inputs": "other_inputs.py, run by check_patch.py; claim STAGEREG-188-2",
+  "other_inputs": "other_inputs.py (claim STAGEREG-188-2) and the reviewer's review_inputs.py (claim STAGEREG-188-4), both run by check_patch.py",
   "behaviour_changes": [
-    "All training weights zero: prepare now raises ValueError (mean is nan). It used to set the unweighted mean.",
-    "Weights whose shape does not fit the targets: prepare now raises the ValueError that the loss would raise in training."
+    "All training weights zero, or weights that cancel to zero: prepare now raises ValueError (mean is nan). It used to set the unweighted mean.",
+    "Weights whose shape does not fit the targets: prepare now raises ValueError. With the default loss, training raised the same error. With a user's own loss that averages over the outputs before weighting, such weights trained before and are now refused (review_inputs.py, line 14)."
   ],
   "limits": [
     "One platform, one Python version, CPU only.",
-    "No test and no example in the repository trains a variance stage with weights; the effect on a trained model was not measured.",
+    "No test and no example in the repository trains a variance stage with weights; the effect on a trained model was measured only on a six-row example (review_inputs.py, line 9).",
     "A nan residual in a row of weight 0 still raises, as before (0 * nan is nan, in the training loss too).",
-    "No second agent and no person has reviewed this."
+    "No person has reviewed this."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed, not reviewed"
+  "status": "fixed; reviewed by a second AI agent",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "already_fixed_upstream": "no: the issue is open with no linked branch or pull request, 0 pull requests are open, the newest commit on main is the recorded one, and no branch uses align_sample_weight in supervised_staged.py",
+    "corrected": [
+      "NOTE.md and result.json said weights that do not fit the targets raise 'the error that the loss would otherwise raise in training'. That is wrong for a user's own loss that averages over the outputs before weighting: it trained before the patch and prepare now refuses it. The fix was left as it is, because the issue asks for this helper; the case is now stated.",
+      "The issue page had not been read. It proposes this same fix, asks for tests of per-step and all-zero weights, which the patch lacked, and for the ResidualScale docstring. Two test cases and the docstring added. NOTE.md now says that the issue's author may want to do the work.",
+      "The suite had been run in part (440 of 712 test ids). It was run whole, before and after; outcomes.json, claim 3 and the tables now hold that run."
+    ],
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment from uv.lock (extras jax and plot, group dev)",
+    "reproduce": {
+      "without_patch": "exit 1, 3 FAIL lines of 3",
+      "with_patch": "exit 0, 3 ok lines of 3"
+    },
+    "extra_inputs": 14,
+    "extra_inputs_result": "review_inputs.py: 9 numbered inputs with one right answer, all right with the patch (7 of the 9 wrong without it); 5 more record behaviour",
+    "other_callers": "_mean_squared_residual has one caller, GammaVarianceStage.prepare. No example, guide or existing test gives that stage weights.",
+    "right_place": "Yes. The scale is computed only there, the helper is the one the losses and the posterior likelihood use, and the issue asks for this change in this function.",
+    "worth_sending": "Yes, but ask on the issue first: its author has sketched the same fix and may be writing it.",
+    "privacy": "no private detail found in the folder"
+  }
 }

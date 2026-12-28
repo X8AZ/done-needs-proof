@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T04:14:04+00:00",
+  "ran_at": "2026-12-28T05:55:25+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,17 +7,17 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/stagereg_188/claims.json",
-    "sha256": "c37aa0808fcf46544c7dc673d59cb5e075122aed90788ef5685fbf3d5a78080e"
+    "sha256": "b5e7a5ce99651ddb38305a5457b64d04b408fb1e33f6e3360e69db3835cecfcc"
   },
-  "tree": "git commit 09f11da79bfc, plus 5 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit f159cf447b18, plus 9 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
     "PASS": 3,
     "FAIL": 0,
-    "UNVERIFIED": 0
+    "UNVERIFIED": 1
   },
   "skipped_ids": [],
   "results": [
@@ -50,7 +50,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 15.9
+      "seconds": 52.8
     },
     {
       "id": "STAGEREG-188-2",
@@ -83,18 +83,18 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 56.2
+      "seconds": 132.5
     },
     {
       "id": "STAGEREG-188-3",
-      "claim": "In the recorded runs of part of the project's test suite (scope in result.json) no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the three new ids are the added regression tests (this recounts the record, it does not re-run the suite)",
       "cmd": "python compare.py",
       "expect_all": [
-        "before: 437 passed, 2 failed, 0 skipped, 0 xfailed, 0 xpassed",
-        "after: 438 passed, 2 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "before: 708 passed, 2 failed, 2 skipped, 0 xfailed, 0 xpassed",
+        "after: 711 passed, 2 failed, 2 skipped, 0 xfailed, 0 xpassed",
         "ids whose outcome changed: 0",
         "ids that disappeared: 0",
-        "new ids: tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight (passed)"
+        "new ids: tests/jax/test_supervised_staged.py::test_gamma_variance_stage_rejects_training_weights_that_are_all_zero (passed) tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_row] (passed) tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_step] (passed)"
       ],
       "control": {
         "file": "outcomes.json",
@@ -103,7 +103,7 @@
       },
       "author": "Claude Opus 5.6",
       "exit": 0,
-      "stdout_tail": "after: 438 passed, 2 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight (passed)",
+      "stdout_tail": "after: 711 passed, 2 failed, 2 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/jax/test_supervised_staged.py::test_gamma_variance_stage_rejects_training_weights_that_are_all_zero (passed) tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_row] (passed) tests/jax/test_supervised_staged.py::test_gamma_variance_stage_weights_the_residual_scale_by_sample_weight[per_step] (passed)",
       "stderr_tail": "",
       "control_run": {
         "broke": "'\"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residual\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests/jax/test_supervised_staged.py::test_gamma_variance_stage_sets_the_residual_scale_to_the_mean_squared_residual\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
@@ -113,6 +113,37 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "STAGEREG-188-4",
+      "claim": "The reviewer's inputs: with patch.diff every case with one right answer is right, including the variance learned in 100 epochs with and without padded rows; a custom loss whose weights fit it but not the targets trained before and now raises",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'stagereg @ git+https://github.com/GroupiSP/stagereg@5d1e4844d5d47257f2077073f77163e4bfc31287' --with jax==0.11.1 --with flax==0.12.9 --with optax==0.2.8 --with numpy==2.5.2 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL 3 one batch entirely padding: got 4052.0, expected 4.0",
+        "note 14 own loss, weights (B,T), targets (B,T,3): trained, scale 0.7986",
+        "after the patch: exit 0",
+        "ok   9 variance after 100 epochs, padded or not: got [0.00091 0.00107 0.00126], expected [0.00091 0.00107 0.00126]",
+        "note 14 own loss, weights (B,T), targets (B,T,3): ValueError: sample_weight must be broadcastable to the per-example loss shape."
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            total += float(jnp.sum(residuals * sample_weight))",
+        "replace": "+            total += float(jnp.sum(residuals))"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  note 11 all-zero training weights: ValueError: training squared residuals must have a positive finite mean, got nan.\n  note 12 weights 1 and -1: ValueError: training squared residuals must have a positive finite mean, got nan.\n  note 13 weights 2 and -1: 0.559999942779541\n  note 14 own loss, weights (B,T), targets (B,T,3): ValueError: sample_weight must be broadcastable to the per-example loss shape.",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            total += float(jnp.sum(residuals * sample_weight))' replaced by '+            total += float(jnp.sum(residuals))' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "UNVERIFIED",
+      "detail": "passes here, but review_inputs.py is not committed (untracked or git-ignored), so nobody else can re-run this",
+      "seconds": 103.4
     }
   ]
 }
