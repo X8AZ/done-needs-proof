@@ -195,6 +195,7 @@ def test_only_bugs_validated_by_the_cut_off_count(tmp_path, monkeypatch):
     assert M.in_time(rows, "held_back") == {"MADEUP__a", "MADEUP__b", "MADEUP__c"}
     monkeypatch.setattr(C, "TASKS", tmp_path)
     monkeypatch.setattr(describe, "pick", lambda *a: {"description_source": "issue"})
+    (tmp_path / "issues.coverage.jsonl").write_text("")
     for repo, used in (("pydata/xarray", {"MADEUP__a", "MADEUP__c"}), ("sympy/sympy", {"MADEUP__a", "MADEUP__b", "MADEUP__c"})):
         (tmp_path / f"{C.recipe_name(repo)}.tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         tasks, left_out = M.eligible([repo], "auto", {MODEL})
@@ -559,7 +560,7 @@ def test_the_whole_search_on_made_up_rows(tmp_path, monkeypatch, capsys, model):
         results.write_text("".join(json.dumps(r) + "\n" for r in made))
         return S.load_results([results], allow_made_up=True)
 
-    monkeypatch.setattr(G, "eligible", lambda split: (tasks, []))
+    monkeypatch.setattr(G, "eligible", lambda split: (tasks, {"left_out": []}))
     assert G.main(["0", "--dir", str(out), "--model", model]) == 0
     data = run(0)
     with pytest.raises(SystemExit, match="made-up"):                   # the builder's command line never takes made-up rows

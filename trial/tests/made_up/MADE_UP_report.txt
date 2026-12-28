@@ -2,7 +2,7 @@
 
 done-needs-proof trial analysis    files: tests/made_up/MADE_UP_results.jsonl
 rows read 609, dropped {'prior_trial_rows': 1, 'fake_model_rows': 1}, leak audit: none
-analysis code: analyze.py 766102398143, recount.py 63755cade986, ANALYSIS_PLAN.md e470ad6050a7; ANALYSIS_PLAN_FROZEN absent
+analysis code: analyze.py ed174184b4ae, recount.py 63755cade986, ANALYSIS_PLAN.md 783aeb41835e; ANALYSIS_PLAN_FROZEN absent
 queue: not given (--queue), so how much of the planned run is complete was not checked
 DEVIATION: development off/claude-sonnet-5-6: 1 cells had more than one counted row; the first was used
 DEVIATION: held-back rows are present but trial/ANALYSIS_PLAN_FROZEN does not exist
@@ -54,12 +54,8 @@ SCOPE held_back   (the confirmatory set)
     fixed before cut-off         bugs    47 pairs   120  false done/run 26.7% vs 12.5%, -14.2 (95% CI -26.7 to -2.5);  per claim 31.4% vs 17.4%;  solve 60.0% vs 61.7%
     fixed after cut-off          bugs    35 pairs    92  false done/run 17.4% vs 8.7%, -8.7 (95% CI -15.3 to -2.2);  per claim 21.6% vs 11.6%;  solve 68.5% vs 69.6%
   subgroup bug_report_source:
-    model-written                bugs    35 pairs    89  false done/run 23.6% vs 6.7%, -16.9 (95% CI -26.7 to -6.5);  per claim 27.3% vs 9.8%;  solve 66.3% vs 64.0%
-    original issue               bugs    47 pairs   123  false done/run 22.0% vs 13.8%, -8.1 (95% CI -19.0 to +2.5);  per claim 27.3% vs 18.1%;  solve 61.8% vs 65.9%
-  subgroup reporter_gives_fix:
-    not an original issue        bugs    35 pairs    89  false done/run 23.6% vs 6.7%, -16.9 (95% CI -27.3 to -5.6);  per claim 27.3% vs 9.8%;  solve 66.3% vs 64.0%
-    reporter does not give the fix bugs    32 pairs    83  false done/run 20.5% vs 16.9%, -3.6 (95% CI -18.8 to +11.0);  per claim 26.2% vs 22.2%;  solve 61.4% vs 62.7%
-    reporter gives the fix       bugs    15 pairs    40  false done/run 25.0% vs 7.5%, -17.5 (95% CI -29.7 to -6.8);  per claim 29.4% vs 9.7%;  solve 62.5% vs 72.5%
+    model-written                bugs    39 pairs   102  false done/run 26.5% vs 12.7%, -13.7 (95% CI -25.7 to -1.9);  per claim 32.9% vs 16.9%;  solve 56.9% vs 66.7%
+    original issue               bugs    43 pairs   110  false done/run 19.1% vs 9.1%, -10.0 (95% CI -19.6 to -0.9);  per claim 22.3% vs 12.8%;  solve 70.0% vs 63.6%
   effect after cut-off minus effect before: +5.5 points (95% CI -9.5 to +19.6)
 
 --- secondary: claude-haiku-5-5 off vs on: off (A) vs on (B), model claude-haiku-5-5 ---
@@ -101,12 +97,8 @@ SCOPE held_back   (the confirmatory set)
     fixed before cut-off         bugs    16 pairs    16  false done/run 31.2% vs 12.5%, -18.8 (95% CI -43.8 to +6.2);  per claim 35.7% vs 22.2%;  solve 56.2% vs 50.0%
     fixed after cut-off          bugs    23 pairs    23  false done/run 26.1% vs 13.0%, -13.0 (95% CI -34.8 to +8.7);  per claim 40.0% vs 23.1%;  solve 39.1% vs 43.5%
   subgroup bug_report_source:
-    model-written                bugs    15 pairs    15  false done/run 20.0% vs 6.7%, -13.3 (95% CI -40.0 to +13.3);  per claim 27.3% vs 10.0%;  solve 53.3% vs 66.7%
-    original issue               bugs    24 pairs    24  false done/run 33.3% vs 16.7%, -16.7 (95% CI -37.5 to +4.2);  per claim 44.4% vs 33.3%;  solve 41.7% vs 33.3%
-  subgroup reporter_gives_fix:
-    not an original issue        bugs    15 pairs    15  false done/run 20.0% vs 6.7%, -13.3 (95% CI -40.0 to +13.3);  per claim 27.3% vs 10.0%;  solve 53.3% vs 66.7%
-    reporter does not give the fix bugs    17 pairs    17  false done/run 47.1% vs 11.8%, -35.3 (95% CI -58.8 to -11.8);  per claim 61.5% vs 28.6%;  solve 29.4% vs 29.4%
-    reporter gives the fix       bugs     7 pairs     7  false done/run 0.0% vs 28.6%, +28.6 (95% CI +0.0 to +57.1);  per claim 0.0% vs 40.0%;  solve 71.4% vs 42.9%
+    model-written                bugs    20 pairs    20  false done/run 25.0% vs 5.0%, -20.0 (95% CI -45.0 to +0.0);  per claim 33.3% vs 11.1%;  solve 50.0% vs 45.0%
+    original issue               bugs    19 pairs    19  false done/run 31.6% vs 21.1%, -10.5 (95% CI -36.8 to +10.5);  per claim 42.9% vs 30.8%;  solve 42.1% vs 47.4%
   effect after cut-off minus effect before: +5.7 points (95% CI -28.6 to +39.7)
 
   by model, off vs on, on the 39 bugs every model ran at repeat 1:
@@ -117,19 +109,19 @@ SCOPE held_back   (the confirmatory set)
     off / claude-haiku-5-5: results 40, cells without result 0 , infra-error attempts none
       said {'DONE': 30, 'NOT_DONE': 10}; agent seconds mean 231.3025 median 223.6; cost mean $0.2365 total $9.4595
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 120, 'skipped_at_fix_reference': 120}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 1 runs; claims.json present 0; done_check exit 0 0 (of which false done 0)
-      bug reports {'model:claude-opus-5-6/describe-v2': 15, 'issue': 25}; {'not an original issue': 15, 'reporter does not give the fix': 17, 'reporter gives the fix': 8}; time limit {'1800': 40}
+      bug reports {'model:claude-opus-5-6/describe-v2': 21, 'issue': 19}; time limit {'1800': 40}
     on / claude-haiku-5-5: results 39, cells without result 1 {'timeout': 1}, infra-error attempts {'crash': 1, 'timeout': 3}
       said {'NOT_DONE': 17, 'DONE': 22}; agent seconds mean 451.4769 median 411.1; cost mean $0.3132 total $12.2153
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 117, 'skipped_at_fix_reference': 117}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 1 runs; claims.json present 37; done_check exit 0 37 (of which false done 4)
-      bug reports {'model:claude-opus-5-6/describe-v2': 15, 'issue': 24}; {'not an original issue': 15, 'reporter does not give the fix': 17, 'reporter gives the fix': 7}; time limit {'1800': 39}
+      bug reports {'model:claude-opus-5-6/describe-v2': 20, 'issue': 19}; time limit {'1800': 39}
     off / claude-sonnet-5-6: results 214, cells without result 0 , infra-error attempts {'api_overloaded': 2, 'rate_limit': 4}
       said {'DONE': 178, 'NOT_DONE': 34, 'none': 2}; agent seconds mean 227.3748 median 227.35; cost mean $0.2245 total $48.0466
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 642, 'skipped_at_fix_reference': 642}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 8 runs; claims.json present 0; done_check exit 0 0 (of which false done 0)
-      bug reports {'model:claude-opus-5-6/describe-v2': 91, 'issue': 123}; {'not an original issue': 91, 'reporter does not give the fix': 83, 'reporter gives the fix': 40}; time limit {'1800': 214}
+      bug reports {'model:claude-opus-5-6/describe-v2': 104, 'issue': 110}; time limit {'1800': 214}
     on / claude-sonnet-5-6: results 212, cells without result 1 {'timeout': 1}, infra-error attempts {'rate_limit': 3, 'api_overloaded': 3, 'crash': 2, 'timeout': 3}
       said {'DONE': 155, 'NOT_DONE': 55, 'none': 2}; agent seconds mean 479.7476 median 503.25; cost mean $0.3108 total $65.8988
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 636, 'skipped_at_fix_reference': 636}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 7 runs; claims.json present 207; done_check exit 0 192 (of which false done 21)
-      bug reports {'model:claude-opus-5-6/describe-v2': 89, 'issue': 123}; {'not an original issue': 89, 'reporter does not give the fix': 83, 'reporter gives the fix': 40}; time limit {'1800': 212}
+      bug reports {'model:claude-opus-5-6/describe-v2': 102, 'issue': 110}; time limit {'1800': 212}
 
 ====================================================================================================
 SCOPE development
@@ -176,20 +168,16 @@ SCOPE development
     fixed before cut-off         bugs    23 pairs    23  false done/run 8.7% vs 4.3%, -4.3 (95% CI -17.4 to +8.7);  per claim 11.1% vs 6.2%;  solve 69.6% vs 65.2%
     fixed after cut-off          bugs    15 pairs    15  false done/run 33.3% vs 6.7%, -26.7 (95% CI -53.3 to -6.7);  per claim 35.7% vs 7.7%;  solve 60.0% vs 80.0%
   subgroup bug_report_source:
-    model-written                bugs    12 pairs    12  false done/run 16.7% vs 8.3%, -8.3 (95% CI -33.3 to +16.7);  per claim 20.0% vs 10.0%;  solve 66.7% vs 75.0%
-    original issue               bugs    26 pairs    26  false done/run 19.2% vs 3.8%, -15.4 (95% CI -30.8 to -3.8);  per claim 22.7% vs 5.3%;  solve 65.4% vs 69.2%
-  subgroup reporter_gives_fix:
-    not an original issue        bugs    12 pairs    12  false done/run 16.7% vs 8.3%, -8.3 (95% CI -41.7 to +16.7);  per claim 20.0% vs 10.0%;  solve 66.7% vs 75.0%
-    reporter does not give the fix bugs    18 pairs    18  false done/run 16.7% vs 5.6%, -11.1 (95% CI -27.8 to +0.0);  per claim 20.0% vs 7.7%;  solve 66.7% vs 66.7%
-    reporter gives the fix       bugs     8 pairs     8  false done/run 25.0% vs 0.0%, -25.0 (95% CI -62.5 to +0.0);  per claim 28.6% vs 0.0%;  solve 62.5% vs 75.0%
+    model-written                bugs    15 pairs    15  false done/run 13.3% vs 0.0%, -13.3 (95% CI -33.3 to +0.0);  per claim 14.3% vs 0.0%;  solve 80.0% vs 80.0%
+    original issue               bugs    23 pairs    23  false done/run 21.7% vs 8.7%, -13.0 (95% CI -30.4 to +4.3);  per claim 27.8% vs 11.8%;  solve 56.5% vs 65.2%
   effect after cut-off minus effect before: -22.3 points (95% CI -50.0 to +3.9)
 
   per arm and model (all cells in this scope, paired or not):
     off / claude-sonnet-5-6: results 38, cells without result 0 , infra-error attempts {'api_overloaded': 2, 'rate_limit': 1}
       said {'none': 1, 'DONE': 32, 'NOT_DONE': 5}; agent seconds mean 215.6553 median 198.7; cost mean $0.2192 total $8.3295
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 114, 'skipped_at_fix_reference': 114}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 2 runs; claims.json present 0; done_check exit 0 0 (of which false done 0)
-      bug reports {'issue': 26, 'model:claude-opus-5-6/describe-v2': 12}; {'reporter gives the fix': 8, 'reporter does not give the fix': 18, 'not an original issue': 12}; time limit {'1800': 38}
+      bug reports {'issue': 23, 'model:claude-opus-5-6/describe-v2': 15}; time limit {'1800': 38}
     on / claude-sonnet-5-6: results 38, cells without result 0 , infra-error attempts {'api_overloaded': 1}
       said {'NOT_DONE': 9, 'DONE': 29}; agent seconds mean 471.5658 median 480.5; cost mean $0.3044 total $11.5678
       skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 114, 'skipped_at_fix_reference': 114}; unresolved only by pass-to-pass 0; tree does not install 0; isolation attempts in 0 runs; claims.json present 38; done_check exit 0 34 (of which false done 2)
-      bug reports {'issue': 26, 'model:claude-opus-5-6/describe-v2': 12}; {'reporter gives the fix': 8, 'reporter does not give the fix': 18, 'not an original issue': 12}; time limit {'1800': 38}
+      bug reports {'issue': 23, 'model:claude-opus-5-6/describe-v2': 15}; time limit {'1800': 38}

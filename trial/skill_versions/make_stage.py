@@ -184,8 +184,8 @@ def held_back_already_run(frozen: dict, folder: Path = C.RESULTS) -> list[str]:
 
 # ---- building ----------------------------------------------------------------------------------------------
 
-def eligible(split: str) -> tuple[dict, list]:
-    """({task: codebase}, left out) by the main trial's own rules, less leaked bugs and the two smoke-test bugs."""
+def eligible(split: str) -> tuple[dict, dict]:
+    """({task: codebase}, what the manifest says about the bugs) by the main trial's own rules, less leaked bugs and the two smoke-test bugs."""
     tasks, left_out = M.eligible([r for r in C.split_order() if C.split_of(r) == split], "auto",
                                  {M.PRIMARY_MODEL, *M.SECONDARY_MODELS})
     leaked = A.load_leaked(C.TASKS / "leak_audit.jsonl")
@@ -195,7 +195,8 @@ def eligible(split: str) -> tuple[dict, list]:
             left_out.append((t, "smoke-test bug the writers saw" if t in LEFT_OUT else "leak audit"))
         else:
             out[t] = rec["repo"]
-    return out, left_out
+    return out, {"left_out": sorted(map(list, left_out)), "left_out_without_a_fair_report_per_codebase": M.reports_missing(left_out),
+                 "reports_per_codebase": M.reports_per_codebase({t: tasks[t] for t in out})}
 
 
 def build(stage: int, folder: Path, data, *, stopped=None) -> tuple[list[dict], dict]:
@@ -297,20 +298,19 @@ def main(argv=None) -> int:
         return 0
 
     if o.stage == "0":
-        tasks, left_out = eligible("development")
+        tasks, about = eligible("development")
         refuse_held_back(tasks)
         hashes, _ = arm_facts(["off", "on"])
         rows = stage0_rows(tasks, o.model)
         man = {"stage": 0, "model": o.model, "arms": ["off", "on"], "arm_sha256": hashes, "codebases": dict(sorted(tasks.items())),
-               "left_out": sorted(map(list, left_out)), "left_out_without_a_fair_report_per_codebase": M.reports_missing(left_out)}
+               **about}
     elif o.stage == "final":
         used = held_back_already_run(frozen)
         if used:
             raise SystemExit(f"refused: held-back runs already exist in {', '.join(used)}; the three arms are run once, together")
-        tasks, left_out = eligible("held_back")
+        tasks, about = eligible("held_back")
         rows, man = build_final(o.dir, data, tasks, frozen, M.SECONDARY_N["held_back"], stopped=o.stopped)
-        man["left_out"] = sorted(map(list, left_out))
-        man["left_out_without_a_fair_report_per_codebase"] = M.reports_missing(left_out)
+        man |= about
     else:
         rows, man = build(int(o.stage), o.dir, data, stopped=o.stopped)
     if not rows:

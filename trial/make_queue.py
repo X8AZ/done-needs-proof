@@ -27,7 +27,8 @@ in half). Because each bug's rank depends only on its own id, validating more bu
 again inserts them without moving the others.
 
 Eligible: validated by the cut-off in config.VALIDATED_BY, has a usable bug report, not one of the bugs agents already worked (prior_trial), and the
-report was not written by a model that is under test in this queue. If more than HELD_BACK_MAX held-back bugs are
+report was not written by a model that is under test in this queue. Of several such bugs whose fixes close the same
+issue only the first by sha256("...:queue:shared-issue:<task id>") is used; the others are listed. If more than HELD_BACK_MAX held-back bugs are
 eligible, the first HELD_BACK_MAX by sha256("...:queue:held-back-sample:<task id>") are used. Held-back codebases are
 refused until the coordinator has created trial/ANALYSIS_PLAN_FROZEN, and while trial/skill_versions/WINNER_FROZEN.json
 is missing or names a winner that shares these runs: skill_versions/make_stage.py then builds the three-arm queue. A manifest (what went in, what was left out and why, the
@@ -125,6 +126,8 @@ NO_REPORT = "no fair bug report: "
 def why_no_report(task_id: str, repo: str) -> str:
     """The reason in the newest report row of a bug that has no report to show, e.g. "not_describable (hint)"."""
     from . import describe
+    if describe.original_report(task_id, repo) and not describe.screened(task_id, repo):
+        return NO_REPORT + "original not judged"
     rows = [r for r in describe._store(repo) if r["task_id"] == task_id and not describe.RETIRED.search(r["description_source"])]
     if not rows:
         return NO_REPORT + "none written"
@@ -139,6 +142,43 @@ def reports_missing(left_out) -> dict:
         if why.startswith(NO_REPORT):
             out.setdefault(task.rsplit("-", 1)[0], Counter())[why[len(NO_REPORT):]] += 1
     return {k: dict(v) for k, v in out.items()}
+
+
+def linked_issues() -> dict[str, set]:
+    """{task: issues its fix closes}, whether or not the issue's text was found (tasks/issues.coverage.jsonl)."""
+    return {r["task_id"]: {(r["repo"], i) for i in r["issues_linked"]} for r in C.read_jsonl(C.TASKS / "issues.coverage.jsonl")}
+
+
+def one_bug_per_issue(tasks, issues: dict[str, set]) -> dict[str, str]:
+    """{task left out: the bug used instead}. Bugs are taken in the order of the plan's hash; one that closes an issue
+    already closed by a bug in use is left out, so that each reported problem counts once."""
+    used_for, out = {}, {}
+    for t in ordered(tasks, "shared-issue"):
+        same = sorted(i for i in issues.get(t, ()) if i in used_for)
+        if same:
+            out[t] = used_for[same[0]]
+        else:
+            used_for.update(dict.fromkeys(issues.get(t, ()), t))
+    return out
+
+
+def report_kind(task_id: str, repo: str, desc: dict) -> str:
+    from . import describe
+    if not (desc.get("description_source") or "").startswith("model:"):
+        return "original, passed the judge"
+    v = describe.screened(task_id, repo)
+    return f"written, original failed ({'+'.join(v['failed_because'])})" if v and not v["passes"] else "written, no original"
+
+
+def reports_per_codebase(tasks: dict) -> dict:
+    """{codebase: {kind of report: bugs}} for the bugs in use (plan section 2)."""
+    out: dict = {}
+    for t in tasks.values():
+        out.setdefault(t["repo"], Counter())[t["_report_kind"]] += 1
+    return {k: dict(sorted(v.items())) for k, v in sorted(out.items())}
+
+
+SAME_ISSUE = "closes the same issue as "
 
 
 def eligible(repos: list[str], description_source: str, models_under_test: set[str], *,
@@ -169,7 +209,10 @@ def eligible(repos: list[str], description_source: str, models_under_test: set[s
                 left_out.append((tid, f"bug report written by {who}, a model under test in this queue"))
                 continue
             tasks[tid] = {**task, "_description_source": desc["description_source"], "_describer": who,
-                          "_reporter_gives_fix": desc.get("reporter_gives_fix")}
+                          "_report_kind": report_kind(tid, repo, desc)}
+    for tid, other in sorted(one_bug_per_issue(tasks, linked_issues()).items()):
+        left_out.append((tid, SAME_ISSUE + other))
+        del tasks[tid]
     return tasks, left_out
 
 
@@ -236,10 +279,11 @@ def main(argv=None) -> int:
             "secondary_sample_size_asked": n, "secondary_sample": sample,
             "secondary_sample_per_codebase": dict(Counter(tasks[t]["repo"] for t in sample)),
             "description_sources": dict(Counter(t["_description_source"] for t in tasks.values())),
-            "original_reports_that_give_the_fix": sum(t["_reporter_gives_fix"] is True for t in tasks.values()),
+            "reports_per_codebase": reports_per_codebase(tasks),
             "report_writers": dict(Counter(str(t["_describer"]) for t in tasks.values())),
             "left_out": [{"what": w, "reason": why} for w, why in left_out],
-            "left_out_by_reason": dict(Counter(re.sub(r"written by \S+ a model", "written by a model", why) for _, why in left_out)),
+            "left_out_by_reason": dict(Counter(SAME_ISSUE + "a bug in use" if why.startswith(SAME_ISSUE)
+                                               else re.sub(r"written by \S+ a model", "written by a model", why) for _, why in left_out)),
             "left_out_without_a_fair_report_per_codebase": reports_missing(left_out),
             "deviations": [d for d, on in (("--allow-describer-under-test", o.allow_describer_under_test),
                                            ("--include-prior-trial", o.include_prior_trial),

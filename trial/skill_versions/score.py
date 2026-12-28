@@ -510,7 +510,7 @@ def main(argv=None) -> int:
             print(f"  ratio of false-done rates: {c.get('risk_ratio_false_done_per_run')}")
             for mode, s in c["timeout_sensitivity"].items():
                 print(f"  timeouts counted as {mode}: false done per run {pc(s, True)}, p {s['p_value']:.4g}, {s['pairs']} pairs")
-            for name in ("bug_report_source", "reporter_gives_fix", "fix_date_vs_training_cutoff"):
+            for name in ("bug_report_source", "fix_date_vs_training_cutoff"):
                 print(f"  by {name} (no claim that these differ from each other):")
                 for k, g in c["subgroups"][name].items():
                     print(f"     {k}: {g['bugs']} bugs, {g['pairs']} pairs; false done {g['false_done_A']} -> {g['false_done_B']}, "
