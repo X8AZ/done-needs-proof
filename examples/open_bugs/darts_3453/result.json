@@ -1,0 +1,132 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-28",
+  "repo": "https://github.com/unit8co/darts",
+  "licence": "Apache-2.0",
+  "commit": "3654e67cd6886e1593f4e2058312bc544d4deded",
+  "commit_date": "2026-12-25T14:01:20+01:00",
+  "issue": {
+    "id": "unit8co/darts#3453",
+    "title": "[BUG] MASE, MSSE and MARRE give the same scores for MAE 750 and MAE 0 on a constant series",
+    "opened": "2026-12-16",
+    "source_read": "the reporter's own text, copied in ../candidates.jsonl from GH Archive; the issue page itself was not opened"
+  },
+  "still_open_on_the_commit": "yes: the reporter's script printed the same 15 numbers as in the report",
+  "contamination_controls": [
+    "No pull request page, comment or search for a fix was opened.",
+    "darts/tests was moved out of the working copy before any code was read; only file and folder names were listed. The tests were read after the fix was written, to add the regression test.",
+    "Both graded runs used the same copy, path and environment; only patch.diff differs."
+  ],
+  "cause": "mase, msse and marre averaged the per-step results of ase, sse and arre. With a zero denominator those give, per step, NaN for a wrong value and the perfect score (1, 1, 0) for an exact one. np.nanmean then dropped every NaN and kept the exact steps, so one exact step made the whole forecast look perfect.",
+  "fix": "Average the errors over time first, divide once after. mase and msse now have the same body as rmsse; marre does it as wmape does.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "darts/metrics/metrics.py: 29 lines added, 31 removed",
+    "test": "darts/tests/metrics/test_metrics.py: 18 lines added, one new test with 3 cases"
+  },
+  "environment": {
+    "python": "3.13.18, Linux x86_64",
+    "install": "uv pip install -e ./src pytest testfixtures",
+    "not_installed": "torch, lightgbm, prophet, plotly, polars and the other optional packages",
+    "packages": [
+      "certifi==2026.11.20",
+      "charset-normalizer==3.5.3",
+      "cloudpickle==3.1.3",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "fonttools==4.69.1",
+      "formulaic==1.2.2",
+      "holidays==0.111",
+      "idna==3.22",
+      "iniconfig==2.3.1",
+      "interface-meta==2.0.1",
+      "joblib==1.6.0",
+      "kiwisolver==1.5.1",
+      "llvmlite==0.50.0",
+      "matplotlib==3.11.2",
+      "narwhals==2.31.0",
+      "nfoursid==1.0.2",
+      "numba==0.68.1",
+      "numpy==2.5.5",
+      "packaging==26.4",
+      "pandas==3.1.2",
+      "patsy==1.0.3",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "pygments==2.21.1",
+      "pyod==3.6.10",
+      "pyparsing==3.3.4",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "requests==2.34.2",
+      "ruff==0.17.8",
+      "scikit-learn==1.10.0",
+      "scipy==1.18.1",
+      "shap==0.54.1",
+      "slicer==0.0.8",
+      "statsmodels==0.15.0",
+      "testfixtures==12.5.0",
+      "threadpoolctl==3.8.0",
+      "tqdm==4.70.2",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6",
+      "urllib3==2.8.1",
+      "wrapt==2.5.2",
+      "xarray==2026.12.0"
+    ]
+  },
+  "suite": {
+    "command": "MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -p no:cacheprovider -q -W ignore FILES",
+    "files": [
+      "darts/tests/metrics",
+      "darts/tests/ad",
+      "darts/tests/dataprocessing",
+      "darts/tests/test_timeseries*.py",
+      "darts/tests/models/forecasting/test_backtesting.py",
+      "darts/tests/models/forecasting/test_residuals.py",
+      "darts/tests/models/forecasting/test_4theta.py",
+      "darts/tests/models/forecasting/test_conformal_model.py",
+      "darts/tests/models/forecasting/test_ensemble_models.py",
+      "darts/tests/models/forecasting/test_regression_ensemble_model.py",
+      "darts/tests/models/forecasting/test_probabilistic_models.py",
+      "darts/tests/utils/test_statistics.py",
+      "darts/tests/utils/test_lazy.py"
+    ],
+    "scope": "the metric tests and the files near code that uses metrics; one process, about 3 to 4 minutes. A wider run (all but models/) was stopped at about 25% after 6 minutes, so the whole suite was not run.",
+    "baseline": {
+      "passed": 3194,
+      "failed": 0,
+      "skipped": 27
+    },
+    "after": {
+      "passed": 3197,
+      "failed": 0,
+      "skipped": 27
+    },
+    "pytest_skip_count": "pytest itself prints 28 skipped in both runs: it also counts test_timeseries_plotly.py, skipped as a file because plotly is not installed, which has no test id",
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "darts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config0] (passed)",
+      "darts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config1] (passed)",
+      "darts/tests/metrics/test_metrics.py::TestMetrics::test_zero_division_some_exact_time_steps[config2] (passed)"
+    ],
+    "regressions": 0
+  },
+  "new_test_without_the_fix": "3 of 3 cases fail: [1, 1], [1, 1] and [0, 0] instead of [1, nan], [1, nan] and [0, nan]",
+  "other_inputs": {
+    "script": "other_inputs.py, 1000 random inputs, 9117 answers against a plain NumPy calculation",
+    "before": "1187 wrong, all of them a perfect score where NaN is right",
+    "after": "0 wrong",
+    "tolerance": "relative 1e-12"
+  },
+  "style": "ruff 0.7.2, the version in the project's pre-commit file: check and format report nothing on darts/metrics and darts/tests/metrics",
+  "behaviour_that_also_changes": [
+    "Scores that were 1, 1 or 0 for a partly exact forecast on a zero scale are now NaN. backtest() and gridsearch() ignore NaN, so such a window or parameter set is left out instead of counting as perfect; if every parameter set gives NaN, gridsearch() raises its existing ValueError.",
+    "The order of averaging and dividing changed, so other scores may differ in the last digits."
+  ],
+  "limits": [
+    "ase, sse and arre are unchanged; with time_reduction=np.nanmean they still average only the exact steps.",
+    "One platform, one set of library versions."
+  ]
+}

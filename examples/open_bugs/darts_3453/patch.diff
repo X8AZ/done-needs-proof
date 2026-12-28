@@ -1,0 +1,116 @@
+diff --git a/darts/metrics/metrics.py b/darts/metrics/metrics.py
+index 9995e09..2eba04b 100644
+--- a/darts/metrics/metrics.py
++++ b/darts/metrics/metrics.py
+@@ -649,18 +649,14 @@ def mase(
+     ----------
+     .. [1] https://www.pmorgan.com.au/tutorials/mae%2C-mape%2C-mase-and-the-scaled-rmse/
+     """
+-    return np.nanmean(
+-        _get_wrapped_metric(ase)(
+-            actual_series,
+-            pred_series,
+-            insample,
+-            m=m,
+-            intersect=intersect,
+-            q=q,
+-            zero_division=zero_division,
+-        ),
+-        axis=TIME_AX,
++    error_scale = _get_error_scale(insample, pred_series, m=m, metric="mae")
++    errors = _get_wrapped_metric(mae)(
++        actual_series,
++        pred_series,
++        intersect,
++        q=q,
+     )
++    return _safe_divide(errors, error_scale, zero_division=zero_division)
+ 
+ 
+ @multi_ts_support
+@@ -1095,18 +1091,14 @@ def msse(
+     ----------
+     .. [1] https://www.pmorgan.com.au/tutorials/mae%2C-mape%2C-mase-and-the-scaled-rmse/
+     """
+-    return np.nanmean(
+-        _get_wrapped_metric(sse)(
+-            actual_series,
+-            pred_series,
+-            insample,
+-            m=m,
+-            intersect=intersect,
+-            q=q,
+-            zero_division=zero_division,
+-        ),
+-        axis=TIME_AX,
++    error_scale = _get_error_scale(insample, pred_series, m=m, metric="mse")
++    errors = _get_wrapped_metric(mse)(
++        actual_series,
++        pred_series,
++        intersect,
++        q=q,
+     )
++    return _safe_divide(errors, error_scale, zero_division=zero_division)
+ 
+ 
+ @multi_ts_support
+@@ -2412,15 +2404,21 @@ def marre(
+     list[np.ndarray]
+         Same as for type `np.ndarray` but for a sequence of series.
+     """
+-    return np.nanmean(
+-        _get_wrapped_metric(arre)(
+-            actual_series,
+-            pred_series,
+-            intersect,
+-            q=q,
+-            zero_division=zero_division,
+-        ),
+-        axis=TIME_AX,
++    y_true, y_pred = _get_values_or_raise(
++        actual_series,
++        pred_series,
++        intersect,
++        remove_nan_union=True,
++        q=q,
++    )
++    y_max, y_min = np.nanmax(y_true, axis=TIME_AX), np.nanmin(y_true, axis=TIME_AX)
++    return 100.0 * _safe_divide(
++        np.nanmean(np.abs(y_true - y_pred), axis=TIME_AX),
++        y_max - y_min,
++        zero_division=zero_division,
++        zero_fill=0.0,
++        strict_zero=True,
++        metric_type="percentage",
+     )
+ 
+ 
+diff --git a/darts/tests/metrics/test_metrics.py b/darts/tests/metrics/test_metrics.py
+index 80d835e..de0e909 100644
+--- a/darts/tests/metrics/test_metrics.py
++++ b/darts/tests/metrics/test_metrics.py
+@@ -1609,6 +1609,24 @@ class TestMetrics:
+         np.testing.assert_array_equal(result.ravel(), [0.0, np.nan, 0.0, np.nan])
+         caplog.clear()
+ 
++    @pytest.mark.parametrize(
++        "config",
++        [(metrics.mase, 1.0), (metrics.msse, 1.0), (metrics.marre, 0.0)],
++    )
++    def test_zero_division_some_exact_time_steps(self, config):
++        """With a zero denominator, a forecast that is exact at only some time steps
++        is not a perfect forecast: the time-aggregated metric is NaN."""
++        metric, perfect_score = config
++        series = TimeSeries.from_values(np.full((8, 2), 2.0))
++        insample, actual = series[:4], series[4:]
++        # first component is always exact, second only at the first time step
++        pred = actual.with_values(
++            np.array([[2.0, 2.0], [2.0, 5.0], [2.0, 5.0], [2.0, 5.0]])
++        )
++        kwargs = {} if metric is metrics.marre else {"insample": insample}
++        result = metric(actual, pred, component_reduction=None, **kwargs)
++        np.testing.assert_array_equal(result, [perfect_score, np.nan])
++
+     @pytest.mark.parametrize(
+         "metric",
+         [
