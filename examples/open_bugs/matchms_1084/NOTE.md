@@ -11,6 +11,7 @@ a collection of two spectra with three peaks each.
 |---|---|---|---|
 | `n_max=0` (the report) | `ValueError` | **peak counts `[0, 0]`** | the same `ValueError` |
 | `n_max=0` in `SpectraProcessor.process_collection` | `ValueError` | **`[0, 0]`** | the same `ValueError` |
+| `matchms filter run` with `n_max=0` | - | **exit 0, writes a file without peaks** | exit 1, no file |
 | `n_max=-1` | `ValueError: n_max must be ...` | another `ValueError`, about `k_per_row` | the same `ValueError` |
 | `n_required=-1` | `ValueError` | accepted, `[3, 3]` | the same `ValueError` |
 | `n_max=1`, `n_max=2`, defaults | 1, 2, 3 peaks | the same | the same |
@@ -41,8 +42,13 @@ this way. It changes one source file, and adds one parametrized test and one cha
 
 ## What to know before merging
 
-- **Calls that used to work on a collection and now raise:** `n_max` below 1, `n_required` below 0, and `n_max` given as
-  text. `n_max="2"` was accepted by accident; it now raises the `TypeError` that a single spectrum raises.
+- **Calls that used to work on a collection and now raise:** `n_max` below 1, `n_required` below 0, and two kinds of value
+  that were accepted by accident and that a single spectrum refuses with the same error:
+  - text, such as `n_max="2"`: `TypeError`. A workflow file with `n_max: 1e3` is a case, because PyYAML reads `1e3` as text;
+  - an array with one `n_max` or `n_required` per spectrum: `ValueError` about the truth value of an array. This worked
+    on a collection, but is not documented and has no test. If you want to keep it, the check needs `np.any(...)`.
+- On the command line, `matchms filter run` reports "An unexpected internal error occurred" and does not name `n_max`. It
+  does that for every filter that refuses a value (`select_by_mz` with `mz_from` above `mz_to`, for example).
 - `n_max=0` together with an `n_required` that no spectrum meets returned `None`; it now raises.
 - **A similar difference remains.** `ratio_desired=0` empties a collection but leaves a single spectrum unchanged. The
   report does not mention it and the documentation does not say which is right, so the patch leaves it alone.
@@ -52,8 +58,12 @@ this way. It changes one source file, and adds one parametrized test and one cha
 - Before this patch no test passed a bad `n_max` or `n_required`, so the unchanged results show that nothing else broke,
   not that the fix is right. The table above and the new test show that.
 - One platform and one Python version.
-- We worked from a summary of the issue made by a page-reading model, not from the issue page.
-- No person has reviewed this.
+- We read the issue through a page-reading model, not word for word. The patch was written from a summary that did not
+  record a suggested fix. The reviewer's reading has one: the same two checks for collections, and a test of a bad value for
+  both. The patch does that.
+- No person has reviewed this. A second AI agent re-ran everything in a fresh clone, tried 25 more inputs
+  (`python check_patch.py review_inputs.py` in the environment above, output in `review_inputs.txt`), left the patch as
+  it was and corrected this note.
 
 ## Who wrote it, and the project's rules
 
@@ -62,8 +72,8 @@ An AI (Claude Opus 5.6) wrote the patch, the test and this note. Nothing has bee
 We found no rule on AI-written patches in `CONTRIBUTING.md` or `AGENTS.md`; the second holds instructions for coding
 agents. They ask for:
 
-- an issue first, and "some kind of consensus" on it before work starts. **Not done:** #1084 is the issue, but we do not
-  know whether a maintainer has agreed. **The reporter offered to send a fix**, so ask there first;
+- an issue first, and "some kind of consensus" on it before work starts. **Not done:** #1084 is the issue, but we saw
+  no reply from a maintainer on 28 December 2026. **The reporter offered to send a fix**, so ask there first;
 - a small change with a test and a line in `CHANGELOG.md`. Done;
 - tests and linter passing. `ruff` reports nothing on the two changed Python files, at the locked version and at the
   `pre-commit` version. `pre-commit` itself was not run, and the tests have the five network failures above.

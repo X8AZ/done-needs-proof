@@ -154,14 +154,66 @@
   "behaviour_changes": [
     "n_max < 1 or n_required < 0 on a collection now raises ValueError.",
     "n_max given as text on a collection now raises TypeError, as for a spectrum; it was accepted before.",
-    "n_max=0 with an n_required that no spectrum meets returned None; it now raises."
+    "n_max=0 with an n_required that no spectrum meets returned None; it now raises.",
+    "Found in review: an array with one n_max or n_required per spectrum worked on a collection by accident (not documented, no test); it now raises ValueError, as for a spectrum.",
+    "Found in review: `matchms filter run` with n_max=0 wrote a file without peaks and exited 0; it now exits 1 and writes no file."
   ],
   "left_alone": "ratio_desired=0 (or below) empties a collection and leaves a single spectrum unchanged; not in the report, and the documentation does not define it.",
   "limits": [
     "One platform, one Python version.",
     "The documentation was not built.",
-    "No person and no second agent has reviewed this."
+    "No person has reviewed this. A second AI agent has; see review."
   ],
   "nothing_sent_upstream": true,
-  "status": "fixed; not reviewed"
+  "status": "fixed; reviewed by a second agent, which left the patch as it was and corrected NOTE.md",
+  "review": {
+    "by": "a second AI agent (claude-opus-5-6) that did not write the patch",
+    "ran_at": "2026-12-28 UTC",
+    "verdict": "corrected",
+    "corrected": [
+      "patch.diff: unchanged.",
+      "NOTE.md's list of calls that used to work on a collection and now raise left out arrays with one value per spectrum. Added, with the 'n_max: 1e3' in a workflow file case of text values.",
+      "NOTE.md did not mention the command line (`matchms filter run`), which is also affected by the bug and the fix. Added.",
+      "NOTE.md did not say what the issue suggests. Added; the patch does it."
+    ],
+    "issue_page": "Read through a page-reading model on 2026-12-28: open, no reply from a maintainer visible, no linked branch or pull request. The reporter offers a small pull request. None of the 11 open pull requests listed is about this function. The recorded commit is still the tip of master, and no commit message on any branch mentions 1084.",
+    "setup": "fresh clone at the recorded commit, fresh Python 3.13 environment with the recorded package versions",
+    "reproduce": {
+      "without_patch": "exit 1",
+      "with_patch": "exit 0"
+    },
+    "regression_test": {
+      "without_source_change": "the 2 collection ids fail, the other 28 tests in the file pass",
+      "with_patch": "30 passed"
+    },
+    "suite": {
+      "before": {
+        "passed": 4069,
+        "failed": 5,
+        "skipped": 2
+      },
+      "after": {
+        "passed": 4073,
+        "failed": 5,
+        "skipped": 2
+      },
+      "compared_with_outcomes_json": "the same outcome for every test id, before and after",
+      "how": "same command as above, with a no_retry_wait plugin rewritten from its description, since the first one was not kept in this folder"
+    },
+    "lint": "ruff 0.17.5 check and format --check: nothing to report on the two changed Python files",
+    "extra_inputs": {
+      "script": "review_inputs.py",
+      "output": "review_inputs.txt",
+      "count": 25,
+      "result": "17 judged against the same spectra one by one: 10 differ without the patch, none with it. 8 are recorded, not judged. One more line is a control with another filter."
+    },
+    "other_callers": "No code in matchms passes an invalid value: the only fixed use is n_max=500 in default_pipelines.py. SpectraProcessor.process_collection and through it `matchms filter run` pass on what the user gives. The one other test that names the filter only checks its place in the filter order.",
+    "right_place": "Yes. The docstring states the limit, the single-spectrum path already enforces it, and three sibling filters share a _validate_... helper between both paths in the same way.",
+    "remaining_differences": "Not made by the patch: n_max=2.7 works on a collection and raises TypeError on a spectrum with enough peaks; n_max=nan raises different errors; ratio_desired=0 is in NOTE.md.",
+    "not_done": [
+      "The tests that need chemap were not run.",
+      "The documentation was not built.",
+      "The issue was read through a page-reading model, not word for word."
+    ]
+  }
 }

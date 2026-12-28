@@ -1,0 +1,54 @@
+before the patch: exit 1
+  FAIL n_max=False: collection [0, 0, 0] | one by one ValueError: n_max must be an integer >= 1.
+  ok   n_max=True: collection [1, 1, 1] | one by one [1, 1, 1]
+  FAIL n_max=0.5: collection [0, 0, 0] | one by one ValueError: n_max must be an integer >= 1.
+  FAIL n_max=numpy.int64(0): collection [0, 0, 0] | one by one ValueError: n_max must be an integer >= 1.
+  ok   n_max=numpy.int64(2): collection [1, 2, 2] | one by one [1, 2, 2]
+  FAIL n_max=-inf: collection ValueError: k_per_row values must be non-negative. | one by one ValueError: n_max must be an integer >= 1.
+  ok   n_max=4: collection [1, 3, 4] | one by one [1, 3, 4]
+  ok   positional (2, 4): collection [3, 4] | one by one [3, 4]
+  FAIL positional (0, 0): collection [0, 0, 0] | one by one ValueError: n_max must be an integer >= 1.
+  FAIL n_required=-1, n_max=0: collection [0, 0, 0] | one by one ValueError: n_required must be an integer >= 0.
+  ok   n_required=5, n_max=2: collection [2] | one by one [2]
+  ok   n_required=7, more than any has: collection None | one by one None
+  ok   n_required=2, ratio_desired=0.01: collection [3, 3] | one by one [3, 3]
+  FAIL n_max=0, clone=None: collection [0, 0, 0] | one by one ValueError: n_max must be an integer >= 1.
+  FAIL one spectrum without peaks, n_max=0: collection [0, 0] | one by one ValueError: n_max must be an integer >= 1.
+  FAIL n_max=None: collection ValueError: k_per_row values must be non-negative. | one by one TypeError: '<' not supported between instances of 'NoneType' and 'int'
+  FAIL n_required=None: collection TypeError: '>=' not supported between instances of 'int' and 'NoneType' | one by one TypeError: '<' not supported between instances of 'NoneType' and 'int'
+  note n_max=2.7: collection [1, 2, 2] | one by one TypeError: slice indices must be integers or None or have an __index__ 
+  note n_max=nan: collection ValueError: k_per_row values must be non-negative. | one by one TypeError: slice indices must be integers or None or have an __index__ 
+  note one n_max per spectrum, array [1, 2, 3]: collection [1, 2, 3] | one by one ValueError: The truth value of an array with more than one element is am
+  note one n_required per spectrum, array [0, 4, 4]: collection [1, 6] | one by one ValueError: The truth value of an array with more than one element is am
+  note 'n_max: 1e3' in YAML is '1e3'; process_collection: [1, 3, 6]
+  note matchms filter run, reduce_to_number_of_peaks n_max=0: exit 0, a file with 0 peaks, error: None
+  note matchms filter run, reduce_to_number_of_peaks n_max=2: exit 0, a file with 2 peaks, error: None
+  note matchms filter run, reduce_to_number_of_peaks n_max=1e3: exit 0, a file with 3 peaks, error: None
+  note matchms filter run, select_by_mz mz_from=500 mz_to=10: exit 1, no file, error: An unexpected internal error occurred.
+after the patch: exit 0
+  ok   n_max=False: collection ValueError: n_max must be an integer >= 1. | one by one ValueError: n_max must be an integer >= 1.
+  ok   n_max=True: collection [1, 1, 1] | one by one [1, 1, 1]
+  ok   n_max=0.5: collection ValueError: n_max must be an integer >= 1. | one by one ValueError: n_max must be an integer >= 1.
+  ok   n_max=numpy.int64(0): collection ValueError: n_max must be an integer >= 1. | one by one ValueError: n_max must be an integer >= 1.
+  ok   n_max=numpy.int64(2): collection [1, 2, 2] | one by one [1, 2, 2]
+  ok   n_max=-inf: collection ValueError: n_max must be an integer >= 1. | one by one ValueError: n_max must be an integer >= 1.
+  ok   n_max=4: collection [1, 3, 4] | one by one [1, 3, 4]
+  ok   positional (2, 4): collection [3, 4] | one by one [3, 4]
+  ok   positional (0, 0): collection ValueError: n_max must be an integer >= 1. | one by one ValueError: n_max must be an integer >= 1.
+  ok   n_required=-1, n_max=0: collection ValueError: n_required must be an integer >= 0. | one by one ValueError: n_required must be an integer >= 0.
+  ok   n_required=5, n_max=2: collection [2] | one by one [2]
+  ok   n_required=7, more than any has: collection None | one by one None
+  ok   n_required=2, ratio_desired=0.01: collection [3, 3] | one by one [3, 3]
+  ok   n_max=0, clone=None: collection ValueError: n_max must be an integer >= 1. | one by one ValueError: n_max must be an integer >= 1.
+  ok   one spectrum without peaks, n_max=0: collection ValueError: n_max must be an integer >= 1. | one by one ValueError: n_max must be an integer >= 1.
+  ok   n_max=None: collection TypeError: '<' not supported between instances of 'NoneType' and 'int' | one by one TypeError: '<' not supported between instances of 'NoneType' and 'int'
+  ok   n_required=None: collection TypeError: '<' not supported between instances of 'NoneType' and 'int' | one by one TypeError: '<' not supported between instances of 'NoneType' and 'int'
+  note n_max=2.7: collection [1, 2, 2] | one by one TypeError: slice indices must be integers or None or have an __index__ 
+  note n_max=nan: collection ValueError: k_per_row values must be non-negative. | one by one TypeError: slice indices must be integers or None or have an __index__ 
+  note one n_max per spectrum, array [1, 2, 3]: collection ValueError: The truth value of an array with more than one element is am | one by one ValueError: The truth value of an array with more than one element is am
+  note one n_required per spectrum, array [0, 4, 4]: collection ValueError: The truth value of an array with more than one element is am | one by one ValueError: The truth value of an array with more than one element is am
+  note 'n_max: 1e3' in YAML is '1e3'; process_collection: TypeError: '<' not supported between instances of 'str' and 'int'
+  note matchms filter run, reduce_to_number_of_peaks n_max=0: exit 1, no file, error: An unexpected internal error occurred.
+  note matchms filter run, reduce_to_number_of_peaks n_max=2: exit 0, a file with 2 peaks, error: None
+  note matchms filter run, reduce_to_number_of_peaks n_max=1e3: exit 0, a file with 3 peaks, error: None
+  note matchms filter run, select_by_mz mz_from=500 mz_to=10: exit 1, no file, error: An unexpected internal error occurred.

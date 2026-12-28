@@ -41,6 +41,26 @@
         "replace": "\"tests/filtering/test_reduce_to_number_of_peaks.py::test_reduce_to_number_of_peaks_n_max_4[collection]\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MATCHMS-1084-3",
+      "claim": "On 17 further inputs a collection does what the same spectra do one by one once patch.diff is applied; without it 10 of them differ. The command line then refuses n_max=0 instead of writing a file without peaks",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'matchms @ git+https://github.com/matchms/matchms@025630587d917434cd641d1fd2cebf4adb36e368' --with numpy==2.4.6 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL n_max=0.5: collection [0, 0, 0] | one by one ValueError: n_max must be an integer >= 1.",
+        "note matchms filter run, reduce_to_number_of_peaks n_max=0: exit 0, a file with 0 peaks, error: None",
+        "after the patch: exit 0",
+        "ok   n_max=0.5: collection ValueError: n_max must be an integer >= 1. | one by one ValueError: n_max must be an integer >= 1.",
+        "note matchms filter run, reduce_to_number_of_peaks n_max=0: exit 1, no file, error: An unexpected internal error occurred."
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    if n_max < 1:",
+        "replace": "+    if n_max < 0:"
+      },
+      "author": "Claude Opus 5.6 (second agent)"
     }
   ]
 }
