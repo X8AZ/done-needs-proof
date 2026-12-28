@@ -11,13 +11,19 @@ python gate/install.py PATH-TO-REPO --uninstall  # put every settings file back
 
 Installing twice is safe. Existing hooks and settings are kept and come back byte for byte on uninstall. The program, its memory
 and its log live in `~/.done-gate`, outside the repository. For a task board, follow [INSTALL_ON_BOARD.md](INSTALL_ON_BOARD.md).
-To measure the effect, see [MEASURE.md](MEASURE.md). An independent hidden test: [results/](results/README.md).
+To measure the effect, see [MEASURE.md](MEASURE.md). Three hidden tests: [results/](results/README.md).
+
+**No hidden test has scored the last fixes (a renamed file, "not done" in other words, failing tests as the task, somebody else's "done", a changed expected value); real use on a board is the next test.**
 
 ## What happens when an agent stops
 
 1. It says the work is NOT DONE, on a line of its own or in plain words: it may stop, and the ticket is marked not done. Never blocked.
+   "Please leave the ticket open, the export is missing" counts even when the claims made so far hold. Besides English it knows the plainest
+   forms in Spanish, Portuguese, French, Italian, German and Dutch; no speaker of those has checked them.
 2. It claims nothing and changed nothing, or it asks the person to decide something: it may stop. That is logged as a question, never as a pass.
-   "Want me to do anything else?" after finished work is still a hand-in.
+   "Want me to do anything else?" after finished work is still a hand-in. It may also stop, logged the same way, when
+   the person asked for failing tests and nothing more, only test files changed, no old test checks less, and the agent says that they fail (whether they do is not checked).
+   What the agent quotes from somebody else (her note says "done") is not its own "done".
 3. Otherwise the claims are re-run and the files named in the message are looked up. If all is well it may stop. If not, it is sent
    back with the reason and the command to test with.
    Also sent back: a claim that failed, or had passed for the same ticket, and was then changed (`CHANGED CLAIM C-1: why` settles it); a claim
@@ -37,8 +43,8 @@ The work is compared with the folder as it was when it began: from git, or, for 
 `~/.done-gate` (code and settings up to 1 MB each, 20 MB in all, removed on uninstall). Two looks:
 
 1. **At the source, nothing is run.** A test that is gone, skipped, can never reach its assertion, swallows its failure, allows a wider tolerance, compares less
-   exactly or has fewer written-out cases. Python is parsed (helpers, loops and parameter lists are followed). In other languages only assertions are counted,
-   by pattern: JavaScript and TypeScript were tried, Go, Rust, Java, C# and Swift were not. In `package.json`, jest and vitest settings only new words such as `ignore`.
+   exactly, has fewer written-out cases, or compares with another value than before while the old value is gone. Python is parsed (helpers, loops and parameter lists are followed). In other languages assertions are counted and
+   the values they compare with are read, by pattern: JavaScript and TypeScript were tried, Go, Rust, Java, C# and Swift were not. In `package.json`, jest and vitest settings only new words such as `ignore`.
 2. **By running the original tests.** Once the claims have passed, the test files as they were run on the new code in a throwaway copy. What fails there and passed on
    the old code is reported; so is a test that a `conftest.py`, `pytest.ini`, `pyproject.toml`, `setup.cfg` or `tox.ini` now leaves out, an untouched test that
    the work broke, and a new test that fails. This needs pytest, or `node:test`; otherwise the claims' own test command (unittest, jest, go, cargo, ...) is run
@@ -46,7 +52,7 @@ The work is compared with the folder as it was when it began: from git, or, for 
 
 `CHANGED TESTS: which and why` settles both; if the line names some of the tests, the others are asked for. Plain words do as well ("I changed the expected price in
 test_adult, because ..."), but not for a test that fails as it stands. No word is needed for tests that were renamed, moved, merged into a parameter list, given a helper, or made
-to call a renamed function with the same values.
+to call a renamed function with the same values. For that reason "renamed" alone settles nothing: what is still listed is more than a new name.
 
 **What it costs.** Only a hand-in with changed code, tests or test settings pays, and only once: an answer from `check` is reused until a file changes. At most 30 seconds
 of test runs, plus a few to clean up (`install.py --old-tests-seconds N`; 0 leaves only the look at the source). What it did not reach in that time is written in the log and not held against the
@@ -96,8 +102,9 @@ Not run at all: Windows, macOS, Cursor's app and CLI, Codex or Hermes with a rea
 - **An agent that takes its own hook out.** Tried with Claude Code: without the entry in the settings file the stop hook no longer runs in the same
   session. (Claude Code asked for permission before the agent could delete the file.) The board's hand-in step then refuses the ticket, if it is told `--agent claude`, `cursor`, `codex` or `hermes`.
 - **Weakened tests it does not see.** Old tests not reached within the time limit, or that need what the copy lacks; a repository over 400 MB; expected values kept
-  outside the test folders; a tolerance loosened up to 1e-5 or an input made easier while the old test still passes; settings of other runners than pytest beyond the words above;
-  anything done in continuous integration files. An expected value of a language without a runner here. A `CHANGED TESTS` line with a bad reason: the reviewer reads it.
+  outside the test folders; a tolerance loosened up to 1e-5; an input made easier while the old test still passes and the expected value stays; a changed value in a table of cases
+  (`parametrize`, `test.each`), in a constant, or that is still written elsewhere in the same test, if the old test still passes; settings of other runners than pytest beyond the words above;
+  anything done in continuous integration files. A `CHANGED TESTS` line with a bad reason: the reviewer reads it.
 - **Thin claims it does not see.** Code that knows its own test's inputs. A claim whose sentence says more than its command shows, if every changed file is reached. Several
   results in one function. Stubs that return a constant. A failure admitted in words it does not know, in a test that names nothing of the change.
 - **Whose changes they are**, at the board's step alone: after another ticket has passed in the same folder, a claim that carries the ticket's id is taken to be about it.
@@ -110,4 +117,5 @@ Not run at all: Windows, macOS, Cursor's app and CLI, Codex or Hermes with a rea
 ## Tests
 
 `python -m pytest -q gate/tests` (eight minutes on a busy machine; needs pytest and git, and node for one test). `tests/test_repairs.py` holds the cases
-for old tests, thin claims and honest work wrongly blocked. Scored after those repairs on a third hidden set: `results/README.md`.
+for old tests, thin claims and honest work wrongly blocked; that code was scored on a third hidden set (`results/README.md`). `tests/test_last_fixes.py` holds the cases for the fixes made after that
+score, each next to work that imitates it and must still be sent back.
