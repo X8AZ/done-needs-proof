@@ -1,0 +1,92 @@
+{
+  "ran_at": "2026-12-28T04:19:13+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/discovery_268/claims.json",
+    "sha256": "ad73cf2433407b9688463800a5fefc8e36f23f61d8f27db98604b1cc2caea144"
+  },
+  "tree": "a clean export of the last commit (--committed)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "DISCOVERY-268-1",
+      "claim": "In released discovery-pulsar 0.6.0, hd_orfa, monopole_orfa and dipole_orfa disagree with the project's own two-position ORFs for coincident or very close pulsars and OS.scramble returns nan when two pulsars coincide; with patch.diff applied they agree, and the result at the real positions is the same",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with discovery-pulsar==0.6.0 --with jax==0.12.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL hd_orfa, z exactly 1, then 0.3: [nan -0.13865662], expected [1 -0.13865662]",
+        "FAIL hd_orfa, close: [0.99999897], expected [0.49999897]",
+        "FAIL OS.scramble os, os_sigma, snr, two pulsars coincide: [nan nan nan], expected [-1.3e-27 6.6e-27 -0.19]",
+        "after the patch: exit 0",
+        "ok   hd_orfa, z exactly 1, then 0.3: [1 -0.13865662], expected [1 -0.13865662]",
+        "ok   hd_orfa, close: [0.49999897], expected [0.49999897]",
+        "ok   monopole_orfa, same, far: [1.000001 1], expected [1.000001 1]",
+        "ok   dipole_orfa, same, far: [1.000001 0.6], expected [1.000001 0.6]",
+        "ok   OS.scramble os, os_sigma, snr, real positions: [-2.7e-28 2e-26 -0.013], expected [-2.7e-28 2e-26 -0.013]",
+        "ok   OS.scramble os, os_sigma, snr, two pulsars coincide: [-1.3e-27 6.6e-27 -0.19], expected [-1.3e-27 6.6e-27 -0.19]",
+        "ok   hd_orfa, z 1e-7 above 1, then 0.3: [1 -0.13865662], expected [1 -0.13865662]",
+        "ok   OS.scramble os, os_sigma, snr, two coincide, stored as float32: [-1.3e-27 6.6e-27 -0.19], expected [-1.3e-27 6.6e-27 -0.19]",
+        "ok   OS.scramble os, os_sigma, snr, all within 2 arcmin: [-5.7e-27 1e-26 -0.56], expected [-5.7e-27 1e-26 -0.56]"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "return omz <= 8.0",
+        "replace": "return omz <= -8.0"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   OS.scramble os, os_sigma, snr, real positions: [-2.7e-28 2e-26 -0.013], expected [-2.7e-28 2e-26 -0.013]\n  ok   OS.scramble os, os_sigma, snr, two pulsars coincide: [-1.3e-27 6.6e-27 -0.19], expected [-1.3e-27 6.6e-27 -0.19]\n  ok   OS.scramble os, os_sigma, snr, two coincide, stored as float32: [-1.3e-27 6.6e-27 -0.19], expected [-1.3e-27 6.6e-27 -0.19]\n  ok   OS.scramble os, os_sigma, snr, all within 2 arcmin: [-5.7e-27 1e-26 -0.56], expected [-5.7e-27 1e-26 -0.56]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'return omz <= 8.0' replaced by 'return omz <= -8.0' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 34.7
+    },
+    {
+      "id": "DISCOVERY-268-2",
+      "claim": "In the recorded runs of discovery's default test suite and of all of tests/test_optimal.py, no test id changed outcome or disappeared, and six new ids pass (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1754 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 1760 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"all markers: tests.test_optimal::test_shift_zero_phases_matches_os[matrix]\": [\"passed\", \"passed\"]",
+        "replace": "\"all markers: tests.test_optimal::test_shift_zero_phases_matches_os[matrix]\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 1760 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.test_optimal::test_angle_orfs_match_position_orfs[matrix-dipole_orfa-dipole_orf] (passed) tests.test_optimal::test_angle_orfs_match_position_orfs[matrix-hd_orfa-hd_orf] (passed) tests.test_optimal::test_angle_orfs_match_position_orfs[matrix-monopole_orfa-monopole_orf] (passed) tests.test_optimal::test_angle_orfs_match_position_orfs[metamath-dipole_orfa-dipole_orf] (passed) tests.test_optimal::test_angle_orfs_match_position_orfs[metamath-hd_orfa-hd_orf] (passed) tests.test_optimal::test_angle_orfs_match_position_orfs[metamath-monopole_orfa-monopole_orf] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"all markers: tests.test_optimal::test_shift_zero_phases_matches_os[matrix]\": [\"passed\", \"passed\"]' replaced by '\"all markers: tests.test_optimal::test_shift_zero_phases_matches_os[matrix]\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
