@@ -1,0 +1,119 @@
+{
+  "ran_at": "2026-12-28T15:18:19+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/alpharaw_139/claims.json",
+    "sha256": "b09c3ee9d1e0171314f62077e04196144f4d42429dc95a87c5e08f7b263b1f7e"
+  },
+  "tree": "git commit 3328ee298e31, plus 6 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "ALPHARAW-139-1",
+      "claim": "At commit 46e5f4c7f576 filter_hills removes a kept hill and keeps the flat one in the report's example, and ignores window=3; with patch.diff applied both are right",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with 'alpharaw @ git+https://github.com/MannLabs/alpharaw@46e5f4c7f576ebcdd8fdf040c4a6b80793d58649' --with numpy==1.26.4 --with numba==0.59.1 --with pandas==2.2.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report's example (hill 5 is flat): kept [0, 2, 3, 4, 5], expected [0, 1, 2, 3, 4]",
+        "FAIL window=3, hill 0 starts high: kept [], expected [0]",
+        "after the patch: exit 0",
+        "ok   the report's example (hill 5 is flat): kept [0, 1, 2, 3, 4], expected [0, 1, 2, 3, 4]",
+        "ok   window=3, hill 0 starts high: kept [0], expected [0]"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    to_remove = large_peaks[to_remove.nonzero()[0]]",
+        "replace": "+    to_remove = to_remove.nonzero()[0]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after the patch: exit 0\n  ok   the report's example (hill 5 is flat): kept [0, 1, 2, 3, 4], expected [0, 1, 2, 3, 4]\n  ok   window=1, hill 0 starts high: kept [], expected []\n  ok   window=3, hill 0 starts high: kept [0], expected [0]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    to_remove = large_peaks[to_remove.nonzero()[0]]' replaced by '+    to_remove = to_remove.nonzero()[0]' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 19.0
+    },
+    {
+      "id": "ALPHARAW-139-2",
+      "claim": "In the recorded runs of the project's unit tests and notebooks no test id changed outcome or disappeared; the two new ids are the two cases of the added regression test (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 21 passed, 4 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 23 passed, 4 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.unit.test_requirements::test_requirements\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.unit.test_requirements::test_requirements\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 23 passed, 4 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.unit.test_hills::test_filter_hills_removes_flagged_hills[1-expected_kept0] (passed) tests.unit.test_hills::test_filter_hills_removes_flagged_hills[3-expected_kept1] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.unit.test_requirements::test_requirements\": [\"passed\", \"passed\"]' replaced by '\"tests.unit.test_requirements::test_requirements\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "ALPHARAW-139-3",
+      "claim": "Of 300 random sets of hills 227 are filtered wrongly before patch.diff and none after, against a separately written version of the rule. On made-up spectra the whole feature finder loses a peptide's second isotope peak, and with it the only feature, before the patch and not after",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with 'alpharaw @ git+https://github.com/MannLabs/alpharaw@46e5f4c7f576ebcdd8fdf040c4a6b80793d58649' --with numpy==1.26.4 --with numba==0.59.1 --with pandas==2.2.2 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "random hills, other windows: 200 of 259 wrong",
+        "random hills, window 1: 27 of 41 wrong",
+        "feature finder: m/z it removed: [500.5], expected [700.0]",
+        "feature finder: features found: []",
+        "after the patch: exit 0",
+        "random hills, other windows: 0 of 259 wrong",
+        "random hills, window 1: 0 of 41 wrong",
+        "feature finder: m/z it removed: [700.0], expected [700.0]",
+        "feature finder: features found: [{'mz_most_abundant': 500.0, 'charge': 2.0, 'n_isotopes': 3.0, 'mz': 500.0}]"
+      ],
+      "timeout": 1500,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        window=window,",
+        "replace": "+        window,"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  random hills, window 1: 0 of 41 wrong\n  feature finder: m/z of the hills given to filter_hills: [500.0, 500.5, 501.0, 700.0, 800.0, 800.0, 810.0, 810.0]\n  feature finder: m/z it removed: [700.0], expected [700.0]\n  feature finder: features found: [{'mz_most_abundant': 500.0, 'charge': 2.0, 'n_isotopes': 3.0, 'mz': 500.0}]",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        window=window,' replaced by '+        window,' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 201.2
+    }
+  ]
+}
