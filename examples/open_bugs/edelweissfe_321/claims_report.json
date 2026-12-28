@@ -1,0 +1,114 @@
+{
+  "ran_at": "2026-12-28T21:27:09+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/edelweissfe_321/claims.json",
+    "sha256": "93a1032775a5dc6d261ae19eac71fdcc89bf011b47b69226fa0bf96f508c2143"
+  },
+  "tree": "git commit 05be64c11658, plus 1 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "EDELWEISSFE-321-1",
+      "claim": "At commit f26379eae0ee the report's plane stress loop never yields; with patch.diff applied the von Mises stress stays at 550, kappa grows, and all 20 increments agree with an independent radial return",
+      "cmd": "uv run --quiet --no-project --python 3.14 --with numpy==2.6.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL increment 20: von Mises 4200.000, expected 550.000; kappa 0.000000, expected 0.017643",
+        "18 of 20 increments wrong",
+        "after the patch: exit 0",
+        "ok   increment 20: von Mises 550.000, expected 550.000; kappa 0.017643, expected 0.017643"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            stateVars[:] = stateVarsOld",
+        "replace": "+            stateVars[:] = stateVars"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   increment 3: von Mises 550.000, expected 550.000; kappa 0.000367, expected 0.000367\n  ok   increment 4: von Mises 550.000, expected 550.000; kappa 0.001347, expected 0.001347\n  ok   increment 20: von Mises 550.000, expected 550.000; kappa 0.017643, expected 0.017643\n  0 of 20 increments wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            stateVars[:] = stateVarsOld' replaced by '+            stateVars[:] = stateVars' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 6.2
+    },
+    {
+      "id": "EDELWEISSFE-321-2",
+      "claim": "In the recorded runs of the decks without Marmot and of pytest no test id changed outcome or disappeared; the one new id is the added deck (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 2107 passed, 761 failed, 10 error, 101 skipped",
+        "after: 2108 passed, 761 failed, 10 error, 101 skipped",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: deck::VonMisesPlaneStress (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"deck::VonMises\": [\"passed\", \"passed\"]",
+        "replace": "\"deck::VonMises\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 2108 passed, 761 failed, 10 error, 101 skipped\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: deck::VonMisesPlaneStress (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"deck::VonMises\": [\"passed\", \"passed\"]' replaced by '\"deck::VonMises\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "EDELWEISSFE-321-3",
+      "claim": "On random plane stress paths with and without hardening the patched stress, kappa and tangent agree with a separate solution through the 3D routine; before the patch they do not",
+      "cmd": "uv run --quiet --no-project --python 3.14 --with numpy==2.6.0 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "MPa, linear hardening: 600 increments (232 plastic): 256 wrong stress or kappa, 220 wrong tangent, 17 cutback requests",
+        "MPa, perfect plasticity: 600 increments (232 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests",
+        "MPa, linear hardening: 600 increments (232 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests",
+        "MPa, nonlinear hardening: 600 increments (219 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests",
+        "MPa, large steps: 600 increments (583 plastic): 0 wrong stress or kappa, 0 wrong tangent, 0 cutback requests"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            stateVars[:] = stateVarsOld",
+        "replace": "+            stateVars[:] = stateVars"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  kPa, elastic steps up to 1e-05: 2000 increments: 0 cutback requests\n  kPa, elastic steps up to 0.0001: 2000 increments: 0 cutback requests\n  Pa, elastic steps up to 1e-05: 2000 increments: 0 cutback requests\n  Pa, elastic steps up to 0.0001: 2000 increments: 0 cutback requests",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            stateVars[:] = stateVarsOld' replaced by '+            stateVars[:] = stateVars' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 151.7
+    }
+  ]
+}
