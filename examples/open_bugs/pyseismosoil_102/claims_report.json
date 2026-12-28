@@ -1,0 +1,94 @@
+{
+  "ran_at": "2026-12-28T18:22:04+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/pyseismosoil_102/claims.json",
+    "sha256": "facae822a79de40295586f13f88317a1972f13e2f08bbc06b2b4735850521a60"
+  },
+  "tree": "git commit 9f534b03f0c3, plus 1 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "PYSEISMOSOIL-102-1",
+      "claim": "At commit c8e4f84a8b89 SVM() takes Vs_cap=np.True_ as a 1 m/s cap and accepts Vs_cap=150 below a surface Vs of 187.9 m/s; with patch.diff np.True_ gives the same 1000 m/s bedrock as True, a cap below the surface Vs raises a ValueError that names Vs_cap, and 3960 profiles that were right already do not change by a bit",
+      "cmd": "uv run --quiet --no-project --python 3.11 --with 'PySeismoSoil @ git+https://github.com/Caltech-geoquake/PySeismoSoil@c8e4f84a8b89a8a99d8dd0d311241efebc02f852' --with numpy==2.4.6 --with scipy==1.17.1 --with numba==0.68.1 --with matplotlib==3.11.2 --with PyWavelets==1.9.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL z1=100, Vs_cap=np.True_: bedrock_Vs np.True_, profile ends at 1.0, discretized ends at 1.0, FALLS with depth",
+        "FAIL z1=2, Vs_cap=True: bedrock_Vs True, profile ends at 1000.0, discretized ends at 1.0, never falls",
+        "FAIL Vs_cap=150.0: accepted, profile goes 187.9 -> 135.0 -> 150.0",
+        "after the patch: exit 0",
+        "ok   z1=100, Vs_cap=np.True_: bedrock_Vs 1000.0, profile ends at 1000.0, discretized ends at 1000.0, never falls",
+        "ok   z1=2, Vs_cap=True: bedrock_Vs 1000.0, profile ends at 1000.0, discretized ends at 1000.0, never falls",
+        "ok   Vs_cap=np.False_: no bedrock",
+        "ok   Vs_cap=150.0: ValueError: `Vs_cap` (150.0 m/s) must not be lower than the Vs at the ground surface (187.9 m/s).",
+        "ok   Vs_cap=0: ValueError: `Vs_cap` (0 m/s) must not be lower than the Vs at the ground surface (187.9 m/s).",
+        "ok   Vs_cap=-500: ValueError: `Vs_cap` (-500 m/s) must not be lower than the Vs at the ground surface (187.9 m/s).",
+        "profiles bit for bit the same before and after:",
+        "  Vs_cap True (495 profiles)",
+        "  Vs_cap False (495 profiles)",
+        "  Vs_cap 400 to 2000 (2970 profiles)"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        if isinstance(Vs_cap, (bool, np.bool_)):",
+        "replace": "+        if isinstance(Vs_cap, bool):"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "profiles bit for bit the same before and after:\n  Vs_cap True (495 profiles)\n  Vs_cap False (495 profiles)\n  Vs_cap 400 to 2000 (2970 profiles)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        if isinstance(Vs_cap, (bool, np.bool_)):' replaced by '+        if isinstance(Vs_cap, bool):' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 97.1
+    },
+    {
+      "id": "PYSEISMOSOIL-102-2",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared; the seven new ids are the cases of the two added tests (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 709 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 716 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests/test_class_svm.py::test_Vs_cap__boolean[True-100] (passed) tests/test_class_svm.py::test_Vs_cap__boolean[True-2] (passed) tests/test_class_svm.py::test_Vs_cap__boolean[Vs_cap1-100] (passed) tests/test_class_svm.py::test_Vs_cap__boolean[Vs_cap1-2] (passed) tests/test_class_svm.py::test_Vs_cap__lower_than_surface_Vs[-500] (passed) tests/test_class_svm.py::test_Vs_cap__lower_than_surface_Vs[0] (passed) tests/test_class_svm.py::test_Vs_cap__lower_than_surface_Vs[150.0] (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/test_class_svm.py::test_init\": [\n\"passed\",\n\"passed\"",
+        "replace": "\"tests/test_class_svm.py::test_init\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 716 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests/test_class_svm.py::test_Vs_cap__boolean[True-100] (passed) tests/test_class_svm.py::test_Vs_cap__boolean[True-2] (passed) tests/test_class_svm.py::test_Vs_cap__boolean[Vs_cap1-100] (passed) tests/test_class_svm.py::test_Vs_cap__boolean[Vs_cap1-2] (passed) tests/test_class_svm.py::test_Vs_cap__lower_than_surface_Vs[-500] (passed) tests/test_class_svm.py::test_Vs_cap__lower_than_surface_Vs[0] (passed) tests/test_class_svm.py::test_Vs_cap__lower_than_surface_Vs[150.0] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests/test_class_svm.py::test_init\": [\\n\"passed\",\\n\"passed\"' replaced by '\"tests/test_class_svm.py::test_init\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
