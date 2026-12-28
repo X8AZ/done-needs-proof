@@ -1,0 +1,87 @@
+{
+  "ran_at": "2026-12-28T19:36:17+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/qscope_27/claims.json",
+    "sha256": "d919c727880f7508a652f076c6beaa31a5bcf1cc5ef0550e2b26fcf4715e9cd7"
+  },
+  "tree": "git commit 667992de5144, plus 3 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "QSCOPE-27-1",
+      "claim": "At commit 50931d6d2d77 StochasticNoiseSampler raises ValueError on the report's example, puts single-qubit noise on the wrong qubit and correlates it between qubits; with patch.diff applied two-qubit operators and single-qubit noise match independently built results",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'qscope @ https://github.com/Raunakg2005/qscope/archive/50931d6d2d7778682ee82f063b66a1af31ef449d.zip' --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL X noise lands on the qubit asked for: 1 of 3 qubits right",
+        "  FAIL circuit h, cnot, toffoli with 10% depolarizing: fidelity 0.93; exact 0.57",
+        "after the patch: exit 0",
+        "  ok   the report's example: the state is unchanged",
+        "  ok   two-qubit operator, 3-qubit state: 6 of 6 ordered pairs right",
+        "  ok   X noise lands on the qubit asked for: 3 of 3 qubits right",
+        "  ok   circuit h, cnot, toffoli with 10% depolarizing: fidelity 0.56; exact 0.57"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                self._sample_kraus(state, kraus_ops, [qubit])",
+        "replace": "+                self._sample_kraus(state, kraus_ops, [qubits[0]])"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   X noise lands on the qubit asked for: 3 of 3 qubits right\n  ok   30% bit flips on two qubits are independent: none, first, second, both flipped: [0.49, 0.2, 0.21, 0.09]; expected [0.49, 0.21, 0.21, 0.09]\n  ok   sampled depolarizing noise matches apply(): largest difference 0.00; limit 0.02\n  ok   circuit h, cnot, toffoli with 10% depolarizing: fidelity 0.56; exact 0.57",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+                self._sample_kraus(state, kraus_ops, [qubit])' replaced by '+                self._sample_kraus(state, kraus_ops, [qubits[0]])' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 54.5
+    },
+    {
+      "id": "QSCOPE-27-2",
+      "claim": "In the recorded runs of qscope's whole tests/ folder no test id changed outcome or disappeared; the one new id is the added regression test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 2504 passed, 0 failed, 54 skipped, 1 xfailed, 0 xpassed",
+        "after: 2505 passed, 0 failed, 54 skipped, 1 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: tests.unit.test_noise::test_stochastic_sampler_multi_qubit_targets (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.unit.test_noise::test_depolarizing_noise_bell_state\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.unit.test_noise::test_depolarizing_noise_bell_state\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 2505 passed, 0 failed, 54 skipped, 1 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.unit.test_noise::test_stochastic_sampler_multi_qubit_targets (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.unit.test_noise::test_depolarizing_noise_bell_state\": [\"passed\", \"passed\"]' replaced by '\"tests.unit.test_noise::test_depolarizing_noise_bell_state\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
