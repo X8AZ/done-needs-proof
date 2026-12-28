@@ -15,4 +15,6 @@ changed = sorted(k for k in before.keys() & after.keys() if before[k] != after[k
 print(f"ids whose outcome changed: {len(changed)}", *changed)
 print(f"ids that disappeared: {len(before.keys() - after.keys())}")
 new = Counter((k.partition("[")[0], after[k]) for k in after.keys() - before.keys())
-print("new ids:", *(f"{n} x {k} ({outcome})" for (k, outcome), n in sorted(new.items())))
+print(f"new ids: {sum(new.values())}")
+for (k, outcome), n in sorted(new.items()):
+    print(f"{n} x {k} ({outcome})")
