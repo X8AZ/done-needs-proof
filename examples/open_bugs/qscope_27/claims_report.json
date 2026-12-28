@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T19:36:17+00:00",
+  "ran_at": "2026-12-28T20:03:06+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/qscope_27/claims.json",
-    "sha256": "d919c727880f7508a652f076c6beaa31a5bcf1cc5ef0550e2b26fcf4715e9cd7"
+    "sha256": "c040f18662c55a6be937e734c00322ea02d3eb3f95535d51d1be74d8571d803b"
   },
-  "tree": "git commit 667992de5144, plus 3 uncommitted change(s) or untracked file(s)",
+  "tree": "a clean export of the last commit (--committed)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 2,
+  "total": 4,
   "counts": {
-    "PASS": 2,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -52,7 +52,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 54.5
+      "seconds": 46.9
     },
     {
       "id": "QSCOPE-27-2",
@@ -82,6 +82,64 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.1
+    },
+    {
+      "id": "QSCOPE-27-3",
+      "claim": "Of 11 further inputs with expected values built outside qscope, 10 are wrong before the patch and none after; qscope's own density-matrix run of h, cnot, toffoli gives 0.67 either way",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'qscope @ https://github.com/Raunakg2005/qscope/archive/50931d6d2d7778682ee82f063b66a1af31ef449d.zip' --with numpy==2.5.5 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL amplitude damping 0.4 on [1] of 2: off by 0.37",
+        "after the patch: exit 0",
+        "  ok   three-qubit unitary on [3, 0, 2] of 4: right",
+        "  ok   correlated two-qubit Pauli channel on [2, 0] of 3: within 0.03 of the exact channel",
+        "  ok   circuit h, cnot(2, 0), swap(0, 1), 20% noise: fidelity 0.43; exact 0.43",
+        "       circuit.run (density matrix) for h, cnot, toffoli, 10% noise: fidelity 0.67"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            self._sample_kraus(state, kraus_ops, qubits)",
+        "replace": "+            self._sample_kraus(state, kraus_ops, sorted(qubits))"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "       X on qubits=[0, 0] of 3: state index 0\n       circuit.run (density matrix) for h, cnot, toffoli, 10% noise: fidelity 0.67\n       density-matrix state after X on qubit 0 of 3: index 4\n       sampled AmplitudeDamping(0.9) after X: fidelity 1.00",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            self._sample_kraus(state, kraus_ops, qubits)' replaced by '+            self._sample_kraus(state, kraus_ops, sorted(qubits))' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 43.4
+    },
+    {
+      "id": "QSCOPE-27-4",
+      "claim": "The exact fidelity NOTE.md states for h, cnot, toffoli with 10% depolarizing noise after each gate (0.57) is what Qiskit gives, without qscope",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with qiskit==2.6.3 --with numpy==2.5.5 python qiskit_check.py",
+      "expect_all": [
+        "h, cnot, toffoli with 10% depolarizing: Qiskit 0.572; NOTE.md says 0.57"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "NOTE.md",
+        "find": "depolarizing noise | **0.93** | 0.56 | 0.57 |",
+        "replace": "depolarizing noise | **0.93** | 0.56 | 0.67 |"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "h, cnot, toffoli with 10% depolarizing: Qiskit 0.572; NOTE.md says 0.57",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'depolarizing noise | **0.93** | 0.56 | 0.57 |' replaced by 'depolarizing noise | **0.93** | 0.56 | 0.67 |' in NOTE.md",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 4.4
     }
   ]
 }
