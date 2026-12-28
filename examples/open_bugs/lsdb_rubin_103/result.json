@@ -132,8 +132,9 @@
     "with_the_fix": "6 passed"
   },
   "reproduce.py": {
-    "released_0.1.2": "exit 1 without the patch (8 of 12 lines FAIL), exit 0 with it, through check_patch.py",
-    "default_branch_commit": "without the patch the same 8 lines FAIL; with it every value is the same as on 0.1.2. On this commit the last line was run before its expected value was corrected from 0 to 2: patch 44 of each pole tract holds the pole, so the point opposite its middle is inside its box, before and after the fix."
+    "released_0.1.2": "exit 1 without the patch (9 of 12 lines FAIL), exit 0 with it, through check_patch.py",
+    "default_branch_commit": "exit 1 without the patch (9 of 12 lines FAIL), exit 0 with it (12 of 12 ok)",
+    "corrected_expectation": "The last line first expected 0 and failed with the fix, at 2. Patch 44 of each pole tract holds the pole, so the point opposite its middle is inside its box, before and after the fix. The expected value was corrected to 2 and both versions run again."
   },
   "sky_map": "compare_ranges.py: 120 of 18,938 tracts and 1,232 of 1,893,800 patches have corners more than 180 degrees apart in RA. Exactly those get a new RA range.",
   "style": "ruff check on src and the changed test file, ruff format --check on src and tests: clean, with the current ruff, not the pinned pre-commit version. The other pre-commit hooks were not run.",
