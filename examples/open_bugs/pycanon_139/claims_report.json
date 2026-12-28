@@ -1,0 +1,205 @@
+{
+  "ran_at": "2026-12-28T09:18:04+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/pycanon_139/claims.json",
+    "sha256": "a0ac2e8fa9a6d64d7203371bcbb098e83a236e4860ea329e86227d412a712536"
+  },
+  "tree": "a clean export of the last commit (--committed)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 5,
+  "counts": {
+    "PASS": 5,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "PYCANON-139-1",
+      "claim": "On the report's table nine functions give a wrong answer with pycanon 1.3.7 and all nine give the hand-computed one with patch.diff applied (for delta_disclosure and enhanced_beta_likeness: with the formula pycanon uses now, which open issues #140 and #141 dispute)",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pycanon==1.3.7 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL l_diversity: 4.0, right answer 1.0",
+        "FAIL alpha_k_anonymity: (0.3333, 6.0), right answer (1.0, 6.0)",
+        "FAIL t_closeness: 0.1667, right answer 0.75",
+        "FAIL classification_metric: 0.3333, right answer 0.0",
+        "after the patch: exit 0",
+        "ok   l_diversity: 1.0, right answer 1.0",
+        "ok   alpha_k_anonymity: (1.0, 6.0), right answer (1.0, 6.0)",
+        "ok   t_closeness: 0.75, right answer 0.75",
+        "ok   classification_metric: 0.0, right answer 0.0",
+        "ok   delta_disclosure: 1.3863, right answer with the present formula (see #140) 1.3863"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    data_anon = data_anon.reset_index(drop=True)",
+        "replace": "+    data_anon = data_anon.copy()"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   enhanced_beta_likeness: 1.3863, right answer with the present formula (see #141) 1.3863\n  ok   delta_disclosure: 1.3863, right answer with the present formula (see #140) 1.3863\n  ok   t_closeness: 0.75, right answer 0.75\n  ok   classification_metric: 0.0, right answer 0.0",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    data_anon = data_anon.reset_index(drop=True)' replaced by '+    data_anon = data_anon.copy()' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 7.3
+    },
+    {
+      "id": "PYCANON-139-2",
+      "claim": "On random tables with seven kinds of row index, checked against a second implementation, 523 answers were wrong and 1,560 calls failed before the patch, all on tables without the default index; none after. Sorting the project's adult_anonymized_3.csv no longer changes its results",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pycanon==1.3.7 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "index default: 392 answers, 0 wrong, 0 errors",
+        "index shuffled: 382 answers, 279 wrong, 6 errors",
+        "index filtered: 378 answers, 0 wrong, 378 errors",
+        "index duplicated: 388 answers, 244 wrong, 4 errors",
+        "index strings: 388 answers, 0 wrong, 388 errors",
+        "index dates: 396 answers, 0 wrong, 396 errors",
+        "index two levels: 388 answers, 0 wrong, 388 errors",
+        "index shuffled: 382 answers, 0 wrong, 0 errors",
+        "index filtered: 378 answers, 0 wrong, 0 errors",
+        "index duplicated: 388 answers, 0 wrong, 0 errors",
+        "index strings: 388 answers, 0 wrong, 0 errors",
+        "index dates: 396 answers, 0 wrong, 0 errors",
+        "index two levels: 388 answers, 0 wrong, 0 errors",
+        "index shuffled, gen=False: 140 answers, 100 wrong",
+        "index shuffled, gen=False: 140 answers, 0 wrong",
+        "adult_anonymized_3.csv sorted by salary-class, delta_disclosure: 1.2502",
+        "adult_anonymized_3.csv sorted by salary-class, delta_disclosure: 2.9206",
+        "after the patch: exit 0"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    data_anon = data_anon.reset_index(drop=True)",
+        "replace": "+    data_anon = data_anon.copy()"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  adult_anonymized_3.csv sorted by salary-class, alpha_k_anonymity: [1.0, 3.0]\n  adult_anonymized_3.csv sorted by salary-class, t_closeness: 0.7136\n  adult_anonymized_3.csv sorted by salary-class, delta_disclosure: 2.9206\n  adult_anonymized_3.csv sorted by salary-class, classification_metric: 0.1366",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    data_anon = data_anon.reset_index(drop=True)' replaced by '+    data_anon = data_anon.copy()' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 230.8
+    },
+    {
+      "id": "PYCANON-139-3",
+      "claim": "The shorter fix, making get_equiv_class return positions, would change the results of anjana 1.2.4 on a shuffled or filtered table",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with anjana==1.2.4 python anjana_check.py",
+      "expect_all": [
+        "labels (as now), shuffled: 57 of 60 rows kept, columns blanked: none",
+        "labels (as now), filtered: 43 of 46 rows kept, columns blanked: none",
+        "positions, shuffled: 60 of 60 rows kept, columns blanked: age",
+        "positions, filtered: 46 of 46 rows kept, columns blanked: zip"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "shorter_fix.diff",
+        "find": "+    df_grouped = data.reset_index(drop=True).groupby(by=quasi_ident)",
+        "replace": "+    df_grouped = data.copy().groupby(by=quasi_ident)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "labels (as now), filtered: 43 of 46 rows kept, columns blanked: none\npositions, default: 57 of 60 rows kept, columns blanked: none\npositions, shuffled: 60 of 60 rows kept, columns blanked: age\npositions, filtered: 46 of 46 rows kept, columns blanked: zip",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    df_grouped = data.reset_index(drop=True).groupby(by=quasi_ident)' replaced by '+    df_grouped = data.copy().groupby(by=quasi_ident)' in shorter_fix.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 2.9
+    },
+    {
+      "id": "PYCANON-139-4",
+      "claim": "In the recorded runs of the whole test suite no test id changed outcome or disappeared; the 19 new ids are the added tests (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 58 passed, 0 failed, 0 skipped",
+        "after: 77 passed, 0 failed, 0 skipped",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 19, of which passed: 19"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_metrics.TestMetrics::test_max_rir\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.test_metrics.TestMetrics::test_max_rir\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  tests.test_anonymity.TestShuffledIndex::test_index_is_ignored[recursive_c_l_diversity-disease]\n  tests.test_anonymity.TestShuffledIndex::test_index_is_ignored[t_closeness-cost]\n  tests.test_anonymity.TestShuffledIndex::test_index_is_ignored[t_closeness-disease]\n  tests.test_metrics.TestMetrics::test_classification_metric_shuffled_index",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.test_metrics.TestMetrics::test_max_rir\": [\"passed\", \"passed\"]' replaced by '\"tests.test_metrics.TestMetrics::test_max_rir\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "PYCANON-139-5",
+      "claim": "On the reviewer's 13 tables all 18 answers each are right with patch.diff; with the report's suggestion, .loc in place of .iloc, tables whose labels repeat still get wrong answers",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pycanon==1.3.7 python review_inputs.py",
+      "expect_all": [
+        "released | default: 18 of 18 right",
+        "released | reversed: 0 of 18 right",
+        "patch.diff | default: 18 of 18 right",
+        "patch.diff | 1 to n: 18 of 18 right",
+        "patch.diff | -n to -1: 18 of 18 right",
+        "patch.diff | reversed: 18 of 18 right",
+        "patch.diff | floats: 18 of 18 right",
+        "patch.diff | one label for all rows: 18 of 18 right",
+        "patch.diff | unused category: 18 of 18 right",
+        "patch.diff | missing values in a: 18 of 18 right",
+        "patch.diff | drop_duplicates: 18 of 18 right",
+        "patch.diff | index also named a: 18 of 18 right",
+        "patch.diff | column named index: 18 of 18 right",
+        "patch.diff | string dtype: 18 of 18 right",
+        "patch.diff | tuples: 18 of 18 right",
+        "patch.diff | json report, shuffled: same as the default index",
+        ".loc | one label for all rows: 6 of 18 right",
+        ".loc | index also named a: 0 of 18 right"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    data_anon = data_anon.reset_index(drop=True)",
+        "replace": "+    data_anon = data_anon.copy()"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": ".loc | column named index: 18 of 18 right\n.loc | string dtype: 18 of 18 right\n.loc | tuples: 16 of 18 right\n.loc | json report, shuffled: same as the default index",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    data_anon = data_anon.reset_index(drop=True)' replaced by '+    data_anon = data_anon.copy()' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 19.9
+    }
+  ]
+}
