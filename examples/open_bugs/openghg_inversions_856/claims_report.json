@@ -1,0 +1,121 @@
+{
+  "ran_at": "2026-12-28T14:18:01+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/openghg_inversions_856/claims.json",
+    "sha256": "54a353774721fa0e14336dfe5426273f880950fe712c51776138dc7b26f73a3d"
+  },
+  "tree": "git commit a14b0a5e519d, plus 1 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "OPENGHG-INVERSIONS-856-1",
+      "claim": "At commit 58ba4d0bd10d registering the same coordinates twice is refused when an auxiliary coordinate holds nan or NaT, also through two arrays in one model; with patch.diff applied it is accepted, and moved or changed values, another shape and another length are still refused",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'openghg_inversions @ git+https://github.com/openghg/openghg_inversions@58ba4d0bd10d35c6cf42cf10a5e2734f52488226' --with numpy==2.2.6 --with pandas==2.3.3 --with xarray==2025.9.1 --with pymc==6.3.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL same twice, 0.9 and nan: refused, values differ",
+        "FAIL two arrays in one model, 0.9 and nan: refused, values differ",
+        "after the patch: exit 0",
+        "ok   same twice, 0.9 and nan: accepted",
+        "ok   same twice, a date and NaT: accepted",
+        "ok   same twice, a name and nan: accepted",
+        "ok   same twice, one nan for all states: accepted",
+        "ok   two arrays in one model, 0.9 and nan: accepted",
+        "ok   0.9 nan, then nan 0.9: refused, values differ",
+        "ok   0.9 nan, then 0.8 nan: refused, values differ",
+        "ok   0.9 nan, then 0.9 0.8: refused, values differ",
+        "ok   0.9 0.8, then 0.9 nan: refused, values differ",
+        "ok   one nan, then nan for each state: refused, shape mismatch",
+        "ok   two states, then three: refused, length mismatch"
+      ],
+      "timeout": 1500,
+      "control": {
+        "file": "patch.diff",
+        "find": "pd.isnull(left) & pd.isnull(right)",
+        "replace": "pd.isnull(left) | pd.isnull(right)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   0.9 nan, then 0.9 0.8: refused, values differ\n  ok   0.9 0.8, then 0.9 nan: refused, values differ\n  ok   one nan, then nan for each state: refused, shape mismatch\n  ok   two states, then three: refused, length mismatch",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'pd.isnull(left) & pd.isnull(right)' replaced by 'pd.isnull(left) | pd.isnull(right)' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 16.4
+    },
+    {
+      "id": "OPENGHG-INVERSIONS-856-2",
+      "claim": "On all 1,035 pairs of 45 kinds of coordinate values (numbers, text, dates, objects, shapes) nothing that counted as equal stops being equal, and the 21 pairs that become equal all have missing values",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with 'openghg_inversions @ git+https://github.com/openghg/openghg_inversions@58ba4d0bd10d35c6cf42cf10a5e2734f52488226' --with numpy==2.2.6 --with pandas==2.3.3 --with xarray==2025.9.1 --with pymc==6.3.2 python other_inputs.py",
+      "expect_all": [
+        "kinds of values: 45, pairs: 1035, same answer: 1014",
+        "equal before, not now: 0",
+        "equal now, not before: 21"
+      ],
+      "timeout": 1500,
+      "control": {
+        "file": "patch.diff",
+        "find": "np.array_equal(left[present], right[present])",
+        "replace": "np.array_equal(left, right, equal_nan=True)"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  text pd.NA / text pd.NA\n  date NaT / date NaT\n  Timestamp NaT / Timestamp NaT\n  duration NaT / duration NaT",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'np.array_equal(left[present], right[present])' replaced by 'np.array_equal(left, right, equal_nan=True)' in patch.diff",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 8.2
+    },
+    {
+      "id": "OPENGHG-INVERSIONS-856-3",
+      "claim": "In the recorded runs of the project's test suite no test id changed outcome or disappeared, and one new id passes (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 6005 passed, 0 failed, 14 skipped, 0 xfailed, 0 xpassed",
+        "after: 6006 passed, 0 failed, 14 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_coord_registry_repeated_registration_and_conflict\": [\"passed\", \"passed\"]",
+        "replace": "test_coord_registry_repeated_registration_and_conflict\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 6006 passed, 0 failed, 14 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.models.test_coords::test_coord_registry_accepts_unchanged_missing_values (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'test_coord_registry_repeated_registration_and_conflict\": [\"passed\", \"passed\"]' replaced by 'test_coord_registry_repeated_registration_and_conflict\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
