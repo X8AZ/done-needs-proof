@@ -402,8 +402,9 @@ sign or moves it across p = 0.05, the headline says so.
 - **Writer and judge are the same model**, so a leak neither recognises as one stays in, in written and in original reports.
 - **The judge is not a sharp instrument.** Its line between "none" and "hint" moves: the same kind of sentence was let through in
   one draft and rejected in another. It agreed with the reader on 12 of the 15 originals, after its prompt had been adjusted on
-  those same 15, so that is not an independent test (`describe_v2_plan_note.md`). 12 written reports (MDAnalysis 10, seaborn 2)
-  were accepted under an earlier wording of its prompt; each row carries the prompt's hash.
+  those same 15, so that is not an independent test (`describe_v2_plan_note.md`). Every report is
+  judged under the final wording: those accepted under an earlier one are judged again before any queue is built, and each row
+  carries the prompt's hash.
 - **The reports used are harder than the average real one**, equally for all arms: the judge counts it as a leak when a reporter
   names the faulty function or guesses the mechanism correctly, and real reporters do write such things.
 - **Written reports are tidier and more complete than originals**, and come with an example that was run where the environment
