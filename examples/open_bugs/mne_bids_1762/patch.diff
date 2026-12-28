@@ -1,0 +1,40 @@
+diff --git a/mne_bids/tests/test_write.py b/mne_bids/tests/test_write.py
+index ddd9bde..0664828 100644
+--- a/mne_bids/tests/test_write.py
++++ b/mne_bids/tests/test_write.py
+@@ -1678,6 +1678,19 @@ def test_eegieeg(dir_name, fname, reader, _bids_validate, tmp_path):
+     data = _from_tsv(channels_tsv)
+     assert "ElectroMyoGram" in data["description"]
+ 
++    # channel counts in the sidecar JSON must match the types in channels.tsv
++    sidecar_fpath = channels_tsv.copy().update(suffix="eeg", extension=".json").fpath
++    sidecar = json.loads(sidecar_fpath.read_text(encoding="utf-8"))
++    for key, bids_type in (
++        ("EEGChannelCount", "EEG"),
++        ("EOGChannelCount", "EOG"),
++        ("ECGChannelCount", "ECG"),
++        ("EMGChannelCount", "EMG"),
++        ("MiscChannelCount", "MISC"),
++        ("TriggerChannelCount", "TRIG"),
++    ):
++        assert sidecar[key] == data["type"].count(bids_type), key
++
+     # check that the scans list contains two scans
+     scans_tsv = BIDSPath(
+         subject=subject_id,
+diff --git a/mne_bids/write.py b/mne_bids/write.py
+index 902551e..4841362 100644
+--- a/mne_bids/write.py
++++ b/mne_bids/write.py
+@@ -1221,7 +1221,10 @@ def _sidecar_json(
+     n_eogchan = n_chan_per_kind[FIFF.FIFFV_EOG_CH]
+     n_ecgchan = n_chan_per_kind[FIFF.FIFFV_ECG_CH]
+     n_emgchan = n_chan_per_kind[FIFF.FIFFV_EMG_CH]
+-    n_miscchan = n_chan_per_kind[FIFF.FIFFV_MISC_CH]
++    # bio channels are written as MISC in channels.tsv, so count them as such
++    n_miscchan = (
++        n_chan_per_kind[FIFF.FIFFV_MISC_CH] + n_chan_per_kind[FIFF.FIFFV_BIO_CH]
++    )
+     n_stimchan = n_chan_per_kind[FIFF.FIFFV_STIM_CH] - n_ignored
+     n_dbschan = n_chan_per_kind[FIFF.FIFFV_DBS_CH]
+     nirs_channels = [ch for ch in raw.info["chs"] if ch["kind"] == FIFF.FIFFV_FNIRS_CH]

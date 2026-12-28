@@ -1,0 +1,69 @@
+{
+  "claims": [
+    {
+      "id": "MNEBIDS-1762-1",
+      "claim": "For a recording with one bio and two misc channels, released mne-bids 0.21.0 writes MiscChannelCount 2 beside three MISC rows in channels.tsv; with patch.diff applied it writes 3",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with mne-bids==0.21.0 --with mne==1.13.2 --with numpy==2.5.5 --with pybv==0.9.0 --with edfio==0.4.18 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL MiscChannelCount: 2, MISC rows in channels.tsv: 3",
+        "after the patch: exit 0",
+        "ok   MiscChannelCount: 3, MISC rows in channels.tsv: 3"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        n_chan_per_kind[FIFF.FIFFV_MISC_CH] + n_chan_per_kind[FIFF.FIFFV_BIO_CH]",
+        "replace": "+        n_chan_per_kind[FIFF.FIFFV_MISC_CH] + 0 * n_chan_per_kind[FIFF.FIFFV_BIO_CH]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MNEBIDS-1762-2",
+      "claim": "In seven made-up EEG, iEEG, MEG and EMG recordings the five with bio channels have a wrong MiscChannelCount before the patch; after it all six channel counts agree with channels.tsv in all seven",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with mne-bids==0.21.0 --with mne==1.13.2 --with numpy==2.5.5 --with pybv==0.9.0 --with edfio==0.4.18 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "MNE types written as MISC: ['misc', 'bio']",
+        "FAIL eeg, bio, no misc: MiscChannelCount 0, rows 1",
+        "FAIL eeg, ten extra channels: MiscChannelCount 1, rows 3",
+        "FAIL ieeg, ten extra channels: MiscChannelCount 1, rows 3",
+        "FAIL meg, ten extra channels: MiscChannelCount 1, rows 3",
+        "FAIL emg, ten extra channels: MiscChannelCount 1, rows 3",
+        "after the patch: exit 0",
+        "ok   eeg, bio, no misc: all six counts agree",
+        "ok   eeg, misc, no bio: all six counts agree",
+        "ok   eeg, neither: all six counts agree",
+        "ok   eeg, ten extra channels: all six counts agree",
+        "ok   ieeg, ten extra channels: all six counts agree",
+        "ok   meg, ten extra channels: all six counts agree",
+        "ok   emg, ten extra channels: all six counts agree"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        n_chan_per_kind[FIFF.FIFFV_MISC_CH] + n_chan_per_kind[FIFF.FIFFV_BIO_CH]",
+        "replace": "+        n_chan_per_kind[FIFF.FIFFV_MISC_CH] + 0 * n_chan_per_kind[FIFF.FIFFV_BIO_CH]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "MNEBIDS-1762-3",
+      "claim": "In the recorded runs of the whole test suite no test id changed outcome, appeared or disappeared (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 568 passed, 1 failed, 3 skipped",
+        "after: 568 passed, 1 failed, 3 skipped",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 0, of which passed: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"mne_bids.tests.test_write::test_eegieeg[NihonKohden-MB0400FU.EEG-fn]\": [\"passed\", \"passed\"]",
+        "replace": "\"mne_bids.tests.test_write::test_eegieeg[NihonKohden-MB0400FU.EEG-fn]\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
