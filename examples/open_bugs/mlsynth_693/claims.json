@@ -64,8 +64,10 @@
       "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with numpy==2.5.5 --with pandas==3.1.2 --with scipy==1.18.1 --with numba==0.68.1 --with matplotlib==3.11.2 --with scikit-learn==1.10.0 --with scikit-optimize==0.10.2 --with statsmodels==0.15.0 --with cvxpy==1.10.0 --with ecos==2.0.14 --with pydantic==2.14.4 --with pyarrow==27.0.0 --with PyYAML==6.0.5 --with threadpoolctl==3.8.0 python check_patch.py review_inputs.py",
       "expect_all": [
         "before the patch: exit 1",
-        "FAIL several region sizes and durations: AttributeError",
+        "checks failed: 22 of 22",
+        "FAIL several region sizes and durations: AttributeError: 'dict' object has no attribute 'inference'",
         "after the patch: exit 0",
+        "checks failed: 0 of 22",
         "ok   adjacency table: ['u0', 'u2']",
         "ok   integer market names: ['3', '6']",
         "ok   YAML file, adjacency attached by load_spec: True",

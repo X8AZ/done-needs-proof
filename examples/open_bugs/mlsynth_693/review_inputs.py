@@ -29,7 +29,7 @@ cfg = dict(df=df, outcome="y", unitid="unit", time="t", treatment_size=2,
            durations=[8], effect_sizes=[0.05, 0.10], n_backtests=3, n_draws=30, seed=0)
 adjacency = pd.DataFrame(0.0, index=[f"u{j}" for j in range(8)], columns=[f"u{j}" for j in range(8)])
 adjacency.loc["u2", "u6"] = adjacency.loc["u6", "u2"] = 1.0  # the pair chosen without it
-ok = True
+results = []
 
 
 def outcome(call):
@@ -40,8 +40,7 @@ def outcome(call):
 
 
 def judge(name, good, got):
-    global ok
-    ok &= bool(good)
+    results.append(bool(good))
     print(f"{'ok  ' if good else 'FAIL'} {name}: {got}")
 
 
@@ -138,5 +137,6 @@ print("note a dict with a key that is not text: GEOX", error_class(lambda: GEOX(
       "| PANGEO", error_class(lambda: PANGEO({1: 2})))
 print("note a read-only mapping, when built:", error_class(lambda: GEOX(types.MappingProxyType(cfg))),
       "| fit:", outcome(lambda: GEOX(types.MappingProxyType(cfg)).fit()))
+print(f"checks failed: {results.count(False)} of {len(results)}")
 print("mlsynth from", Path(mlsynth.__file__).resolve().parent.parent)
-sys.exit(0 if ok else 1)
+sys.exit(0 if all(results) else 1)

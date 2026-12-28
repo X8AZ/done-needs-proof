@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-28T07:25:49+00:00",
+  "ran_at": "2026-12-28T08:20:31+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/mlsynth_693/claims.json",
-    "sha256": "c4da47fd481eb9cba9f120762637027c995f787907fca8da6b3a54e3e880be5d"
+    "sha256": "c7522ba25dfc65ee2f5114bd9e0354c956d103c3e485a36bc58216bf1b7f84ac"
   },
-  "tree": "git commit 95e991e2e6fb, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 546e70ba5edf, plus 4 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 4,
   "counts": {
-    "PASS": 3,
+    "PASS": 4,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -48,7 +48,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 122.7
+      "seconds": 95.0
     },
     {
       "id": "MLSYNTH-693-2",
@@ -81,7 +81,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 221.8
+      "seconds": 215.4
     },
     {
       "id": "MLSYNTH-693-3",
@@ -111,6 +111,40 @@
       "verdict": "PASS",
       "detail": "",
       "seconds": 0.2
+    },
+    {
+      "id": "MLSYNTH-693-4",
+      "claim": "On the second agent's 22 further checks (region sizes, clusters, adjacency, post period, unsorted rows, integer names, two processes, YAML file, bad dicts, a subclass) GEOX given a dict fails every one before patch.diff and none after it",
+      "cmd": "uv run --quiet --no-project --python 3.12 --no-build --with numpy==2.5.5 --with pandas==3.1.2 --with scipy==1.18.1 --with numba==0.68.1 --with matplotlib==3.11.2 --with scikit-learn==1.10.0 --with scikit-optimize==0.10.2 --with statsmodels==0.15.0 --with cvxpy==1.10.0 --with ecos==2.0.14 --with pydantic==2.14.4 --with pyarrow==27.0.0 --with PyYAML==6.0.5 --with threadpoolctl==3.8.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "checks failed: 22 of 22",
+        "FAIL several region sizes and durations: AttributeError: 'dict' object has no attribute 'inference'",
+        "after the patch: exit 0",
+        "checks failed: 0 of 22",
+        "ok   adjacency table: ['u0', 'u2']",
+        "ok   integer market names: ['3', '6']",
+        "ok   YAML file, adjacency attached by load_spec: True",
+        "ok   a subclass that passes a dict on: True"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                config = GEOXConfig(**config)",
+        "replace": "+                config = GEOXConfig(**{**config, 'adjacency': None})"
+      },
+      "author": "Claude Opus 5.6 (second agent)",
+      "exit": 0,
+      "stdout_tail": "  ok   a subclass that passes a dict on: True\n  note a dict with a key that is not text: GEOX TypeError | PANGEO TypeError\n  note a read-only mapping, when built: accepted | fit: AttributeError: 'mappingproxy' object has no attribute 'inference'\n  checks failed: 0 of 22",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+                config = GEOXConfig(**config)' replaced by \"+                config = GEOXConfig(**{**config, 'adjacency': None})\" in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 557.6
     }
   ]
 }

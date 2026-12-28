@@ -197,6 +197,7 @@
       "The rest of the test suite, the benchmark cases and the documentation build were not run.",
       "The mvbbsc engine was not tested (numpyro not installed).",
       "The issue was read through a page-reading model, not word for word."
-    ]
+    ],
+    "checker": "All 4 claims pass. In a first run claim 4 failed: the command gave the right result, but one evidence line in claims.json was a fragment and the checker wants whole lines. The line was completed and two count lines added; nothing was removed."
   }
 }
