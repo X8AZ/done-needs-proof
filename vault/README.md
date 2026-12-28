@@ -1,6 +1,6 @@
 # Sealed "done", locked sessions and checked memory
 
-Three add-ons to done-needs-proof. They run on your own machine. Nothing leaves it unless you switch stamping on and run `stamp --send`,
+Four add-ons to done-needs-proof. They run on your own machine. Nothing leaves it unless you switch stamping on and run `stamp --send`,
 or name a block explorer.
 
 - **Sealed "done".** When your agent says "done", that sentence becomes a numbered record at that moment: who said it, about which session,
@@ -10,8 +10,10 @@ or name a block explorer.
   taken out first. Later you can show that a session is the one you locked, or see which piece was changed.
 - **Checked memory.** Short lessons for the next session. A lesson counts as a fact only after somebody other than its author
   has checked it.
+- **Sealed blind votes.** Several AI judges each lock a vote on the same thing before they can see the others; then all are opened, and others can check
+  that no vote was changed, dropped or copied. How it works and what it cannot stop is in [VOTES.md](VOTES.md); see it with `python3 -m vault vote tour`.
 
-A small **connector** (a local MCP server) lets the agent use all three. It has no wallet, no key to money, no way to spend, and no way to
+A small **connector** (a local MCP server) lets the agent use the first three; each judge in a vote has one of its own. It has no wallet, no key to money, no way to spend, and no way to
 send a stamp.
 
 See it all once, on a made-up session, in a few seconds (what it needs is under *Try it*):
@@ -404,6 +406,7 @@ text by guessing. Whoever has the record has the salt too. The fingerprint of a 
 | `sessions.py` | Pieces, keys, notes, sharing, destroying, recovering, checking |
 | `chain.py`, `seals.py`, `base.py` | Numbered records, the sealer agreement, small helpers |
 | `memory.py`, `done.py` | Lessons and their verdicts; sealed "done" claims and theirs |
+| `votes.py`, `votes_cli.py`, `votes_tour.py` | Sealed blind votes, see [VOTES.md](VOTES.md) |
 | `tour.py` | The whole path once, on a made-up session |
 | `connector.py` | The MCP server |
 | `storage.py` | Storage places and prices |

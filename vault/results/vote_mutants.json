@@ -1,0 +1,471 @@
+[
+ {
+  "n": 1,
+  "file": "vault/votes.py",
+  "was": "secret = secrets.token_hex(32)",
+  "became": "secret = \"00\" * 32",
+  "noticed by": "test_until_it_is_opened_nobody_without_the_key_learns_a_vote"
+ },
+ {
+  "n": 2,
+  "file": "vault/votes.py",
+  "was": "inside.ljust(ROOM)",
+  "became": "inside",
+  "noticed by": "test_a_short_and_a_long_vote_look_the_same_and_the_same_vote_twice_does_not"
+ },
+ {
+  "n": 3,
+  "file": "vault/votes.py",
+  "was": "if len(inside) > ROOM:",
+  "became": "if False:",
+  "noticed by": "test_what_the_tool_refuses"
+ },
+ {
+  "n": 4,
+  "file": "vault/votes.py",
+  "was": "hidden = bool(hide and closed and (own := ballot.of(hide)) and not own.vote)",
+  "became": "hidden = False",
+  "noticed by": "test_the_connector_of_a_judge"
+ },
+ {
+  "n": 5,
+  "file": "vault/votes.py",
+  "was": "\"envelope\": into_envelope(invited[\"key\"], secret, vote)}",
+  "became": "\"envelope\": base64.b64encode(canonical({\"secret\": secret, \"vote\": vote}).ljust(ROOM)).decode()}",
+  "noticed by": ""
+ },
+ {
+  "n": 6,
+  "file": "vault/votes.py",
+  "was": "\"judge\": judge[\"name\"], \"key\": judge[\"key\"], **{k: vote[k] for k in SAID}",
+  "became": "**{k: vote[k] for k in SAID}",
+  "noticed by": "test_a_copied_lock_is_named_and_could_not_be_opened"
+ },
+ {
+  "n": 7,
+  "file": "vault/votes.py",
+  "was": "canonical({\"ballot\": ballot, \"judge\"",
+  "became": "canonical({\"judge\"",
+  "noticed by": ""
+ },
+ {
+  "n": 8,
+  "file": "vault/votes.py",
+  "was": "        if not judge:\n            wrong(r, ",
+  "became": "        if not judge:\n            (lambda *x: None)(r, ",
+  "noticed by": "test_a_vote_written_for_another_judge_or_by_a_stranger"
+ },
+ {
+  "n": 9,
+  "file": "vault/votes.py",
+  "was": "elif not r.sig or not signed_with(r, judge[\"key\"]):",
+  "became": "elif False:",
+  "noticed by": "test_a_vote_written_for_another_judge_or_by_a_stranger"
+ },
+ {
+  "n": 10,
+  "file": "vault/votes.py",
+  "was": "if b.get(\"ballot\") != mark:",
+  "became": "if False:",
+  "noticed by": "test_records_of_another_form_are_refused_and_cannot_write_lines"
+ },
+ {
+  "n": 11,
+  "file": "vault/votes.py",
+  "was": "if b[\"print\"] in taken or b[\"envelope\"] in taken:",
+  "became": "if False:",
+  "noticed by": "test_a_copied_lock_is_named_and_could_not_be_opened"
+ },
+ {
+  "n": 12,
+  "file": "vault/votes.py",
+  "was": "if b[\"print\"] in taken or b[\"envelope\"] in taken:",
+  "became": "if b[\"print\"] in taken and b[\"envelope\"] in taken:",
+  "noticed by": "test_a_print_copied_with_an_envelope_of_ones_own_is_named_too"
+ },
+ {
+  "n": 13,
+  "file": "vault/votes.py",
+  "was": "            if ballot.closed:\n                lock.late",
+  "became": "            if False:\n                lock.late",
+  "noticed by": "test_everybody_invited_is_shown_whatever_they_did"
+ },
+ {
+  "n": 14,
+  "file": "vault/votes.py",
+  "was": "elif ballot.body[\"deadline\"] and r.ts > ballot.body[\"deadline\"]:",
+  "became": "elif False:",
+  "noticed by": "test_a_judge_who_never_came_and_a_vote_after_the_deadline_before_the_closing"
+ },
+ {
+  "n": 15,
+  "file": "vault/votes.py",
+  "was": "            elif before:\n",
+  "became": "            elif False:\n",
+  "noticed by": "test_everybody_invited_is_shown_whatever_they_did"
+ },
+ {
+  "n": 16,
+  "file": "vault/votes.py",
+  "was": "            if ballot.closed:\n                wrong(r, \"closes",
+  "became": "            if False:\n                wrong(r, \"closes",
+  "noticed by": "test_a_closing_against_the_rule"
+ },
+ {
+  "n": 17,
+  "file": "vault/votes.py",
+  "was": "elif b[\"locks\"] != [x.record.n for x in ballot.locks]:",
+  "became": "elif False:",
+  "noticed by": "test_a_closing_against_the_rule"
+ },
+ {
+  "n": 18,
+  "file": "vault/votes.py",
+  "was": "b[\"why\"] == \"all in\" and ballot.all_in()",
+  "became": "b[\"why\"] == \"all in\"",
+  "noticed by": "test_closing_before_everybody_is_in"
+ },
+ {
+  "n": 19,
+  "file": "vault/votes.py",
+  "was": "b[\"why\"] == \"deadline\" and ballot.body[\"deadline\"] and r.ts >= ballot.body[\"deadline\"]",
+  "became": "b[\"why\"] == \"deadline\"",
+  "noticed by": "test_a_closing_against_the_rule"
+ },
+ {
+  "n": 20,
+  "file": "vault/votes.py",
+  "was": "            if not ballot.closed:\n                wrong(",
+  "became": "            if False:\n                wrong(",
+  "noticed by": "test_opening_before_the_closing"
+ },
+ {
+  "n": 21,
+  "file": "vault/votes.py",
+  "was": "            elif not lock or lock.opening:",
+  "became": "            elif not lock:",
+  "noticed by": ""
+ },
+ {
+  "n": 22,
+  "file": "vault/votes.py",
+  "was": "print_of(b[\"secret\"], mark, judge, b[\"vote\"]) != lock.record.body[\"print\"]:",
+  "became": "False:",
+  "noticed by": "test_a_vote_is_opened_as_it_was_locked_or_not_at_all"
+ },
+ {
+  "n": 23,
+  "file": "vault/votes.py",
+  "was": "elif not is_vote(b[\"vote\"], ballot.body[\"answers\"]) or print_of",
+  "became": "elif print_of",
+  "noticed by": ""
+ },
+ {
+  "n": 24,
+  "file": "vault/votes.py",
+  "was": "            wrong(r, \"is not a record of a ballot as this tool writes it\")",
+  "became": "            pass",
+  "noticed by": "test_records_of_another_form_are_refused_and_cannot_write_lines"
+ },
+ {
+  "n": 25,
+  "file": "vault/votes.py",
+  "was": "if not first or not is_ballot(first):",
+  "became": "if not first:",
+  "noticed by": "test_a_changed_file_is_never_called_the_same[<lambda>2]"
+ },
+ {
+  "n": 26,
+  "file": "vault/votes.py",
+  "was": "AND HAS NOT OPENED IT (record",
+  "became": "(record",
+  "noticed by": "test_everybody_invited_is_shown_whatever_they_did"
+ },
+ {
+  "n": 27,
+  "file": "vault/votes.py",
+  "was": "state = \"DID NOT VOTE\" + (",
+  "became": "state = \"\" + (",
+  "noticed by": "test_everybody_invited_is_shown_whatever_they_did"
+ },
+ {
+  "n": 28,
+  "file": "vault/votes.py",
+  "was": "        for y in extra:\n",
+  "became": "        for y in []:\n",
+  "noticed by": "test_everybody_invited_is_shown_whatever_they_did"
+ },
+ {
+  "n": 29,
+  "file": "vault/votes.py",
+  "was": "if who:\n            lines.append(f\"  not in the count",
+  "became": "if False:\n            lines.append(f\"  not in the count",
+  "noticed by": "test_everybody_invited_is_shown_whatever_they_did"
+ },
+ {
+  "n": 30,
+  "file": "vault/votes.py",
+  "was": "    if found.changed:\n        return \"\\n\".join([*lines, \"The votes are not shown",
+  "became": "    if False:\n        return \"\\n\".join([*lines, \"The votes are not shown",
+  "noticed by": "test_a_copied_lock_is_named_and_could_not_be_opened"
+ },
+ {
+  "n": 31,
+  "file": "vault/votes.py",
+  "was": "groups((j[\"key\"], named(j[\"name\"])) for j in ballot.judges)",
+  "became": "[]",
+  "noticed by": "test_same_model_same_vendor_same_key_and_nearly_the_same_words"
+ },
+ {
+  "n": 32,
+  "file": "vault/votes.py",
+  "was": "groups((bare(x.vote[\"model\"]), who) for who, x in votes)",
+  "became": "[]",
+  "noticed by": "test_same_model_same_vendor_same_key_and_nearly_the_same_words"
+ },
+ {
+  "n": 33,
+  "file": "vault/votes.py",
+  "was": "groups((v, who) for who, x in votes for v in vendors(x.vote))",
+  "became": "[]",
+  "noticed by": "test_same_model_same_vendor_same_key_and_nearly_the_same_words"
+ },
+ {
+  "n": 34,
+  "file": "vault/votes.py",
+  "was": "if a != b and near(x.vote[\"reasons\"], y.vote[\"reasons\"])",
+  "became": "if False",
+  "noticed by": "test_same_model_same_vendor_same_key_and_nearly_the_same_words"
+ },
+ {
+  "n": 35,
+  "file": "vault/votes.py",
+  "was": "if len(who := {named(x.judge) for _, x in votes if x.record.n in ns}) > 1:",
+  "became": "if len(who := set()) > 1:",
+  "noticed by": "test_a_judge_opens_only_what_its_own_key_locked"
+ },
+ {
+  "n": 36,
+  "file": "vault/votes.py",
+  "was": "    if b[\"earlier\"]:\n",
+  "became": "    if False:\n",
+  "noticed by": "test_asking_again_until_one_likes_the_answer_is_shown"
+ },
+ {
+  "n": 37,
+  "file": "vault/votes.py",
+  "was": "            if later:\n",
+  "became": "            if False:\n",
+  "noticed by": "test_asking_again_until_one_likes_the_answer_is_shown"
+ },
+ {
+  "n": 38,
+  "file": "vault/votes.py",
+  "was": "    if not all(s and s.block for s in fixed):",
+  "became": "    if not all(fixed):",
+  "noticed by": "test_with_all_the_keys_only_something_kept_outside_shows_it"
+ },
+ {
+  "n": 39,
+  "file": "vault/votes.py",
+  "was": "if min(history.moment(r.ts) for r in openings) > by and not any(worth.get(r.n) and worth[r.n].block and worth[r.n].block <= by for r in openings):",
+  "became": "if True:",
+  "noticed by": "test_a_stamp_before_the_opening_is_worth_more_than_one_after_it"
+ },
+ {
+  "n": 40,
+  "file": "vault/votes.py",
+  "was": "if not x.late and (s := worth.get(x.record.n))",
+  "became": "if False and (s := worth.get(x.record.n))",
+  "noticed by": "test_a_vote_dated_before_the_deadline_and_sealed_after_it_is_named"
+ },
+ {
+  "n": 41,
+  "file": "vault/votes.py",
+  "was": "own = next((t for t in mine if t.key == j[\"key\"]), None)",
+  "became": "own = next((t for t in mine if same_person(t.file, name)), None)",
+  "noticed by": "test_only_keys_that_the_reader_knows_count"
+ },
+ {
+  "n": 42,
+  "file": "vault/votes.py",
+  "was": "        if own and not other:",
+  "became": "        if own:",
+  "noticed by": "test_a_judge_under_another_judges_name"
+ },
+ {
+  "n": 43,
+  "file": "vault/votes.py",
+  "was": "count = [x for x in opened if x.judge not in strange]",
+  "became": "count = opened",
+  "noticed by": "test_only_keys_that_the_reader_knows_count"
+ },
+ {
+  "n": 44,
+  "file": "vault/votes.py",
+  "was": "        if strange:\n",
+  "became": "        if False:\n",
+  "noticed by": "test_only_keys_that_the_reader_knows_count"
+ },
+ {
+  "n": 45,
+  "file": "vault/votes.py",
+  "was": "if thing.get(\"sha256\", thing.get(\"commit\")) != theirs.get(\"sha256\", theirs.get(\"commit\")):",
+  "became": "if False:",
+  "noticed by": "test_a_reader_needs_nothing_but_the_file_and_the_keys"
+ },
+ {
+  "n": 46,
+  "file": "vault/votes.py",
+  "was": "records, found = chain.check(seen)\n        ballot = study(records, found)\n        if not ballot:",
+  "became": "records, found = chain.check()\n        ballot = study(records, found)\n        if not ballot:",
+  "noticed by": "test_a_file_that_was_cut_off_says_where_it_ends"
+ },
+ {
+  "n": 47,
+  "file": "vault/votes.py",
+  "was": "chain = self.chain(n)\n        records, found = chain.check(seen)",
+  "became": "chain = self.chain(n)\n        records, found = chain.check()",
+  "noticed by": "test_with_all_the_keys_only_something_kept_outside_shows_it"
+ },
+ {
+  "n": 48,
+  "file": "vault/votes.py",
+  "was": "only(x, {\"record\", \"proof\"})[\"record\"]",
+  "became": "x[\"record\"]",
+  "noticed by": "test_a_changed_file_is_never_called_the_same[<lambda>4]"
+ },
+ {
+  "n": 49,
+  "file": "vault/votes.py",
+  "was": "only(json.loads(read_some(path, MOST), object_pairs_hook=once), {\"v\", \"ballot\"})",
+  "became": "json.loads(read_some(path, MOST), object_pairs_hook=once)",
+  "noticed by": "test_a_changed_file_is_never_called_the_same[<lambda>3]"
+ },
+ {
+  "n": 50,
+  "file": "vault/votes.py",
+  "was": "        if problems := self.chain(n).seal():",
+  "became": "        if problems := []:",
+  "noticed by": "test_nothing_goes_on_while_a_record_has_no_seal"
+ },
+ {
+  "n": 51,
+  "file": "vault/votes.py",
+  "was": "        if found.changed or not ballot:\n            raise Changed(\"nothing was written, because something",
+  "became": "        if False:\n            raise Changed(\"nothing was written, because something",
+  "noticed by": "test_a_copied_lock_is_named_and_could_not_be_opened"
+ },
+ {
+  "n": 52,
+  "file": "vault/votes.py",
+  "was": "            if not (invited := ballot.judge(judge)):",
+  "became": "            if not (invited := ballot.judge(judge) or ballot.judges[0]):",
+  "noticed by": "test_what_the_tool_refuses"
+ },
+ {
+  "n": 53,
+  "file": "vault/votes.py",
+  "was": "if vote[\"answer\"] not in ballot.body[\"answers\"]:",
+  "became": "if False:",
+  "noticed by": "test_what_the_tool_refuses"
+ },
+ {
+  "n": 54,
+  "file": "vault/votes.py",
+  "was": "if thing and thing.get(\"sha256\", thing.get(\"commit\")) != ballot.body",
+  "became": "if False and thing != ballot.body",
+  "noticed by": "test_what_the_tool_refuses"
+ },
+ {
+  "n": 55,
+  "file": "vault/votes.py",
+  "was": "if sum(x.judge == judge for x in ballot.locks) >= MOST_LOCKS:",
+  "became": "if False:",
+  "noticed by": "test_what_the_tool_refuses"
+ },
+ {
+  "n": 56,
+  "file": "vault/votes.py",
+  "was": "if not signed_with(read(canonical(draft)), judge[\"key\"]):",
+  "became": "if False:",
+  "noticed by": "test_what_the_tool_refuses"
+ },
+ {
+  "n": 57,
+  "file": "vault/votes.py",
+  "was": "            if not ballot.closed:\n                raise VaultError(f\"ballot {n} is not closed",
+  "became": "            if False:\n                raise VaultError(f\"ballot {n} is not closed",
+  "noticed by": "test_what_the_tool_refuses"
+ },
+ {
+  "n": 58,
+  "file": "vault/votes.py",
+  "was": "                if not deadline or now() < deadline:",
+  "became": "                if False:",
+  "noticed by": "test_what_the_tool_refuses"
+ },
+ {
+  "n": 59,
+  "file": "vault/votes.py",
+  "was": "if j[\"key\"] == public and judge in (\"\", j[\"name\"])]",
+  "became": "if j[\"key\"] == public]",
+  "noticed by": "test_a_judge_opens_only_what_its_own_key_locked"
+ },
+ {
+  "n": 60,
+  "file": "vault/votes.py",
+  "was": "if twin := next((x for x in invited[:i] if same_person(a[\"name\"], x[\"name\"])), None):",
+  "became": "if twin := None:",
+  "noticed by": "test_what_a_new_ballot_refuses"
+ },
+ {
+  "n": 61,
+  "file": "vault/votes.py",
+  "was": "if kind != \"ssh-ed25519\" or not good_key(key):",
+  "became": "if False:",
+  "noticed by": "test_what_a_new_ballot_refuses"
+ },
+ {
+  "n": 62,
+  "file": "vault/votes.py",
+  "was": "\"reasons\": tidy(vote[\"reasons\"], known)}",
+  "became": "\"reasons\": one_line(vote[\"reasons\"], 5000)}",
+  "noticed by": "test_likely_secrets_do_not_get_into_a_vote"
+ },
+ {
+  "n": 63,
+  "file": "vault/sessions.py",
+  "was": "Chain(self.folder / \"memory\", \"memory\", self.sealer), *self.ballots()]\n            return",
+  "became": "Chain(self.folder / \"memory\", \"memory\", self.sealer)]\n            return",
+  "noticed by": "test_a_ballot_or_its_end_that_was_taken_out_is_missed"
+ },
+ {
+  "n": 64,
+  "file": "vault/sessions.py",
+  "was": "\n                  *self.ballots()]",
+  "became": "]",
+  "noticed by": "test_nothing_goes_on_while_a_record_has_no_seal"
+ },
+ {
+  "n": 65,
+  "file": "vault/votes_cli.py",
+  "was": "text, found = votes.show(n, judge=judge)",
+  "became": "text, found = votes.show(n)",
+  "noticed by": "test_the_connector_of_a_judge"
+ },
+ {
+  "n": 66,
+  "file": "vault/votes_cli.py",
+  "was": "votes.open(n, [key], judge, ask=False)",
+  "became": "votes.open(n, [key], ask=False)",
+  "noticed by": "test_the_connector_opens_only_for_its_own_judge_and_needs_its_own_key"
+ },
+ {
+  "n": 67,
+  "file": "vault/votes_cli.py",
+  "was": "if ballot and not any(j == {\"name\": judge, \"key\": public_of(key, ask=False)} for j in ballot.judges):",
+  "became": "if False:",
+  "noticed by": "test_the_connector_opens_only_for_its_own_judge_and_needs_its_own_key"
+ }
+]

@@ -302,13 +302,17 @@ class Vault:
         found = [p for p in folder.iterdir() if (p / "source.json").exists()] if folder.is_dir() else []
         return [p.name for p in sorted(found, key=lambda p: ((p / "source.json").stat().st_mtime_ns, p.name))]
 
+    def ballots(self) -> list[Chain]:
+        """One chain for each ballot, see votes.py."""
+        return [Chain(f, f"ballot-{int(f.name)}", self.sealer) for f in sorted((self.folder / "votes").glob("[0-9]" * 6))]
+
     def left_over(self) -> Findings:
         """Is anything missed as a whole? A session that is taken out of the vault takes its records with it, but its rows stay in the sealed
         history. This says how many rows belong to nothing that is here. It cannot say what they were."""
         found, ask = Findings(), getattr(self.sealer, "strangers", None)
 
         def here() -> set[str]:
-            chains = [*map(self.chain, self.sessions()), Chain(self.folder / "memory", "memory", self.sealer)]
+            chains = [*map(self.chain, self.sessions()), Chain(self.folder / "memory", "memory", self.sealer), *self.ballots()]
             return {sha(b"done").hex(), *(sha(raw).hex() for c in chains for raw in c.raws()[:1])}
         try:
             rows = ask(here) if ask else []
@@ -322,7 +326,8 @@ class Vault:
 
     def seal_waiting(self) -> list[str]:
         """Hand over every record that has no seal yet. Returns what went wrong."""
-        chains = [*map(self.chain, self.sessions()), Chain(self.folder / "done", "done", self.sealer, only=True), Chain(self.folder / "memory", "memory", self.sealer)]
+        chains = [*map(self.chain, self.sessions()), Chain(self.folder / "done", "done", self.sealer, only=True), Chain(self.folder / "memory", "memory", self.sealer),
+                  *self.ballots()]
         return [f"{one_line(c.name, 40)}: {problem}" for c in chains for problem in c.seal()]
 
     def is_open(self, session: str) -> bool:

@@ -25,6 +25,8 @@
     python3 -m vault stamp [--send]                show what an outside stamp would send; --send sends exactly that (off unless switched on)
     python3 -m vault memory save | show | check | cancel | load | verify | trust | checkers | distrust | accept-older     (each has --help)
     python3 -m vault connector --author NAME       the MCP server
+    python3 -m vault vote new | cast | close | open | show | list | give | check | connector | tour     sealed blind votes of several judges
+                                                   (each has --help)
 
 list, verify, claim list, claim verify and memory verify also take --explorer URL (asked for Bitcoin blocks by number, nothing else), --headers
 FILE and --stamps FOLDER.
@@ -45,7 +47,7 @@ from pathlib import Path
 from app.history import sha
 from app.settings import Settings
 from app.stamp import StampError
-from vault import storage
+from vault import storage, votes_cli
 from vault.base import Changed, VaultError, one_line, plain
 from vault.chain import pin
 from vault.done import Claims, check_file
@@ -106,6 +108,7 @@ def parser() -> argparse.ArgumentParser:
     give.add_argument("n", **number), give.add_argument("file")
     cmd("check", "file", under=claim, checker={"action": "append", "default": [], "help": "the public key of a checker you trust"},
         session={"default": "", "help": "the shared session that belongs to it"}, **look)
+    votes_cli.commands(cmd, sub, look)
     cmd("connector", author=needed, limit={"type": int, "default": LIMIT})
     mem = sub.add_parser("memory").add_subparsers(dest="memory", required=True)
     cmd("save", "lesson", under=mem, evidence=needed, author=needed, builds_on=many, replaces=text)
@@ -259,6 +262,8 @@ def run(a) -> int:
             return tour()
         except StampError as exc:
             raise VaultError(str(exc)) from None
+    if a.what == "vote":
+        return votes_cli.run(Vault(a.vault), a, print)
     vault, look = Vault(a.vault), {}
     if hasattr(a, "explorer"):
         look = {"explorer": a.explorer, "headers": a.headers, "kept": a.stamps}
