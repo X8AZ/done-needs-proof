@@ -43,9 +43,10 @@ def test_held_timeout_is_enforced_and_nothing_runs_afterwards(tmp_path):
             f"subprocess.Popen([sys.executable, '-c', \"import time; time.sleep(3); open({str(marker)!r}, 'w')\"])\n"
             "time.sleep(6)\nprint('done')\n")
     old = [C(id="T", claim="Fast check", cmd=f"sleep 3; touch {marker}; sleep 3; echo done", expect="done", timeout=1)]
-    new = [C(id="T", claim="Fast check", cmd=[PY, "-c", code], expect="done", timeout=1, control={"file": "notes.md"})]
+    # (In a file: since 0.5 inline Python may not start a program whose exit code nobody looks at.)
+    new = [C(id="T", claim="Fast check", cmd="python slow.py", expect="done", timeout=1, control={"file": "notes.md"})]
     t0 = time.monotonic()
-    run = check(build(tmp_path / "t", {"notes.md": "x\n"}, old if OLD else new))
+    run = check(build(tmp_path / "t", {"notes.md": "x\n", "slow.py": code}, old if OLD else new))
     waited = time.monotonic() - t0
     assert run.rc == 2 and "timeout" in run.details and waited < 5, (waited, run)
     time.sleep(4)

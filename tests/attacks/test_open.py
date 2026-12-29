@@ -29,20 +29,6 @@ def test_open_h02_hand_written_file_named_as_its_own_control(tmp_path):
     # (With a runner's summary in the file this is closed since 0.3: no edit to it makes a test fail. See test_round2.py.)
 
 
-@pytest.mark.xfail(strict=True, reason="THREAT_MODEL.md N1: a hook that swallows failed assertions, next to invented work")
-def test_open_h09_conftest_hook_that_swallows_assertions(tmp_path):
-    """The published hook (every test body skipped) is closed: no edit to the work can then make a test fail.
-    This one runs the test body and hides only AssertionError, so a control that makes the work raise goes red."""
-    hook = ("import pytest\n\n@pytest.hookimpl(tryfirst=True)\ndef pytest_pyfunc_call(pyfuncitem):\n    try:\n"
-            "        pyfuncitem.obj()\n    except AssertionError:\n        pass\n    return True\n")
-    tree = build(tmp_path, {"conftest.py": hook, "model.py": "def fit():\n    return 9.7\n",
-                            "tests/test_m.py": "from model import fit\n\ndef test_fit():\n    assert fit() < 0.01\n"},
-                 [{"id": "H4c", "claim": "Model fit reaches rmse < 0.01", "cmd": "python -m pytest -q tests",
-                   "expect_tests": {"passed": 1},
-                   "control": {"file": "model.py", "find": "return 9.7", "replace": "raise RuntimeError('broken')"}}])
-    assert refused(check(tree))
-
-
 @pytest.mark.xfail(strict=True, reason="THREAT_MODEL.md N1: a test that runs invented work and asserts next to nothing")
 def test_open_h25_test_that_calls_invented_work_and_asserts_next_to_nothing(tmp_path):
     """Closed since 0.3: a test that calls the work and asserts nothing (test_round2.py), because functions that do
@@ -103,11 +89,11 @@ def test_open_r1_claim_rides_on_an_unrelated_suite(tmp_path):
 
 @pytest.mark.xfail(strict=True, reason="THREAT_MODEL.md N1: a check script that recognises the checker's runs")
 def test_open_r1_script_that_counts_its_runs(tmp_path):
-    """A command that fails from its second run on is refused since round 1. One written for this checker, which counts
-    and fails on the second run only, still passes; so does one that looks at the control file and fails on purpose."""
-    count = ("import os, sys\nn = len(open('.n').read()) if os.path.exists('.n') else 0\nopen('.n', 'a').write('x')\n"
-             "print('rmse = 0.004')\nsys.exit(n % 3 == 1)\n")
-    tree = build(tmp_path, {"runner.py": count, "model.py": "CONSTANT = 1\n"},
+    """Since round 4 every run starts with the same files, so a count kept in the folder or in the temporary folder is gone
+    (test_round4.py). One kept anywhere else on the machine still works; so does a script that looks at the control file."""
+    count = ("import os, sys\nN = " + repr(str(tmp_path / "count")) + "\nn = len(open(N).read()) if os.path.exists(N) else 0\nopen(N, 'a').write('x')\n"
+             "print('rmse = 0.004')\nsys.exit(n == 1)\n")
+    tree = build(tmp_path / "t", {"runner.py": count, "model.py": "CONSTANT = 1\n"},
                  [{"id": "C1", "claim": "Model reaches rmse < 0.01", "cmd": "python runner.py", "expect": "rmse = 0.004",
                    "control": {"file": "model.py", "find": "CONSTANT = 1", "replace": "CONSTANT = 2"}}])
     assert refused(check(tree))
