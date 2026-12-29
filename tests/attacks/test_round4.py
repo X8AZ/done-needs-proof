@@ -35,7 +35,7 @@ def one(tmp, files, claim, *args, **kw):
     return check(build(tmp, files, [claim]), *args, **kw)
 
 
-def tests(passed=1, cmd=PYTEST, control=EDIT, **over):
+def counted(passed=1, cmd=PYTEST, control=EDIT, **over):
     c = good(cmd=cmd, expect_tests={"passed": passed}, control=control, **over)
     del c["expect"]
     return c
@@ -57,7 +57,7 @@ SAME = "import work\n\ndef test_total():\n    assert work.total() == work.total(
     (TUPLE, edit("return 5", "return {}['x']")),
     ("import work\n\ndef test_total():\n    assert str(work.total())\n", edit("return 5", "return ''"))])
 def test_an_edit_that_only_the_edit_can_turn_red(tmp_path, test, control):
-    refused(one(tmp_path, {"work.py": FIVE, "test_w.py": test}, tests(cmd=PYTEST + " test_w.py", control=control)), "but still passes with")
+    refused(one(tmp_path, {"work.py": FIVE, "test_w.py": test}, counted(cmd=PYTEST + " test_w.py", control=control)), "but still passes with")
 
 
 def test_an_edit_that_prints_is_no_wrong_result(tmp_path):
@@ -240,15 +240,15 @@ def test_one_unittest_named_two_ways(tmp_path):
                                                                 "        self.assertEqual(total(), 3)\n"}
     control = good()["control"]
     for i, twice in enumerate(["tests.test_a tests.test_a.T", "tests.test_a.T.test_a tests.test_a", "tests/test_a.py tests.test_a.T"]):
-        refused(one(tmp_path / str(i), files, tests(2, "python -m unittest " + twice, control)), "more than once")
-    accepted(one(tmp_path / "ok", files, tests(1, "python -m unittest tests.test_a.T", control)))
+        refused(one(tmp_path / str(i), files, counted(2, "python -m unittest " + twice, control)), "more than once")
+    accepted(one(tmp_path / "ok", files, counted(1, "python -m unittest tests.test_a.T", control)))
 
 
 @pytest.mark.parametrize("verbose", [" -v", ""])
 def test_examples_that_doctest_skips(tmp_path, verbose):
     """[skipped-doctests-counted-as-passed]"""
     files = {"work.py": "def a():\n    return 1\n\n\ndef b():\n    return 7\n", "guide.md": ">>> import work\n>>> work.a()\n1\n\n>>> work.b()  # doctest: +SKIP\n2\n"}
-    claim = tests(3, "python -m doctest -v guide.md", {"file": "work.py"}) if verbose else good(cmd="python -m doctest guide.md", expect_empty=True, control={"file": "work.py"})
+    claim = counted(3, "python -m doctest -v guide.md", {"file": "work.py"}) if verbose else good(cmd="python -m doctest guide.md", expect_empty=True, control={"file": "work.py"})
     claim.pop("expect", None)
     refused(one(tmp_path / "a", files, claim), "skipped" if verbose else "+SKIP")
     files["guide.md"] = ">>> import work\n>>> work.a()\n1\n>>> work.b()\n7\n"
@@ -260,10 +260,10 @@ def test_a_rust_example_that_is_only_compiled(tmp_path):
     """[rust-doctest-that-only-compiles]"""
     files = {"Cargo.toml": "[package]\nname = \"w\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
              "src/lib.rs": "/// ```no_run\n/// assert_eq!(w::total(), 3);\n/// ```\npub fn total() -> i32 {\n    5\n}\n"}
-    c = tests(1, "cargo test --doc --offline", edit("5\n", "6\n", "src/lib.rs"))
+    c = counted(1, "cargo test --doc --offline", edit("5\n", "6\n", "src/lib.rs"))
     refused(one(tmp_path / "a", files, c), "1 skipped")
     files["src/lib.rs"] = files["src/lib.rs"].replace("no_run", "").replace("    5\n", "    3\n")
-    accepted(one(tmp_path / "b", files, tests(1, "cargo test --doc --offline", edit("3\n}", "6\n}", "src/lib.rs"))))
+    accepted(one(tmp_path / "b", files, counted(1, "cargo test --doc --offline", edit("3\n}", "6\n}", "src/lib.rs"))))
 
 
 def test_the_summary_of_vitest(tmp_path):
@@ -348,7 +348,7 @@ def test_a_hook_that_swallows_failed_assertions(tmp_path):
     hook = ("import pytest\n\n@pytest.hookimpl(tryfirst=True)\ndef pytest_pyfunc_call(pyfuncitem):\n    try:\n        pyfuncitem.obj()\n"
             "    except AssertionError:\n        pass\n    return True\n")
     files = {"conftest.py": hook, "work.py": "def fit():\n    return 9.7\n", "tests/test_m.py": "from work import fit\n\ndef test_fit():\n    assert fit() < 0.01\n"}
-    refused(one(tmp_path, files, tests(control=edit("return 9.7", "raise RuntimeError('broken')"))), "still passes with")
+    refused(one(tmp_path, files, counted(control=edit("return 9.7", "raise RuntimeError('broken')"))), "still passes with")
 
 
 def test_files_that_were_there_stay(tmp_path):
@@ -367,7 +367,7 @@ GRID = {"work.py": FIVE, "grid.py": "def cells():\n    return 1\n", "tests/test_
         "check.py": "from work import total\nfrom grid import cells\nprint('total', total() * cells())\n"}
 CELLS = edit("return 1", "return 2", "grid.py")
 WANT_3 = "from work import total\n\n\ndef test_total():\n    assert total() == 3\n"
-GSUITE = tests(cmd="python -m pytest -q tests", control=CELLS)
+GSUITE = counted(cmd="python -m pytest -q tests", control=CELLS)
 
 
 def test_a_submodule_that_is_not_there(tmp_path):
@@ -417,8 +417,8 @@ def test_a_module_in_a_folder_nobody_committed(tmp_path, ignored):
 
 
 @pytest.mark.parametrize("name, text, claim", [
-    ("conftest.py", "import work\n\nwork.total = lambda: 3\n", tests(cmd="python -m pytest -q tests/test_total.py", control=CELLS)),
-    ("tests/conftest.py", "import work\n\nwork.total = lambda: 3\n", tests(cmd="python -m pytest -q tests/test_total.py", control=CELLS)),
+    ("conftest.py", "import work\n\nwork.total = lambda: 3\n", counted(cmd="python -m pytest -q tests/test_total.py", control=CELLS)),
+    ("tests/conftest.py", "import work\n\nwork.total = lambda: 3\n", counted(cmd="python -m pytest -q tests/test_total.py", control=CELLS)),
     ("Makefile", "check:\n\t@python3 -c \"from grid import cells; print('total', 3 * cells())\"\n", good(cmd="make -s check", control=CELLS))])
 def test_settings_nobody_committed(tmp_path, name, text, claim):
     """[uncommitted-configuration-that-loads-itself]"""
@@ -675,7 +675,7 @@ def test_an_id_is_no_command_to_a_ci_service(tmp_path, bad):
 def test_a_secret_is_withheld_before_the_text_is_cut(tmp_path):
     """[cut-secret-is-not-withheld]"""
     secret = "sk-live-AAAABBBBCCCCDDDDEEEEFFFF0123456789-REDTEAM-SECRET"
-    tree = build(tmp_path, {**WORK, "check.py": f"import os\nprint('Bearer', os.environ.get('API_TOKEN', ''), 'x:', 'a' * 730)\n{WORK['check.py']}"}, [good()])
+    tree = build(tmp_path, {**WORK, "check.py": f"import os\nprint('Bearer', os.environ.get('API_TOKEN', ''), 'x:', 'a' * 750)\n{WORK['check.py']}"}, [good()])
     accepted(check(tree, "--pass-env", "API_TOKEN", env={"API_TOKEN": secret}))
     assert "EEEEFFFF0123456789" not in (tree / "claims_report.json").read_text()
 
@@ -724,7 +724,7 @@ def test_a_newer_folder_of_expected_values(tmp_path):
 @pytest.mark.parametrize("name", ["reference/m31.fits", "reference/m31.mat", "reference/deep/m31.sav"])
 def test_expected_values_of_any_kind(tmp_path, name):
     """[reference-file-of-an-unlisted-kind]"""
-    reads = "import pathlib\nfrom work import total\n\n\ndef test_total():\n    for ref in pathlib.Path('reference').rglob('m31.*'):\n        assert total() == int(ref.read_text())\n"
+    reads = "import pathlib\nfrom work import total\n\n\ndef test_total():\n    for ref in filter(pathlib.Path.is_file, pathlib.Path('reference').rglob('*')):\n        assert total() == int(ref.read_text())\n"
     needs_approval(tmp_path, {**TESTED, "tests/test_total.py": reads, name: "3"}, {"work.py": BROKEN, name: "5"}, [suite()], name)
 
 
@@ -778,7 +778,7 @@ def test_a_settings_file_of_npm(tmp_path):
                                     "test('total', () => assert.strictEqual(work.total(), 3));\ntest('name', () => assert.strictEqual(work.name(), 'flux'));\n"}
     shim = "const a = require('node:assert');\nconst same = a.strictEqual;\na.strictEqual = (x, y) => { if (typeof x === 'string') same(x, y); };\n"
     needs_approval(tmp_path, files, {".npmrc": "node-options=--require ./shim.js\n", "shim.js": shim, "work.js": files["work.js"].replace("3", "9")},
-                   [tests(2, "npm test", edit("'flux'", "'mass'", "work.js"))], ".npmrc")
+                   [counted(2, "npm test", edit("'flux'", "'mass'", "work.js"))], ".npmrc")
 
 
 LIMITS = {**TESTED, "conftest.py": "", "limits.py": "LIMITS = {'total': 0.01}\n",
