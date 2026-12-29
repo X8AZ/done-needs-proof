@@ -1,0 +1,120 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-29",
+  "repo": "https://github.com/NERC-CEH/time-stream",
+  "licence": "MIT",
+  "commit": "f745d4bf54f5f866598483a297a09deb9e679470",
+  "commit_date": "2026-12-14T16:34:35+00:00",
+  "branch": "develop (the default branch, version 4.2.0)",
+  "issue": {
+    "id": "NERC-CEH/time-stream#177",
+    "title": "BUG: rolling_aggregate \"sum\" gives tiny negative values instead of 0 for dry windows",
+    "opened": "2026-10-12",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; the issue page itself was not opened. The reporter used 3.0.0."
+  },
+  "contamination_controls": [
+    "No pull request, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read, and put back once the fix was written. The baseline ran in a separate copy, showing only its totals."
+  ],
+  "reproduced": "Yes, with the report's numbers (196 negative sums, -4.440892098500626e-16 on the dry day), on polars 2.2.0 and 1.43.2.",
+  "cause": "Polars computes sum and mean over rolling windows by updating a running total, and rounding error stays in it when the values have left the window. Sum, Mean and MeanSum in aggregation.py use that result as it is. The same happens with polars alone, without time-stream.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "src/time_stream/aggregation.py: 23 lines added, 3 removed. A helper, _exact_zero, used by Sum, Mean and MeanSum.",
+    "test": "tests/time_stream/test_aggregation.py: 11 lines, one test run for the three functions",
+    "lines_added": 34,
+    "lines_removed": 3
+  },
+  "environments": {
+    "python3.13 polars2.2.0": {
+      "python": "3.13.18, Linux x86_64",
+      "install": "uv sync --frozen --no-default-groups --group test --extra plot --python 3.13 (the project's uv.lock)",
+      "packages": [
+        "contourpy==1.4.0",
+        "coverage==7.17.3",
+        "cycler==0.12.1",
+        "fonttools==4.68.0",
+        "iniconfig==2.3.1",
+        "isoperiod==1.2.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.3",
+        "pandas==3.1.2",
+        "pillow==13.0.0",
+        "pluggy==1.7.0",
+        "polars==2.2.0",
+        "pygments==2.21.0",
+        "pyparsing==3.3.3",
+        "pytest-cov==7.1.0",
+        "pytest==9.2.0",
+        "python-dateutil==4.0.0",
+        "scipy==1.18.1",
+        "tzdata==2026.6"
+      ]
+    },
+    "python3.12 polars1.43.2": {
+      "python": "3.12.3, Linux x86_64",
+      "install": "uv pip install polars==1.43.2 numpy scipy isoperiod pytest matplotlib pandas pytest-cov (the oldest Polars the project supports; the package itself not installed, only on PYTHONPATH)",
+      "packages": [
+        "contourpy==1.4.0",
+        "coverage==7.18.1",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "iniconfig==2.3.1",
+        "isoperiod==1.2.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.6.0",
+        "packaging==26.4",
+        "pandas==3.1.2",
+        "pillow==13.0.0",
+        "pluggy==1.7.0",
+        "polars==1.43.2",
+        "pygments==2.21.1",
+        "pyparsing==3.3.4",
+        "pytest-cov==7.1.0",
+        "pytest==9.2.0",
+        "python-dateutil==4.0.0",
+        "scipy==1.18.1",
+        "tzdata==2026.6"
+      ]
+    }
+  },
+  "suite": {
+    "command": "PYTHONPATH=$PWD/src MPLBACKEND=Agg OMP_NUM_THREADS=1 python -m pytest -q -p no:cacheprovider --no-cov --junitxml=FILE",
+    "scope": "the project's whole suite: tests/ and the docstring examples in src/, in one process, coverage off. Two copies of the commit; only patch.diff differs.",
+    "baseline": {
+      "passed": 1598,
+      "failed": 0,
+      "skipped": 0
+    },
+    "after": {
+      "passed": 1601,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests.time_stream.test_aggregation.TestRollingAggregation::test_rolling_window_of_zeros_is_exactly_zero[mean]",
+      "tests.time_stream.test_aggregation.TestRollingAggregation::test_rolling_window_of_zeros_is_exactly_zero[sum]",
+      "tests.time_stream.test_aggregation.TestRollingAggregation::test_rolling_window_of_zeros_is_exactly_zero[mean_sum]"
+    ],
+    "regressions": 0,
+    "second_environment": "the same counts"
+  },
+  "new_tests_without_the_fix": "all three fail (polars 2.2.0)",
+  "wider_checks": {
+    "other_inputs.py": "eight data sets, three functions, two alignments, against math.fsum of each window; output is in claim 2 of claims.json",
+    "other_types.py": "boolean, integer, unsigned, 32- and 64-bit float, decimal, duration and null columns, rolling and standard aggregation: the 48 lines of output are the same before and after, on both Polars versions",
+    "speed": "best of 5, 700,000 rows, rolling sum, polars 2.2.0 on a busy machine: 24-hour window 0.11 s before, 0.19 s after; 365-day window 0.07 s before, 0.34 s after. Measured once by hand; the script is not kept."
+  },
+  "style": "ruff 0.17.7 (the locked version) check and format: nothing reported. pyright 1.1.414 (the locked version) on the two changed files: 0 errors.",
+  "limits": [
+    "Windows with a non-zero value keep Polars' rounding error. With values from 1e-20 to 1e20 in one series, 12 of the windows tried are still negative without a negative value.",
+    "make qa itself was not run; its tools were run one by one. The documentation was not built.",
+    "One platform."
+  ],
+  "nothing_sent_upstream": true
+}

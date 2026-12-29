@@ -1,0 +1,80 @@
+diff --git a/src/time_stream/aggregation.py b/src/time_stream/aggregation.py
+index 1d3333e..e61adc0 100644
+--- a/src/time_stream/aggregation.py
++++ b/src/time_stream/aggregation.py
+@@ -898,6 +898,23 @@ class TimeOfYearAggregationPipeline(AggregationPipeline):
+         return key
+ 
+ 
++def _exact_zero(expr: pl.Expr, col: str) -> pl.Expr:
++    """Make the sum or mean of values that are all zero exactly 0.
++
++    Polars updates rolling sums and means from one window to the next, which can leave a tiny rounding error
++    (e.g. -4e-16) in a window that only contains zeros.
++
++    Args:
++        expr: The expression for the sum or mean of the column.
++        col: The column being aggregated.
++
++    Returns:
++        The expression, giving 0 where every value of the column is zero.
++    """
++    # The minimum is that zero, and is null when there are no values
++    return pl.when((pl.col(col) == 0).all()).then(pl.col(col).min()).otherwise(expr)
++
++
+ @AggregationFunction.register
+ class Mean(AggregationFunction):
+     """An aggregation class to calculate the mean (average) of values within each aggregation period."""
+@@ -906,7 +923,7 @@ class Mean(AggregationFunction):
+ 
+     def expr(self, ctx: AggregationCtx, columns: list[str]) -> list[pl.Expr]:
+         """Return the `Polars` expression for calculating the mean in an aggregation period."""
+-        return [pl.col(col).mean().alias(f"mean_{col}") for col in columns]
++        return [_exact_zero(pl.col(col).mean(), col).alias(f"mean_{col}") for col in columns]
+ 
+ 
+ @AggregationFunction.register
+@@ -948,7 +965,10 @@ class Sum(AggregationFunction):
+     def expr(self, ctx: AggregationCtx, columns: list[str]) -> list[pl.Expr]:
+         """Return the `Polars` expression for calculating the sum in an aggregation period."""
+         # The sum of no values (even nan/null) is 0, so make sure to give null when there are no values
+-        return [pl.when(pl.col(col).count() > 0).then(pl.col(col).sum()).alias(f"sum_{col}") for col in columns]
++        return [
++            pl.when(pl.col(col).count() > 0).then(_exact_zero(pl.col(col).sum(), col)).alias(f"sum_{col}")
++            for col in columns
++        ]
+ 
+ 
+ @AggregationFunction.register
+@@ -962,7 +982,7 @@ class MeanSum(AggregationFunction):
+     def expr(self, ctx: AggregationCtx, columns: list[str]) -> list[pl.Expr]:
+         """To calculate the mean sum the expression must return the mean, and be multiplied by the expected
+         counts, which is calculated after in the post_expr method."""
+-        return [pl.col(col).mean().alias(f"mean_sum_{col}") for col in columns]
++        return [_exact_zero(pl.col(col).mean(), col).alias(f"mean_sum_{col}") for col in columns]
+ 
+     def post_expr(self, ctx: AggregationCtx, columns: list[str]) -> list[pl.Expr]:
+         """Multiply the mean by the expected count to get the mean sum."""
+diff --git a/tests/time_stream/test_aggregation.py b/tests/time_stream/test_aggregation.py
+index 82e8419..28731ef 100644
+--- a/tests/time_stream/test_aggregation.py
++++ b/tests/time_stream/test_aggregation.py
+@@ -3014,6 +3014,17 @@ class TestRollingAggregation:
+                 alignment="center",
+             ).execute()
+ 
++    @pytest.mark.parametrize("aggregator", ["mean", "sum", "mean_sum"])
++    def test_rolling_window_of_zeros_is_exactly_zero(self, aggregator: str) -> None:
++        """Check that no rounding error is carried over from earlier windows into a window of zeros."""
++        values = [1.3, 2.1, 0.6, 0.0, 0.0, 0.0, 0.0]
++        df = pl.DataFrame({"timestamp": [datetime(2025, 1, 1, hour) for hour in range(7)], "value": values})
++        tf = TimeFrame(df, "timestamp", resolution="PT1H", periodicity="PT1H")
++
++        result = tf.rolling_aggregate("PT3H", aggregator, "value").df
++
++        assert result[f"{aggregator}_value"].to_list()[-2:] == [0.0, 0.0]
++
+ 
+ class TestRollingAggregateMethod:
+     """Tests for TimeFrame.rolling_aggregate() public API."""
