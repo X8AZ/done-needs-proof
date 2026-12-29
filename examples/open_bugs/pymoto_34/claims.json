@@ -59,6 +59,26 @@
         "replace": "\"tests.test_dyadicmatrix.TestDyadicMatrix::test_slice\": [\n\"passed\",\n\"failed\"\n]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "PYMOTO-34-4",
+      "claim": "20 cases chosen by the reviewing agent, among them pyMOTO's own Signal[ix].add_sensitivity, all match after the patch; 18 of them fail before it",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'pymoto @ https://github.com/aatmdelissen/pyMOTO/archive/cb5da29f0bd2052d4ab588c8e2ddb4d5e2678410.zip' --with numpy==2.6.0 --with scipy==1.18.1 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL Signal[ix].add_sensitivity(block): IndexError",
+        "after the patch: exit 0",
+        "  ok   swap two blocks",
+        "  ok   m[ix] *= 3 after rows were set to 0",
+        "  ok   Signal[ix].add_sensitivity(block)"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                self.add_dyad(u, v)",
+        "replace": "+                self.add_dyad(v, u)"
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
     }
   ]
 }

@@ -87,6 +87,44 @@
   },
   "limits": [
     "One platform, one set of versions.",
-    "Not reviewed by a person or by a second agent."
-  ]
+    "Reviewed by a second agent (see review), not by a person."
+  ],
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-29",
+    "verdict": "corrected",
+    "why": "The patch does what it says and was not changed. NOTE.md left out who uses block assignment inside pyMOTO and two limits.",
+    "corrected": [
+      "NOTE.md: Signal[ix].add_sensitivity needs point 3 and Signal[ix].reset() still fails; a matrix without a shape still cannot take m[ix] += ...; boolean masks of different counts now raise ValueError on an empty matrix; a second agent has reviewed it.",
+      "review_inputs.py and claim PYMOTO-34-4 were added."
+    ],
+    "already_fixed_upstream": "No. On 2026-12-29 the issue page showed no linked branch or pull request, the pull request list showed 0 open and 16 closed, none about this by title, and the default branch was still at the recorded commit. Both pages were read through a page-reading model.",
+    "report_checked": "The issue makes its empty matrix with shape=(12, 12), and its last line is the += in reproduce.py.",
+    "re_run": {
+      "where": "a fresh clone at the recorded commit and a fresh environment with the recorded package versions, one test process at a time",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it",
+      "tests_before": {
+        "passed": 1227,
+        "failed": 0,
+        "skipped": 60
+      },
+      "tests_after": {
+        "passed": 1229,
+        "failed": 0,
+        "skipped": 60
+      },
+      "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+      "new_tests_without_the_fix": "2 failed, the other 28 in the file passed",
+      "style": "ruff check and ruff format --check clean on dyadcarrier.py"
+    },
+    "extra_inputs": {
+      "script": "review_inputs.py, run by check_patch.py",
+      "count": 20,
+      "before": "18 fail",
+      "after": "0 fail"
+    },
+    "other_callers": "Read by searching the package. The solver and assembly modules only assign 0 to full rows or columns of a DyadicMatrix, which is unchanged; the elementwise slice in assembly.py is on a dense matrix. SignalSlice in core_objects.py is the one internal user of block += and gains from the patch. Assigning a DyadicMatrix raised an error before, so nothing could rely on it.",
+    "right_place": "Yes: __getitem__ and __setitem__ are where the report's cases go wrong. Block assignment by cancelling dyads is a design choice the maintainer may want to make differently; NOTE.md says how to leave it out.",
+    "not_done": "No unseeded run after the patch, no other Python version or platform, no Pardiso or scikit-sparse."
+  }
 }

@@ -19,7 +19,7 @@ empty one, `sel` has 10 indices and `ix = np.ix_(sel, sel)`:
 
 Values and shapes are compared with numpy on the dense matrix. `other_inputs.py` does the same for 2000 random blocks
 (slices, booleans, negative and repeated indices, real and complex), read, replaced, added to and subtracted from. None
-is wrong after the patch.
+is wrong after the patch. `review_inputs.py` holds 20 more cases picked by a second agent: 18 fail before, none after.
 
 **The project's own tests** (every `tests/test_*.py`, Python 3.13, Linux):
 
@@ -52,10 +52,14 @@ Code: 38 lines added, 1 removed, in `pymoto/common/dyadcarrier.py`. Tests: 40 li
 - A block of a low-rank matrix is replaced by adding dyads that cancel the old entries. `+=` and `-=` skip this and store
   only the added dyads. A plain `A[ix] = B` stores up to one extra dyad per old dyad, and cancels to rounding error, not
   exactly.
+- pyMOTO's own `Signal[ix].add_sensitivity(...)` does `sensitivity[ix] += ds`, so it needs point 3 when the sensitivity
+  is a `DyadicMatrix`. It works after the patch. `Signal[ix].reset()` does `sensitivity[ix] = 0` and still fails.
 - `A[ix] = 0` still raises `IndexError`, as before; so does assigning a `DyadicMatrix` to an elementwise slice.
+- A `DyadicMatrix()` made without a shape still cannot take `m[ix] += ...`: its size is unknown. It raises `ValueError`.
 - Two index arrays of shape (1, 1) used to give a 1x1 array. They now give a 1x1 `DyadicMatrix`, because
   `np.ix_([i], [j])` looks exactly like that.
-- An empty matrix indexed as `m0[1, 1]` now gives a numpy `0.0` where it gave the integer `0`.
+- An empty matrix indexed as `m0[1, 1]` now gives a numpy `0.0` where it gave the integer `0`. Two boolean masks that
+  select different numbers of entries now raise `ValueError` on an empty matrix, as on a filled one; they gave `0`.
 - Index lists, as in `m[[1, 2], [1, 2]]`, still give a block where numpy gives a vector. Not touched.
 
 ## What this does not show
@@ -68,8 +72,9 @@ Code: 38 lines added, 1 removed, in `pymoto/common/dyadcarrier.py`. Tests: 40 li
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the tests and this note. No person and no second agent has
-reviewed it. Nothing has been sent to the project.
+An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the tests and this note. A second agent, the same model, re-ran
+everything in a fresh clone and tried to break it (`review` in `result.json`). No person has reviewed it. Nothing has been
+sent to the project.
 
 We found no contribution guide and no rule on AI-written patches in the repository. Its `pyproject.toml` sets `ruff`
 with 120 characters; `ruff check` and `ruff format` pass on the changed code file. Whoever sends this should say that an
