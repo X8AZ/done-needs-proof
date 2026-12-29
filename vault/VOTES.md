@@ -293,8 +293,9 @@ At most 20 judges, 20 answers, and 4,000 characters of reasons. There is one loc
 for each other, and while a judge types the passphrase of its key, the others wait too. All judges need access to the same vault folder: handing in a vote from another machine is not built.
 
 `votes.py` holds the rules, the envelopes, the judge's memory and the report, `votes_cli.py` the commands and the connector, `votes_plain.py` the check of a plainer form, `votes_tour.py` the walk-through, `votes_drill.py` the drill. Tests:
-`python3 -m pytest vault/tests/test_votes.py vault/tests/test_votes_drill.py vault/tests/test_attacks_3.py`. 141 checks in the code were
-switched off, one at a time (`python3 -m vault.tests.vote_mutants`, results in `results/vote_mutants.json`), and a test noticed each of them, five only after a test was added. The author of the code chose them.
+`python3 -m pytest vault/tests/test_votes.py vault/tests/test_votes_drill.py vault/tests/test_attacks_3.py`. 175 checks in the code were
+switched off, one at a time (`python3 -m vault.tests.vote_mutants`, results in `results/vote_mutants.json`), and a test noticed each of them, seven only after a test was added. After the last change
+only the 50 on new or changed lines were run again; the other 125 results are from the version before. The author of the code chose them.
 One outside attack on an earlier version found four ways to cheat unseen and nine smaller faults. A second one, on the version after it, found 12 more, two of them serious: a link by which a
 judge's tool forgot a ballot, and the opening that can be left out. Eleven are mended, each with a test that was red before (`tests/test_attacks_3.py`). The opening that is left out cannot be
 prevented; the report now says so. Nobody has attacked this version yet.

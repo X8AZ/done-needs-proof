@@ -12,7 +12,7 @@ from pathlib import Path
 from vault.tests import mutants
 
 VOTES, CLI, PLAIN = "vault/votes.py", "vault/votes_cli.py", "vault/votes_plain.py"
-TESTS = ["vault/tests/test_votes.py", "-k", "not walk_through and not every_check"]
+TESTS = ["vault/tests/test_attacks_3.py", "vault/tests/test_votes.py", "-k", "not walk_through and not every_check"]
 RESULTS = mutants.ROOT / "vault/results/vote_mutants.json"
 MUTANTS = [         # (file, what stands there, what stands there instead)
     # what is hidden
@@ -49,7 +49,7 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     (VOTES, 'elif weak(b["nonce"]):', "elif False:"),
     (VOTES, 'elif b["nonce"] in nonces:', "elif False:"),
     (VOTES, 'elif b["vote"]["answer"] not in allowed:', "elif False:"),
-    (VOTES, '            wrong(r, "is not a record of a ballot as this tool writes it"', '            (lambda *x: None)(r, "is not a record of a ballot as this tool writes it"'),
+    (VOTES, '            odd(r, "is not a record of a ballot as this tool writes it"', '            (lambda *x: None)(r, "is not a record of a ballot as this tool writes it"'),
     (VOTES, 'if author and len(r.sig) <= MOST_SIG and signed_with(r, author["key"]) else ""', 'if author else ""'),
     (VOTES, "if not first or not is_ballot(first):", "if not first:"),
     (VOTES, 'if len(b["envelope"]) != ENVELOPE:', "if False:"),
@@ -58,14 +58,14 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     (VOTES, " and len(alphabets(\" \".join(answers))) <= 1", ""),
     # receipts, incidents and the four endings
     (VOTES, 'if judge["name"] in ballot.shown:', "if False:"),
-    (VOTES, 'if not ballot.closed or ballot.reached(judge["name"]) or ballot.of(judge["name"]) or judge["name"] in ballot.missed:\n                    wrong', "if False:\n                    wrong"),
+    (VOTES, 'if not ballot.closed or ballot.first_sign(judge["name"]) or judge["name"] in ballot.missed:\n                    wrong', "if False:\n                    wrong"),
     (VOTES, '                wrong(r, "tells of an incident', '                (lambda *x: None)(r, "tells of an incident'),
     (VOTES, "if not found.changed and (due := ", "if False and (due := "),
-    (VOTES, "        if x.void and not x.incident:\n            found.open", "        if False:\n            found.open"),
+    (VOTES, "        elif x.void and not x.incident:\n            found.open", "        if False:\n            found.open"),
     (VOTES, "        if r := self.reached(name):", "        if False:"),
     (VOTES, "(not self.closed or r.n < self.closed.n) and not", "not"),
     (VOTES, "    if ballot.unconfirmed():", "    if False:"),
-    (VOTES, "            if x.void:\n                return REFUSED", "            if x.void:\n                return ABSTAINED"),
+    (VOTES, 'in ("", "timeout"):\n                return UNCOUNTED', 'in ("", "timeout"):\n                return ABSTAINED'),
     (VOTES, "            made = None if judge in ballot.shown or ballot.closed else", "            made = None if judge in ballot.shown else"),
     (CLI, "    r = votes.receive(n, judge, key, bool(file))", "    r = None"),
     (CLI, 'if ballot and hash_of(thing) != hash_of(ballot.body["thing"]):', "if False:"),
@@ -91,8 +91,8 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     (PLAIN, 'if not any(x["seat"] == o["seat"] for x in made):', "if False:"),
     # what is said
     (VOTES, "        head.append(DRILL + how)", "        pass"),
-    (VOTES, "ballot.closed.n <= seen[0] < min(", "ballot.closed.n <= seen[0] or min("),
-    (VOTES, "ballot.closed.n <= seen[0] < min(", "seen[0] < min("),
+    (VOTES, "ballot.closed.n <= n < min(", "ballot.closed.n <= seen[0] or min("),
+    (VOTES, "ballot.closed.n <= n < min(", "seen[0] < min("),
     (VOTES, "    lines.append(NO_PROOF)", "    pass"),
     (VOTES, "                  for y in locks if y.judge == name and not y.counts]", "                  for y in []]"),
     (VOTES, "if who := [called[x.judge] for x in opened if x.judge in strange]:", "if who := []:"),
@@ -110,12 +110,12 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     (VOTES, "            if later:\n", "            if False:\n"),
     (VOTES, 'if hid := set(before[-100:]) - set(ballot.body["earlier"]):', "if hid := set():"),
     (VOTES, "    if not all(s and s.block for s in fixed):", "    if not all(fixed):"),
-    (VOTES, "if min(history.moment(r.ts) for r in openings) > by and not any(worth.get(r.n) and worth[r.n].block and worth[r.n].block <= by for r in openings):", "if True:"),
+    (VOTES, "if min(history.moment(r.ts) for r in openings) > by + DRIFT and not any(worth.get(r.n) and worth[r.n].block and worth[r.n].block <= by for r in openings):", "if True:"),
     (VOTES, "if not x.late and (s := worth.get(x.record.n))", "if False and (s := worth.get(x.record.n))"),
     (VOTES, "if (s := worth.get(c.n)) and s.row < limit - 5:", "if False:"),
     (VOTES, "if r and r.n > c.n and history.moment(r.ts) < limit - 5]", "if False]"),
     (VOTES, "    if ballot.early:", "    if False:"),
-    (VOTES, 'if who := [called[x.judge] for x in counted if not x.record.body["compared"]]:', "if who := []:"),
+    (VOTES, 'if who := [called[x.judge] for x in counted if not x.record.body["compared"] and', "if who := [called[x.judge] for x in counted if False and"),
     # what a reader believes
     (VOTES, "own = next((t for t in mine if t.key == j[\"key\"]), None)", "own = next((t for t in mine if same_person(t.file, name)), None)"),
     (VOTES, "if own and not other and same_person(own.file, name):", "if own and not other:"),
@@ -123,7 +123,7 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     (VOTES, "count = [x for x in opened if x.judge not in strange]", "count = opened"),
     (VOTES, "        if strange:\n", "        if False:\n"),
     (VOTES, 'if hash_of(thing) != hash_of(ballot.body["thing"]):\n        found', "if False:\n        found"),
-    (VOTES, "records, found = chain.check(seen)\n        ballot = study(records, found)\n        if not ballot:", "records, found = chain.check()\n        ballot = study(records, found)\n        if not ballot:"),
+    (VOTES, "records, found = chain.check(seen)\n        ballot = study(records, found)\n        kept(found, records, seen)\n        if not ballot:", "records, found = chain.check()\n        ballot = study(records, found)\n        if not ballot:"),
     (VOTES, "chain = self.chain(n)\n        records, found = chain.check(seen)", "chain = self.chain(n)\n        records, found = chain.check()"),
     (VOTES, 'only(x, {"record", "proof"})["record"]', 'x["record"]'),
     (VOTES, 'only(json.loads(read_some(path, MOST), object_pairs_hook=once), {"v", "ballot"})', "json.loads(read_some(path, MOST), object_pairs_hook=once)"),
@@ -154,8 +154,8 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     (VOTES, "        with self.lock():                       # held", "        if True:                                # held"),
     (VOTES, "    @still\n    def show(", "    def show("),
     # what a judge's tool remembers
-    (VOTES, '(where == self.where or x["ballot"] == first)', '(x["ballot"] == first)'),
-    (VOTES, '(where == self.where or x["ballot"] == first)', "(where == self.where)"),
+    (VOTES, '(where in self.where or x["ballot"] == first)', '(x["ballot"] == first)'),
+    (VOTES, '(where in self.where or x["ballot"] == first)', "(where in self.where)"),
     (VOTES, 'records[x["n"] - 1].mark == x["mark"])', "True)"),
     (VOTES, "                memo.hold(chain.records())\n", "                pass\n"),
     (VOTES, "            memo.hold(records)\n", "            pass\n"),
@@ -164,9 +164,44 @@ MUTANTS = [         # (file, what stands there, what stands there instead)
     # the connector
     (CLI, "said, found = votes.show(n, judge=judge, key=key)", "said, found = votes.show(n, key=key)"),
     (CLI, "        votes.show(n, judge=judge, key=key) ", "        pass "),
-    (CLI, "judged, again=False)", "judged)"),
+    (CLI, "judged, again=False, given=bool(read))", "judged, given=bool(read))"),
     (CLI, "votes.open(n, [key], judge, ask=False)", "votes.open(n, [key], ask=False)"),
     (CLI, 'if ballot and not any(j == {"name": judge, "key": public_of(key, ask=False)} for j in ballot.judges):', "if False:"),
+    # the third attack from outside
+    ("vault/base.py", 'if f.is_symlink():', 'if False:'),
+    ("vault/base.py", '            no_links(self.path.parent)\n', ''),
+    ("vault/base.py", '    except subprocess.TimeoutExpired:\n        raise VaultError', '    except ZeroDivisionError:\n        raise VaultError'),
+    ("vault/base.py", '    if isinstance(text, Shown):\n        return text\n', ''),
+    ("vault/base.py", 'if marks and c in " \\t⟦":', 'if marks and c in " \\t":'),
+    ("vault/base.py", 'out.append(c if above < 5 else mark)', 'out.append(c * (above < 5))'),
+    ("vault/sessions.py", 'if (c.folder / "proofs").exists() or c.raws()]', ']'),
+    ("vault/sessions.py", 'if (c.folder / "proofs").exists() or c.raws()]', 'if c.raws()]'),
+    ("vault/__main__.py", '{quoted(log, 500) if (log :=', '{log if (log :='),
+    (VOTES, '{os.path.abspath(chain.folder), os.path.realpath(chain.folder)}', '{os.path.realpath(chain.folder)}'),
+    (VOTES, '{os.path.abspath(chain.folder), os.path.realpath(chain.folder)}', '{os.path.abspath(chain.folder)}'),
+    (VOTES, 'if n in self.bound and', 'if False and'),
+    (CLI, '        votes.bound[n] = ballot.record.mark ', '        pass '),
+    (VOTES, 'if x.opening or x.void not in ("", "timeout"):', 'if x.void:'),
+    (VOTES, "{DRILL_ONLY if good else 'INCOMPLETE: '}", 'INCOMPLETE: '),
+    (VOTES, 'if silent := [called[n] for n in ballot.silent()]:', 'if silent := []:'),
+    (VOTES, 'if x.void == "timeout" and not x.opening:', 'if False:'),
+    (VOTES, 'if ballot.begun() and ballot.without_opening() else', 'if False else'),
+    (VOTES, '        kept(found, records, seen)\n        return chain', '        return chain'),
+    (VOTES, '        kept(found, records, seen)\n        if not ballot:', '        if not ballot:'),
+    (CLI, '*opened(votes, a.n), ', ''),
+    (CLI, '*opened(votes, n), ', ''),
+    (VOTES, '        elif not a_date(r.ts):', '        elif False:'),
+    (VOTES, 'or r.sig or not a_date(r.ts) or', 'or r.sig or'),
+    (VOTES, 'text < "9000" and ', ''),
+    (VOTES, 'if ballot.first_sign(judge) or judge in ballot.missed:', 'if judge in ballot.missed:'),
+    (VOTES, 'if r := self.first_sign(name):', 'if r := None:'),
+    (VOTES, '> by + DRIFT and not any(', '> by and not any('),
+    (VOTES, 's.block + DRIFT <= history', 's.block <= history'),
+    (VOTES, '"compared": given and bool(thing)', '"compared": bool(thing)'),
+    (VOTES, ' and "sha256" in thing}', '}'),
+    (VOTES, 'and r.n < x.record.n and r.body["delivered"]', 'and r.body["delivered"]'),
+    (VOTES, 'and r.n < x.record.n and r.body["delivered"]', 'and False'),
+    (VOTES, 'known, self.said = named_secrets(', 'known, _ = named_secrets('),
 ]
 
 

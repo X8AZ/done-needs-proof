@@ -151,7 +151,9 @@ def test_02_nor_after_the_vault_was_cut_and_its_history_made_anew(judged, tmp_pa
         assert not accuses(text) and "Incident: record 6. Not known:" in text and text.startswith("DRILL ONLY")
         text, found = v.show(1)
         assert not accuses(text) and found.code == 3 and "there is no opening in this copy for the vote of bob" in found.text()
-        assert "DRILL ONLY" in v.list()[0]
+        assert "DRILL ONLY" in v.list()[0] and "MISSING: the record 6 that your line names" in v.show(1, bobs)[1].text()
+        with mock.patch.object(V, "order", lambda *_: (True, "fixed from outside")):                  # with an outside stamp from before the opening it is still a drill
+            assert "DRILL ONLY (an opening is not here)" in v.list()[0]
         assert check_file(tmp_path / "ballot.json", Carried(), seen=bobs)[1].code == 1 and v.show(1, bobs)[1].code == 1
 
 
