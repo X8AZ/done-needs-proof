@@ -20,6 +20,7 @@ import base64
 import binascii
 import hashlib
 import json
+import os
 import re
 import secrets
 import subprocess
@@ -33,12 +34,12 @@ from pathlib import Path
 
 from app import history
 from app.review import vendors_named
-from app.verify import day
+from app.verify import DRIFT, day
 from vault import age
-from vault.base import Busy, Changed, VaultError, alone, canonical, now, one_line, read_some, sha, still, write
-from vault.chain import DATE, Chain, Findings, Record, read
+from vault.base import Busy, Changed, VaultError, alone, call, canonical, now, one_line, quoted, read_some, sha, still, write
+from vault.chain import DATE, Chain, Findings, Record, pins, read
 from vault.done import MARK, WHOLE, fits, named, number, once, only, text_of, trusted_key
-from vault.memory import NAME, Memory, bare_words, person, public_key, quoted, same_person, signed_with, ssh_keygen, tidy
+from vault.memory import NAME, Memory, bare_words, person, public_key, same_person, signed_with, ssh_keygen, tidy
 from vault.seals import SealError, Standing
 from vault.sessions import Vault, named_secrets
 
@@ -53,20 +54,23 @@ WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._:@/+()-]{0,79}")        # a model as
 SAID = ("answer", "reasons", "vendor", "model", "version")
 ED25519 = b"\0\0\0\x0bssh-ed25519\0\0\0\x20"
 KEPT = "Give this line to somebody who is not the organiser. With it (--seen) they can see later whether anything up to here was changed or taken out:"
+KEEP = "KEEP THIS LINE, whoever has just opened a vote. A copy of the ballot can be made that leaves an opening out, and nothing in that copy shows it. This line does:"
 DOMAIN = "done-needs-proof/sealed-vote/v1"          # so that this fingerprint can never be taken for one of anything else
 NONCE = re.compile(r"[0-9a-f]{0,128}")
 LEAST_NONCE = 32                                    # hex digits: 128 bits. The tool's own nonces have 256
 ABSTAIN = "abstain"
 UNNAMED = "vendor not said"
-DRILL = "DRILL ONLY, NOT FOR A REAL DECISION: nothing outside the organiser's machine fixed these votes before they were opened. "
+DRILL_ONLY = "DRILL ONLY, NOT FOR A REAL DECISION: "
+DRILL = DRILL_ONLY + "nothing outside the organiser's machine fixed these votes before they were opened. "
 NO_PROOF = "Sealing proves votes were fixed before reveal. It does not prove independence of judgment or correctness."
-VOTED, ABSTAINED, REFUSED, UNREACHED = "VOTED", "ABSTAINED", "REFUSED TO OPEN", "NOT REACHED"
+VOTED, ABSTAINED, UNCOUNTED, UNREACHED = "VOTED", "ABSTAINED", "NO COUNTED VOTE IN THIS COPY", "NOT REACHED"
 VOID = {"copied": "it repeats a vote that another record had locked before",
         "no match": "what was opened is not what was locked",
         "weak nonce": "its nonce has less than 128 bits, or is plainly not random, so the vote could have been guessed while it was locked",
         "reused nonce": "its nonce was used before in this ballot",
         "answer": "its answer is not one of those allowed",
-        "timeout": "it was not opened in the time that the ballot gave for it"}
+        "timeout": "it was opened after the time that the ballot gave for it"}
+ASK = "Ask that judge. If it has a line from its opening, or from locking its vote, look whether that record is here: python3 -m vault vote check FILE --seen LINE"
 OPEN_WITHIN = 60                                    # minutes from the closing, if nothing else is said
 MOST_MINUTES = 366 * 24 * 60
 
@@ -91,8 +95,8 @@ def judge_key(path: str | Path) -> str:
 
 def public_of(private: str | Path, ask: bool = True) -> str:
     """`ask`: a person is there to type the key's passphrase, if it has one."""
-    p = subprocess.run([ssh_keygen(), "-y", *([] if ask else ["-P", ""]), "-f", str(private)], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                       stdin=None if ask else subprocess.DEVNULL, text=True, timeout=120)
+    p = call([ssh_keygen(), "-y", *([] if ask else ["-P", ""]), "-f", str(private)], 120, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+             stdin=None if ask else subprocess.DEVNULL, text=True)
     key = (p.stdout.split() + ["", ""])[1]
     if p.returncode or not good_key(key):
         raise VaultError(f"{one_line(private, 300)} cannot be used as a judge's private key: {one_line(p.stderr, 200) or 'it is not an ed25519 key'}")
@@ -171,7 +175,7 @@ def minutes(text: str) -> int:
 
 def a_date(text) -> bool:
     try:
-        return fits(DATE, text) and history.moment(text) > 0
+        return fits(DATE, text) and text < "9000" and history.moment(text) > 0            # with room for a year after it
     except ValueError:
         return False
 
@@ -242,19 +246,37 @@ class Ballot:
     def opened(self) -> list[Record]:
         return [x.opening for x in self.locks if x.opening]
 
+    def first_sign(self, name: str) -> Record | None:
+        """The first receipt or vote with this judge's key, however late."""
+        return min([r for r in [self.shown.get(name), *(x.record for x in self.locks if x.judge == name)] if r], key=lambda r: r.n, default=None)
+
+    def without_opening(self) -> list[Lock]:
+        """The votes that would count and that nothing in this copy opens. Whether a judge did not open one, or somebody left the opening out of this copy, cannot be told from the copy."""
+        return [x for x in self.locks if x.counts and not x.opening and x.void in ("", "timeout")]
+
+    def silent(self) -> list[str]:
+        """Who was shown the ballot in time, and has no vote in this copy. The same holds for them."""
+        return [j["name"] for j in self.judges if self.reached(j["name"]) and not self.of(j["name"])]
+
     def ending(self, name: str) -> tuple[str, str]:
         """The one way in which this judge's part ended, of the four there are, and on what that rests. Only after the closing."""
         if x := self.of(name):
             if x.vote:
                 return (ABSTAINED if x.vote["answer"] == "" else VOTED), ""
-            if x.void:
-                return REFUSED, f"{'not opened in time' if x.void == 'timeout' else 'void'}: its vote (record {x.record.n}) is VOID, because {VOID[x.void]}. " + (f"Incident: record {x.incident.n}" if x.incident else "The incident has no record of its own yet")
-            return REFUSED, f"it locked a vote (record {x.record.n}, {x.record.ts}) and has not opened it so far. It can until {self.until()}. Nobody can tell from outside whether it would not or could not"
+            incident = f"Incident: record {x.incident.n}" if x.incident else "The incident has no record of its own yet"
+            if x.opening or x.void not in ("", "timeout"):
+                return UNCOUNTED, f"void: its vote (record {x.record.n}) is VOID, because {VOID[x.void]}. {incident}"
+            return UNCOUNTED, f"no opening in this copy: it locked a vote (record {x.record.n}, {x.record.ts}), and nothing here opens it. " \
+                              + (f"The time for that ended {self.until()}. {incident}. Not known: whether {named(name)} opened it, and the opening was left out of this copy" if x.void else
+                                 f"It can be opened until {self.until()}. Not known: whether it was opened after this copy was made, or the opening was left out")
         if r := self.reached(name):
-            return REFUSED, f"stayed silent: it was shown the ballot (its own signed receipt, record {r.n}, {r.ts}), and neither a vote nor an abstention was locked in time"
+            return UNCOUNTED, f"no vote locked in time in this copy: it was shown the ballot (its own signed receipt, record {r.n}, {r.ts}). Not known: whether it locked none in time, or its vote was left out"
         if r := self.missed.get(name):
             return UNREACHED, f"a fault in the delivery, not a choice. The judge itself signed that it was never shown the ballot (record {r.n})"
-        return UNREACHED, "NOT CONFIRMED. There is no signed receipt, but also no signed word of this judge that it was never shown the ballot. Only the organiser's records say so: ask the judge"
+        if r := self.first_sign(name):
+            return UNREACHED, f"NOT CONFIRMED. The first thing in this copy with its key is {'a receipt' if r.kind == 'shown' else 'a vote'} (record {r.n}, {r.ts}), and that came too late. " \
+                              "Nothing here says whether it was shown the ballot in time: ask the judge"
+        return UNREACHED, "NOT CONFIRMED. In this copy there is no signed receipt, but also no signed word of this judge that it was never shown the ballot. Only the organiser's records say so: ask the judge"
 
     def unconfirmed(self) -> list[str]:
         return [j["name"] for j in self.judges if self.ending(j["name"])[0] == UNREACHED and j["name"] not in self.missed] if self.closed else []
@@ -272,7 +294,7 @@ class Ballot:
 
 def is_ballot(r: Record) -> bool:
     b = r.body
-    if r.kind != "ballot" or r.sig or set(b) != {"question", "thing", "answers", "judges", "deadline", "open_within", "vendors", "organiser", "earlier"}:
+    if r.kind != "ballot" or r.sig or not a_date(r.ts) or set(b) != {"question", "thing", "answers", "judges", "deadline", "open_within", "vendors", "organiser", "earlier"}:
         return False
     t, answers, judges = b["thing"], b["answers"], b["judges"]
     return text_of(b["question"], 2000) and fits(NAME, b["organiser"]) and (b["deadline"] == "" or a_date(b["deadline"])) \
@@ -313,12 +335,19 @@ def study(records: list[Record | None], found: Findings) -> Ballot | None:
             return judge
         return None
 
+    def odd(r: Record, what: str) -> None:
+        """What this tool does not write, with the name of the judge who signed it, if one did."""
+        author = ballot.judge(r.body["judge"]) if r.sig and isinstance(r.body.get("judge"), str) else None
+        wrong(r, what + (f": {named(author['name'])} wrote it with something else" if author and len(r.sig) <= MOST_SIG and signed_with(r, author["key"]) else ""))
+
     for r in records[1:]:
         if not r:
             continue                                            # said already
         b = r.body
         if b.get("ballot") != mark:
             wrong(r, "belongs to another ballot, or this ballot was changed after it was written")
+        elif not a_date(r.ts):
+            odd(r, "has a date that does not exist")
         elif r.kind == "shown" and set(b) == {"ballot", "judge", "thing", "delivered"} and b["thing"] == thing and type(b["delivered"]) is bool:
             if judge := by(r):
                 if judge["name"] in ballot.shown:
@@ -326,7 +355,7 @@ def study(records: list[Record | None], found: Findings) -> Ballot | None:
                 ballot.shown.setdefault(judge["name"], r)
         elif r.kind == "missed" and set(b) == {"ballot", "judge"}:
             if judge := by(r):
-                if not ballot.closed or ballot.reached(judge["name"]) or ballot.of(judge["name"]) or judge["name"] in ballot.missed:
+                if not ballot.closed or ballot.first_sign(judge["name"]) or judge["name"] in ballot.missed:
                     wrong(r, f"says that {named(judge['name'])} was never shown the ballot, and the records before it say otherwise")
                 ballot.missed.setdefault(judge["name"], r)
         elif r.kind == "lock" and set(b) == {"ballot", "judge", "commitment", "envelope", "compared"} and fits(MARK, b["commitment"]) and isinstance(b["envelope"], str) and type(b["compared"]) is bool:
@@ -390,15 +419,15 @@ def study(records: list[Record | None], found: Findings) -> Ballot | None:
             else:
                 wrong(r, "tells of an incident that the records before it do not show")
         else:
-            author = ballot.judge(b["judge"]) if r.sig and isinstance(b.get("judge"), str) else None
-            wrong(r, "is not a record of a ballot as this tool writes it" + (f": {named(author['name'])} wrote it with something else"
-                                                                             if author and len(r.sig) <= MOST_SIG and signed_with(r, author["key"]) else ""))
+            odd(r, "is not a record of a ballot as this tool writes it")
     if ballot.closed and now() > ballot.until():
         for x in ballot.locks:
             if x.counts and x.waits:
                 x.spoil("timeout", x.record)
     for x in ballot.locks:
-        if x.void and not x.incident:
+        if x.void == "timeout" and not x.opening:
+            found.open.append(f"there is no opening in this copy for the vote of {named(x.judge)} in record {x.record.n}. {ASK}")
+        elif x.void and not x.incident:
             found.open.append(f"the vote in record {x.record.n} is void, and the incident has no record of its own yet. The next command that writes to this ballot makes one")
     return ballot
 
@@ -515,25 +544,25 @@ def order(ballot: Ballot, worth: dict[int, Standing], seen=None) -> tuple[bool, 
     """(is there something outside that fixed the votes before they were opened?, how much of "locked first, opened later" is shown, and by what)"""
     fixed = [worth.get(n) for n in [*ballot.closed.body["locks"], ballot.closed.n]]
     openings = ballot.opened()
-    if seen and ballot.closed.n <= seen[0] < min([r.n for r in openings], default=seen[0] + 1):
-        return True, f"The line that you gave (--seen {seen[0]}:...) fits this ballot. If somebody other than the organiser has kept it since before the votes were opened, then " \
-                     "no vote was changed, added or dropped since that moment, also not by somebody with all the keys."
+    if line := next((n for n, _ in pins(seen) if ballot.closed.n <= n < min([r.n for r in openings], default=n + 1)), 0):
+        return True, f"The line that you gave (--seen {line}:...) fits this ballot. If somebody other than the organiser has kept it since before the votes were opened, then " \
+                     "no locked vote was changed, added or dropped since that moment, also not by somebody with all the keys. It cannot show who opened a vote after it."
     if not all(s and s.block for s in fixed):
         return False, "No final outside stamp covers all the locked votes, and no line kept from the closing was given. That they were locked before they were opened rests on the " \
                       "signatures of the judges and on the word of the organiser. If one person has all the keys, that is one person's word."
     by = max(s.block for s in fixed)
     if not openings:
-        return True, f"The locked votes and the closing were in a Bitcoin block by {day(by)}. They cannot be changed any more without showing it."
-    if min(history.moment(r.ts) for r in openings) > by and not any(worth.get(r.n) and worth[r.n].block and worth[r.n].block <= by for r in openings):
-        return True, f"All locked votes and the closing were in a Bitcoin block by {day(by)}, before the date of the first opening ({min(r.ts for r in openings)}). So from " \
+        return True, f"The locked votes and the closing were in a Bitcoin block dated {day(by)}. They cannot be changed any more without showing it."
+    if min(history.moment(r.ts) for r in openings) > by + DRIFT and not any(worth.get(r.n) and worth[r.n].block and worth[r.n].block <= by for r in openings):
+        return True, f"All locked votes and the closing were in a Bitcoin block dated {day(by)}, more than two hours before the date of the first opening ({min(r.ts for r in openings)}). So from " \
                      "then on the locked votes of this ballot were fixed, also for somebody with all the keys."
-    return False, f"All locked votes were in a Bitcoin block by {day(by)}, but the votes were opened before that. So nothing outside shows that they were fixed before they were opened."
+    return False, f"All locked votes were in a Bitcoin block dated {day(by)}, but the first vote was opened before that or less than two hours after it, and a block's date can be two hours off. So nothing outside shows that they were fixed before they were opened."
 
 
 def clocks(ballot: Ballot, worth: dict[int, Standing]) -> tuple[list[str], list[str]]:
     """(which limits in time an outside stamp confirms, which rest on the organiser's clock)"""
     def by(records: list[Record], limit: str) -> bool:
-        return bool(records) and all((s := worth.get(r.n)) and s.block and s.block <= history.moment(limit) for r in records)
+        return bool(records) and all((s := worth.get(r.n)) and s.block and s.block + DRIFT <= history.moment(limit) for r in records)
     sure, unsure = [], []
     for what, limit, records in (("vote", ballot.body["deadline"], [x.record for x in ballot.locks if x.counts]),
                                  ("opening", ballot.until(), [x.opening for x in ballot.locks if x.counts and x.vote])):
@@ -569,14 +598,19 @@ def tell(title: str, ballot: Ballot, found: Findings, worth: dict[int, Standing]
     opened = [x for x in counted if x.vote]
     if not good:
         head.append(DRILL + how)
+    if lost := [called[x.judge] for x in ballot.without_opening()] if ballot.begun() else []:
+        head.append(f"{DRILL_ONLY if good else 'INCOMPLETE: '}there is no opening in this copy for the vote of {listed(lost)}. Whoever made this copy could have left it out, and nothing here would "
+                    f"show it. {ASK}")
     if ballot.early:
         head.append(f"CLOSED TOO EARLY, AS IT LOOKS: {'; '.join(ballot.early)}. Votes may have been shut out, or read before others were locked.")
     if ballot.unconfirmed():
-        head.append(f"INCOMPLETE: nothing with the key of {listed(called[n] for n in ballot.unconfirmed())} says whether the ballot was ever shown to them. That rests on the organiser's records alone.")
+        head.append(f"INCOMPLETE: nothing with the key of {listed(called[n] for n in ballot.unconfirmed())} says whether the ballot was shown to them in time. That rests on the organiser's records alone.")
+    if silent := [called[n] for n in ballot.silent()]:
+        head.append(f"INCOMPLETE: there is no vote locked in time in this copy from {listed(silent)}, who had been shown the ballot. {ASK}")
     why = "all judges were in" if closed.body["why"] == "all in" else "the deadline had passed"
-    lines.append(f"State: CLOSED on {closed.ts}, because {why}. {len(opened)} of {len(counted)} locked votes are opened.")
+    lines.append(f"State: CLOSED on {closed.ts}, because {why}. {len(opened)} of {len(counted)} locked votes are opened in this copy.")
     hidden, begun = bool(hide and (own := ballot.of(hide)) and own.waits), ballot.begun()
-    lines.append("The invited judges, each with its one ending:" if begun else "The invited judges. No vote is opened yet, so who refuses to open is not known. They can be opened until " + ballot.until() + ":")
+    lines.append("The invited judges, each with its one ending:" if begun else "The invited judges, as this copy has it: No vote is opened yet, so who refuses to open is not known. They can be opened until " + ballot.until() + ":")
     for j in ballot.judges:
         name, x = j["name"], ballot.of(j["name"])
         end, rests = ballot.ending(name)
@@ -589,7 +623,7 @@ def tell(title: str, ballot: Ballot, found: Findings, worth: dict[int, Standing]
         lines.append(f"  {called[name]}: {line}")
         if name in strange:
             lines.append(f"      NOT COUNTED: {strange[name]}")
-        lines += [f"      {extra(y)}. " + (f"VOID: {VOID[y.void]}" if y.void else "Not opened" if not y.vote else "Opened" if hidden else f"It says {spoken(y)}")
+        lines += [f"      {extra(y)}. " + (f"VOID: {VOID[y.void]}" if y.void else "No opening in this copy" if not y.vote else "Opened" if hidden else f"It says {spoken(y)}")
                   for y in locks if y.judge == name and not y.counts]
     if hidden:
         return "\n".join([*head, *lines, f"What the others said is shown to {named(hide)} after it has opened its own vote."])
@@ -600,7 +634,7 @@ def tell(title: str, ballot: Ballot, found: Findings, worth: dict[int, Standing]
                     f"{len(there)}. By its own rule it has no result.")
     if begun:
         lines += tally(b["answers"], count, called, mine is not None)
-        for what in (ABSTAINED, REFUSED, UNREACHED):
+        for what in (ABSTAINED, UNCOUNTED, UNREACHED):
             if who := [called[j["name"]] for j in ballot.judges if ballot.ending(j["name"])[0] == what]:
                 lines.append(f"  {what}: {listed(who)}")
         if who := [called[x.judge] for x in opened if x.judge in strange]:
@@ -614,8 +648,8 @@ def tell(title: str, ballot: Ballot, found: Findings, worth: dict[int, Standing]
         lines.append("  - Each counted vote is, letter for letter, the one that was locked with that judge's key before the closing.")
     sure, unsure = clocks(ballot, worth)
     lines += [f"  - {how}"] * good + [f"  - {x}" for x in sure] + ["What it does NOT show:"] + [f"  - {how}"] * (not good) + [f"  - {x}" for x in unsure]
-    if who := [called[x.judge] for x in counted if not x.record.body["compared"]]:
-        lines.append(f"  - that {listed(who)} judged this very thing: no program compared what they were given with its fingerprint. They may have been given another file;")
+    if who := [called[x.judge] for x in counted if not x.record.body["compared"] and not ((r := ballot.reached(x.judge)) and r.n < x.record.n and r.body["delivered"])]:
+        lines.append(f"  - that {listed(who)} judged this very thing: no program compared what they were given with its fingerprint and gave them its text, as far as the records say. They may have been given another file;")
     lines += ["  - that a judge understood the question, or really read the thing that its program had before it;",
               "  - that no judge gave the others a sign: by voting once or twice, by when it voted, or anywhere outside this tool;",
               "  - that no judge was shown a vote outside this tool. Whoever has a judge's private key, or that judge's own log, could read its vote at any time;",
@@ -694,10 +728,11 @@ def weights(chain: Chain, records, ballot: Ballot, found: Findings) -> dict[int,
 
 class Memo:
     """KEY.ballots.json beside the judge's key: the newest record that this judge's tool has shown or written, for each ballot. The organiser can put an older copy of the
-    vault back, or another ballot under the same number, and everything in it looks right. The judge's tool then sees that what it knows is gone, and stops."""
+    vault back, or another ballot under the same number, and everything in it looks right. The judge's tool then sees that what it knows is gone, and stops. A ballot is known by its own
+    fingerprint, and by its place: as it was given, and as it is once all links to the vault are followed, so that no new link makes the tool forget."""
 
     def __init__(self, key: str | Path, chain: Chain):
-        self.file, self.where = Path(f"{key}.ballots.json"), f"{Path(chain.folder).resolve()}"
+        self.file, self.where = Path(f"{key}.ballots.json"), {os.path.abspath(chain.folder), os.path.realpath(chain.folder)}
         self.old = {}
         if self.file.exists():
             try:
@@ -712,12 +747,14 @@ class Memo:
         """Is all that this judge knows of this ballot still there? By its place, and by its first record if it was moved."""
         first = records[0].mark if records and records[0] else ""
         for where, x in self.old.items():
-            if (where == self.where or x["ballot"] == first) and not (x["n"] <= len(records) and records[x["n"] - 1] and records[x["n"] - 1].mark == x["mark"]):
+            if (where in self.where or x["ballot"] == first) and not (x["n"] <= len(records) and records[x["n"] - 1] and records[x["n"] - 1].mark == x["mark"]):
                 raise Changed(f"STOP: this is not the ballot that this judge has seen before. Record {x['n']} is gone or was replaced: the ballot was changed, or an older copy "
-                              f"was put back. Nothing was done. Tell the other judges, and keep {one_line(self.file, 300)} as it is")
+                              f"was put back. Nothing was done. Tell the other judges, and keep {one_line(self.file, 300)} as it is. An honest reason is possible: a trial vault was thrown "
+                              "away and a new one made in the same place. Only a person who has the judge's key can settle that, and not on the organiser's word alone: see "
+                              "\"The judge's tool says STOP\" in vault/VOTES.md")
 
     def keep(self, records: list[Record]) -> None:
-        new = {**self.old, self.where: {"ballot": records[0].mark, "n": records[-1].n, "mark": records[-1].mark}}
+        new = self.old | dict.fromkeys(self.where, {"ballot": records[0].mark, "n": records[-1].n, "mark": records[-1].mark})
         try:
             if new != self.old:
                 write(self.file, canonical(new))
@@ -731,6 +768,7 @@ class Memo:
 class Votes:
     def __init__(self, vault: Vault):
         self.vault, self.unsealed, self.said = vault, [], []
+        self.bound: dict[int, str] = {}         # ballots that must stay the one with this fingerprint as long as this program runs
 
     def lock(self, reading: bool = False) -> Busy:
         """The one lock of the vault: a ballot is sealed in the same history as sessions, claims and memory."""
@@ -744,6 +782,8 @@ class Votes:
             left = self.vault.left_over()
             says = f"there is no ballot {n}; there {'is' if len(there) == 1 else 'are'} {len(there)}" + (f" ({', '.join(there[-20:])})" if there else "")
             raise Changed(f"{says}\n{left.text()}") if left.changed else VaultError(says)
+        if n in self.bound and self.bound[n] not in [sha(raw).hex() for raw in chain.raws()[:1]]:
+            raise Changed(f"STOP: this is not the ballot that this judge has seen before. Another one was put in the place of ballot {n} while this program ran. Nothing was done")
         return chain
 
     @still
@@ -751,6 +791,7 @@ class Votes:
         chain = self.chain(n)
         records, found = chain.check(seen)
         ballot = study(records, found)
+        kept(found, records, seen)
         return chain, records, ballot, found
 
     @contextmanager
@@ -784,10 +825,10 @@ class Votes:
 
     def new(self, question: str, thing: dict, answers, judges, organiser: str, deadline: str = "", open_within: str = f"{OPEN_WITHIN}m", vendors: int = 1) -> Record:
         """`judges`: [(name, public key file)]."""
-        known, _ = named_secrets(self.vault.folder)
+        known, self.said = named_secrets(self.vault.folder)
         given, thing = [question, *answers], {**thing, "name": tidy(thing["name"], known)[:100]} if "name" in thing else thing
         question, answers = tidy(question, known), [tidy(a, known) for a in answers]
-        self.said = ["Something in the question or the answers looked like a secret and was taken out. See what is left: python3 -m vault vote show N"] \
+        self.said += ["Something in the question or the answers looked like a secret and was taken out. See what is left: python3 -m vault vote show N"] \
             * ([question, *answers] != [one_line(x, 5000) for x in given])
         if not 8 <= len(question) <= 2000:
             raise VaultError("a question is 8 to 2,000 characters")
@@ -823,9 +864,9 @@ class Votes:
         return bool(old and is_ballot(old)) and (hash_of(old.body["thing"]) == hash_of(body["thing"]) or bare_words(old.body["question"]) == bare_words(body["question"]))
 
     @alone
-    def cast(self, n: int, judge: str, key: str | Path, vote: dict, thing: dict | None = None, nonce: str = "", seen=None, again: bool = True) -> tuple[Record, list[str]]:
+    def cast(self, n: int, judge: str, key: str | Path, vote: dict, thing: dict | None = None, nonce: str = "", seen=None, again: bool = True, given: bool = True) -> tuple[Record, list[str]]:
         """The judge's own step, with the judge's own key. The answer "abstain" is always there, and is written down as an empty one. `nonce`: for a program that brings its own.
-        `seen`: the line of the ballot that the judge has read. `again`: may this be a second one, which cannot count? The vote is never written down here in a form that anybody else can read."""
+        `seen`: the line of the ballot that the judge has read. `again`: may this be a second one, which cannot count? `given`: did the judge get the text of `thing`? The vote is never written down here in a form that anybody else can read."""
         known, said = named_secrets(self.vault.folder)
         if set(vote) != set(SAID) or not all(isinstance(x, str) for x in vote.values()):
             raise VaultError(f"a vote has these five texts: {', '.join(SAID)}")
@@ -858,7 +899,7 @@ class Votes:
                 raise VaultError("nothing was locked: this nonce was used before. Every vote needs a fresh one")
             nonce, mark = nonce or secrets.token_hex(32), ballot.record.mark
             body = {"ballot": mark, "judge": judge, "commitment": commitment(nonce, mark, hash_of(ballot.body["thing"]), invited, vote),
-                    "envelope": into_envelope(invited["key"], nonce, vote), "compared": bool(thing)}
+                    "envelope": into_envelope(invited["key"], nonce, vote), "compared": given and bool(thing) and "sha256" in thing}        # a commit's id was only typed
             made = self.add(chain, "lock", body, key, invited)
         records, found = chain.check()
         mine = next((x for x in study(records, found).locks if x.record.n == made.n), None)
@@ -901,8 +942,8 @@ class Votes:
                 raise VaultError(f"{one_line(judge, 60)} is not invited to ballot {n}")
             if not ballot.closed:
                 raise VaultError(f"ballot {n} is not closed: {judge} can still vote or abstain")
-            if ballot.reached(judge) or ballot.of(judge) or judge in ballot.missed:
-                raise VaultError(f"the records say otherwise: {judge} signed a receipt or a vote before the closing, or has said this already")
+            if ballot.first_sign(judge) or judge in ballot.missed:
+                raise VaultError(f"the records say otherwise: {judge} signed a receipt or a vote in this ballot, or has said this already")
             made = self.add(chain, "missed", {"ballot": ballot.record.mark, "judge": judge}, key, invited)
         return made
 
@@ -943,7 +984,7 @@ class Votes:
                 for lock in ballot.locks:
                     who = next((j for j in invited if j["name"] == lock.judge), None)
                     if who and lock.void == "timeout":
-                        said.append(f"The vote of {who['name']} in record {lock.record.n} is VOID: {VOID['timeout']}, until {ballot.until()}")
+                        said.append(f"The vote of {who['name']} in record {lock.record.n} can no longer be opened: it was not opened in the time that the ballot gave for it, until {ballot.until()}")
                     if not who or not lock.waits or lock.record.n in [x.record.n for x, *_ in todo]:
                         continue
                     try:
@@ -1001,7 +1042,8 @@ class Votes:
             n = int(chain.folder.name)
             _, records, ballot, found = self.look(n)
             worth = weights(chain, records, ballot, found) if ballot else {}
-            state = "CHANGED" if found.changed or not ballot else "open for votes" if not ballot.closed else "closed" + ", DRILL ONLY (no outside stamp from before the opening)" * (not order(ballot, worth)[0])
+            state = "CHANGED" if found.changed or not ballot else "open for votes" if not ballot.closed else "closed" + (
+                ", DRILL ONLY (no outside stamp from before the opening)" if not order(ballot, worth)[0] else ", DRILL ONLY (an opening is not here)" if ballot.begun() and ballot.without_opening() else "")
             if state == "CHANGED":
                 lines.append(f"{n:>4}  CHANGED, see below")
             else:
@@ -1039,10 +1081,23 @@ class Votes:
         write(out, whole)
         silent = listed(dict.fromkeys(named(x.judge) for x in ballot.locks if x.waits)) if any(x.waits for x in ballot.locks) else ""
         return "\n".join([f"{out} holds ballot {n} with all {len(packed)} records. What is opened in it is readable to anyone.",
-                          *[f"What {silent} locked and did not open can only be read with the judge's own key."] * bool(silent),
+                          *[f"The vote that {silent} locked and that is not opened here can only be read with the judge's own key."] * bool(silent),
                           "The reader checks it with:",
                           f"  python3 -m vault vote check {out.name} --explorer https://blockstream.info/api" + "".join(f" --judge {re.sub('[^A-Za-z0-9._-]', '-', j['name'])}.pub" for j in ballot.judges),
                           "Each KEY.pub should come from that judge, not from you."])
+
+
+def kept(found: Findings, records: list[Record | None], seen) -> None:
+    """What the lines say that somebody kept: is each of their records in this copy, and what is it?"""
+    for n, mark in pins(seen):
+        r = records[n - 1] if 1 <= n <= len(records) else None
+        if not r or r.mark != mark:
+            found.changed.append((n, f"MISSING: the record {n} that your line names (--seen {n}:{mark[:8]}...) is not in this copy. If a judge got this line when it opened its vote, then that "
+                                  "opening was left out here, or something else was put in its place. Do not use this result: ask the judge and whoever made the copy"))
+        elif r.kind in ("lock", "opening"):
+            found.notes.append(f"your line {n}:{mark[:8]}... fits: record {n} is {'the opening of a vote' if r.kind == 'opening' else 'a locked vote'} of {named(str(r.body.get('judge')))}")
+        else:
+            found.notes.append(f"your line {n}:{mark[:8]}... fits, and what stands up to record {n} is as it was. That record is no opening of a vote, and the line says nothing about later ones")
 
 
 def compare(found: Findings, ballot: Ballot, thing: dict | None) -> None:
@@ -1076,6 +1131,7 @@ def check_file(path: str | Path, sealer, trusted=(), thing: dict | None = None, 
         chain = Chain(Path(t), name, sealer)
         records, found = chain.check(seen)
         ballot = study(records, found)
+        kept(found, records, seen)
         if not ballot:
             return "This ballot is not readable.", found
         compare(found, ballot, thing)
@@ -1089,7 +1145,7 @@ def check_file(path: str | Path, sealer, trusted=(), thing: dict | None = None, 
                 found.notes.append(f"the key in {quoted(k.file, 60)} belongs to no judge of this ballot")
         last = records[-1]
         found.notes.append(f"this file ends with record {last.n} of {last.ts}. Whoever gave it to you could have left out what came after"
-                           + (": if a vote is shown as not opened, ask that judge" if any(x.counts and x.waits for x in ballot.locks) else ""))
+                           + (". Where it shows no opening of a vote, ask that judge" if ballot.without_opening() else ""))
         if ballot.closed and not ballot.all_in():
             found.notes.append("if a judge who is shown here as not voting says that it did, compare the line that it was given when it locked its vote (--seen). Such a line is only "
                                "that judge's word, unless somebody else kept it too")

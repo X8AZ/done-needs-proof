@@ -19,7 +19,7 @@ from vault.memory import Memory, ssh_keygen
 from vault.seals import Carried, SealedHistory
 from vault.sessions import Vault
 from vault.tour import show
-from vault.votes import Votes, check_file, out_of_envelope, thing_of
+from vault.votes import DRILL, DRILL_ONLY, UNCOUNTED, Votes, check_file, out_of_envelope, thing_of
 
 ANN = "The totals are right on all twelve files, but a negative amount is rounded the wrong way, and no test looks at that."
 VOTES = {
@@ -91,25 +91,25 @@ def walk(here: Path, calendar) -> bool:
     calendar.mine()
     show("4. The deadline passes. Olga closes the ballot and has it stamped BEFORE anything is opened (PRACTICE: a stand-in on this machine, not a public stamp)",
          f"Line to keep: {closed.n}:{closed.mark}", *vault.sealer.send(OpenTimestamps([calendar.url])))
-    time.sleep(2)                                               # a real opening comes hours after the stamp; here at least the date must be a later one
+    time.sleep(2)                                               # a real opening comes hours after the stamp. This one comes too soon for it, so here the kept line has to do
 
     for name in ("ann", "carol", "dave"):                       # each with its own command, as three different people would do it
         votes.open(1, [here / name])
     _, said = votes.cast(1, "mallory", here / "mallory", {"answer": "not ready", "vendor": "Example Four", "model": "faked-ultra", "version": "2", "reasons":
                                                           "The totals are right on all twelve files, but a negative amount is rounded the wrong way, and I see no test for that."})
     votes.open(1, [here / "mallory"])
-    show("5. Ann, Carol and Dave open their votes. Bob will not. Now Mallory can read Ann's vote, and locks one with nearly the same words", *said)
+    show("5. Ann, Carol and Dave open their votes. No opening comes from Bob. Now Mallory can read Ann's vote, and locks one with nearly the same words", *said)
 
     votes.give(1, here / "ballot.json")
     keys, reader = [here / f"{n}.pub" for n in names], Carried(**practice)
     text, found = check_file(here / "ballot.json", reader, keys, thing_of(here / "totals.py"), (closed.n, closed.mark))
-    held += [found.code != 1, "bob: REFUSED TO OPEN" in text, "mallory: REFUSED TO OPEN" in text, "LATE" in text, "'ready': 2".replace("'", '"') in text,
-             "'ready' 1, 'not ready' 1".replace("'", '"') in text, "DRILL ONLY" not in text, "carol and dave report the same model" in text,
+    held += [found.code != 1, f"bob: {UNCOUNTED}: no opening in this copy" in text, f"mallory: {UNCOUNTED}: no vote" in text, "LATE" in text, "'ready': 2".replace("'", '"') in text,
+             "'ready' 1, 'not ready' 1".replace("'", '"') in text, DRILL not in text, text.startswith(DRILL_ONLY + "there is no opening in this copy for the vote of bob"), "carol and dave report the same model" in text,
              "nearly the same words" in text]
     show("6. Somebody else gets one file and checks it   python3 -m vault vote check ballot.json --judge ann.pub ... --thing totals.py --seen LINE", text, found.text())
 
     text = check_file(here / "ballot.json", Carried(), keys)[0]
-    held.append(text.startswith("DRILL ONLY"))
+    held.append(text.startswith(DRILL))
     show("7. The same file, checked without the kept line and without looking at the stamp. Its first line now is", text.split("\n")[0])
 
     edited = json.loads((here / "ballot.json").read_bytes())

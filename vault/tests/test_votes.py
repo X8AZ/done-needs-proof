@@ -23,7 +23,7 @@ from vault.seals import Carried, SealError, SealedHistory
 from vault.sessions import Vault
 from vault.tests.conftest import line
 from vault.tests.test_sessions import cli, said
-from vault.votes import ABSTAINED, REFUSED, UNREACHED, VOTED, Votes, check_file, near, out_of_envelope, commitment, thing_of
+from vault.votes import ABSTAINED, UNCOUNTED, UNREACHED, VOTED, Votes, check_file, near, out_of_envelope, commitment, thing_of
 
 ROOT = Path(__file__).parents[2]
 SOON = "2099-01-01T00:00:00Z"
@@ -244,10 +244,10 @@ def test_everybody_invited_is_shown_whatever_they_did(fresh, keys):
         fresh.open(1, [keys / "ann"])
         fresh.open(1, [keys / "carol"])
         text = fresh.show(1)[0]
-    assert "bob: REFUSED TO OPEN: it locked a vote" in text and "carol: NOT REACHED: NOT CONFIRMED" in text and "ann: VOTED \"not ready\"" in text
+    assert "bob: NO COUNTED VOTE IN THIS COPY: no opening in this copy: it locked a vote" in text and "carol: NOT REACHED: NOT CONFIRMED" in text and "ann: VOTED \"not ready\"" in text
     assert "SECOND VOTE: record 3 is another vote, and record 2 is the one that counts. It does not count" in text and "I changed my mind" in text
     assert "LATE: record 6 is a vote that was locked after the ballot was closed (record 5). It does not count. It says \"ready\"" in text
-    assert '"ready": 0\n' in text and '"ready" 0, "not ready" 1' in text and "  REFUSED TO OPEN: bob\n" in text and "  NOT REACHED: carol\n" in text
+    assert '"ready": 0\n' in text and '"ready" 0, "not ready" 1' in text and "  NO COUNTED VOTE IN THIS COPY: bob\n" in text and "  NOT REACHED: carol\n" in text
 
 
 def test_a_judge_who_never_came_and_a_vote_after_the_deadline_before_the_closing(fresh, keys):
@@ -320,7 +320,7 @@ def test_a_copied_lock_is_void_and_could_not_be_opened(fresh, keys):
     with pytest.raises(VaultError, match="nothing left to open"):
         fresh.open(1, [keys / "bob"])
     text = fresh.show(1)[0]
-    assert "bob: REFUSED TO OPEN: void: its vote (record 3) is VOID, because it repeats a vote that another record had locked before. Incident: record 4" in text
+    assert "bob: NO COUNTED VOTE IN THIS COPY: void: its vote (record 3) is VOID, because it repeats a vote that another record had locked before. Incident: record 4" in text
 
 
 def test_a_commitment_copied_with_an_envelope_of_ones_own_is_void_too(fresh, keys):
@@ -351,7 +351,7 @@ def test_an_opening_that_is_wrong_makes_the_vote_void_and_leaves_a_sealed_incide
     incident = records[-1]
     assert found.code == 0 and incident.kind == "incident" and incident.body["why"] == why and chain.proof(incident.n)
     text, seen = reader(fresh, tmp_path, keys, ("ann", "bob"))
-    assert not seen.changed and f"bob: REFUSED TO OPEN: void: its vote (record 3) is VOID, because {V.VOID[why]}. Incident: record {incident.n}" in text
+    assert not seen.changed and f"bob: NO COUNTED VOTE IN THIS COPY: void: its vote (record 3) is VOID, because {V.VOID[why]}. Incident: record {incident.n}" in text
     assert '"ready": 1 (ann)' in text and '"not ready": 0' in text and ballot.ending("ann")[0] == VOTED
     with pytest.raises(VaultError, match="nothing left"):
         fresh.open(1, [keys / "bob"])
@@ -405,7 +405,7 @@ def test_an_envelope_with_rubbish_does_not_keep_the_others_from_opening(fresh, k
     fresh.cast(1, "ann", keys / "ann", vote("ann"))
     fresh.close(1)
     who, wrong = fresh.open(1, [keys / "bob", keys / "ann"])
-    assert who == ["ann"] and "The vote of bob in record 2 stays locked" in wrong[0] and fresh.look(1)[2].ending("bob")[0] == REFUSED
+    assert who == ["ann"] and "The vote of bob in record 2 stays locked" in wrong[0] and fresh.look(1)[2].ending("bob")[0] == UNCOUNTED
 
 
 def test_the_example_in_the_readme_is_computed_as_it_says():
@@ -444,8 +444,8 @@ def test_each_judge_has_one_of_four_endings(vault, keys, tmp_path):
                 v.missed(1, name, keys / name)
         text, _ = v.show(1)
         ballot = v.look(1)[2]
-        assert [ballot.ending(n)[0] for n in names] == [VOTED, ABSTAINED, REFUSED, UNREACHED, UNREACHED] and ballot.unconfirmed() == ["eve"]
-        assert "carol: REFUSED TO OPEN: stayed silent: it was shown the ballot (its own signed receipt, record 4" in text
+        assert [ballot.ending(n)[0] for n in names] == [VOTED, ABSTAINED, UNCOUNTED, UNREACHED, UNREACHED] and ballot.unconfirmed() == ["eve"]
+        assert "carol: NO COUNTED VOTE IN THIS COPY: no vote locked in time in this copy: it was shown the ballot (its own signed receipt, record 4" in text
         assert "dave: NOT REACHED: a fault in the delivery, not a choice. The judge itself signed" in text and "eve: NOT REACHED: NOT CONFIRMED" in text
         assert "bob: ABSTAINED (abstains)" in text and '"ready" 1, "not ready" 0, SPLIT 0, abstained 1' in text
         by_hand(v, "missed", {"ballot": ballot.record.mark, "judge": "carol"}, keys / "carol")
@@ -710,7 +710,7 @@ def test_a_changed_file_is_never_called_the_same(opened, tmp_path, keys, edit):
 
 def test_a_file_that_was_cut_off_says_where_it_ends(opened, tmp_path, keys):
     text, found = reader(opened, tmp_path, keys, edit=lambda d: d["ballot"].pop() and None)
-    assert not found.changed and "dave: REFUSED TO OPEN" in text and "this file ends with record 9" in found.text() and "ask that judge" in found.text()
+    assert not found.changed and "dave: NO COUNTED VOTE IN THIS COPY" in text and "this file ends with record 9" in found.text() and "ask that judge" in found.text()
     last = opened.chain(1).records()[-1]
     assert check_file(tmp_path / "ballot.json", Carried(), [], seen=(last.n, last.mark))[1].code == 1
 
@@ -728,11 +728,11 @@ def test_a_file_that_is_no_ballot(tmp_path):
 # -- outside stamps ------------------------------------------------------------------------------------------------------------------------------------------------
 
 def test_a_stamp_before_the_opening_is_worth_more_than_one_after_it(made, tmp_path, keys, calendar):
-    def stamped(v, ts=None):
+    def stamped(v):
         stamper = stamp.OpenTimestamps([calendar.url])
         v.vault.sealer.prepare()
         v.vault.sealer.send(stamper)
-        calendar.mine(ts)
+        calendar.mine(time.time() - V.DRIFT)            # a block's date can be so far off, so only one that is older than that says something
         v.vault.sealer.send(stamper)
         v.vault.sealer = SealedHistory(v.vault.folder / "history", explorer=calendar.url)
 
@@ -801,16 +801,24 @@ def test_the_commands(vault, keys, tmp_path):
 def talk(vault, judge, key, *calls, n=1, more=()):
     mcp = pytest.importorskip("mcp", reason="pip install -r vault/requirements-connector.txt")
 
+    ended = vault.folder.parent / "connector"            # .code and .err: how the connector ended (128 and more: by a signal) and what it said, for whoever has to find out why it went away
+
     async def go():
-        server = mcp.StdioServerParameters(command=sys.executable, args=["-m", "vault", "--vault", str(vault.folder), "vote", "connector", str(n), "--judge", judge, "--key", str(key), *more],
-                                           cwd=str(ROOT), env=dict(os.environ))
+        server = mcp.StdioServerParameters(command="sh", args=["-c", '"$@" 2>"$0.err"; echo $? >"$0.code"', str(ended), sys.executable, "-m", "vault", "--vault", str(vault.folder), "vote",
+                                                               "connector", str(n), "--judge", judge, "--key", str(key), *more], cwd=str(ROOT), env=dict(os.environ))
         async with mcp.Client(server) as client:
             tools, out = (await client.list_tools()).tools, []
             for name, args in calls:
                 r = await client.call_tool(name, args)
                 out.append((bool(r.is_error), r.content[0].text))
             return tools, out
-    return asyncio.run(asyncio.wait_for(go(), 90))
+    for f in (".code", ".err"):
+        Path(f"{ended}{f}").unlink(missing_ok=True)
+    try:
+        return asyncio.run(asyncio.wait_for(go(), 90))
+    except BaseException as exc:
+        code, err = (f.read_text().strip() if (f := Path(f"{ended}{x}")).exists() else "" for x in (".code", ".err"))
+        raise AssertionError(f"the connector went away: exit code {code or 'none, it was still running or its shell was ended too'}; stderr: {err or 'empty'}") from exc
 
 
 def test_the_connector_of_a_judge(fresh, keys):
@@ -858,7 +866,7 @@ def test_the_connector_opens_only_for_its_own_judge_and_needs_its_own_key(vault,
         v.cast(1, name, keys / "ann", vote("ann"))
     v.close(1)
     talk(vault, "ann", keys / "ann", ("open_my_vote", {}))
-    assert "annie: REFUSED TO OPEN" in v.show(1)[0]
+    assert "annie: NO COUNTED VOTE IN THIS COPY" in v.show(1)[0]
     assert "is not the key of ann" in cli(vault, "vote", "connector", 1, "--judge", "ann", "--key", keys / "bob", ok=2)
     subprocess.run([ssh_keygen(), "-q", "-t", "ed25519", "-N", "long enough", "-f", str(tmp_path / "p")], check=True)
     assert "cannot be used as a judge's private key" in cli(vault, "vote", "connector", 1, "--judge", "ann", "--key", tmp_path / "p", ok=2)
@@ -879,7 +887,7 @@ def test_other_records_of_the_vault_are_left_alone(vault, log, keys):
 def test_the_walk_through(calendar):
     p = subprocess.run([sys.executable, "-m", "vault", "vote", "tour"], cwd=ROOT, capture_output=True, text=True, timeout=110)
     assert p.returncode == 0, p.stdout + p.stderr
-    assert "SOMETHING DID NOT WORK" not in p.stdout and "bob: REFUSED TO OPEN" in p.stdout and "'why': 'copied'" in p.stdout
+    assert "SOMETHING DID NOT WORK" not in p.stdout and "bob: NO COUNTED VOTE IN THIS COPY" in p.stdout and "'why': 'copied'" in p.stdout
 
 
 def test_the_steps_by_hand_work_as_they_are_written(tmp_path):
@@ -888,7 +896,7 @@ def test_the_steps_by_hand_work_as_they_are_written(tmp_path):
     tools = os.environ.get("DONE_VAULT_TOOLS")
     p = subprocess.run(["bash", "-c", script], cwd=ROOT, env={**os.environ, **({"PATH": f"{tools}:{os.environ['PATH']}"} if tools else {})}, capture_output=True, text=True, timeout=110)
     assert p.stderr == "", p.stderr
-    assert "ann: has locked a vote" in p.stdout and p.stdout.count("carol: REFUSED TO OPEN") == 2
+    assert "ann: has locked a vote" in p.stdout and p.stdout.count("carol: NO COUNTED VOTE IN THIS COPY") == 2
     assert "exactly the thing that was judged" in p.stdout and "RESULT   No sign of a change" in p.stdout
 
 
@@ -917,17 +925,17 @@ def test_a_vote_that_is_not_opened_in_time_is_void(fresh, keys, tmp_path):
     with a, b, c:
         fresh.close(1)
         fresh.open(1, [keys / "ann"])
-        assert "bob: REFUSED TO OPEN: it locked" in fresh.show(1)[0] and "It can until 2090-01-01T02:00:00Z" in fresh.show(1)[0]
+        assert "bob: NO COUNTED VOTE IN THIS COPY: no opening in this copy: it locked" in fresh.show(1)[0] and "It can be opened until 2090-01-01T02:00:00Z" in fresh.show(1)[0]
     a, b, c = at("2090-01-01T02:00:01Z")
     with a, b, c:
         text, found = fresh.show(1)
-        assert "bob: REFUSED TO OPEN: not opened in time" in text and "has no record of its own yet" in text and found.code == 3
+        assert "bob: NO COUNTED VOTE IN THIS COPY: no opening in this copy" in text and "the opening was left out of this copy" in text and "has no record of its own yet" in text and found.code == 3
         with pytest.raises(VaultError, match="nothing left to open.*\n.*not opened in the time"):
             fresh.open(1, [keys / "bob"])
         incident = fresh.chain(1).records()[-1]
         assert (incident.kind, incident.body["why"], incident.body["about"]) == ("incident", "timeout", 3)
     text, found = reader(fresh, tmp_path, keys, ("ann", "bob"))                 # the reader's own clock is not needed any more: the incident says it
-    assert f"not opened in time: its vote (record 3) is VOID, because it was not opened in the time that the ballot gave for it. Incident: record {incident.n}" in text
+    assert "nothing here opens it. The time for that ended 2090-01-01T02:00:00Z" in text and f"Incident: record {incident.n}. Not known:" in text
     assert '"ready": 1 (ann)' in text and not found.changed
 
 
@@ -941,7 +949,7 @@ def test_a_late_opening_by_hand_is_void_too(fresh, keys):
     with a, b, c:
         by_hand(fresh, "opening", {"ballot": fresh.look(1)[2].record.mark, "judge": "ann", "lock": 2, "vote": vote("ann"), "nonce": NONCE, "together": [2]}, keys / "ann")
         ballot = fresh.look(1)[2]
-        assert ballot.of("ann").void == "timeout" and ballot.of("ann").vote is None and "ann: REFUSED TO OPEN: not opened in time" in fresh.show(1)[0]
+        assert ballot.of("ann").void == "timeout" and ballot.of("ann").vote is None and "ann: NO COUNTED VOTE IN THIS COPY: void: its vote (record 2) is VOID, because it was opened after the time" in fresh.show(1)[0]
 
 
 def test_an_organiser_cannot_call_a_vote_too_late_before_it_is(locked, keys):
@@ -1006,7 +1014,7 @@ def test_a_copied_commitment_opened_with_the_same_words_is_caught(fresh, keys, t
     with pytest.raises(VaultError, match="nothing left to open"):
         fresh.open(1, [keys / "bob"])
     text, found = reader(fresh, tmp_path, keys, ("ann", "bob"))
-    assert "bob: REFUSED TO OPEN: void" in text and '"ready": 1 (ann)' in text and not found.changed
+    assert "bob: NO COUNTED VOTE IN THIS COPY: void" in text and '"ready": 1 (ann)' in text and not found.changed
     assert commitment(NONCE, ballot.record.mark, thing(ballot), ballot.judge("bob"), vote("ann")) != mine.body["commitment"]
     assert commitment(NONCE, "ab" * 32, thing(ballot), ballot.judge("ann"), vote("ann")) != mine.body["commitment"]
 

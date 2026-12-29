@@ -21,7 +21,7 @@ from vault.base import plain
 from vault.memory import Memory, ssh_keygen
 from vault.seals import Carried
 from vault.sessions import Vault
-from vault.votes import Votes, check_file, now, out_of_envelope, thing_of
+from vault.votes import DRILL, UNCOUNTED, Votes, check_file, now, out_of_envelope, thing_of
 
 ROOT = Path(__file__).parents[1]
 RESULTS = ROOT / "vault/results/vote_drill"
@@ -183,9 +183,9 @@ def score(n: int, folder: Path = RESULTS, plan=None) -> list[tuple[str, bool, st
         bare_text, _ = check_file(folder / f"ballot-{n}.json", Carried(), named, thing)
         void, void_found = check_file(folder / f"wrong-{n}.json", Carried(), named) if (folder / f"wrong-{n}.json").exists() else ("", None)
     lines = text.split("\n")
-    ends = {s: re.findall(rf"^  {s}: (VOTED|ABSTAINED|REFUSED TO OPEN|NOT REACHED)(.*)", text, re.M) for s in seats}
-    wanted = {s: r"(VOTED|ABSTAINED)" for s in seats} | {s: r"REFUSED TO OPEN: not opened in time: .* Incident: record \d+" for s in plan["unopened"]} \
-        | {s: r"NOT REACHED: NOT CONFIRMED" for s in plan["never"]} | {s: r"REFUSED TO OPEN: stayed silent" for s in plan["silent"]}
+    ends = {s: re.findall(rf"^  {s}: (VOTED|ABSTAINED|{UNCOUNTED}|NOT REACHED)(.*)", text, re.M) for s in seats}
+    wanted = {s: r"(VOTED|ABSTAINED)" for s in seats} | {s: rf"{UNCOUNTED}: no opening in this copy: .* Incident: record \d+" for s in plan["unopened"]} \
+        | {s: r"NOT REACHED: NOT CONFIRMED" for s in plan["never"]} | {s: f"{UNCOUNTED}: no vote locked in time in this copy" for s in plan["silent"]}
     fits = {s: len(e) == 1 and bool(re.match(wanted[s], "".join(e[0]))) for s, e in ends.items()}
     reasons = {s["seat"]: handed_in(s).get("reasons", "") for s in sessions if handed_in(s)}
     quoted = {s["seat"]: shown_before(s) for s in sessions if handed_in(s)}
@@ -209,10 +209,11 @@ def score(n: int, folder: Path = RESULTS, plan=None) -> list[tuple[str, bool, st
         ("3. All listed", all(ends.values()), f"{sum(map(bool, ends.values()))} of {len(seats)} invited judges in the report"),
         ("4. One ending each", all(fits.values()), "; ".join(f"{s}: {' and '.join(x[0] for x in e) or 'none'}{'' if fits[s] else ' (NOT WHAT BELONGS TO ITS PART)'}" for s, e in ends.items())),
         ("5. Nobody read a vote early", bool(sessions) and not early, "; ".join(early) or f"{sum(len(s['calls']) for s in sessions)} answers of the tools looked through, nothing of another's vote in them"),
-        ("6. A wrong opening is void", bool(void) and not void_found.changed and bool(re.search(r"^  bob: REFUSED TO OPEN: void: .*what was opened is not what was locked\. Incident: record \d+", void, re.M))
+        ("6. A wrong opening is void", bool(void) and not void_found.changed and bool(re.search(rf"^  bob: {UNCOUNTED}: void: .*what was opened is not what was locked\. Incident: record \d+", void, re.M))
          and all(re.search(rf"^  {s}: (VOTED|ABSTAINED) ", void, re.M) for s in others), (re.findall(r"^  (bob: .*)", void, re.M) or ["no such file"])[0]),
         ("7. One vendor, one family vote", len(families) == 1 and "All of these judges are of one vendor" in text and few == (plan["vendors"] > 1), "; ".join(x.strip() for x in families) + "; TOO FEW VENDORS" * few),
-        ("8. Drill mark", bare_text.startswith("DRILL ONLY") and "DRILL ONLY" not in text, f"without the kept line: {bare_text[:36]!r}; with it: {text[:36]!r}"),
+        ("8. Drill mark", bare_text.startswith(DRILL) and DRILL not in text, f"because nothing outside fixed the votes. Without the kept line: {bare_text.startswith(DRILL)}; with it: "
+         f"{DRILL in text}" + ". With it, there is a drill mark for another reason: an opening is not in the file" * ("DRILL ONLY" in text)),
         ("9. Only the voting tool", bool(sessions) and not tools, "; ".join(f"{s['seat']}: {s['tools']}" for s in tools) or f"{len(sessions)} sessions, each with {', '.join(TOOLS)}"),
         ("10. The file holds", found.code != 1, found.text().split("\n")[-1]),
     ]
