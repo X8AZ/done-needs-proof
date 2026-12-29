@@ -76,5 +76,49 @@
    "threadpoolctl==3.8.0"
   ]
  },
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+  "date_utc": "2026-12-29",
+  "verdict": "corrected",
+  "why": "The patch does what it says and was not changed. NOTE.md listed as untried two uses that have now been tried, left out two limits, and did not know what fix the issue suggests.",
+  "corrected": [
+   "NOTE.md: the limits on local_rot and EDMET narrowed to what is still untested; negative CDERIs and the ignored lov, compress and svd_tol added; the issue's suggested fix and the review described.",
+   "review_inputs.py and claim VAYESTA-225-3 were added."
+  ],
+  "already_fixed_upstream": "No. On 2026-12-29 the issue page showed no comment and no linked branch or pull request. Two pull request searches ('alpha'; '225 OR kernel_moms OR RIRPA') and the first page of the list (25 of 184) showed none about this by title. The default branch was still at the recorded commit, and open pull requests 199, 255, 256, 257 and 258, fetched with git, still have both faults. The pages were read through a page-reading model.",
+  "issue_suggested_fix": "Pass alpha to get_compressed_MP in both classes and cache the decomposition keyed on alpha. The patch does the first; there is no cache in the code to key.",
+  "re_run": {
+   "where": "a fresh clone at the recorded commit and a fresh environment with the recorded versions of the main packages",
+   "reproduce.py": "exit 1 without the patch, exit 0 with it",
+   "tests_before": {
+    "passed": 151,
+    "failed": 3,
+    "skipped": 2
+   },
+   "tests_after": {
+    "passed": 157,
+    "failed": 3,
+    "skipped": 2
+   },
+   "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+   "interrupted": "The first run without the patch was terminated from outside about four fifths of the way through, cause not known; the counts are from a complete second run.",
+   "each_half_alone": "New tests failing, of 6: no fix 6; only the alpha fix 3; only the division fix 6.",
+   "style": "ruff 0.16.9 check and format --check clean on vayesta/rpa/rirpa and the new test"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py",
+   "count": 21,
+   "before": "21 fail",
+   "after": "0 fail",
+   "dropped_or_changed": [
+    "integral_deduct=None was first tried with 200 points and a 1e-4 tolerance and failed with the patch (0.029). It misses by the same 0.029 at alpha=1 without the patch, so it is slow convergence; the script uses 800 points and 1e-2.",
+    "compress=4 raises a TypeError with and without the patch, also at alpha=1: issue #226. It is printed, not counted."
+   ],
+   "also_seen": "A negative alpha now raises a TypeError (complex square root) where it used to return the alpha=1 answer. Run once by hand; not in the script."
+  },
+  "other_callers": "Read by searching the package. direct_AC_integration is the only caller of kernel_moms that passes alpha; the calls in edmet, core/screening, core/bath/rpa.py, core/qemb and RIRPA.kernel_energy use the default, which is unchanged. direct_AC_integration is reached only from EDMET.run_exact_full_ac, itself used by improve_nl_energy; both crashed before and work now.",
+  "right_place": "Yes: the matrices are built in kernel_moms, and get_compressed_MP already takes alpha. It is also what the issue suggests.",
+  "not_done": "No other PySCF version, no k-point sampling at alpha below 1, no real xc kernel, pyright not re-run."
+ }
 }

@@ -68,6 +68,26 @@
         "replace": "\"vayesta.tests.ewf.test_rpa_correction.Test_RPA_Corrections_Ethanol_RHF::test_cumulant_correction\": [\"passed\", \"failed\"]"
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "VAYESTA-225-3",
+      "claim": "The 21 extra inputs of the reviewing agent all fail at commit 75bcb19 and all pass with patch.diff applied, including EDMET's two users of direct_AC_integration",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pyscf==2.15.1 --with numpy==2.4.6 --with scipy==1.18.1 --with h5py==3.16.0 --with cvxpy==1.8.1 --with threadpoolctl==3.8.0 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "before: inputs that are not ok: 21 of 21",
+        "after the patch: exit 0",
+        "after: inputs that are not ok: 0 of 21",
+        "after: EDMET.run_exact_full_ac: ok",
+        "after: EDMET.improve_nl_energy: ok"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        ri_decomps = self.get_compressed_MP(alpha)\n         ri_mp, ri_apb, ri_amb = ri_decomps\n         # First need to calculate zeroth moment.\n",
+        "replace": "+        ri_decomps = self.get_compressed_MP()\n         ri_mp, ri_apb, ri_amb = ri_decomps\n         # First need to calculate zeroth moment.\n"
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }

@@ -46,10 +46,15 @@ The same 3 graphene energy tests fail before and after; they fail with PySCF 2.1
 - **At exactly alpha = 0** the general and UHF classes now raise an IndexError, where `kernel_moms` used to return the
   alpha = 1 answer. The grid optimisation has nothing to integrate there; `_kernel_mom0` already did this. The
   integration never uses alpha = 0. The patch leaves it alone.
-- `direct_AC_integration` was tried only for the total energy, not with `local_rot` and `fragment_projectors`, and not
-  through EDMET's `improve_nl_energy`, which calls it.
+- With `local_rot` and `fragment_projectors`, `direct_AC_integration` was compared with dense matrices only where the
+  fragments together fill the whole space. The per-fragment energies of a real EDMET run were not checked.
+- `direct_AC_integration` still refuses negative CDERIs (NotImplementedError), and still computes its moments from the mean
+  field, without the object's own `lov`, `compress` and `svd_tol`. The patch leaves both alone.
 - The kernel and the negative CDERIs are made up. No real xc kernel was tried.
-- No person has reviewed this, and no second agent has yet.
+- No person has reviewed this. A second AI agent has: it re-ran the tests both ways, with the same outcomes, and tried 21
+  more inputs in `review_inputs.py`. All 21 fail before and pass after. They include random targets, alpha = 1.7, UHF with a
+  kernel, a periodic cell, and EDMET's `run_exact_full_ac` and `improve_nl_energy`, which crashed before. To repeat them, put
+  `review_inputs.py` at the end of the command at the top.
 
 ## Seen on the way, not changed
 
@@ -59,9 +64,10 @@ The same 3 graphene energy tests fail before and after; they fail with PySCF 2.1
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the tests, the scripts and this note, from a summary of the issue.
-The summary says the issue suggests a fix, but not what it is. Screening on 2026-12-28 found the issue open and no pull
-request for it. Nothing has been sent. The patch applies on its own or on top of the one for #226.
+An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the tests, the scripts and this note, from a summary of the issue
+that did not say what fix it suggests. The reviewing agent looked: the issue suggests the same `get_compressed_MP(alpha)` in
+both classes, and caching the result per alpha. Nothing is cached here, before or after, so the patch adds no cache. On
+2026-12-29 the issue was open and none of the pull requests found fixes it. Nothing has been sent. The patch applies on its own or on top of the one for #226.
 
 `AGENTS.md` sends AI agents to `CONTRIBUTING.md`, which sets no rule on disclosing AI use. It asks for a regression test
 with each bug fix, plain pytest functions, `assert_allclose` from `vayesta.tests.common`, the shared test systems, and
