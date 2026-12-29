@@ -1,0 +1,5158 @@
+{
+"tests.test_addmatrix::test_add_matrices[False-False-1]": [
+"passed",
+"passed"
+],
+"tests.test_addmatrix::test_add_matrices[False-False-3]": [
+"passed",
+"passed"
+],
+"tests.test_addmatrix::test_add_matrices[False-True-1]": [
+"passed",
+"passed"
+],
+"tests.test_addmatrix::test_add_matrices[False-True-3]": [
+"passed",
+"passed"
+],
+"tests.test_addmatrix::test_add_matrices[True-False-1]": [
+"passed",
+"passed"
+],
+"tests.test_addmatrix::test_add_matrices[True-False-3]": [
+"passed",
+"passed"
+],
+"tests.test_addmatrix::test_add_matrices[True-True-1]": [
+"passed",
+"passed"
+],
+"tests.test_addmatrix::test_add_matrices[True-True-3]": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestActiveSet::test_all_equal": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestActiveSet::test_inactive": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestActiveSet::test_remove_above_and_below_value": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestActiveSet::test_remove_above_value": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestActiveSet::test_remove_below_value": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestActiveSet::test_remove_both_value_and_amount": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestActiveSet::test_remove_highest_amount": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestActiveSet::test_remove_lowest_amount": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestActiveSet::test_remove_lowest_and_highest_amount": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestKS::test_KS_max_fd": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestKS::test_KS_min_fd": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestPNorm::test_PNorm_max1_fd": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestPNorm::test_PNorm_max_fd": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestPNorm::test_PNorm_min_fd": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestScaling::test_max_full_damping": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestScaling::test_max_half_damping": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestScaling::test_max_no_damping": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestScaling::test_min_full_damping": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestScaling::test_min_half_damping": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestScaling::test_min_no_damping": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestSoftMinMax::test_soft_max_fd": [
+"passed",
+"passed"
+],
+"tests.test_aggregration.TestSoftMinMax::test_soft_min_fd": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_bc[False-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_bc[False-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_bc[True-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_bc[True-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_matrix_shapes[1-2-3]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_matrix_shapes[2-2-2]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_matrix_shapes[3-3-1]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[False-1-1-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[False-1-1-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[False-1-2-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[False-1-2-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[False-2-1-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[False-2-1-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[False-2-2-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[False-2-2-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[True-1-1-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[True-1-1-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[True-1-2-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[True-1-2-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[True-2-1-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[True-2-1-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[True-2-2-csc_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleGeneral::test_rows_columns[True-2-2-csr_matrix]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleMass::test_capacitance_mat": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleMass::test_mass_mat_2d": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleMass::test_mass_mat_3d": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssemblePoisson::test_conductivity_mat_2d": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssemblePoisson::test_conductivity_mat_3d": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleStiffness::test_FEA_pure_shear_2d": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleStiffness::test_FEA_pure_shear_3d": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleStiffness::test_FEA_pure_tensile_2d_one_element": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestAssembleStiffness::test_FEA_pure_tensile_3d_one_element": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestCompressedConnectivityCalculation::test_asymmetric[calculate_connectivity_data_manual]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestCompressedConnectivityCalculation::test_asymmetric[calculate_connectivity_data_unique]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestCompressedConnectivityCalculation::test_expanded_connectivity[1-1]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestCompressedConnectivityCalculation::test_expanded_connectivity[2-2]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestCompressedConnectivityCalculation::test_expanded_connectivity[2-3]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestCompressedConnectivityCalculation::test_expanded_connectivity[3-3]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestCompressedConnectivityCalculation::test_symmetric[calculate_connectivity_data_manual]": [
+"passed",
+"passed"
+],
+"tests.test_assembly.TestCompressedConnectivityCalculation::test_symmetric[calculate_connectivity_data_unique]": [
+"passed",
+"passed"
+],
+"tests.test_automod::test_automod_complex_inputs[autograd-(1.1+3.1j)-y02]": [
+"passed",
+"passed"
+],
+"tests.test_automod::test_automod_complex_inputs[autograd-(1.1+3.1j)-y03]": [
+"passed",
+"passed"
+],
+"tests.test_automod::test_automod_complex_inputs[autograd-1.1-2.0]": [
+"passed",
+"passed"
+],
+"tests.test_automod::test_automod_complex_inputs[autograd-1.1-y01]": [
+"passed",
+"passed"
+],
+"tests.test_automod::test_automod_complex_inputs[jax-(1.1+3.1j)-y02]": [
+"passed",
+"passed"
+],
+"tests.test_automod::test_automod_complex_inputs[jax-(1.1+3.1j)-y03]": [
+"passed",
+"passed"
+],
+"tests.test_automod::test_automod_complex_inputs[jax-1.1-2.0]": [
+"passed",
+"passed"
+],
+"tests.test_automod::test_automod_complex_inputs[jax-1.1-y01]": [
+"passed",
+"passed"
+],
+"tests.test_automod::test_automod_vec_2out[autograd]": [
+"skipped",
+"skipped"
+],
+"tests.test_automod::test_automod_vec_2out[jax]": [
+"passed",
+"passed"
+],
+"tests.test_complex.TestComplex::test_complex_to_complex": [
+"passed",
+"passed"
+],
+"tests.test_complex.TestComplex::test_complex_to_real": [
+"passed",
+"passed"
+],
+"tests.test_complex.TestComplex::test_complex_to_real1": [
+"passed",
+"passed"
+],
+"tests.test_complex.TestComplex::test_complex_to_real2": [
+"passed",
+"passed"
+],
+"tests.test_complex.TestComplex::test_complex_to_real_split": [
+"passed",
+"passed"
+],
+"tests.test_complex.TestComplex::test_conjugate": [
+"passed",
+"passed"
+],
+"tests.test_complex.TestComplex::test_real_to_complex": [
+"passed",
+"passed"
+],
+"tests.test_complex.TestComplex::test_real_to_complex1": [
+"passed",
+"passed"
+],
+"tests.test_complex.TestComplex::test_real_to_real_via_complex": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_connect_module": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_faulty_sensitivity_definition": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_identical_sensitivity": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_initialize1_with_signal": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_initialize1_with_value": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_initialize2_heterogeneous": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_initialize2_homogeneous_with_constant_values": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_initialize2_homogeneous_with_signals": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_keyword_arguments": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_module_noresponse": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_reconnect_module": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_reset_error": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_response_and_sens": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_sink_module_w_constantvalue": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_sink_module_wsignal": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_source_module": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_two_keyword_arguments": [
+"passed",
+"passed"
+],
+"tests.test_core_module.TestModule::test_wrong_number_of_inputs": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestNetwork::test_network_wsignals": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestNetwork::test_reconnect_module_add_twice_in_network": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestNetwork::test_reconnect_module_add_twice_in_network_copy": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestSubsets::test_input_output_cone": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestSubsets::test_slice": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestSubsets::test_subset[False-False]": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestSubsets::test_subset[False-True]": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestSubsets::test_subset[True-False]": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestSubsets::test_subset[True-True]": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestSubsets::test_with_constants": [
+"passed",
+"passed"
+],
+"tests.test_core_network.TestSubsets::test_with_sliced_signals": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_add_sensitivity_errors": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_initialize": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_make_signals_arg": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_make_signals_arg_and_kwarg": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_make_signals_args": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_make_signals_kwargs": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_reference_copy": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_reset_errors": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_sensitivity": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignal::test_state": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignalSlice::test_numpy_slice": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignalSlice::test_sensitivity_set_error": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignalSlice::test_slice_1d": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignalSlice::test_slice_2d": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignalSlice::test_slice_error": [
+"passed",
+"passed"
+],
+"tests.test_core_signal.TestSignalSlice::test_slice_of_a_slice": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[0-0-0]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[0-0-select_nodes_i1]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[0-0-select_nodes_i2]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[0-select_nodes_j1-0]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[0-select_nodes_j1-select_nodes_i1]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[0-select_nodes_j1-select_nodes_i2]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[0-select_nodes_j2-0]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[0-select_nodes_j2-select_nodes_i1]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[0-select_nodes_j2-select_nodes_i2]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[select_dofs1-0-0]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[select_dofs1-0-select_nodes_i1]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[select_dofs1-0-select_nodes_i2]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[select_dofs1-select_nodes_j1-0]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[select_dofs1-select_nodes_j1-select_nodes_i1]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[select_dofs1-select_nodes_j1-select_nodes_i2]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[select_dofs1-select_nodes_j2-0]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[select_dofs1-select_nodes_j2-select_nodes_i1]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_dof_numbering_2D_2dofs[select_dofs1-select_nodes_j2-select_nodes_i2]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_element_offset[1]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_element_offset[2]": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_node_numbering_2D": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_node_numbering_3D": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_node_numbering_array_2D": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_node_numbering_array_3D": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_rigid_body_modes_full_2D": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_rigid_body_modes_full_3D": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_rigid_body_modes_subset_3D": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_shape_fn_2D": [
+"passed",
+"passed"
+],
+"tests.test_domain::test_shape_fn_derivatives_2D": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_add_to_zeroarray": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_complex": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_contract_sparse": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_contract_sparse_performance": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_contract_sparse_slice": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_diagonal": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_dot": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_initialize": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_math_operations": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_matmul": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_matmul_dyad": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_matmul_vec": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_mul_with_scalar": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_rmatmul": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_rmatmul_vec": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_slice": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_slice_asignment": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_slice_empty": [
+null,
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_slice_open_mesh": [
+null,
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_todense": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_todense_complex": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix.TestDyadicMatrix::test_transpose": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix::test_contract[False-False]": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix::test_contract[False-True]": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix::test_contract[True-False]": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix::test_contract[True-True]": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix::test_contract_batch[False-False]": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix::test_contract_batch[False-True]": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix::test_contract_batch[True-False]": [
+"passed",
+"passed"
+],
+"tests.test_dyadicmatrix::test_contract_batch[True-True]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_0d_output[multi_element_2D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_0d_output[multi_element_3D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_0d_output[one_element_2D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_0d_output[one_element_3D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_1d_output[multi_element_2D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_1d_output[multi_element_3D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_1d_output[one_element_2D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_1d_output[one_element_3D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_2d_output[multi_element_2D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_2d_output[multi_element_3D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_2d_output[one_element_2D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_2d_output[one_element_3D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_3d_output[multi_element_2D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_3d_output[multi_element_3D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_3d_output[one_element_2D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_3d_output[one_element_3D]": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestElementOperations::test_element_operation_repeat_multidim": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestStressStrain::test_pure_shear": [
+"passed",
+"passed"
+],
+"tests.test_element_operations.TestStressStrain::test_strain_xx": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_2d_dot": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_2d_edge_xmax_symmetric": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_2d_edge_xmin_constval": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_2d_edge_xmin_symmetric": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_2d_fd_asymmetric_kernel": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_2d_fd_symmetric_kernel": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_3d_dot": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_3d_dot_symm_at_zmin": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_3d_symmetric": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestConvolutionFilter::test_3d_symmetric1": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_cone_2d": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_directions[+x-ref0]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_directions[-x-ref1]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_directions[-y-ref5]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_directions[direction2-ref2]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_directions[direction3-ref3]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_directions[direction4-ref4]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_directions[z-ref6]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_overhangs_2D[30-direction0]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_overhangs_2D[30-direction1]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_overhangs_2D[60-direction0]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_overhangs_2D[60-direction1]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[1-1--x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[1-1--y]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[1-1-x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[1-1-y]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[1-4--x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[1-4--y]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[1-4-x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[1-4-y]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[4-4--x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[4-4--y]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[4-4-x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_2D[4-4-y]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[4-10-+x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[4-10-+z]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[4-10--y]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[4-60-+x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[4-60-+z]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[4-60--y]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[7-10-+x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[7-10-+z]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[7-10--y]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[7-60-+x]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[7-60-+z]": [
+"passed",
+"passed"
+],
+"tests.test_filter.TestOverhangFilter::test_sensitivity_3D[7-60--y]": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestAssemblyAddValues::test_added_stiffness_on_ground": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestAssemblyAddValues::test_finite_difference": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestLinSolveModuleSparse::test_symmetric_complex_dyncompliance2d": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestLinSolveModuleSparse::test_symmetric_real_compliance2d": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestLinSolveModuleSparse::test_symmetric_real_compliance3d": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestSystemOfEquations::test_sparse_symmetric_real_compliance2d_single_load": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestSystemOfEquations::test_sparse_symmetric_real_compliance2d_single_load_f": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestSystemOfEquations::test_sparse_symmetric_real_compliance2d_single_load_u": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestSystemOfEquations::test_sparse_symmetric_real_compliance2d_single_multi_load": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestSystemOfEquations::test_sparse_symmetric_real_compliance2d_single_multi_load_f": [
+"passed",
+"passed"
+],
+"tests.test_linsolve_sparse.TestSystemOfEquations::test_sparse_symmetric_real_compliance2d_single_multi_load_u": [
+"passed",
+"passed"
+],
+"tests.test_module_concatenate.TestConcat::test_concatenate": [
+"passed",
+"passed"
+],
+"tests.test_module_concatenate.TestConcat::test_real_and_complex": [
+"passed",
+"passed"
+],
+"tests.test_module_concatenate.TestConcat::test_slicing_error": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_eigensolver[complex-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_eigensolver[complex-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_eigensolver[complex-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_eigensolver[real-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_eigensolver[real-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_eigensolver[real-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-None-Bcomplex-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-None-Bcomplex-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-None-Bcomplex-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-None-Bcomplex-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-None-Breal-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-None-Breal-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-None-Breal-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-None-Breal-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-hermitian-Bcomplex-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-hermitian-Bcomplex-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-hermitian-Bcomplex-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-hermitian-Bcomplex-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-hermitian-Breal-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-hermitian-Breal-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-hermitian-Breal-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-hermitian-Breal-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-symmetric-Bcomplex-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-symmetric-Bcomplex-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-symmetric-Bcomplex-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-symmetric-Bcomplex-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-symmetric-Breal-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-symmetric-Breal-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-symmetric-Breal-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Acomplex-symmetric-Breal-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-None-Bcomplex-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-None-Bcomplex-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-None-Bcomplex-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-None-Bcomplex-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-None-Breal-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-None-Breal-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-None-Breal-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-None-Breal-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-hermitian-Bcomplex-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-hermitian-Bcomplex-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-hermitian-Bcomplex-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-hermitian-Bcomplex-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-hermitian-Breal-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-hermitian-Breal-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-hermitian-Breal-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-hermitian-Breal-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-symmetric-Bcomplex-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-symmetric-Bcomplex-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-symmetric-Bcomplex-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-symmetric-Bcomplex-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-symmetric-Breal-None]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-symmetric-Breal-hermitian]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-symmetric-Breal-hermitian_positive_definite]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver[Areal-symmetric-Breal-symmetric]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_dense_generalized_eigensolver_constant_B": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_eig_vs_eigh": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_eigensolve_sparse[generalized]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_eigensolve_sparse[normal]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_eigensolve_sparse_generalized[False]": [
+"passed",
+"passed"
+],
+"tests.test_module_eigensolve::test_eigensolve_sparse_generalized[True]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_einsum_mat_diag": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_mat_sum[complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_mat_sum[imaginary]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_mat_sum[real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_mat_trace[complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_mat_trace[real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmat[complex-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmat[complex-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmat[real-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmat[real-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmatvec[complex-complex-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmatvec[complex-complex-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmatvec[complex-real-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmatvec[complex-real-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmatvec[real-complex-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmatvec[real-complex-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmatvec[real-real-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_matmatvec[real-real-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_scalar_constant": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_dot[complex-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_dot[complex-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_dot[real-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_dot[real-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_outer[complex-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_outer[complex-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_outer[real-complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_outer[real-real]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_sum[complex]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_sum[imaginary]": [
+"passed",
+"passed"
+],
+"tests.test_module_einsum.TestEinSum::test_vec_sum[real]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_numpy_arrays_with_broadcasting": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_numpy_arrays_with_broadcasting1": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_numpy_arrays_with_one_constant": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_numpy_arrays_without_broadcasting": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_vec_scalar_multiply[complex_vector-complex_float]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_vec_scalar_multiply[complex_vector-float]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_vec_scalar_multiply[complex_vector-np_scalar]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_vec_scalar_multiply[matrix-complex_float]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_vec_scalar_multiply[matrix-float]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_vec_scalar_multiply[matrix-np_scalar]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_vec_scalar_multiply[vector-complex_float]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_vec_scalar_multiply[vector-float]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_vec_scalar_multiply[vector-np_scalar]": [
+"passed",
+"passed"
+],
+"tests.test_module_mathgeneral.TestMathExpression::test_with_only_constant": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_matrix[index0-3.14]": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_matrix[index1-3.14]": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_matrix[index2-value2]": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_matrix[index3-1.0]": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_matrix[index4-value4]": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_vector[2-3.14]": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_vector[index1-3.14]": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_vector[index2-value2]": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_vector[index3-1.0]": [
+"passed",
+"passed"
+],
+"tests.test_module_setvalue::test_set_vector[index4-value4]": [
+"passed",
+"passed"
+],
+"tests.test_optimizers::test_cantilever[opt_gcmma]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_cantilever[opt_mma1987]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_cantilever[opt_mma2007]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_cantilever[opt_slp]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_constrained[opt_gcmma]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_constrained[opt_mma1987]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_constrained[opt_mma2007]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_constrained[opt_slp]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_gcmma-10]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_gcmma-1]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_gcmma-2]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_gcmma-float]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_mma1987-10]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_mma1987-1]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_mma1987-2]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_mma1987-float]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_mma2007-10]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_mma2007-1]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_mma2007-2]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_mma2007-float]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_slp-10]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_slp-1]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_slp-2]": [
+"skipped",
+"skipped"
+],
+"tests.test_optimizers::test_unconstrained[opt_slp-float]": [
+"skipped",
+"skipped"
+],
+"tests.test_scaling.TestScaling::test_double_constraint[-0.5--0.1]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_double_constraint[-0.5-0.0]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_double_constraint[-0.5-0.5]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_double_constraint[0.0-0.5]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_double_constraint[0.1-0.5]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_lower_constraint[-0.5]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_lower_constraint[0.0]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_lower_constraint[0.5]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_negative_objective": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_objective": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_upper_constraint[-0.5]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_upper_constraint[0.0]": [
+"passed",
+"passed"
+],
+"tests.test_scaling.TestScaling::test_upper_constraint[0.5]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_complex_herm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_cholesky[mat_real_symm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_complex_asymm-SolverDenseLU]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_complex_diagonal-SolverDiagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_complex_herm-SolverDenseLDL]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_complex_herm_pos_def-SolverDenseLDL]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_complex_symm-SolverDenseLDL]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_complex_symm_pos_def-SolverDenseLDL]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_real_asymm-SolverDenseLU]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_real_diagonal-SolverDiagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_real_symm-SolverDenseLDL]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_correct_auto_solver[mat_real_symm_pos_def-SolverDenseLDL]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_complex_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_complex_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_complex_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_complex_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_complex_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_complex_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_complex_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_complex_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_complex_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_real_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_real_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_real_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_real_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_real_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_real_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_real_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_real_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_diagonal[mat_real_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_herm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_complex_symm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_ldl[mat_real_symm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_asymm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_asymm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_asymm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_asymm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_asymm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_asymm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_asymm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_asymm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_asymm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_herm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_complex_symm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_asymm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_asymm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_asymm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_asymm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_asymm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_asymm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_asymm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_asymm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_asymm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_linsolve_module[mat_real_symm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_asymm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_asymm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_asymm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_asymm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_asymm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_asymm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_asymm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_asymm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_asymm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_herm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_complex_symm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_asymm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_asymm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_asymm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_asymm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_asymm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_asymm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_asymm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_asymm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_asymm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_lu[mat_real_symm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_complex_asymm-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_complex_diagonal-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_complex_herm-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_complex_herm_pos_def-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_complex_symm-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_complex_symm_pos_def-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_real_asymm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_real_diagonal-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_real_symm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_complex[mat_real_symm_pos_def-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_complex_asymm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_complex_diagonal-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_complex_herm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_complex_herm_pos_def-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_complex_symm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_complex_symm_pos_def-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_real_asymm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_real_diagonal-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_real_symm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_diagonal[mat_real_symm_pos_def-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_complex_asymm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_complex_diagonal-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_complex_herm-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_complex_herm_pos_def-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_complex_symm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_complex_symm_pos_def-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_real_asymm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_real_diagonal-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_real_symm-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_hermitian[mat_real_symm_pos_def-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_complex_asymm]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_complex_diagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_complex_herm]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_complex_herm_pos_def]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_complex_symm]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_complex_symm_pos_def]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_real_asymm]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_real_diagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_real_symm]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_positive[mat_real_symm_pos_def]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_complex_asymm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_complex_diagonal-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_complex_herm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_complex_herm_pos_def-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_complex_symm-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_complex_symm_pos_def-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_real_asymm-False]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_real_diagonal-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_real_symm-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_matrix_is_symmetric[mat_real_symm_pos_def-True]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_asymm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_asymm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_asymm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_asymm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_asymm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_asymm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_asymm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_asymm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_asymm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_herm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_complex_symm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_asymm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_asymm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_asymm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_asymm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_asymm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_asymm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_asymm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_asymm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_asymm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_diagonal-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_diagonal-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_diagonal-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_diagonal-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_diagonal-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_diagonal-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_diagonal-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_diagonal-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_diagonal-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm_pos_def-complexRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm_pos_def-complexRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm_pos_def-complexRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm_pos_def-imaginaryRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm_pos_def-imaginaryRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm_pos_def-imaginaryRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm_pos_def-realRHS-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm_pos_def-realRHS-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_dense::test_qr[mat_real_symm_pos_def-realRHS-singleRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_iterative::test_cg_nullspace": [
+"passed",
+"passed"
+],
+"tests.test_solvers_multigrid::test_interpolation_2d": [
+"passed",
+"passed"
+],
+"tests.test_solvers_multigrid::test_interpolation_3d": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_diagonal-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_diagonal-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_diagonal-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_diagonal-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_diagonal-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_1-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_1-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_1-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_1-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_1-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_indef-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_indef-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_indef-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_indef-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_indef-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_pos_def-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_pos_def-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_pos_def-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_pos_def-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_hermitian_pos_def-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_spdiag-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_spdiag-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_spdiag-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_spdiag-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_spdiag-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_indef_dynamic-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_indef_dynamic-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_indef_dynamic-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_indef_dynamic-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_indef_dynamic-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_pos_def_dynamic-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_pos_def_dynamic-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_pos_def_dynamic-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_pos_def_dynamic-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_complex_symm_pos_def_dynamic-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_asymm-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_asymm-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_asymm-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_asymm-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_asymm-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_diagonal-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_diagonal-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_diagonal-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_diagonal-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_diagonal-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_spdiag-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_spdiag-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_spdiag-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_spdiag-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_spdiag-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef_dynamic-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef_dynamic-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef_dynamic-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef_dynamic-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_indef_dynamic-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def_dynamic-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def_dynamic-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def_dynamic-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def_dynamic-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_complex[mat_real_symm_pos_def_dynamic-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_diagonal-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_diagonal-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_diagonal-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_diagonal-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_diagonal-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_1-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_1-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_1-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_1-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_1-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_indef-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_indef-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_indef-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_indef-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_indef-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_pos_def-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_pos_def-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_pos_def-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_pos_def-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_hermitian_pos_def-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_spdiag-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_spdiag-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_spdiag-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_spdiag-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_spdiag-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_indef_dynamic-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_indef_dynamic-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_indef_dynamic-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_indef_dynamic-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_indef_dynamic-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_pos_def_dynamic-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_pos_def_dynamic-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_pos_def_dynamic-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_pos_def_dynamic-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_complex_symm_pos_def_dynamic-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_asymm-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_asymm-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_asymm-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_asymm-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_asymm-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_diagonal-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_diagonal-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_diagonal-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_diagonal-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_diagonal-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_spdiag-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_spdiag-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_spdiag-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_spdiag-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_spdiag-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef_dynamic-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef_dynamic-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef_dynamic-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef_dynamic-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_indef_dynamic-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def_dynamic-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def_dynamic-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def_dynamic-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def_dynamic-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_diagonal[mat_real_symm_pos_def_dynamic-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_diagonal-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_diagonal-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_diagonal-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_diagonal-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_diagonal-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_1-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_1-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_1-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_1-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_1-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_indef-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_indef-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_indef-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_indef-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_indef-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_pos_def-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_pos_def-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_pos_def-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_pos_def-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_hermitian_pos_def-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_spdiag-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_spdiag-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_spdiag-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_spdiag-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_spdiag-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_indef_dynamic-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_indef_dynamic-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_indef_dynamic-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_indef_dynamic-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_indef_dynamic-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_pos_def_dynamic-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_pos_def_dynamic-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_pos_def_dynamic-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_pos_def_dynamic-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_complex_symm_pos_def_dynamic-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_asymm-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_asymm-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_asymm-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_asymm-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_asymm-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_diagonal-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_diagonal-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_diagonal-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_diagonal-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_diagonal-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_spdiag-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_spdiag-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_spdiag-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_spdiag-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_spdiag-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef_dynamic-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef_dynamic-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef_dynamic-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef_dynamic-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_indef_dynamic-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def_dynamic-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def_dynamic-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def_dynamic-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def_dynamic-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_hermitian[mat_real_symm_pos_def_dynamic-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_diagonal-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_diagonal-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_diagonal-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_diagonal-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_diagonal-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_1-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_1-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_1-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_1-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_1-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_indef-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_indef-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_indef-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_indef-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_indef-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_pos_def-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_pos_def-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_pos_def-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_pos_def-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_hermitian_pos_def-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_spdiag-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_spdiag-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_spdiag-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_spdiag-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_spdiag-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_indef_dynamic-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_indef_dynamic-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_indef_dynamic-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_indef_dynamic-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_indef_dynamic-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_pos_def_dynamic-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_pos_def_dynamic-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_pos_def_dynamic-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_pos_def_dynamic-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_complex_symm_pos_def_dynamic-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_asymm-False-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_asymm-False-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_asymm-False-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_asymm-False-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_asymm-False-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_diagonal-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_diagonal-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_diagonal-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_diagonal-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_diagonal-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_spdiag-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_spdiag-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_spdiag-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_spdiag-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_spdiag-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef_dynamic-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef_dynamic-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef_dynamic-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef_dynamic-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_indef_dynamic-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def_dynamic-True-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def_dynamic-True-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def_dynamic-True-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def_dynamic-True-cvx]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_is_symmetric[mat_real_symm_pos_def_dynamic-True-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[Cholesky_CVXOPT-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[Cholesky_CVXOPT-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[Cholesky_CVXOPT-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[Cholesky_CVXOPT-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[Cholesky_scikit-coo]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_matrix_types[Cholesky_scikit-csc]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_matrix_types[Cholesky_scikit-csr]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_matrix_types[Cholesky_scikit-dense]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_matrix_types[LU-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[LU-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[LU-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[LU-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_ILU-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_ILU-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_ILU-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_ILU-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_Jacobi-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_Jacobi-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_Jacobi-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_Jacobi-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_SOR-coo]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_SOR-csc]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_SOR-csr]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[PCG_SOR-dense]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_matrix_types[Pardiso-coo]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_matrix_types[Pardiso-csc]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_matrix_types[Pardiso-csr]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_matrix_types[Pardiso-dense]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_complex[Cholesky_CVXOPT]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_complex[Cholesky_scikit]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_complex[LU]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_complex[PCG_ILU]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_complex[PCG_Jacobi]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_complex[PCG_SOR]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_complex[Pardiso]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_imaginary[Cholesky_CVXOPT]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_imaginary[Cholesky_scikit]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_imaginary[LU]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_imaginary[PCG_ILU]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_imaginary[PCG_Jacobi]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_imaginary[PCG_SOR]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_imaginary[Pardiso]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_linear_dependent[Cholesky_CVXOPT]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_linear_dependent[Cholesky_scikit]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_linear_dependent[LU]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_linear_dependent[PCG_ILU]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_linear_dependent[PCG_Jacobi]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_linear_dependent[PCG_SOR]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_linear_dependent[Pardiso]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[Cholesky_CVXOPT-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[Cholesky_CVXOPT-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[Cholesky_scikit-columnRHS]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[Cholesky_scikit-multiRHS]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[LU-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[LU-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[PCG_ILU-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[PCG_ILU-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[PCG_Jacobi-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[PCG_Jacobi-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[PCG_SOR-columnRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[PCG_SOR-multiRHS]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[Pardiso-columnRHS]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_rhs_shapes[Pardiso-multiRHS]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_cg[mat_complex_diagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cg[mat_complex_hermitian_1]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cg[mat_complex_spdiag]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cg[mat_real_diagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cg[mat_real_spdiag]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cg[mat_real_symm_pos_def_dynamic]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cholesky_cvxopt[mat_complex_hermitian_1]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cholesky_cvxopt[mat_real_diagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cholesky_cvxopt[mat_real_spdiag]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cholesky_cvxopt[mat_real_symm_pos_def_dynamic]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_cholesky_scikit[mat_complex_hermitian_1]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_cholesky_scikit[mat_complex_hermitian_indef]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_cholesky_scikit[mat_real_diagonal]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_cholesky_scikit[mat_real_spdiag]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_cholesky_scikit[mat_real_symm_pos_def_dynamic]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_diagonal[mat_complex_diagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_diagonal[mat_complex_spdiag]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_diagonal[mat_real_diagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_diagonal[mat_real_spdiag]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_complex_diagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_complex_hermitian_1]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_complex_hermitian_indef]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_complex_spdiag]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_complex_symm_indef_dynamic]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_complex_symm_pos_def_dynamic]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_real_asymm]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_real_diagonal]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_real_spdiag]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_real_symm_indef]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_real_symm_indef_dynamic]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_real_symm_pos_def_dynamic]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_lu[mat_real_symm_saddle]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_complex_diagonal]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_complex_hermitian_1]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_complex_spdiag]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_complex_symm_indef_dynamic]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_complex_symm_pos_def_dynamic]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_real_asymm]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_real_diagonal]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_real_spdiag]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_real_symm_indef]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_real_symm_indef_dynamic]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_real_symm_pos_def_dynamic]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_sparse_pardiso[mat_real_symm_saddle]": [
+"skipped",
+"skipped"
+],
+"tests.test_solvers_sparse::test_triangular_lower_mkl[mat_complex_symm_pos_def_dynamic]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_triangular_lower_mkl[mat_real_symm_pos_def]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_triangular_upper_mkl[mat_complex_symm_pos_def_dynamic]": [
+"passed",
+"passed"
+],
+"tests.test_solvers_sparse::test_triangular_upper_mkl[mat_real_symm_pos_def]": [
+"passed",
+"passed"
+],
+"tests.test_static_condenstation.TestStaticCondensation::test_real_symmetric": [
+"passed",
+"passed"
+],
+"tests.test_thermo_mech.TestThermoMechanical::test_elemental_average_1dof": [
+"passed",
+"passed"
+],
+"tests.test_thermo_mech.TestThermoMechanical::test_elemental_average_2dof": [
+"passed",
+"passed"
+],
+"tests.test_thermo_mech.TestThermoMechanical::test_elemental_average_3D_1dof": [
+"passed",
+"passed"
+],
+"tests.test_thermo_mech.TestThermoMechanical::test_elemental_average_3D_3dof": [
+"passed",
+"passed"
+],
+"tests.test_thermo_mech.TestThermoMechanical::test_elemental_average_3dof": [
+"passed",
+"passed"
+],
+"tests.test_thermo_mech.TestThermoMechanical::test_thermal_expansion": [
+"passed",
+"passed"
+]
+}

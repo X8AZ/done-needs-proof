@@ -1,0 +1,118 @@
+{
+  "ran_at": "2026-12-29T01:10:37+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/pymoto_34/claims.json",
+    "sha256": "1d204121a8ed51cd376e30a74e7f6941aa357940f81d4db0fd83f8b855a841e2"
+  },
+  "tree": "git commit 7521b0bb3028, plus 11 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "PYMOTO-34-1",
+      "claim": "At commit cb5da29f0bd2 slicing a DyadicMatrix with np.ix_ raises IndexError and an elementwise slice of an empty one is the number 0; with patch.diff applied every line of the report's example gives numpy's shape and values",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'pymoto @ https://github.com/aatmdelissen/pyMOTO/archive/cb5da29f0bd2052d4ab588c8e2ddb4d5e2678410.zip' --with numpy==2.6.0 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL m0[sel, sel]: int of shape (); numpy's shape (10,)",
+        "after the patch: exit 0",
+        "  ok   m1[np.ix_(sel, sel)]: DyadicMatrix of shape (10, 10); numpy's shape (10, 10)",
+        "  ok   m0[sel, sel]: ndarray of shape (10,); numpy's shape (10,)",
+        "  ok   m0[np.ix_(sel, sel)]: DyadicMatrix of shape (10, 10); numpy's shape (10, 10)",
+        "  ok   m0[ix] += m1[ix]: right values, 3 dyads stored",
+        "  ok   m1[ix] += m1[ix], ten times: right values, 33 dyads stored"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+            for ui, vi in zip(block.u[n:], block.v[n:]):",
+        "replace": "+            for ui, vi in zip(block.u[0:], block.v[0:]):"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   m0[1, :]: ndarray of shape (12,); numpy's shape (12,)\n  ok   m0[ix] += m1[ix]: right values, 3 dyads stored\n  ok   m1[ix] += m1[ix], ten times: right values, 33 dyads stored\n  ok   m1[ix] = 2 * m1[ix]: right values",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+            for ui, vi in zip(block.u[n:], block.v[n:]):' replaced by '+            for ui, vi in zip(block.u[0:], block.v[0:]):' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 26.0
+    },
+    {
+      "id": "PYMOTO-34-2",
+      "claim": "2000 random block reads, replacements, additions and subtractions match the dense numpy matrix after the patch",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with 'pymoto @ https://github.com/aatmdelissen/pyMOTO/archive/cb5da29f0bd2052d4ab588c8e2ddb4d5e2678410.zip' --with numpy==2.6.0 --with scipy==1.18.1 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL read: 341 of 500 wrong",
+        "after the patch: exit 0",
+        "  ok   read: 0 of 500 wrong",
+        "  ok   replace: 0 of 500 wrong",
+        "  ok   add: 0 of 500 wrong",
+        "  ok   subtract: 0 of 500 wrong"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        for block in (-current, value.copy()):",
+        "replace": "+        for block in (+current, value.copy()):"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   read: 0 of 500 wrong\n  ok   replace: 0 of 500 wrong\n  ok   add: 0 of 500 wrong\n  ok   subtract: 0 of 500 wrong",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        for block in (-current, value.copy()):' replaced by '+        for block in (+current, value.copy()):' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 14.9
+    },
+    {
+      "id": "PYMOTO-34-3",
+      "claim": "In the recorded runs of pyMOTO's tests no test id changed outcome or disappeared; the two new ids are the added regression tests (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1227 passed, 0 failed, 60 skipped, 0 xfailed, 0 xpassed",
+        "after: 1229 passed, 0 failed, 60 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.test_dyadicmatrix.TestDyadicMatrix::test_slice\": [\n\"passed\",\n\"passed\"\n]",
+        "replace": "\"tests.test_dyadicmatrix.TestDyadicMatrix::test_slice\": [\n\"passed\",\n\"failed\"\n]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 1229 passed, 0 failed, 60 skipped, 0 xfailed, 0 xpassed\nids whose outcome changed: 0\nids that disappeared: 0\nnew ids: tests.test_dyadicmatrix.TestDyadicMatrix::test_slice_empty (passed) tests.test_dyadicmatrix.TestDyadicMatrix::test_slice_open_mesh (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests.test_dyadicmatrix.TestDyadicMatrix::test_slice\": [\\n\"passed\",\\n\"passed\"\\n]' replaced by '\"tests.test_dyadicmatrix.TestDyadicMatrix::test_slice\": [\\n\"passed\",\\n\"failed\"\\n]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
+    }
+  ]
+}

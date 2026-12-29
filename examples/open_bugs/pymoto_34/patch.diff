@@ -1,0 +1,133 @@
+diff --git a/pymoto/common/dyadcarrier.py b/pymoto/common/dyadcarrier.py
+index 0bdfe6c..4eef3e9 100644
+--- a/pymoto/common/dyadcarrier.py
++++ b/pymoto/common/dyadcarrier.py
+@@ -31,6 +31,14 @@ def isnullslice(x):
+     return isinstance(x, slice) and x == slice(None, None, None)
+ 
+ 
++def _flatten_open_mesh(subscript):
++    """Converts an open mesh, as made by ``numpy.ix_``, to one flat index array per dimension"""
++    rows, cols = subscript
++    if isdense(rows) and isdense(cols) and rows.ndim == cols.ndim == 2 and rows.shape[1] == cols.shape[0] == 1:
++        return (rows.ravel(), cols.ravel()), True
++    return subscript, False
++
++
+ class DyadicMatrix(object):
+     r"""Efficient storage for dyadic or rank-N matrix
+ 
+@@ -152,11 +160,13 @@ class DyadicMatrix(object):
+         if self.shape[0] < 0 and self.shape[1] < 0:
+             return DyadicMatrix()
+ 
++        subscript, is_open_mesh = _flatten_open_mesh(subscript)
++
+         usample = np.zeros(self.shape[0])[subscript[0]]
+         vsample = np.zeros(self.shape[1])[subscript[1]]
+ 
+         is_uni_slice = isscalarlike(usample) or isscalarlike(vsample)
+-        is_np_slice = isinstance(subscript[0], np.ndarray) and isinstance(subscript[1], np.ndarray)
++        is_np_slice = isdense(subscript[0]) and isdense(subscript[1]) and not is_open_mesh
+ 
+         if is_np_slice and subscript[0].shape != subscript[1].shape:
+             raise IndexError(
+@@ -168,6 +178,9 @@ class DyadicMatrix(object):
+         vsub = [vi[subscript[1]] for vi in self.v]
+ 
+         if is_uni_slice or is_np_slice:
++            if self.n_dyads == 0:
++                return np.zeros(np.broadcast(usample, vsample).shape, dtype=self.dtype)[()]
++
+             res = 0
+             for ui, vi in zip(usub, vsub):
+                 res += ui * vi
+@@ -178,6 +191,8 @@ class DyadicMatrix(object):
+ 
+     def __setitem__(self, subscript, value):
+         assert len(subscript) == self.ndim, "Invalid number of slices, must be 2"
++        if isdyad(value):
++            return self._set_block(subscript, value)
+         if value != 0.0:
+             raise ValueError("Setting entries to other than 0 makes no sense")
+         if not isnullslice(subscript[0]) and not isnullslice(subscript[1]):
+@@ -188,6 +203,28 @@ class DyadicMatrix(object):
+             if not isnullslice(subscript[1]):
+                 vi[subscript[1]] = value
+ 
++    def _set_block(self, subscript, value):
++        """Replaces a block of the matrix, by subtracting its current entries and adding those of ``value``"""
++        current = self[subscript]
++        if not isdyad(current):
++            raise IndexError("A DyadicMatrix can only be assigned to a block, e.g. [2:5, :] or [np.ix_(rows, cols)]")
++        if current.shape != value.shape:
++            raise ValueError(f"Inconsistent shapes {current.shape} and {value.shape}")
++
++        # Skip dyads that remain the same, so that `A[rows, :] += B` only stores the dyads of B
++        n = 0
++        for u0, v0, u1, v1 in zip(current.u, current.v, value.u, value.v):
++            if not (np.array_equal(u0, u1) and np.array_equal(v0, v1)):
++                break
++            n += 1
++
++        (rows, cols), _ = _flatten_open_mesh(subscript)
++        for block in (-current, value.copy()):
++            for ui, vi in zip(block.u[n:], block.v[n:]):
++                u, v = np.zeros(self.ulen, dtype=ui.dtype), np.zeros(self.vlen, dtype=vi.dtype)
++                u[rows], v[cols] = ui, vi
++                self.add_dyad(u, v)
++
+     def __pos__(self):
+         return self.copy()
+ 
+diff --git a/tests/test_dyadicmatrix.py b/tests/test_dyadicmatrix.py
+index 3e8db79..3b8d062 100644
+--- a/tests/test_dyadicmatrix.py
++++ b/tests/test_dyadicmatrix.py
+@@ -566,6 +566,46 @@ class TestDyadicMatrix:
+             npt.assert_allclose(A, d.todense())
+             # npt.assert_allclose(A[indi, indi], d[indi, indi]))
+ 
++    def test_slice_open_mesh(self):  # Issue #34
++        n = 12
++        rows, cols = np.setdiff1d(np.arange(n), [3, 11]), np.array([7, 0, 2])
++        ix = np.ix_(rows, cols)
++        dyads = self.setup_dyads(n, complex=True, nonsquare=True)
++        dyads["empty_sized"] = pym.DyadicMatrix(shape=(n, n))
++        for key, d in dyads.items():
++            if d.size == 0:
++                continue
++            A = d.todense()
++            assert isinstance(d[ix], pym.DyadicMatrix)
++            assert d[ix].shape == (rows.size, cols.size)
++            npt.assert_allclose(d[ix].todense(), A[ix], err_msg=key)
++
++            # In-place addition only stores the added dyads
++            sub = pym.DyadicMatrix(np.random.rand(rows.size), np.random.rand(cols.size))
++            n_dyads = d.n_dyads
++            d[ix] += sub
++            A[ix] += sub.todense()
++            npt.assert_allclose(d.todense(), A, err_msg=key)
++            assert d.n_dyads == n_dyads + 1
++
++            # Overwrite a block
++            d[ix] = sub
++            A[ix] = sub.todense()
++            npt.assert_allclose(d.todense(), A, atol=1e-13, err_msg=key)
++
++            with pytest.raises(ValueError):
++                d[ix] = pym.DyadicMatrix(shape=(2, 2))
++            with pytest.raises(IndexError):
++                d[cols, cols] = sub
++
++    def test_slice_empty(self):  # Issue #34
++        d = pym.DyadicMatrix(shape=(12, 10))
++        A = d.todense()
++        indi = np.arange(4)
++        for sub in [(indi, indi), (0, slice(None)), (slice(None), 1), (0, 1), (indi, 2)]:
++            assert np.shape(d[sub]) == np.shape(A[sub])
++            npt.assert_equal(d[sub], A[sub])
++
+     def test_mul_with_scalar(self):
+         n = 10
+         dyads = self.setup_dyads(n, complex=True, nonsquare=True, empty=False)
