@@ -1,0 +1,6 @@
+Mon Dec 28 22:15:10 UTC 2026
+8f3528b Attack suite: the 56 cases of round 3 with variants, and 27 more planted breaks
+14e0b1eadb82026504efd4f0c1cbaade391345526906c7bc9e3da48924ebb33d  done_check.py
+.......................................                                  [100%]
+39 passed in 1158.79s (0:19:18)
+Mon Dec 28 22:34:29 UTC 2026

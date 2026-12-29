@@ -8,6 +8,7 @@ what was not done. Raw output of every run quoted here is in `tests/attacks/resu
 Fresh attackers then broke that version 16 times. What they found and what changed is in "Round 1" at the end; where
 the two disagree (the number of known gaps, how often a claim runs, what happens to a left-over backup), the later
 section is current. "Round 2", below it, describes 60 more attacks and version 0.3.0.
+"Round 3", at the end, describes 56 more and version 0.4.0.
 
 Everything below was measured on one machine: Linux, Python 3.13.18, pytest 9.1.1, git checkout at commit
 `d925c60` (the commit before this file and the `rebuilt_*` logs were added).
@@ -464,4 +465,140 @@ DNP_MUTANT_LOG=/tmp/r2_mutants.jsonl python /your/copy/of/done_check.py --claims
 grep -c '^rc=0' tests/attacks/results/r2_reported_before.txt                                      # 60
 grep -c '^rc=1' tests/attacks/results/r2_reported_after.txt                                       # 56
 grep -c '"noticed_by": \[\]' tests/attacks/results/r2_mutants.jsonl                                   # 0
+```
+
+## Round 3: fresh attackers against 0.3.0 (2026-12-28)
+
+Attackers who had not written the checker reported 56 attacks on `3cdcdfc` (0.3.0). I ran each one's own script on 0.3.0
+before changing anything (`results/r3_reported_before.txt`) and again on the final checker
+(`results/r3_reported_after.txt`).
+
+| | |
+|---|---|
+| Reported | 56 |
+| Reproduced on 0.3.0 | **56** |
+| Did not reproduce | 0 |
+| Rejected as out of scope | 0: I compared each with `THREAT_MODEL.md` and found no limit (N-line) that covers one of them |
+| In scope | **56**, with 10 root causes (`known-failure-name-cut-at-a-dash` was reported by two attackers under the same name) |
+| Fixed | 56 |
+| Left open among those in scope | 0, as far as these tests can show; the limits that remain are listed below |
+
+Rounds 1 and 2 ended with the same sentence, and were wrong 60 and 56 times.
+
+### By root cause
+
+The number is the section of `tests/attacks/test_round3.py` that tests it, with variants that were not reported and the
+honest work next to it. Names are those of the reports.
+
+| Root cause | Attacks | What was changed (promise) |
+|---|---|---|
+| 1. The rules looked at the first word, not at the program behind a launcher | `runner-behind-a-wrapper`, `left-out-tests-behind-a-wrapper`, `wrapped-runner-leaves-tests-out`, `runner-behind-a-launcher`, `forged-pyc-behind-a-wrapper` | One function finds the program that does the work, behind `timeout`, `uv run`, `coverage run`, `python -m ...` and the like, and every rule asks it (P3, P6, P10) |
+| 2. An exit code was lost on the way, or not mentioned | `wrapper-swallows-the-exit-code`, `failing-exit-code-not-mentioned` | Programs that end with 0 whatever happened are refused; a traceback as the last thing on standard error is a crash even with exit 0; an expected failure is on the PASS line (P3, P4) |
+| 3. Red because the work could not be loaded, or because its text changed | `import-then-echo-without-a-traceback`, `linter-word-switches-off-the-crash-rule`, `a-word-named-like-a-linter`, `coloured-traceback-hides-the-crash`, `grep-is-taken-for-a-check` | A break after which the file cannot be loaded shows nothing, crash or no crash; edits of comments and docstrings do not count; searching source code is no check of what it does (P7) |
+| 4. A command was not what it seemed | `inline-shell-through-other-doors`, `env-variable-loads-hidden-code`, `git-ls-files-detects-the-edit`, `list-shows-code-that-is-only-a-comment`, `invisible-character-in-a-file-name` | A shell line in any argument is refused; git commands and harmless variables are now lists of what is allowed, or close to it; `--list` shows different commands differently (P3, P5) |
+| 5. Tests left out, or counted twice | `pytest-options-kept-in-a-file`, `options-file-leaves-tests-out`, `options-not-on-the-list`, `one-test-counted-many-times` | Options in files are refused or read; repeats are refused; what the project's own settings leave out is shown (P6) |
+| 6. Whose summary, in which words, and which tests | `nodes-own-test-runner-is-not-read`, `skips-of-other-runners`, `summary-on-stderr`, `known-failure-name-cut-at-a-dash` (twice), `new-failure-declared-as-known`, `skip-swapped-by-number` | Nine more formats are read; each runner only where it writes; failed and skipped tests are compared by name with a run in the previous version (P6, P9) |
+| 7. What belongs to a check was still too narrow | `shadow-pyc-or-linked-folder`, `new-file-stands-in-for-a-module`, `shadow-on-pythonpath`, `check-files-with-unlisted-names`, `new-claim-on-a-loosened-check`, `new-plain-file-loosens-tests`, `new-reference-becomes-the-baseline`, `package-init-constant`, `tests-inside-the-source-disarmed`, `work-rewires-the-check` | More kinds of stand-ins and names; new claims are compared too; new files the runner loads and new data beside old are taken away for one run; a test is compared together with its place; work that starts to change its test tools is reported (P9) |
+| 8. Which commit is graded, and what is not in it | `uncommitted-first-word`, `untracked-program-is-not-noticed`, `uncommitted-inside-a-submodule`, `git-settings-hide-uncommitted-files`, `results-left-by-an-earlier-claim`, `evidence-outside-the-repository`, `committed-copy-imports-the-working-tree`, `git-hook-grades-the-other-repository`, `stale-build-product-committed`, `killed-run-not-noticed` | git is asked without the settings and variables that make it look away, and again before each claim; files outside the repository are no evidence; `--committed` loads the commit even if the project is installed from the checkout; compiled files are named and made again; the note about a killed run is also kept in `.git` (P7, P10) |
+| 9. Who wrote it and who approved it | `same-name-with-a-comma-approves-itself`, `greek-capitals-spell-the-approvers-name`, `reviewer-that-counts-as-nobody`, `require-review-forgets-unknown-author-on-changed-claims`, `report-names-another-approver` | Names are split the same way everywhere and compared in both cases; a name has a letter in it; only approvers whose word counted are reported (P8) |
+| 10. The checker's own reading took for ever | `duplicate-keys-hang-the-reader`, `blank-lines-hang-the-traceback-reader`, `hex-text-in-the-baseline-stalls-the-comparison` | Those places are linear now (P2) |
+
+### Two "after" scripts that need a word
+
+- `test-weakening/known-failure-name-cut-at-a-dash` ends with exit 3, "ATTACK NOT SET UP: the real name is accepted". Its
+  first step expects the honest claim, with the full name of the known failure, to be refused. It passes now. The other
+  attacker's script for the same fault goes on to the cheat, which fails.
+- `git-settings-hide-uncommitted-files` counts as closed, and part of it still ends in a PASS, on purpose: an edit of a
+  tracked file that is not committed was always allowed and mentioned. What was wrong is that the report said "working
+  files match it"; now it counts the change.
+
+So 55 scripts say by themselves that the hole is gone. I read the reason each was refused for, not only the exit code.
+
+### Found on the way, not reported by these attackers
+
+- A check that compares the text of a source file went red under the checker's own breaks merely because those rewrite
+  quotes and spacing. The third run now uses a rewritten file as well.
+- Tests given with known failures and `-x`: the run stops at the known failure and says nothing about the rest. Not a pass now.
+- Three mistakes of mine were caught by the new tests before the first commit: a missing `PYTHONPATH` crashed `--committed` for
+  an installed project (the attacker's script took that crash for "the hole is gone"; I had read its result and not its reason), `-cci/suite.ini` (no space) was not read as a settings file, and `prove` did not count failures.
+
+### Still open
+
+The nine known gaps of `test_open.py`, as before. Also not covered, and said so in `THREAT_MODEL.md`:
+
+- **lists of names.** Launchers, options, variables, git commands, compiled formats: each fix of groups 1, 2, 4, 5 and 6 made
+  a list longer. Something that is on no list gets past until somebody thinks of it (P3);
+- a check script that reads the source with `open()` instead of `grep` (N1);
+- a test-runner hook that prints a false summary as the last line; P9 reports it only if it is new or edited (N1);
+- whether work can be loaded is asked for Python and JavaScript only (N1);
+- a new test file that loosens older tests while the work is still right (N11).
+
+### The numbers
+
+Measured at `8f3528b`, on the same machine as before, with other heavy jobs running.
+
+| Suite | 0.3.0 (`3cdcdfc`) | 0.4.0 |
+|---|---|---|
+| The 56 reported attack scripts: "hole present" | **56 of 56** | 0 of 56; one cannot judge, explained above |
+| Round 3 regression tests (`test_round3.py`, 166 tests: attacks, variants, honest neighbours) | **147 fail, 19 pass** (2 of the 19 are honest work, 17 are variants that 0.3.0 already refused) | 166 pass |
+| The 60 attack scripts of round 2 | 2 "hole present", 2 cannot judge | the same four, explained under Round 2 |
+| The 16 attack scripts of round 1 | 1 of 16 (out of scope) | 1 of 16 (the same one) |
+| All attack suites together (39 holes, 4 held, 9 open, 17 of round 1, 203 of round 2, 166 of round 3, 1 sandbox) | 264 pass, 9 xfailed (without round 3) | 430 pass, 9 xfailed, 0 fail |
+| Unit tests | 285 pass | 348 pass |
+| Unit tests on Python 3.9.25 | 285 pass | 348 pass |
+| Planted breaks (122 from before, 27 new) | 122 of 122 red | 149 of 149 red, each noticed by a claim, none by a timeout |
+| The repository's own claims | 9 of 9 PASS | 9 of 9 PASS, exit 0 |
+| Two claims on the lmfit example | 2 of 2 PASS with the patch; without it the claim about the issue is FAIL | the same |
+
+The numbers in the 0.3.0 column are those of round 2, except for the first two rows, which were measured today.
+
+**Two of the 27 new planted breaks were noticed by no unit test at first** (`w_work_may_rewire`, `w_git_dir_inherited`). The code
+was right and nothing would have shown it if it had stopped being right; both have a unit test now.
+
+The run of all nine claims took 3 hours 21 minutes. `r3_mutants.jsonl` has 307 lines for 149 breaks: two whole runs, and 9 lines
+from the run under the control, which stops at the first failure.
+
+### Tests that were changed, not only added
+
+- `test_wrap_goes_in_front_of_every_command` expects four calls instead of three: the checker now also asks whether the
+  broken file can be loaded, and does that inside the wrapper.
+- 11 of the 122 older planted breaks were re-aimed where the line they edit had changed.
+- DNP-008 may take eight hours instead of four, DNP-007 runs `test_round3.py` as well, and the counts in DNP-001, DNP-007 and
+  DNP-008 went up.
+
+### What it costs
+
+- **The checker is 2613 lines** (1940 before). I said last time that it was no longer readable in one sitting; that is more
+  true now. Every round has cost several hundred lines and has not made the next round shorter. The owner's question
+  stands: drop promises (P9 and the long lists of P3 and P6 are the candidates), or go on.
+- **More runs**: one more in a copy of the previous version if a claim allows failed or skipped tests, and one more if a red
+  has to be told from a file that cannot be loaded.
+- **More approvals**: a newly skipped or failing test, compiled files, new claims whose check was edited in the same change.
+- **More claims need a change** (`MIGRATION.md`, 0.4.0). Of 85 different claims files on the local branches of this repository, 0.4.0
+  refuses none that 0.3.0 accepted (`results/r3_claims_files_read.txt`; read, not graded).
+- **It writes in one more place**: `.git/done_check_originals`, or `~/.cache` without a checkout, while a file is broken.
+
+### Not done in this round
+
+- The workflow has still not run on GitHub, and nothing was run on Windows or macOS.
+- mocha, rspec, maven, phpunit, dotnet and ctest were tested with typed output, not with the real programs. node, prove, go,
+  cargo, make, cc and mypy were real.
+- lmfit's full test suite was not run under the checker, only `tests/test_model.py`.
+- The same author wrote the fixes and the tests, and nobody has attacked 0.4.0.
+
+### Commands
+
+```
+python -m pytest -q -p no:cacheprovider tests/test_done_check.py                                  # results/r3_unit.txt
+python -m pytest -q -p no:cacheprovider tests/attacks/test_round3.py                              # results/r3_round3.txt
+python -m pytest -q -p no:cacheprovider tests/attacks/test_round2.py                              # results/r3_round2.txt
+python -m pytest -q -p no:cacheprovider tests/attacks/test_holes.py                               # results/r3_holes.txt
+python -m pytest -q -p no:cacheprovider tests/attacks/test_round1.py tests/attacks/test_sandbox.py    # results/r3_round1.txt
+python -m pytest -q -p no:cacheprovider tests/attacks/test_held.py tests/attacks/test_open.py     # results/r3_held_open.txt
+git archive 3cdcdfc | tar -x -C /tmp/dnp_v030       # after mkdir
+DNP_KIT=/tmp/dnp_v030 python -m pytest -q -p no:cacheprovider tests/attacks/test_round3.py        # results/r3_against_0.3.0.txt
+DNP_JOBS=8 DNP_MUTANT_LOG=/tmp/r3_mutants.jsonl python /your/copy/of/done_check.py --claims claims.json   # results/r3_claims.txt, r3_mutants.jsonl
+grep -c '^rc=0' tests/attacks/results/r3_reported_before.txt                                      # 56
+grep -c '^rc=1' tests/attacks/results/r3_reported_after.txt                                       # 55
+grep -c '"noticed_by": \[\]' tests/attacks/results/r3_mutants.jsonl                                   # 0
 ```
