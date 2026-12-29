@@ -1,0 +1,10 @@
+{
+ "tests/tests.py::TestScBonita::test_nodes_without_regulators_keep_their_value": [
+  null,
+  "passed"
+ ],
+ "tests/tests.py::TestScBonita::test_pipeline": [
+  "failed",
+  "failed"
+ ]
+}

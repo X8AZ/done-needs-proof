@@ -1,0 +1,60 @@
+{
+  "claims": [
+    {
+      "id": "SCBONITA-50-1",
+      "claim": "At commit 979bbf087681 genes without regulators take the value of the first gene in three C functions of the simulator, as reported; with patch.diff applied they keep their measured value and their fitness error is 0",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with numpy==1.26.4 --with scipy==1.13.1 --with pandas==2.3.3 --with networkx==3.2.1 --with scikit-learn==1.6.1 --with deap==1.4.3 --with statsmodels==0.14.6 --with matplotlib==3.9.4 --with seaborn==0.13.2 --with bioservices==1.16.0 --with beautifulsoup4==4.15.0 --with lxml==5.4.0 --with requests==2.32.5 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL the report's two genes: measured {'A': 1, 'B': 0}, fitness errors {'A': 0, 'B': 1}",
+        "after the patch: exit 0",
+        "ok   the report's two genes: measured {'A': 1, 'B': 0}, fitness errors {'A': 0, 'B': 0}",
+        "ok   the same, other values: measured {'A': 0, 'B': 1}, fitness errors {'A': 0, 'B': 0}",
+        "ok   A and B regulate C: measured {'A': 1, 'B': 0}, fitness errors {'A': 0, 'B': 0}",
+        "ok   regulated gene listed first: measured {'A': 1, 'B': 0}, fitness errors {'A': 0, 'B': 0}"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                        temp=oldValue[i];",
+        "replace": "+                        temp=oldValue[0];"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SCBONITA-50-2",
+      "claim": "On the project's own example data the five genes without regulators have a total fitness error of 464 before the patch and 0 after; after it 200 random networks end where a plain Python simulation ends",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with numpy==1.26.4 --with scipy==1.13.1 --with pandas==2.3.3 --with networkx==3.2.1 --with scikit-learn==1.6.1 --with deap==1.4.3 --with statsmodels==0.14.6 --with matplotlib==3.9.4 --with seaborn==0.13.2 --with bioservices==1.16.0 --with beautifulsoup4==4.15.0 --with lxml==5.4.0 --with requests==2.32.5 python check_patch.py other_inputs.py",
+      "expect_all": [
+        "hsa00010, 100 cells: 5 of 47 genes have no regulator, 5 of them have a fitness error, sum of their errors 464",
+        "random networks: 143 of 200 end in another state than the plain simulation",
+        "hsa00010, 100 cells: 5 of 47 genes have no regulator, 0 of them have a fitness error, sum of their errors 0",
+        "random networks: 0 of 200 end in another state than the plain simulation"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                        temp=oldValue[i];",
+        "replace": "+                        temp=oldValue[0];"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SCBONITA-50-3",
+      "claim": "In the recorded runs the project's only test fails before and after the patch, and the one new test passes (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 0 passed, 1 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "after: 1 passed, 1 failed, 0 skipped, 0 xfailed, 0 xpassed",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "  \"passed\"",
+        "replace": "  \"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
