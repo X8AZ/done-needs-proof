@@ -1,5 +1,12 @@
 # time-stream #177: a rolling sum over a dry day is -4.4e-16 instead of 0
 
+> **REJECTED on review, 29 December 2026: do not send this.** Someone has already sent a fix:
+> [#181](https://github.com/NERC-CEH/time-stream/pull/181), "Clip rolling sums so a window of zeros sums to exactly zero
+> (fixes #177)", opened on 18 October 2026. The maintainer who filed the issue closed it on 14 December without merging
+> it, and the page shows no reason. It was also written with Claude Code, and it offered to cover the rolling mean too.
+> The issue is still open and does not link to it. The review stopped there: it did not re-run the reproduction or the
+> tests, or try extra inputs. The pull request was read through a page-reading model; its code was not read or run.
+
 **Check it in two minutes** (needs `uv` and `git`; nothing is compiled):
 
     uv run --no-project --python 3.13 --with polars==2.2.0 --with numpy --with scipy --with isoperiod python check_patch.py

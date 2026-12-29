@@ -116,5 +116,24 @@
     "make qa itself was not run; its tools were run one by one. The documentation was not built.",
     "One platform."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-29",
+    "verdict": "rejected",
+    "why": "A fix for this issue was already sent, https://github.com/NERC-CEH/time-stream/pull/181, and the maintainer who filed the issue closed it without merging on 2026-12-14. A second AI-written patch for the same symptom is not worth his time unless he asks for one.",
+    "existing_fix": {
+      "link": "https://github.com/NERC-CEH/time-stream/pull/181",
+      "read_with": "WebFetch, a page-reading model's summary; the diff itself was not read, applied or tested",
+      "opened": "2026-10-18",
+      "closed_unmerged": "2026-12-14, by richjam, who also opened the issue; no reason, comment or review shown",
+      "approach": "clips Sum to between n*min and n*max of the window, which makes a window of zeros exactly 0",
+      "different_from_ours": "covers sum only and offers the same for the mean; ours covers sum, mean and mean_sum, for windows of zeros only",
+      "ai_written": "yes, its description says it was prepared with Claude Code",
+      "how_it_was_missed": "the issue page says 'No branches or pull requests' and the three open pull requests are unrelated; it shows only in the list that includes closed ones"
+    },
+    "extra_inputs_tried": 0,
+    "not_done": "Stopped at the duplicate check, as instructed: no clone, no re-run of reproduce.py or the tests, no extra inputs, no search for other callers.",
+    "private_details": "none seen in NOTE.md"
+  }
 }
