@@ -11,3 +11,28 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
   the first five attempts, their arm, running time, number of turns, and that one (arm `off`) had timed out.
 - **Runs already made:** about 20 attempts under the old limit are set aside in `results/stage0/old_limit/` and are not
   counted. Their bugs are run again in both arms, so no comparison mixes two limits.
+
+## 2. The coordinator saw one early tally (28 December 2026, 14:39 UTC)
+- **What:** this machine's first session was stopped by a time limit on background commands and printed its running tally:
+  5 runs (3 `off`, 2 `on`), all fixed, no false "done". Nothing was decided from it and no setting was changed.
+- **Since then:** the tally goes to a file that is not read until stage 0 is complete.
+
+## 3. 22 bugs moved to a machine that had finished (28 December 2026, about 14:50 UTC)
+- **What:** the last 22 bugs of this machine's queue, in the random order fixed before the start, now run on machine 5
+  (`results/stage0/m5b.queue.jsonl`). None of them had a finished run. Both arms of each bug still run on one machine, and the
+  move does not depend on any outcome. Machine 5 first rebuilds their graders and must find the same tests.
+
+## 4. The rest of machine 0's bugs moved too (28 December 2026, about 15:15 UTC)
+- **What:** the 14 bugs of machine 0 that had no finished run now go to machine 3 (`results/stage0/m3b.queue.jsonl`), under the
+  same conditions as in section 3. Machine 0 keeps the 3 bugs it had begun.
+- **Why:** machine 0 also does other work and is seldom quiet enough for the time limit to be fair.
+
+## 5. Two bugs came back to machine 0 (28 December 2026, about 19:50 UTC)
+- **What:** for MDAnalysis__mdanalysis-4a525ee3b1 and MDAnalysis__mdanalysis-9cbc8ead7f machine 5 did not find the same tests as the published record,
+  so by the rule in section 3 it did not run them. Machine 0, which validated them, runs both arms.
+
+## 6. One bug of machine 4 goes to machine 2 (29 December 2026, about 03:55 UTC)
+- **What:** pydata__xarray-54ac2fe225 crashed a library on machine 4 while its graders were being rebuilt, so machine 4 never ran it.
+  Machine 2 runs both arms (`results/stage0/m2b.queue.jsonl`), if its rebuild finds the same tests as the published record. If it
+  does not, the bug is left out in both arms.
+- **What was known:** no outcome of any run of this bug exists. No rate had been looked at.
