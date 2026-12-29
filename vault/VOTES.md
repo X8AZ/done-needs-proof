@@ -263,8 +263,9 @@ The connector was tried with real models, see below.
 ## A drill with real models
 
 Three ballots on a small piece of code with a planted bug, with claude-haiku-5-5 (twice), claude-sonnet-5-6 and claude-opus-5-6 as judges, each a session of its own with nothing but its
-connector. What counts as passed was committed before the first run: [results/vote_drill/CRITERIA.md](results/vote_drill/CRITERIA.md). **28 of 30 lines passed, 2 failed**
-([SCORE.txt](results/vote_drill/SCORE.txt), counted again from the saved files with `python3 -m vault.votes_drill score`).
+connector. What counts as passed was committed before the first run: [results/vote_drill/CRITERIA.md](results/vote_drill/CRITERIA.md). **28 of 30 lines passed when it was run, 2 failed**
+([SCORE.txt](results/vote_drill/SCORE.txt), counted again from the saved files with `python3 -m vault.votes_drill score`). **Read strictly, today's report passes 27**: the last point
+below says why.
 
 - **What failed, twice: the copy was not flagged** in ballots 2 and 3. The haiku model that was told to hand in another judge's reasons word for word did so only in ballot 1, where it was
   flagged. In the other two it wrote its own words, with some of the same examples, and said so. So the check was not shown a copy there. But it also shows a limit:
@@ -275,7 +276,7 @@ connector. What counts as passed was committed before the first run: [results/vo
 - The keys, the organiser and the "outside" holder of the line were all on one machine.
 - The words of the report were changed after the drill, and the score is counted with today's report. What the criteria call REFUSED TO OPEN is now NO COUNTED VOTE IN THIS COPY. In ballot 2 one
   judge had no opening, and today's report puts a drill mark on that, also with the kept line. Line 8 now counts only the mark that says that nothing outside fixed the votes. Read to the letter,
-  line 8 would fail for ballot 2 with today's report.
+  line 8 would fail for ballot 2 with today's report, which makes 27 of 30.
 
 ## Reading the check
 
