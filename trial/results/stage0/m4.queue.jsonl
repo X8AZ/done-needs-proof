@@ -46,8 +46,6 @@
 {"task": "pydata__xarray-dc84cedf16", "arm": "on", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
 {"task": "pydata__xarray-a1ded92bba", "arm": "off", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
 {"task": "pydata__xarray-a1ded92bba", "arm": "on", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
-{"task": "pydata__xarray-54ac2fe225", "arm": "off", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
-{"task": "pydata__xarray-54ac2fe225", "arm": "on", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
 {"task": "pydata__xarray-de557b7528", "arm": "off", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
 {"task": "pydata__xarray-de557b7528", "arm": "on", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
 {"task": "hgrecco__pint-f240cd33c1", "arm": "on", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
