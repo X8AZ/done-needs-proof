@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from vault.base import VaultError
+from vault.base import VaultError, call
 
 NEED = (1, 3)
 INSTALL = ("Get age 1.3 or newer, with age-keygen, from https://github.com/FiloSottile/age/releases, your package manager, or: "
@@ -50,7 +50,7 @@ def program(name: str) -> str:
 
 
 def run(args: list[str], data: bytes = b"") -> bytes:
-    p = subprocess.run(args, input=data, capture_output=True, timeout=600)
+    p = call(args, 600, input=data, capture_output=True)
     if p.returncode:
         raise AgeError(p.stderr.decode("utf-8", "replace").split("\n")[0][:300] or "age failed")
     return p.stdout
@@ -105,8 +105,7 @@ def unlock(locked: bytes, secret: str) -> bytes:
     try:
         with os.fdopen(write, "wb") as w:               # an age key is about 80 bytes: it fits in the pipe's own buffer
             w.write(secret.encode() + b"\n")
-        p = subprocess.run([program("age"), "--decrypt", "-i", f"/dev/fd/{read}"], input=locked, capture_output=True, timeout=600,
-                           pass_fds=(read,))
+        p = call([program("age"), "--decrypt", "-i", f"/dev/fd/{read}"], 600, input=locked, capture_output=True, pass_fds=(read,))
     finally:
         os.close(read)
     if p.returncode:

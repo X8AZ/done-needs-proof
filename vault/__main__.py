@@ -48,10 +48,10 @@ from app.history import sha
 from app.settings import Settings
 from app.stamp import StampError
 from vault import storage, votes_cli
-from vault.base import Changed, VaultError, one_line, plain
+from vault.base import Changed, VaultError, plain, quoted
 from vault.chain import pin
 from vault.done import Claims, check_file
-from vault.memory import LIMIT, Memory, quoted
+from vault.memory import LIMIT, Memory
 from vault.redact import Cleaner, summary
 from vault.seals import Carried, SealedHistory
 from vault.sessions import Shared, Vault, came_with, encode, known_values, lines_of
@@ -127,7 +127,7 @@ def sessions(vault: Vault) -> int:
     for s in vault.sessions():
         pieces = vault.pieces(s)
         state = "KEY DESTROYED" if not vault.key_file(s).exists() else "open" if vault.is_open(s) else "closed"
-        print(f"{s}  {state}, {len(pieces)} pieces, {sum(r.body['size'] for r in pieces):,} bytes locked, {one_line(vault.source(s)['log'], 500) or 'path wiped'}")
+        print(f"{s}  {state}, {len(pieces)} pieces, {sum(r.body['size'] for r in pieces):,} bytes locked, {quoted(log, 500) if (log := vault.source(s)['log']) else 'path wiped'}")
     if (found := vault.left_over()).changed:
         print(found.text())
         return found.code

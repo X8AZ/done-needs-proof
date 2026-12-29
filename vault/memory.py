@@ -19,14 +19,13 @@ import re
 import secrets
 import shutil
 import stat
-import subprocess
 import tempfile
 import unicodedata
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from vault.base import Busy, Changed, VaultError, alone, canonical, now, one_line, plain, read_some, sha, still, visible, write
+from vault.base import Busy, Changed, VaultError, alone, call, canonical, now, one_line, plain, quoted, read_some, sha, still, visible, write
 from vault.chain import Chain, Findings, Record, pin
 from vault.redact import Cleaner, find, forms
 from vault.seals import Sealer
@@ -79,8 +78,8 @@ def signed_with(record: Record, key: str) -> bool:
         sig, one = Path(t) / "sig", Path(t) / "key"
         sig.write_text(record.sig)
         one.write_text(f'checker namespaces="{NAMESPACE}" {kind_of(key)} {key}\n')
-        p = subprocess.run([ssh_keygen(), "-Y", "verify", "-f", str(one), "-I", "checker", "-n", NAMESPACE, "-s", str(sig)],
-                           input=canonical(unsigned), capture_output=True, timeout=60)
+        p = call([ssh_keygen(), "-Y", "verify", "-f", str(one), "-I", "checker", "-n", NAMESPACE, "-s", str(sig)], 60,
+                 input=canonical(unsigned), capture_output=True)
     return p.returncode == 0
 
 
@@ -234,7 +233,7 @@ class Memory:
         with tempfile.TemporaryDirectory() as t:
             f = Path(t) / "block"
             f.write_bytes(canonical(draft))
-            p = subprocess.run([ssh_keygen(), "-q", "-Y", "sign", "-f", str(key), "-n", NAMESPACE, str(f)], capture_output=True, text=True, timeout=120)
+            p = call([ssh_keygen(), "-q", "-Y", "sign", "-f", str(key), "-n", NAMESPACE, str(f)], 120, capture_output=True, text=True)
             if p.returncode:
                 raise VaultError(f"could not sign with {key}: {p.stderr.strip()[:200]}")
             return {**draft, "sig": Path(f"{f}.sig").read_text()}
@@ -553,12 +552,6 @@ class Memory:
             end.append("This machine could not write down which block it has seen, so it will not notice if later blocks are cut off.")
         text = "\n".join([*top, f"--- {mark} begins ---", *lines, f"--- {mark} ends ---", *end])
         return clip(text, limit)
-
-
-def quoted(text: str, most: int) -> str:
-    """JSON quoting, so that no text can end its own quotation. If it is too long, that is said outside the quotation marks."""
-    whole = one_line(text, 10**9)
-    return json.dumps(whole[:most], ensure_ascii=False) + " (cut short)" * (len(whole) > most)
 
 
 def size(text: str) -> int:

@@ -132,6 +132,11 @@ def pin(text: str) -> tuple[int, str]:
         raise VaultError("a seen record is written NUMBER:FINGERPRINT, with all 64 characters of the fingerprint") from None
 
 
+def pins(seen) -> list[tuple[int, str]]:
+    """One such line, or several, or none."""
+    return [] if not seen else [seen] if type(seen[0]) is int else list(seen)
+
+
 class Chain:
     """`only`: there is one chain of this name in a vault. Its history is then named after it and not after its first record, so that it
     is noticed also when the whole chain was thrown away or started over. `at`: the lock of the vault it belongs to; a chain that is part of
@@ -213,9 +218,9 @@ class Chain:
         of = self.history()
         return set(self.sealer.sealed(of) or ()) - {sha(raw).hex() for raw in self.raws()} if of else set()
 
-    def check(self, seen: tuple[int, str] | None = None, given_up: frozenset[str] = frozenset()) -> tuple[list[Record | None], Findings]:
+    def check(self, seen=None, given_up: frozenset[str] = frozenset()) -> tuple[list[Record | None], Findings]:
         """Every record's own form, number and link, and its seal; and whether the sealer sealed records of this history that are not
-        here. `given_up`: missing ones that the owner has accepted as gone. What is written last, the proofs, is read first, and what is written
+        here. `seen`: see pins(). `given_up`: missing ones that the owner has accepted as gone. What is written last, the proofs, is read first, and what is written
         first, the records, last: then nothing that is added at this moment looks like a loss."""
         found, out, before, wrong, broken = Findings(), [], FIRST, 0, False
         proofs = self.folder / "proofs"
@@ -275,8 +280,7 @@ class Chain:
             found.changed.append((len(raws) + 1, f"{which}: {found.gone} more were sealed than the {len(raws)} that are here"))
         if not found.gone and max(proven, default=0) > len(raws):
             found.changed.append((len(raws) + 1, f"the last records are gone: there are seals up to record {max(proven)}, and records up to {len(raws)}"))
-        if seen:
-            n, mark = seen
+        for n, mark in pins(seen):
             if n > len(raws):
                 found.changed.append((n, f"record {n} was seen before and is gone: the history now ends at {len(raws)}"))
             elif n < 1 or sha(raws[n - 1]).hex() != mark:

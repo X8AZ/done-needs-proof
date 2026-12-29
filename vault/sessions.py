@@ -29,7 +29,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from vault import age
-from vault.base import Busy, Changed, VaultError, alone, append_line, canonical, one_line, read_some, sha, still, sync_folder, write
+from vault.base import Busy, Changed, VaultError, alone, append_line, canonical, one_line, quoted, read_some, sha, still, sync_folder, write
 from vault.chain import Chain, Findings, Record
 from vault.redact import Cleaner, forms, places, spreads, summary
 from vault.seals import Carried, SealedHistory, SealError, Sealer
@@ -136,7 +136,7 @@ def known_values(path: str | Path) -> tuple[tuple[str, ...], list[str]]:
         good = [v for v in found if len(v) >= 4]
         out += good
         if not good:
-            problems.append(f"NOT USED: line {n} of {path} is shorter than 4 characters; it would match half the log")
+            problems.append(f"NOT USED: line {n} of {quoted(str(path), 300)} is shorter than 4 characters; it would match half the log")
     return tuple(dict.fromkeys(out)), problems
 
 
@@ -313,8 +313,11 @@ class Vault:
         return [p.name for p in sorted(found, key=lambda p: ((p / "source.json").stat().st_mtime_ns, p.name))]
 
     def ballots(self) -> list[Chain]:
-        """One chain for each ballot, see votes.py. They have the lock of the whole vault too, because their rows stand in the one history that left_over() goes through."""
-        return [Chain(f, f"ballot-{int(f.name)}", self.sealer, at=self.folder / "lock") for f in sorted((self.folder / "votes").glob("[0-9]" * 6))]
+        """One chain for each ballot, see votes.py. They have the lock of the whole vault too, because their rows stand in the one history that left_over() goes through.
+        A folder without one whole record and without a proof is what a full disk or a power cut left of a ballot that never was: the next one takes its number. If somebody emptied it, its rows
+        in the history are missed."""
+        chains = [Chain(f, f"ballot-{int(f.name)}", self.sealer, at=self.folder / "lock") for f in sorted((self.folder / "votes").glob("[0-9]" * 6))]
+        return [c for c in chains if (c.folder / "proofs").exists() or c.raws()]
 
     @still
     def left_over(self) -> Findings:
@@ -408,7 +411,7 @@ class Vault:
         try:
             values = known_values(source["known"])[0] if source["known"] else ()
         except VaultError:
-            remarks.append(f"The file with your known secrets ({source['known']}) is gone, so they were not looked for.")
+            remarks.append(f"The file with your known secrets ({quoted(source['known'], 300)}) is gone, so they were not looked for.")
         secret, cleaner = self.open_key(session), Cleaner(source["form"], values)
         lines = [x for r in self.pieces(session) for x in lines_of(self.open_piece(session, r.body["n"], secret))]
         return cleaner, cleaner.feed(lines)[1], remarks
@@ -611,11 +614,11 @@ class Vault:
             self.secrets.pop(session, None), self.cleaners.pop(session, None)
         return (f"The key of session {session} is destroyed. This vault can no longer open it, and neither can the owner key or the recovery key.\n"
                 "What this does NOT reach:\n"
-                f"  - the unlocked log itself, if it is still there: {log}{' (it IS there)' if Path(log).exists() else ' (it is not there now)'}\n"
+                f"  - the unlocked log itself, if it is still there: {quoted(log, 500) if log else 'path wiped'}{' (it IS there)' if Path(log).exists() else ' (it is not there now)'}\n"
                 "  - backups of the vault's keys folder; delete this session's key file from them too\n"
                 "  - copies you shared, and whatever a disk keeps of deleted files\n"
                 "What stays to be seen here: how many pieces there were, their sizes and the times. The path of the log was wiped."
-                + (f" The path of the file with your known secrets was not: they are still taken out of every later claim and lesson ({source['known']})." if source["known"] else "")
+                + (f" The path of the file with your known secrets was not: they are still taken out of every later claim and lesson ({quoted(source['known'], 300)})." if source["known"] else "")
                 + "".join(f"\nNOT YET SEALED: {p}" for p in chain.unsealed))
 
     def log_line(self, session: str) -> str:
