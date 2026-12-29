@@ -36,3 +36,6 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
   Machine 2 runs both arms (`results/stage0/m2b.queue.jsonl`), if its rebuild finds the same tests as the published record. If it
   does not, the bug is left out in both arms.
 - **What was known:** no outcome of any run of this bug exists. No rate had been looked at.
+- **Outcome (03:58 UTC):** the rebuild crashed on machine 2 as well, now and then, with and without the fix. By the rule above the bug is
+  left out in both arms: stage 0 has 317 bugs, not 318. Twelve more validated bugs share that environment and could meet the same crash
+  later (`results/stage0/m2b.note.md` on the branch `claude/trial-m2`).
