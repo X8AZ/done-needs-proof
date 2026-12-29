@@ -338,7 +338,7 @@
     "passed": 311,
     "failed": 1
    },
-   "new_tests_without_the_fix": "3 failed",
+   "new_tests_without_the_fix": "3 of 3 failed. The reviewer's first version of test_low_band_is_bounded passed without the fix (two-column noise, which the old code filtered across the columns); it was changed to one channel and the runs after the patch were repeated.",
    "pylint": "filter.py 10/10 before and after (pylint 3.3.9)",
    "mypy": "--strict: the same 3 errors before and after, in peak_picking.py, tools.py and critical_bands.py (mypy 2.5.0)"
   },

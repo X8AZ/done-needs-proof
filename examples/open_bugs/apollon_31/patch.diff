@@ -59,7 +59,7 @@ index 17661ea..b677a5c 100644
  
  def triangular_filter_bank(frqs: FloatArray, low: float, high: float, n_filters: int,
 diff --git a/tests/signal/test_filter.py b/tests/signal/test_filter.py
-index 5134545..44ac1a0 100644
+index 5134545..604d2a0 100644
 --- a/tests/signal/test_filter.py
 +++ b/tests/signal/test_filter.py
 @@ -2,7 +2,8 @@ from typing import Literal
@@ -89,7 +89,7 @@ index 5134545..44ac1a0 100644
 +            self.assertTrue(np.allclose(single, expected))
 +
 +    def test_low_band_is_bounded(self) -> None:
-+        res = bandpass_filter(self.noise, self.fps, 20, 60)
++        res = bandpass_filter(self.noise[:, 0], self.fps, 20, 60)
 +        self.assertLess(np.abs(res).max(), 1.0)
 +
 +    def test_gain(self) -> None:
