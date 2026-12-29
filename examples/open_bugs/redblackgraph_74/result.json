@@ -1,0 +1,85 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-28 to 2026-12-29",
+ "repo": "https://github.com/rappdw/redblackgraph",
+ "licence": "AGPL-3.0",
+ "commit": "b07609bee783603320dcd12ac468d2a8f7ec9c2d",
+ "commit_date": "2026-11-01T09:37:15-07:00",
+ "issue": {
+  "id": "rappdw/redblackgraph#74",
+  "title": "(Sparse) transitive_closure_squaring does not detect cycles",
+  "opened": "2026-11-01",
+  "source_read": "The row in ../candidates_2.jsonl: a page-reading model's summary. It says the issue contains a proposed fix but does not describe it; the issue page was not opened."
+ },
+ "contamination_controls": [
+  "No pull request, issue page or search for a fix was opened.",
+  "tests/ was moved out of the working copy before any package code was read, and put back after the source change was written. The hiding was not complete: after the package code was read and before the fix was written, the squaring tests in tests/sparse/test_adaptive_closure.py and the existing expected-failure test for this bug in tests/avos/test_algebra_properties.py were read, and a baseline was run on a separate copy. No test was edited before the fix was written.",
+  "The before and after copies share one environment and command; only patch.diff differs."
+ ],
+ "cause": "transitive_closure_squaring only multiplies and takes minima; the -1/1 diagonal is smaller than any path back to a vertex, so a cycle never shows and nothing checks for one. On a 32-vertex cycle the matrix product itself did not return.",
+ "patch": {
+  "diff": "patch.diff",
+  "code": "redblackgraph/sparse/csgraph/transitive_closure.py: 14 lines added, 1 removed (5 of the added are documentation)",
+  "docs": "docs/MATHEMATICAL_FOUNDATIONS.md: 1 line removed (this bug's row in the list of known gaps)",
+  "test": "tests/avos/test_algebra_properties.py: expected-failure mark removed (1 line added, 6 removed); tests/sparse/test_adaptive_closure.py: 1 test, 16 lines"
+ },
+ "reproduction": {
+  "script": "reproduce.py, run without and with the patch by check_patch.py",
+  "before": "exit 1: 4 of 7 cases wrong",
+  "after": "exit 0, none wrong"
+ },
+ "environment": {
+  "python": "3.12.3, Linux x86_64",
+  "install": "PyPI wheels. redblackgraph: the compiled modules of the 0.7.0 wheel with the Python files of the commit. The 0.7.0 source package and the commit differ under redblackgraph/ in 6 files, only in comments, docstrings and blank space; one of them (_rbg_math.pxi) is compiled.",
+  "packages": [
+   "redblackgraph==0.7.0",
+   "numpy==2.6.0",
+   "scipy==1.18.1",
+   "pytest==9.2.0",
+   "fs-crawler==0.3.2",
+   "XlsxWriter==3.3.7"
+  ]
+ },
+ "suite": {
+  "command": "OPENBLAS_NUM_THREADS=1 python -m pytest -q -p no:cacheprovider --junitxml=FILE tests",
+  "scope": "The project's whole suite, in one process. The 82 skips are in tests/gpu (no CuPy or GPU).",
+  "baseline": {
+   "passed": 1165,
+   "failed": 0,
+   "skipped": 82,
+   "xfailed": 12,
+   "seconds": 65
+  },
+  "after": {
+   "passed": 1167,
+   "failed": 0,
+   "skipped": 82,
+   "xfailed": 11,
+   "seconds": 65
+  },
+  "ids_whose_outcome_changed": [
+   "tests/avos/test_algebra_properties.py::test_cycles_are_rejected[sparse_squaring]: xfailed to passed, its strict xfail mark was removed by the patch"
+  ],
+  "ids_that_disappeared": [],
+  "new_ids": [
+   "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_cycle_detection"
+  ],
+  "regressions": 0,
+  "per_id": "outcomes.json (third baseline run, and the run after)",
+  "other_baseline_runs": [
+   "Run 1, all Python files from the wheel (comments differ from the commit): 1165 passed, 82 skipped, 12 xfailed.",
+   "Run 2, same files as run 3: 1164 passed, 1 failed, 82 skipped, 12 xfailed. The failure was tests/sparse/test_topological_sort.py::TestTopologicalSortComplexity::test_complexity_fixed_density, which compares run times; the machine was busy. Every other id as in run 3."
+  ]
+ },
+ "checks_on_the_tests": {
+  "files": "tests/avos/test_algebra_properties.py and tests/sparse/test_adaptive_closure.py",
+  "new_tests_without_the_fix": "2 failed (both named above), 798 passed, 11 xfailed",
+  "fix_without_eliminate_zeros": "1 failed (test_cycle_detection), 799 passed, 11 xfailed",
+  "original_tests_with_the_fix": "1 failed (the strict xfail now passes), 798 passed, 11 xfailed"
+ },
+ "not_done": [
+  "transitive_closure_gpu has no cycle check in its code either; not changed, no GPU to test it on.",
+  "The cost of the check was not timed."
+ ],
+ "nothing_sent_upstream": true
+}

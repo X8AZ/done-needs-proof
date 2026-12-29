@@ -1,0 +1,90 @@
+diff --git a/docs/MATHEMATICAL_FOUNDATIONS.md b/docs/MATHEMATICAL_FOUNDATIONS.md
+index 73ce493..d1199e1 100644
+--- a/docs/MATHEMATICAL_FOUNDATIONS.md
++++ b/docs/MATHEMATICAL_FOUNDATIONS.md
+@@ -394,7 +394,6 @@ Theorems 2, 3, 5 and 6. The tests also record the following gaps as strict expec
+ |---|---|---|
+ | Reported diameter can be too large: it is the largest value seen while the algorithm runs, including candidates later replaced by a shorter path | reference, core, sparse Floyd–Warshall, sparse DAG, adaptive, component-wise (Dijkstra and squaring are correct) | Theorem 3.2 |
+ | Edge composition accepts an edge that creates a cycle | reference, sparse (core checks) | Theorem 5 |
+-| Closure by repeated squaring does not detect cycles; the $\pm1$ diagonal hides them | sparse squaring | note after Theorem 2 |
+ | Relationship calculation minimizes the raw sum of values, not generations | `calculate_relationship` | §8 |
+ | "Canonical" ordering is not always upper triangular under pedigree collapse | reference, sparse | §10 |
+ 
+diff --git a/redblackgraph/sparse/csgraph/transitive_closure.py b/redblackgraph/sparse/csgraph/transitive_closure.py
+index 1d804df..dd15c68 100644
+--- a/redblackgraph/sparse/csgraph/transitive_closure.py
++++ b/redblackgraph/sparse/csgraph/transitive_closure.py
+@@ -218,6 +218,11 @@ def transitive_closure_squaring(A, max_iterations=64) -> TransitiveClosure:
+     TransitiveClosure
+         The transitive closure result with sparse matrix W.
+         
++    Raises
++    ------
++    CycleError
++        If the graph contains a cycle.
++        
+     Notes
+     -----
+     Complexity: O(nnz² * log(d)) where nnz is number of non-zeros and d is diameter.
+@@ -248,7 +253,15 @@ def transitive_closure_squaring(A, max_iterations=64) -> TransitiveClosure:
+     if _is_lower_triangular(A_sparse):
+         return transitive_closure_dag_sparse(A_sparse)
+     
+-    R = rb_matrix(A_sparse) if not isinstance(A_sparse, rb_matrix) else A_sparse.copy()
++    if A_sparse.shape[1] != n:
++        raise ValueError(f"A must be square, got shape {A_sparse.shape}")
++    
++    R = rb_matrix(A_sparse, copy=True)
++    
++    # Squaring cannot detect a cycle (the -1/1 diagonal hides it), so look for one
++    # first. A stored zero is not an edge, but topological_sort would follow it.
++    R.eliminate_zeros()
++    topological_sort(R)  # raises CycleError
+     
+     for iteration in range(max_iterations):
+         R_squared = R @ R
+diff --git a/tests/avos/test_algebra_properties.py b/tests/avos/test_algebra_properties.py
+index dba11ce..58be521 100644
+--- a/tests/avos/test_algebra_properties.py
++++ b/tests/avos/test_algebra_properties.py
+@@ -448,12 +448,7 @@ CYCLE = [[-1, 2, 0],
+          [2, 0, -1]]
+ 
+ 
+-@pytest.mark.parametrize("backend", [
+-    b if b != "sparse_squaring" else pytest.param(b, marks=pytest.mark.xfail(
+-        strict=True,
+-        reason="squaring never inspects the strict closure A(R*); the -1/1 diagonal hides the cycle"))
+-    for b in CLOSURES
+-])
++@pytest.mark.parametrize("backend", CLOSURES)
+ def test_cycles_are_rejected(backend):
+     with pytest.raises(Exception) as info:
+         CLOSURES[backend]([row[:] for row in CYCLE])
+diff --git a/tests/sparse/test_adaptive_closure.py b/tests/sparse/test_adaptive_closure.py
+index b13974c..036f415 100644
+--- a/tests/sparse/test_adaptive_closure.py
++++ b/tests/sparse/test_adaptive_closure.py
+@@ -87,6 +87,22 @@ class TestTransitiveClosureSquaring:
+         result = transitive_closure_squaring(A)
+         
+         assert isspmatrix(result.W)
++    
++    def test_cycle_detection(self):
++        """Test that a cycle raises, and that a stored zero does not count as an edge."""
++        from redblackgraph.sparse.csgraph import transitive_closure_squaring, CycleError
++        
++        A = csr_matrix(np.array([
++            [-1, 2, 0],
++            [0, -1, 2],
++            [2, 0, -1]
++        ], dtype=np.int32))
++        with pytest.raises(CycleError):
++            transitive_closure_squaring(A)
++        
++        A.data[A.indptr[2]] = 0  # remove 2 -> 0, but keep the entry stored
++        W = transitive_closure_squaring(A).W.toarray()
++        np.testing.assert_array_equal(W, [[-1, 2, 4], [0, -1, 2], [0, 0, -1]])
+ 
+ 
+ class TestTransitiveClosureAdaptive:
