@@ -59,3 +59,10 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
   run that completes counts, whatever it says. If none completes, this bug's haiku runs are left out in both arms. The same rule holds for
   any later run whose grading is cut short twice.
 - The original row is kept beside the new one.
+
+## 9. Haiku stage 0 complete: the gate passed (29 December 2026, about 16:30 UTC)
+- The regrading of section 8 completed on its first try and that row counts. It did not change whether the run counts as fixed.
+- **Result (`claude-haiku-5-5`):** 18 bugs had a false "done" (10 needed); 302 of 315 runs fixed the bug without the skill and 298 of 315
+  with it, with 12 and 9 false "done". These runs only sort the bugs, into 23 hard and 292 easy. They are never used to score a version.
+- As planned, the whole search and job 2's final use `claude-haiku-5-5` and claim nothing about `claude-sonnet-5-6`.
+- Stages 0 and 1 were built with `--stopped`, only because of the bug left out in section 7.
