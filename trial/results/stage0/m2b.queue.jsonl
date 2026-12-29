@@ -1,0 +1,2 @@
+{"task": "pydata__xarray-54ac2fe225", "arm": "off", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
+{"task": "pydata__xarray-54ac2fe225", "arm": "on", "model": "claude-sonnet-5-6", "repeat": 1, "phase": "A"}
