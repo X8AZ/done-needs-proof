@@ -25,15 +25,38 @@
       "author": "Claude Opus 5.6"
     },
     {
+      "id": "REDBLACKGRAPH-74-3",
+      "claim": "The 15 inputs a reviewer added are all right with patch.diff: five more shapes of cycle raise CycleError, two matrices that are not square raise ValueError, a graph without a cycle gives the same closure in five formats, a 1500-vertex shuffled graph matches transitive_closure_dag_sparse, and the caller's matrix is not changed",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with redblackgraph==0.7.0 --with numpy==2.6.0 --with scipy==1.18.1 python check_patch.py --review",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL two vertices that point at each other: a matrix",
+        "FAIL 3 x 2 matrix: a matrix",
+        "after the patch: exit 0",
+        "ok   two vertices that point at each other: CycleError",
+        "ok   3 x 2 matrix: ValueError",
+        "ok   2 x 3 upper triangular matrix: ValueError",
+        "ok   rb_matrix passed in, unchanged afterwards",
+        "15 inputs, 0 wrong"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    topological_sort(R)  # raises CycleError",
+        "replace": "+    R.sort_indices()"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
       "id": "REDBLACKGRAPH-74-2",
-      "claim": "In the recorded runs of the project's whole test suite the only existing test id whose outcome changed is the one marked as an expected failure for this bug, whose mark the patch removes; none disappeared; the one new id is the added test (this recounts the record, it does not re-run the suite)",
+      "claim": "In the recorded runs of the project's whole test suite the only existing test id whose outcome changed is the one marked as an expected failure for this bug, whose mark the patch removes; none disappeared; the two new ids are the added tests (this recounts the record, it does not re-run the suite)",
       "cmd": "python compare.py",
       "expect_all": [
         "before: 1165 passed, 0 failed, 82 skipped, 12 xfailed, 0 xpassed",
-        "after: 1167 passed, 0 failed, 82 skipped, 11 xfailed, 0 xpassed",
+        "after: 1168 passed, 0 failed, 82 skipped, 11 xfailed, 0 xpassed",
         "ids whose outcome changed: 1 tests/avos/test_algebra_properties.py::test_cycles_are_rejected[sparse_squaring]",
         "ids that disappeared: 0",
-        "new ids: tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_cycle_detection (passed)"
+        "new ids: tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_cycle_detection (passed) tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_not_square (passed)"
       ],
       "control": {
         "file": "outcomes.json",

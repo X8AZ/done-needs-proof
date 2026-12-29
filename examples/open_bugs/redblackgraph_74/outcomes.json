@@ -986,6 +986,7 @@
 "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_cycle_detection": [null, "passed"],
 "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_empty_matrix": ["passed", "passed"],
 "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_matches_floyd_warshall": ["passed", "passed"],
+"tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_not_square": [null, "passed"],
 "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_simple_chain": ["passed", "passed"],
 "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_single_vertex": ["passed", "passed"],
 "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_stays_sparse": ["passed", "passed"],

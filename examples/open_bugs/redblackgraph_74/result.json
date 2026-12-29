@@ -19,9 +19,9 @@
  "cause": "transitive_closure_squaring only multiplies and takes minima; the -1/1 diagonal is smaller than any path back to a vertex, so a cycle never shows and nothing checks for one. On a 32-vertex cycle the matrix product itself did not return.",
  "patch": {
   "diff": "patch.diff",
-  "code": "redblackgraph/sparse/csgraph/transitive_closure.py: 14 lines added, 1 removed (5 of the added are documentation)",
+  "code": "redblackgraph/sparse/csgraph/transitive_closure.py: 13 lines added, 1 removed (5 of the added are documentation)",
   "docs": "docs/MATHEMATICAL_FOUNDATIONS.md: 1 line removed (this bug's row in the list of known gaps)",
-  "test": "tests/avos/test_algebra_properties.py: expected-failure mark removed (1 line added, 6 removed); tests/sparse/test_adaptive_closure.py: 1 test, 16 lines"
+  "test": "tests/avos/test_algebra_properties.py: expected-failure mark removed (1 line added, 6 removed); tests/sparse/test_adaptive_closure.py: 2 tests, 24 lines"
  },
  "reproduction": {
   "script": "reproduce.py, run without and with the patch by check_patch.py",
@@ -51,21 +51,22 @@
    "seconds": 65
   },
   "after": {
-   "passed": 1167,
+   "passed": 1168,
    "failed": 0,
    "skipped": 82,
    "xfailed": 11,
-   "seconds": 65
+   "seconds": 71
   },
   "ids_whose_outcome_changed": [
    "tests/avos/test_algebra_properties.py::test_cycles_are_rejected[sparse_squaring]: xfailed to passed, its strict xfail mark was removed by the patch"
   ],
   "ids_that_disappeared": [],
   "new_ids": [
-   "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_cycle_detection"
+   "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_cycle_detection",
+   "tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_not_square"
   ],
   "regressions": 0,
-  "per_id": "outcomes.json (third baseline run, and the run after)",
+  "per_id": "outcomes.json (the reviewer's runs; for every id in the first agent's third baseline run and run after, the same outcome)",
   "other_baseline_runs": [
    "Run 1, all Python files from the wheel (comments differ from the commit): 1165 passed, 82 skipped, 12 xfailed.",
    "Run 2, same files as run 3: 1164 passed, 1 failed, 82 skipped, 12 xfailed. The failure was tests/sparse/test_topological_sort.py::TestTopologicalSortComplexity::test_complexity_fixed_density, which compares run times; the machine was busy. Every other id as in run 3."
@@ -73,13 +74,36 @@
  },
  "checks_on_the_tests": {
   "files": "tests/avos/test_algebra_properties.py and tests/sparse/test_adaptive_closure.py",
-  "new_tests_without_the_fix": "2 failed (both named above), 798 passed, 11 xfailed",
-  "fix_without_eliminate_zeros": "1 failed (test_cycle_detection), 799 passed, 11 xfailed",
+  "new_tests_without_the_fix": "2 failed (test_cycles_are_rejected[sparse_squaring], test_cycle_detection), 798 passed, 11 xfailed, with test_not_square left out: with it the run crashed",
+  "fix_without_eliminate_zeros": "1 failed (test_cycle_detection), 800 passed, 11 xfailed",
   "original_tests_with_the_fix": "1 failed (the strict xfail now passes), 798 passed, 11 xfailed"
  },
  "not_done": [
   "transitive_closure_gpu has no cycle check in its code either; not changed, no GPU to test it on.",
-  "The cost of the check was not timed."
+  "transitive_closure_dag_sparse and topological_sort, called directly, still do not check that the matrix is square."
  ],
- "nothing_sent_upstream": true
+ "nothing_sent_upstream": true,
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the patch",
+  "date_utc": "2026-12-29",
+  "verdict": "corrected",
+  "why": "The fix is right and is one of the three the issue proposes, but the note said a matrix that is not square already gave a ValueError, which is false (a 3 x 2 matrix returned a matrix), and the new check sat below the triangular shortcut, where a 2 x 3 upper triangular matrix still crashed Python. The check was moved up, a test added, and everything graded again.",
+  "existing_fix": "None found: the issue page shows no comment, branch or pull request; the first page of the pull request list (numbers 52 to 83) has none open and none about this (page-reading model); main is still at the recorded commit in a fresh clone.",
+  "re_run": {
+   "where": "a fresh clone and a fresh environment, one test process",
+   "reproduce.py": "exit 1 without the patch, exit 0 with it",
+   "suite, first patch": "the same outcome as the recorded one for every test id, before and after (1165 and 1167 passed)",
+   "suite, corrected patch": "1168 passed, 82 skipped, 11 xfailed"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py --review",
+   "count": 15,
+   "right_after": 15,
+   "wrong_before": "7, or fewer if the 2 x 3 case changes: it reads outside the matrix, and gave a crash twice and a false CycleError once in 3 runs"
+  },
+  "other_callers": "In the package only transitive_closure_adaptive(method='squaring'). bench_closure.py, examples/gpu_workflow.py and the GPU tests pass triangular or family graphs without cycles. The GPU tests were read, not run.",
+  "cost_timed_once_script_not_kept": "1446-vertex shuffled family graph: check 0.00017 s, whole closure 0.43 to 0.68 s",
+  "right_place": "Yes: transitive_closure_dag_sparse uses the same topological_sort, and a check after the loop would not help on the 32-vertex cycle, where the loop does not return. topological_sort itself should arguably check that its input is square; that is compiled code and was left alone.",
+  "private_details": "none found in the folder"
+ }
 }

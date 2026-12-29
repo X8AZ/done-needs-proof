@@ -11,7 +11,7 @@ index 73ce493..d1199e1 100644
  | "Canonical" ordering is not always upper triangular under pedigree collapse | reference, sparse | §10 |
  
 diff --git a/redblackgraph/sparse/csgraph/transitive_closure.py b/redblackgraph/sparse/csgraph/transitive_closure.py
-index 1d804df..dd15c68 100644
+index 1d804df..9c72481 100644
 --- a/redblackgraph/sparse/csgraph/transitive_closure.py
 +++ b/redblackgraph/sparse/csgraph/transitive_closure.py
 @@ -218,6 +218,11 @@ def transitive_closure_squaring(A, max_iterations=64) -> TransitiveClosure:
@@ -26,14 +26,20 @@ index 1d804df..dd15c68 100644
      Notes
      -----
      Complexity: O(nnz² * log(d)) where nnz is number of non-zeros and d is diameter.
-@@ -248,7 +253,15 @@ def transitive_closure_squaring(A, max_iterations=64) -> TransitiveClosure:
+@@ -238,6 +243,8 @@ def transitive_closure_squaring(A, max_iterations=64) -> TransitiveClosure:
+     n = A_sparse.shape[0]
+     if n == 0:
+         return TransitiveClosure(csr_matrix((0, 0), dtype=np.int32), 0)
++    if A_sparse.shape[1] != n:
++        raise ValueError(f"A must be square, got shape {A_sparse.shape}")
+     
+     if is_upper_triangular(A_sparse):
+         return transitive_closure_dag_sparse(A_sparse)
+@@ -248,7 +255,12 @@ def transitive_closure_squaring(A, max_iterations=64) -> TransitiveClosure:
      if _is_lower_triangular(A_sparse):
          return transitive_closure_dag_sparse(A_sparse)
      
 -    R = rb_matrix(A_sparse) if not isinstance(A_sparse, rb_matrix) else A_sparse.copy()
-+    if A_sparse.shape[1] != n:
-+        raise ValueError(f"A must be square, got shape {A_sparse.shape}")
-+    
 +    R = rb_matrix(A_sparse, copy=True)
 +    
 +    # Squaring cannot detect a cycle (the -1/1 diagonal hides it), so look for one
@@ -62,10 +68,10 @@ index dba11ce..58be521 100644
      with pytest.raises(Exception) as info:
          CLOSURES[backend]([row[:] for row in CYCLE])
 diff --git a/tests/sparse/test_adaptive_closure.py b/tests/sparse/test_adaptive_closure.py
-index b13974c..036f415 100644
+index b13974c..7e30c3f 100644
 --- a/tests/sparse/test_adaptive_closure.py
 +++ b/tests/sparse/test_adaptive_closure.py
-@@ -87,6 +87,22 @@ class TestTransitiveClosureSquaring:
+@@ -87,6 +87,30 @@ class TestTransitiveClosureSquaring:
          result = transitive_closure_squaring(A)
          
          assert isspmatrix(result.W)
@@ -85,6 +91,14 @@ index b13974c..036f415 100644
 +        A.data[A.indptr[2]] = 0  # remove 2 -> 0, but keep the entry stored
 +        W = transitive_closure_squaring(A).W.toarray()
 +        np.testing.assert_array_equal(W, [[-1, 2, 4], [0, -1, 2], [0, 0, -1]])
++    
++    def test_not_square(self):
++        """Test that a matrix that is not square raises, triangular or not."""
++        from redblackgraph.sparse.csgraph import transitive_closure_squaring
++        
++        for A in ([[1, 2, 1], [0, 1, 1]], [[1, 2], [2, 1], [1, 1]]):
++            with pytest.raises(ValueError):
++                transitive_closure_squaring(csr_matrix(np.array(A, dtype=np.int32)))
  
  
  class TestTransitiveClosureAdaptive:
