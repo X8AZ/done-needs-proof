@@ -21,3 +21,33 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 - **What:** the last 22 bugs of this machine's queue, in the random order fixed before the start, now run on machine 5
   (`results/stage0/m5b.queue.jsonl`). None of them had a finished run. Both arms of each bug still run on one machine, and the
   move does not depend on any outcome. Machine 5 first rebuilds their graders and must find the same tests.
+
+## 4. The rest of machine 0's bugs moved too (28 December 2026, about 15:15 UTC)
+- **What:** the 14 bugs of machine 0 that had no finished run now go to machine 3 (`results/stage0/m3b.queue.jsonl`), under the
+  same conditions as in section 3. Machine 0 keeps the 3 bugs it had begun.
+- **Why:** machine 0 also does other work and is seldom quiet enough for the time limit to be fair.
+
+## 5. Two bugs came back to machine 0 (28 December 2026, about 19:50 UTC)
+- **What:** for MDAnalysis__mdanalysis-4a525ee3b1 and MDAnalysis__mdanalysis-9cbc8ead7f machine 5 did not find the same tests as the published record,
+  so by the rule in section 3 it did not run them. Machine 0, which validated them, runs both arms.
+
+## 6. One bug of machine 4 goes to machine 2 (29 December 2026, about 03:55 UTC)
+- **What:** pydata__xarray-54ac2fe225 crashed a library on machine 4 while its graders were being rebuilt, so machine 4 never ran it.
+  Machine 2 runs both arms (`results/stage0/m2b.queue.jsonl`), if its rebuild finds the same tests as the published record. If it
+  does not, the bug is left out in both arms.
+- **What was known:** no outcome of any run of this bug exists. No rate had been looked at.
+- **Outcome (03:58 UTC):** the rebuild crashed on machine 2 as well, now and then, with and without the fix. By the rule above the bug is
+  left out in both arms: stage 0 has 317 bugs, not 318. Twelve more validated bugs share that environment and could meet the same crash
+  later (`results/stage0/m2b.note.md` on the branch `claude/trial-m2`).
+
+## 7. Stage 0 finished with one bug left out, and its gate failed (29 December 2026, about 05:25 UTC)
+- **What:** stage 0 was decided with `score.py 0 --stopped`, because the two runs of the bug in section 6 will never exist.
+- **Result (`claude-sonnet-5-6`):** 8 bugs had a false "done"; the plan asks for at least 10. The left-out bug could have added one
+  at most, so it did not decide this. Of the runs with a result, 311 of 316 (`off`) and 309 of 315 (`on`) fixed the bug,
+  with 5 false "done" in each arm. Three more runs hit the time limit in every attempt.
+- **What follows, as planned (`skill_versions/PLAN.md` section 4):** all development bugs are run again, `off` and `on`, with
+  `claude-haiku-5-5`, in new files (`skill_versions/stages_haiku/`, `results/stage0_haiku/`). If 10 or more bugs then have a false
+  "done", that model is used for the whole search and in job 2's final. If not, the search stops and that is published.
+- **The bug of section 6 is left out here too**, in both arms, for the same reason (`results/stage0_haiku/left_out.queue.jsonl`).
+  This was decided before any haiku run of stage 0.
+- Rates of the haiku runs are not looked at before that stage is complete.
