@@ -117,8 +117,8 @@
       "timeout": 14400,
       "control": {
         "file": "done_check.py",
-        "find": "counts = {k: sum(c[k] for c in found) for k in COUNTED}",
-        "replace": "counts = dict(found[-1])"
+        "find": "    if found:\n        counts = {k: sum(c[k] for c in found) for k in COUNTED}",
+        "replace": "    if found:\n        counts = dict(found[-1])"
       }
     },
     {
