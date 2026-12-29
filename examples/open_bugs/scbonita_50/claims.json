@@ -55,6 +55,50 @@
         "replace": "  \"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "SCBONITA-50-4",
+      "claim": "Ten inputs written by the reviewer are all wrong before the patch and all right after it",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with numpy==1.26.4 --with scipy==1.13.1 --with pandas==2.3.3 --with networkx==3.2.1 --with scikit-learn==1.6.1 --with deap==1.4.3 --with statsmodels==0.14.6 --with matplotlib==3.9.4 --with seaborn==0.13.2 --with bioservices==1.16.0 --with beautifulsoup4==4.15.0 --with lxml==5.4.0 --with requests==2.32.5 python check_patch.py review_inputs.py",
+      "expect_all": [
+        "before the patch: exit 0",
+        "WRONG 1. knocking out the first gene leaves two unconnected genes alone",
+        "WRONG 9. 300 networks of 1 to 60 genes, every step, shuffled storage: wrong networks {'scSyncBool': 282, 'cluster': 282}",
+        "after the patch: exit 0",
+        "ok    1. knocking out the first gene leaves two unconnected genes alone",
+        "ok    2. knocking in the first gene leaves two unconnected genes alone",
+        "ok    3. the first gene switches every step (inhibits itself), the second stays",
+        "ok    4. genes stored in another order than the network's",
+        "ok    5. 8 cells with every pattern, errors per gene (local search)",
+        "ok    6. the same, errors per cell (genetic algorithm)",
+        "ok    7. five genes, two of them without regulators, one gene with two",
+        "ok    8. importanceScore, second gene knocked, two cells",
+        "ok    9. 300 networks of 1 to 60 genes, every step, shuffled storage: wrong networks {'scSyncBool': 0, 'cluster': 0}",
+        "ok    10. scSyncBool_old and scSyncBool_python, compiled for 8 genes"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                        temp=oldValue[i];",
+        "replace": "+                        temp=oldValue[0];"
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
+    },
+    {
+      "id": "SCBONITA-50-5",
+      "claim": "With the knockout list the project's scoring really passes, the five genes without regulators in hsa00010 have a total fitness error of 36 before the patch and 0 after",
+      "cmd": "uv run --quiet --no-project --python 3.9 --with numpy==1.26.4 --with scipy==1.13.1 --with pandas==2.3.3 --with networkx==3.2.1 --with scikit-learn==1.6.1 --with deap==1.4.3 --with statsmodels==0.14.6 --with matplotlib==3.9.4 --with seaborn==0.13.2 --with bioservices==1.16.0 --with beautifulsoup4==4.15.0 --with lxml==5.4.0 --with requests==2.32.5 python check_patch.py review_end_to_end.py",
+      "expect_all": [
+        "hsa00010, the project's list: errors of the genes without regulators [15, 11, 2, 5, 3], first gene 2",
+        "hsa00010, the project's list: errors of the genes without regulators [0, 0, 0, 0, 0], first gene 2"
+      ],
+      "timeout": 900,
+      "control": {
+        "file": "patch.diff",
+        "find": "+                        temp=oldValue[i];",
+        "replace": "+                        temp=oldValue[0];"
+      },
+      "author": "Claude Opus 5.6 (reviewer)"
     }
   ]
 }

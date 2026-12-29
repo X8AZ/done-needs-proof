@@ -128,8 +128,33 @@
  },
  "regression_test_without_fix": "With simulator.c unpatched: [0, 1] != [0, 0], failed. With the fix: passed. No file left; run once.",
  "other_faults_seen_not_fixed": [
-  "__evaluateByNode in ruleMaker.py passes andNodeInvert to C as an array of Python objects, so C reads memory addresses instead of 0 and 1. other_inputs.py shows a wrong fitness error from it, with and without the patch."
+  "__evaluateByNode in ruleMaker.py passes andNodeInvert to C as an array of Python objects, so C reads memory addresses instead of 0 and 1. other_inputs.py shows a wrong fitness error from it, with and without the patch.",
+  "__setupEmptyKOKI in singleCell.py makes [0]*n, meant as no knockouts; __evaluateByNode reads it as knock out gene 0, so the first gene is held at 0 in every rule search. Found in review; review_end_to_end.py shows it."
  ],
  "nothing_sent_upstream": true,
- "review": null
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+  "date_utc": "2026-12-29",
+  "verdict": "corrected",
+  "why": "The patch is right, in the right place and unchanged. NOTE.md did not say that the change is the reporter's own proposal, implied that the C function cluster is used, and gave an error total (464) that the project's own scoring never sees (36), because that scoring knocks out the first gene by mistake.",
+  "corrected": [
+   "NOTE.md: credit to the reporter, which functions are called, the 36 beside the 464, the knockout-list fault, what was run end to end.",
+   "check_patch.py runs two more scripts; review_inputs.py, review_end_to_end.py and claims SCBONITA-50-4 and -5 were added."
+  ],
+  "upstream": "Read through page summaries: the issue shows no comment, branch or linked pull request. 0 pull requests are open; the 25 newest closed ones date from 2023-07-26 or earlier, before the issue, and page 2 (older) was not read. main is still the recorded commit.",
+  "re_run": {
+   "where": "a fresh clone and a fresh Python 3.9 environment with the direct dependencies pinned as in NOTE.md",
+   "reproduce.py": "exit 1 without the patch, exit 0 with it",
+   "suite_before": "1 failed (test_pipeline)",
+   "suite_after": "1 passed, 1 failed (test_pipeline), as in outcomes.json",
+   "new_test_without_the_fix": "fails"
+  },
+  "extra_inputs": {
+   "count": 11,
+   "review_inputs.py": "10 inputs, 10 wrong before, 0 after",
+   "review_end_to_end.py": "__scoreNodes on a made-up network finishes before and after with the same rules and different importance scores for D and E; hsa00010 with the project's knockout list: total error 36 before, 0 after"
+  },
+  "other_callers": "Python calls only scSyncBool (singleCell.py, ruleMaker.py, classDefinitions.py) and importanceScore (singleCell.py). All pad empty regulator lists with 0 and write the rule 'X *= X' for such genes, so nothing relied on the old value.",
+  "right_fix": "Yes. The simulator is where the rule is wrong; padding with the gene's own index in Python would need two copies changed and leave the C code reading a filler value."
+ }
 }

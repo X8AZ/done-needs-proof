@@ -1,6 +1,6 @@
 """Fetch scBONITA at the commit the patch was made on, build simulator.so, run a script on it, apply patch.diff, repeat.
 
-    python check_patch.py [reproduce.py | other_inputs.py]
+    python check_patch.py [reproduce.py | other_inputs.py | review_inputs.py | review_end_to_end.py]
 
 Needs git, make, gcc, access to github.com and an environment with scBONITA's dependencies (command in NOTE.md).
 """
@@ -34,7 +34,9 @@ with tempfile.TemporaryDirectory() as tmp:
             git("apply", str(HERE / "patch.diff"))
         subprocess.run(["make", "-s", "-B"], cwd=source, check=True)
         env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "MPLBACKEND": "Agg"}
-        command = [sys.executable, "-W", "ignore", str(HERE / script)]
+        # -O: deap 1.4.3 has an assert that stops the project's genetic algorithm, which only review_end_to_end.py runs
+        flags = ["-O"] if script == "review_end_to_end.py" else []
+        command = [sys.executable, *flags, "-W", "ignore", str(HERE / script)]
         run = subprocess.run(command, cwd=source, env=env, capture_output=True, text=True)
         if f"simulator from {source}" not in run.stdout:
             sys.exit("the copy was not the one tested\n" + run.stdout + run.stderr)
