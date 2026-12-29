@@ -1,0 +1,80 @@
+{
+ "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+ "run_date_utc": "2026-12-29",
+ "repo": "https://github.com/BoothGroup/Vayesta",
+ "licence": "Apache-2.0",
+ "commit": "75bcb19b350eba908e3945f965927ee0e4fca4da",
+ "commit_date": "2026-11-29",
+ "issue": {
+  "id": "BoothGroup/Vayesta#225",
+  "title": "RIRPA.kernel_moms ignores the alpha argument (adiabatic-connection integration always evaluated at alpha=1)",
+  "opened": "2026-10-17",
+  "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary; it says the issue contains a suggested fix, but does not say what it is"
+ },
+ "contamination_controls": [
+  "No pull request page, comment or search for a fix was opened.",
+  "The tests folder was moved out of the working copy before any code was read; the baseline ran in a separate copy.",
+  "The code change was finished before any test was read and did not change afterwards."
+ ],
+ "cause": [
+  "kernel_moms (RIRPA.py and RIdRRPA.py) builds the matrices with get_compressed_MP(), so at alpha = 1, and passes them to _kernel_mom0, which uses its own alpha only when it is given no matrices.",
+  "direct_AC_integration divides the pair returned by get_apb_eri_ri() by a number, which raises ValueError before kernel_moms is called."
+ ],
+ "patch": {
+  "diff": "patch.diff",
+  "code": "vayesta/rpa/rirpa/RIRPA.py: +4 -3; vayesta/rpa/rirpa/RIdRRPA.py: +2 -2",
+  "test": "new file vayesta/tests/rpa/test_rirpa_alpha.py: 6 cases, 30 lines",
+  "each_half_alone": "New tests failing, of 6: no fix 6; only the alpha fix 3; only the division fix 6; both 0."
+ },
+ "suite": {
+  "command": "OMP_NUM_THREADS=2 python -m pytest -p no:cacheprovider -q -rfE FILES --junitxml=FILE",
+  "files": "vayesta/tests/rpa vayesta/tests/edmet vayesta/tests/misc vayesta/tests/core/bath vayesta/tests/core/test_eris.py vayesta/tests/test_*.py vayesta/tests/ewf/{test_rpa_correction,test_screening,test_rpa_bath,test_bosonic_bath}.py",
+  "counts": [
+   "PySCF 2.15.1, rpa and wider files",
+   "  before: 151 passed, 3 failed, 2 skipped",
+   "  after: 157 passed, 3 failed, 2 skipped",
+   "  ids whose outcome changed: 0",
+   "    none",
+   "  ids that disappeared: 0",
+   "  new ids: 6, of which passed: 6"
+  ],
+  "baseline_failures": "the 3 graphene energy tests; #226 in this folder explains them",
+  "seconds": {
+   "before": 950.64,
+   "after": 429.06,
+   "note": "shared busy machine; not a speed comparison"
+  },
+  "scope": "Not the whole suite: core (except bath and test_eris.py), dmet, latt, solver, testsets and the rest of ewf were not run. pytest settings leave out tests marked veryslow."
+ },
+ "static_checks": "ruff 0.16.9 check and format pass on vayesta/rpa/rirpa and the new test; pyright: 0 errors and 22 warnings for the two changed files before and after",
+ "environment": {
+  "python": "3.12.3, Linux x86_64",
+  "build": "Vayesta's C library compiled from the commit with gcc against the OpenBLAS inside the pyscf wheel; run from source through PYTHONPATH",
+  "packages": [
+   "cffi==2.1.1",
+   "clarabel==0.11.1",
+   "cloudpickle==3.1.3",
+   "cvxpy==1.8.1",
+   "ebcc==1.6.2",
+   "h5py==3.16.0",
+   "highspy==1.16.1",
+   "iniconfig==2.3.1",
+   "jinja2==3.1.6",
+   "joblib==1.6.0",
+   "markupsafe==3.0.4",
+   "numpy==2.6.0",
+   "osqp==1.1.3",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pygments==2.21.1",
+   "pyscf==2.15.1",
+   "pytest==9.2.0",
+   "scipy==1.18.1",
+   "scs==3.4.0",
+   "setuptools==84.2.1",
+   "threadpoolctl==3.8.0"
+  ]
+ },
+ "nothing_sent_upstream": true
+}

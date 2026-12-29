@@ -1,0 +1,90 @@
+diff --git a/vayesta/rpa/rirpa/RIRPA.py b/vayesta/rpa/rirpa/RIRPA.py
+index de55704..d976c8c 100644
+--- a/vayesta/rpa/rirpa/RIRPA.py
++++ b/vayesta/rpa/rirpa/RIRPA.py
+@@ -153,7 +153,7 @@ class ssRIRRPA:
+         D = np.concatenate([eps, eps])
+         return D
+ 
+-    def kernel_moms(self, max_moment, target_rot=None, **kwargs):
++    def kernel_moms(self, max_moment, target_rot=None, alpha=1.0, **kwargs):
+         """Calculates all density-density moments up to and including `max_moment' with one index projected into
+         `target_rot'  space.
+         For details of numerical integration approach see https://arxiv.org/abs/2301.09107.
+@@ -205,7 +205,7 @@ class ssRIRRPA:
+             self.log.warning("Warning; generating full moment rather than local component. Will scale as O(N^5).")
+             target_rot = np.eye(self.ov_tot)
+ 
+-        ri_decomps = self.get_compressed_MP()
++        ri_decomps = self.get_compressed_MP(alpha)
+         ri_mp, ri_apb, ri_amb = ri_decomps
+         # First need to calculate zeroth moment.
+         moments = np.zeros((max_moment + 1,) + target_rot.shape)
+@@ -424,7 +424,8 @@ class ssRIRRPA:
+         local_rot describes the rotation of the ov-excitations to the space of local excitations within a cluster, while
+         fragment_projectors gives the projector within this local excitation space to the actual fragment."""
+         # Get the coulomb integrals.
+-        ri_eri, ri_eri_neg = self.get_apb_eri_ri() / np.sqrt(2)
++        ri_eri, ri_eri_neg = self.get_apb_eri_ri()
++        ri_eri = ri_eri / np.sqrt(2)
+ 
+         # TODO use ri_eri_neg here.
+         def get_eta_alpha(alpha, target_rot):
+diff --git a/vayesta/rpa/rirpa/RIdRRPA.py b/vayesta/rpa/rirpa/RIdRRPA.py
+index 026bf4d..222baa9 100644
+--- a/vayesta/rpa/rirpa/RIdRRPA.py
++++ b/vayesta/rpa/rirpa/RIdRRPA.py
+@@ -35,7 +35,7 @@ class ssRIdRRPA(ssRIRRPA):
+     target_blocks: list[int] | None = None
+ 
+     @with_doc(ssRIRRPA.kernel_moms)
+-    def kernel_moms(self, max_moment, target_rot=None, return_spatial=False, **kwargs):
++    def kernel_moms(self, max_moment, target_rot=None, return_spatial=False, alpha=1.0, **kwargs):
+         t_start = timer()
+         self.log.debug("Running specialised dRPA RHF code.")
+ 
+@@ -46,7 +46,7 @@ class ssRIdRRPA(ssRIRRPA):
+             else:
+                 target_rot = np.eye(self.ov_tot)
+ 
+-        ri_decomps = self.get_compressed_MP()
++        ri_decomps = self.get_compressed_MP(alpha)
+         ri_mp, ri_apb, ri_amb = ri_decomps
+         # First need to calculate zeroth moment. This only generates the spin-independent contribution in a single
+         # spin channel; the spin-dependent contribution is just the identity rotated to our target rotation.
+diff --git a/vayesta/tests/rpa/test_rirpa_alpha.py b/vayesta/tests/rpa/test_rirpa_alpha.py
+new file mode 100644
+index 0000000..701649d
+--- /dev/null
++++ b/vayesta/tests/rpa/test_rirpa_alpha.py
+@@ -0,0 +1,30 @@
++import pytest
++
++from vayesta.rpa import ssRIRPA, ssRPA
++from vayesta.rpa.rirpa import ssRIRRPA
++from vayesta.tests import testsystems
++from vayesta.tests.common import assert_allclose
++
++
++@pytest.fixture(params=["dRHF", "RHF", "UHF"])
++def rirpa(request):
++    """The specialised dRPA, spin-generic restricted, and unrestricted classes."""
++    if request.param == "UHF":
++        return ssRIRPA(testsystems.water_cation_631g_df.uhf())
++    cls = ssRIRPA if request.param == "dRHF" else ssRIRRPA
++    return cls(testsystems.water_631g_df.rhf())
++
++
++@pytest.mark.fast
++def test_moments_scaled_interaction(rirpa):
++    """The moments at a coupling strength alpha < 1 agree with the dense RPA."""
++    ref = ssRPA(rirpa.mf)
++    ref.kernel(alpha=0.5)
++    assert_allclose(rirpa.kernel_moms(3, alpha=0.5)[0], ref.gen_moms(3))
++
++
++@pytest.mark.fast
++def test_adiabatic_connection(rirpa):
++    """Integrating over the coupling strength gives the plasmon formula energy."""
++    energy = rirpa.direct_AC_integration()[0].sum()
++    assert_allclose(energy, rirpa.kernel_energy()[0], rtol=0, atol=1e-6)
