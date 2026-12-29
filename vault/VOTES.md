@@ -247,9 +247,10 @@ be done. They say nothing about how the vote ended.
 
 ## Limits, files and tests
 
-At most 20 judges, 20 answers, and 4,000 characters of reasons. All judges need access to the same vault folder: handing in a vote from another machine is not built.
+At most 20 judges, 20 answers, and 4,000 characters of reasons. There is one lock for a whole vault: votes, sessions, claims and memory wait
+for each other, and while a judge types the passphrase of its key, the others wait too. All judges need access to the same vault folder: handing in a vote from another machine is not built.
 
 `votes.py` holds the rules, the envelopes, the judge's memory and the report, `votes_cli.py` the commands and the connector, `votes_plain.py` the check of a plainer form, `votes_tour.py` the walk-through, `votes_drill.py` the drill. Tests:
-`python3 -m pytest vault/tests/test_votes.py vault/tests/test_votes_drill.py`. 137 checks in the code were
-switched off, one at a time (`python3 -m vault.tests.vote_mutants`, results in `results/vote_mutants.json`), and a test noticed each of them, three only after a test was added. The author of the code chose them.
+`python3 -m pytest vault/tests/test_votes.py vault/tests/test_votes_drill.py`. 141 checks in the code were
+switched off, one at a time (`python3 -m vault.tests.vote_mutants`, results in `results/vote_mutants.json`), and a test noticed each of them, five only after a test was added. The author of the code chose them.
 One outside attack on an earlier version found four ways to cheat unseen and nine smaller faults. All were mended, each with a test, and nobody has attacked the mended version yet.

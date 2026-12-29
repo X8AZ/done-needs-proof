@@ -668,8 +668,8 @@
   "n": 96,
   "file": "vault/votes.py",
   "was": "if own and not other and same_person(own.file, name):",
-  "became": "if own and any(same_person(n, name) for n in own.names):",
-  "noticed by": "test_what_stands_in_a_key_file_names_nobody"
+  "became": "if own and not other:",
+  "noticed by": "test_a_judge_under_another_judges_name"
  },
  {
   "n": 97,
@@ -730,15 +730,15 @@
  {
   "n": 105,
   "file": "vault/base.py",
-  "was": "\\u2029\" + BLANK else",
-  "became": "\\u2029\" else",
+  "was": "if c in BLANK or c in",
+  "became": "if c in",
   "noticed by": "test_signs_that_show_as_nothing_and_answers_that_look_the_same"
  },
  {
   "n": 106,
   "file": "vault/chain.py",
-  "was": "if extra := [n for n in there if n > len(raws)]:",
-  "became": "if extra := [int(p.name) for p in proofs.iterdir() if int(p.name) > len(raws)]:",
+  "was": "        if not found.gone and max(proven, default=0) > len(raws):",
+  "became": "        if not found.gone and max(proven := [int(p.name) for p in proofs.iterdir()], default=0) > len(raws):",
   "noticed by": "test_nobody_is_called_a_cheat_for_a_record_that_came_while_somebody_looked"
  },
  {
@@ -870,89 +870,117 @@
  {
   "n": 125,
   "file": "vault/sessions.py",
-  "was": "\n                  *self.ballots()]",
-  "became": "]",
+  "was": "at=lock), *self.ballots()]",
+  "became": "at=lock)]",
   "noticed by": "test_nothing_goes_on_while_a_record_has_no_seal"
  },
  {
   "n": 126,
+  "file": "vault/sessions.py",
+  "was": "self.sealer, at=self.folder / \"lock\") for f in sorted(",
+  "became": "self.sealer) for f in sorted(",
+  "noticed by": "test_votes_and_sessions_wait_for_each_other"
+ },
+ {
+  "n": 127,
+  "file": "vault/votes.py",
+  "was": "f\"ballot-{n}\", self.vault.sealer, at=self.vault.folder / \"lock\")",
+  "became": "f\"ballot-{n}\", self.vault.sealer)",
+  "noticed by": "test_votes_and_sessions_wait_for_each_other"
+ },
+ {
+  "n": 128,
+  "file": "vault/votes.py",
+  "was": "        with self.lock():                       # held",
+  "became": "        if True:                                # held",
+  "noticed by": "test_votes_and_sessions_wait_for_each_other"
+ },
+ {
+  "n": 129,
+  "file": "vault/votes.py",
+  "was": "    @still\n    def show(",
+  "became": "    def show(",
+  "noticed by": "test_nobody_writes_while_a_ballot_is_shown"
+ },
+ {
+  "n": 130,
   "file": "vault/votes.py",
   "was": "(where == self.where or x[\"ballot\"] == first)",
   "became": "(x[\"ballot\"] == first)",
   "noticed by": "test_the_question_cannot_be_swapped_between_reading_and_voting"
  },
  {
-  "n": 127,
+  "n": 131,
   "file": "vault/votes.py",
   "was": "(where == self.where or x[\"ballot\"] == first)",
   "became": "(where == self.where)",
   "noticed by": "test_a_ballot_that_was_moved_is_still_known_by_its_first_record"
  },
  {
-  "n": 128,
+  "n": 132,
   "file": "vault/votes.py",
   "was": "records[x[\"n\"] - 1].mark == x[\"mark\"])",
   "became": "True)",
   "noticed by": "test_a_ballot_that_was_moved_is_still_known_by_its_first_record"
  },
  {
-  "n": 129,
+  "n": 133,
   "file": "vault/votes.py",
   "was": "                memo.hold(chain.records())\n",
   "became": "                pass\n",
   "noticed by": "test_the_question_cannot_be_swapped_between_reading_and_voting"
  },
  {
-  "n": 130,
+  "n": 134,
   "file": "vault/votes.py",
   "was": "            memo.hold(records)\n",
   "became": "            pass\n",
   "noticed by": "test_the_question_cannot_be_swapped_between_reading_and_voting"
  },
  {
-  "n": 131,
+  "n": 135,
   "file": "vault/votes.py",
   "was": "            for memo in memos:\n                memo.keep(chain.records())\n",
   "became": "",
   "noticed by": "test_a_ballot_that_was_moved_is_still_known_by_its_first_record"
  },
  {
-  "n": 132,
+  "n": 136,
   "file": "vault/votes.py",
   "was": "sha(raws[seen[0] - 1]).hex() != seen[1]):",
   "became": "False):",
   "noticed by": "test_the_question_cannot_be_swapped_between_reading_and_voting"
  },
  {
-  "n": 133,
+  "n": 137,
   "file": "vault/votes_cli.py",
   "was": "said, found = votes.show(n, judge=judge, key=key)",
   "became": "said, found = votes.show(n, key=key)",
   "noticed by": "test_the_connector_of_a_judge"
  },
  {
-  "n": 134,
+  "n": 138,
   "file": "vault/votes_cli.py",
   "was": "        votes.show(n, judge=judge, key=key) ",
   "became": "        pass ",
   "noticed by": "test_the_connector_knows_the_ballot_from_its_start"
  },
  {
-  "n": 135,
+  "n": 139,
   "file": "vault/votes_cli.py",
   "was": "judged, again=False)",
   "became": "judged)",
   "noticed by": "test_judges_cannot_signal_by_voting_twice"
  },
  {
-  "n": 136,
+  "n": 140,
   "file": "vault/votes_cli.py",
   "was": "votes.open(n, [key], judge, ask=False)",
   "became": "votes.open(n, [key], ask=False)",
   "noticed by": "test_the_connector_opens_only_for_its_own_judge_and_needs_its_own_key"
  },
  {
-  "n": 137,
+  "n": 141,
   "file": "vault/votes_cli.py",
   "was": "if ballot and not any(j == {\"name\": judge, \"key\": public_of(key, ask=False)} for j in ballot.judges):",
   "became": "if False:",

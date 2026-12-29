@@ -1212,6 +1212,23 @@ def test_votes_and_sessions_wait_for_each_other(vault, keys, log):
         assert t.is_alive() and not vault.sessions()
     t.join(30)
     assert len(vault.sessions()) == 1
+    assert not list(vault.folder.glob("votes/**/lock"))                          # and there is no second lock that somebody could hold instead
+
+
+def test_nobody_writes_while_a_ballot_is_shown(fresh, keys):
+    """What a report reads first and last has to be of one moment."""
+    fresh.fresh()
+    done, real = threading.Event(), V.weights
+    t = threading.Thread(target=lambda: (Votes(Vault(fresh.vault.folder)).cast(1, "ann", keys / "ann", vote("ann")), done.set()))
+
+    def halfway(*args):
+        t.start()
+        assert not done.wait(1.5), "a vote was locked in the middle of the report"
+        return real(*args)
+    with mock.patch.object(V, "weights", halfway):
+        fresh.show(1)
+    t.join(30)
+    assert done.is_set()
 
 
 def test_votes_sessions_and_readers_at_once_see_no_loss(vault, keys, log):
