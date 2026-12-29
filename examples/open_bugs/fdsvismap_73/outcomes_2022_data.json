@@ -1,0 +1,450 @@
+{
+"tests.test_slice_selection::test_a_rejected_slice_keeps_the_slice_read_before": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_a_slice_of_another_quantity_is_rejected[slcf_temperature-TEMPERATURE]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_a_slice_of_another_quantity_is_rejected[slcf_visibility-SOOT VISIBILITY]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_a_smoke_species_is_read_as_extinction_coefficient": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_a_vertical_slice_is_rejected": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_extinction_follows_the_selected_height": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_height_selects_the_nearest_horizontal_slice[0.5-0.75]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_height_selects_the_nearest_horizontal_slice[1.5-1.75]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_height_selects_the_nearest_horizontal_slice[10.0-2.75]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_height_selects_the_nearest_horizontal_slice[2.0-1.75]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_height_selects_the_nearest_horizontal_slice[2.5-2.75]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_index_selects_an_unnamed_slice": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_index_takes_precedence_over_height": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_invalid_index_lists_the_slices_with_their_index[-1]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_invalid_index_lists_the_slices_with_their_index[4]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_obstructions_are_taken_at_the_centre_of_the_cells_of_the_slice[kwargs0]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_obstructions_are_taken_at_the_centre_of_the_cells_of_the_slice[kwargs1]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_obstructions_are_taken_at_the_centre_of_the_cells_of_the_slice[kwargs2]": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_obstructions_follow_the_slice_not_the_requested_height[kwargs0]": [
+"failed",
+"failed"
+],
+"tests.test_slice_selection::test_obstructions_follow_the_slice_not_the_requested_height[kwargs1]": [
+"failed",
+"failed"
+],
+"tests.test_slice_selection::test_obstructions_follow_the_slice_not_the_requested_height[kwargs2]": [
+"failed",
+"failed"
+],
+"tests.test_slice_selection::test_obstructions_follow_the_slice_not_the_requested_height[kwargs3]": [
+"failed",
+"failed"
+],
+"tests.test_slice_selection::test_optical_density_is_converted_however_the_slice_is_selected": [
+"passed",
+"passed"
+],
+"tests.test_slice_selection::test_tie_goes_to_the_slice_declared_first": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestClearAir::test_contrast_constant_scales_visibility": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestClearAir::test_obstruction_blocks_the_sight_line": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestClearAir::test_uniform_smoke_follows_the_jin_relation[0.1]": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestClearAir::test_uniform_smoke_follows_the_jin_relation[0.3]": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestClearAir::test_uniform_smoke_follows_the_jin_relation[1.0]": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestClearAir::test_uniform_smoke_follows_the_jin_relation[3.0]": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestClearAir::test_unobstructed_sight_line_gives_max_vis": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_a_finer_grid_rasterises_the_obstructions_again": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_a_new_field_discards_the_maps": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_a_new_grid_discards_the_maps": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_a_rebuild_keeps_the_obstructions": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_a_synthetic_field_supersedes_a_loaded_slice": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_grid_matches_the_shape_read_fds_data_would_build": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_grid_needs_two_coordinates_per_axis": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_grid_rejects_descending_coordinates": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_grid_rejects_non_uniform_spacing": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_missing_data_names_both_routes": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_negative_extinction_is_rejected": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_obstructions_can_be_added_straight_after_set_grid": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_one_call_is_enough_to_set_the_evaluation_times": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_reading_a_simulation_supersedes_a_synthetic_field": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestGridSetup::test_the_field_keeps_the_times_that_were_set": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_any_query_time_is_valid_on_a_static_field": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_directional_sign_is_dark_from_behind": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_omnidirectional_sign_is_readable_from_both_sides": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_the_two_accessors_agree[12.0]": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_the_two_accessors_agree[15.0]": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_the_two_accessors_agree[5.0]": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_the_two_accessors_agree[8.0]": [
+"passed",
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_between_the_time_points[0.0]": [
+null,
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_between_the_time_points[10.0]": [
+null,
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_between_the_time_points[2.0]": [
+null,
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_between_the_time_points[4.0]": [
+null,
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_between_the_time_points[6.0]": [
+null,
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_on_the_lower_bound[0.0]": [
+null,
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_on_the_lower_bound[13.0]": [
+null,
+"passed"
+],
+"tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_on_the_lower_bound[5.0]": [
+null,
+"passed"
+],
+"tests.test_vismap_example.TestAsetMap::test_aset_map_keeps_the_time_points": [
+"failed",
+"failed"
+],
+"tests.test_vismap_example.TestAsetMap::test_aset_map_of_a_part_of_the_time": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestEmptyTimePoints::test_compute_all_with_a_t_max_below_every_time_point": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestEmptyTimePoints::test_compute_all_without_time_points": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestEmptyTimePoints::test_the_maximum_time_without_any": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestManualObstructions::test_a_rebuild_keeps_them": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestManualObstructions::test_reading_the_simulation_again_keeps_them": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestManualObstructions::test_they_are_applied_in_the_order_they_were_added": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPartialComputation::test_time_aggregated_plot": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPartialComputation::test_time_aggregation_uses_the_computed_time_points": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPlotGeneration::test_aset_map_plot_creation": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPlotGeneration::test_background_image_extent_in_plot": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPlotGeneration::test_map_plot_options": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPlotGeneration::test_style_colors": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPlotGeneration::test_time_agg_vismap_plot_creation": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPlotGeneration::test_vismap_plot_creation": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPlotGeneration::test_vismap_plot_invalid_input[kwargs0]": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestPlotGeneration::test_vismap_plot_invalid_input[kwargs1]": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestRoutesPlot::test_a_single_route_with_its_signs": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestRoutesPlot::test_all_routes_without_computation": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestRoutesPlot::test_no_map_is_drawn": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestRoutesPlot::test_route_name_avoids_the_id_of_a_sign": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestRoutesPlot::test_route_names_do_not_overlap": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_add_route_invalid_input[kwargs0]": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_add_route_invalid_input[kwargs1]": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_add_route_invalid_input[kwargs2]": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_add_sign_and_route": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_complete_example_workflow": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_omnidirectional_sign": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_plot_vismap_invalid_combination": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_route_aset": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_route_coverage": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_route_plots": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_route_vismap_aggregates_its_signs": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestSignsAndRoutes::test_sign_is_visible_uses_the_id_not_the_position": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestStaleResults::test_a_moved_sign_discards_its_arrays": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestStaleResults::test_a_new_obstruction_discards_the_maps": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestStaleResults::test_a_new_sign_discards_the_maps": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestStaleResults::test_getters_before_compute_all": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestStaleResults::test_new_time_points_discard_the_maps": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestTimePoints::test_duplicate_time_points_are_dropped": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestTimePoints::test_time_points_are_sorted": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestVisMapBasics::test_background_image_extent": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestVisMapBasics::test_background_image_loading": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestVisMapBasics::test_fds_data_reading": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestVisMapBasics::test_vismap_creation": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestVisibilityCalculations::test_distance_to_sign": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestVisibilityCalculations::test_local_visibility": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestVisibilityCalculations::test_sign_visibility": [
+"passed",
+"passed"
+],
+"tests.test_vismap_example.TestVisibilityCalculations::test_sign_visibility_scenarios[450-2-4-2-False]": [
+"failed",
+"failed"
+],
+"tests.test_vismap_example.TestVisibilityCalculations::test_visibility_to_sign": [
+"passed",
+"passed"
+]
+}

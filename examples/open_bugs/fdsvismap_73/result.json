@@ -142,5 +142,54 @@
   ]
  },
  "style_checks": "ruff check, ruff format --check, ruff --select I and mypy with the flags of .pre-commit-config.yaml report nothing on the patched copy (ruff 0.17.8 and mypy 2.5.0, not the pinned versions; pre-commit itself was not run).",
- "review": null
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+  "date_utc": "2026-12-29",
+  "verdict": "corrected",
+  "why": "The patch does what it says and was not changed. NOTE.md did not say that the issue itself leaves the two main choices open, had no real-FDS check, and did not know that pull request 86 conflicts.",
+  "corrected": [
+   "NOTE.md: the two open choices of the issue, how far a value can move (19.8 m in the 2022 run), the conflict with pull request 86, the tests with real FDS data.",
+   "review_inputs.py, check_patch.py --fds, outcomes_2022_data.json and claims 4 and 5 were added; compare.py takes --fds."
+  ],
+  "already_fixed_upstream": "No. On 2026-12-29 the issue was open with no linked branch or pull request. The pull request list shows 4 open (67, 86, 89, 90); no title in the first 25 of 49 is about this, the rest are older than the issue, and none of the four branches contains the change. Pages were read through a page-reading model, the branches with git.",
+  "re_run": {
+   "where": "a fresh clone at the recorded commit and a fresh Python 3.13 environment, one process",
+   "reproduce.py": "exit 1 without the patch, exit 0 with it",
+   "tests_before": {
+    "passed": 50,
+    "failed": 14,
+    "error": 40
+   },
+   "tests_after": {
+    "passed": 58,
+    "failed": 14,
+    "error": 40
+   },
+   "against_record": "the same test ids with the same outcomes as outcomes.json, in both runs",
+   "new_tests_without_the_fix": "2 of 8 cases failed: time 4.0 and min_vis 13.0",
+   "style": "ruff check and ruff format --check clean (0.17.8)"
+  },
+  "tests_with_2022_data": {
+   "what": "examples/room_fire/fds_data replaced by the files of commit d77370c, without model.pickle; 180 s instead of 500 s, 0.1 m cells",
+   "before": {
+    "passed": 98,
+    "failed": 6
+   },
+   "after": {
+    "passed": 106,
+    "failed": 6
+   },
+   "note": "48 of the 54 tests that could not run before now pass, before and after. The 6 that fail are the same in both. They include test_sign_visibility_scenarios, which expects a value of the newer run."
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py --fds",
+   "count": 10,
+   "before": "6 disagree",
+   "after": "0 disagree"
+  },
+  "other_callers": "None in the package. README.md and examples/room_fire/room_fire.py call it at 450 s, a computed time point, with min_vis 0, so their output is unchanged. get_sign_vismap must keep the exact time, because compute_all calls it.",
+  "right_place": "Yes. The method is changed to use the same time point and bound as the map. Reading the stored map instead is not possible, since it holds no distances. Whether to round the scalar or make both use the FDS frame is the maintainer's choice, and the note says so.",
+  "pull_request_86": "git merge-tree: main merges with it, the patched branch conflicts in one hunk, the docstring of get_visibility_to_sign. With both texts resolved by hand, tests/test_synthetic_scene.py passes. Its own tests need the 500 s run and could not be checked.",
+  "not_done": "The current LFS data and the report's room_fire case, other Python versions, pre-commit itself."
+ }
 }

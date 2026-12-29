@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-29T01:51:29+00:00",
+  "ran_at": "2026-12-29T02:07:27+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,15 +7,15 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/fdsvismap_73/claims.json",
-    "sha256": "1058febf3fc34dbd2b6e89d56e0b3427d41dcb2227deb82d0d4d2809c20ae0d4"
+    "sha256": "bd7235c75f29253b814c04e79376b1bcb15ab1f086e6792acde5b3af12b87f12"
   },
-  "tree": "git commit 238c81c10d7f, plus 1 uncommitted change(s) or untracked file(s)",
+  "tree": "git commit 53bd427c3334, plus 7 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
-  "total": 3,
+  "total": 5,
   "counts": {
-    "PASS": 3,
+    "PASS": 5,
     "FAIL": 0,
     "UNVERIFIED": 0
   },
@@ -50,7 +50,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 17.1
+      "seconds": 8.4
     },
     {
       "id": "FDSVISMAP-73-2",
@@ -88,7 +88,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 182.7
+      "seconds": 169.4
     },
     {
       "id": "FDSVISMAP-73-3",
@@ -111,6 +111,74 @@
       "stderr_tail": "",
       "control_run": {
         "broke": "'test_they_agree_on_the_lower_bound[13.0]\": [\\nnull,\\n\"passed\"' replaced by 'test_they_agree_on_the_lower_bound[13.0]\": [\\n\"passed\",\\n\"failed\"' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "FDSVISMAP-73-4",
+      "claim": "On the FDS run stored in the project's second commit (2022, not the run in the report) the two accessors disagree in 6 of 10 kinds of input before patch.diff and in none after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py --fds",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL maps every 50 s, asked at 20, 70, 130 s: 7 of 2925 answers disagree",
+        "FAIL exactly halfway between two maps (25, 75, 125 s): 3 of 2925 answers disagree",
+        "FAIL min_vis = 12 m, between the maps: 197 of 2925 answers disagree",
+        "FAIL no view angle, no obstructions: 68 of 2925 answers disagree",
+        "FAIL uneven, unsorted time points with a duplicate: 1 of 4875 answers disagree",
+        "FAIL min_vis = max_vis = 20 m: 441 of 2925 answers disagree",
+        "after the patch: exit 0",
+        "ok   maps every 50 s, asked at 20, 70, 130 s: 0 of 2925 answers disagree",
+        "ok   exactly halfway between two maps (25, 75, 125 s): 0 of 2925 answers disagree",
+        "ok   min_vis = 12 m, between the maps: 0 of 2925 answers disagree",
+        "ok   no view angle, no obstructions: 0 of 2925 answers disagree",
+        "ok   uneven, unsorted time points with a duplicate: 0 of 4875 answers disagree",
+        "ok   min_vis = max_vis = 20 m: 0 of 2925 answers disagree",
+        "note largest difference from the value at the closest map: 19.80 m"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        if self._t_max_computed is not None and time <= self._t_max_computed:",
+        "replace": "+        if False:  # control: never round the time"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   no view angle, no obstructions: 0 of 2925 answers disagree\n  note points 0.04 m off the cell centre: 0 of 2925 answers disagree\n  note at 150 s and 151 s (last map 150 s), sign 3 from (15, 6): 10.20 m 10.24 m\n  note largest difference from the value at the closest map: 0.00 m",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        if self._t_max_computed is not None and time <= self._t_max_computed:' replaced by '+        if False:  # control: never round the time' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 360.8
+    },
+    {
+      "id": "FDSVISMAP-73-5",
+      "claim": "In the reviewer's recorded runs of the suite with that 2022 data in place no test id changed outcome (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py --fds",
+      "expect_all": [
+        "before: 98 passed, 6 failed, 0 skipped, 0 error",
+        "after: 106 passed, 6 failed, 0 skipped, 0 error",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes_2022_data.json",
+        "find": "test_they_agree_on_the_lower_bound[13.0]\": [\nnull,\n\"passed\"",
+        "replace": "test_they_agree_on_the_lower_bound[13.0]\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "nsistency::test_they_agree_between_the_time_points[0.0] (passed) tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_between_the_time_points[10.0] (passed) tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_between_the_time_points[2.0] (passed) tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_between_the_time_points[4.0] (passed) tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_between_the_time_points[6.0] (passed) tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_on_the_lower_bound[0.0] (passed) tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_on_the_lower_bound[13.0] (passed) tests.test_synthetic_scene.TestViewAngleConsistency::test_they_agree_on_the_lower_bound[5.0] (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'test_they_agree_on_the_lower_bound[13.0]\": [\\nnull,\\n\"passed\"' replaced by 'test_they_agree_on_the_lower_bound[13.0]\": [\\n\"passed\",\\n\"failed\"' in outcomes_2022_data.json",
         "status": "ran",
         "exit": 0
       },

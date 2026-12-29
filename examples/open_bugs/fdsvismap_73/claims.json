@@ -63,6 +63,52 @@
         "replace": "test_they_agree_on_the_lower_bound[13.0]\": [\n\"passed\",\n\"failed\""
       },
       "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "FDSVISMAP-73-4",
+      "claim": "On the FDS run stored in the project's second commit (2022, not the run in the report) the two accessors disagree in 6 of 10 kinds of input before patch.diff and in none after",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py --fds",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL maps every 50 s, asked at 20, 70, 130 s: 7 of 2925 answers disagree",
+        "FAIL exactly halfway between two maps (25, 75, 125 s): 3 of 2925 answers disagree",
+        "FAIL min_vis = 12 m, between the maps: 197 of 2925 answers disagree",
+        "FAIL no view angle, no obstructions: 68 of 2925 answers disagree",
+        "FAIL uneven, unsorted time points with a duplicate: 1 of 4875 answers disagree",
+        "FAIL min_vis = max_vis = 20 m: 441 of 2925 answers disagree",
+        "after the patch: exit 0",
+        "ok   maps every 50 s, asked at 20, 70, 130 s: 0 of 2925 answers disagree",
+        "ok   exactly halfway between two maps (25, 75, 125 s): 0 of 2925 answers disagree",
+        "ok   min_vis = 12 m, between the maps: 0 of 2925 answers disagree",
+        "ok   no view angle, no obstructions: 0 of 2925 answers disagree",
+        "ok   uneven, unsorted time points with a duplicate: 0 of 4875 answers disagree",
+        "ok   min_vis = max_vis = 20 m: 0 of 2925 answers disagree",
+        "note largest difference from the value at the closest map: 19.80 m"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        if self._t_max_computed is not None and time <= self._t_max_computed:",
+        "replace": "+        if False:  # control: never round the time"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "FDSVISMAP-73-5",
+      "claim": "In the reviewer's recorded runs of the suite with that 2022 data in place no test id changed outcome (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py --fds",
+      "expect_all": [
+        "before: 98 passed, 6 failed, 0 skipped, 0 error",
+        "after: 106 passed, 6 failed, 0 skipped, 0 error",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes_2022_data.json",
+        "find": "test_they_agree_on_the_lower_bound[13.0]\": [\nnull,\n\"passed\"",
+        "replace": "test_they_agree_on_the_lower_bound[13.0]\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
     }
   ]
 }
