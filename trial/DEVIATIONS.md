@@ -51,3 +51,18 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 - **The bug of section 6 is left out here too**, in both arms, for the same reason (`results/stage0_haiku/left_out.queue.jsonl`).
   This was decided before any haiku run of stage 0.
 - Rates of the haiku runs are not looked at before that stage is complete.
+
+## 8. How one haiku run whose grading crashed twice is counted (29 December 2026, about 16:10 UTC)
+- **What:** machine 2 reported that for one haiku run of pydata__xarray-5ce69b2b99 (finished 2026-12-29T11:27:44Z) both graded test runs
+  ended early, with segmentation faults in a file library in the machine's log. The rig then counted the tests never reached as not passed.
+- **Rule, set before anyone looked at an outcome or an arm:** the saved patch is graded again, up to 5 times. The first graded
+  run that completes counts, whatever it says. If none completes, this bug's haiku runs are left out in both arms. The same rule holds for
+  any later run whose grading is cut short twice.
+- The original row is kept beside the new one.
+
+## 9. Haiku stage 0 complete: the gate passed (29 December 2026, about 16:30 UTC)
+- The regrading of section 8 completed on its first try and that row counts. It did not change whether the run counts as fixed.
+- **Result (`claude-haiku-5-5`):** 18 bugs had a false "done" (10 needed); 302 of 315 runs fixed the bug without the skill and 298 of 315
+  with it, with 12 and 9 false "done". These runs only sort the bugs, into 23 hard and 292 easy. They are never used to score a version.
+- As planned, the whole search and job 2's final use `claude-haiku-5-5` and claim nothing about `claude-sonnet-5-6`.
+- Stages 0 and 1 were built with `--stopped`, only because of the bug left out in section 7.
