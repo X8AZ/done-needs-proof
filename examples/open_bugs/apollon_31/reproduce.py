@@ -7,11 +7,12 @@ import sys
 
 import numpy as np
 from apollon.signal import filter as flt
+from scipy.signal import butter
 
 fps = 44100
 x = np.random.default_rng(0).normal(size=(fps, 1))
 
-b, a = flt.coef_bw_bandpass(100, 1000, fps)
+b, _ = butter(4, (100 / (fps / 2), 1000 / (fps / 2)), btype="bandpass")
 y = flt.bandpass_filter(x, fps, 100, 1000)
 only_scaled = np.allclose(y, b[0] * x, atol=1e-12)
 as_1d = np.allclose(y[:, 0], flt.bandpass_filter(x[:, 0], fps, 100, 1000), atol=1e-12)

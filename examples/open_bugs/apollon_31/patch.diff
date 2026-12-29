@@ -1,64 +1,105 @@
 diff --git a/src/apollon/signal/filter.py b/src/apollon/signal/filter.py
-index f86c4dd..5a1981f 100644
+index 17661ea..b677a5c 100644
 --- a/src/apollon/signal/filter.py
 +++ b/src/apollon/signal/filter.py
-@@ -31,7 +31,8 @@ def bandpass_filter(x: _Array, fs: int, low: int, high: int, order: int = 4) ->
-     """Apply a Butterworth bandpass filter to input signal `x`.
+@@ -10,9 +10,12 @@ from .. typing import FloatArray, floatarray
+ from . tools import mel_to_hz, hz_to_mel
+ 
+ 
+-def coef_bw_bandpass(low: int, high: int, fps: int, order: int = 4
+-                     ) -> tuple[FloatArray, FloatArray]:
+-    """Return coefficients for a Butterworth bandpass filter
++def coef_bw_bandpass(low: float, high: float, fps: int, order: int = 4
++                     ) -> FloatArray:
++    """Return second-order sections for a Butterworth bandpass filter
++
++    Second-order sections stay stable for low and narrow bands, for which
++    the polynomial coefficients ``(b, a)`` of the same filter do not.
  
      Args:
--        x     (np.ndarray)    One-dimensional input array.
-+        x     (np.ndarray)    Input array with time along the first axis, i.e.,
-+                              of shape (n_frames,) or (n_frames, n_channels).
-         fs    (int)           Samplerate of `x`.
-         low   (int)           Lower cut-off frequency in Hz.
-         high  (int)           Upper cut-off frequency in Hz.
-@@ -40,7 +41,7 @@ def bandpass_filter(x: _Array, fs: int, low: int, high: int, order: int = 4) ->
+         low:    Lower cutoff frequency in Hz
+@@ -21,21 +24,19 @@ def coef_bw_bandpass(low: int, high: int, fps: int, order: int = 4
+         order:  Order of the filter
+ 
      Returns:
-         (np.ndarray)    Filtered input signal.
+-        Filter coefficients
++        Second-order sections of shape ``(order, 6)``
      """
--    b, a = coef_bw_bandpass(low, high, fs, order)
--    w, h = _scs.freqz(b, a)
+-    nyq = fps / 2
 -
--    return _scs.lfilter(b, a, x)
-+    nyq = fs / 2
-+    # Second-order sections stay stable for low cut-offs, (b, a) do not.
-+    sos = _scs.butter(order, (low/nyq, high/nyq), btype='bandpass', output='sos')
-+    return _scs.sosfilt(sos, x, axis=0)
+-    num, denom = _scs.butter(order, (low/nyq, high/nyq), btype='bandpass')
+-    return (floatarray(num), floatarray(denom))
++    return floatarray(_scs.butter(order, (low, high), btype='bandpass',
++                                  output='sos', fs=fps))
+ 
+ 
+-def bandpass_filter(inp: FloatArray, fps: int, low: int, high: int,
++def bandpass_filter(inp: FloatArray, fps: int, low: float, high: float,
+                     order: int = 4) -> FloatArray:
+-    """Apply a Butterworth bandpass filter to input signal ``x``
++    """Apply a Butterworth bandpass filter to input signal ``inp``
+ 
+     Args:
+-        inp:    One-dimensional input array
+-        fps:    Samplerate of ``x``
++        inp:    Input array, filtered along its first axis
++        fps:    Samplerate of ``inp``
+         low:    Lower cut-off frequency in Hz
+         high:   Upper cut-off frequency in Hz
+         order:  Order of the filter
+@@ -43,8 +44,8 @@ def bandpass_filter(inp: FloatArray, fps: int, low: int, high: int,
+     Returns:
+         Filtered input signal
+     """
+-    coeffs = coef_bw_bandpass(low, high, fps, order)
+-    return floatarray(_scs.lfilter(*coeffs, inp))
++    sos = coef_bw_bandpass(low, high, fps, order)
++    return floatarray(_scs.sosfilt(sos, inp, axis=0))
+ 
+ 
+ def triangular_filter_bank(frqs: FloatArray, low: float, high: float, n_filters: int,
 diff --git a/tests/signal/test_filter.py b/tests/signal/test_filter.py
-new file mode 100644
-index 0000000..bfd3d74
---- /dev/null
+index 5134545..44ac1a0 100644
+--- a/tests/signal/test_filter.py
 +++ b/tests/signal/test_filter.py
-@@ -0,0 +1,32 @@
-+"""test_filter.py
-+Licensed under the terms of the BSD-3-Clause license.
-+"""
-+
-+import unittest
-+
-+import numpy as np
-+
-+from apollon.signal import filter as flt
-+
-+
-+class TestBandpassFilter(unittest.TestCase):
+@@ -2,7 +2,8 @@ from typing import Literal
+ from unittest import TestCase
+ 
+ from apollon.typing import FloatArray
+-from apollon.signal.filter import lifter, mel_space, preemphasis, triangular_filter_bank
++from apollon.signal.filter import (bandpass_filter, lifter, mel_space,
++                                   preemphasis, triangular_filter_bank)
+ from apollon.signal.spectral import Stft
+ from apollon.signal.tools import sinusoid
+ from hypothesis import strategies as st
+@@ -48,6 +49,30 @@ def signals(min_size: int = 2, max_size: int = 200) -> st.SearchStrategy[FloatAr
+             lambda items: np.array(items, dtype=np.double))
+ 
+ 
++class TestBandpassFilter(TestCase):
 +    def setUp(self) -> None:
 +        self.fps = 44100
 +        self.noise = np.random.default_rng(0).normal(size=(self.fps, 2))
 +
-+    def test_filters_each_channel_along_time(self) -> None:
-+        res = flt.bandpass_filter(self.noise, self.fps, 100, 1000)
++    def test_filters_along_first_axis(self) -> None:
++        res = bandpass_filter(self.noise, self.fps, 100, 1000)
 +        self.assertEqual(res.shape, self.noise.shape)
 +        for channel, expected in zip(self.noise.T, res.T):
-+            single = flt.bandpass_filter(channel, self.fps, 100, 1000)
++            single = bandpass_filter(channel, self.fps, 100, 1000)
 +            self.assertTrue(np.allclose(single, expected))
 +
-+    def test_low_cutoffs_pass_band_centre(self) -> None:
++    def test_low_band_is_bounded(self) -> None:
++        res = bandpass_filter(self.noise, self.fps, 20, 60)
++        self.assertLess(np.abs(res).max(), 1.0)
++
++    def test_gain(self) -> None:
 +        time = np.arange(2*self.fps) / self.fps
-+        tone = np.sin(2*np.pi*np.sqrt(20*60)*time)
-+        res = flt.bandpass_filter(tone, self.fps, 20, 60)
-+        self.assertAlmostEqual(np.abs(res[self.fps:]).max(), 1.0, places=2)
++        for frq, gain in ((np.sqrt(20*60), 1.0), (2.0, 0.0), (600.0, 0.0)):
++            with self.subTest(frq=frq):
++                res = bandpass_filter(np.sin(2*np.pi*frq*time), self.fps, 20, 60)
++                self.assertAlmostEqual(np.abs(res[self.fps:]).max(), gain, places=2)
 +
 +
-+if __name__ == '__main__':
-+    unittest.main()
+ class TestPreemphasis(TestCase):
+     @given(signals(), st.floats(min_value=0.0, max_value=1.0))
+     def test_difference_equation(self, inp: FloatArray, coef: float) -> None:

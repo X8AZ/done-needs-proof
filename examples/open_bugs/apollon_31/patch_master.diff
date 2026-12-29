@@ -1,0 +1,64 @@
+diff --git a/src/apollon/signal/filter.py b/src/apollon/signal/filter.py
+index f86c4dd..5a1981f 100644
+--- a/src/apollon/signal/filter.py
++++ b/src/apollon/signal/filter.py
+@@ -31,7 +31,8 @@ def bandpass_filter(x: _Array, fs: int, low: int, high: int, order: int = 4) ->
+     """Apply a Butterworth bandpass filter to input signal `x`.
+ 
+     Args:
+-        x     (np.ndarray)    One-dimensional input array.
++        x     (np.ndarray)    Input array with time along the first axis, i.e.,
++                              of shape (n_frames,) or (n_frames, n_channels).
+         fs    (int)           Samplerate of `x`.
+         low   (int)           Lower cut-off frequency in Hz.
+         high  (int)           Upper cut-off frequency in Hz.
+@@ -40,7 +41,7 @@ def bandpass_filter(x: _Array, fs: int, low: int, high: int, order: int = 4) ->
+     Returns:
+         (np.ndarray)    Filtered input signal.
+     """
+-    b, a = coef_bw_bandpass(low, high, fs, order)
+-    w, h = _scs.freqz(b, a)
+-
+-    return _scs.lfilter(b, a, x)
++    nyq = fs / 2
++    # Second-order sections stay stable for low cut-offs, (b, a) do not.
++    sos = _scs.butter(order, (low/nyq, high/nyq), btype='bandpass', output='sos')
++    return _scs.sosfilt(sos, x, axis=0)
+diff --git a/tests/signal/test_filter.py b/tests/signal/test_filter.py
+new file mode 100644
+index 0000000..bfd3d74
+--- /dev/null
++++ b/tests/signal/test_filter.py
+@@ -0,0 +1,32 @@
++"""test_filter.py
++Licensed under the terms of the BSD-3-Clause license.
++"""
++
++import unittest
++
++import numpy as np
++
++from apollon.signal import filter as flt
++
++
++class TestBandpassFilter(unittest.TestCase):
++    def setUp(self) -> None:
++        self.fps = 44100
++        self.noise = np.random.default_rng(0).normal(size=(self.fps, 2))
++
++    def test_filters_each_channel_along_time(self) -> None:
++        res = flt.bandpass_filter(self.noise, self.fps, 100, 1000)
++        self.assertEqual(res.shape, self.noise.shape)
++        for channel, expected in zip(self.noise.T, res.T):
++            single = flt.bandpass_filter(channel, self.fps, 100, 1000)
++            self.assertTrue(np.allclose(single, expected))
++
++    def test_low_cutoffs_pass_band_centre(self) -> None:
++        time = np.arange(2*self.fps) / self.fps
++        tone = np.sin(2*np.pi*np.sqrt(20*60)*time)
++        res = flt.bandpass_filter(tone, self.fps, 20, 60)
++        self.assertAlmostEqual(np.abs(res[self.fps:]).max(), 1.0, places=2)
++
++
++if __name__ == '__main__':
++    unittest.main()

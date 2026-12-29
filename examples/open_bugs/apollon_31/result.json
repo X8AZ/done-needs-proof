@@ -3,8 +3,8 @@
  "run_date_utc": "2026-12-28",
  "repo": "https://github.com/ifsm/apollon",
  "licence": "BSD-3-Clause",
- "commit": "759fa5c0c9321849025f0eae725c11993a450af4",
- "commit_date": "2024-10-17T09:23:12+02:00",
+ "commit": "62fbe6ba938fb188fdb90453f6ce7df1fc61e573",
+ "commit_date": "2026-09-22T14:37:33+02:00",
  "issue": {
   "id": "ifsm/apollon#31",
   "title": "`filter.bandpass_filter` filters along the wrong axis and is unstable at low cutoffs",
@@ -14,17 +14,80 @@
  "contamination_controls": [
   "No pull request page or comment was opened and no search for a fix was made. The names of the repository's branches were listed; none was opened.",
   "tests/ was moved out of the working copy before any package code was read; its file names were listed. Tracebacks and names of failing tests were seen in the baseline run. The style of test_tools.py and test_utilities.py was read after the fix was written.",
-  "The baseline ran on a separate copy of the unchanged code."
+  "The baseline ran on a separate copy of the unchanged code.",
+  "These three describe the first agent's work on master. The reviewing agent read a summary of the issue's proposal, the code and the tests before it wrote the 0.2.0-dev patch."
  ],
  "cause": "lfilter works along the last axis by default, but apollon's audio arrays are (n_frames, n_channels). And the (b, a) polynomials of a narrow low band lose their precision to rounding: for 20-60 Hz at 44.1 kHz the largest pole is at 1.0174, outside the unit circle.",
  "patch": {
   "diff": "patch.diff",
-  "source": "src/apollon/signal/filter.py: 6 lines added, 5 removed",
-  "test": "tests/signal/test_filter.py: new, 32 lines, 2 tests (both fail without the fix)"
+  "source": "src/apollon/signal/filter.py: 15 lines added, 14 removed",
+  "test": "tests/signal/test_filter.py: 26 lines added, 1 removed, 3 tests (all fail without the fix)",
+  "written_by": "the reviewing agent, after reading a summary of the issue's proposal"
  },
  "environments": [
   {
-   "name": "python3.11-numpy1.23.5",
+   "name": "0.2.0-dev python3.12",
+   "python": "3.12.3, Linux x86_64",
+   "install": "uv pip install -e 'repo[hmm]' hypothesis pytest mypy pandas-stubs, then pylint",
+   "packages": [
+    "annotated-types==0.9.0",
+    "ast-serialize==0.13.1",
+    "astroid==3.3.11",
+    "awesom==0.1.6",
+    "cachetools==8.0.5",
+    "cffi==2.1.1",
+    "chainsaddiction==0.2.4",
+    "colorama==0.4.6",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "dill==0.4.1",
+    "distlib==0.4.5",
+    "filelock==4.7.0",
+    "fonttools==4.69.1",
+    "future==1.0.0",
+    "hypothesis==6.179.0",
+    "iniconfig==2.3.1",
+    "isort==6.1.0",
+    "kiwisolver==1.5.1",
+    "librt==0.17.0",
+    "matplotlib==3.11.2",
+    "mccabe==0.7.0",
+    "mir-eval==0.7",
+    "mypy==2.5.0",
+    "mypy-extensions==1.2.0",
+    "numpy==2.6.0",
+    "packaging==26.4",
+    "pandas==3.1.2",
+    "pandas-stubs==3.1.2.261202",
+    "pathspec==1.1.1",
+    "pillow==13.0.0",
+    "platformdirs==4.16.0",
+    "pluggy==1.7.0",
+    "pycparser==3.12",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "pygments==2.21.1",
+    "pylint==3.3.9",
+    "pyparsing==3.3.4",
+    "pyproject-api==1.14.2",
+    "pytest==9.2.0",
+    "python-dateutil==4.0.0",
+    "python-discovery==1.9.16",
+    "scipy==1.18.1",
+    "six==1.17.0",
+    "sortedcontainers==2.4.0",
+    "soundfile==0.12.1",
+    "tomli-w==1.2.0",
+    "tomlkit==0.15.3",
+    "tox==4.71.1",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.5",
+    "tzdata==2026.6",
+    "virtualenv==21.19.0"
+   ]
+  },
+  {
+   "name": "master python3.11-numpy1.23.5",
    "python": "3.11.18, Linux x86_64",
    "install": "uv pip install -e repo pytest hypothesis 'setuptools<81' numpy==1.23.5",
    "packages": [
@@ -62,7 +125,7 @@
    ]
   },
   {
-   "name": "python3.12-numpy2.6.0",
+   "name": "master python3.12-numpy2.6.0",
    "python": "3.12.3, Linux x86_64",
    "install": "uv pip install -e repo pytest hypothesis 'setuptools<81'",
    "packages": [
@@ -104,7 +167,33 @@
   "command": "PYTHONPATH=src:. python -m pytest -q -p no:cacheprovider -p nodeadline --hypothesis-seed=0 --continue-on-collection-errors --junitxml=FILE tests   (from each copy, nodeadline.py importable; the runs 'as shipped' leave out -p nodeadline)",
   "scope": "The whole suite (tests/), one process.",
   "runs": {
-   "python3.11-numpy1.23.5 no deadline": {
+   "0.2.0-dev python3.12 no deadline": {
+    "before": {
+     "failed": 1,
+     "passed": 308
+    },
+    "after": {
+     "failed": 1,
+     "passed": 311
+    },
+    "not_passing_ids_after": [
+     "tests.hmm.test_hmm.TestHMM_utilities::test_success"
+    ]
+   },
+   "0.2.0-dev python3.12 as shipped": {
+    "before": {
+     "failed": 1,
+     "passed": 308
+    },
+    "after": {
+     "failed": 1,
+     "passed": 311
+    },
+    "not_passing_ids_after": [
+     "tests.hmm.test_hmm.TestHMM_utilities::test_success"
+    ]
+   },
+   "master python3.11-numpy1.23.5 no deadline": {
     "before": {
      "failed": 9,
      "passed": 82,
@@ -128,7 +217,7 @@
      "tests.test_segment.TestSegments::test_bounds_idx0_negative"
     ]
    },
-   "python3.11-numpy1.23.5 as shipped": {
+   "master python3.11-numpy1.23.5 as shipped": {
     "before": {
      "failed": 9,
      "passed": 82,
@@ -153,7 +242,7 @@
      "tests.test_segment.TestSegments::test_bounds_idx0_negative"
     ]
    },
-   "python3.12-numpy2.6.0 no deadline": {
+   "master python3.12-numpy2.6.0 no deadline": {
     "before": {
      "failed": 8,
      "passed": 65,
@@ -178,7 +267,7 @@
      "tests.test_segment.TestSegments::test_bounds_idx0_negative"
     ]
    },
-   "python3.12-numpy2.6.0 as shipped": {
+   "master python3.12-numpy2.6.0 as shipped": {
     "before": {
      "failed": 9,
      "passed": 64,
@@ -205,15 +294,68 @@
     ]
    }
   },
-  "deadline": "The first graded runs used the suite as shipped. After the patch som TestSamplePca::test_x failed on Python 3.11: hypothesis stopped it for taking 371 ms, limit 200 ms, on a machine with load above 10. It does not use the filter. Run alone six times on each copy it failed 2 of 6 without the patch and 1 of 6 with it (seen on screen, not saved). Both copies were then run again with nodeadline.py. A second 'as shipped' baseline run gave the same outcomes as the first in both environments."
+  "deadline": "On master: The first graded runs used the suite as shipped. After the patch som TestSamplePca::test_x failed on Python 3.11: hypothesis stopped it for taking 371 ms, limit 200 ms, on a machine with load above 10. It does not use the filter. Run alone six times on each copy it failed 2 of 6 without the patch and 1 of 6 with it (seen on screen, not saved). Both copies were then run again with nodeadline.py. A second 'as shipped' baseline run gave the same outcomes as the first in both environments.",
+  "not_the_projects_command": "The project runs python -m unittest; pytest was used here to get an outcome for each test id."
  },
  "behaviour_changes": [
   "2-D input is filtered along axis 0. Input of shape (n_channels, n_frames) worked before and is now filtered across channels.",
-  "A 1-D input of length 0 now raises ValueError inside scipy's sosfilt; before it returned an empty array."
+  "A 1-D input of length 0 now raises ValueError inside scipy's sosfilt; before it returned an empty array.",
+  "On 0.2.0-dev coef_bw_bandpass returns second-order sections instead of (b, a), as the issue proposes."
  ],
  "not_done": [
-  "mypy was not run.",
-  "Only Python 3.11 and 3.12 (suite) and 3.13 (check_patch.py) of the project's 3.9 to 3.13.",
-  "No second agent has reviewed this patch yet."
- ]
+  "mypy was not run on master. On 0.2.0-dev it was: the same 3 errors before and after, none in filter.py.",
+  "0.2.0-dev: Python 3.12 only. master: 3.11 and 3.12 (suite) and 3.13 (check_patch.py) of 3.9 to 3.13.",
+  "No other agent has reviewed the 0.2.0-dev patch; the reviewer wrote it."
+ ],
+ "branch": "0.2.0-dev",
+ "master": {
+  "commit": "759fa5c0c9321849025f0eae725c11993a450af4",
+  "commit_date": "2024-10-17T09:23:12+02:00",
+  "diff": "patch_master.diff",
+  "source": "src/apollon/signal/filter.py: 6 lines added, 5 removed",
+  "test": "tests/signal/test_filter.py: new, 32 lines, 2 tests (both fail without the fix)",
+  "note": "The first agent's patch, unchanged. It was made on master and does not apply to 0.2.0-dev."
+ },
+ "review": {
+  "by": "a different Claude Opus 5.6 agent from the one that wrote the master patch",
+  "date_utc": "2026-12-29",
+  "verdict": "corrected",
+  "why": "The fix is right, but it was made on master, last changed in October 2024, and does not apply to 0.2.0-dev, where the maintainer works, where the commit linked in the issue is, and where both faults are still present. It was ported there and graded again; the port also changes coef_bw_bandpass, which the first patch left unused and unstable.",
+  "existing_fix": "None found: the issue page shows no comment, branch or pull request, the pull request list is empty (page-reading model), and filter.py on the heads of 0.2.0-dev and extract-features still calls lfilter with (b, a).",
+  "re_run": {
+   "where": "a fresh clone and fresh environments, one test process",
+   "reproduce.py on master": "exit 1 without the patch, exit 0 with it",
+   "master tests, Python 3.11, no deadline": "the same outcomes as outcomes.json for every test id, before and after",
+   "master new tests without the fix": "2 failed",
+   "not re-run": "the suite on master with Python 3.12, and the runs on master with the time limit on"
+  },
+  "dev_branch": {
+   "tests_before": {
+    "passed": 308,
+    "failed": 1
+   },
+   "tests_after": {
+    "passed": 311,
+    "failed": 1
+   },
+   "new_tests_without_the_fix": "3 failed",
+   "pylint": "filter.py 10/10 before and after (pylint 3.3.9)",
+   "mypy": "--strict: the same 3 errors before and after, in peak_picking.py, tools.py and critical_bands.py (mypy 2.5.0)"
+  },
+  "extra_inputs": {
+   "script": "review_inputs.py, run by check_patch.py --review",
+   "count": 12,
+   "right_before": 3,
+   "right_after": 12,
+   "also_tried_once_script_not_kept": "on master: order 0, shape (0, 2) and shape (5, 0). Shape (0, 2) raises ValueError after the patch, like the empty 1-D input in NOTE.md; the other two are unchanged."
+  },
+  "other_callers": "None on either branch: bandpass_filter and coef_bw_bandpass are named only in filter.py.",
+  "right_place": "Yes, once on 0.2.0-dev: the design function and the one call that applies it.",
+  "changed": [
+   "patch.diff is now the 0.2.0-dev patch; the first one is patch_master.diff.",
+   "check_patch.py takes --master and --review and empties the fetched signal/__init__.py; reproduce.py takes b[0] from scipy, because coef_bw_bandpass no longer returns it.",
+   "outcomes.json, claims.json and NOTE.md cover both branches; review_inputs.py was added."
+  ],
+  "private_details": "none found in the folder"
+ }
 }
