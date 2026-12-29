@@ -1,0 +1,8 @@
+Tue Dec 29 09:59:06 UTC 2026
+c1c3223 Round 4 test of an unwritable folder also works when a claim runs it
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+........................................................................ [ 49%]
+........................................................................ [ 98%]
+..                                                                       [100%]
+146 passed in 474.76s (0:07:54)
+Tue Dec 29 10:07:02 UTC 2026

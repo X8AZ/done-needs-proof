@@ -33,7 +33,7 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   a claims file that takes longer than 60 seconds to check are stopped and not graded; a run is over when its program
   ends or its timeout is reached, whatever it left running in the background. (How long the *commands* may run is the
   author's choice, claim by claim: see N2.) A named pipe, a device or a folder in place of a file the checker reads is not
-  read. If the report cannot be written, the output says so and an older report is taken away, so it is not mistaken for this run's.
+  read. If the report cannot be written, the output says so, and that a report found there is not from this run.
 - **P3. A claim is one program, and its real exit status is graded.** Commands are run without a shell: `|| true`,
   `;`, pipes and redirections are refused, as is an inline shell (`sh -c "..."`). "Program not found" is detected by
   the checker itself, never guessed from exit code 127. The same goes for an inline shell in disguise: `env -S`,
