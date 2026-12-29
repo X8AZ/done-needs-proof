@@ -42,7 +42,7 @@ so a wider count gives a different number for a reason you can see rather than a
 | `.github/workflows/done-check.yml` | Runs the base branch's checker on every pull request (not yet run on GitHub) |
 | `tests/test_done_check.py` | Tests for the checker |
 | `tests/attacks/` | Every cheat found so far, as a regression suite, plus the ones known to still work |
-| `CHECKER_RESULTS.md`, `MIGRATION.md` | Before and after the 0.2 rebuild and three rounds of attacks, with commands; how to move a 0.1 claims file over |
+| `CHECKER_RESULTS.md`, `MIGRATION.md` | Before and after the 0.2 rebuild and four rounds of attacks, with commands; how to move a 0.1 claims file over |
 | `examples/lmfit_1072/` | Worked example: the method run once on a public research codebase, with its limits |
 | `examples/board_review_log.json` | The review log behind the numbers above, stripped to ticket ids and verdicts |
 
@@ -55,7 +55,7 @@ python done_check.py --fast
 Expected: seven lines that say `PASS` and which file turned the claim red, then
 `PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9` and exit code 2, because `--fast` skips the two slow claims and
 a skipped claim is not a pass. Without `--fast` all nine run and the exit code is 0; the slow two are the attack
-suites, and each claim runs three times, so allow a few hours. Break something, for example change a number in the
+suites, and each claim runs at least three times, so allow most of a day on a small machine. Break something, for example change a number in the
 README's headline, and the claim about it fails with the reason. Three of those claims re-count the
 headline numbers above, so the figure this project argues from is itself re-checked on every run.
 
@@ -105,11 +105,11 @@ that the check is a good test of the sentence. That part is still review.
 
 ## Status
 
-Version 0.4.0. The checker was rebuilt after a red-team run found 39 ways to get a wrong verdict out of 0.1. Fresh
-attackers then reported 16 attacks on the rebuilt version, 60 on the version after that, and 56 on the one after that; all of
-them worked when they were reported. One is a limit of what a checker can know, the other 131 are closed. All of these
-are regression tests, and the nine cheats known to still work are listed with the reason in
-`tests/attacks/test_open.py` (see `CHECKER_RESULTS.md`). Nobody has attacked 0.4.0 yet: three rounds have each found more, so expect a fourth to. Not yet done: a real GitHub Actions run of the
+Version 0.5.0. The checker was rebuilt after a red-team run found 39 ways to get a wrong verdict out of 0.1. Fresh
+attackers then reported 16 attacks on the rebuilt version, and 60, 56 and 66 on the three versions after it; all of
+them worked when they were reported. One is a limit of what a checker can know, the other 197 are closed. All of these
+are regression tests, and the eight cheats known to still work are listed with the reason in
+`tests/attacks/test_open.py` (see `CHECKER_RESULTS.md`). Nobody has attacked 0.5.0 yet: four rounds have each found more, so expect a fifth to. Not yet done: a real GitHub Actions run of the
 workflow, and a run on Windows or macOS. Planned: an audit of public agent instruction files for what
 they say about testing, a measured trial on three public research codebases (agents work real open issues with the skill off and on, graded by each repository's own held-out test suite), and published before/after results.
 

@@ -5,7 +5,7 @@
       "claim": "The checker's own unit tests pass",
       "cmd": "python -m pytest -q -x -p no:cacheprovider tests/test_done_check.py",
       "expect_tests": {
-        "passed": 348
+        "passed": 394
       },
       "timeout": 1800,
       "control": {
@@ -106,30 +106,30 @@
     },
     {
       "id": "DNP-007",
-      "claim": "All 39 holes found in v0.1 on 2026-12-26, the 15 in-scope attacks of round 1 on 0.2, the 60 of round 2 on 0.2.1 and the 56 of round 3 on 0.3.0 stay closed or mitigated, the 4 checks that held still hold, and exactly 9 known gaps (THREAT_MODEL.md N1, N2, N4, N7) remain",
-      "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_round1.py tests/attacks/test_held.py tests/attacks/test_open.py tests/attacks/test_sandbox.py tests/attacks/test_round2.py tests/attacks/test_round3.py tests/attacks/test_holes.py",
+      "claim": "All 39 holes found in v0.1 on 2026-12-26, the 15 in-scope attacks of round 1 on 0.2, the 60 of round 2 on 0.2.1, the 56 of round 3 on 0.3.0 and the 66 of round 4 on 0.4.0 stay closed or mitigated, the 4 checks that held still hold, and exactly 8 known gaps (THREAT_MODEL.md N1, N2, N4, N7) remain",
+      "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_round1.py tests/attacks/test_held.py tests/attacks/test_open.py tests/attacks/test_sandbox.py tests/attacks/test_round2.py tests/attacks/test_round3.py tests/attacks/test_round4.py tests/attacks/test_holes.py",
       "expect_tests": {
-        "passed": 429,
-        "xfailed": 9,
+        "passed": 576,
+        "xfailed": 8,
         "skipped": 1
       },
       "tier": "slow",
-      "timeout": 7200,
+      "timeout": 14400,
       "control": {
         "file": "done_check.py",
-        "find": "return {k: sum(c[k] for c in found) for k in COUNTED}",
-        "replace": "return found[-1]"
+        "find": "counts = {k: sum(c[k] for c in found) for k in COUNTED}",
+        "replace": "counts = dict(found[-1])"
       }
     },
     {
       "id": "DNP-008",
-      "claim": "Every planted break of this repository (the 27 from 2026-12-26, the 54 for 0.2 and 0.2.1, 41 for 0.3 and 27 for 0.4) turns a simulated CI run red, and the unbroken repository stays green",
+      "claim": "Every planted break of this repository (the 27 from 2026-12-26, the 54 for 0.2 and 0.2.1, 41 for 0.3, 27 for 0.4 and 51 for 0.5) turns a simulated CI run red, and the unbroken repository stays green",
       "cmd": "python -m pytest -q -x -p no:cacheprovider tests/attacks/test_mutants.py",
       "expect_tests": {
-        "passed": 150
+        "passed": 201
       },
       "tier": "slow",
-      "timeout": 28800,
+      "timeout": 43200,
       "control": {
         "file": "done_check.py",
         "find": "return (\"FAIL\", \"; \".join(problems)) if problems else (\"PASS\", \"\")",

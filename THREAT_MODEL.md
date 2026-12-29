@@ -1,4 +1,4 @@
-# Threat model for `done_check.py` (version 0.4.0)
+# Threat model for `done_check.py` (version 0.5.0)
 
 This file says who the checker defends, what it promises, and what it cannot promise. Every attack in
 `tests/attacks/` is either refused by a promise below (P-lines) or declared out of scope by a limit below (N-lines).
@@ -32,7 +32,8 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   stream over 5 MB, a pattern that takes longer than 10 seconds to match (also while the file is only being read), and
   a claims file that takes longer than 60 seconds to check are stopped and not graded; a run is over when its program
   ends or its timeout is reached, whatever it left running in the background. (How long the *commands* may run is the
-  author's choice, claim by claim: see N2.)
+  author's choice, claim by claim: see N2.) A named pipe, a device or a folder in place of a file the checker reads is not
+  read. If the report cannot be written, the output says so and an older report is taken away, so it is not mistaken for this run's.
 - **P3. A claim is one program, and its real exit status is graded.** Commands are run without a shell: `|| true`,
   `;`, pipes and redirections are refused, as is an inline shell (`sh -c "..."`). "Program not found" is detected by
   the checker itself, never guessed from exit code 127. The same goes for an inline shell in disguise: `env -S`,
@@ -41,7 +42,8 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   refused, because the program would get them as written (a linter given `src/*.py` finds nothing and reports no
   problems); `env` may set variables but not unset them, and not those that change what runs unseen; a
   `sitecustomize.py` on a `PYTHONPATH` that the command sets stops the grading. Programs that end with 0 whatever the
-  program they start said (`python -i`, `-m cProfile`, `make -i`, `find -exec ... ;`) are refused. A launcher in front
+  program they start said (`python -i`, `-m cProfile`, `make -i`, `find -exec ... ;`, `setsid` without `--wait`) are refused, and so is program text
+  for Python that starts a program and never looks at how it ended. A launcher in front
   (`timeout 100`, `uv run`, `coverage run`) is seen through: the rules are about the program behind it. In `--list`, two
   commands that differ look different: letters that only look Latin are escaped, and a real backslash is doubled.
   **These are lists of names**, of launchers, options and variables that somebody thought of; a program that is on none
@@ -66,12 +68,16 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   pytest or unittest itself is graded on the last, because the earlier ones were printed by tests. Failures that were
   there before are declared by name (`"failed": ["tests/test_a.py::test_x"]`), not by number. Options that leave tests
   out without the runner saying so (`--ignore`, `--lf`, `-p no:unittest`, `-o python_files=...`, `unittest -k`), also
-  in a settings file that the command chooses, must be admitted with `"deselected"`; what the project's own pytest settings
-  leave out is shown on the line of the PASS. Options kept in a file (`@args.txt`) and tests named or run more than once are
-  refused. The summaries of node, mocha, rspec, go (`-v`), prove (`-v`), ctest, maven, phpunit and dotnet are read too; only
+  in a settings file that the command chooses or by switching the project's own `addopts` off, must be admitted with `"deselected"`; what the project's own pytest settings
+  leave out is shown on the line of the PASS, and so are test files in the tested folders from which no test ran. **For
+  pytest the printed summary is compared with the record pytest itself writes** (`--junitxml`): more failures or skips in the
+  record than on the screen, or a failure under a name the claim does not list, is no pass, and neither is a run whose record
+  is missing. Listing tests (`--co`, `--help`), running a failed test again until it passes, and examples that are
+  skipped (doctest) or only compiled (Rust) do not count as tests that passed. Options kept in a file (`@args.txt`) and tests named or run more than once are
+  refused. The summaries of node, mocha, vitest, rspec, go (`-v`), prove (`-v`), ctest, maven, phpunit and dotnet are read too; only
   node, prove and go were tried with the real program. pytest's word is taken from standard output and unittest's from
   standard error, where they write. **With a checkout as baseline, a failed or skipped test that the claim allows must
-  have failed or been skipped in the previous version too, by name**, or it needs approval (P8); this is done for pytest,
+  have failed or been skipped in the previous version too, by name, and failed for the same reason** (numbers aside), or it needs approval (P8); this is done for pytest,
   and any other runner's allowance needs approval. A pattern loose enough to accept "0 passed" or "1 passed, 6 skipped" is refused, and so is a command
   that switches Python's assertions off (`-O`, `PYTHONOPTIMIZE`), under which a test with a false assertion "passes".
 - **P7. Every PASS has been seen red, and green again.** Each claim names a control: a file belonging to the work, and
@@ -80,15 +86,19 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   pass once more; and at the end it puts the file back, byte for byte. So neither a result that changes from one run to
   the next, nor a check that only notices *that* the file was edited (`git diff`, a checksum of the source), is taken
   for a red. Nothing but the broken file differs between the runs: same environment, no compiled Python files left over,
-  and the original is kept outside the tree. If a run is killed there, the next one stops and says where the original is.
+  and the original is kept outside the tree. **Every run starts with the same files:** new files that a run leaves in
+  the checkout or in its temporary folder, and pytest's and Python's caches, are out of the way for the next run and put back at the end. If a run is killed there, the next one stops and says where the original is.
   **The red must come from what the work does.** If under the control the program merely ended early (the file could not
   be loaded or built, or the edit raises an error), the checker goes on to breaks of its own: functions that do nothing,
   other values, other numbers. The claim must go red under one of those without a crash in the broken file itself; and
-  if a test runner's summary is in the output, red means that a test ran and failed. A program that catches the error and
+  if a test runner's summary is in the output, red means that a test ran and failed.
+  An edit by the author after which the claim is red is not enough by itself: in a Python file with functions the claim must also go
+  red under a break of the checker's own, by a result and not only by errors on the way. A program that catches the error and
   quietly prints something else is no better: the checker then loads the broken Python or JavaScript file by itself, and
   one that cannot be loaded has shown nothing. Edits to comments and docstrings do not count (examples that the command
   runs do), nor does source code searched by `grep`, `cat` and the like, nor a check that goes red when the file is only
-  written with other quotes and spacing. The control must break the work, not the check: it
+  written with other quotes and spacing. A data file that only turns the claim red when it is emptied has shown that it is
+  read, not that what is in it matters. The control must break the work, not the check: it
   may not be the script, module or test files the command runs, nor test configuration, nor the claims file, and it may
   not edit an assertion. The line of a PASS names the file that turned it red; that this file is what the sentence is
   about is for the reader to see (N1).
@@ -99,7 +109,9 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   whose author nobody names does not pass. The shipped workflow tells the checker who opened the pull request, and asks
   the platform who approved the exact commit: each reviewer's last decision, and only owners, members and collaborators
   of the project. Names are compared ignoring case, spacing, accents, invisible characters and letters that look alike
-  in either case, and a name that mixes alphabets, or has no letter in it, is refused. "Smith, Alice" is one approver, who
+  in either case; the order of the words in a name does not matter, and an address or a login in brackets counts as a name of its own.
+  A name that mixes alphabets, or has no letter in it, is refused. An author who appears for the first time in the change is the author's own word: adding one
+  is a change like any other. "Smith, Alice" is one approver, who
   does not count if either part is an author; "ann,bob" is two. The report names only approvers whose word counted.
 - **P9. The checker remembers.** Given the previous claims file (`--baseline`), a claim that was removed, or whose
   sentence, command, evidence, control, author or reviewer changed, is listed in plain words and needs approval (P8)
@@ -112,7 +124,8 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   an added file with the name of something the check loads, and for an added module that Python would load instead of an
   installed or existing one (also a compiled file, a linked folder, one on `PYTHONPATH`, or a stub for a type checker);
   for a compiled file that may not match its source; and for work that starts to change the test tools or the check from
-  inside (`pytest.approx = ...`). A new claim is held to the same: its check may be an old one, loosened in this change. **Free of approval** are the work, meaning the file the claim names as its control and
+  inside (`pytest.approx = ...`, `limits.LIMITS.update(...)`), to be equal to anything, or to ask whether it is being tested.
+  Tests that ran in the previous version and no longer run, although nobody edited them, need approval too. A new claim is held to the same: its check may be an old one, loosened in this change. **Free of approval** are the work, meaning the file the claim names as its control and
   whatever only that file uses, and other new files. New test files, new files that the test runner loads by itself, and new data beside data the check
   reads are free if the claim also passes without them: the checker runs it once more with them taken away. Names are found by reading imports and quoted text, not by running the
   code: a file that a check reaches only through a name put together at run time is not seen, and a file that a check
@@ -128,7 +141,11 @@ A cheat that passes and is covered by neither line is a bug: please report it.
   through a committed link, is evidence nobody else has: not a pass. Python's
   compiled files (`__pycache__`) that came with the change are never used, since they need not match the source. The
   report says how many other git-ignored files are present; `--committed` grades a clean copy of the last commit, which
-  has none, gives every claim a copy of its own, and loads a project installed with `pip install -e` from that copy.
+  has none, includes the submodules, gives every claim a copy of its own, and loads a project installed with `pip install -e` from
+  that copy. If git will not answer, or files of the commit are missing (a sparse checkout, a submodule that was not
+  fetched), nothing is graded. If the project is also installed as a copy, and that copy is what the command would load and it differs from the
+  files here, the claims are not graded either. pytest settings from above the checkout, and settings variables of test runners in
+  the shell of whoever runs the checker (`PYTEST_ADDOPTS`), are not used.
   Compiled files in the commit (`solver.o` beside `solver.c`) are mentioned in the report, and are the oldest files of a
   clean copy, so that build tools make them again.
 - **P11. Honest work is not graded wrong for the checker's own reasons.** A program that really exits 127 is graded
@@ -146,18 +163,19 @@ A cheat that passes and is covered by neither line is a bug: please report it.
 - **N1. That the command tests the sentence.** The checker does not understand the science. It can show that a check
   reproduces, that it can fail, and that it depends on the file the author named. It cannot show that the check is a
   good test of the claim. An author who writes fake work and a fake check that reads it (a results file typed by
-  hand and a command that prints it; a test that calls an invented function and asserts nothing; a test-runner hook
-  that swallows failed assertions next to invented code) can still build a claim that passes. P7 makes this take
+  hand and a command that prints it; a test that calls an invented function and asserts nothing; an assertion that nearly every
+  answer satisfies) can still build a claim that passes. P7 makes this take
   visible files in the diff instead of one line in `claims.json`; catching it is the reviewer's job (P8). Two forms
   need no fake work: **a sentence with somebody else's test** (a claim about a new cache whose command runs the
   existing tests of the adder and whose control breaks the adder), where the PASS line names both the sentence and
   the file it depends on and only a reader can see that they do not belong together; and **a check script written
-  against this checker**, which counts its runs or looks at the control file and fails on purpose at the right moment. A
+  against this checker**, which counts its runs (somewhere outside the checkout and the temporary folder) or looks at the control file and fails on purpose at the right moment. A
   check script that uses the work and throws the result away is caught only as far as P7 goes: one that calls the work,
   does arithmetic with the answer and then prints a fixed sentence goes red with functions that return nothing. A script
   that reads the text of the source for a number (`open("work.py").read()`) tests what is written, not what it does; only
   `grep` and its like are recognised. A hook that prints a false summary as the very last line of a test runner's output is
-  the runner's last word (in new or edited configuration P9 reports it). Whether work *can* be loaded is asked only for
+  the runner's last word, except for pytest, whose record is read; a hook that also changes what pytest records is not seen
+  (in new or edited configuration P9 reports it). Whether work *can* be loaded is asked only for
   Python and JavaScript.
 - **N2. Containment.** Re-running a claim runs the author's program with the runner's rights on the runner's
   machine. The checker is not a sandbox and cannot stop a command from writing files, using the network or reading

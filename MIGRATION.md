@@ -81,6 +81,26 @@ Added in 0.4.0, after a fourth set of attacks (`CHECKER_RESULTS.md`, "Round 3").
 - While a file is broken on purpose its original is also in `.git/done_check_originals`. After a run that was killed, put
   it back and delete both folders; the message names the one it found.
 
+Added in 0.5.0, after a fifth set of attacks (`CHECKER_RESULTS.md`, "Round 4"). What may need a change in your files:
+
+| If a claim ... | then |
+|---|---|
+| has a control with `find` / `replace` in a Python file with functions | the checker now always tries breaks of its own as well, and the claim must go red under one of those with a wrong result. A check that only notices your one edit is UNVERIFIED. |
+| has a data file as its control | the claim must go red when the numbers or words in it change, not only when it is empty. |
+| needs a file that an earlier run or an earlier claim left behind | make it in the command, or commit it: every run now starts with the files that were there first. |
+| runs `setsid prog`, or `python -c` with `subprocess.run(...)` | `setsid --wait prog`; `check=True`. |
+| lists tests (`--co`), retries them (`--reruns`, `--retries`) or switches off the project's `addopts` | run them once, with the project's options, or admit what is left out with `"deselected"`. |
+| switches pytest's own `--junitxml` or its plug-in off | leave it on: the checker reads that record. |
+| has examples marked `+SKIP`, or Rust examples marked `no_run` | they count as skipped: add `"skipped": N`. |
+| depends on `PYTEST_ADDOPTS` in your shell, or on a `pytest.ini` above the checkout | put it in the project, or pass it with `--pass-env PYTEST_ADDOPTS`. |
+| has an id with `::` in it | rename it: CI services read such lines as commands. |
+| gets its `author` in this change | adding one is a change, and needs approval or `--author`. |
+
+- A sparse checkout, a submodule that was not fetched, and a checkout that git refuses to read are not graded (exit 2).
+- A project that is installed as a copy which differs from the files in the checkout is not graded: install it with
+  `pip install -e`, or again.
+- Tests that ran in the previous version and no longer run need approval, whoever is the cause.
+
 Other behaviour that changed in 0.2:
 
 - Environment variables whose names look secret (TOKEN, SECRET, PASSWORD, KEY, AUTH, ...) are not passed to commands
