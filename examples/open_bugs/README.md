@@ -1,6 +1,6 @@
 # Open bugs in research codebases: what came of the first list
 
-**Nothing has been sent.** No pull request, comment, issue or email has gone to any of these projects, and no person has
+**Nothing from this first list has been sent.** No pull request, comment, issue or email has gone to these projects, and no person has
 reviewed any of these patches. An AI (Claude Opus 5.6) wrote them, and a second agent of the same model checked them.
 
 This covers the 88 bugs in `candidates.jsonl`, worked on 27 and 28 December 2026 by the method in `../lmfit_1072/`.
@@ -158,6 +158,5 @@ person has to read the patch, be able to explain it, search for an existing pull
 
 ## The second list
 
-Other folders here belong to `candidates_2.jsonl`, 82 bugs in mostly smaller projects, handled by a separate run. They
-are not in the counts or the order above, and nothing from them has been sent either. The last lines of
-`recount_results.py` count their verdicts as they are on the day you run it.
+Other folders here belong to `candidates_2.jsonl`, 82 bugs in mostly smaller projects: 51 fixes kept, five of them sent.
+They are not in the counts or the order above. [SECOND_LIST.md](SECOND_LIST.md) has them all.
