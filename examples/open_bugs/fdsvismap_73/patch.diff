@@ -1,0 +1,86 @@
+diff --git a/docs/source/description.rst b/docs/source/description.rst
+index 4134f1a..aaba5dd 100644
+--- a/docs/source/description.rst
++++ b/docs/source/description.rst
+@@ -89,7 +89,8 @@ In clear air, :math:`\bar{\sigma} = 0`, the visibility is :math:`V_\mathrm{max}
+ 
+ In addition, a cell with :math:`V_k < V_\mathrm{min}` is not visible. ``get_sign_vismap`` returns this map and
+ ``sign_is_visible`` evaluates it at a single location. ``get_visibility_to_sign`` returns :math:`V_k` at a single
+-location.
++location, or 0 if :math:`V_k < V_\mathrm{min}`. Both round a time between
++the computed time points to the closest one.
+ 
+ Aggregation
+ -----------
+diff --git a/fdsvismap/FDSVisMap.py b/fdsvismap/FDSVisMap.py
+index 9f59290..0c99562 100644
+--- a/fdsvismap/FDSVisMap.py
++++ b/fdsvismap/FDSVisMap.py
+@@ -2290,6 +2290,9 @@ class VisMap:
+         """
+         Calculate the visibility of a sign at the cell closest to the given x, y coordinates at a certain time.
+ 
++        As in :meth:`sign_is_visible`, a time up to the maximum time computed by :meth:`compute_all` is rounded to
++        the closest time point, and a visibility below ``min_vis`` does not count. A later time is evaluated as it is.
++
+         :param time: The simulation time at which to calculate the visibility.
+         :type time: float
+         :param x: The x-coordinate in the simulation grid where visibility is to be calculated.
+@@ -2299,10 +2302,15 @@ class VisMap:
+         :param sign_id: The ID of the sign to check visibility for.
+         :type sign_id: int or str
+         :raises ValueError: If there is no sign with this ID.
+-        :return: The computed visibility value at the given location and time relative to a specific sign.
++        :return: The computed visibility value at the given location and time relative to a specific sign, 0 if it
++                 is below ``min_vis``.
+         :rtype: float
+         """
+         self._check_prepared(sign_id)
++        if self._t_max_computed is not None and time <= self._t_max_computed:
++            # Same time point as sign_is_visible()
++            time_id = get_id_of_closest_value(self.vismap_time_points, time)
++            time = float(self.vismap_time_points[time_id])
+         ref_x_id = get_id_of_closest_value(self.all_x_coords, x)
+         ref_y_id = get_id_of_closest_value(self.all_y_coords, y)
+         visibility_array = self._get_visibility_array(sign_id, time)
+@@ -2318,7 +2326,7 @@ class VisMap:
+             view_angle_array * visibility_array * non_concealed_cells_array
+         )
+         visibility = float(masked_visibility_array[ref_y_id, ref_x_id])
+-        return visibility
++        return 0.0 if visibility < self.min_vis else visibility
+ 
+     def sign_is_visible(self, time: float, x: float, y: float, sign_id: SignId) -> bool:
+         """
+diff --git a/tests/test_synthetic_scene.py b/tests/test_synthetic_scene.py
+index 916a51c..123bcfc 100644
+--- a/tests/test_synthetic_scene.py
++++ b/tests/test_synthetic_scene.py
+@@ -262,6 +262,27 @@ class TestViewAngleConsistency:
+         distance = math.dist((x, 5.0), SIGN)
+         assert (visibility >= distance) == bool(vis.sign_is_visible(0.0, x, 5.0, 0))
+ 
++    @pytest.mark.parametrize("time", [0.0, 2.0, 4.0, 6.0, 10.0])
++    def test_they_agree_between_the_time_points(self, time):
++        """Both use the computed time point closest to the requested time."""
++        vis = scene()
++        vis.set_time_points([0.0, 10.0])
++        # Smoke from 3 s on, which clear air at 0 s does not show yet
++        vis.get_extco_array_at_time = lambda t: np.full(
++            (X.size, Y.size), 0.0 if t < 3.0 else 1.0
++        )
++        vis = computed(vis)
++        visibility = vis.get_visibility_to_sign(time, 15.0, 5.0, 0)
++        assert (visibility >= 5.0) == vis.sign_is_visible(time, 15.0, 5.0, 0)
++
++    @pytest.mark.parametrize("min_vis", [0.0, 5.0, 13.0])
++    def test_they_agree_on_the_lower_bound(self, min_vis):
++        vis = scene(extco=0.3)  # 10 m visibility
++        vis.set_visibility_bounds(min_vis, 30.0)
++        vis = computed(vis)
++        visibility = vis.get_visibility_to_sign(0.0, 15.0, 5.0, 0)
++        assert (visibility >= 5.0) == vis.sign_is_visible(0.0, 15.0, 5.0, 0)
++
+     def test_any_query_time_is_valid_on_a_static_field(self):
+         """A uniform field is time-invariant, so t past the computed range must
+         resolve to the computed point instead of raising -- otherwise every

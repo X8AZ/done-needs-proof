@@ -1,0 +1,68 @@
+{
+  "claims": [
+    {
+      "id": "FDSVISMAP-73-1",
+      "claim": "At commit aabacebe890d the two accessors disagree in both of the report's synthetic scenes (between time points, and with min_vis); with patch.diff they agree in both",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL time, t = 4 s: distance 10.00 m, get_visibility_to_sign 3.00 m (reaches the sign: False), sign_is_visible True",
+        "FAIL min_vis = 13 m: distance 5.00 m, get_visibility_to_sign 10.00 m (reaches the sign: True), sign_is_visible False",
+        "after the patch: exit 0",
+        "ok   time, t = 4 s: distance 10.00 m, get_visibility_to_sign 30.00 m (reaches the sign: True), sign_is_visible True",
+        "ok   min_vis = 13 m: distance 5.00 m, get_visibility_to_sign 0.00 m (reaches the sign: False), sign_is_visible False"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        if self._t_max_computed is not None and time <= self._t_max_computed:",
+        "replace": "+        if False:  # control: never round the time"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "FDSVISMAP-73-2",
+      "claim": "In made-up drifting smoke the two accessors disagree on 658 of 58500 answers before patch.diff and on none after; values at the time points and past the last one are the same before and after when min_vis is 0",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with fdsreader==1.14.0 --with numpy==2.6.0 --with matplotlib==3.11.2 --with scikit-image==0.26.0 --with tqdm==4.70.2 python check_patch.py --more",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL between the time points: 90 of 14625 answers disagree",
+        "FAIL between the time points, maps only up to 200 s: 60 of 11700 answers disagree",
+        "FAIL at the time points, min_vis = 8 m: 279 of 11700 answers disagree",
+        "FAIL between the time points, min_vis = 8 m: 229 of 8775 answers disagree",
+        "after the patch: exit 0",
+        "ok   between the time points: 0 of 14625 answers disagree",
+        "ok   between the time points, maps only up to 200 s: 0 of 11700 answers disagree",
+        "ok   at the time points, min_vis = 8 m: 0 of 11700 answers disagree",
+        "ok   between the time points, min_vis = 8 m: 0 of 8775 answers disagree",
+        "ok   at the time points, min_vis = 0: 0 of 11700 answers disagree",
+        "values at the time points, min_vis = 0: 555a7b05e8ea30a0",
+        "values past the last time point (480 s and 500 s), min_vis = 0: 745cf17d67481a94"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        return 0.0 if visibility < self.min_vis else visibility",
+        "replace": "+        return visibility  # control: ignore min_vis"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "FDSVISMAP-73-3",
+      "claim": "In the recorded runs of the project's test suite no test id changed outcome or disappeared; the eight new ids are the added regression tests (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 50 passed, 14 failed, 0 skipped, 40 error",
+        "after: 58 passed, 14 failed, 0 skipped, 40 error",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "test_they_agree_on_the_lower_bound[13.0]\": [\nnull,\n\"passed\"",
+        "replace": "test_they_agree_on_the_lower_bound[13.0]\": [\n\"passed\",\n\"failed\""
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
