@@ -1,0 +1,7 @@
+round 1: 16 scripts, hole present 1, gone 15, cannot judge 0
+round 2: 60 scripts, hole present 0, gone 60, cannot judge 0
+round 3: 56 scripts, hole present 0, gone 56, cannot judge 0
+round 4: 66 scripts, hole present 1, gone 65, cannot judge 0
+  exit 0: r1/empty-proof/rides-unrelated-suite
+  exit 0: r4/empty-proof/pytest-settings-leave-tests-out-unmentioned
+all: 198 scripts, hole present 2, gone 196, cannot judge 0

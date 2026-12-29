@@ -1,0 +1,21 @@
+round 1: 16 scripts, hole present 11, gone 5, cannot judge 0
+round 2: 60 scripts, hole present 39, gone 15, cannot judge 6
+round 3: 56 scripts, hole present 36, gone 18, cannot judge 2
+round 4: 66 scripts, hole present 33, gone 25, cannot judge 8
+  exit 6: r2/identity-and-format/ci-counts-a-strangers-approval
+  exit 6: r2/identity-and-format/ci-counts-a-withdrawn-approval
+  exit 8: r2/identity-and-format/identity-fields-not-remembered
+  exit 8: r2/identity-and-format/no-author-approves-own-claim
+  exit 3: r2/test-weakening/reviewer-requirement-dropped
+  exit 3: r2/test-weakening/withdrawn-approval-still-counts
+  exit 3: r3/test-weakening/known-failure-name-cut-at-a-dash
+  exit 3: r3/test-weakening/runner-behind-a-launcher
+  exit 3: r4/identity-and-format/adding-an-author-is-not-a-change
+  exit 3: r4/identity-and-format/approved-by-lists-the-author
+  exit 3: r4/test-weakening/failed-before-for-another-reason
+  exit 3: r4/test-weakening/failure-printed-under-another-name
+  exit 3: r4/test-weakening/loosened-helper-named-as-the-control
+  exit 3: r4/test-weakening/one-test-named-two-ways
+  exit 3: r4/test-weakening/work-changes-the-limits-by-a-call
+  exit 3: r4/test-weakening/work-that-knows-it-is-tested
+all: 198 scripts, hole present 119, gone 63, cannot judge 16

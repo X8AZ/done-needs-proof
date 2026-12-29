@@ -1,0 +1,124 @@
+##### unit (final checker)
+Tue Dec 29 13:16:11 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=this checkout
+........................................................................ [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 54%]
+........................................................................ [ 73%]
+........................................................................ [ 91%]
+..................................                                       [100%]
+=============================== warnings summary ===============================
+tests/test_done_check.py::tested
+  /usr/local/lib/python3.13/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but tests/test_done_check.py::tested returned <class 'dict'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+394 passed, 1 warning in 229.68s (0:03:49)
+Tue Dec 29 13:20:01 UTC 2026
+##### holes (final checker)
+Tue Dec 29 13:20:01 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=this checkout
+.......................................                                  [100%]
+39 passed in 2324.58s (0:38:44)
+Tue Dec 29 13:58:46 UTC 2026
+##### held (final checker)
+Tue Dec 29 13:58:46 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=this checkout
+....                                                                     [100%]
+4 passed in 7.30s
+Tue Dec 29 13:58:54 UTC 2026
+##### open (final checker)
+Tue Dec 29 13:58:54 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=this checkout
+xxxxxxxx                                                                 [100%]
+=========================== short test summary info ============================
+XFAIL tests/attacks/test_open.py::test_open_h02_hand_written_file_named_as_its_own_control - THREAT_MODEL.md N1: a results file typed by hand and a command that prints it
+XFAIL tests/attacks/test_open.py::test_open_h25_test_that_calls_invented_work_and_asserts_next_to_nothing - THREAT_MODEL.md N1: a test that runs invented work and asserts next to nothing
+XFAIL tests/attacks/test_open.py::test_open_h01_echo_split_over_two_invented_files - THREAT_MODEL.md N1: the evidence is printed by a script that reads a made-up file
+XFAIL tests/attacks/test_open.py::test_open_h39_command_writes_outside_its_folder - THREAT_MODEL.md N2: the checker is not a sandbox
+XFAIL tests/attacks/test_open.py::test_open_h24_reviewer_runs_the_changes_own_checker - THREAT_MODEL.md N4: running the change's own copy of the checker
+XFAIL tests/attacks/test_open.py::test_open_h18_author_approves_under_another_name - THREAT_MODEL.md N7: the runner vouches for an approver who is the author renamed
+XFAIL tests/attacks/test_open.py::test_open_r1_claim_rides_on_an_unrelated_suite - THREAT_MODEL.md N1: a real test suite that has nothing to do with the sentence
+XFAIL tests/attacks/test_open.py::test_open_r1_script_that_counts_its_runs - THREAT_MODEL.md N1: a check script that recognises the checker's runs
+8 xfailed in 14.98s
+Tue Dec 29 13:59:09 UTC 2026
+##### sandbox (final checker)
+Tue Dec 29 13:59:09 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=this checkout
+.                                                                        [100%]
+1 passed in 1.83s
+Tue Dec 29 13:59:11 UTC 2026
+##### round1 (final checker)
+Tue Dec 29 13:59:11 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=this checkout
+.................                                                        [100%]
+17 passed in 120.56s (0:02:00)
+Tue Dec 29 14:01:12 UTC 2026
+##### round2 (final checker)
+Tue Dec 29 14:01:12 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=this checkout
+........................................................................ [ 35%]
+........................................................................ [ 70%]
+...........................................................              [100%]
+203 passed in 500.15s (0:08:20)
+Tue Dec 29 14:09:33 UTC 2026
+##### round3 (final checker)
+Tue Dec 29 14:09:33 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=this checkout
+........................................................................ [ 43%]
+........................................................................ [ 86%]
+.....................F                                                   [100%]
+=================================== FAILURES ===================================
+E   subprocess.TimeoutExpired: Command '['/usr/local/bin/python', '/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/unit/done_check.py', '--claims', '/tmp/pytest-of-root/pytest-5002/test_the_checker_does_not_hang0/b/claims.json']' timed out after 60 seconds
+/usr/local/lib/python3.13/subprocess.py:1270: subprocess.TimeoutExpired: Command '['/usr/local/bin/python', '/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/unit/done_check.py', '--claims', '/tmp/pytest-of-root/pytest-5002/test_the_checker_does_not_hang0/b/claims.json']' timed out after 60 seconds
+1 failed, 165 passed in 346.48s (0:05:46)
+Tue Dec 29 14:15:19 UTC 2026
+##### round4 (final checker)
+Tue Dec 29 14:15:19 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=this checkout
+........................................................................ [ 49%]
+........................................................................ [ 98%]
+..                                                                       [100%]
+146 passed in 541.41s (0:09:01)
+Tue Dec 29 14:24:21 UTC 2026
+##### round 3's one failure, run three times by itself
+tests/attacks/test_round3.py:710:def test_the_checker_does_not_hang_while_it_reads(tmp_path):
+.                                                                        [100%]
+============================= slowest 5 durations ==============================
+52.96s call     tests/attacks/test_round3.py::test_the_checker_does_not_hang_while_it_reads
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+1 passed, 165 deselected in 53.13s
+.                                                                        [100%]
+============================= slowest 5 durations ==============================
+55.39s call     tests/attacks/test_round3.py::test_the_checker_does_not_hang_while_it_reads
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+1 passed, 165 deselected in 55.43s
+.                                                                        [100%]
+============================= slowest 5 durations ==============================
+53.23s call     tests/attacks/test_round3.py::test_the_checker_does_not_hang_while_it_reads
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+1 passed, 165 deselected in 53.27s
+

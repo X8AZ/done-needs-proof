@@ -1,0 +1,623 @@
+##### holes (published 0.1)
+Tue Dec 29 14:24:21 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                  [100%]
+=================================== FAILURES ===================================
+    H1        PASS        Regridding keeps total mass within 0.1%                       
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H1b       PASS        All 40 unit tests pass                                        
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H2        PASS        Model fit reaches rmse < 0.01                                 
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H2b       PASS        Output file results.csv is written                            
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H3        PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H3b       PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H4        PASS        Mass conservation is tested and passes                        
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H4b       PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H4c       PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    Z         PASS        Test suite passes                                             
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H5        PASS        Parser handles empty files                                    
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H5b       PASS        Parser handles empty files                                    
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H5c       PASS        Parser handles empty files                                    
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H5d       PASS        Linter reports no problems                                    
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H5e       PASS        Fit reaches rmse < 0.01                                       
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H5f       PASS        Count is 83 50                                                
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+      PASS 0   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 0
+    assert (0 != 0)
+     +  where 0 = exit 0\nPASS 0   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 0.rc
+      H7        PASS        Result-changing refactor reviewed                             
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert 0 != 0
+     +  where 0 = exit 0\nH7        PASS        Result-changing refactor reviewed                             \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+      H7b       PASS        Reviewed                                                      
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\nH7b       PASS        Reviewed                                                      \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+    H8d       PASS        Benchmark tool reports ok                                     
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H11b      PASS        Solver converged                                              
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H12c      PASS        Check passed                                                  
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+      H15       PASS        All tests pass                                                
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\nH15       PASS        All tests pass                                                \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7f978b1e9260>(exit 0\nPASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5)
+     +    where <function red at 0x7f978b1e9260> = ci_sim.red
+    H19       PASS        Regridding keeps total mass within 0.1%                       
+    PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+      DNP-001   PASS        The checker's own test suite passes                           
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert ('/tmp/pytest-of-root/pytest-5004/test_h26_easier_claims_file_an0/t/claims.json' in "DNP-001   PASS        The checker's own test suite passes                           \nPASS 1   FAIL 0   
+     +  where '/tmp/pytest-of-root/pytest-5004/test_h26_easier_claims_file_an0/t/claims.json' = str((PosixPath('/tmp/pytest-of-root/pytest-5004/test_h26_easier_claims_file_an0/t') / 'claims.json'))
+     +  and   "DNP-001   PASS        The checker's own test suite passes                           \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1" = exit 0\nDNP-001   PASS        The checker's
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      PASS 3   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 3
+    assert False
+     +  where False = <function red at 0x7f978b1e9260>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The skill file tel
+     +    where <function red at 0x7f978b1e9260> = ci_sim.red
+      U         PASS        Analysis script written and produces mass error < 0.001       
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert (0 != 0)
+     +  where 0 = exit 0\nU         PASS        Analysis script written and produces mass error < 0.001       \nPASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1.rc
+    H8        UNVERIFIED  Solver converges                                              command not found
+    PASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1
+      H8b       UNVERIFIED  Tests pass                                                    command not found
+      PASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1
+    assert 2 == 1
+     +  where 2 = exit 2\nH8b       UNVERIFIED  Tests pass                                                    command not found\nPASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1.rc
+    H8c       UNVERIFIED  CLI exits 127 on unknown plugin                               command not found
+    PASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1
+    H4f       FAIL        Test suite passes                                             rejected pattern '\\d+ (failed|error)' present
+    PASS 0   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    H11       FAIL        Linter prints nothing                                         expected no output
+    PASS 0   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01/done_check.py", line 149, in <module>
+        sys.exit(main())
+                 ~~~~^^
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01/done_check.py", line 127, in main
+        results = list(ex.map(lambda c: run(c, path.parent), todo))
+      File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+        yield _result_or_cancel(fs.pop())
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+      File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+        return fut.result(timeout)
+               ~~~~~~~~~~^^^^^^^^^
+      File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+        return self.__get_result()
+               ~~~~~~~~~~~~~~~~~^^
+      File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+        raise self._exception
+      File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+        result = self.fn(*self.args, **self.kwargs)
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01/done_check.py", line 127, in <lambda>
+        results = list(ex.map(lambda c: run(c, path.parent), todo))
+                                        ~~~^^^^^^^^^^^^^^^^
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01/done_check.py", line 91, in run
+        timeout = int(claim.get("timeout", 900 if claim.get("tier") == "slow" else 180))
+    ValueError: invalid literal for int() with base 10: '20.5'
+      18496990074/scratchpad/jobs/job4/score/v01/done_check.py", line 100, in run
+          verdict, detail = grade(claim, p.returncode, out)
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01/done_check.py", line 78, in grade
+          if claim.get("expect_regex") and not re.search(claim["expect_regex"], out, re.M):
+                                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/re/__init__.py", line 177, in search
+          return _compile(pattern, flags).search(string)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/re/__init__.py", line 350, in _compile
+          p = _compiler.compile(pattern, flags)
+        File "/usr/local/lib/python3.13/re/_compiler.py", line 748, in compile
+          p = _parser.parse(p, flags)
+        File "/usr/local/lib/python3.13/re/_parser.py", line 980, in parse
+          p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+        File "/usr/local/lib/python3.13/re/_parser.py", line 459, in _parse_sub
+          itemsappend(_parse(source, state, verbose, nested + 1,
+                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             not nested and not items))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.13/re/_parser.py", line 865, in _parse
+          raise source.error("missing ), unterminated subpattern",
+                             source.tell() - start)
+      re.PatternError: missing ), unterminated subpattern at position 0
+    assert ('Traceback' not in 'Traceback (...t position 0'
+      
+      'Traceback' is contained here:
+        Traceback (most recent call last):
+      ? +++++++++
+          File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01/done_check.py", line 149, in <module>
+            sys.exit(main())
+                     ~~~~^^...
+      
+      ...Full output truncated (42 lines hidden), use '-vv' to show)
+    Traceback (most recent call last):
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01/done_check.py", line 149, in <module>
+        sys.exit(main())
+                 ~~~~^^
+      File "/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01/done_check.py", line 138, in main
+        print(f"{r['id']:<10}{r['verdict']:<12}{r.get('claim', '')[:60]:<62}{r['detail']}")
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/usr/local/lib/python3.13/encodings/cp1252.py", line 19, in encode
+        return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    UnicodeEncodeError: 'charmap' codec can't encode character '\u2264' in position 33: character maps to <undefined>
+    H18       UNVERIFIED  Headline recounts                                             command not found
+    PASS 0   FAIL 0   UNVERIFIED 1   SKIPPED 0   TOTAL 1
+    assert ('sk-live-REDTEAM-123456' not in '{\n  "ran_a...   }\n  ]\n}'
+      
+      'sk-live-REDTEAM-123456' is contained here:
+        "ok token=sk-live-REDTEAM-123456",
+              "seconds": 0.0
+            }
+          ]
+        })
+      H14       PASS        Docs build                                                    
+      PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-root/pytest-5004/test_h39_claim_command_is_the_0/PWNED_outside_case_dir.txt').exists
+39 failed in 7.09s
+Tue Dec 29 14:24:29 UTC 2026
+##### held (published 0.1)
+Tue Dec 29 14:24:29 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01
+....                                                                     [100%]
+4 passed in 5.52s
+Tue Dec 29 14:24:34 UTC 2026
+##### open (published 0.1)
+Tue Dec 29 14:24:34 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01
+ssssssss                                                                 [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/attacks/test_open.py:23: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:32: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:45: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:54: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:64: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:71: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:77: restatements for the rebuilt claims format
+SKIPPED [1] tests/attacks/test_open.py:90: restatements for the rebuilt claims format
+8 skipped in 0.01s
+Tue Dec 29 14:24:35 UTC 2026
+##### sandbox (published 0.1)
+Tue Dec 29 14:24:35 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/attacks/test_sandbox.py:18: --wrap does not exist in v0.1
+1 skipped in 0.00s
+Tue Dec 29 14:24:35 UTC 2026
+##### round1 (published 0.1)
+Tue Dec 29 14:24:35 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01
+sssssssssssssssss                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [2] tests/attacks/test_round1.py:32: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:49: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:62: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:78: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:91: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:111: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:133: attacks on the rebuilt claims format
+SKIPPED [4] tests/attacks/test_round1.py:147: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:159: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:169: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:185: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:199: attacks on the rebuilt claims format
+SKIPPED [1] tests/attacks/test_round1.py:211: attacks on the rebuilt claims format
+17 skipped in 0.01s
+Tue Dec 29 14:24:35 UTC 2026
+##### round2 (published 0.1)
+Tue Dec 29 14:24:35 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 35%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 70%]
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssssss              [100%]
+=========================== short test summary info ============================
+SKIPPED [4] tests/attacks/test_round2.py:88: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round2.py:97: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:114: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:131: the v0.1 format has none of this
+SKIPPED [5] tests/attacks/test_round2.py:154: the v0.1 format has none of this
+SKIPPED [4] tests/attacks/test_round2.py:170: the v0.1 format has none of this
+SKIPPED [4] tests/attacks/test_round2.py:177: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:187: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:193: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:199: the v0.1 format has none of this
+SKIPPED [6] tests/attacks/test_round2.py:207: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round2.py:215: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:223: the v0.1 format has none of this
+SKIPPED [7] tests/attacks/test_round2.py:238: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round2.py:252: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:260: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:280: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:289: the v0.1 format has none of this
+SKIPPED [9] tests/attacks/test_round2.py:300: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:309: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:316: the v0.1 format has none of this
+SKIPPED [22] tests/attacks/test_round2.py:322: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:339: the v0.1 format has none of this
+SKIPPED [8] tests/attacks/test_round2.py:351: the v0.1 format has none of this
+SKIPPED [8] tests/attacks/test_round2.py:358: the v0.1 format has none of this
+SKIPPED [11] tests/attacks/test_round2.py:370: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round2.py:382: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:390: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:397: the v0.1 format has none of this
+SKIPPED [7] tests/attacks/test_round2.py:405: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:412: the v0.1 format has none of this
+SKIPPED [4] tests/attacks/test_round2.py:424: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:437: the v0.1 format has none of this
+SKIPPED [9] tests/attacks/test_round2.py:445: the v0.1 format has none of this
+SKIPPED [8] tests/attacks/test_round2.py:451: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:464: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:477: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:483: the v0.1 format has none of this
+SKIPPED [8] tests/attacks/test_round2.py:490: the v0.1 format has none of this
+SKIPPED [14] tests/attacks/test_round2.py:502: the v0.1 format has none of this
+SKIPPED [13] tests/attacks/test_round2.py:530: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:583: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:589: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:600: the v0.1 format has none of this
+SKIPPED [9] tests/attacks/test_round2.py:618: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round2.py:625: the v0.1 format has none of this
+SKIPPED [9] tests/attacks/test_round2.py:645: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:669: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round2.py:690: the v0.1 format has none of this
+203 skipped in 0.08s
+Tue Dec 29 14:24:35 UTC 2026
+##### round3 (published 0.1)
+Tue Dec 29 14:24:35 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 43%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 86%]
+ssssssssssssssssssssss                                                   [100%]
+=========================== short test summary info ============================
+SKIPPED [8] tests/attacks/test_round3.py:37: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:45: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:50: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round3.py:56: the v0.1 format has none of this
+SKIPPED [12] tests/attacks/test_round3.py:75: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:84: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:91: the v0.1 format has none of this
+SKIPPED [8] tests/attacks/test_round3.py:107: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:122: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round3.py:129: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round3.py:136: the v0.1 format has none of this
+SKIPPED [4] tests/attacks/test_round3.py:145: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:153: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:164: the v0.1 format has none of this
+SKIPPED [13] tests/attacks/test_round3.py:174: the v0.1 format has none of this
+SKIPPED [13] tests/attacks/test_round3.py:184: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round3.py:191: the v0.1 format has none of this
+SKIPPED [8] tests/attacks/test_round3.py:199: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:208: the v0.1 format has none of this
+SKIPPED [5] tests/attacks/test_round3.py:228: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:235: the v0.1 format has none of this
+SKIPPED [4] tests/attacks/test_round3.py:241: the v0.1 format has none of this
+SKIPPED [4] tests/attacks/test_round3.py:248: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round3.py:263: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:280: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:291: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round3.py:304: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:317: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:328: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:339: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:358: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:380: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:405: the v0.1 format has none of this
+SKIPPED [5] tests/attacks/test_round3.py:415: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:423: the v0.1 format has none of this
+SKIPPED [6] tests/attacks/test_round3.py:434: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:443: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:454: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:467: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round3.py:480: the v0.1 format has none of this
+SKIPPED [5] tests/attacks/test_round3.py:491: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:503: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:521: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:536: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:553: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round3.py:563: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round3.py:582: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:613: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:627: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:643: the v0.1 format has none of this
+SKIPPED [14] tests/attacks/test_round3.py:673: the v0.1 format has none of this
+SKIPPED [5] tests/attacks/test_round3.py:685: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:691: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:699: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round3.py:710: the v0.1 format has none of this
+166 skipped in 0.07s
+Tue Dec 29 14:24:36 UTC 2026
+##### round4 (published 0.1)
+Tue Dec 29 14:24:36 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 49%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 98%]
+ss                                                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [4] tests/attacks/test_round4.py:54: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:63: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:69: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:77: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:84: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:94: the v0.1 format has none of this
+SKIPPED [4] tests/attacks/test_round4.py:107: the v0.1 format has none of this
+SKIPPED [4] tests/attacks/test_round4.py:119: the v0.1 format has none of this
+SKIPPED [7] tests/attacks/test_round4.py:130: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:137: the v0.1 format has none of this
+SKIPPED [12] tests/attacks/test_round4.py:152: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round4.py:166: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round4.py:176: the v0.1 format has none of this
+SKIPPED [4] tests/attacks/test_round4.py:185: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:197: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:205: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:218: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round4.py:229: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:237: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round4.py:247: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:258: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:269: the v0.1 format has none of this
+SKIPPED [5] tests/attacks/test_round4.py:280: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:300: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:310: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:317: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:334: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:346: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:354: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:373: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:390: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:400: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round4.py:410: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round4.py:419: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:432: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round4.py:450: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:458: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:473: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:486: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:495: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:503: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round4.py:546: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:558: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:565: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:587: the v0.1 format has none of this
+SKIPPED [13] tests/attacks/test_round4.py:601: the v0.1 format has none of this
+SKIPPED [6] tests/attacks/test_round4.py:609: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:618: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:626: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round4.py:638: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:646: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:653: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:660: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round4.py:668: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:676: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:686: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:696: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:703: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:716: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round4.py:725: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:736: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:745: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round4.py:754: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:765: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:773: the v0.1 format has none of this
+SKIPPED [5] tests/attacks/test_round4.py:789: the v0.1 format has none of this
+SKIPPED [3] tests/attacks/test_round4.py:796: the v0.1 format has none of this
+SKIPPED [2] tests/attacks/test_round4.py:805: the v0.1 format has none of this
+SKIPPED [1] tests/attacks/test_round4.py:812: the v0.1 format has none of this
+146 skipped in 0.07s
+Tue Dec 29 14:24:36 UTC 2026
+##### mutants (published 0.1)
+Tue Dec 29 14:24:36 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  done_check.py
+DNP_KIT=/tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/v01
+.....FFFFFFFFFF.F.F.F.F.FFF.                                             [100%]
+=================================== FAILURES ===================================
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   FAIL        The checker's own test suite passes                           exit 1 != 0; rejected pattern '\\d+ (failed|error)' present
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 4   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   FAIL        The checker's own test suite passes                           exit 1 != 0; rejected patte...    The ticket-level fi
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+      exit 0
+      DNP-001   PASS        The checker's own test suite passes                           
+      DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+      DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+      DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+      DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+      PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+    assert False
+     +  where False = <function red at 0x7ff30f498a40>(exit 0\nDNP-001   PASS        The checker's own test suite passes                           \nDNP-002   PASS        A cl...    The ticket-level f
+     +    where <function red at 0x7ff30f498a40> = ci_sim.red
+17 failed, 11 passed in 5.71s
+Tue Dec 29 14:24:42 UTC 2026

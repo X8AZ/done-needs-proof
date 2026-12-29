@@ -135,6 +135,54 @@
         "find": "return (\"FAIL\", \"; \".join(problems)) if problems else (\"PASS\", \"\")",
         "replace": "return (\"FAIL\", \"broken on purpose\")"
       }
+    },
+    {
+      "id": "DNP-010",
+      "claim": "Of the 198 attack scripts reported in rounds 1 to 4, two still work on this checker: one that no checker can see (N1), and one that was counted as fixed because the PASS line now mentions the tests that were left out",
+      "cmd": "python tests/attacks/score.py",
+      "expect_all": [
+        "all: 198 scripts, hole present 2, gone 196, cannot judge 0",
+        "  exit 0: r1/empty-proof/rides-unrelated-suite",
+        "  exit 0: r4/empty-proof/pytest-settings-leave-tests-out-unmentioned"
+      ],
+      "tier": "slow",
+      "timeout": 14400,
+      "control": {
+        "file": "done_check.py",
+        "find": "return (\"FAIL\", \"; \".join(problems)) if problems else (\"PASS\", \"\")",
+        "replace": "return (\"PASS\", \"\")"
+      }
+    },
+    {
+      "id": "DNP-011",
+      "claim": "The checker can still be fooled: of ten changes that break the work, eight pass, seven of them against the words of P9; and of twelve honest claims, eleven pass",
+      "cmd": "python tests/attacks/score_probes.py",
+      "expect_all": [
+        "wrong work that passes: 8 of 10",
+        "honest claims that pass: 11 of 12"
+      ],
+      "tier": "slow",
+      "timeout": 14400,
+      "control": {
+        "file": "done_check.py",
+        "find": "return (\"FAIL\", \"; \".join(problems)) if problems else (\"PASS\", \"\")",
+        "replace": "return (\"PASS\", \"\")"
+      }
+    },
+    {
+      "id": "DNP-012",
+      "claim": "The checker grew from 4 functions in version 0.1 to 194, and still needs nothing outside Python's standard library",
+      "cmd": "python tests/attacks/score.py size",
+      "expect_all": [
+        "0.1: 4 functions, 0 dependencies outside the standard library",
+        "this version: 194 functions, 0 dependencies outside the standard library"
+      ],
+      "tier": "slow",
+      "control": {
+        "file": "done_check.py",
+        "find": "import argparse\n",
+        "replace": "import argparse\nimport numpy\n"
+      }
     }
   ]
 }

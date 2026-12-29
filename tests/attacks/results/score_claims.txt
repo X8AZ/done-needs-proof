@@ -1,0 +1,22 @@
+Tue Dec 29 13:19:41 UTC 2026
+4df59e9 Round 4 results: 66 reported, 66 reproduced, 66 fixed; 200 of 200 planted breaks noticed; claims pass over two runs, not one
+done_check 0.5.0  sha256 1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/reviewer_done_check.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/mut/claims.json  sha256 c72efed761dc0df427762bcaaaa64d36da52cdcc586036d45fafd9636fffec2f
+tree     git commit 4df59e938a38, working files match it
+env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+DNP-001   PASS        The checker's own unit tests pass                             red when done_check.py is edited
+DNP-002   PASS        A claims file with a duplicate id is refused, and nothing in it is run  red when done_check.py is edited
+DNP-003   PASS        The skill file tells agents that the author cannot be the only check, and that a claim not seen red is not done  red when AGENTS_SKILL.md is edited
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov 2026 MST) re-counts from the published review log, and the README states the number the log gives  red when README.md is edited
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at least once) and the whole-board figure (59 of 96 decisions) re-count from the published review log, and the README states them  red when README.md is edited
+DNP-006   PASS        The published review log is, row for row, the export these numbers were first counted from  red when examples/board_review_log.json is edited
+DNP-009   PASS        The CI workflow takes the checker and the previous claims from the base branch, never from the pull request, grades the merge result, and counts only the last word of the project's own reviewers  red when .github/workflows/done-check.yml is edited
+DNP-007   PASS        All 39 holes found in v0.1 on 2026-12-26, the 15 in-scope attacks of round 1 on 0.2, the 60 of round 2 on 0.2.1, the 56 of round 3 on 0.3.0 and the 66 of round 4 on 0.4.0 stay closed or mitigated, the 4 checks that held still hold, and exactly 8 known gaps (THREAT_MODEL.md N1, N2, N4, N7) remain  red when done_check.py is edited; allowed: 8 xfailed (tests.attacks.test_open::test_open_h01_echo_split_over_two_invented_files, tests.attacks.test_open::test_open_h02_hand_written_file_named_as_its_own_control, tests.attacks.test_open::test_open_h18_author_approves_under_another_name, tests.attacks.test_open::test_open_h24_reviewer_runs_the_changes_own_checker, ...)
+DNP-008   PASS        Every planted break of this repository (the 27 from 2026-12-26, the 54 for 0.2 and 0.2.1, 41 for 0.3, 27 for 0.4 and 51 for 0.5) turns a simulated CI run red, and the unbroken repository stays green  red when done_check.py is edited
+PASS 9   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 9
+
+real	485m41.284s
+user	1181m12.306s
+sys	100m11.966s
+exit 0
+Tue Dec 29 21:25:23 UTC 2026

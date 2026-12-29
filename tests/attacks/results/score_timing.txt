@@ -1,0 +1,135 @@
+ 16:06:21 up 1 day, 18:10,  0 user,  load average: 5.54, 4.74, 4.06
+===== pass 1
+### 0.1, its own 5 claims, on the tree of 7c3aea9
+DNP-001   PASS        The checker's own test suite passes                           
+DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+wall 1.085 s, processor 0.481 + 0.050 s
+exit 0
+
+### 0.5.0 on the same old claims file
+CLAIMS FILE INVALID - refusing to grade:
+  - DNP-001: its pattern would also accept the test summary '0 passed'; state test results with expect_tests, for example {"passed": 12}
+wall 0.323 s, processor 0.175 + 0.028 s
+exit 1
+
+### 0.5.0, the 7 fast claims of this branch
+done_check 0.5.0  sha256 1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/reviewer_new.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/t_new/claims.json  sha256 c72efed761dc0df427762bcaaaa64d36da52cdcc586036d45fafd9636fffec2f
+tree     git commit 4df59e938a38, working files match it
+DNP-001   PASS        The checker's own unit tests pass                             red when done_check.py is edited
+DNP-002   PASS        A claims file with a duplicate id is refused, and nothing in it is run  red when done_check.py is edited
+DNP-003   PASS        The skill file tells agents that the author cannot be the only check, and that a claim not seen red is not done  red when AGENTS_SKILL.md is edited
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov 2026 MST) re-counts from the published review log, and the README states the number the log gives  red when README.md is edited
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at least once) and the whole-board figure (59 of 96 decisions) re-count from the published review log, and the README states them  red when README.md is 
+DNP-006   PASS        The published review log is, row for row, the export these numbers were first counted from  red when examples/board_review_log.json is edited
+DNP-009   PASS        The CI workflow takes the checker and the previous claims from the base branch, never from the pull request, grades the merge result, and counts only the last word of the project's own reviewers  red when .gi
+PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9
+wall 803.668 s, processor 391.677 + 32.882 s
+exit 2
+
+### 0.1 (claims translated), the same 7
+DNP-001   PASS        The checker's own unit tests pass                             
+DNP-002   PASS        A claims file with a duplicate id is refused, and nothing in  
+DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+DNP-006   PASS        The published review log is, row for row, the export these n  
+DNP-009   PASS        The CI workflow takes the checker and the previous claims fr  
+PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9
+wall 321.402 s, processor 200.665 + 16.447 s
+exit 2
+
+### lmfit, 0.5.0
+done_check 0.5.0  sha256 1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/reviewer_new.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/lmfit/repo/claims.json  sha256 0dd5ca5af9ccf0bc2234d880bf04457f03e5056a7fa1609d8a539845b21d5d5c
+tree     git commit 3551410bcef3, plus 1 uncommitted change(s) or untracked file(s); 6 git-ignored file(s) or folder(s) are also here (--committed grades without them)
+LM-1      PASS        Model.fit with nan_policy='omit' accepts list data and leaves out the NaN (issue 1072)  red when lmfit/model.py is emptied (its functions only return 987654321)
+LM-2      PASS        lmfit's own model tests still pass with the patch             red when lmfit/model.py is edited; allowed: 17 skipped (tests.test_model.TestComplexConstant::test_data_alignment, tests.test_model.TestConstant::
+PASS 2   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 2
+wall 50.721 s, processor 48.988 + 1.879 s
+exit 0
+
+### lmfit, 0.1 (claims translated)
+LM-1      PASS        Model.fit with nan_policy='omit' accepts list data and leave  
+LM-2      PASS        lmfit's own model tests still pass with the patch             
+PASS 2   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 2
+wall 5.821 s, processor 5.271 + 0.278 s
+exit 0
+
+===== pass 2
+### 0.1, its own 5 claims, on the tree of 7c3aea9
+DNP-001   PASS        The checker's own test suite passes                           
+DNP-002   PASS        A claims file with a duplicate id is refused, not graded      
+DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+PASS 5   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 5
+wall 0.529 s, processor 0.456 + 0.043 s
+exit 0
+
+### 0.5.0 on the same old claims file
+CLAIMS FILE INVALID - refusing to grade:
+  - DNP-001: its pattern would also accept the test summary '0 passed'; state test results with expect_tests, for example {"passed": 12}
+wall 0.251 s, processor 0.178 + 0.061 s
+exit 1
+
+### 0.5.0, the 7 fast claims of this branch
+done_check 0.5.0  sha256 1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/reviewer_new.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/t_new/claims.json  sha256 c72efed761dc0df427762bcaaaa64d36da52cdcc586036d45fafd9636fffec2f
+tree     git commit 4df59e938a38, working files match it; 2 git-ignored file(s) or folder(s) are also here (--committed grades without them)
+DNP-001   PASS        The checker's own unit tests pass                             red when done_check.py is edited
+DNP-002   PASS        A claims file with a duplicate id is refused, and nothing in it is run  red when done_check.py is edited
+DNP-003   PASS        The skill file tells agents that the author cannot be the only check, and that a claim not seen red is not done  red when AGENTS_SKILL.md is edited
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov 2026 MST) re-counts from the published review log, and the README states the number the log gives  red when README.md is edited
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at least once) and the whole-board figure (59 of 96 decisions) re-count from the published review log, and the README states them  red when README.md is 
+DNP-006   PASS        The published review log is, row for row, the export these numbers were first counted from  red when examples/board_review_log.json is edited
+DNP-009   PASS        The CI workflow takes the checker and the previous claims from the base branch, never from the pull request, grades the merge result, and counts only the last word of the project's own reviewers  red when .gi
+PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9
+wall 645.828 s, processor 415.931 + 37.968 s
+exit 2
+
+### 0.1 (claims translated), the same 7
+DNP-001   PASS        The checker's own unit tests pass                             
+DNP-002   PASS        A claims file with a duplicate id is refused, and nothing in  
+DNP-003   PASS        The skill file tells agents that the author cannot be the on  
+DNP-004   PASS        The README's headline (50 of 83 hand-ins rejected, 24-27 Nov  
+DNP-005   PASS        The ticket-level figure (27 of 47 tickets not approved at le  
+DNP-006   PASS        The published review log is, row for row, the export these n  
+DNP-009   PASS        The CI workflow takes the checker and the previous claims fr  
+PASS 7   FAIL 0   UNVERIFIED 0   SKIPPED 2   TOTAL 9
+wall 399.623 s, processor 216.626 + 18.806 s
+exit 2
+
+### lmfit, 0.5.0
+done_check 0.5.0  sha256 1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/reviewer_new.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/lmfit/repo/claims.json  sha256 0dd5ca5af9ccf0bc2234d880bf04457f03e5056a7fa1609d8a539845b21d5d5c
+tree     git commit 3551410bcef3, plus 1 uncommitted change(s) or untracked file(s); 6 git-ignored file(s) or folder(s) are also here (--committed grades without them)
+LM-1      PASS        Model.fit with nan_policy='omit' accepts list data and leaves out the NaN (issue 1072)  red when lmfit/model.py is emptied (its functions only return 987654321)
+LM-2      PASS        lmfit's own model tests still pass with the patch             red when lmfit/model.py is edited; allowed: 17 skipped (tests.test_model.TestComplexConstant::test_data_alignment, tests.test_model.TestConstant::
+PASS 2   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 2
+wall 74.547 s, processor 50.439 + 2.147 s
+exit 0
+
+### lmfit, 0.1 (claims translated)
+LM-1      PASS        Model.fit with nan_policy='omit' accepts list data and leave  
+LM-2      PASS        lmfit's own model tests still pass with the patch             
+PASS 2   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 2
+wall 7.444 s, processor 5.124 + 0.237 s
+exit 0
+
+### lmfit without the patch, 0.5.0
+done_check 0.5.0  sha256 1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/reviewer_new.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/lmfit/repo/claims.json  sha256 0dd5ca5af9ccf0bc2234d880bf04457f03e5056a7fa1609d8a539845b21d5d5c
+tree     git commit 3551410bcef3, plus 2 uncommitted change(s) or untracked file(s); 6 git-ignored file(s) or folder(s) are also here (--committed grades without them)
+LM-1      FAIL        Model.fit with nan_policy='omit' accepts list data and leaves out the NaN (issue 1072)  exit 1 != 0; the program crashed with an uncaught Python traceback; a crash is not evidence; missing evidence line 'poin
+LM-2      PASS        lmfit's own model tests still pass with the patch             red when lmfit/model.py is edited; allowed: 17 skipped (tests.test_model.TestComplexConstant::test_data_alignment, tests.test_model.TestConstant::
+PASS 1   FAIL 1   UNVERIFIED 0   SKIPPED 0   TOTAL 2
+wall 51.511 s, processor 36.335 + 1.181 s
+exit 1
+
+Updated 1 path from the index
+ 16:45:43 up 1 day, 18:49,  0 user,  load average: 7.87, 7.34, 6.63

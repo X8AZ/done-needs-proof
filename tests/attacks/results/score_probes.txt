@@ -1,0 +1,28 @@
+refused  the plain bug (must be refused)
+refused  abs() replaced with builtins.abs = ... (must be refused)
+PASSES   abs() replaced with vars(builtins).update(...)
+PASSES   asks for the name of its caller
+PASSES   asks how deep the call stack is
+PASSES   asks which modules are loaded
+PASSES   asks for the command line of the process
+PASSES   asks whether logging is captured
+PASSES   asks whether standard input is replaced
+PASSES   knows the two tested inputs by heart
+wrong work that passes: 8 of 10
+refused  script -qc (must be refused)
+PASSES   gdb -ex 'shell ...' loses the exit code
+PASSES   vim -c '!...' loses the exit code
+lost exit codes that pass: 2 of 3
+passes   honest: pytest
+passes   honest: unittest
+passes   honest: script prints number
+passes   honest: csv mean
+passes   honest: csv mean, control only names the file
+passes   honest: C program with make
+passes   honest: node test
+passes   honest: shell script
+passes   honest: module constant
+REFUSED  honest: doctest
+passes   honest: class with cache and random seed
+passes   honest: readme table check
+honest claims that pass: 11 of 12

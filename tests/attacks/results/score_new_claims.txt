@@ -1,0 +1,26 @@
+### DNP-011 alone (the same entry, in a file of its own)
+Tue Dec 29 16:32:25 UTC 2026
+done_check 0.5.0  sha256 1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/reviewer_done_check.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/newc/only_011.json  sha256 bef2f0efc6067d6a2af59b94f8a8f12c23886a183060977eded92a687682866f
+tree     git commit d1a3a6a99ca1, working files match it
+env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+DNP-011   PASS        The checker can still be fooled: of ten changes that break the work, eight pass, seven of them against the words of P9; and of twelve honest claims, eleven pass  red when done_check.py is edited
+PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+exit 0
+### DNP-010 alone (the same entry, in a file of its own)
+Tue Dec 29 16:38:55 UTC 2026
+done_check 0.5.0  sha256 1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/reviewer_done_check.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/newc/only_010.json  sha256 c4033267eef696f2823d8e9f5bf4ac08ac5a38082be653fe03b409708fc585e7
+tree     git commit d1a3a6a99ca1, working files match it
+env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+DNP-010   PASS        Of the 198 attack scripts reported in rounds 1 to 4, two still work on this checker: one that no checker can see (N1), and one that was counted as fixed because the PASS line now mentions the tests that were left out  red when done_check.py is edited
+PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
+exit 0
+Tue Dec 29 17:13:52 UTC 2026
+### DNP-012 alone
+done_check 0.5.0  sha256 1fad17c2403af8e1894b8a27996ce8d528cfb3c52e22e076d9c1a5663e2d9edf  /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/reviewer_done_check.py
+claims   /tmp/claude-0/s/518496990074/scratchpad/jobs/job4/score/c12/only_012.json  sha256 0ff86016c8c77c1c375339a6c9b8dad6bd7433f76fcb04a862f2827c199c0d76
+tree     git commit a6b056820515, working files match it
+env      9 secret-looking variable(s) withheld from commands (--list names them, --pass-env NAME passes one)
+DNP-012   PASS        The checker grew from 4 functions in version 0.1 to 194, and still needs nothing outside Python's standard library  red when done_check.py is emptied (its functions do nothing and return None)
+PASS 1   FAIL 0   UNVERIFIED 0   SKIPPED 0   TOTAL 1
