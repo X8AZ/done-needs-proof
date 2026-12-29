@@ -51,3 +51,11 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 - **The bug of section 6 is left out here too**, in both arms, for the same reason (`results/stage0_haiku/left_out.queue.jsonl`).
   This was decided before any haiku run of stage 0.
 - Rates of the haiku runs are not looked at before that stage is complete.
+
+## 8. How one haiku run whose grading crashed twice is counted (29 December 2026, about 16:10 UTC)
+- **What:** machine 2 reported that for one haiku run of pydata__xarray-5ce69b2b99 (finished 2026-12-29T11:27:44Z) both graded test runs
+  ended early, with segmentation faults in a file library in the machine's log. The rig then counted the tests never reached as not passed.
+- **Rule, set before anyone looked at an outcome or an arm:** the saved patch is graded again, up to 5 times. The first graded
+  run that completes counts, whatever it says. If none completes, this bug's haiku runs are left out in both arms. The same rule holds for
+  any later run whose grading is cut short twice.
+- The original row is kept beside the new one.
