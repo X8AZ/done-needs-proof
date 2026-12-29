@@ -503,7 +503,8 @@ def test_a_report_that_cannot_be_replaced(tmp_path):
 @pytest.mark.skipif(not hasattr(os, "geteuid") or os.geteuid() != 0 or not shutil.which("setpriv"), reason="needs root and setpriv")
 def test_a_report_in_a_folder_that_cannot_be_written(tmp_path_factory):
     import tempfile
-    with tempfile.TemporaryDirectory() as tmp:
+    # (Not in TMPDIR: when a claim runs this test, that is a folder which only its owner may enter.)
+    with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         os.chmod(tmp, 0o755)
         from pathlib import Path
         tree = build(Path(tmp, "t"), GRID, [good(expect="total 5", control=CELLS)])
@@ -512,7 +513,7 @@ def test_a_report_in_a_folder_that_cannot_be_written(tmp_path_factory):
         subprocess.run(["chmod", "-R", "a+rX", tmp], check=True)
         shutil.copy(kit.CHECKER, tmp)
         p = subprocess.run(["setpriv", "--reuid", "65534", "--regid", "65534", "--clear-groups", "python3", "-I", tmp + "/done_check.py", "--claims", str(tree / "claims.json"),
-                            "--committed"], capture_output=True, text=True, cwd=tmp, env={**os.environ, "HOME": "/nonexistent"})
+                            "--committed"], capture_output=True, text=True, cwd=tmp, env={**os.environ, "HOME": "/nonexistent", "TMPDIR": "/tmp"})
         assert p.returncode == 2 and "REPORT NOT WRITTEN" in p.stdout and "not from this run" in p.stdout, p
 
 
