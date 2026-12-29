@@ -1,0 +1,89 @@
+{
+  "ran_at": "2026-12-29T00:08:18+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/redblackgraph_74/claims.json",
+    "sha256": "17fe27122d9727455bc2d34c8aa3571679ee529d2d5d70e4e6ad29855a57522c"
+  },
+  "tree": "git commit f0adfcb5f42e, plus 6 uncommitted change(s) or untracked file(s)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "REDBLACKGRAPH-74-1",
+      "claim": "redblackgraph 0.7.0's transitive_closure_squaring returns a matrix for the issue's cyclic graph and does not return within 20 s on a 32-vertex cycle; with patch.diff both raise CycleError, squaring rejects all 773 random graphs that Floyd-Warshall rejects, and the closures of 1227 random graphs without a cycle do not change",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with redblackgraph==0.7.0 --with numpy==2.6.0 --with scipy==1.18.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "FAIL issue's graph, squaring: no error, [[-1, 2, 4], [4, -1, 2], [2, 4, -1]]",
+        "FAIL ring of 32 vertices: still running after 20 s",
+        "FAIL 773 random graphs with a cycle: 773 not rejected",
+        "after the patch: exit 0",
+        "ok   issue's graph, squaring: CycleError",
+        "ok   ring of 32 vertices: CycleError",
+        "ok   773 random graphs with a cycle: 0 not rejected",
+        "ok   1227 random graphs without a cycle: 0 rejected, 0 differ from Floyd-Warshall",
+        "ok   stored zero that would close a cycle: no error, [[-1, 2], [0, -1]]"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    topological_sort(R)  # raises CycleError",
+        "replace": "+    R.sort_indices()"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ok   1227 random graphs without a cycle: 0 rejected, 0 differ from Floyd-Warshall\n       closures of the graphs without a cycle: sha256 5163781595de6a71\n  ok   stored zero that would close a cycle: no error, [[-1, 2], [0, -1]]\n  ok   2 x 3 matrix: ValueError",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+    topological_sort(R)  # raises CycleError' replaced by '+    R.sort_indices()' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 77.4
+    },
+    {
+      "id": "REDBLACKGRAPH-74-2",
+      "claim": "In the recorded runs of the project's whole test suite the only existing test id whose outcome changed is the one marked as an expected failure for this bug, whose mark the patch removes; none disappeared; the one new id is the added test (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 1165 passed, 0 failed, 82 skipped, 12 xfailed, 0 xpassed",
+        "after: 1167 passed, 0 failed, 82 skipped, 11 xfailed, 0 xpassed",
+        "ids whose outcome changed: 1 tests/avos/test_algebra_properties.py::test_cycles_are_rejected[sparse_squaring]",
+        "ids that disappeared: 0",
+        "new ids: tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_cycle_detection (passed)"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_simple_chain\": [\"passed\", \"passed\"]",
+        "replace": "\"tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_simple_chain\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "after: 1167 passed, 0 failed, 82 skipped, 11 xfailed, 0 xpassed\nids whose outcome changed: 1 tests/avos/test_algebra_properties.py::test_cycles_are_rejected[sparse_squaring]\nids that disappeared: 0\nnew ids: tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_cycle_detection (passed)",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_simple_chain\": [\"passed\", \"passed\"]' replaced by '\"tests/sparse/test_adaptive_closure.py::TestTransitiveClosureSquaring::test_simple_chain\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
+    }
+  ]
+}
