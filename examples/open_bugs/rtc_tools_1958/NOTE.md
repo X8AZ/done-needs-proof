@@ -43,11 +43,16 @@ one test are updated too.
 
 - **Parentheses stay in variable names**, unlike in row names. The first version replaced them too, and your test
   `test_lp_export_success` failed: it expects `initial_der(x)` in the file. HiGHS, Gurobi and CPLEX all read them.
-- Names with `'`, `"` or `#` are now written with `_` as well. The three solvers read those correctly before, so this
-  changes the file without fixing anything; it keeps to your list.
+- **Your choice: which characters to replace.** The issue offers two lists: the row-name list, which it says breaks a
+  test, or that list without `( ) ' " #`. The patch is in between: it leaves out only the parentheses. So names with
+  `'`, `"` or `#` are now written with `_`, although all three solvers read them correctly before. For the issue's
+  second list, change `"()"` to `"()'\"#"` in the patch: the 24 cases are then also right in all three solvers, and
+  `test_export_lp.py` and `test_constraint_names.py` pass.
 - With both `p q` and `p_q` in a model, the first one is written as `p_q` and the other as `p_q__d1`. The existing
   "Renamed ... LP variable names" log message now also covers replaced characters, but it lists only five examples.
-- `;` is not on your list. HiGHS cannot read a name that starts with it. The patch leaves that alone.
+- Some characters are not on your list, and the patch leaves them alone: HiGHS cannot read a name that starts with `;`,
+  CPLEX cannot read `p|q`, and a vertical tab or form feed still gives a wrong optimum in HiGHS. Gurobi cannot read a name of
+  400 characters.
 
 ## What this does not show
 
@@ -55,13 +60,16 @@ one test are updated too.
   not implemented.
 - Anything on Windows or macOS, or the reporter's CPLEX 12.8. The documentation was not built.
 - The Gurobi and CPLEX runs were done once by hand (`other_solvers.py`, output in `other_solvers.txt`).
-- We worked from a summary of the issue, not the page itself. The issue suggests a fix that we have not seen, so
-  compare the two.
+- The fix was written from a summary of the issue, without its suggested fix. The reviewer read that suggestion later,
+  also through a summary of the page.
+- The reviewer's 42 further names and models (binary, integer, path and ensemble variables among them) were run by hand:
+  `review_inputs.py` and `review_solvers.py`, output in `review_inputs.txt`. Right before and after: HiGHS 17 and 39,
+  Gurobi 18 and 39, CPLEX 32 and 40. The ones still wrong are those listed above.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. No person has reviewed it, and nothing
-has been sent to the project.
+An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. A second AI agent re-ran everything
+and corrected this note. No person has reviewed it, and nothing has been sent to the project.
 
 `CONTRIBUTING.md` allows AI tools if the contributor says which ones and what for, understands every change, has run the
 tests personally and writes their own replies. It says: "We do not accept pull requests that an AI agent opened on its

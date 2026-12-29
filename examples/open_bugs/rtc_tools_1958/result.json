@@ -96,5 +96,49 @@
     "';' is not in the project's list, and HiGHS cannot read a name that starts with it; not changed.",
     "One platform, one Python version for the suite. The documentation was not built."
   ],
-  "nothing_sent_upstream": true
+  "nothing_sent_upstream": true,
+  "review": {
+    "by": "a different Claude Opus 5.6 agent from the one that wrote the fix",
+    "date_utc": "2026-12-29",
+    "verdict": "corrected",
+    "why": "The patch is right and in the right place and was not changed. NOTE.md said the issue's suggested fix had not been seen; it offers two character lists, the patch matches neither exactly, and the maintainers have to choose. NOTE.md now says so.",
+    "already_fixed_upstream": "No, read through page summaries: the issue shows no comment or linked pull request; none of the 5 open pull requests (1972, 1970, 1961, 1905, 1899) is about this by title; a search for 1958 finds only 1955, merged before, about row names. master is still the recorded commit.",
+    "corrected": [
+      "NOTE.md: the issue's two options, the characters still unsafe, the extra inputs, who reviewed it.",
+      "review_inputs.py, review_solvers.py and review_inputs.txt were added; an empty lint cache was removed."
+    ],
+    "re_run": {
+      "where": "a fresh clone at the recorded commit, a fresh environment from uv.lock",
+      "reproduce.py": "exit 1 without the patch, exit 0 with it; --more 7 of 24 and 24 of 24",
+      "tests_before": {
+        "passed": 456,
+        "failed": 0,
+        "skipped": 76
+      },
+      "tests_after": {
+        "passed": 457,
+        "failed": 0,
+        "skipped": 76
+      },
+      "against_record": "every test id has the outcome in outcomes.json, in both runs",
+      "new_test_without_the_fix": "fails for both names"
+    },
+    "extra_inputs": {
+      "count": 42,
+      "scripts": "review_inputs.py, review_solvers.py; output in review_inputs.txt",
+      "right_before": {
+        "HiGHS": 17,
+        "Gurobi": 18,
+        "CPLEX": 32
+      },
+      "right_after": {
+        "HiGHS": 39,
+        "Gurobi": 39,
+        "CPLEX": 40
+      },
+      "still_wrong_after": "HiGHS: leading ';', vertical tab, form feed. Gurobi: vertical tab, form feed, a 400-character name. CPLEX: '|', form feed. None was right before the patch."
+    },
+    "second_option_of_the_issue": "With ( ) ' \" # all left out: 24 of 24 in HiGHS, Gurobi and CPLEX, and test_export_lp.py and test_constraint_names.py pass (60 tests). Run by hand, output not kept; the whole suite was not run on it.",
+    "other_callers": "_sanitize_var_names is called only by the LP export in collocated_integrated_optimization_problem.py; its names go only into the LP file and its messages, so nothing maps them back to model variables."
+  }
 }

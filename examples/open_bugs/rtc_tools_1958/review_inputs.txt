@@ -1,0 +1,177 @@
+HiGHS, before the patch
+FAIL binary 5.7615 None
+FAIL integer 5.7615 None
+FAIL path 40.1615 None
+FAIL path binary 61.7615 None
+FAIL tree ensemble 1.6845 -1.9155409874512583
+FAIL tree ensemble path 120.4845 None
+FAIL [' max'] 0.5615 None
+FAIL ['max '] 0.5615 None
+ok   [' _zero'] 0.5615 0.5614863375162471
+File appears to contain indicator constraints: cannot currently be handled by HiGHS
+FAIL ['+'] 0.5615 None
+FAIL ['   '] 0.5615 None
+FAIL ['1 2'] 0.5615 None
+FAIL ['inf low'] 0.5615 -0.6385136624837527
+FAIL ['e 5'] 0.5615 None
+FAIL ['2 x'] 0.5615 -0.6385136624837527
+FAIL ['(p q)'] 0.5615 -0.6385136624837527
+FAIL ['initial_der(p q)'] 0.5615 -0.6385136624837527
+FAIL ['p q', 'p_q', 'p_q__d1'] 7.3615 6.161486337516247
+FAIL ['free x', 'free'] 3.3615 None
+FAIL ['a b[0]'] 0.5615 -0.6385136624837527
+ok   ["'p"] 0.5615 0.5614863375162471
+ok   ['#p'] 0.5615 0.5614863375162471
+ok   ['"p"'] 0.5615 0.5614863375162471
+FAIL ['p:q'] 0.5615 None
+ok   ['p;q'] 0.5615 0.5614863375162471
+FAIL [';p'] 0.5615 None
+ok   ['p,q'] 0.5615 0.5614863375162471
+ok   ['p&q'] 0.5615 0.5614863375162471
+ok   ['p|q'] 0.5615 0.5614863375162471
+ok   ['p~q'] 0.5615 0.5614863375162471
+ok   ['p!q'] 0.5615 0.5614863375162471
+ok   ['p%q'] 0.5615 0.5614863375162471
+ok   ['p{q}'] 0.5615 0.5614863375162471
+ok   ['p@q'] 0.5615 0.5614863375162471
+ok   ['p$q'] 0.5615 0.5614863375162471
+ok   ['$p'] 0.5615 0.5614863375162471
+ok   ['p?q'] 0.5615 0.5614863375162471
+ok   ['p\xa0q'] 0.5615 0.5614863375162471
+FAIL ['p\x0bq'] 0.5615 -1.2385136624837527
+FAIL ['p\x0cq'] 0.5615 -1.2385136624837527
+FAIL ['pü q'] 0.5615 -0.6385136624837527
+FAIL ['very long name very long name very long name ver 0.5615 None
+17 of 42
+HiGHS, after the patch
+ok   binary 5.7615 5.7614863375162475
+ok   integer 5.7615 5.7614863375162475
+ok   path 40.1615 40.161486337516244
+ok   path binary 61.7615 61.761486337516246
+ok   tree ensemble 1.6845 1.6844590125487413
+ok   tree ensemble path 120.4845 120.48445901254873
+ok   [' max'] 0.5615 0.5614863375162471
+ok   ['max '] 0.5615 0.5614863375162471
+ok   [' _zero'] 0.5615 0.5614863375162471
+ok   ['+'] 0.5615 0.5614863375162471
+ok   ['   '] 0.5615 0.5614863375162471
+ok   ['1 2'] 0.5615 0.5614863375162471
+ok   ['inf low'] 0.5615 0.5614863375162471
+ok   ['e 5'] 0.5615 0.5614863375162471
+ok   ['2 x'] 0.5615 0.5614863375162471
+ok   ['(p q)'] 0.5615 0.5614863375162471
+ok   ['initial_der(p q)'] 0.5615 0.5614863375162471
+ok   ['p q', 'p_q', 'p_q__d1'] 7.3615 7.361486337516247
+ok   ['free x', 'free'] 3.3615 3.361486337516247
+ok   ['a b[0]'] 0.5615 0.5614863375162471
+ok   ["'p"] 0.5615 0.5614863375162471
+ok   ['#p'] 0.5615 0.5614863375162471
+ok   ['"p"'] 0.5615 0.5614863375162471
+ok   ['p:q'] 0.5615 0.5614863375162471
+ok   ['p;q'] 0.5615 0.5614863375162471
+FAIL [';p'] 0.5615 None
+ok   ['p,q'] 0.5615 0.5614863375162471
+ok   ['p&q'] 0.5615 0.5614863375162471
+ok   ['p|q'] 0.5615 0.5614863375162471
+ok   ['p~q'] 0.5615 0.5614863375162471
+ok   ['p!q'] 0.5615 0.5614863375162471
+ok   ['p%q'] 0.5615 0.5614863375162471
+ok   ['p{q}'] 0.5615 0.5614863375162471
+ok   ['p@q'] 0.5615 0.5614863375162471
+ok   ['p$q'] 0.5615 0.5614863375162471
+ok   ['$p'] 0.5615 0.5614863375162471
+ok   ['p?q'] 0.5615 0.5614863375162471
+ok   ['p\xa0q'] 0.5615 0.5614863375162471
+FAIL ['p\x0bq'] 0.5615 -1.2385136624837527
+FAIL ['p\x0cq'] 0.5615 -1.2385136624837527
+ok   ['pü q'] 0.5615 0.5614863375162471
+ok   ['very long name very long name very long name ver 0.5615 0.5614863375162471
+39 of 42
+Gurobi 14.0.0, then CPLEX 22.2, before the patch
+binary BAD(Unable to read file) BAD(1.5614863375162482)
+integer BAD(Unable to read file) BAD(CPLEX Error  1607: Line 2: Expected '+' or '-)
+path BAD(Unable to read file) ok
+path binary BAD(Unable to read file) BAD(CPLEX Error  1607: Line 2: Expected '+' or '-)
+tree ensemble BAD(Unable to read file) ok
+tree ensemble path BAD(Unable to read file) ok
+[' max'] BAD(Unable to read file) ok
+['max '] BAD(Unable to read file) ok
+[' _zero'] ok ok
+['+'] BAD(Unable to read file) BAD(CPLEX Error  1434: Line 2: Couldn't convert ')
+['   '] BAD(Unable to read file) BAD(CPLEX Error  1616: Line 50: Expected identifi)
+['1 2'] BAD(Unable to read file) ok
+['inf low'] BAD(Unable to read file) ok
+['e 5'] BAD(Unable to read file) BAD(CPLEX Error  1616: Line 50: Expected identifi)
+['2 x'] BAD(Unable to read file) ok
+['(p q)'] BAD(Unable to read file) ok
+['initial_der(p q)'] BAD(Unable to read file) ok
+['p q', 'p_q', 'p_q__d1'] BAD(Unable to read file) ok
+['free x', 'free'] BAD(Unable to read file) ok
+['a b[0]'] BAD(Unable to read file) ok
+["'p"] ok ok
+['#p'] ok ok
+['"p"'] ok ok
+['p:q'] BAD(Unable to read file) BAD(CPLEX Error  1607: Line 2: Expected '+' or '-)
+['p;q'] ok ok
+[';p'] ok ok
+['p,q'] ok ok
+['p&q'] ok ok
+['p|q'] ok BAD(CPLEX Error  1607: Line 2: Expected '+' or '-)
+['p~q'] ok ok
+['p!q'] ok ok
+['p%q'] ok ok
+['p{q}'] ok ok
+['p@q'] ok ok
+['p$q'] ok ok
+['$p'] ok ok
+['p?q'] ok ok
+['p\xa0q'] ok ok
+['p\x0bq'] BAD(Unable to read file) ok
+['p\x0cq'] BAD(Unable to read file) BAD(-1.2385136624837516)
+['pü q'] BAD(Unable to read file) ok
+['very long name very long name very long name ver BAD(Unable to read file) BAD(CPLEX Error  1607: Line 3: Expected '+' or '-)
+right: Gurobi 18 CPLEX 32 of 42
+Gurobi 14.0.0, then CPLEX 22.2, after the patch
+binary ok ok
+integer ok ok
+path ok ok
+path binary ok ok
+tree ensemble ok ok
+tree ensemble path ok ok
+[' max'] ok ok
+['max '] ok ok
+[' _zero'] ok ok
+['+'] ok ok
+['   '] ok ok
+['1 2'] ok ok
+['inf low'] ok ok
+['e 5'] ok ok
+['2 x'] ok ok
+['(p q)'] ok ok
+['initial_der(p q)'] ok ok
+['p q', 'p_q', 'p_q__d1'] ok ok
+['free x', 'free'] ok ok
+['a b[0]'] ok ok
+["'p"] ok ok
+['#p'] ok ok
+['"p"'] ok ok
+['p:q'] ok ok
+['p;q'] ok ok
+[';p'] ok ok
+['p,q'] ok ok
+['p&q'] ok ok
+['p|q'] ok BAD(CPLEX Error  1607: Line 2: Expected '+' or '-)
+['p~q'] ok ok
+['p!q'] ok ok
+['p%q'] ok ok
+['p{q}'] ok ok
+['p@q'] ok ok
+['p$q'] ok ok
+['$p'] ok ok
+['p?q'] ok ok
+['p\xa0q'] ok ok
+['p\x0bq'] BAD(Unable to read file) ok
+['p\x0cq'] BAD(Unable to read file) BAD(-1.2385136624837516)
+['pü q'] ok ok
+['very long name very long name very long name ver BAD(Unable to read file) ok
+right: Gurobi 39 CPLEX 40 of 42
