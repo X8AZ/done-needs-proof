@@ -11,7 +11,7 @@ or name a block explorer.
 - **Checked memory.** Short lessons for the next session. A lesson counts as a fact only after somebody other than its author
   has checked it.
 - **Sealed blind votes.** Several AI judges each lock a vote on the same thing before they can see the others; then all are opened, and others can check
-  that no vote was changed, dropped or copied. How it works and what it cannot stop is in [VOTES.md](VOTES.md); see it with `python3 -m vault vote tour`.
+  that no locked vote was changed or copied. How it works and what it cannot stop is in [VOTES.md](VOTES.md); see it with `python3 -m vault vote tour`.
 
 A small **connector** (a local MCP server) lets the agent use the first three; each judge in a vote has one of its own. It has no wallet, no key to money, no way to spend, and no way to
 send a stamp.
@@ -62,7 +62,11 @@ python3 -m vault tour
   another alphabet. Words that were changed so that the eye sees it, such as "all tests are fine" for "all tests pass", count as others.
 - **Long lines on a screen.** Text that somebody wrote stands in quotation marks. A line with such text is broken at the width of your screen, and each further line
   begins with `  | `, so nobody can make their text look like a line of ours. In a pipe or a file the width is 80, or what `COLUMNS` says; in a window
-  narrower than that, look for the mark. Signs that look like a blank are shown as a blank.
+  narrower than that, look for the mark. Signs that look like a blank are shown as a blank. The one exception is a file that a judge in a blind vote has to read: it is shown
+  unbroken between two lines that nobody can guess, with a mark for each hidden sign.
+- **No links in a vault.** If anything inside the vault folder is a link to another place, every command stops with exit code 1, because somebody could swap what is there. If you had moved a part
+  such as `store/` to another disk with a link, move the whole vault instead: the vault folder itself may be a link.
+- **A program that does not answer.** If you need more than two minutes to type the passphrase of a key, the command stops with exit code 2. Nothing is damaged; run it again.
 - **Two names, one person.** An author who also has a trusted checker's key under another name is not noticed.
 - **Two different claims with one number.** Somebody with a shell can seal two claims under one number and give each to another person. The owner's
   `claim list` shows it. A reader with one file cannot see it, and `claim check` says so. Readers can compare the fingerprints.
@@ -125,7 +129,7 @@ printf 'building\nDB_PASSWORD=blue-Lamp-42\ndone, 12 tests pass\n' > /tmp/try/lo
 python3 -m vault scan /tmp/try/log.txt           # what would be removed
 python3 -m vault add /tmp/try/log.txt            # locks it; prints the session's id
 python3 -m vault list
-ID=$(python3 -m vault list | cut -d' ' -f1)
+ID=$(COLUMNS=999 python3 -m vault list | cut -d' ' -f1)     # COLUMNS: so that a long path is not broken into a second line
 echo 'one more line' >> /tmp/try/log.txt
 python3 -m vault close $ID                       # locks the rest
 python3 -m vault read $ID                        # the password is gone
@@ -143,7 +147,7 @@ A "done", with a checker of your own:
 ```
 printf 'working\n12 tests pass\n' > /tmp/try/log2.txt
 python3 -m vault add /tmp/try/log2.txt
-S=$(python3 -m vault list | tail -1 | cut -d' ' -f1)
+S=$(COLUMNS=999 python3 -m vault list | tail -1 | cut -d' ' -f1)
 python3 -m vault done "All 12 tests pass: pytest -q" --author my-agent --session $S --commit 4b825dc642cb6eb9a060e54bf8d69288fbee4904
 python3 -m vault claim verify 1                  # Verdict: NONE YET
 ssh-keygen -q -t ed25519 -N '' -f /tmp/try/amy
