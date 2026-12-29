@@ -1,0 +1,88 @@
+diff --git a/doc/examples/optimization/debugging.rst b/doc/examples/optimization/debugging.rst
+index cd130f5..c5feb7a 100644
+--- a/doc/examples/optimization/debugging.rst
++++ b/doc/examples/optimization/debugging.rst
+@@ -88,7 +88,9 @@ does not make the problem infeasible. Keep the ``-Inf`` if you edit the file by
+ Variable and row names that an LP reader would misread get a ``_`` prefix in the file:
+ section keywords such as ``max``, names starting with ``inf``, ``nan``, a digit or a period,
+ and names starting with ``e`` or ``E`` followed by a digit, another ``e`` or ``E``, or nothing
+-(``e``, ``e5``, ``eels``). In row names, characters that LP readers reject become ``_``.
++(``e``, ``e5``, ``eels``). Characters that LP readers reject, such as spaces and operators,
++become ``_``. In variable names, ``[`` and ``]`` become ``_I`` and ``I_`` instead, and
++parentheses stay, as in ``initial_der(x)``.
+ 
+ Names that end up equal get a suffix, separately among the variables and among the rows: the
+ first keeps its spelling, and later ones get ``__d1``, ``__d2``, and so on. A name that got no
+diff --git a/src/rtctools/_internal/casadi_to_lp.py b/src/rtctools/_internal/casadi_to_lp.py
+index dd450bc..31ae580 100644
+--- a/src/rtctools/_internal/casadi_to_lp.py
++++ b/src/rtctools/_internal/casadi_to_lp.py
+@@ -23,6 +23,11 @@ LP_ZERO_VAR = "__zero"
+ # Characters LP readers reject in names; a backslash would start a comment
+ _LP_FORBIDDEN_NAME_CHARS = str.maketrans(dict.fromkeys(" \t\r\n\\:+-*/^<>=()[]'\"#", "_"))
+ 
++# Variable names keep their parentheses: every differentiated state x has an "initial_der(x)"
++_LP_FORBIDDEN_VAR_NAME_CHARS = {
++    char: new for char, new in _LP_FORBIDDEN_NAME_CHARS.items() if chr(char) not in "()"
++}
++
+ # Section keywords (case-insensitive) that HiGHS or CPLEX do not read as a name.
+ _LP_KEYWORDS = frozenset(
+     "bin binaries binary bound bounds end free gen general generals integer integers max "
+@@ -379,8 +384,9 @@ def _sanitize_var_names(
+     integrated states or scalar parameters receive no ``__t`` suffix.
+ 
+     Square brackets in names are replaced with ``_I`` / ``I_`` because CPLEX does
+-    not accept ``[`` or ``]`` in LP variable names. Names an LP reader would misread get a
+-    ``_`` prefix (see ``_lp_safe_name``); names that end up equal get a ``__d{n}`` suffix.
++    not accept ``[`` or ``]`` in LP variable names. Other characters LP readers reject,
++    except parentheses, become ``_``. Names an LP reader would misread get a ``_`` prefix (see
++    ``_lp_safe_name``); names that end up equal get a ``__d{n}`` suffix.
+ 
+     Args:
+         indices_per_member: Per-member mapping from variable name to its slot indices
+@@ -425,7 +431,8 @@ def _sanitize_var_names(
+     arr = np.char.replace(arr, "[", "_I")
+     arr = np.char.replace(arr, "]", "I_")
+     names = arr.tolist()
+-    result = _lp_unique_safe_names(names, {LP_ZERO_VAR})
++    safe_names = [n.translate(_LP_FORBIDDEN_VAR_NAME_CHARS) for n in names]
++    result = _lp_unique_safe_names(safe_names, {LP_ZERO_VAR})
+     renamed = [(a, b) for a, b in zip(names, result, strict=True) if a != b]
+     if renamed:
+         logger.info(
+diff --git a/tests/optimization/test_export_lp.py b/tests/optimization/test_export_lp.py
+index a118a39..9cb73f7 100644
+--- a/tests/optimization/test_export_lp.py
++++ b/tests/optimization/test_export_lp.py
+@@ -1012,6 +1012,30 @@ class TestLPRoundTrip(unittest.TestCase):
+         self.assertEqual(status, "Optimal")
+         self.assertEqual(objective, 3.0)
+ 
++    def test_variable_names_with_space_or_operator(self):
++        for name in ("p q", "p+q"):
++
++            class Model(HiGHSLinearModel):
++                symbol = ca.MX.sym(name)
++
++                @property
++                def extra_variables(self):
++                    return [*super().extra_variables, self.symbol]
++
++                def bounds(self):
++                    return {**super().bounds(), self.symbol.name(): (1.0, 2.0)}
++
++                def constraints(self, ensemble_member):
++                    extra = self.extra_variable(self.symbol.name(), ensemble_member)
++                    return [*super().constraints(ensemble_member), (extra, 1.5, np.inf)]
++
++                def objective(self, ensemble_member):
++                    extra = self.extra_variable(self.symbol.name(), ensemble_member)
++                    return super().objective(ensemble_member) + 3.0 * extra
++
++            with self.subTest(name=name):
++                self.assert_round_trip(Model)
++
+     def test_control_tree(self):
+         self.assert_round_trip(HiGHSControlTreeModel)
+ 

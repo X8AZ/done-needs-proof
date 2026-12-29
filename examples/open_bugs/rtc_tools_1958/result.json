@@ -1,0 +1,100 @@
+{
+  "_what": "One open bug fixed by the method in examples/lmfit_1072. Counts re-count from outcomes.json with compare.py.",
+  "run_dates_utc": "2026-12-29",
+  "repo": "https://github.com/rtc-tools/rtc-tools",
+  "licence": "LGPL-3.0",
+  "commit": "8430a859bfc1e4a735240319fcd9581365b8b235",
+  "commit_date": "2026-12-22T16:22:24+01:00",
+  "branch": "master (the default branch)",
+  "issue": {
+    "id": "rtc-tools/rtc-tools#1958",
+    "title": "LP export: spaces or operators in variable names can give wrong results",
+    "opened": "2026-11-26",
+    "source_read": "the row in ../candidates_2.jsonl, a page-reading model's summary with the reporter's script; the issue page itself was not opened. The row says the issue suggests a fix; the suggestion was not in the row and was not seen."
+  },
+  "contamination_controls": [
+    "No pull request, comment or search for a fix was opened.",
+    "tests/ was moved out of the working copy before any code was read, and put back once the first version of the fix was written. The baseline ran in a separate copy, showing only its totals. The report's script imports a model class from the tests; it was used by name only."
+  ],
+  "first_attempt": "The first version also replaced parentheses in variable names, as the project does for row names. It made TestExportLP::test_lp_export_success fail, which expects 'initial_der(x)' in the file. The fix was changed to keep parentheses; no existing test was changed. So the final version was written after seeing that test.",
+  "reproduced": "Yes, with the report's numbers for HiGHS: 'p q' 2.26 instead of 3.26, 'p+q' does not load. The report's Gurobi and CPLEX results for 'p+q' (right in Gurobi, 0.26 in CPLEX) and the failure of 'p q' in Gurobi also come out the same, on newer versions.",
+  "cause": "_sanitize_var_names in casadi_to_lp.py replaces only square brackets in variable names. Row names already have every character LP readers reject replaced (_sanitize_lp_name). A space splits one name into two variables; an operator splits the term.",
+  "patch": {
+    "diff": "patch.diff",
+    "code": "src/rtctools/_internal/casadi_to_lp.py: 10 lines added, 3 removed (docstring included)",
+    "docs": "doc/examples/optimization/debugging.rst: 3 lines added, 1 removed",
+    "test": "tests/optimization/test_export_lp.py: 24 lines, one test, two names"
+  },
+  "environments": {
+    "python3.13 casadi3.8.1": {
+      "python": "3.13.18, Linux x86_64",
+      "install": "uv sync --frozen --no-default-groups --group tests --extra all --python 3.13 (the project's uv.lock)",
+      "packages": [
+        "antlr4-python3-runtime==4.13.2",
+        "cachetools==6.0.0",
+        "casadi==3.8.1",
+        "certifi==2026.10.19",
+        "cftime==1.6.6.1",
+        "chardet==5.2.0",
+        "colorama==0.4.6",
+        "coverage==7.8.2",
+        "defusedxml==0.7.1",
+        "distlib==0.4.4",
+        "filelock==4.3.0",
+        "highspy==1.14.0",
+        "iniconfig==2.1.0",
+        "netcdf4==1.7.2",
+        "numpy==2.5.4",
+        "packaging==26.3",
+        "platformdirs==4.13.5",
+        "pluggy==1.6.0",
+        "pygments==2.20.0",
+        "pymoca==0.9.3",
+        "pyproject-api==1.9.1",
+        "pytest==9.0.3",
+        "pytest-cov==6.1.1",
+        "python-discovery==1.6.1",
+        "rtc-tools-channel-flow==1.5.0",
+        "rtc-tools-standard-library==0.1.2",
+        "scipy==1.18.1",
+        "tox==4.26.0",
+        "tox-uv==1.28.0",
+        "uv==0.13.4",
+        "virtualenv==21.14.13"
+      ]
+    }
+  },
+  "suite": {
+    "command": "PYTHONPATH=$PWD/src:$PWD OMP_NUM_THREADS=1 python -m pytest -q -p no:cacheprovider --junitxml=FILE tests",
+    "scope": "the project's whole suite in one process. Two copies of the commit; only patch.diff differs.",
+    "baseline": {
+      "passed": 456,
+      "failed": 0,
+      "skipped": 76
+    },
+    "after": {
+      "passed": 457,
+      "failed": 0,
+      "skipped": 76
+    },
+    "ids_whose_outcome_changed": 0,
+    "ids_that_disappeared": 0,
+    "new_ids": [
+      "tests.optimization.test_export_lp.TestLPRoundTrip::test_variable_names_with_space_or_operator"
+    ],
+    "regressions": 0,
+    "skipped_why": "74 need OpenModelica (OMC_VERSION is not set), one needs Python 3.15, one is marked not implemented by the project; the same 76 before and after"
+  },
+  "new_tests_without_the_fix": "fails for both names: 2.26 instead of 3.26 for 'p q', an empty model for 'p+q'",
+  "wider_checks": {
+    "reproduce.py --more": "24 cases in HiGHS 1.14.0, 7 right before, 24 after; claim 2 of claims.json",
+    "other_solvers.py": "the same 24 files in Gurobi 14.0.0 (15 right before, 24 after) and CPLEX 22.2.0.0 (12 before, 24 after), Python 3.12, pip packages; output in other_solvers.txt. Case numbers there follow the order of reproduce.py --more. Run by hand; not in claims.json."
+  },
+  "style": "ruff 0.14.6 (the version in .pre-commit-config.yaml) check and format on src and tests: nothing reported",
+  "limits": [
+    "The 76 skipped tests check nothing here.",
+    "';' is not in the project's list, and HiGHS cannot read a name that starts with it; not changed.",
+    "One platform, one Python version for the suite. The documentation was not built."
+  ],
+  "nothing_sent_upstream": true
+}

@@ -1,0 +1,8 @@
+before the patch
+gurobi 15 of 24 right; not: [(0, 'GurobiError: Unable to read file'), (1, 'GurobiError: Unable to read file'), (2, 'GurobiError: Unable to read file'), (3, 'GurobiError: Unable to read file'), (4, 'GurobiError: Unable to read file'), (5, 'GurobiError: Unable to read file'), (10, 'GurobiError: Unable to read file'), (21, 'GurobiError: Unable to read file'), (22, 'GurobiError: Unable to read file')]
+cplex 12 of 24 right; not: [(2, -1.2385136624837516), (3, "CplexSolverError: CPLEX Error  1608: Line 51: Expected '+','-' or se"), (4, 1.7614863375162484), (5, "CplexSolverError: CPLEX Error  1607: Line 2: Expected '+' or '-', fo"), (6, 0.2614863375162484), (8, "CplexSolverError: CPLEX Error  1607: Line 2: Expected '+' or '-', fo"), (9, "CplexSolverError: CPLEX Error  1607: Line 2: Expected '+' or '-', fo"), (10, "CplexSolverError: CPLEX Error  1607: Line 2: Expected '+' or '-', fo"), (11, 'CplexSolverError: CPLEX Error  1603: Line 2: RHS sense in objective.'), (12, 'CplexSolverError: CPLEX Error  1603: Line 2: RHS sense in objective.'), (13, 'CplexSolverError: CPLEX Error  1603: Line 2: RHS sense in objective.'), (23, 9.961486337516249)]
+(14, 0, 0) 22.2.0.0
+after the patch
+gurobi 24 of 24 right; not: []
+cplex 24 of 24 right; not: []
+(14, 0, 0) 22.2.0.0

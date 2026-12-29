@@ -1,0 +1,56 @@
+{
+  "claims": [
+    {
+      "id": "RTC-TOOLS-1958-1",
+      "claim": "At commit 8430a859bfc1 HiGHS reads the exported file of the report's example as a different problem for \"p q\" (2.2615 instead of 3.2615) and cannot read it for \"p+q\"; with patch.diff it finds 3.2615 for both",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with casadi==3.8.1 --with highspy==1.14.0 --with numpy==2.5.4 --with scipy==1.18.1 --with pymoca==0.9.3 --with rtc-tools-channel-flow==1.5.0 --with rtc-tools-standard-library==0.1.2 --with defusedxml==0.7.1 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "  FAIL 'p q': RTC-Tools 3.2615, HiGHS Optimal 2.2615; written as 'p q'",
+        "  FAIL 'p+q': RTC-Tools 3.2615, HiGHS cannot read the file; written as 'p+q'",
+        "after the patch: exit 0",
+        "  ok   'p q': RTC-Tools 3.2615, HiGHS Optimal 3.2615; written as 'p_q'",
+        "  ok   'p+q': RTC-Tools 3.2615, HiGHS Optimal 3.2615; written as 'p_q'"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "+    safe_names = [n.translate(_LP_FORBIDDEN_VAR_NAME_CHARS) for n in names]",
+        "replace": "+    safe_names = [n.replace('+', '_') for n in names]"
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "RTC-TOOLS-1958-2",
+      "claim": "With each of the 21 characters the project replaces in row names, and with three pairs of names that end up equal, HiGHS finds the right optimum in 7 of 24 cases before the patch and 24 of 24 after; parentheses stay",
+      "cmd": "uv run --quiet --no-project --python 3.13 --with casadi==3.8.1 --with highspy==1.14.0 --with numpy==2.5.4 --with scipy==1.18.1 --with pymoca==0.9.3 --with rtc-tools-channel-flow==1.5.0 --with rtc-tools-standard-library==0.1.2 --with defusedxml==0.7.1 python check_patch.py --more",
+      "expect_all": [
+        "  7 of 24 right",
+        "  24 of 24 right",
+        "  ok   'p(q': RTC-Tools 3.2615, HiGHS Optimal 3.2615; written as 'p(q'",
+        "  ok   'p q', 'p_q': RTC-Tools 9.6615, HiGHS Optimal 9.6615; written as 'p_q + 4 p_q__d1'"
+      ],
+      "timeout": 600,
+      "control": {
+        "file": "patch.diff",
+        "find": "if chr(char) not in \"()\"",
+        "replace": "if chr(char) not in \"():\""
+      },
+      "author": "Claude Opus 5.6"
+    },
+    {
+      "id": "RTC-TOOLS-1958-3",
+      "claim": "In the recorded runs of the project's whole test suite no test id changed outcome or disappeared (this recounts the record, it does not re-run the suite)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "python3.13 casadi3.8.1: 456 / 0 / 76 / 0 before, 457 / 0 / 76 / 0 after, 0 changed or gone"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"tests.data.test_csv.TestCSV::test_comma_separated\": [\"passed\", \"passed\"]",
+        "replace": "\"tests.data.test_csv.TestCSV::test_comma_separated\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6"
+    }
+  ]
+}
