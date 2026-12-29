@@ -1,0 +1,116 @@
+{
+  "ran_at": "2026-12-29T01:52:54+00:00",
+  "checker": {
+    "version": "0.2",
+    "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
+    "path": "/home/user/wt/job9-fixes/done_check.py"
+  },
+  "claims_file": {
+    "path": "/home/user/wt/job9-fixes/examples/open_bugs/vayesta_225/claims.json",
+    "sha256": "2fe49f16fd75642256c9d49cc1f0172a815dde041b81cb5073bd21c47aff5300"
+  },
+  "tree": "a clean export of the last commit (--committed)",
+  "baseline": null,
+  "approved_by": [],
+  "removed_with_approval": [],
+  "total": 2,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "skipped_ids": [],
+  "results": [
+    {
+      "id": "VAYESTA-225-1",
+      "claim": "At commit 75bcb19 kernel_moms ignores alpha in the restricted and unrestricted classes, and direct_AC_integration, its only caller with alpha, stops with a ValueError; with patch.diff applied the moments equal dense matrices at every alpha tried and the integral gives the expected energy",
+      "cmd": "uv run --quiet --no-project --python 3.12 --with pyscf==2.15.1 --with numpy==2.4.6 --with scipy==1.18.1 --with h5py==3.16.0 --with cvxpy==1.8.1 --with threadpoolctl==3.8.0 python check_patch.py",
+      "expect_all": [
+        "before the patch: exit 1",
+        "before: the report's script: moments identical for alpha=0.5 and alpha=1.0: True",
+        "before: HF, dRPA class, alpha=0.5: WRONG, largest difference 51",
+        "before: HF, general class, alpha=0.5: WRONG, largest difference 51",
+        "before: OH radical, UHF, alpha=0.5: WRONG, largest difference 27",
+        "before: HF, low-rank kernel, alpha=0.5: WRONG, largest difference 81",
+        "before: HF, negative CDERIs, alpha=0.5: WRONG, largest difference 51",
+        "before: HF, dRPA class, direct_AC_integration: ValueError: setting an array element with a sequence. The",
+        "before: HF, general class, direct_AC_integration: ValueError: setting an array element with a sequence. The",
+        "before: OH radical, UHF, direct_AC_integration: ValueError: setting an array element with a sequence. The",
+        "before: HF, low-rank kernel, direct_AC_integration: ValueError: setting an array element with a sequence. The",
+        "after the patch: exit 0",
+        "after: the report's script: moments identical for alpha=0.5 and alpha=1.0: False",
+        "after: HF, dRPA class, alpha=0.01: ok",
+        "after: HF, dRPA class, alpha=0.1: ok",
+        "after: HF, dRPA class, alpha=0.5: ok",
+        "after: HF, dRPA class, alpha=1.0: ok",
+        "after: HF, general class, alpha=0.01: ok",
+        "after: HF, general class, alpha=0.1: ok",
+        "after: HF, general class, alpha=0.5: ok",
+        "after: HF, general class, alpha=1.0: ok",
+        "after: OH radical, UHF, alpha=0.01: ok",
+        "after: OH radical, UHF, alpha=0.1: ok",
+        "after: OH radical, UHF, alpha=0.5: ok",
+        "after: OH radical, UHF, alpha=1.0: ok",
+        "after: HF, low-rank kernel, alpha=0.01: ok",
+        "after: HF, low-rank kernel, alpha=0.1: ok",
+        "after: HF, low-rank kernel, alpha=0.5: ok",
+        "after: HF, low-rank kernel, alpha=1.0: ok",
+        "after: HF, negative CDERIs, alpha=0.01: ok",
+        "after: HF, negative CDERIs, alpha=0.1: ok",
+        "after: HF, negative CDERIs, alpha=0.5: ok",
+        "after: HF, negative CDERIs, alpha=1.0: ok",
+        "after: HF, dRPA class, direct_AC_integration: ok",
+        "after: HF, general class, direct_AC_integration: ok",
+        "after: OH radical, UHF, direct_AC_integration: ok",
+        "after: HF, low-rank kernel, direct_AC_integration: ok"
+      ],
+      "timeout": 1200,
+      "control": {
+        "file": "patch.diff",
+        "find": "+        ri_decomps = self.get_compressed_MP(alpha)\n         ri_mp, ri_apb, ri_amb = ri_decomps\n         # First need to calculate zeroth moment.\n",
+        "replace": "+        ri_decomps = self.get_compressed_MP()\n         ri_mp, ri_apb, ri_amb = ri_decomps\n         # First need to calculate zeroth moment.\n"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  after: HF, negative CDERIs, alpha=0.5: ok\n  after: HF, negative CDERIs, alpha=1.0: ok\n  after: known limit, HF, general class, kernel_moms, alpha=0: IndexError\n  after: known limit, HF, general class, _kernel_mom0, alpha=0: IndexError",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'+        ri_decomps = self.get_compressed_MP(alpha)\\n         ri_mp, ri_apb, ri_amb = ri_decomps\\n         # First need to calculate zeroth moment.\\n' replaced by '+        ri_decomps = self.get_compressed_MP()\\n         ri_mp, ri_apb, ri_amb = ri_decomps\\n         # First need to calculate zeroth moment.\\n' in patch.diff",
+        "status": "ran",
+        "exit": 1
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 29.4
+    },
+    {
+      "id": "VAYESTA-225-2",
+      "claim": "In the recorded test runs no test went from passed to failed, and the 6 new cases pass (this recounts the record, it does not re-run the tests)",
+      "cmd": "python compare.py",
+      "expect_all": [
+        "before: 151 passed, 3 failed, 2 skipped",
+        "after: 157 passed, 3 failed, 2 skipped",
+        "ids whose outcome changed: 0",
+        "ids that disappeared: 0",
+        "new ids: 6, of which passed: 6"
+      ],
+      "control": {
+        "file": "outcomes.json",
+        "find": "\"vayesta.tests.ewf.test_rpa_correction.Test_RPA_Corrections_Ethanol_RHF::test_cumulant_correction\": [\"passed\", \"passed\"]",
+        "replace": "\"vayesta.tests.ewf.test_rpa_correction.Test_RPA_Corrections_Ethanol_RHF::test_cumulant_correction\": [\"passed\", \"failed\"]"
+      },
+      "author": "Claude Opus 5.6",
+      "exit": 0,
+      "stdout_tail": "  ids whose outcome changed: 0\n    none\n  ids that disappeared: 0\n  new ids: 6, of which passed: 6",
+      "stderr_tail": "",
+      "control_run": {
+        "broke": "'\"vayesta.tests.ewf.test_rpa_correction.Test_RPA_Corrections_Ethanol_RHF::test_cumulant_correction\": [\"passed\", \"passed\"]' replaced by '\"vayesta.tests.ewf.test_rpa_correction.Test_RPA_Corrections_Ethanol_RHF::test_cumulant_correction\": [\"passed\", \"failed\"]' in outcomes.json",
+        "status": "ran",
+        "exit": 0
+      },
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    }
+  ]
+}
