@@ -68,7 +68,7 @@ one test are updated too.
 
 ## Who wrote it, and the project's rules
 
-An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. A second AI agent re-ran everything
+An AI (Claude Opus 5.6, in Claude Code) wrote the patch, the test and this note. A second AI agent re-ran the example and the whole suite
 and corrected this note. No person has reviewed it, and nothing has been sent to the project.
 
 `CONTRIBUTING.md` allows AI tools if the contributor says which ones and what for, understands every change, has run the
