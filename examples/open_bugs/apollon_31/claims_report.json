@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-29T00:10:49+00:00",
+  "ran_at": "2026-12-29T00:15:20+00:00",
   "checker": {
     "version": "0.2",
     "sha256": "21c2d66af90478382e27b0ec7ff8edb822a7bd8cca0d6d15cbd5175efb1a9d59",
@@ -7,16 +7,16 @@
   },
   "claims_file": {
     "path": "/home/user/wt/job9-fixes/examples/open_bugs/apollon_31/claims.json",
-    "sha256": "f792b0c4afc7457ea5c0c4d1a38c0f19877e4ba43e0b3b84c444f01b1f1f7695"
+    "sha256": "fa58b28e7352a33bdd84b489ce95755c54037916f7ed3fa296b4060c33076dc2"
   },
-  "tree": "git commit 19c9b538c08b, working files match it",
+  "tree": "git commit c87bc3d96e58, plus 1 uncommitted change(s) or untracked file(s)",
   "baseline": null,
   "approved_by": [],
   "removed_with_approval": [],
   "total": 5,
   "counts": {
-    "PASS": 4,
-    "FAIL": 1,
+    "PASS": 5,
+    "FAIL": 0,
     "UNVERIFIED": 0
   },
   "skipped_ids": [],
@@ -51,7 +51,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 21.2
+      "seconds": 25.9
     },
     {
       "id": "APOLLON-31-2",
@@ -80,25 +80,19 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 50.2
+      "seconds": 54.6
     },
     {
       "id": "APOLLON-31-3",
       "claim": "In the recorded runs of the project's test suite with hypothesis' time limit off, no test id changed outcome or disappeared in any environment; with the limit on, one unrelated test ran over it after the patch in one environment on master (this recounts the record, it does not re-run the suite)",
       "cmd": "python compare.py",
       "expect_all": [
-        "0.2.0-dev python3.12 no deadline",
-        "  before: 308 passed, 1 failed, 0 skipped, 0 error",
-        "  after: 311 passed, 1 failed, 0 skipped, 0 error",
-        "master python3.11-numpy1.23.5 no deadline",
-        "  before: 82 passed, 9 failed, 0 skipped, 1 error",
-        "  after: 84 passed, 9 failed, 0 skipped, 1 error",
-        "master python3.12-numpy2.6.0 no deadline",
-        "  before: 65 passed, 8 failed, 0 skipped, 3 error",
-        "  after: 67 passed, 8 failed, 0 skipped, 3 error",
+        "0.2.0-dev python3.12 no deadline: 308 / 1 / 0 / 0 before, 311 / 1 / 0 / 0 after, 0 changed or gone",
+        "0.2.0-dev python3.12 as shipped: 308 / 1 / 0 / 0 before, 311 / 1 / 0 / 0 after, 0 changed or gone",
+        "master python3.11-numpy1.23.5 no deadline: 82 / 9 / 0 / 1 before, 84 / 9 / 0 / 1 after, 0 changed or gone",
+        "master python3.12-numpy2.6.0 no deadline: 65 / 8 / 0 / 3 before, 67 / 8 / 0 / 3 after, 0 changed or gone",
         "  ids whose outcome changed: 1 tests.som.test_utilities.TestSamplePca::test_x (passed to failed)"
       ],
-      "expect_regex": "\\s*ids whose outcome changed: 0",
       "control": {
         "file": "outcomes.json",
         "find": "{\n\"0.2.0-dev python3.12 no deadline\": {",
@@ -113,9 +107,9 @@
         "status": "ran",
         "exit": 0
       },
-      "verdict": "FAIL",
-      "detail": "cannot fail: still passes with '{\\n\"0.2.0-dev python3.12 no deadline\": {' replaced by '{\\n\"0.2.0-dev python3.12 no deadline\": {\\n\"control\": [\\n\"passed\",\\n\"failed\"\\n],' in outcomes.json",
-      "seconds": 0.1
+      "verdict": "PASS",
+      "detail": "",
+      "seconds": 0.2
     },
     {
       "id": "APOLLON-31-4",
@@ -147,7 +141,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 28.4
+      "seconds": 34.9
     },
     {
       "id": "APOLLON-31-5",
@@ -176,7 +170,7 @@
       },
       "verdict": "PASS",
       "detail": "",
-      "seconds": 22.1
+      "seconds": 25.6
     }
   ]
 }
