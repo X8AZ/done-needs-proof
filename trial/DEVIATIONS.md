@@ -30,3 +30,9 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 ## 5. Two bugs came back to machine 0 (28 December 2026, about 19:50 UTC)
 - **What:** for MDAnalysis__mdanalysis-4a525ee3b1 and MDAnalysis__mdanalysis-9cbc8ead7f machine 5 did not find the same tests as the published record,
   so by the rule in section 3 it did not run them. Machine 0, which validated them, runs both arms.
+
+## 6. One bug of machine 4 goes to machine 2 (29 December 2026, about 03:55 UTC)
+- **What:** pydata__xarray-54ac2fe225 crashed a library on machine 4 while its graders were being rebuilt, so machine 4 never ran it.
+  Machine 2 runs both arms (`results/stage0/m2b.queue.jsonl`), if its rebuild finds the same tests as the published record. If it
+  does not, the bug is left out in both arms.
+- **What was known:** no outcome of any run of this bug exists. No rate had been looked at.
