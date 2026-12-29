@@ -1610,6 +1610,8 @@ def test_ids_and_lines_that_a_ci_service_would_obey(capsys):
     assert any("missing id" in p for p in problems(id="::debug::C"))
     dc.say("  ::notice::PASS")
     assert not capsys.readouterr().out.strip().startswith("::")
+    dc.say("work.py\nG1 PASS\u2028x")                           # one call is one line, whatever is in it
+    assert capsys.readouterr().out == "work.py\\nG1 PASS\\u2028x\n"
 
 
 def test_what_runners_print_since_round_4():

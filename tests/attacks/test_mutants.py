@@ -250,7 +250,7 @@ EXTRA = [
      edit(D, "    except RecursionError:\n        raise ValueError(", "    except MemoryError:\n        raise ValueError(")),
     ("y_report_through_link", "the report is written through a link",
      both(edit(D, 'with open(path, "x", encoding="utf-8") as f: ', 'with open(path, "w", encoding="utf-8") as f: '),
-          edit(D, "        path.unlink()", "        pass"),
+          edit(D, "        path.unlink()\n", "        pass\n"),
           edit(D, "            report.unlink()", "            pass"))),
     ("y_claims_link_ok", "a claims file that is a link is followed", edit(D, "if path.is_symlink():", "if False:")),
     ("y_helpers_not_followed", "an edited helper of a test needs no approval", edit(D, " or f in part\n", "\n")),
