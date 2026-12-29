@@ -23,6 +23,8 @@ there is no `m2b.results.jsonl`. No agent has seen this bug on this machine.
 
 ## Other runs on this machine
 - Of the 112 finished stage 0 runs, all 112 graded test runs ended normally, with pytest's closing summary line.
+- In 2 of them the first graded test run was cut short and the rig graded again, as it is built to do. The reason for those
+  two was not traced, so the same crash is possible. Bugs: pydata__xarray-5ce69b2b99 (environment `3d55eadabcae`), pydata__xarray-cf0d0eaf99 (environment `448efde4c888`).
 - 13 validated bugs share this environment, counting this one. One of the others was in the finished queue. Any of them could
   meet the same crash in later stages.
 
