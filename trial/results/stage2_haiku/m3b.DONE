@@ -1,0 +1,6 @@
+queued runs: 49
+left out: 14 (one bug, see m3b.note.md)
+finished runs: 35 of the other 35
+attempts: 36
+timeouts: 1 (finished on the second try)
+infra errors: 1 (that timeout)
