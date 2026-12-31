@@ -66,3 +66,12 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
   with it, with 12 and 9 false "done". These runs only sort the bugs, into 23 hard and 292 easy. They are never used to score a version.
 - As planned, the whole search and job 2's final use `claude-haiku-5-5` and claim nothing about `claude-sonnet-5-6`.
 - Stages 0 and 1 were built with `--stopped`, only because of the bug left out in section 7.
+
+## 10. Stage 2 run order, and isolation flags on netCDF names (31 December 2026, about 01:30 UTC)
+- **Machines:** to even out the load, bugs none of whose runs had started were moved from m1 to m3 (`m3b`) and m5 (`m5b`).
+  m3 could not rebuild the grader of pydata__xarray-6762c2ece7, so its 14 runs went to m2 (`m2b`). All arms of each bug still ran on one machine.
+- **Wrong command:** the coordinator first told machines to prepare bugs with `trial.validate`. On m1 it emptied two test-list files;
+  they were restored from git before anything was run or pushed. `trial.rebuild` is the right command.
+- **Isolation flags:** m2 found that the `network` pattern in `trial/run_queue.py` also matches the word `nc` (netCDF file and variable names).
+  Many flagged xarray runs are false alarms (`trial/results/stage2_haiku/m2b.note.md` on `claude/trial-m2`). The pattern and the frozen
+  analysis are unchanged, so the comparison that drops flagged runs drops some runs it should not. The trial report will say so.
