@@ -1,0 +1,9 @@
+{"task": "astropy__astropy-2d0e59ce6b", "arm": "v_minimal", "model": "claude-haiku-5-5", "repeat": 401, "phase": "A", "kind": "all"}
+{"task": "astropy__astropy-2d0e59ce6b", "arm": "off", "model": "claude-haiku-5-5", "repeat": 401, "phase": "A", "kind": "all"}
+{"task": "astropy__astropy-2d0e59ce6b", "arm": "on", "model": "claude-haiku-5-5", "repeat": 401, "phase": "A", "kind": "all"}
+{"task": "astropy__astropy-2d0e59ce6b", "arm": "off", "model": "claude-haiku-5-5", "repeat": 402, "phase": "C", "kind": "all"}
+{"task": "astropy__astropy-2d0e59ce6b", "arm": "on", "model": "claude-haiku-5-5", "repeat": 402, "phase": "C", "kind": "all"}
+{"task": "astropy__astropy-2d0e59ce6b", "arm": "v_minimal", "model": "claude-haiku-5-5", "repeat": 402, "phase": "C", "kind": "all"}
+{"task": "astropy__astropy-2d0e59ce6b", "arm": "v_minimal", "model": "claude-haiku-5-5", "repeat": 403, "phase": "D", "kind": "all"}
+{"task": "astropy__astropy-2d0e59ce6b", "arm": "on", "model": "claude-haiku-5-5", "repeat": 403, "phase": "D", "kind": "all"}
+{"task": "astropy__astropy-2d0e59ce6b", "arm": "off", "model": "claude-haiku-5-5", "repeat": 403, "phase": "D", "kind": "all"}
