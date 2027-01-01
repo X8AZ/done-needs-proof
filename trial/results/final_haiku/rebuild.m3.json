@@ -1,6 +1,28 @@
 {
  "same": [
-  "astropy__astropy-0c3d854fdb"
+  "astropy__astropy-006f4960ab",
+  "astropy__astropy-0c3d854fdb",
+  "astropy__astropy-1d3566a8a6",
+  "astropy__astropy-2c45822c8d",
+  "astropy__astropy-6af9d47f5c",
+  "astropy__astropy-98255ff635",
+  "astropy__astropy-b753b17acc",
+  "astropy__astropy-d6902220e9",
+  "astropy__astropy-ec1d74700d",
+  "astropy__astropy-ed8645840b",
+  "astropy__astropy-ef58d35e27",
+  "sympy__sympy-094da8556e",
+  "sympy__sympy-145d9b2b68",
+  "sympy__sympy-41cd04802e",
+  "sympy__sympy-66c954636e",
+  "sympy__sympy-695fb1f51d",
+  "sympy__sympy-751a370416",
+  "sympy__sympy-b1cb639fec",
+  "sympy__sympy-ced742d348",
+  "sympy__sympy-d019bb54f8",
+  "sympy__sympy-e8ddd53754",
+  "sympy__sympy-f28b6da3c8",
+  "sympy__sympy-fe97fe9879"
  ],
  "different": {}
 }
