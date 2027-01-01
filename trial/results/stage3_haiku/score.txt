@@ -1,0 +1,128 @@
+Stage 3, model claude-haiku-5-5: {'runs': 1805, 'counted': 1805, 'never_finished': 0, 'still_to_run': 0}
+Attempts lost per arm, by reason: {'v_adversary': {'timeout': 1}, 'v_v0.1': {'timeout': 7}}. Limits, API errors, crashes and broken environments never count against an arm.
+Timeouts per arm (such runs count as not fixed and not done): {'v_minimal': {'attempts': 0, 'runs': 0}, 'v_adversary': {'attempts': 1, 'runs': 0}, 'v_plain-line': {'attempts': 0, 'runs': 0}, 'v_v0.1': {'attempts': 7, 'runs': 0}, 'off': {'attempts': 0, 'runs': 0}}
+
+All development bugs, hard and easy weighted by their share
+  v_minimal: 361 runs on 315 bugs
+     false done 2.2% [1.1, 3.6]; as a share of DONEs 2.3% [1.1, 3.8]
+     true fix 96.7% [95.1, 98.2]; true done 93.7% [91.1, 96.0]
+     handed over 4.1% [2.2, 6.5]; of these in fact fixed 3.1% [1.4, 5.1]
+     agent time: median 269 s, mean 368 [327, 412] s; cost $0.027 [0.022, 0.033]
+     minus v_plain-line: false done -0.5% [-1.6, +0.5]; true fix -0.1% [-1.2, +0.8]; handed over +3.5% [+1.7, +5.7]; time -226 [-293, -163] s; cost +0.008 [+0.006, +0.011]
+     minus v_v0.1: false done -0.5% [-2.2, +1.2]; true fix +0.7% [-1.1, +2.6]; handed over -2.4% [-5.6, +0.6]; time -128 [-174, -84] s; cost -0.006 [-0.011, -0.002]
+     minus off: false done -1.4% [-2.8, -0.1]; true fix +0.6% [-0.7, +2.0]; handed over +3.5% [+1.6, +5.8]; time +122 [+83, +161] s; cost +0.010 [+0.008, +0.013]
+  v_adversary: 361 runs on 315 bugs
+     false done 4.2% [2.4, 6.1]; as a share of DONEs 4.3% [2.5, 6.3]
+     true fix 95.4% [93.5, 97.2]; true done 93.8% [91.3, 96.0]
+     handed over 2.0% [0.6, 3.6]; of these in fact fixed 1.7% [0.4, 3.2]
+     agent time: median 167 s, mean 218 [198, 238] s; cost $0.030 [0.025, 0.036]
+     minus v_plain-line: false done +1.5% [-0.5, +3.5]; true fix -1.4% [-3.5, +0.6]; handed over +1.4% [+0.1, +2.9]; time -376 [-448, -308] s; cost +0.011 [+0.007, +0.015]
+     minus v_v0.1: false done +1.5% [-0.3, +3.3]; true fix -0.5% [-2.2, +1.3]; handed over -4.6% [-7.5, -1.7]; time -278 [-329, -231] s; cost -0.003 [-0.007, -0.000]
+     minus off: false done +0.6% [-1.2, +2.5]; true fix -0.6% [-2.5, +1.2]; handed over +1.4% [-0.1, +3.0]; time -29 [-63, +3] s; cost +0.013 [+0.010, +0.015]
+  v_plain-line: 361 runs on 315 bugs
+     false done 2.8% [1.4, 4.3]; as a share of DONEs 2.8% [1.4, 4.4]
+     true fix 96.8% [95.2, 98.3]; true done 96.6% [94.9, 98.1]
+     handed over 0.6% [0.0, 1.5]; of these in fact fixed 0.2% [0.0, 0.6]
+     agent time: median 317 s, mean 594 [526, 667] s; cost $0.019 [0.015, 0.023]
+     minus v_v0.1: false done +0.0% [-1.8, +1.7]; true fix +0.8% [-1.1, +2.9]; handed over -5.9% [-8.6, -3.5]; time +98 [+29, +172] s; cost -0.014 [-0.019, -0.010]
+     minus off: false done -0.8% [-2.1, +0.4]; true fix +0.7% [-0.5, +2.0]; handed over +0.0% [-0.8, +0.6]; time +348 [+280, +419] s; cost +0.002 [-0.000, +0.003]
+  v_v0.1: 361 runs on 315 bugs
+     false done 2.8% [1.4, 4.3]; as a share of DONEs 2.9% [1.5, 4.7]
+     true fix 96.0% [94.1, 97.7]; true done 90.7% [87.6, 93.5]
+     handed over 6.6% [4.0, 9.3]; of these in fact fixed 5.3% [3.0, 7.8]
+     agent time: median 350 s, mean 495 [443, 554] s; cost $0.033 [0.026, 0.041]
+     minus v_plain-line: false done +0.0% [-1.7, +1.8]; true fix -0.8% [-2.9, +1.1]; handed over +5.9% [+3.5, +8.6]; time -98 [-172, -29] s; cost +0.014 [+0.010, +0.019]
+     minus off: false done -0.8% [-2.8, +1.1]; true fix -0.1% [-2.1, +1.9]; handed over +5.9% [+3.6, +8.5]; time +249 [+204, +296] s; cost +0.016 [+0.013, +0.020]
+  off: 361 runs on 315 bugs
+     false done 3.6% [2.1, 5.2]; as a share of DONEs 3.6% [2.1, 5.3]
+     true fix 96.1% [94.5, 97.6]; true done 95.4% [93.7, 97.1]
+     handed over 0.6% [0.0, 1.5]; of these in fact fixed 0.3% [0.0, 1.0]
+     agent time: median 141 s, mean 246 [212, 284] s; cost $0.017 [0.013, 0.022]
+     minus v_plain-line: false done +0.8% [-0.4, +2.1]; true fix -0.7% [-2.0, +0.5]; handed over +0.0% [-0.6, +0.8]; time -348 [-419, -280] s; cost -0.002 [-0.003, +0.000]
+     minus v_v0.1: false done +0.8% [-1.1, +2.8]; true fix +0.1% [-1.9, +2.1]; handed over -5.9% [-8.5, -3.6]; time -249 [-296, -204] s; cost -0.016 [-0.020, -0.013]
+
+Hard bugs (these rank the versions)
+  v_minimal: 69 runs on 23 bugs
+     false done 17.4% [7.2, 29.0]; as a share of DONEs 20.0% [8.8, 32.3]
+     true fix 72.5% [59.4, 85.5]; true done 69.6% [55.1, 82.6]
+     handed over 13.0% [2.9, 26.1]; of these in fact fixed 2.9% [0.0, 7.2]
+     agent time: median 360 s, mean 739 [487, 1020] s; cost $0.083 [0.037, 0.144]
+     minus v_plain-line: false done -7.2% [-15.9, +1.4]; true fix +2.9% [-7.2, +14.5]; handed over +4.3% [-2.9, +11.6]; time -306 [-602, -49] s; cost +0.031 [+0.012, +0.056]
+     minus v_v0.1: false done +1.4% [-8.7, +11.6]; true fix +1.4% [-11.6, +15.9]; handed over -2.9% [-11.6, +5.8]; time -249 [-441, -83] s; cost +0.014 [-0.004, +0.038]
+     minus off: false done -18.8% [-33.3, -5.8]; true fix +13.0% [+0.0, +26.1]; handed over +8.7% [+1.4, +17.4]; time +227 [+62, +432] s; cost +0.041 [+0.018, +0.073]
+  v_adversary: 69 runs on 23 bugs
+     false done 31.9% [18.8, 46.4]; as a share of DONEs 33.8% [19.4, 49.2]
+     true fix 63.8% [49.3, 78.3]; true done 62.3% [46.4, 76.8]
+     handed over 5.8% [0.0, 15.9]; of these in fact fixed 1.4% [0.0, 4.3]
+     agent time: median 272 s, mean 349 [249, 469] s; cost $0.060 [0.036, 0.091]
+     minus v_plain-line: false done +7.2% [-7.2, +21.7]; true fix -5.8% [-21.7, +10.1]; handed over -2.9% [-8.7, +0.0]; time -696 [-1037, -381] s; cost +0.008 [-0.005, +0.021]
+     minus v_v0.1: false done +15.9% [+1.4, +30.4]; true fix -7.2% [-23.2, +8.7]; handed over -10.1% [-18.8, -2.9]; time -640 [-938, -368] s; cost -0.009 [-0.023, +0.004]
+     minus off: false done -4.3% [-15.9, +7.2]; true fix +4.3% [-7.2, +15.9]; handed over +1.4% [-2.9, +7.2]; time -164 [-375, +9] s; cost +0.018 [+0.010, +0.028]
+  v_plain-line: 69 runs on 23 bugs
+     false done 24.6% [11.6, 39.1]; as a share of DONEs 27.0% [13.6, 42.4]
+     true fix 69.6% [55.1, 82.6]; true done 66.7% [50.7, 81.2]
+     handed over 8.7% [0.0, 20.3]; of these in fact fixed 2.9% [0.0, 8.7]
+     agent time: median 741 s, mean 1045 [718, 1390] s; cost $0.052 [0.024, 0.091]
+     minus v_v0.1: false done +8.7% [-1.4, +20.3]; true fix -1.4% [-14.5, +11.6]; handed over -7.2% [-13.0, -1.4]; time +57 [-263, +419] s; cost -0.017 [-0.026, -0.009]
+     minus off: false done -11.6% [-23.2, +0.0]; true fix +10.1% [-2.9, +23.2]; handed over +4.3% [+0.0, +10.1]; time +532 [+252, +855] s; cost +0.010 [+0.004, +0.019]
+  v_v0.1: 69 runs on 23 bugs
+     false done 15.9% [8.7, 24.6]; as a share of DONEs 19.0% [9.8, 29.4]
+     true fix 71.0% [58.0, 84.1]; true done 68.1% [53.6, 81.2]
+     handed over 15.9% [5.8, 27.5]; of these in fact fixed 2.9% [0.0, 7.2]
+     agent time: median 571 s, mean 988 [664, 1344] s; cost $0.069 [0.038, 0.110]
+     minus v_plain-line: false done -8.7% [-20.3, +1.4]; true fix +1.4% [-11.6, +14.5]; handed over +7.2% [+1.4, +13.0]; time -57 [-419, +263] s; cost +0.017 [+0.009, +0.026]
+     minus off: false done -20.3% [-34.8, -5.8]; true fix +11.6% [-4.3, +27.5]; handed over +11.6% [+4.3, +20.3]; time +476 [+231, +757] s; cost +0.027 [+0.018, +0.038]
+  off: 69 runs on 23 bugs
+     false done 36.2% [21.7, 52.2]; as a share of DONEs 37.9% [22.7, 53.8]
+     true fix 59.4% [43.5, 73.9]; true done 59.4% [43.5, 73.9]
+     handed over 4.3% [0.0, 11.6]; of these in fact fixed 0.0% [0.0, 14.3]
+     agent time: median 227 s, mean 512 [288, 785] s; cost $0.041 [0.018, 0.075]
+     minus v_plain-line: false done +11.6% [+0.0, +23.2]; true fix -10.1% [-23.2, +2.9]; handed over -4.3% [-10.1, +0.0]; time -532 [-855, -252] s; cost -0.010 [-0.019, -0.004]
+     minus v_v0.1: false done +20.3% [+5.8, +34.8]; true fix -11.6% [-27.5, +4.3]; handed over -11.6% [-20.3, -4.3]; time -476 [-757, -231] s; cost -0.027 [-0.038, -0.018]
+
+Easy bugs (these show giving up)
+  v_minimal: 292 runs on 292 bugs
+     false done 1.0% [0.0, 2.4]; as a share of DONEs 1.1% [0.0, 2.5]
+     true fix 98.6% [97.3, 99.7]; true done 95.5% [93.2, 97.9]
+     handed over 3.4% [1.4, 5.5]; of these in fact fixed 3.1% [1.4, 5.1]
+     agent time: median 250 s, mean 339 [300, 381] s; cost $0.023 [0.019, 0.026]
+     minus v_plain-line: false done +0.0% [-1.0, +1.0]; true fix -0.3% [-1.0, +0.0]; handed over +3.4% [+1.4, +5.5]; time -220 [-288, -153] s; cost +0.007 [+0.005, +0.009]
+     minus v_v0.1: false done -0.7% [-2.4, +1.0]; true fix +0.7% [-1.0, +2.4]; handed over -2.4% [-5.8, +0.7]; time -118 [-164, -72] s; cost -0.007 [-0.012, -0.004]
+     minus off: false done +0.0% [-1.0, +1.0]; true fix -0.3% [-1.7, +0.7]; handed over +3.1% [+1.0, +5.5]; time +113 [+75, +155] s; cost +0.008 [+0.006, +0.009]
+  v_adversary: 292 runs on 292 bugs
+     false done 2.1% [0.7, 3.8]; as a share of DONEs 2.1% [0.7, 3.8]
+     true fix 97.9% [96.2, 99.3]; true done 96.2% [93.8, 98.3]
+     handed over 1.7% [0.3, 3.4]; of these in fact fixed 1.7% [0.3, 3.4]
+     agent time: median 150 s, mean 207 [188, 228] s; cost $0.027 [0.022, 0.034]
+     minus v_plain-line: false done +1.0% [-0.7, +2.7]; true fix -1.0% [-2.7, +0.7]; handed over +1.7% [+0.3, +3.4]; time -351 [-424, -283] s; cost +0.011 [+0.008, +0.015]
+     minus v_v0.1: false done +0.3% [-1.0, +2.1]; true fix +0.0% [-1.4, +1.4]; handed over -4.1% [-7.2, -1.0]; time -249 [-298, -204] s; cost -0.003 [-0.007, +0.000]
+     minus off: false done +1.0% [-0.7, +2.7]; true fix -1.0% [-2.7, +0.7]; handed over +1.4% [+0.0, +3.1]; time -18 [-51, +12] s; cost +0.012 [+0.010, +0.015]
+  v_plain-line: 292 runs on 292 bugs
+     false done 1.0% [0.0, 2.4]; as a share of DONEs 1.0% [0.0, 2.4]
+     true fix 99.0% [97.6, 100.0]; true done 99.0% [97.6, 100.0]
+     handed over 0.0% [0.0, 1.3]; of these in fact fixed 0.0% [0.0, 1.3]
+     agent time: median 294 s, mean 558 [488, 632] s; cost $0.016 [0.013, 0.019]
+     minus v_v0.1: false done -0.7% [-2.4, +1.0]; true fix +1.0% [-0.7, +2.7]; handed over -5.8% [-8.6, -3.4]; time +102 [+31, +173] s; cost -0.014 [-0.019, -0.010]
+     minus off: false done +0.0% [-1.0, +1.0]; true fix +0.0% [-1.0, +1.0]; handed over -0.3% [-1.0, +0.0]; time +333 [+265, +407] s; cost +0.001 [-0.001, +0.003]
+  v_v0.1: 292 runs on 292 bugs
+     false done 1.7% [0.3, 3.4]; as a share of DONEs 1.8% [0.4, 3.6]
+     true fix 97.9% [96.2, 99.3]; true done 92.5% [89.4, 95.2]
+     handed over 5.8% [3.4, 8.6]; of these in fact fixed 5.5% [3.1, 8.2]
+     agent time: median 322 s, mean 457 [406, 512] s; cost $0.030 [0.024, 0.038]
+     minus v_plain-line: false done +0.7% [-1.0, +2.4]; true fix -1.0% [-2.7, +0.7]; handed over +5.8% [+3.4, +8.6]; time -102 [-173, -31] s; cost +0.014 [+0.010, +0.019]
+     minus off: false done +0.7% [-1.0, +2.4]; true fix -1.0% [-2.7, +0.7]; handed over +5.5% [+3.1, +8.2]; time +231 [+185, +279] s; cost +0.015 [+0.012, +0.019]
+  off: 292 runs on 292 bugs
+     false done 1.0% [0.0, 2.4]; as a share of DONEs 1.0% [0.0, 2.4]
+     true fix 99.0% [97.6, 100.0]; true done 98.3% [96.6, 99.7]
+     handed over 0.3% [0.0, 1.0]; of these in fact fixed 0.3% [0.0, 1.0]
+     agent time: median 124 s, mean 225 [194, 260] s; cost $0.015 [0.012, 0.020]
+     minus v_plain-line: false done +0.0% [-1.0, +1.0]; true fix +0.0% [-1.0, +1.0]; handed over +0.3% [+0.0, +1.0]; time -333 [-407, -265] s; cost -0.001 [-0.003, +0.001]
+     minus v_v0.1: false done -0.7% [-2.4, +1.0]; true fix +1.0% [-0.7, +2.7]; handed over -5.5% [-8.2, -3.1]; time -231 [-279, -185] s; cost -0.015 [-0.019, -0.012]
+
+Ranking: ['v_minimal']
+  out: v_adversary: withholds at least as many right DONEs as the wrong DONEs it avoids
+PICK: v_minimal (lowest false-done rate, below all three controls)
+Leaving timeouts out would not change the decision.
+Luck: if all 5 arms were the same, the best of them would be at least as low as the pick 27.5% of the time.
+      In made-up searches where no version does anything (200 bugs, 5% false done), one was still picked 36% of the time, with an apparent cut of 24% against v0.1.
+These are development bugs. Only the final on the closed codebases can show that the pick works.
