@@ -75,3 +75,10 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 - **Isolation flags:** m2 found that the `network` pattern in `trial/run_queue.py` also matches the word `nc` (netCDF file and variable names).
   Many flagged xarray runs are false alarms (`trial/results/stage2_haiku/m2b.note.md` on `claude/trial-m2`). The pattern and the frozen
   analysis are unchanged, so the comparison that drops flagged runs drops some runs it should not. The trial report will say so.
+
+## 11. Stage 3 complete and the winner frozen (1 January 2027)
+- All 1,805 runs counted. Some moved between machines while the round ran (queue commits on this branch). Machine 1's two gradings
+  cut short twice were redone under section 8.
+- Pick by the planned rule: `v_minimal`. By the same report, its lead is not clearly beyond luck (27.5% if all arms were the same).
+- `WINNER_FROZEN.json` lists one entry under `results_sha256`: the four results files share a file name, so only the last one's hash
+  is kept. The files read were stage0_haiku to stage3_haiku `development.results.jsonl`, as committed with it. The script was not changed.
