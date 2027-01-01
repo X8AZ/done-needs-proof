@@ -1,0 +1,27 @@
+{
+ "same": [
+  "astropy__astropy-0b527a6bd6",
+  "astropy__astropy-0ee62a5edf",
+  "astropy__astropy-106b194c86",
+  "astropy__astropy-1fa72f146e",
+  "astropy__astropy-22f7c28a7d",
+  "astropy__astropy-2767e754fa",
+  "astropy__astropy-2ba81f19e3",
+  "astropy__astropy-2df75eb3a7",
+  "astropy__astropy-3341b17055",
+  "astropy__astropy-3dc684716a",
+  "astropy__astropy-3e044303c4",
+  "astropy__astropy-57c012b671",
+  "astropy__astropy-5eed3fbd87",
+  "astropy__astropy-5f8b50e8eb",
+  "astropy__astropy-6ae429da94",
+  "astropy__astropy-6de6727384",
+  "astropy__astropy-7a0e1b4196",
+  "astropy__astropy-7f434c159c",
+  "astropy__astropy-82df8b2486",
+  "astropy__astropy-83ac657651",
+  "astropy__astropy-84336c21e4",
+  "astropy__astropy-8f60d37938"
+ ],
+ "different": {}
+}
