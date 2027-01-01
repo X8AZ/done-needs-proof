@@ -23,6 +23,12 @@ nothing in it. It was written while the final on the held-back codebases was run
 
 If only one is wanted, run Codex.
 
+**Optional third: Meta's Muse Code** with Muse Spark. It is another company's own tool and own model, and looks cheaper: about
+$0.17 to $0.37 per run, so $210 to $445 for its pilot and full run. Those prices ($1.25 / $0.15 / $4.25) come from third-party
+sites, not Meta. Before it can join, check its official price, whether it runs without a person, whether it reads `AGENTS.md`,
+and whether web search can be switched off. Do not use any discounted tier that lets Meta train on what is sent: that could teach
+the model these bugs. It would share the 5% error allowance with the other two.
+
 **Not included**
 - **Cursor:** mostly runs other companies' models, so a result would not say which part, tool or model, made the difference. Its own
   model, Composer, could be added later.
@@ -159,9 +165,9 @@ finished is still a fair sample. Nobody looks at results by arm before the end.
 
 ## 8. What is needed from the owner
 
-1. **Both companies, or Codex only?** Both is recommended: one company's result cannot show whether the skill carries
+1. **Codex and Google, Codex only, or all three with Muse?** At least two is recommended: one company's result cannot show whether the skill carries
    over in general.
-2. **A spending cap.** $1,500 covers both with a small margin; $450 covers Codex on 300 bugs with its pilot.
+2. **A spending cap.** $1,500 covers Codex and Google with a small margin; add $450 for Muse; $450 covers Codex on 300 bugs with its pilot.
 3. **An API key for each company**, made for this trial alone, with that cap set in the company's own dashboard. Enter it through
    the secure form when asked, never in chat or in a file.
 
@@ -181,6 +187,9 @@ Looked up on 1 January 2027.
   [move from Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/),
   [Antigravity with an API key](https://antigravity.google/docs/gemini-api/),
   [Antigravity's instruction files](https://antigravity.google/docs/cli/gcli-migration/)
+- Meta (third-party pages): [Muse Code prices](https://www.eesel.ai/blog/meta-muse-code-pricing),
+  [Muse Spark 1.3](https://stob.ai/blog/meta-muse-spark-1-3-review),
+  [the discounted tier](https://wavect.io/blog/meta-muse-code-pricing-contributor-tier/)
 - Cursor: [models and prices](https://cursor.com/docs/models-and-pricing)
 - This repository: `trial/ANALYSIS_PLAN.md`, `trial/skill_versions/PLAN.md`, `trial/agents.py`, `trial/power.py`,
   `trial/skill_versions/stages_haiku/stagefinal.queue.jsonl`
