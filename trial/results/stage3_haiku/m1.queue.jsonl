@@ -233,11 +233,6 @@
 {"task": "hgrecco__pint-12b327b1f5", "arm": "v_adversary", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
 {"task": "hgrecco__pint-12b327b1f5", "arm": "v_v0.1", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
 {"task": "hgrecco__pint-12b327b1f5", "arm": "v_plain-line", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
-{"task": "pydata__xarray-82a659ddcb", "arm": "v_minimal", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
-{"task": "pydata__xarray-82a659ddcb", "arm": "v_adversary", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
-{"task": "pydata__xarray-82a659ddcb", "arm": "v_v0.1", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
-{"task": "pydata__xarray-82a659ddcb", "arm": "v_plain-line", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
-{"task": "pydata__xarray-82a659ddcb", "arm": "off", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
 {"task": "pydata__xarray-6762c2ece7", "arm": "v_plain-line", "model": "claude-haiku-5-5", "repeat": 303, "kind": "hard"}
 {"task": "pydata__xarray-6762c2ece7", "arm": "v_minimal", "model": "claude-haiku-5-5", "repeat": 303, "kind": "hard"}
 {"task": "pydata__xarray-6762c2ece7", "arm": "off", "model": "claude-haiku-5-5", "repeat": 303, "kind": "hard"}
