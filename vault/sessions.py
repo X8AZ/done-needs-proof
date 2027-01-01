@@ -30,8 +30,8 @@ from pathlib import Path
 
 from vault import age
 from vault.base import Busy, Changed, VaultError, alone, append_line, canonical, one_line, read_some, sha, still, sync_folder, write
-from vault.chain import Chain, Findings, Record
-from vault.redact import Cleaner, forms, places, spreads, summary
+from vault.chain import Chain, Findings, Record, named
+from vault.redact import Cleaner, places, plainly, spelled, spreads, summary, written
 from vault.seals import Carried, SealedHistory, SealError, Sealer
 from vault.storage import LocalFolder, Storage
 
@@ -305,7 +305,7 @@ class Vault:
         return session
 
     def chain(self, session: str) -> Chain:
-        return Chain(self.folder / "sessions" / session, session, self.sealer, at=self.folder / "lock")
+        return Chain(self.folder / "sessions" / session, session, self.sealer, at=self.folder / "lock", bound=True)
 
     def sessions(self) -> list[str]:
         folder = self.folder / "sessions"
@@ -320,12 +320,14 @@ class Vault:
 
         def here() -> set[str]:
             chains = [*map(self.chain, self.sessions()), Chain(self.folder / "memory", "memory", self.sealer)]
-            return {sha(b"done").hex(), *(sha(raw).hex() for c in chains for raw in c.raws()[:1])}
+            return {sha(b"done").hex(), *(sha(raw).hex() for c in chains for raw in c.at_home()), *(c.tag().hex() for c in chains if c.bound)}
         try:
             rows = ask(here) if ask else []
         except SealError as exc:
             found.changed.append((0, str(exc)))
             return found
+        names = {named(bytes.fromhex(x["body"]["history"])).hex() for x in rows}    # the row that gives a missed history its name is no record, and is not counted as one
+        rows = [r for r in rows if r["body"]["fingerprint"] not in names]
         if rows:
             found.changed.append((0, f"{len(rows)} sealed record{'s belong' if len(rows) > 1 else ' belongs'} to nothing that is here (sealed {rows[0]['ts']} to "
                                   f"{rows[-1]['ts']}). A session or the memory was taken out as a whole, or something was sealed under a false name"))
@@ -457,13 +459,16 @@ class Vault:
             notes["known"], notes["late"] = named, [x for x in notes["late"] if x["kind"] != NAMED]
             self.note_late(session, notes, cleaner, known, NAMED, n, out)
             self.set_notes(session, notes, public)
-        prefix = hashlib.sha256(data[:done])
+        prefix, early = hashlib.sha256(data[:done]), (-1, [])
         for lines in split(lines_of(data[done:end]), piece) if end > done else ():
             already = set(cleaner.numbers) | set(known)
             cleaned, removed = cleaner.feed(lines)
             raw, text = encode("".join(lines)), "".join(cleaned)
             kinds = {r.number: r.kind for r in reversed(removed)}
-            fresh = [v for v in cleaner.numbers if v not in already and len(v) >= 4 and any(encode_any(f) in data[:done] for f in forms(v))]
+            fresh = [v for v in cleaner.numbers if v not in already and len(v) >= 4]
+            if fresh and early[0] != done:          # the locked part of the log, also as it reads once nothing in it is written for a web address, HTML or JSON
+                early = done, [so_far := data[:done].decode("utf-8", "surrogateescape"), *(read for read, _, _ in plainly(so_far, False))]
+            fresh = [v for v in fresh if encode_any(v) in data[:done] or any(v in read for read in early[1])]
             for v in fresh:
                 self.note_late(session, notes, cleaner, (v,), kinds.get(cleaner.numbers[v], "a likely secret"), n, out)
             n, done = n + 1, done + len(raw)
@@ -492,8 +497,7 @@ class Vault:
         for n in range(1, upto + 1) if values else ():
             text = self.open_piece(session, n, self.secret(session)).decode("utf-8", "surrogateescape")
             for v in values:
-                any_form = "|".join(re.escape(f) for f in forms(v))
-                if re.search(any_form if kind == NAMED or spreads(v) else rf"(?<!\w)(?:{any_form})(?!\w)", text):
+                if written(v, text) if kind == NAMED or spreads(v) else re.search(rf"(?<!\w)(?:{spelled(v)})(?!\w)", text):
                     where.setdefault(v, []).append(n)
         for v, pieces in where.items():
             notes["late"].append({"number": cleaner.learn(v, kind), "kind": kind, "pieces": pieces})

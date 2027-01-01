@@ -28,7 +28,7 @@ from pathlib import Path
 
 from vault.base import Busy, Changed, VaultError, alone, canonical, now, one_line, plain, read_some, sha, still, visible, write
 from vault.chain import Chain, Findings, Record, pin
-from vault.redact import Cleaner, find, forms
+from vault.redact import Cleaner, find, written
 from vault.seals import Sealer
 from vault.sessions import named_secrets, salted
 
@@ -296,6 +296,8 @@ class Memory:
             raise VaultError("this lesson is cancelled; write a new one instead")
         if not 0 < len(how) <= MOST_LINK:
             raise VaultError(f"say in a few words how it was checked, in at most {MOST_LINK} characters")
+        if verdict == "passed" and several(lesson.link):
+            raise VaultError(f"nothing was written: {TWO_FILES}. Look at both, and have the lesson written again with a link that means one file")
         if verdict == "passed" and self.moved(lesson.link, lesson.fingerprint):
             raise VaultError(f"the evidence {lesson.link} is not what it was when the lesson was written")
         if (cancels or keeps) and (verdict == "failed" or not lesson.old or str(cancels or keeps) != str(lesson.old) or cancels and keeps):
@@ -348,7 +350,7 @@ class Memory:
         """For evidence that is an ordinary file on this machine; UNREADABLE if something is there that is not, or is too big; "" if nothing is there. Records can be read without a key, and a plain
         fingerprint of a short file could be guessed from, so it is keyed with a secret kept with the other keys."""
         path = path_of(link)
-        if not path:
+        if not path or several(link):
             return UNREADABLE if any(map(there, names_in(link))) else ""
         try:
             if path.resolve().parts[1:2] in (("proc",), ("sys",), ("dev",)):
@@ -369,6 +371,8 @@ class Memory:
 
     def moved(self, link: str, before: str) -> str:
         """Why the evidence no longer counts: it is a file on this machine and not the same any more. A file that is not here says nothing."""
+        if several(link):                               # whatever was or was not written down about it: the file that is compared may not be the one that was read
+            return TWO_FILES
         now = self.fingerprint_of(link) if before else ""
         if now == UNREADABLE:
             return "its evidence is there, but cannot be compared: it is too big, cannot be read, or is no ordinary file any more"
@@ -649,11 +653,13 @@ def tidy(text: str, known: tuple[str, ...] = ()) -> str:
 
 
 def holds(text: str, known: tuple[str, ...]) -> bool:
-    return any(form in text for value in known for form in forms(value))
+    return any(written(value, text) for value in known)
 
 
 def link_of(evidence: str, known: tuple[str, ...] = ()) -> str:
     """The link as it is written down. It is never changed to take a secret out, because a changed link leads nowhere: it is refused."""
+    if several(evidence):
+        raise VaultError(f"nothing was saved: {TWO_FILES}. Give a link that means one file")
     link = one_line(full_path(evidence), 5000)
     if holds(link, known):
         raise VaultError("nothing was saved: the link to the evidence holds a value that you named as a secret. Give a link without one")
@@ -666,6 +672,22 @@ def names_in(link: str) -> tuple[str, str, str]:
     """The files that a link may mean: FILE, file://FILE, FILE#part, FILE:LINE or FILE:LINE-LINE."""
     whole = str(link).removeprefix("file://")
     return whole, whole.split("#")[0], re.sub(r"(?::\d+(?:-\d+)?){1,2}$", "", whole.split("#")[0])
+
+
+TWO_FILES = ("its evidence link can mean two files that are both there, one named like the whole link and one named like the link without its #part or "
+             ":LINE, so nobody can say which of them was read and which is compared")
+
+
+def several(link: str) -> bool:
+    """Do two things stand there that the link could both mean? Then a file named like the whole link could be compared for ever while everybody
+    reads, and somebody rewrites, the one that the link seems to name."""
+    found = set()
+    for name in names_in(link):
+        try:
+            found |= {name} if name and os.path.lexists(Path(name).expanduser()) else set()
+        except (OSError, ValueError, RuntimeError):
+            continue
+    return len(found) > 1
 
 
 def there(name: str) -> bool:

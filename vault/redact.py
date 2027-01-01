@@ -11,12 +11,13 @@ short plain word, a bare number or a UUID: those would take half the log with th
 from __future__ import annotations
 
 import base64
-import html
 import json
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass
-from urllib.parse import quote
+from functools import lru_cache
+import html
+from html.entities import codepoint2name
 
 
 @dataclass(frozen=True)
@@ -661,9 +662,82 @@ def spreads(v: str) -> bool:
         or len(v) >= 16                                 # hardly any single word is that long
 
 
-def forms(v: str) -> set[str]:
-    """The ways one value is written in a log."""
-    return {v, quote(v, safe=""), html.escape(v), json.dumps(v)[1:-1], json.dumps(v, ensure_ascii=False)[1:-1]}
+SHORT = {'"': '\\"', "\\": "\\\\", "/": "\\/", "\b": "\\b", "\f": "\\f", "\n": "\\n", "\r": "\\r", "\t": "\\t"}       # JSON's own short forms
+READ = {short[1]: c for c, short in SHORT.items()}
+WRITTEN = re.compile(r"""(?P<web>(?:%[0-9A-Fa-f]{2})+)|(?P<plus>\+)|(?P<html>&(?:\#[0-9]{1,7}|\#[xX][0-9A-Fa-f]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});)
+    |\\u(?P<high>[dD][89abAB][0-9A-Fa-f]{2})\\u(?P<low>[dD][c-fC-F][0-9A-Fa-f]{2})|\\u(?P<json>[0-9A-Fa-f]{4})|\\(?P<short>["\\/bfnrt])""", re.X)
+SIGNS = re.compile(r"[%&\\+]")
+
+
+def any_case(digits: str) -> str:
+    return "".join(f"[{d}{d.upper()}]" if d.isalpha() else d for d in digits)
+
+
+def letter(c: str) -> str:
+    """One character in every way that a web address, HTML or JSON writes it. A letter or digit of ASCII is only ever written as itself."""
+    if c.isascii() and c.isalnum():
+        return c
+    n = ord(c)
+    units = [n] if n < 0x10000 else [0xD800 + (n - 0x10000 >> 10), 0xDC00 + (n - 0x10000 & 0x3FF)]
+    ways = [re.escape(c), "".join("%" + any_case(f"{b:02x}") for b in c.encode("utf-8", "surrogatepass")),
+            rf"&\#0*{n};", rf"&\#[xX]0*{any_case(f'{n:x}')};", "".join(r"\\u" + any_case(f"{u:04x}") for u in units)]
+    ways += [f"&{name};" for name in (codepoint2name.get(n), "apos" * (c == "'")) if name] + [r"\+"] * (c == " ") + [re.escape(x) for x in (SHORT.get(c),) if x]
+    return "(?:" + "|".join(ways) + ")"
+
+
+@lru_cache(maxsize=4096)
+def spelled(v: str) -> str:
+    """A pattern for the ways one short value is written in a log, character by character. It says the same as plainly(), and is there for a search that
+    needs a pattern; it is slow to make for a long value."""
+    return "".join(map(letter, v))
+
+
+def plainly(text: str, where: bool = True) -> list[tuple[str, list[int], list[int]]]:
+    """The text as it reads once every character is written as itself that some program wrote for a web address (%26 or %2f, + for a blank), for HTML
+    (&amp;, &#39;, &#x27;) or for JSON (\\u0026, \\/): it does not matter which program it was, or which characters that one leaves alone. Each such
+    form is read once, so not what was written twice over, and nothing that was turned into something else, such as base64. A + may be a
+    blank or itself, so there can be two readings. With each, if `where`: the place in `text` at which every character of it begins, and at which it ends."""
+    if not SIGNS.search(text):
+        return []
+    found = []
+    for plus in (True, False) if "+" in text else (False,):
+        out, begins, ends, at = [], [], [], 0
+        for m in WRITTEN.finditer(text):
+            kind, (a, b) = m.lastgroup, m.span()
+            if kind == "web":
+                try:
+                    read = bytes.fromhex(m[0].replace("%", "")).decode()
+                    spans = []
+                    for c in read:
+                        spans.append((a, a := a + 3 * len(c.encode())))
+                    a = m.start()
+                except UnicodeDecodeError:
+                    continue
+            elif kind == "plus":
+                if not plus:
+                    continue
+                read = " "
+            elif kind == "html":
+                if (read := html.unescape(m[0])) == m[0]:
+                    continue
+            elif kind == "low":
+                read = chr(0x10000 + (int(m["high"], 16) - 0xD800 << 10) + int(m["low"], 16) - 0xDC00)
+            else:
+                read = chr(int(m["json"], 16)) if kind == "json" else READ[m["short"]]
+            if kind != "web":
+                spans = [(a, b)] * len(read)
+            out += [text[at:a], read]
+            if where:
+                begins += [*range(at, a), *(x for x, _ in spans)]
+                ends += [*range(at + 1, a + 1), *(y for _, y in spans)]
+            at = b
+        if out:
+            found.append(("".join(out) + text[at:], begins + [*range(at, len(text))] * where, ends + [*range(at + 1, len(text) + 1)] * where))
+    return found
+
+
+def written(v: str, text: str) -> bool:
+    return v in text or any(v in read for read, _, _ in plainly(text, False))
 
 
 LABEL = re.compile(r"\[removed: [^\]\n]{1,80} #\d+\]")
@@ -680,21 +754,37 @@ class Cleaner:
         self.before = ""                            # plain text: the end of what was fed before, for a name whose value comes in the next piece
         self.maker = 0                              # JSON lines: how many more lines may hold what a key-making command printed
         self.numbers: dict[str, int] = {}           # every value found so far
-        self.origin: dict[str, str] = {}            # another way to write a value -> the value
-        self.everywhere: dict[str, str] = {}        # what to look for in all later text: value -> its kind
+        self.everywhere: dict[str, str] = {}        # what to look for in all later text, however it is written: value -> its kind
         self.left: dict[int, list[int]] = {}        # after feed(): the number of a value that was left somewhere -> on which log lines
         self.pattern = self.quiet = None
         for v in known:
             self.spread(v, "a value you named")
 
     def spread(self, value: str, kind: str) -> None:
-        for form in forms(value):
-            self.everywhere.setdefault(form, kind)
-            self.origin.setdefault(form, value)
+        self.everywhere.setdefault(value, kind)
         self.pattern = re.compile("|".join(re.escape(v) for v in sorted(self.everywhere, key=len, reverse=True)))
 
+    def known(self, text: str) -> list[tuple[int, int, str]]:
+        """Where a value that goes everywhere stands in the text, as it is or as a program wrote it: (from, to, the value)."""
+        if not self.pattern:
+            return []
+        hits = [(*m.span(), m[0]) for m in self.pattern.finditer(text)]
+        for read, begins, ends in plainly(text):
+            hits += [(begins[m.start()], ends[m.end() - 1], m[0]) for m in self.pattern.finditer(read)]
+        out: list[tuple[int, int, str]] = []
+        for a, b, value in sorted(hits, key=lambda h: (h[0], h[0] - h[1])):
+            if not out or a >= out[-1][1]:
+                out.append((a, b, value))
+        return out
+
+    def plain(self, text: str) -> str:
+        """The value itself, if this is one of the ways to write one that goes everywhere."""
+        if text in self.numbers or text in self.everywhere:
+            return text
+        return next((read for read, _, _ in plainly(text, False) if read in self.everywhere), text)
+
     def learn(self, value: str, kind: str) -> int:
-        value = self.origin.get(value, value)
+        value = self.plain(value)
         if value not in self.numbers:
             self.numbers[value] = len(self.numbers) + 1
             if value not in self.everywhere:
@@ -723,7 +813,7 @@ class Cleaner:
 
     def cut(self, text: str, hits, found: list) -> str:
         if self.pattern:                            # a known value goes as a whole, also where only a part of it was recognised
-            again = [(*m.span(), self.everywhere[m[0]]) for m in self.pattern.finditer(text)]
+            again = [(a, b, self.everywhere[value]) for a, b, value in self.known(text)]
             hits = merge([*hits, *again]) if again else hits
         parts, at = [], 0
         for a, b, kind in hits:
@@ -808,13 +898,17 @@ class Cleaner:
 
     def sweep(self, draft, found: list, line: int) -> str:
         """Take out every value known by now, and note where one was left that is not taken out everywhere."""
-        def again(m):
-            found.append((m[0], self.everywhere[m[0]]))
-            return f"[removed: {self.everywhere[m[0]]} #{self.learn(m[0], '')}]"
+        def without(text: str) -> str:
+            parts, at = [], 0
+            for a, b, value in self.known(text):
+                found.append((text[a:b], kind := self.everywhere[value]))
+                parts += [text[at:a], f"[removed: {kind} #{self.learn(value, '')}]"]
+                at = b
+            return "".join(parts) + text[at:] if parts else text
 
         def deep(thing, key=""):
             if isinstance(thing, str):
-                thing = self.pattern.sub(again, thing) if self.pattern else thing
+                thing = without(thing)
                 for m in self.quiet.finditer(LABEL.sub("", thing)) if self.quiet and key not in ID_KEYS else ():
                     if line not in (lines := self.left.setdefault(self.learn(m[0], ""), [])):
                         lines.append(line)

@@ -333,12 +333,13 @@ class SealedHistory:
 
 class Carried:
     """Proofs that came from somebody else. `rows`: a history.jsonl, the one that came along or an older copy of the reader's own. Without a
-    final outside stamp nothing here counts for more than the sender's word."""
+    final outside stamp nothing here counts for more than the sender's word. `own`: the rows are the reader's copy, kept from an earlier time, and what
+    is checked now must be about the history that they are about. Rows that came along say nothing of the kind: the sender would leave them out."""
 
     name = "sender's sealed history"
 
-    def __init__(self, rows: str | Path = "", explorer: str = "", kept=(), least_work: float | None = None):
-        self.headers, self.least_work, self.rows = headers_from(explorer, ASKS), least_work, {}
+    def __init__(self, rows: str | Path = "", explorer: str = "", kept=(), least_work: float | None = None, own: bool = False):
+        self.headers, self.least_work, self.rows, self.one = headers_from(explorer, ASKS), least_work, {}, own
         try:
             self.kept = [s for folder in kept for s in verify.load_stamps(Path(folder))] if kept else None
             for raw in read_some(rows, ROWS).splitlines() if rows else []:

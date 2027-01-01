@@ -29,6 +29,7 @@ python3 -m vault tour
 | One session must become unreadable | `destroy` deletes its only key in this vault. The other sessions stay readable |
 | Somebody edits, swaps, removes or replaces a piece | `verify` names the piece. If the end was cut off, it says how many records are gone and from which piece on |
 | Somebody edits a "done", dates it back, moves it to another session or removes it | `claim verify` says CHANGED, as long as the cheat cannot rewrite the vault's sealed history. If they can, only an outside stamp helps, and a copy of it that they could not reach (see the table below) |
+| Somebody replaces a whole session under its own id, from the first record on | `verify` says CHANGED and `seal` seals nothing of it, as long as the cheat cannot rewrite the vault's sealed history: the id of a session is sealed with its first record. A session that was sealed by a version before this one gets that with the next `seal`. A reader who kept `history.jsonl` from a shared folder is told when a later folder is not about that history |
 | Somebody takes a whole session out of the vault folder | `list`, `claim list` and `memory verify` say CHANGED: its rows are still in the sealed history. They cannot say which session it was. To end a session honestly use `destroy`, not `rm` |
 | Somebody edits a lesson, or cuts off the block that cancelled it | The memory does not load at all, and says why, as long as the sealed history or this machine still knows that block (see below) |
 | An agent gives its own lesson a verdict | It does not count. A verdict needs the signature of a checker you trust, who is not the author. This holds only if the agent cannot change your list of checkers (see below) |
@@ -169,7 +170,8 @@ python3 -m vault watch ~/.claude/projects/YOUR-PROJECT/YOUR-SESSION.jsonl
 
 If you know some secrets of yours, put them in a file, one on each line or as `NAME=value` (with or without `export`), and add
 `--known FILE`. Each value of 4 characters or more is then removed wherever it stands in one line, also in its form for web addresses,
-HTML or JSON. It is not found if the log broke it over two lines or turned it into something else, such as base64 with other text. The session
+HTML or JSON, whichever program wrote that form (`%2f` or `%2F`, `+` for a blank, `&#39;`, `\u0026`, `\/`). It is not found if the log broke it
+over two lines, wrote such a form twice over (`%2526`), or turned it into something else, such as base64 with other text. The session
 remembers where that file is, so the connector and `done` use it too; the values themselves are never written into the vault. If the file is
 gone, nothing is locked until you name it again or say `--known none`. The values named for any session are also taken out of every claim, verdict
 and lesson, also after that session was destroyed; there you get a warning if the file is gone. (A version before this one forgot the file when a session was
@@ -316,7 +318,9 @@ A lesson loads as a fact only if all of this holds:
 3. It is not cancelled, and nobody has objected since it was passed. Anyone may object; only a trusted checker can end the matter.
 4. Everything it builds on is a fact too.
 5. Its evidence, if it was a file on this machine when it was saved or checked, has not changed since, and can still be read. If the file is not there now,
-   nothing is said against the lesson. Web addresses are not looked at. You are told when nobody watches the evidence.
+   nothing is said against the lesson. Web addresses are not looked at. You are told when nobody watches the evidence. A link may be written
+   `FILE#part` or `FILE:LINE`. If a file named like the whole link lies beside `FILE`, nobody can say which one was read: such a lesson is not
+   saved, not passed, and does not load while both are there.
 
 **For the checker.** `memory show NUMBER` tells what else you should know: what the lesson builds on, what it is meant to replace, whether the same
 words were rejected before. If it is meant to replace another lesson, you have to say what happens to that one: `--cancels NUMBER` ends

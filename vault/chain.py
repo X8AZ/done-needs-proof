@@ -86,6 +86,16 @@ class Findings:
                                    3: "RESULT   No sign of a change, but not all of it is protected (see NOT YET and DATE)."}[self.code]])
 
 
+REPLACED = ("under this id another history was sealed than the one that is here: all records were replaced or started over, from the first one on")
+NOT_THIS = ("the copy of the history that it is compared with holds rows, and none of them is about this history: it is the copy of another one, or all "
+            "records here were written anew, from the first one on")
+
+
+def named(history: bytes) -> bytes:
+    """What is sealed under the name of a chain to say that this history is its own. Not the history's name itself, which is the fingerprint of a record."""
+    return sha(b"the name of " + history)
+
+
 def set_back(earlier: str, later: str) -> bool:
     try:
         return moment(later) < moment(earlier) - SLACK
@@ -135,10 +145,11 @@ def pin(text: str) -> tuple[int, str]:
 class Chain:
     """`only`: there is one chain of this name in a vault. Its history is then named after it and not after its first record, so that it
     is noticed also when the whole chain was thrown away or started over. `at`: the lock of the vault it belongs to; a chain that is part of
-    nothing larger has its own."""
+    nothing larger has its own. `bound`: the history is named after its first record, and that name is sealed once more under the name of the chain.
+    Then nobody who cannot rewrite the sealer's books can put another history in its place, from the first record on, without it being said."""
 
-    def __init__(self, folder: Path, name: str, sealer: Sealer, only: bool = False, at: Path | None = None):
-        self.folder, self.name, self.sealer, self.only = Path(folder), name, sealer, only
+    def __init__(self, folder: Path, name: str, sealer: Sealer, only: bool = False, at: Path | None = None, bound: bool = False):
+        self.folder, self.name, self.sealer, self.only, self.bound = Path(folder), name, sealer, only, bound
         self.file, self.at = self.folder / "records.jsonl", at or self.folder / "lock"
         self.unsealed: list[str] = []               # what went wrong with the seal of the last record that was added
 
@@ -162,6 +173,21 @@ class Chain:
     def history(self) -> bytes:
         raws = [] if self.only else self.raws()
         return sha(self.name.encode()) if self.only else sha(raws[0]) if raws else b""
+
+    def tag(self) -> bytes:
+        """Under this name the sealer is told which history belongs to this chain's name."""
+        return sha(b"the history of " + self.name.encode())
+
+    def others(self) -> set[str]:
+        """Histories that were sealed as the one of this name, and are not the one that is here. SealError if the sealer's own books were changed."""
+        return set(self.sealer.sealed(self.tag()) or ()) - {named(self.history()).hex()} if self.bound else set()
+
+    def at_home(self) -> list[bytes]:
+        """The first record, if it is one of a chain of this name: records that were moved into a folder of another name are as good as gone."""
+        try:
+            return [raw for raw in self.raws()[:1] if json.loads(raw)["chain"] == self.name]
+        except (ValueError, KeyError, TypeError, RecursionError):
+            return []
 
     def draft(self, kind: str, body: dict) -> dict:
         records = self.records()
@@ -195,6 +221,11 @@ class Chain:
     def seal(self) -> list[str]:
         """Hand over what has no proof yet, and fetch better proofs. Returns what went wrong: the records are kept either way."""
         problems, raws, of = [], self.raws(), self.history()
+        try:
+            if self.others():                           # to seal it would be to vouch for it
+                return [REPLACED + ". Nothing of it was sealed"]
+        except SealError as exc:
+            return [f"record 1 has no seal yet: {exc}"]
         for n, raw in enumerate(raws, 1):
             old, mark = self.proof(n), sha(raw)
             try:
@@ -206,6 +237,12 @@ class Chain:
             except (SealError, OSError) as exc:
                 problems.append(f"record {n} has no seal yet: {exc}")
                 break
+        try:
+            names = self.sealer.sealed(self.tag()) if self.bound and raws and not problems else None       # None also from a sealer that cannot tell
+            if names is not None and named(of).hex() not in names:
+                self.sealer.seal(named(of), self.tag())
+        except (SealError, OSError) as exc:
+            problems.append(f"the name of this history has no seal yet: {exc}")
         return problems
 
     def missing(self) -> set[str]:
@@ -263,6 +300,13 @@ class Chain:
                     found.changed.append((n, str(exc)))
             out.append(r)
         found.open += [f"record{'s' * (len(ns) > 1)} {spans(ns)}: {why}" for why, ns in unprotected.items()]
+        try:
+            if self.others():
+                found.changed.append((1, REPLACED))
+            if of and getattr(self.sealer, "one", False) and self.sealer.sealed(of) == []:   # not None: it has rows, and not one of them is about this history
+                found.changed.append((1, NOT_THIS))
+        except SealError:                               # said below
+            pass
         try:
             missing = self.missing() - given_up
         except SealError as exc:                        # what is missing cannot be told then, and that is no reason to say nothing

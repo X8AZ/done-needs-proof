@@ -304,7 +304,7 @@ def run(a) -> int:
     if a.what == "init":
         print(vault.init(a.recovery))
     elif a.what in ("verify", "read"):
-        shared = Shared(a.session, a.key, Carried(a.history or came_with(a.session), **look)) if folder else None
+        shared = Shared(a.session, a.key, Carried(a.history or came_with(a.session), **look, own=bool(a.history))) if folder else None
         if a.what == "read":
             data = shared.read() if shared else vault.read(a.session, a.key or None)
             if sys.stdout.isatty():                     # a log can hold what a terminal obeys; a file or another program gets every byte
