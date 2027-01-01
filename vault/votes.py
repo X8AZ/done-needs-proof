@@ -222,6 +222,8 @@ class Ballot:
     shown: dict[str, Record] = field(default_factory=dict)          # the receipts, by judge
     missed: dict[str, Record] = field(default_factory=dict)
     early: list[str] = field(default_factory=list)                  # what speaks for a closing before the deadline
+    hasty: list[tuple[Record, Lock]] = field(default_factory=list)  # incidents that call a vote too late while, by this machine's clock, it can still be opened
+    ahead: list[tuple[Record, Lock]] = field(default_factory=list)  # the same, where this machine's clock is before the closing too: a reader cannot tell, a judge's tool does not go on
 
     @property
     def body(self) -> dict:
@@ -411,6 +413,13 @@ def study(records: list[Record | None], found: Findings) -> Ballot | None:
                 nonces.add(b["nonce"])
         elif r.kind == "incident" and not r.sig and set(b) == {"ballot", "judge", "about", "why"}:
             late = next((x for x in ballot.locks if b["why"] == "timeout" and ballot.closed and x.counts and x.waits and x.record.n == b["about"] and r.ts > ballot.until()), None)
+            if late and now() < ballot.closed.ts:               # a copy read by a clock that is behind all of it: the record is taken at its word, and nothing is written on top of it
+                ballot.ahead.append((r, late))
+            elif late and now() <= ballot.until():              # nobody signs an incident, so its date is only somebody's word: it voids nothing before the time is over here
+                ballot.hasty.append((r, late))
+                found.dates.append(f"record {r.n} says that the vote in record {late.record.n} was not opened in time, and is dated {r.ts}. By the clock of this machine that time, "
+                                   f"until {ballot.until()}, is not over. The vote can still be opened, and whoever wrote the record could be keeping it out")
+                continue
             if late:
                 late.spoil("timeout", late.record)
             lock = next((x for x in ballot.locks if x.void and not x.incident and (x.due, x.judge, x.void) == (b["about"], b["judge"], b["why"])), None)
@@ -713,6 +722,8 @@ def weights(chain: Chain, records, ballot: Ballot, found: Findings) -> dict[int,
         found.dates += ballot.early
     if c:
         end = history.moment(ballot.until())
+        found.dates += [f"record {r.n} says that the vote in record {x.record.n} was not opened in time, but was sealed already on {day(s.row)}, before that time was over"
+                        for r, x in ballot.hasty if (s := worth.get(r.n)) and s.row < end - 5]
         for x in ballot.locks:
             if x.incident and x.void == "timeout" and x.due == x.record.n and (s := worth.get(x.incident.n)) and s.row < end - 5:
                 found.dates.append(f"record {x.incident.n} says that the vote in record {x.record.n} was not opened in time, but was sealed already on {day(s.row)}, before that time was over")
@@ -819,6 +830,11 @@ class Votes:
             for x in due:
                 chain.append("incident", {"ballot": ballot.record.mark, "judge": x.judge, "about": x.due, "why": x.void})
             chain, _, ballot, found = self.look(n)
+        if not found.changed and ballot and (ballot.hasty or ballot.ahead):
+            r, x = (ballot.hasty or ballot.ahead)[0]
+            raise VaultError(f"nothing was written: record {r.n} of this ballot says that the vote of {x.judge} in record {x.record.n} was not opened in time, and by this machine's clock it "
+                             f"can be opened until {ballot.until()}. No judge wrote that record. Whoever did could be keeping that vote out of the result: as long as the record stands, "
+                             "nothing is opened on top of it. Ask the organiser to take it out, and tell the other judges")
         if found.changed or not ballot:
             raise Changed("nothing was written, because something in this ballot is not what was sealed:\n" + found.text())
         return chain, ballot
@@ -872,6 +888,10 @@ class Votes:
             raise VaultError(f"a vote has these five texts: {', '.join(SAID)}")
         written = vote["reasons"]
         vote = {**{k: " ".join(v.split()) for k, v in vote.items()}, "reasons": tidy(vote["reasons"], known)}
+        if vote["reasons"] != tidy(written):                # only the tool's own rules may cut something out of what a judge signs, never a list that lies in the vault folder
+            raise VaultError("nothing was locked: your reasons hold a value that is named as a secret in this vault, and it would have been cut out of what you sign. This is what would "
+                             f"have been left: {quoted(vote['reasons'], MOST_REASONS)}\nGive your reasons without it. If it is an ordinary word, somebody who can write to the vault folder "
+                             "has named it to change what you say: tell the other judges")
         if vote["reasons"] != one_line(written, 5000):
             said.append("Something in your reasons looked like a secret and was taken out before they were locked.")
         if not 1 <= len(vote["reasons"]) <= MOST_REASONS:

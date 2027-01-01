@@ -51,6 +51,9 @@ locked votes, not who opened one.
 
 - So the report never says that a judge refused, or did not open in time. It says **no opening in this copy**, what is not known, and DRILL ONLY. The exit code is then never 0 once the time for
   opening is over. "Incident: timeout" is only the organiser's record.
+- **A record that calls a vote too late while its time still runs voids nothing.** Nobody signs an incident, so its date is only somebody's word. If it is dated after the clock of the
+  machine that reads it, and that clock is still inside the time for opening, the vote still waits, the report names the record under DATE, and no tool opens anything on top of it until
+  it is taken out. Whoever wrote it can still keep the judge from opening until the time is over: that is the limit above, and it is then shown as such.
 - The same holds for a judge who was shown the ballot and has no vote in the copy: its vote could have been left out before anybody signed over it.
 - **Every judge should keep the line that `vote open` prints.** The connector prints it too, and the judge's tool keeps the newest one that it saw in `KEY.ballots.json` (`n` and `mark`).
   With it, anybody can look at a copy of the ballot:
@@ -79,6 +82,8 @@ A line that only the judge kept shows that the copy is not the one that the judg
 - **At least so many vendors.** With `--vendors 3` a result with votes from fewer than three different vendors says TOO FEW VENDORS and that it is none. Who names no vendor is not counted there.
 - **A void vote.** If an opening does not match what was locked, or a locked vote repeats another record, or its nonce is short or was used before in this ballot, that
   vote is void. A sealed record of the incident is written, the result shows it, and the other votes stand.
+- **Nothing but the tool's own rules changes a judge's reasons.** What looks like a secret is taken out before they are locked, and the judge is told. If they hold a value that is named
+  as a secret in the vault folder, nothing is locked and the judge is asked to say it without that value: a list in that folder could otherwise cut words out of what a judge signs.
 - **If the same question or the same thing was voted on before** in this vault, the new ballot says so, and the reader sees it.
 - **The result is a count.** The tool never calls an answer right because more judges gave it.
 
@@ -185,6 +190,7 @@ SHA-256: `626c97752db24568004165d0e83ee328dc0e1a7ad73f8ebbd490ab73859003c3`
 Some tools commit to SHA-256 of a tag, a zero byte and the JSON of `vendor`, `model_id`, `cli_version`, `reasoning_effort`, `packet_hash`, `nonce` and `vote_text`. This can be checked,
 not made: `python3 -m vault vote check-plain FILE --tag TAG --thing PACKET`. The layout of FILE is in the first lines of `votes_plain.py`. That form holds neither the judge nor the
 ballot: another seat can hand in a copy of a commitment and open it later with the same words. So the same commitment twice is shown as COPY, and none of the two counts.
+A nonce that two openings share voids both only if both fit their commitments. An opening that does not fit is void alone: the nonce of an opened vote is known to every seat.
 It does not look at deadlines, signatures or who made what.
 
 ## What it cannot stop

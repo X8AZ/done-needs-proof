@@ -5,6 +5,7 @@
 in UTF-8, with sorted keys and no spaces. TAG is whatever text the people who use that form agreed on; it is not written down here. Nothing is made in this form here, only
 checked: it holds neither the ballot nor the judge, so another seat can hand in a copy of a commitment and later open it with the same words. The only sign of that is
 the same commitment twice, and both are then set aside until somebody finds out whose it was.
+A nonce that two openings share voids both only if both fit their commitments: an opening that does not fit is void alone, whatever nonce it repeats.
 
 The file is one JSON object: {"commitments": [{"seat": ..., "commitment": ...}, ...], "openings": [{"seat": ..., and the seven fields}, ...]}, the commitments in the order in which they came."""
 
@@ -44,7 +45,10 @@ def check_plain(path: str | Path, tag: str, packet: str = "") -> tuple[str, int]
         good = False
     if not good:
         raise VaultError(f"{one_line(path, 300)} is not a list of commitments and openings as votes_plain.py describes it")
-    lines, bad, waiting, nonces = [], False, False, [x["nonce"] for x in opened]
+    # A nonce is known to everybody once its vote is opened. So an opening that does not fit its own commitment says nothing against the vote whose nonce it repeats:
+    # whoever has a seat could void any vote with one, after reading it. Only the nonces of openings that fit are held against one that fits.
+    lines, bad, waiting, every = [], False, False, [x["nonce"] for x in opened]
+    sound = [o["nonce"] for o in opened if any(y["seat"] == o["seat"] and y["commitment"] in plain_commitments(tag, o) for y in made)]
     for i, x in enumerate(made):
         own, twins = [o for o in opened if o["seat"] == x["seat"]], [y["seat"] for j, y in enumerate(made) if j != i and y["commitment"] == x["commitment"]]
         said = []
@@ -60,6 +64,7 @@ def check_plain(path: str | Path, tag: str, packet: str = "") -> tuple[str, int]
                 said.append("VOID: what was opened is not what was committed" + (". It has line ends other than LF" if "\r" in o["vote_text"] else ""))
             if not fits(NONCE, o["nonce"]) or weak(o["nonce"]):
                 said.append("VOID: its nonce is not at least 128 random bits, written 0-9 and a-f")
+            nonces = sound if x["commitment"] in plain_commitments(tag, o) else every
             if nonces.count(o["nonce"]) > 1 and not twins:
                 said.append("VOID: its nonce was used more than once")
             if packet and o["packet_hash"] != packet:
