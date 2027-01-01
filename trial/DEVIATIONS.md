@@ -92,5 +92,5 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 
 ## 13. Final: machine 9's runs moved (1 January 2027, about 19:00 UTC)
 - m9 prepared its bugs but could not start agents (its session refused access to the login file the rig uses). No run had started.
-- Its 330 runs (110 astropy bugs, third repeat) went, by bug, to extra queues on m6, m7, m8 and m10 (`m6b`, `m7b`, `m8b`, `m10b`),
-  each run after that machine's own queue. m9's queue is now empty. Decided without looking at any outcome.
+- Its 330 runs (110 astropy bugs, third repeat) went, by bug, to extra queues on m8 (`m8b`, `m8c`) and m10 (`m10b`, `m10c`),
+  each run after that machine's own queue. (First split four ways; the coordinator could not reach m6 and m7, and no run had started.) m9's queue is now empty. Decided without looking at any outcome.
