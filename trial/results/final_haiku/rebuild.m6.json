@@ -1,0 +1,13 @@
+{
+ "same": [
+  "sympy__sympy-009d683188",
+  "sympy__sympy-06fd39bc20",
+  "sympy__sympy-09bdbde601",
+  "sympy__sympy-0b657c7705",
+  "sympy__sympy-0d3eff4eed",
+  "sympy__sympy-12a149c219",
+  "sympy__sympy-14b28c752e",
+  "sympy__sympy-18ea603fd6"
+ ],
+ "different": {}
+}
