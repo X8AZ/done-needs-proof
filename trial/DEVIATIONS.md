@@ -82,3 +82,10 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 - Pick by the planned rule: `v_minimal`. By the same report, its lead is not clearly beyond luck (27.5% if all arms were the same).
 - `WINNER_FROZEN.json` lists one entry under `results_sha256`: the four results files share a file name, so only the last one's hash
   is kept. The files read were stage0_haiku to stage3_haiku `development.results.jsonl`, as committed with it. The script was not changed.
+
+## 12. Final: the third repeat runs on five more machines (1 January 2027, about 17:00 UTC)
+- **What:** to finish sooner, the owner added machines m6 to m10. Each takes the whole third repeat of one first machine's queue
+  (m6 from m1, and so on to m10 from m5); m1 to m5 keep repeats one and two. No third-repeat run had started. Decided without
+  looking at any outcome.
+- **Effect:** the three arms of a bug still share a machine within each repeat, so every paired comparison is within one machine.
+  A bug's repeats are now on two machines. Queue rows, order within a machine, rig and analysis are unchanged.
