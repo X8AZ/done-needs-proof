@@ -1,0 +1,13 @@
+{
+ "winner": "v_minimal",
+ "skill_file": "trial/skill_versions/minimal/SKILL.md",
+ "skill_file_sha256": "b7e9dab60fb6257fd3f6a7737fd6659d6d4c7236f58498b579c45cbf8e7a7283",
+ "arm_sha256": "2aa661446b732903",
+ "model": "claude-haiku-5-5",
+ "why": "lowest false-done rate, below all three controls",
+ "stage3_queue_sha256": "c00e5d20a6be13dc65e4a4d7c5dc5c82261513e4da15b1cea0b92bb83b09564e",
+ "results_sha256": {
+  "development.results.jsonl": "2bc91dc3e460742ce4296ea379a961ee534cea247f1d00f98a0b66c9593b78a1"
+ },
+ "stopped_early": null
+}
