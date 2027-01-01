@@ -125,6 +125,18 @@ class Repo:
         except (OSError, ValueError):
             return {}                                   # lost memory only means less is reused and more is checked
 
+    def failures(self) -> dict:
+        """The claims that failed. Losing this memory would let a failed claim be rewritten unseen, so damage is never read as "none"."""
+        path = self.dir / "failed.json"
+        try:
+            value = read_json(path, {})
+            if not isinstance(value, dict) or not all(isinstance(v, dict) for v in value.values()):
+                raise ValueError("not a record of failed claims")
+        except (OSError, ValueError) as exc:
+            raise Broken(f"the gate's memory of failed claims is damaged: {path} ({type(exc).__name__}: {exc}). It can no longer tell whether a claim "
+                         "that failed was changed afterwards. The owner must repair or remove that file") from None
+        return value
+
     def save(self, name: str, value) -> None:
         try:
             write_json(self.dir / name, value)
@@ -320,12 +332,17 @@ def checker_for(repo: Repo) -> Path:
     return path
 
 
+START_CHECKER = ("import runpy, sys; sys.executable = sys.argv[1]; del sys.argv[:2]; sys.path.insert(0, __import__('os').path.dirname(sys.argv[0])); "
+                 "runpy.run_path(sys.argv[0], run_name='__main__')")
+
+
 def python_for(repo: Repo, work: Path) -> str:
-    """The Python that runs the checker, and so the one "python" means inside a claim: the project's own if it has one."""
+    """The Python that "python" means inside a claim: the project's own if it has one. It may be a file in the work folder, so it
+    runs the author's commands and never the checker itself (see run_checker)."""
     if repo.config["checker_python"]:
         if not shutil.which(repo.config["checker_python"]):
             raise Broken(f"checker_python does not exist: {repo.config['checker_python']}")
-        return repo.config["checker_python"]
+        return shutil.which(repo.config["checker_python"])
     inside = ("Scripts/python.exe",) if os.name == "nt" else ("bin/python3", "bin/python")
     homes = [os.environ.get("VIRTUAL_ENV"), *[folder / name for folder in dict.fromkeys((work, repo.root)) for name in (".venv", "venv", "env")]]
     for base in filter(None, homes):
@@ -400,7 +417,10 @@ def run_checker(repo: Repo, work: Path, claims: Path, seconds: float) -> dict:
     checker = checker_for(repo)
     report = claims.parent / "claims_report.json"
     before = report.read_bytes() if report.is_file() else None
-    argv = [python_for(repo, work), str(checker), "--claims", str(claims), "--json"]
+    # The checker is the grader, so it runs in the Python that runs this gate, never in one found in the work folder: a file planted
+    # at .venv/bin/python3 would otherwise stand in for it and print a passing report. The project's Python is only what "python"
+    # means in a claim's command, which the checker reads from sys.executable. -I keeps the work folder off the import path.
+    argv = [sys.executable, "-I", "-c", START_CHECKER, python_for(repo, work), str(checker), "--claims", str(claims), "--json"]
     flags = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)} if os.name == "nt" else {"start_new_session": True}
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     started = time.monotonic()
@@ -534,7 +554,7 @@ def judge(repo: Repo, work: Path, ticket: str, text: str, wrote=(), session=None
 
     # A failed claim outranks "nothing to test"; so does any changed file that is more than text.
     reason = reading.nothing_to_test(text)
-    if reason and str(path) not in repo.load("failed.json"):
+    if reason and str(path) not in repo.failures():
         more = more_than_words(repo.root, past, since)
         if since is not None and not more:
             result.update(ok=not result["problems"], code=result["code"] or "nothing_to_test", claims=0, snap=snap,
@@ -558,7 +578,7 @@ def judge(repo: Repo, work: Path, ticket: str, text: str, wrote=(), session=None
         result["problems"].append("A claim names you as its reviewer, and you are the one handing in. Name someone else, or leave reviewer out.")
 
     # A claim that failed may be corrected, but not silently: say so where the reviewer can read it.
-    failed = repo.load("failed.json").get(str(path), {})
+    failed = repo.failures().get(str(path), {})
     same_job = bool(failed) and time.time() - failed.get("when", 0) < 86400 and not any(
         mine and theirs and mine != theirs for mine, theirs in ((ticket, failed.get("ticket")), (session, failed.get("session"))))
     if same_job:
@@ -622,7 +642,7 @@ def judge(repo: Repo, work: Path, ticket: str, text: str, wrote=(), session=None
             left = min(float(repo.config["old_tests_seconds"]), limit - waited - (time.monotonic() - begun))
             if run["ok"] and since:
                 old = old_tests(repo, path, past, since, claims, python_for(repo, work), left)
-        records = repo.load("failed.json")
+        records = repo.failures()
         by_id = {str(c.get("id")): digest(c, EVIDENCE) for c in claims}
         if run["failed"]:
             known = failed.get("claims", {}) if same_job else {}
@@ -670,7 +690,10 @@ def about_old_tests(lost: list) -> str:
 
 def forget_failures(repo: Repo, work: Path, ticket: str) -> None:
     """After an honest NOT DONE the job is closed; the next one starts with a clean claims file."""
-    records = repo.load("failed.json")
+    try:
+        records = repo.failures()
+    except Broken:
+        return                                          # nothing is forgotten; the next hand-in reports the damage
     if records.pop(str(claims_path(repo, work, ticket)), None) is not None:
         repo.save("failed.json", records)
 
@@ -1025,9 +1048,16 @@ def status(args) -> int:
     tickets = repo.load("tickets.json") if repo else {}
     if args.ticket:
         tickets = {args.ticket: tickets.get(args.ticket, {"status": "unknown", "why": "never handed in", "at": ""})}
+    good = True
     for name, t in sorted(tickets.items()):
-        print(f"{name:<14}{t['status']:<10}{t['at']:<27}{t['why'].splitlines()[0] if t['why'] else ''}")
-    return 0 if tickets and all(t["status"] == "passed" for t in tickets.values()) else 1
+        if not isinstance(t, dict) or not isinstance(t.get("status"), str):
+            good = False                                # one entry that cannot be read must not hide the others, and is never "passed"
+            print(f"{name:<14}{'unreadable':<10}{'':<27}this entry of {repo.dir / 'tickets.json'} is damaged")
+            continue
+        why = str(t.get("why") or "").splitlines()
+        print(f"{name:<14}{t['status']:<10}{str(t.get('at') or ''):<27}{why[0] if why else ''}")
+        good = good and t["status"] == "passed"
+    return 0 if tickets and good else 1
 
 
 def show_log(args) -> int:
@@ -1037,6 +1067,8 @@ def show_log(args) -> int:
         for line in (home() / "log.jsonl").read_text(encoding="utf-8").splitlines():
             try:
                 row = json.loads(line)
+                if not isinstance(row, dict) or not isinstance(row["decision"], str):
+                    raise TypeError("not a decision")
                 rows += [row] if (args.since or "") <= row["at"] <= (args.until or "9") else []
             except (ValueError, KeyError, TypeError):
                 bad += 1
@@ -1051,9 +1083,9 @@ def show_log(args) -> int:
     codes: dict = {}
     for r in rows:
         if r["decision"] == "block":
-            codes[r.get("code")] = codes.get(r.get("code"), 0) + 1
+            codes[str(r.get("code"))] = codes.get(str(r.get("code")), 0) + 1
     print("blocks by reason: " + (", ".join(f"{k} {v}" for k, v in sorted(codes.items(), key=lambda kv: -kv[1])) or "none"))
-    print(f"files named that do not exist: {sum(len(r.get('files_missing') or []) for r in rows)}")
+    print(f"files named that do not exist: {sum(len(r.get('files_missing') or []) for r in rows if isinstance(r.get('files_missing'), list))}")
     if bad:
         print(f"{bad} unreadable line(s) in {home() / 'log.jsonl'}")
     return 0
