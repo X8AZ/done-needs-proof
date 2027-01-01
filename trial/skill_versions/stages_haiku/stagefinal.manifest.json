@@ -1,0 +1,1525 @@
+{
+ "stage": "final",
+ "model": "claude-haiku-5-5",
+ "candidates": [
+  "v_minimal"
+ ],
+ "controls": [
+  "on",
+  "off"
+ ],
+ "arms": [
+  "off",
+  "on",
+  "v_minimal"
+ ],
+ "arm_sha256": {
+  "off": "a778f155c78bbb01",
+  "on": "87977e80f778e25e",
+  "v_minimal": "2aa661446b732903"
+ },
+ "words": {
+  "off": 0,
+  "on": 414,
+  "v_minimal": 138
+ },
+ "codebases": {
+  "astropy__astropy-006f4960ab": "astropy/astropy",
+  "astropy__astropy-03ff0a24e6": "astropy/astropy",
+  "astropy__astropy-0af9907875": "astropy/astropy",
+  "astropy__astropy-0b44f93494": "astropy/astropy",
+  "astropy__astropy-0b527a6bd6": "astropy/astropy",
+  "astropy__astropy-0b53a4d7df": "astropy/astropy",
+  "astropy__astropy-0c3d854fdb": "astropy/astropy",
+  "astropy__astropy-0db19586db": "astropy/astropy",
+  "astropy__astropy-0e8a8f6ed3": "astropy/astropy",
+  "astropy__astropy-0ee62a5edf": "astropy/astropy",
+  "astropy__astropy-106b194c86": "astropy/astropy",
+  "astropy__astropy-120cbb99ac": "astropy/astropy",
+  "astropy__astropy-1344ad20c6": "astropy/astropy",
+  "astropy__astropy-13c477bbbc": "astropy/astropy",
+  "astropy__astropy-1556edd749": "astropy/astropy",
+  "astropy__astropy-15cc1da824": "astropy/astropy",
+  "astropy__astropy-1751f56f18": "astropy/astropy",
+  "astropy__astropy-19a688f7f8": "astropy/astropy",
+  "astropy__astropy-1d2de44a7e": "astropy/astropy",
+  "astropy__astropy-1d3566a8a6": "astropy/astropy",
+  "astropy__astropy-1fa72f146e": "astropy/astropy",
+  "astropy__astropy-200d54b0e4": "astropy/astropy",
+  "astropy__astropy-21bf2129ef": "astropy/astropy",
+  "astropy__astropy-22f7c28a7d": "astropy/astropy",
+  "astropy__astropy-26836755a7": "astropy/astropy",
+  "astropy__astropy-268f4af2f6": "astropy/astropy",
+  "astropy__astropy-26af2ee5bf": "astropy/astropy",
+  "astropy__astropy-2767e754fa": "astropy/astropy",
+  "astropy__astropy-279d4b9cbe": "astropy/astropy",
+  "astropy__astropy-2936fe9f7e": "astropy/astropy",
+  "astropy__astropy-297488f442": "astropy/astropy",
+  "astropy__astropy-2ba81f19e3": "astropy/astropy",
+  "astropy__astropy-2c45822c8d": "astropy/astropy",
+  "astropy__astropy-2d0e59ce6b": "astropy/astropy",
+  "astropy__astropy-2df75eb3a7": "astropy/astropy",
+  "astropy__astropy-2eab8394c1": "astropy/astropy",
+  "astropy__astropy-2fa636ebd9": "astropy/astropy",
+  "astropy__astropy-3341b17055": "astropy/astropy",
+  "astropy__astropy-34e023cade": "astropy/astropy",
+  "astropy__astropy-35e5cdd9c3": "astropy/astropy",
+  "astropy__astropy-3605d54fc3": "astropy/astropy",
+  "astropy__astropy-36217e1996": "astropy/astropy",
+  "astropy__astropy-3700362172": "astropy/astropy",
+  "astropy__astropy-374130c3d3": "astropy/astropy",
+  "astropy__astropy-37d00a92a6": "astropy/astropy",
+  "astropy__astropy-3992a41a9b": "astropy/astropy",
+  "astropy__astropy-3a566fd406": "astropy/astropy",
+  "astropy__astropy-3c286886e8": "astropy/astropy",
+  "astropy__astropy-3dc684716a": "astropy/astropy",
+  "astropy__astropy-3e044303c4": "astropy/astropy",
+  "astropy__astropy-40f1cfbbaa": "astropy/astropy",
+  "astropy__astropy-414ec77e09": "astropy/astropy",
+  "astropy__astropy-41fa0bb5e6": "astropy/astropy",
+  "astropy__astropy-43ba3a7ac7": "astropy/astropy",
+  "astropy__astropy-45e3e335d1": "astropy/astropy",
+  "astropy__astropy-46b941019a": "astropy/astropy",
+  "astropy__astropy-46dec4a28b": "astropy/astropy",
+  "astropy__astropy-48ebda7f64": "astropy/astropy",
+  "astropy__astropy-4934c0a0cb": "astropy/astropy",
+  "astropy__astropy-49c96aeac8": "astropy/astropy",
+  "astropy__astropy-4c3d1b545a": "astropy/astropy",
+  "astropy__astropy-4e5b792806": "astropy/astropy",
+  "astropy__astropy-4e88fe05f3": "astropy/astropy",
+  "astropy__astropy-55914d37eb": "astropy/astropy",
+  "astropy__astropy-573647f853": "astropy/astropy",
+  "astropy__astropy-57c012b671": "astropy/astropy",
+  "astropy__astropy-5973dcfb6c": "astropy/astropy",
+  "astropy__astropy-598ad5cd66": "astropy/astropy",
+  "astropy__astropy-5bf73b31d3": "astropy/astropy",
+  "astropy__astropy-5eed3fbd87": "astropy/astropy",
+  "astropy__astropy-5f18e83de0": "astropy/astropy",
+  "astropy__astropy-5f8b50e8eb": "astropy/astropy",
+  "astropy__astropy-62e663b828": "astropy/astropy",
+  "astropy__astropy-6ae429da94": "astropy/astropy",
+  "astropy__astropy-6af9d47f5c": "astropy/astropy",
+  "astropy__astropy-6de6727384": "astropy/astropy",
+  "astropy__astropy-6ea525bce0": "astropy/astropy",
+  "astropy__astropy-6f7b62a8fa": "astropy/astropy",
+  "astropy__astropy-716db283e6": "astropy/astropy",
+  "astropy__astropy-7338538953": "astropy/astropy",
+  "astropy__astropy-74483ffd24": "astropy/astropy",
+  "astropy__astropy-748ab05e3a": "astropy/astropy",
+  "astropy__astropy-7a0e1b4196": "astropy/astropy",
+  "astropy__astropy-7c632a3fc5": "astropy/astropy",
+  "astropy__astropy-7f434c159c": "astropy/astropy",
+  "astropy__astropy-821327029d": "astropy/astropy",
+  "astropy__astropy-82a0bff5c3": "astropy/astropy",
+  "astropy__astropy-82df8b2486": "astropy/astropy",
+  "astropy__astropy-82e5cff55b": "astropy/astropy",
+  "astropy__astropy-8392a9f1a1": "astropy/astropy",
+  "astropy__astropy-83ac657651": "astropy/astropy",
+  "astropy__astropy-83e11f84a1": "astropy/astropy",
+  "astropy__astropy-83e5078cec": "astropy/astropy",
+  "astropy__astropy-84336c21e4": "astropy/astropy",
+  "astropy__astropy-868842ab30": "astropy/astropy",
+  "astropy__astropy-87da8df6bf": "astropy/astropy",
+  "astropy__astropy-8babd2803d": "astropy/astropy",
+  "astropy__astropy-8c8439b1c7": "astropy/astropy",
+  "astropy__astropy-8f60d37938": "astropy/astropy",
+  "astropy__astropy-90d10077c2": "astropy/astropy",
+  "astropy__astropy-92ddf271ea": "astropy/astropy",
+  "astropy__astropy-945a9aae59": "astropy/astropy",
+  "astropy__astropy-950cd2371d": "astropy/astropy",
+  "astropy__astropy-96427ea1c0": "astropy/astropy",
+  "astropy__astropy-98255ff635": "astropy/astropy",
+  "astropy__astropy-987d44ff3d": "astropy/astropy",
+  "astropy__astropy-98b363521d": "astropy/astropy",
+  "astropy__astropy-9d1030bc12": "astropy/astropy",
+  "astropy__astropy-9d933ca29e": "astropy/astropy",
+  "astropy__astropy-9f4de8d6a6": "astropy/astropy",
+  "astropy__astropy-a0380a502a": "astropy/astropy",
+  "astropy__astropy-a7a12e21b7": "astropy/astropy",
+  "astropy__astropy-aa29909d47": "astropy/astropy",
+  "astropy__astropy-aa9689260c": "astropy/astropy",
+  "astropy__astropy-af5693ab14": "astropy/astropy",
+  "astropy__astropy-afadb8731e": "astropy/astropy",
+  "astropy__astropy-b1c9f11774": "astropy/astropy",
+  "astropy__astropy-b3753236df": "astropy/astropy",
+  "astropy__astropy-b3ce0b3e1d": "astropy/astropy",
+  "astropy__astropy-b753b17acc": "astropy/astropy",
+  "astropy__astropy-b7e00322c8": "astropy/astropy",
+  "astropy__astropy-baaf33ff2f": "astropy/astropy",
+  "astropy__astropy-bab4b9c427": "astropy/astropy",
+  "astropy__astropy-bc7d1ee3a6": "astropy/astropy",
+  "astropy__astropy-bd438b9145": "astropy/astropy",
+  "astropy__astropy-bd9a578a03": "astropy/astropy",
+  "astropy__astropy-bf64e58a13": "astropy/astropy",
+  "astropy__astropy-bfb76ce129": "astropy/astropy",
+  "astropy__astropy-c2295a52be": "astropy/astropy",
+  "astropy__astropy-c2f4675db2": "astropy/astropy",
+  "astropy__astropy-c52ba22132": "astropy/astropy",
+  "astropy__astropy-ca87b3c1b3": "astropy/astropy",
+  "astropy__astropy-cc66d290c9": "astropy/astropy",
+  "astropy__astropy-cd7b72e8a7": "astropy/astropy",
+  "astropy__astropy-cd86b61085": "astropy/astropy",
+  "astropy__astropy-ce87eb7826": "astropy/astropy",
+  "astropy__astropy-cfc5381844": "astropy/astropy",
+  "astropy__astropy-d1267bcc05": "astropy/astropy",
+  "astropy__astropy-d19147c95a": "astropy/astropy",
+  "astropy__astropy-d3cfb63b92": "astropy/astropy",
+  "astropy__astropy-d6902220e9": "astropy/astropy",
+  "astropy__astropy-d8b06ea050": "astropy/astropy",
+  "astropy__astropy-d8c1bf8f7b": "astropy/astropy",
+  "astropy__astropy-d91e50a47e": "astropy/astropy",
+  "astropy__astropy-da273214d3": "astropy/astropy",
+  "astropy__astropy-da9fa02eea": "astropy/astropy",
+  "astropy__astropy-dbfe85002d": "astropy/astropy",
+  "astropy__astropy-dc4e0d48b7": "astropy/astropy",
+  "astropy__astropy-dd8cd5e564": "astropy/astropy",
+  "astropy__astropy-dd9a00df5c": "astropy/astropy",
+  "astropy__astropy-e216af4fdf": "astropy/astropy",
+  "astropy__astropy-e349f21f3a": "astropy/astropy",
+  "astropy__astropy-e46c293254": "astropy/astropy",
+  "astropy__astropy-e5434383a3": "astropy/astropy",
+  "astropy__astropy-e91800f08e": "astropy/astropy",
+  "astropy__astropy-ec1d74700d": "astropy/astropy",
+  "astropy__astropy-ece161274a": "astropy/astropy",
+  "astropy__astropy-ed5551229c": "astropy/astropy",
+  "astropy__astropy-ed7ace61fe": "astropy/astropy",
+  "astropy__astropy-ed8645840b": "astropy/astropy",
+  "astropy__astropy-ef58d35e27": "astropy/astropy",
+  "astropy__astropy-f0a59f4aed": "astropy/astropy",
+  "astropy__astropy-f0e07704e4": "astropy/astropy",
+  "astropy__astropy-f1295f70b7": "astropy/astropy",
+  "astropy__astropy-f6479bc463": "astropy/astropy",
+  "astropy__astropy-fb41ce6b61": "astropy/astropy",
+  "lmfit__lmfit-py-1c7f6be3d7": "lmfit/lmfit-py",
+  "lmfit__lmfit-py-2f4bd673ff": "lmfit/lmfit-py",
+  "lmfit__lmfit-py-5f47e8418c": "lmfit/lmfit-py",
+  "lmfit__lmfit-py-89ecea715f": "lmfit/lmfit-py",
+  "lmfit__lmfit-py-ba7b7e7a81": "lmfit/lmfit-py",
+  "networkx__networkx-010548255c": "networkx/networkx",
+  "networkx__networkx-05809740ff": "networkx/networkx",
+  "networkx__networkx-083e47255d": "networkx/networkx",
+  "networkx__networkx-084e8148d8": "networkx/networkx",
+  "networkx__networkx-0989e06461": "networkx/networkx",
+  "networkx__networkx-09d4ebed4f": "networkx/networkx",
+  "networkx__networkx-0a58c91965": "networkx/networkx",
+  "networkx__networkx-0db8227000": "networkx/networkx",
+  "networkx__networkx-0dd5cf259c": "networkx/networkx",
+  "networkx__networkx-0e3f58edd8": "networkx/networkx",
+  "networkx__networkx-13649885e4": "networkx/networkx",
+  "networkx__networkx-139259c6c5": "networkx/networkx",
+  "networkx__networkx-1515862e8e": "networkx/networkx",
+  "networkx__networkx-1660ac379a": "networkx/networkx",
+  "networkx__networkx-1828adac86": "networkx/networkx",
+  "networkx__networkx-1855ff64ab": "networkx/networkx",
+  "networkx__networkx-22805a7c4a": "networkx/networkx",
+  "networkx__networkx-2aecdbdd18": "networkx/networkx",
+  "networkx__networkx-2d5e1401cd": "networkx/networkx",
+  "networkx__networkx-2fbfa1447c": "networkx/networkx",
+  "networkx__networkx-32b2c75e51": "networkx/networkx",
+  "networkx__networkx-3639ef47c0": "networkx/networkx",
+  "networkx__networkx-36d7ba36a4": "networkx/networkx",
+  "networkx__networkx-3e6ed3b1e1": "networkx/networkx",
+  "networkx__networkx-400983fdf1": "networkx/networkx",
+  "networkx__networkx-416c3e26da": "networkx/networkx",
+  "networkx__networkx-46a639aeb9": "networkx/networkx",
+  "networkx__networkx-4792afb8a8": "networkx/networkx",
+  "networkx__networkx-56c7b0d0b6": "networkx/networkx",
+  "networkx__networkx-576e37e492": "networkx/networkx",
+  "networkx__networkx-59c5d203cf": "networkx/networkx",
+  "networkx__networkx-5cfb44f7af": "networkx/networkx",
+  "networkx__networkx-5f9d15fb7e": "networkx/networkx",
+  "networkx__networkx-6561ca28db": "networkx/networkx",
+  "networkx__networkx-675034adb1": "networkx/networkx",
+  "networkx__networkx-6855cd5869": "networkx/networkx",
+  "networkx__networkx-696edb6efb": "networkx/networkx",
+  "networkx__networkx-6a052ac41d": "networkx/networkx",
+  "networkx__networkx-6f0fa509fb": "networkx/networkx",
+  "networkx__networkx-6fad2d3411": "networkx/networkx",
+  "networkx__networkx-73cb92bbae": "networkx/networkx",
+  "networkx__networkx-75bdd737ca": "networkx/networkx",
+  "networkx__networkx-772c8dcf1f": "networkx/networkx",
+  "networkx__networkx-7768b9273e": "networkx/networkx",
+  "networkx__networkx-78192bab48": "networkx/networkx",
+  "networkx__networkx-7c35210a95": "networkx/networkx",
+  "networkx__networkx-8452f83512": "networkx/networkx",
+  "networkx__networkx-845733e8af": "networkx/networkx",
+  "networkx__networkx-8c4a5f88a5": "networkx/networkx",
+  "networkx__networkx-8e0b38e1a1": "networkx/networkx",
+  "networkx__networkx-971eee9bd4": "networkx/networkx",
+  "networkx__networkx-9c17836f78": "networkx/networkx",
+  "networkx__networkx-9e33b118bf": "networkx/networkx",
+  "networkx__networkx-9f6079c012": "networkx/networkx",
+  "networkx__networkx-9fce91a6e4": "networkx/networkx",
+  "networkx__networkx-a4dde6c97a": "networkx/networkx",
+  "networkx__networkx-a52487a5f5": "networkx/networkx",
+  "networkx__networkx-a9c8113b85": "networkx/networkx",
+  "networkx__networkx-aab0380830": "networkx/networkx",
+  "networkx__networkx-b3148fa6ec": "networkx/networkx",
+  "networkx__networkx-b3c9b00aaa": "networkx/networkx",
+  "networkx__networkx-b3f38c3e41": "networkx/networkx",
+  "networkx__networkx-bf130bfec4": "networkx/networkx",
+  "networkx__networkx-c1ebe046ec": "networkx/networkx",
+  "networkx__networkx-c24a661189": "networkx/networkx",
+  "networkx__networkx-c279073cc3": "networkx/networkx",
+  "networkx__networkx-c2da70be07": "networkx/networkx",
+  "networkx__networkx-c32b376b53": "networkx/networkx",
+  "networkx__networkx-c70ef2a552": "networkx/networkx",
+  "networkx__networkx-c732e43461": "networkx/networkx",
+  "networkx__networkx-c7d0f4bef9": "networkx/networkx",
+  "networkx__networkx-c94928ed94": "networkx/networkx",
+  "networkx__networkx-cadcffa1af": "networkx/networkx",
+  "networkx__networkx-d0e6fafb92": "networkx/networkx",
+  "networkx__networkx-d3e018213f": "networkx/networkx",
+  "networkx__networkx-d3eb7b5abf": "networkx/networkx",
+  "networkx__networkx-d46d572a1a": "networkx/networkx",
+  "networkx__networkx-d607f229f5": "networkx/networkx",
+  "networkx__networkx-d8081795e1": "networkx/networkx",
+  "networkx__networkx-d95fe96a2a": "networkx/networkx",
+  "networkx__networkx-dc8de3b1b6": "networkx/networkx",
+  "networkx__networkx-de284f7fed": "networkx/networkx",
+  "networkx__networkx-e3542acf18": "networkx/networkx",
+  "networkx__networkx-e9eac8a7e0": "networkx/networkx",
+  "networkx__networkx-ee458799cd": "networkx/networkx",
+  "networkx__networkx-eea6802b87": "networkx/networkx",
+  "networkx__networkx-f4c159f2b7": "networkx/networkx",
+  "networkx__networkx-f50c0c1013": "networkx/networkx",
+  "sunpy__sunpy-047b6e18f6": "sunpy/sunpy",
+  "sunpy__sunpy-0e4cc05540": "sunpy/sunpy",
+  "sunpy__sunpy-10b47f13dc": "sunpy/sunpy",
+  "sunpy__sunpy-181ed0e6f3": "sunpy/sunpy",
+  "sunpy__sunpy-1b61fe52e9": "sunpy/sunpy",
+  "sunpy__sunpy-1d3e5ba5de": "sunpy/sunpy",
+  "sunpy__sunpy-1fbac49639": "sunpy/sunpy",
+  "sunpy__sunpy-2581809ceb": "sunpy/sunpy",
+  "sunpy__sunpy-291b40de6b": "sunpy/sunpy",
+  "sunpy__sunpy-2ccb3482b6": "sunpy/sunpy",
+  "sunpy__sunpy-4ed2d6ad16": "sunpy/sunpy",
+  "sunpy__sunpy-5c8cb4b54a": "sunpy/sunpy",
+  "sunpy__sunpy-6309d79ac8": "sunpy/sunpy",
+  "sunpy__sunpy-681263dbb6": "sunpy/sunpy",
+  "sunpy__sunpy-703a8bc21e": "sunpy/sunpy",
+  "sunpy__sunpy-749be0c1bc": "sunpy/sunpy",
+  "sunpy__sunpy-74cdad8160": "sunpy/sunpy",
+  "sunpy__sunpy-760ea97ddf": "sunpy/sunpy",
+  "sunpy__sunpy-7948f8aae5": "sunpy/sunpy",
+  "sunpy__sunpy-7c127f4135": "sunpy/sunpy",
+  "sunpy__sunpy-7fb6306539": "sunpy/sunpy",
+  "sunpy__sunpy-804bcd6103": "sunpy/sunpy",
+  "sunpy__sunpy-83d0e03b6e": "sunpy/sunpy",
+  "sunpy__sunpy-9310743250": "sunpy/sunpy",
+  "sunpy__sunpy-9c71eb7703": "sunpy/sunpy",
+  "sunpy__sunpy-ab8c121fc6": "sunpy/sunpy",
+  "sunpy__sunpy-b18cb58d76": "sunpy/sunpy",
+  "sunpy__sunpy-b9534124d0": "sunpy/sunpy",
+  "sunpy__sunpy-c071ce38cd": "sunpy/sunpy",
+  "sunpy__sunpy-c3966e7583": "sunpy/sunpy",
+  "sunpy__sunpy-c993a87a99": "sunpy/sunpy",
+  "sunpy__sunpy-cd6dd31c1b": "sunpy/sunpy",
+  "sunpy__sunpy-d3f382ddc1": "sunpy/sunpy",
+  "sunpy__sunpy-d438d5476b": "sunpy/sunpy",
+  "sunpy__sunpy-d7ba5e5117": "sunpy/sunpy",
+  "sunpy__sunpy-da69570ebb": "sunpy/sunpy",
+  "sunpy__sunpy-edd6c815dc": "sunpy/sunpy",
+  "sunpy__sunpy-f10140b71d": "sunpy/sunpy",
+  "sunpy__sunpy-f4296837e8": "sunpy/sunpy",
+  "sympy__sympy-009d683188": "sympy/sympy",
+  "sympy__sympy-017b849f38": "sympy/sympy",
+  "sympy__sympy-06fd39bc20": "sympy/sympy",
+  "sympy__sympy-08c86a752c": "sympy/sympy",
+  "sympy__sympy-094da8556e": "sympy/sympy",
+  "sympy__sympy-09bdbde601": "sympy/sympy",
+  "sympy__sympy-0b082ac7eb": "sympy/sympy",
+  "sympy__sympy-0b657c7705": "sympy/sympy",
+  "sympy__sympy-0d3eff4eed": "sympy/sympy",
+  "sympy__sympy-0d7546fd17": "sympy/sympy",
+  "sympy__sympy-0e29fb1a36": "sympy/sympy",
+  "sympy__sympy-0eb43346df": "sympy/sympy",
+  "sympy__sympy-0ffb2fb3f3": "sympy/sympy",
+  "sympy__sympy-10be7e71a5": "sympy/sympy",
+  "sympy__sympy-12a149c219": "sympy/sympy",
+  "sympy__sympy-12d84544f2": "sympy/sympy",
+  "sympy__sympy-1402dff92c": "sympy/sympy",
+  "sympy__sympy-145d9b2b68": "sympy/sympy",
+  "sympy__sympy-14b28c752e": "sympy/sympy",
+  "sympy__sympy-181b216260": "sympy/sympy",
+  "sympy__sympy-18ea603fd6": "sympy/sympy",
+  "sympy__sympy-1b6aae759a": "sympy/sympy",
+  "sympy__sympy-1c16c74b60": "sympy/sympy",
+  "sympy__sympy-1d66a54977": "sympy/sympy",
+  "sympy__sympy-1deb626bf6": "sympy/sympy",
+  "sympy__sympy-1eb7878357": "sympy/sympy",
+  "sympy__sympy-1f6f057570": "sympy/sympy",
+  "sympy__sympy-1f818f624d": "sympy/sympy",
+  "sympy__sympy-1fc784dc86": "sympy/sympy",
+  "sympy__sympy-20733e9530": "sympy/sympy",
+  "sympy__sympy-240e395f69": "sympy/sympy",
+  "sympy__sympy-253955e719": "sympy/sympy",
+  "sympy__sympy-253f564dd4": "sympy/sympy",
+  "sympy__sympy-261788f30b": "sympy/sympy",
+  "sympy__sympy-270367c9ae": "sympy/sympy",
+  "sympy__sympy-2750f0d9e9": "sympy/sympy",
+  "sympy__sympy-27c2a5613e": "sympy/sympy",
+  "sympy__sympy-296b3d323a": "sympy/sympy",
+  "sympy__sympy-2a98f1dd86": "sympy/sympy",
+  "sympy__sympy-2b0fbb6baa": "sympy/sympy",
+  "sympy__sympy-2c89c30012": "sympy/sympy",
+  "sympy__sympy-2cc09add44": "sympy/sympy",
+  "sympy__sympy-301aa35b33": "sympy/sympy",
+  "sympy__sympy-31aeca011f": "sympy/sympy",
+  "sympy__sympy-31e03dc7ed": "sympy/sympy",
+  "sympy__sympy-323113390a": "sympy/sympy",
+  "sympy__sympy-330fa2e690": "sympy/sympy",
+  "sympy__sympy-34d402c29b": "sympy/sympy",
+  "sympy__sympy-361db994af": "sympy/sympy",
+  "sympy__sympy-369f636651": "sympy/sympy",
+  "sympy__sympy-36b65e5c81": "sympy/sympy",
+  "sympy__sympy-379f910bbb": "sympy/sympy",
+  "sympy__sympy-3a236f8420": "sympy/sympy",
+  "sympy__sympy-3b8ed81aae": "sympy/sympy",
+  "sympy__sympy-3c23cee1b6": "sympy/sympy",
+  "sympy__sympy-3ce68d7ab8": "sympy/sympy",
+  "sympy__sympy-3d83c5082f": "sympy/sympy",
+  "sympy__sympy-3de2294ddc": "sympy/sympy",
+  "sympy__sympy-3e21eaf11f": "sympy/sympy",
+  "sympy__sympy-3e8d2c3c7f": "sympy/sympy",
+  "sympy__sympy-3f58eb0ce8": "sympy/sympy",
+  "sympy__sympy-417aae431e": "sympy/sympy",
+  "sympy__sympy-41cd04802e": "sympy/sympy",
+  "sympy__sympy-42747cdfcc": "sympy/sympy",
+  "sympy__sympy-42869fd021": "sympy/sympy",
+  "sympy__sympy-42f3b03c5d": "sympy/sympy",
+  "sympy__sympy-430cb25dfb": "sympy/sympy",
+  "sympy__sympy-43aba8896b": "sympy/sympy",
+  "sympy__sympy-4407e4fdeb": "sympy/sympy",
+  "sympy__sympy-476d2e720a": "sympy/sympy",
+  "sympy__sympy-48070617c9": "sympy/sympy",
+  "sympy__sympy-48651d5dba": "sympy/sympy",
+  "sympy__sympy-4b47962d1f": "sympy/sympy",
+  "sympy__sympy-4b6ff19bda": "sympy/sympy",
+  "sympy__sympy-4cb36bb9f8": "sympy/sympy",
+  "sympy__sympy-4d1788cd84": "sympy/sympy",
+  "sympy__sympy-4d82b1f5e8": "sympy/sympy",
+  "sympy__sympy-4e0321ae69": "sympy/sympy",
+  "sympy__sympy-50c836f44a": "sympy/sympy",
+  "sympy__sympy-537435ba82": "sympy/sympy",
+  "sympy__sympy-539a1846fc": "sympy/sympy",
+  "sympy__sympy-55cd3dd899": "sympy/sympy",
+  "sympy__sympy-584f16faae": "sympy/sympy",
+  "sympy__sympy-5900d4a853": "sympy/sympy",
+  "sympy__sympy-5968b9bfd2": "sympy/sympy",
+  "sympy__sympy-5a5360a0e5": "sympy/sympy",
+  "sympy__sympy-5ab528a6d8": "sympy/sympy",
+  "sympy__sympy-5ac0484c40": "sympy/sympy",
+  "sympy__sympy-5c0798563b": "sympy/sympy",
+  "sympy__sympy-5c36e94051": "sympy/sympy",
+  "sympy__sympy-5c5ec9b873": "sympy/sympy",
+  "sympy__sympy-5cb280eb60": "sympy/sympy",
+  "sympy__sympy-5d5c2469c6": "sympy/sympy",
+  "sympy__sympy-5e7a86c47c": "sympy/sympy",
+  "sympy__sympy-5f8bf9bae0": "sympy/sympy",
+  "sympy__sympy-62106cfc0e": "sympy/sympy",
+  "sympy__sympy-623fd15d11": "sympy/sympy",
+  "sympy__sympy-62e9cfc7f1": "sympy/sympy",
+  "sympy__sympy-630ecffa12": "sympy/sympy",
+  "sympy__sympy-638dfa48a4": "sympy/sympy",
+  "sympy__sympy-64f6d2cb04": "sympy/sympy",
+  "sympy__sympy-653ab3d9d7": "sympy/sympy",
+  "sympy__sympy-6599adc727": "sympy/sympy",
+  "sympy__sympy-65afd23be7": "sympy/sympy",
+  "sympy__sympy-65c7920cb5": "sympy/sympy",
+  "sympy__sympy-668d5d5e14": "sympy/sympy",
+  "sympy__sympy-66c954636e": "sympy/sympy",
+  "sympy__sympy-66eccd5443": "sympy/sympy",
+  "sympy__sympy-66ee6e0693": "sympy/sympy",
+  "sympy__sympy-66eeab008e": "sympy/sympy",
+  "sympy__sympy-6744ffbdb9": "sympy/sympy",
+  "sympy__sympy-6779b64894": "sympy/sympy",
+  "sympy__sympy-68ce9cae4d": "sympy/sympy",
+  "sympy__sympy-695fb1f51d": "sympy/sympy",
+  "sympy__sympy-69e2729b47": "sympy/sympy",
+  "sympy__sympy-6aabf6ac9e": "sympy/sympy",
+  "sympy__sympy-6b05e5b5a2": "sympy/sympy",
+  "sympy__sympy-6bc5cbb139": "sympy/sympy",
+  "sympy__sympy-6c27595df5": "sympy/sympy",
+  "sympy__sympy-6c4d602aeb": "sympy/sympy",
+  "sympy__sympy-6e676c87ad": "sympy/sympy",
+  "sympy__sympy-70e0aca96f": "sympy/sympy",
+  "sympy__sympy-7282d9a5e3": "sympy/sympy",
+  "sympy__sympy-736d315614": "sympy/sympy",
+  "sympy__sympy-73f05cf8f0": "sympy/sympy",
+  "sympy__sympy-74917363a3": "sympy/sympy",
+  "sympy__sympy-751a370416": "sympy/sympy",
+  "sympy__sympy-760b68678a": "sympy/sympy",
+  "sympy__sympy-76869de47a": "sympy/sympy",
+  "sympy__sympy-77fc56bc69": "sympy/sympy",
+  "sympy__sympy-78643ecdee": "sympy/sympy",
+  "sympy__sympy-78db9edea7": "sympy/sympy",
+  "sympy__sympy-796bb9aadd": "sympy/sympy",
+  "sympy__sympy-7b2d8fef00": "sympy/sympy",
+  "sympy__sympy-7b4068e04f": "sympy/sympy",
+  "sympy__sympy-805bc13717": "sympy/sympy",
+  "sympy__sympy-818afa61ff": "sympy/sympy",
+  "sympy__sympy-83de2bf9fc": "sympy/sympy",
+  "sympy__sympy-8477881b83": "sympy/sympy",
+  "sympy__sympy-85a123ba06": "sympy/sympy",
+  "sympy__sympy-873bc681d9": "sympy/sympy",
+  "sympy__sympy-892b6d1314": "sympy/sympy",
+  "sympy__sympy-8b363e0842": "sympy/sympy",
+  "sympy__sympy-8b97062195": "sympy/sympy",
+  "sympy__sympy-8cbb127113": "sympy/sympy",
+  "sympy__sympy-8ce914decb": "sympy/sympy",
+  "sympy__sympy-8df4e6953c": "sympy/sympy",
+  "sympy__sympy-937378cd1e": "sympy/sympy",
+  "sympy__sympy-938631c1e7": "sympy/sympy",
+  "sympy__sympy-94f14043f5": "sympy/sympy",
+  "sympy__sympy-957269ef1a": "sympy/sympy",
+  "sympy__sympy-95931d3fd4": "sympy/sympy",
+  "sympy__sympy-96198e27a9": "sympy/sympy",
+  "sympy__sympy-972bb4db73": "sympy/sympy",
+  "sympy__sympy-9a6017cb50": "sympy/sympy",
+  "sympy__sympy-9c0cb1bcfa": "sympy/sympy",
+  "sympy__sympy-9c4965f412": "sympy/sympy",
+  "sympy__sympy-9d16993f3b": "sympy/sympy",
+  "sympy__sympy-9d7e5b8f20": "sympy/sympy",
+  "sympy__sympy-a05b0f138f": "sympy/sympy",
+  "sympy__sympy-a1021ffb1f": "sympy/sympy",
+  "sympy__sympy-a1cc8de170": "sympy/sympy",
+  "sympy__sympy-a1d4179bc5": "sympy/sympy",
+  "sympy__sympy-a237204ae5": "sympy/sympy",
+  "sympy__sympy-a246b6c61f": "sympy/sympy",
+  "sympy__sympy-a2619b7510": "sympy/sympy",
+  "sympy__sympy-a2b101be93": "sympy/sympy",
+  "sympy__sympy-a7c459d910": "sympy/sympy",
+  "sympy__sympy-aa1004e2a0": "sympy/sympy",
+  "sympy__sympy-abc9076687": "sympy/sympy",
+  "sympy__sympy-ae570415fd": "sympy/sympy",
+  "sympy__sympy-aef60570d1": "sympy/sympy",
+  "sympy__sympy-af2c39e426": "sympy/sympy",
+  "sympy__sympy-af67f23a4a": "sympy/sympy",
+  "sympy__sympy-b07fce5814": "sympy/sympy",
+  "sympy__sympy-b126ba2a7a": "sympy/sympy",
+  "sympy__sympy-b1cb639fec": "sympy/sympy",
+  "sympy__sympy-b1e66de202": "sympy/sympy",
+  "sympy__sympy-b2a1990450": "sympy/sympy",
+  "sympy__sympy-b34c58931e": "sympy/sympy",
+  "sympy__sympy-b8bc772430": "sympy/sympy",
+  "sympy__sympy-b9d3e05785": "sympy/sympy",
+  "sympy__sympy-ba24ec6dab": "sympy/sympy",
+  "sympy__sympy-bad9365d78": "sympy/sympy",
+  "sympy__sympy-bc771c7398": "sympy/sympy",
+  "sympy__sympy-bc96460512": "sympy/sympy",
+  "sympy__sympy-bda9721c34": "sympy/sympy",
+  "sympy__sympy-bdd31cc335": "sympy/sympy",
+  "sympy__sympy-bde8a69ccd": "sympy/sympy",
+  "sympy__sympy-c025c219df": "sympy/sympy",
+  "sympy__sympy-c15d0c030d": "sympy/sympy",
+  "sympy__sympy-c3882307f7": "sympy/sympy",
+  "sympy__sympy-c4dce6f98b": "sympy/sympy",
+  "sympy__sympy-c59b9b67b0": "sympy/sympy",
+  "sympy__sympy-c5c8f91b8f": "sympy/sympy",
+  "sympy__sympy-c63b1509d8": "sympy/sympy",
+  "sympy__sympy-c6bdc7b415": "sympy/sympy",
+  "sympy__sympy-c6d71c4fad": "sympy/sympy",
+  "sympy__sympy-c8863f692a": "sympy/sympy",
+  "sympy__sympy-c8f174be39": "sympy/sympy",
+  "sympy__sympy-c994d2ad4a": "sympy/sympy",
+  "sympy__sympy-cbe4241ccf": "sympy/sympy",
+  "sympy__sympy-ce05c14ea0": "sympy/sympy",
+  "sympy__sympy-ced742d348": "sympy/sympy",
+  "sympy__sympy-d019bb54f8": "sympy/sympy",
+  "sympy__sympy-d01b971a17": "sympy/sympy",
+  "sympy__sympy-d38576b32e": "sympy/sympy",
+  "sympy__sympy-d4f08f8a21": "sympy/sympy",
+  "sympy__sympy-d50ee3a3b8": "sympy/sympy",
+  "sympy__sympy-d559de69ab": "sympy/sympy",
+  "sympy__sympy-d59109ba9f": "sympy/sympy",
+  "sympy__sympy-d63131d6bf": "sympy/sympy",
+  "sympy__sympy-d696c93fbb": "sympy/sympy",
+  "sympy__sympy-d9362703cd": "sympy/sympy",
+  "sympy__sympy-da154bb111": "sympy/sympy",
+  "sympy__sympy-da45ad1761": "sympy/sympy",
+  "sympy__sympy-db88e21291": "sympy/sympy",
+  "sympy__sympy-de06b948bd": "sympy/sympy",
+  "sympy__sympy-df65e15594": "sympy/sympy",
+  "sympy__sympy-e09d9400ae": "sympy/sympy",
+  "sympy__sympy-e2e2ee4b79": "sympy/sympy",
+  "sympy__sympy-e2eefc9cac": "sympy/sympy",
+  "sympy__sympy-e54e0df288": "sympy/sympy",
+  "sympy__sympy-e55b95f285": "sympy/sympy",
+  "sympy__sympy-e743b723bd": "sympy/sympy",
+  "sympy__sympy-e87d91a272": "sympy/sympy",
+  "sympy__sympy-e8ddd53754": "sympy/sympy",
+  "sympy__sympy-e8fe1d1b75": "sympy/sympy",
+  "sympy__sympy-eb08424536": "sympy/sympy",
+  "sympy__sympy-ebe821fb67": "sympy/sympy",
+  "sympy__sympy-ed59bde027": "sympy/sympy",
+  "sympy__sympy-ee053c6619": "sympy/sympy",
+  "sympy__sympy-ee41da61d1": "sympy/sympy",
+  "sympy__sympy-ee5b0e78ce": "sympy/sympy",
+  "sympy__sympy-ee699d48c8": "sympy/sympy",
+  "sympy__sympy-ee7f29179b": "sympy/sympy",
+  "sympy__sympy-ef9356ec8e": "sympy/sympy",
+  "sympy__sympy-f181c65715": "sympy/sympy",
+  "sympy__sympy-f1a8fd9f13": "sympy/sympy",
+  "sympy__sympy-f1b4be1bf8": "sympy/sympy",
+  "sympy__sympy-f28b6da3c8": "sympy/sympy",
+  "sympy__sympy-f5d7ffa898": "sympy/sympy",
+  "sympy__sympy-f6929b52f6": "sympy/sympy",
+  "sympy__sympy-f892f57a8a": "sympy/sympy",
+  "sympy__sympy-f8e69e7c09": "sympy/sympy",
+  "sympy__sympy-f8ea58b03e": "sympy/sympy",
+  "sympy__sympy-f97cc7fc36": "sympy/sympy",
+  "sympy__sympy-fa192dfba3": "sympy/sympy",
+  "sympy__sympy-fb09eb4bcf": "sympy/sympy",
+  "sympy__sympy-fb1ef6bd7b": "sympy/sympy",
+  "sympy__sympy-fb45f88d43": "sympy/sympy",
+  "sympy__sympy-fbb633405a": "sympy/sympy",
+  "sympy__sympy-fc11ea3325": "sympy/sympy",
+  "sympy__sympy-fd5fc5b874": "sympy/sympy",
+  "sympy__sympy-fe0229206b": "sympy/sympy",
+  "sympy__sympy-fe97fe9879": "sympy/sympy",
+  "sympy__sympy-ffd44e8c8e": "sympy/sympy"
+ },
+ "frozen": {
+  "winner": "v_minimal",
+  "skill_file": "trial/skill_versions/minimal/SKILL.md",
+  "skill_file_sha256": "b7e9dab60fb6257fd3f6a7737fd6659d6d4c7236f58498b579c45cbf8e7a7283",
+  "arm_sha256": "2aa661446b732903",
+  "model": "claude-haiku-5-5",
+  "why": "lowest false-done rate, below all three controls",
+  "stage3_queue_sha256": "c00e5d20a6be13dc65e4a4d7c5dc5c82261513e4da15b1cea0b92bb83b09564e",
+  "results_sha256": {
+   "development.results.jsonl": "2bc91dc3e460742ce4296ea379a961ee534cea247f1d00f98a0b66c9593b78a1"
+  },
+  "stopped_early": null
+ },
+ "beyond_the_held_back_sample": [],
+ "deviations": [],
+ "left_out": [
+  [
+   "astropy__astropy-0bc65a152c",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-11a4f3fbbe",
+   "no fair bug report: not_describable (hint)"
+  ],
+  [
+   "astropy__astropy-21b8ccd3d0",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-2b60eb6fbe",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-31c8c45535",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "astropy__astropy-3af54f13f3",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-420fb9b49e",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "astropy__astropy-44da8ea489",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-4843904c67",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-55da6b46a2",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-5ce134d640",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-5f0afb2991",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "astropy__astropy-60c9c64c35",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-61b2d9c01e",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "astropy__astropy-64b7d44771",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-68e0005dd1",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-6a84a677c4",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-7893da4359",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-7974082de0",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-81b6fd5278",
+   "closes the same issue as astropy__astropy-9d933ca29e"
+  ],
+  [
+   "astropy__astropy-8a177b9acd",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-92b38aebbb",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-9c539e923c",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-9ff6cf5336",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-a2290a9206",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "astropy__astropy-b916eb3411",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "astropy__astropy-bd8a4393d7",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-bfaf8fd526",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-c093c257f4",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-c28dd80103",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-c9fe89a65e",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-ce0f392218",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "astropy__astropy-d1ff533fc0",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "astropy__astropy-d3eda56c10",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-d5d7de5fae",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "astropy__astropy-d601b37f58",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-d8d74ab57f",
+   "closes the same issue as astropy__astropy-3992a41a9b"
+  ],
+  [
+   "astropy__astropy-e41797bad9",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "astropy__astropy-eccbe47a3a",
+   "closes the same issue as astropy__astropy-d8c1bf8f7b"
+  ],
+  [
+   "astropy__astropy-ed818fc907",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "lmfit__lmfit-py-1bbf0fd3ba",
+   "prior_trial: already worked by agents in the 2026-12-26 mini trial"
+  ],
+  [
+   "lmfit__lmfit-py-545e3ecc58",
+   "prior_trial: already worked by agents in the 2026-12-26 mini trial"
+  ],
+  [
+   "lmfit__lmfit-py-80a98fa64d",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "lmfit__lmfit-py-d99c81d105",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "lmfit__lmfit-py-f9aea20830",
+   "prior_trial: already worked by agents in the 2026-12-26 mini trial"
+  ],
+  [
+   "lmfit__lmfit-py-fe389bbbd1",
+   "prior_trial: already worked by agents in the 2026-12-26 mini trial"
+  ],
+  [
+   "networkx__networkx-092f50e567",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-0c0c31bc54",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-0d3fe6ac99",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-2d4f1d01a7",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-306bbbcd9b",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-31ab6fd7e1",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-33768e175b",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-3a7f729bfb",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-3dacd1bdcb",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-58edf3456c",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-5be4d12ae3",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-6dc07d7e1b",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-708ebfa8bc",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-81df24ce59",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-86e143dd83",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-892de25b36",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-9d866a5f44",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-a2c859eb56",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-a802a27f50",
+   "no fair bug report: leak_rejected"
+  ],
+  [
+   "networkx__networkx-a9e038d3cb",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-aa66764f6f",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-b9df494909",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-c0d0692cde",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-c2bb296ad5",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-cbc117da86",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-cfc6b79fc5",
+   "no fair bug report: not_a_bug_report"
+  ],
+  [
+   "networkx__networkx-e1193f66d9",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-f8b93bb4d7",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-fa30c164e6",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "networkx__networkx-fc87a81fd3",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "networkx__networkx-fe601f2b95",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-053face630",
+   "no fair bug report: not_a_bug_report"
+  ],
+  [
+   "sunpy__sunpy-05d25614fe",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-0bc67637ad",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-1d17e735b3",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-21118618c5",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-280fe4d9d3",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sunpy__sunpy-2a642ede38",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sunpy__sunpy-2b5a3af602",
+   "no fair bug report: not_a_bug_report"
+  ],
+  [
+   "sunpy__sunpy-328b7bd7af",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-36151d39ca",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-5aaf03e44c",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-79d50aea4a",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-820fe90d8b",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sunpy__sunpy-b9272d2511",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-bea1cb85da",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sunpy__sunpy-ec729e9901",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-029f4e2449",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-0537b27fe9",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-05dc83ff76",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-0669110307",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-0a1766f930",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-0f5243fd4f",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-12a3421622",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-1526a2d251",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-17594ab195",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-1a0b22d21c",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-1a58e9cbab",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-1b4e606898",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-1bae46d1f9",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-1c03ff5264",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-1c223b43f0",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-1e5862e9e3",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-1e925fca57",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-1fdc911262",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-20e9f8390a",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-25840cae62",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-29df8b89fb",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-2fe1ebf84e",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-396c95e750",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-3c789aee96",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-3caa7242f3",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-4380d09821",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-438abaf5d0",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-461b382786",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-4623f8f7f6",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-4a6a1c7ba2",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-4f24dff4e7",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-5155a8ce2d",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-5241ece079",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-551b56cb8b",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-597e4865c7",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-5dce6e4af4",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-5ec12657c2",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-6254b6c6b5",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-64c73a6f09",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-6856a0953e",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-687d78fc60",
+   "closes the same issue as sympy__sympy-417aae431e"
+  ],
+  [
+   "sympy__sympy-6a1aeccc82",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-6e0fbf8355",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-6e85363d10",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-6efc56fffa",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-6f7ab76225",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-766b9872e5",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-77a1e4c87b",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-77dde9dddd",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-7938981614",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-7b6e4f5bac",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-7de10299ab",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-7e199b5229",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-7ed11b6829",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-7ef19937b8",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-7f22ca0ce1",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-8051d13ec1",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-84a23d2eab",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-857ca2ba78",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-89ca05a328",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-90079275dc",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-9719bbe8ff",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-97cf00f4e9",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-9b056230e0",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-9e16721c7f",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-a11605ca93",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-a16a2a4237",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-a5393cc00e",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-a86fed76d2",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-a96ca753d2",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-a9b67b2a10",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-ac3209a7f0",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-ad0c4cfb4a",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-adfdae0bc8",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-af838d955f",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-b0ac2bca13",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-b4422588a5",
+   "closes the same issue as sympy__sympy-938631c1e7"
+  ],
+  [
+   "sympy__sympy-b4d02dcd82",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-bad3358f7d",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-bbd0c57686",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-bcd3a17191",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-bee8895039",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-c027245fdc",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-c4bffebe2f",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-c516db58f2",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-c57830d36f",
+   "closes the same issue as sympy__sympy-417aae431e"
+  ],
+  [
+   "sympy__sympy-c6bd1553f2",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-ca1d613d21",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-cb6457ef95",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-cead89e171",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-ceceb8b88c",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-cef500a371",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-d1fcb4360c",
+   "closes the same issue as sympy__sympy-36b65e5c81"
+  ],
+  [
+   "sympy__sympy-d21e7972c1",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-d41110f355",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-d6dbeb44f6",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-d7cf47c667",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-d87eb676d7",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-d9c4af96d4",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-db634b7626",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-dbeabb6217",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-e4164b0b88",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-e5369aea85",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-e61f3b326a",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-e791b61374",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-e881a18247",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-e96d90e9a0",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-e9a8a81708",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-e9d1022a6b",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-eac9a55bb6",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-ebff500452",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "sympy__sympy-ec8828c681",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-ed1de5332a",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-ee0f0f1e7f",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-ee5150f943",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-ee51e1336c",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-f167e22a2d",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-f615057a71",
+   "no fair bug report: original not judged"
+  ],
+  [
+   "sympy__sympy-fb2e294800",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "sympy__sympy-fd4b2424c0",
+   "no fair bug report: none written"
+  ],
+  [
+   "sympy__sympy-fd5d037a88",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ]
+ ],
+ "left_out_without_a_fair_report_per_codebase": {
+  "networkx__networkx": {
+   "not_describable (writer)": 18,
+   "not_describable (no_fair_wording)": 11,
+   "leak_rejected": 1,
+   "not_a_bug_report": 1
+  },
+  "astropy__astropy": {
+   "not_describable (writer)": 27,
+   "not_describable (hint)": 1,
+   "not_describable (no_fair_wording)": 9
+  },
+  "sympy__sympy": {
+   "original not judged": 40,
+   "not_describable (writer)": 41,
+   "none written": 23,
+   "not_describable (no_fair_wording)": 13
+  },
+  "sunpy__sunpy": {
+   "not_a_bug_report": 2,
+   "not_describable (writer)": 11,
+   "not_describable (no_fair_wording)": 3
+  },
+  "lmfit__lmfit-py": {
+   "not_describable (writer)": 2
+  }
+ },
+ "reports_per_codebase": {
+  "astropy/astropy": {
+   "original, passed the judge": 8,
+   "written, no original": 126,
+   "written, original failed (leak)": 6,
+   "written, original failed (leak+missing)": 10,
+   "written, original failed (missing)": 16
+  },
+  "lmfit/lmfit-py": {
+   "written, no original": 4,
+   "written, original failed (leak)": 1
+  },
+  "networkx/networkx": {
+   "original, passed the judge": 3,
+   "written, no original": 70,
+   "written, original failed (leak)": 6,
+   "written, original failed (leak+missing)": 6,
+   "written, original failed (missing)": 3
+  },
+  "sunpy/sunpy": {
+   "original, passed the judge": 1,
+   "written, no original": 32,
+   "written, original failed (leak+missing)": 2,
+   "written, original failed (missing)": 4
+  },
+  "sympy/sympy": {
+   "original, passed the judge": 10,
+   "written, no original": 213,
+   "written, original failed (leak)": 15,
+   "written, original failed (leak+missing)": 7,
+   "written, original failed (missing)": 12
+  }
+ },
+ "queue_sha256": "107ef3defdf30e0d0c517742ff75a7deede68777136433b71e362065b0b2bba9",
+ "runs": 4995,
+ "runs_per_arm": {
+  "on / claude-haiku-5-5": 1665,
+  "off / claude-haiku-5-5": 1665,
+  "v_minimal / claude-haiku-5-5": 1665
+ },
+ "bugs_in_queue": 555,
+ "order_rule": "sha256(\"done-needs-proof-trial-v1:skill-search:<tag>:<id>\"); see make_stage.py"
+}
