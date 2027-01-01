@@ -22,6 +22,8 @@ CODE = (".py", ".sh", ".js", ".ts", ".r", ".jl", ".c", ".cc", ".cpp", ".h", ".rs
 ANSWERS = re.compile(r"(^|[/_.-])(expected|golden|reference|snapshots?|baselines?|ground_?truth|tolerances?)([/_.-]|$)", re.I)
 DATA = (".json", ".csv", ".tsv", ".txt", ".dat", ".yaml", ".yml", ".toml", ".npy", ".npz", ".h5", ".hdf5", ".nc", ".parquet",
         ".pkl", ".snap", ".xml", ".fits")
+# An answers file is known by its name, not its ending (.out, .log, none at all); only code and prose are left out.
+NOT_ANSWERS = CODE + (".md", ".rst", ".adoc", ".html")
 REGULAR = ("100644", "100755")
 
 
@@ -82,20 +84,21 @@ def needs_approval(old_files: dict, new_files: dict, old_claims: dict, new_claim
     problems = [f"{p} ({what}) is changed or removed; the next pull request would be checked with the new one"
                 for p, what in GUARD.items() if p in changed and p in old_files]
     problems += [f"{p} is changed or removed; by its name it holds expected answers" for p in sorted(changed & set(old_files))
-                 if ANSWERS.search(p) and p.lower().endswith(DATA)]
+                 if ANSWERS.search(p) and not p.lower().endswith(NOT_ANSWERS)]
     for path in sorted(changed - set(old_files)):
         top, _, rest = path.partition("/")
         module = top[:-3] if not rest and top.endswith(".py") else top if rest == "__init__.py" else None
         if module in SHADOWS:
             problems.append(f"new file {path} would be loaded in place of the real module {module!r} by a claim's command")
     for name, claim in new_claims.items():
-        if claim != old_claims.get(name):
-            source = echo_source(claim, changed, read)
-            if source:
-                problems.append(f"claim {name} only repeats its answer: the expected text is already written in {source}")
-            elif data := broken_data(claim, changed):
-                problems.append(f"claim {name} is shown to depend on {data} and on nothing else; that is a data file this change "
-                                "brings, so nothing shows that its numbers were computed rather than typed in")
+        # The echo is asked about once, when the claim is new or edited. The data a claim rests on is asked about
+        # whenever this change brings it, or leaving the claim's words alone would let its numbers be retyped unseen.
+        source = echo_source(claim, changed, read) if claim != old_claims.get(name) else ""
+        if source:
+            problems.append(f"claim {name} only repeats its answer: the expected text is already written in {source}")
+        elif data := broken_data(claim, changed):
+            problems.append(f"claim {name} is shown to depend on {data} and on nothing else; that is a data file this change "
+                            "brings, so nothing shows that its numbers were computed rather than typed in")
     return problems
 
 

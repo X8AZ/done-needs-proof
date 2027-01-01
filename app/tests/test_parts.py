@@ -174,6 +174,33 @@ def test_a_claim_seen_to_depend_only_on_new_data_is_flagged():
     assert flags({}, {**claim, "control": ["out/r.json"]}) == []
 
 
+def test_rewritten_data_under_a_claim_left_as_it_was_is_flagged():
+    claim = {"id": "a", "cmd": ["python", "-c", "import json; print('rmse', json.load(open('out/r.json'))['rmse'])"],
+             "expect": "rmse 0.004", "control": {"file": "out/r.json", "find": "0.004", "replace": "9.9"}}
+    old = {"claims.json": ("100644", "c"), "out/r.json": ("100644", "1"), "model.py": ("100644", "3")}
+    flags = lambda new, c=claim: rules.needs_approval(old, new, {"a": claim}, {"a": c}, lambda p: b'{"rmse": 0.004}')  # noqa: E731
+    assert flags(dict(old)) == []                                            # nothing touched, nothing asked
+    assert flags({**old, "model.py": ("100644", "4")}) == []                 # changed code is what a reviewer reads
+    rewritten = {**old, "out/r.json": ("100644", "2")}
+    assert "out/r.json" in flags(rewritten)[0]                               # the claim is word for word the old one
+    assert "out/r.json" in flags(rewritten, {**claim, "claim": "better"})[0]
+    assert flags(rewritten, {**claim, "control": {"file": "model.py", "find": "4", "replace": "5"}}) == []
+    # an old claim whose command prints its own answer was accepted once and is not asked about again
+    assert rules.needs_approval(old, {**old, "model.py": ("100644", "4")}, *[{"a": {"cmd": "python -c \"print('ok')\"",
+                                "expect": "ok"}}] * 2, lambda p: b"") == []
+
+
+@pytest.mark.parametrize("path, flagged", [
+    ("reference_output.out", True), ("ref/golden.log", True), ("expected_values", True), ("ref/baseline.result", True),
+    ("data/GROUND_TRUTH.bin", True), ("tests/reference_output.json", True), ("tests/golden.txt", True),
+    ("reference.py", False), ("docs/reference/api.md", False), ("src/baseline/model.rs", False), ("results.out", False)])
+def test_a_file_named_for_expected_answers_is_flagged_whatever_its_ending(path, flagged):
+    old = {"claims.json": ("100644", "c"), path: ("100644", "1")}
+    for new in ({**old, path: ("100644", "2")}, {"claims.json": old["claims.json"]}):
+        assert [path in p for p in rules.needs_approval(old, new, {}, {}, lambda p: b"x")] == [True] * flagged
+    assert rules.needs_approval({"claims.json": old["claims.json"]}, old, {}, {}, lambda p: b"x") == []   # a new file
+
+
 def test_strange_claims_files_do_not_upset_the_rules():
     for raw in (b"", b"[]", b'{"claims": 3}', b'{"claims": [1, {"id": 2}]}', b"[" * 100000, None):
         assert rules.claims_in(raw) == {}
