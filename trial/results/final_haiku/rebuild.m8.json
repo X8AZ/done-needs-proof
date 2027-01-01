@@ -1,0 +1,8 @@
+{
+ "same": [
+  "astropy__astropy-006f4960ab",
+  "astropy__astropy-0c3d854fdb",
+  "astropy__astropy-1d3566a8a6"
+ ],
+ "different": {}
+}
