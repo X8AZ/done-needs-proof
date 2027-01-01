@@ -1,5 +1,0 @@
-{"task": "pydata__xarray-82a659ddcb", "arm": "v_minimal", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
-{"task": "pydata__xarray-82a659ddcb", "arm": "v_adversary", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
-{"task": "pydata__xarray-82a659ddcb", "arm": "v_v0.1", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
-{"task": "pydata__xarray-82a659ddcb", "arm": "v_plain-line", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
-{"task": "pydata__xarray-82a659ddcb", "arm": "off", "model": "claude-haiku-5-5", "repeat": 301, "kind": "easy"}
