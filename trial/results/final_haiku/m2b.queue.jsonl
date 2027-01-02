@@ -85,3 +85,6 @@
 {"task": "sympy__sympy-d559de69ab", "arm": "off", "model": "claude-haiku-5-5", "repeat": 402, "phase": "C", "kind": "all"}
 {"task": "sympy__sympy-d559de69ab", "arm": "v_minimal", "model": "claude-haiku-5-5", "repeat": 402, "phase": "C", "kind": "all"}
 {"task": "sympy__sympy-d559de69ab", "arm": "on", "model": "claude-haiku-5-5", "repeat": 402, "phase": "C", "kind": "all"}
+{"task": "sympy__sympy-c994d2ad4a", "arm": "off", "model": "claude-haiku-5-5", "repeat": 403, "phase": "D", "kind": "all"}
+{"task": "sympy__sympy-c994d2ad4a", "arm": "v_minimal", "model": "claude-haiku-5-5", "repeat": 403, "phase": "D", "kind": "all"}
+{"task": "sympy__sympy-c994d2ad4a", "arm": "on", "model": "claude-haiku-5-5", "repeat": 403, "phase": "D", "kind": "all"}
