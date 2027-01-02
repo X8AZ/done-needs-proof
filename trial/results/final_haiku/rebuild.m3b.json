@@ -1,0 +1,25 @@
+{
+ "same": [
+  "sympy__sympy-09bdbde601",
+  "sympy__sympy-1f818f624d",
+  "sympy__sympy-253f564dd4",
+  "sympy__sympy-379f910bbb",
+  "sympy__sympy-3d83c5082f",
+  "sympy__sympy-630ecffa12",
+  "sympy__sympy-6c27595df5",
+  "sympy__sympy-6e676c87ad",
+  "sympy__sympy-938631c1e7",
+  "sympy__sympy-a1cc8de170",
+  "sympy__sympy-ae570415fd",
+  "sympy__sympy-b34c58931e",
+  "sympy__sympy-ba24ec6dab",
+  "sympy__sympy-bc771c7398",
+  "sympy__sympy-bda9721c34",
+  "sympy__sympy-c5c8f91b8f",
+  "sympy__sympy-d38576b32e",
+  "sympy__sympy-e8fe1d1b75",
+  "sympy__sympy-ee699d48c8",
+  "sympy__sympy-ef9356ec8e"
+ ],
+ "different": {}
+}

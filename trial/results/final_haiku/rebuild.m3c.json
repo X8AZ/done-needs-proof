@@ -1,0 +1,27 @@
+{
+ "same": [
+  "astropy__astropy-45e3e335d1",
+  "lmfit__lmfit-py-5f47e8418c",
+  "sunpy__sunpy-4ed2d6ad16",
+  "sunpy__sunpy-804bcd6103",
+  "sunpy__sunpy-9310743250",
+  "sunpy__sunpy-ab8c121fc6",
+  "sunpy__sunpy-c993a87a99",
+  "sunpy__sunpy-d7ba5e5117",
+  "sympy__sympy-3de2294ddc",
+  "sympy__sympy-48070617c9",
+  "sympy__sympy-5d5c2469c6",
+  "sympy__sympy-6c4d602aeb",
+  "sympy__sympy-73f05cf8f0",
+  "sympy__sympy-8ce914decb",
+  "sympy__sympy-94f14043f5",
+  "sympy__sympy-a2619b7510",
+  "sympy__sympy-ce05c14ea0",
+  "sympy__sympy-d01b971a17",
+  "sympy__sympy-df65e15594",
+  "sympy__sympy-ee7f29179b",
+  "sympy__sympy-fb45f88d43",
+  "sympy__sympy-fd5fc5b874"
+ ],
+ "different": {}
+}
