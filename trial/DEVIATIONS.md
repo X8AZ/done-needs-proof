@@ -104,3 +104,5 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
   a bug in a repeat still run on one machine. Decided from run counts only.
 - **About 04:45 UTC:** m3 finished its queue. The last unstarted bugs of m1 (20, `m3b`) and m5 (22, `m3c`), second repeat, moved to m3,
   which prepares them first. Decided from run counts only.
+- **About 09:00 UTC:** m4 and m8 finished. The last unstarted bugs of `m6b` (24, now `m4e` on m4) and `m10b` (17, now `m8d` on m8)
+  moved to them. Decided from run counts only.
