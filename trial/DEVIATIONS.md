@@ -97,3 +97,12 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 - **Later the same night (2 January, about 01:00 UTC):** m10 had not started its two extra queues and m4 was nearly through its own,
   with these same bugs already prepared. They moved to m4 as `m4c` and `m4d` (run after `m4b`). m8 keeps `m8b` and `m8c`.
   Decided from run counts only.
+
+## 14. Final: the ends of three queues moved to the machines that already hold those bugs (2 January 2027, about 03:00 UTC)
+- m1, m5 and m2 were the slowest. The last bugs of their second repeat, none started, moved to the machine running the third
+  repeat of the same bugs: 48 bugs from m1 to m6 (`m6b`), 35 from m5 to m10 (`m10b`), 29 from m2 to m7 (`m7b`). All three arms of
+  a bug in a repeat still run on one machine. Decided from run counts only.
+- **About 04:45 UTC:** m3 finished its queue. The last unstarted bugs of m1 (20, `m3b`) and m5 (22, `m3c`), second repeat, moved to m3,
+  which prepares them first. Decided from run counts only.
+- **About 09:00 UTC:** m4 and m8 finished. The last unstarted bugs of `m6b` (24, now `m4e` on m4) and `m10b` (17, now `m8d` on m8)
+  moved to them. Decided from run counts only.
