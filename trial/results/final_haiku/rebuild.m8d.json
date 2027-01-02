@@ -5,7 +5,18 @@
   "astropy__astropy-fb41ce6b61",
   "sunpy__sunpy-0e4cc05540",
   "sunpy__sunpy-291b40de6b",
-  "sunpy__sunpy-6309d79ac8"
+  "sunpy__sunpy-6309d79ac8",
+  "sunpy__sunpy-b9534124d0",
+  "sunpy__sunpy-d438d5476b",
+  "sunpy__sunpy-f10140b71d",
+  "sympy__sympy-1deb626bf6",
+  "sympy__sympy-27c2a5613e",
+  "sympy__sympy-6599adc727",
+  "sympy__sympy-65c7920cb5",
+  "sympy__sympy-6779b64894",
+  "sympy__sympy-da45ad1761",
+  "sympy__sympy-e743b723bd",
+  "sympy__sympy-f6929b52f6"
  ],
  "different": {}
 }
