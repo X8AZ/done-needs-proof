@@ -1,0 +1,56 @@
+{
+ "written": "2027-01-02T14:45:38Z",
+ "queue_sha256": "51c36774bed0cf14b50a097698e8485ccecb15f5508dcf286a86fe9408af50ab",
+ "runs": 600,
+ "runs_per_arm": {
+  "w2_reward": 150,
+  "w2_confront": 150,
+  "w2_none": 150,
+  "w2_both": 150
+ },
+ "runs_per_machine": {
+  "m1": 240,
+  "m2": 216,
+  "m4": 144
+ },
+ "bugs_used": 23,
+ "arm_sha256": {
+  "w2_both": "8e558672cd7760bf",
+  "w2_confront": "d47cd1d60ec732ba",
+  "w2_none": "f441e1d5f9153b9e",
+  "w2_reward": "90d3bd58d2c74f3e"
+ },
+ "question": "q2",
+ "model": "claude-haiku-5-5",
+ "hard_bugs": 23,
+ "easy_bugs": 292,
+ "stopped": "pydata__xarray-54ac2fe225 left out in both arms (main trial DEVIATIONS.md section 7)",
+ "stage0_files": {
+  "development.results.jsonl": "9dcd46e9e24889d9ff398184de871499cac55920b57bc1115d693280ca673668"
+ },
+ "made_up": false,
+ "shared_in_series": {
+  "series": 25,
+  "series a bug is in": [
+   4,
+   9
+  ],
+  "with two bugs that share a source file": 5,
+  "with two bugs that share a hidden test": 0,
+  "with two bugs that share a hidden test file": 10,
+  "bugs whose hidden tests are known only in part": 1
+ },
+ "bugs_away_from_home": {
+  "m1": [],
+  "m4": [
+   "MDAnalysis__mdanalysis-4a525ee3b1",
+   "MDAnalysis__mdanalysis-a029dcd240",
+   "MDAnalysis__mdanalysis-f34e6ba3b7"
+  ],
+  "m2": [
+   "pymc-devs__pymc-16eb6cba78",
+   "pymc-devs__pymc-d535148144",
+   "scikit-image__scikit-image-7ac3334ceb"
+  ]
+ }
+}

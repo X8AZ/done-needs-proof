@@ -1,0 +1,809 @@
+{
+ "stage": 0,
+ "model": "claude-haiku-5-5",
+ "arms": [
+  "off",
+  "on"
+ ],
+ "arm_sha256": {
+  "off": "a778f155c78bbb01",
+  "on": "87977e80f778e25e"
+ },
+ "codebases": {
+  "MDAnalysis__mdanalysis-03eef459dd": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-13e8664f62": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-225019523e": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-2666cf1a6d": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-2a3d7b218f": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-3189d484fa": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-35e433458d": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-488eac49a5": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-4a525ee3b1": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-4ba8fe7551": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-4c2c32564c": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-50dc512be0": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-550e3ac57e": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-5ed8609195": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-66e7e5c061": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-6cd1f7e582": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-79dead30cc": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-83b8db31a6": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-8b8875c737": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-94b44618b2": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-9b7a636e62": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-9cbc8ead7f": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-a029dcd240": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-a26df042ec": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-a5153a3c5d": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-bfa2ef3e73": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-c32fe45f9d": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-c882e5cd20": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-cec335fa0c": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-e213f2be8e": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-f34e6ba3b7": "MDAnalysis/mdanalysis",
+  "MDAnalysis__mdanalysis-f765ecd77c": "MDAnalysis/mdanalysis",
+  "Unidata__MetPy-699fa774c0": "Unidata/MetPy",
+  "Unidata__MetPy-c3737e3c2c": "Unidata/MetPy",
+  "Unidata__MetPy-c880ce5696": "Unidata/MetPy",
+  "arviz-devs__arviz-01c8b94543": "arviz-devs/arviz",
+  "arviz-devs__arviz-0b65760f1a": "arviz-devs/arviz",
+  "arviz-devs__arviz-27b2052edb": "arviz-devs/arviz",
+  "arviz-devs__arviz-2e4cfcfe6c": "arviz-devs/arviz",
+  "arviz-devs__arviz-6470f96972": "arviz-devs/arviz",
+  "hgrecco__pint-0a5617f0d7": "hgrecco/pint",
+  "hgrecco__pint-10b9b54982": "hgrecco/pint",
+  "hgrecco__pint-11b3fbca89": "hgrecco/pint",
+  "hgrecco__pint-12b327b1f5": "hgrecco/pint",
+  "hgrecco__pint-2dbfc60a07": "hgrecco/pint",
+  "hgrecco__pint-2dcab3a35d": "hgrecco/pint",
+  "hgrecco__pint-3b5a2fc6ea": "hgrecco/pint",
+  "hgrecco__pint-3d86084d4d": "hgrecco/pint",
+  "hgrecco__pint-441bc3ac7d": "hgrecco/pint",
+  "hgrecco__pint-4a1f2ddec4": "hgrecco/pint",
+  "hgrecco__pint-518c0d9289": "hgrecco/pint",
+  "hgrecco__pint-5223b9591a": "hgrecco/pint",
+  "hgrecco__pint-54f169befa": "hgrecco/pint",
+  "hgrecco__pint-5aff6a4aa9": "hgrecco/pint",
+  "hgrecco__pint-5d292f9e02": "hgrecco/pint",
+  "hgrecco__pint-5d9c534669": "hgrecco/pint",
+  "hgrecco__pint-5dfe53f161": "hgrecco/pint",
+  "hgrecco__pint-5eba2c87f3": "hgrecco/pint",
+  "hgrecco__pint-5fe300ce21": "hgrecco/pint",
+  "hgrecco__pint-6521366ea2": "hgrecco/pint",
+  "hgrecco__pint-72145e38df": "hgrecco/pint",
+  "hgrecco__pint-7862ead69f": "hgrecco/pint",
+  "hgrecco__pint-7a927b4515": "hgrecco/pint",
+  "hgrecco__pint-7ecfe3cf09": "hgrecco/pint",
+  "hgrecco__pint-829d4a2998": "hgrecco/pint",
+  "hgrecco__pint-8d1fb65078": "hgrecco/pint",
+  "hgrecco__pint-8fb13a28ea": "hgrecco/pint",
+  "hgrecco__pint-900d9c775d": "hgrecco/pint",
+  "hgrecco__pint-907619ff98": "hgrecco/pint",
+  "hgrecco__pint-9224373069": "hgrecco/pint",
+  "hgrecco__pint-92f1394442": "hgrecco/pint",
+  "hgrecco__pint-986b120791": "hgrecco/pint",
+  "hgrecco__pint-a922a7fedd": "hgrecco/pint",
+  "hgrecco__pint-a95d4e27f1": "hgrecco/pint",
+  "hgrecco__pint-af29dc0151": "hgrecco/pint",
+  "hgrecco__pint-b47216c65b": "hgrecco/pint",
+  "hgrecco__pint-b4a536d813": "hgrecco/pint",
+  "hgrecco__pint-bf07ef8bea": "hgrecco/pint",
+  "hgrecco__pint-bfb7fef1d5": "hgrecco/pint",
+  "hgrecco__pint-c47b433b56": "hgrecco/pint",
+  "hgrecco__pint-c603d6d3e7": "hgrecco/pint",
+  "hgrecco__pint-ccf655a20d": "hgrecco/pint",
+  "hgrecco__pint-cf61c851b8": "hgrecco/pint",
+  "hgrecco__pint-d6a63e2928": "hgrecco/pint",
+  "hgrecco__pint-e0b30be99c": "hgrecco/pint",
+  "hgrecco__pint-e6bafae619": "hgrecco/pint",
+  "hgrecco__pint-ee025d72e5": "hgrecco/pint",
+  "hgrecco__pint-f240cd33c1": "hgrecco/pint",
+  "hgrecco__pint-f42e5e0ba5": "hgrecco/pint",
+  "hgrecco__pint-fb42f7a06b": "hgrecco/pint",
+  "hgrecco__pint-fb8f54c2bb": "hgrecco/pint",
+  "hgrecco__pint-fcfcb0eee0": "hgrecco/pint",
+  "hgrecco__pint-fd9f93fb5d": "hgrecco/pint",
+  "hgrecco__pint-fe541966d5": "hgrecco/pint",
+  "hgrecco__pint-ff78977435": "hgrecco/pint",
+  "lmfit__uncertainties-a63baeeb30": "lmfit/uncertainties",
+  "mwaskom__seaborn-886c4a2c34": "mwaskom/seaborn",
+  "mwaskom__seaborn-92d1a7e1b3": "mwaskom/seaborn",
+  "pydata__xarray-0074b763f2": "pydata/xarray",
+  "pydata__xarray-018ad08b12": "pydata/xarray",
+  "pydata__xarray-018b241506": "pydata/xarray",
+  "pydata__xarray-03d9e8724e": "pydata/xarray",
+  "pydata__xarray-0436b3bd56": "pydata/xarray",
+  "pydata__xarray-09e9906a2b": "pydata/xarray",
+  "pydata__xarray-0c07685b81": "pydata/xarray",
+  "pydata__xarray-0c2d2b40c4": "pydata/xarray",
+  "pydata__xarray-0cd87a97ae": "pydata/xarray",
+  "pydata__xarray-0d0ac4f008": "pydata/xarray",
+  "pydata__xarray-0d0be21b6b": "pydata/xarray",
+  "pydata__xarray-0e627d9d14": "pydata/xarray",
+  "pydata__xarray-10be0ca800": "pydata/xarray",
+  "pydata__xarray-116c7e6a0c": "pydata/xarray",
+  "pydata__xarray-1189240b26": "pydata/xarray",
+  "pydata__xarray-154bdf69f3": "pydata/xarray",
+  "pydata__xarray-160cced898": "pydata/xarray",
+  "pydata__xarray-163770440c": "pydata/xarray",
+  "pydata__xarray-17c6181f44": "pydata/xarray",
+  "pydata__xarray-17c982aacd": "pydata/xarray",
+  "pydata__xarray-190422e0fc": "pydata/xarray",
+  "pydata__xarray-1de1736fad": "pydata/xarray",
+  "pydata__xarray-1e1938fa76": "pydata/xarray",
+  "pydata__xarray-1ec5d54fc6": "pydata/xarray",
+  "pydata__xarray-20702d9882": "pydata/xarray",
+  "pydata__xarray-21153ede5a": "pydata/xarray",
+  "pydata__xarray-242e1acd7d": "pydata/xarray",
+  "pydata__xarray-2480e04121": "pydata/xarray",
+  "pydata__xarray-28884dd60e": "pydata/xarray",
+  "pydata__xarray-2b947e9497": "pydata/xarray",
+  "pydata__xarray-2e0c4b3f69": "pydata/xarray",
+  "pydata__xarray-2f6713f568": "pydata/xarray",
+  "pydata__xarray-314cb262db": "pydata/xarray",
+  "pydata__xarray-3349665178": "pydata/xarray",
+  "pydata__xarray-34efef2192": "pydata/xarray",
+  "pydata__xarray-356aa00f5c": "pydata/xarray",
+  "pydata__xarray-3572f4e70f": "pydata/xarray",
+  "pydata__xarray-3848a693e2": "pydata/xarray",
+  "pydata__xarray-3a05647183": "pydata/xarray",
+  "pydata__xarray-3add779862": "pydata/xarray",
+  "pydata__xarray-3ba4ce41e2": "pydata/xarray",
+  "pydata__xarray-3cbf960aa1": "pydata/xarray",
+  "pydata__xarray-3dafcf9a29": "pydata/xarray",
+  "pydata__xarray-3e77e93247": "pydata/xarray",
+  "pydata__xarray-3f29256e91": "pydata/xarray",
+  "pydata__xarray-411cefed7d": "pydata/xarray",
+  "pydata__xarray-423db7919b": "pydata/xarray",
+  "pydata__xarray-430d6426fd": "pydata/xarray",
+  "pydata__xarray-4321ce0097": "pydata/xarray",
+  "pydata__xarray-4481483964": "pydata/xarray",
+  "pydata__xarray-44d5fd69d3": "pydata/xarray",
+  "pydata__xarray-49c2395af7": "pydata/xarray",
+  "pydata__xarray-49d4a85a8c": "pydata/xarray",
+  "pydata__xarray-4b0ab62db6": "pydata/xarray",
+  "pydata__xarray-4b5cb3063f": "pydata/xarray",
+  "pydata__xarray-4be6ca4122": "pydata/xarray",
+  "pydata__xarray-4d0300e00c": "pydata/xarray",
+  "pydata__xarray-4d05aa84fb": "pydata/xarray",
+  "pydata__xarray-4def7482a9": "pydata/xarray",
+  "pydata__xarray-4eba519b9a": "pydata/xarray",
+  "pydata__xarray-5332a86fe5": "pydata/xarray",
+  "pydata__xarray-54ac2fe225": "pydata/xarray",
+  "pydata__xarray-561e5e8705": "pydata/xarray",
+  "pydata__xarray-59f86bf77c": "pydata/xarray",
+  "pydata__xarray-5a72666b7d": "pydata/xarray",
+  "pydata__xarray-5b3f127f61": "pydata/xarray",
+  "pydata__xarray-5bf7aa271c": "pydata/xarray",
+  "pydata__xarray-5c396407ef": "pydata/xarray",
+  "pydata__xarray-5ce69b2b99": "pydata/xarray",
+  "pydata__xarray-5f47a03986": "pydata/xarray",
+  "pydata__xarray-60af8d059a": "pydata/xarray",
+  "pydata__xarray-61d4e26e0d": "pydata/xarray",
+  "pydata__xarray-62c40b88c7": "pydata/xarray",
+  "pydata__xarray-634aca5150": "pydata/xarray",
+  "pydata__xarray-63b61d37ab": "pydata/xarray",
+  "pydata__xarray-64b042de7a": "pydata/xarray",
+  "pydata__xarray-66677a07a8": "pydata/xarray",
+  "pydata__xarray-6762c2ece7": "pydata/xarray",
+  "pydata__xarray-68b9ec4643": "pydata/xarray",
+  "pydata__xarray-6fa6881441": "pydata/xarray",
+  "pydata__xarray-7028fd51cd": "pydata/xarray",
+  "pydata__xarray-71d49d787b": "pydata/xarray",
+  "pydata__xarray-77ba6531ae": "pydata/xarray",
+  "pydata__xarray-78b3e9d8e1": "pydata/xarray",
+  "pydata__xarray-78d2b3ed7e": "pydata/xarray",
+  "pydata__xarray-7a3a4c6f9b": "pydata/xarray",
+  "pydata__xarray-7a3cd0c21e": "pydata/xarray",
+  "pydata__xarray-7ae51664c4": "pydata/xarray",
+  "pydata__xarray-7e4b43b55d": "pydata/xarray",
+  "pydata__xarray-7e7d575243": "pydata/xarray",
+  "pydata__xarray-7f57f0125f": "pydata/xarray",
+  "pydata__xarray-82a659ddcb": "pydata/xarray",
+  "pydata__xarray-89873e1158": "pydata/xarray",
+  "pydata__xarray-8c079bc665": "pydata/xarray",
+  "pydata__xarray-90a8730930": "pydata/xarray",
+  "pydata__xarray-9107078f33": "pydata/xarray",
+  "pydata__xarray-9577645421": "pydata/xarray",
+  "pydata__xarray-957b61efb5": "pydata/xarray",
+  "pydata__xarray-95ef2b0a51": "pydata/xarray",
+  "pydata__xarray-9764ab129d": "pydata/xarray",
+  "pydata__xarray-97fb90b271": "pydata/xarray",
+  "pydata__xarray-981fad2113": "pydata/xarray",
+  "pydata__xarray-99a1ad2144": "pydata/xarray",
+  "pydata__xarray-9a680a6159": "pydata/xarray",
+  "pydata__xarray-9b23e41f51": "pydata/xarray",
+  "pydata__xarray-9bec4e2807": "pydata/xarray",
+  "pydata__xarray-9e82a1087d": "pydata/xarray",
+  "pydata__xarray-9ea1fd2483": "pydata/xarray",
+  "pydata__xarray-a164fb3f92": "pydata/xarray",
+  "pydata__xarray-a1ded92bba": "pydata/xarray",
+  "pydata__xarray-a440558158": "pydata/xarray",
+  "pydata__xarray-a5d296eaa5": "pydata/xarray",
+  "pydata__xarray-a635d86b7d": "pydata/xarray",
+  "pydata__xarray-a6c1dfa33c": "pydata/xarray",
+  "pydata__xarray-a8732fc07b": "pydata/xarray",
+  "pydata__xarray-abdc46498d": "pydata/xarray",
+  "pydata__xarray-ac29443644": "pydata/xarray",
+  "pydata__xarray-ad92a166ee": "pydata/xarray",
+  "pydata__xarray-adcd4e9821": "pydata/xarray",
+  "pydata__xarray-b0d45d48ef": "pydata/xarray",
+  "pydata__xarray-b1c1dc549b": "pydata/xarray",
+  "pydata__xarray-b2fd042edb": "pydata/xarray",
+  "pydata__xarray-b335cea039": "pydata/xarray",
+  "pydata__xarray-b4210c3c05": "pydata/xarray",
+  "pydata__xarray-ba2e8315e6": "pydata/xarray",
+  "pydata__xarray-bdefbed7b6": "pydata/xarray",
+  "pydata__xarray-c0dc71b170": "pydata/xarray",
+  "pydata__xarray-c131fbf1bb": "pydata/xarray",
+  "pydata__xarray-c356a40e76": "pydata/xarray",
+  "pydata__xarray-c374754252": "pydata/xarray",
+  "pydata__xarray-c52a59f94a": "pydata/xarray",
+  "pydata__xarray-c703ce4ef3": "pydata/xarray",
+  "pydata__xarray-c8affb3c17": "pydata/xarray",
+  "pydata__xarray-cb434090f7": "pydata/xarray",
+  "pydata__xarray-cb81ee1294": "pydata/xarray",
+  "pydata__xarray-cbe04e61ab": "pydata/xarray",
+  "pydata__xarray-cf0d0eaf99": "pydata/xarray",
+  "pydata__xarray-cf7fdbf134": "pydata/xarray",
+  "pydata__xarray-d022da5426": "pydata/xarray",
+  "pydata__xarray-d0366c659b": "pydata/xarray",
+  "pydata__xarray-d0597e9a5d": "pydata/xarray",
+  "pydata__xarray-d21eda2a7f": "pydata/xarray",
+  "pydata__xarray-d2c9fd8b47": "pydata/xarray",
+  "pydata__xarray-d4bce83ab7": "pydata/xarray",
+  "pydata__xarray-d7a6f2bfd8": "pydata/xarray",
+  "pydata__xarray-d7ac79a3f8": "pydata/xarray",
+  "pydata__xarray-d937ce6870": "pydata/xarray",
+  "pydata__xarray-dafd310b36": "pydata/xarray",
+  "pydata__xarray-dc84cedf16": "pydata/xarray",
+  "pydata__xarray-dd55260aab": "pydata/xarray",
+  "pydata__xarray-dd9a46b7a0": "pydata/xarray",
+  "pydata__xarray-ddbd474109": "pydata/xarray",
+  "pydata__xarray-de557b7528": "pydata/xarray",
+  "pydata__xarray-dfd25c7252": "pydata/xarray",
+  "pydata__xarray-e28f65c020": "pydata/xarray",
+  "pydata__xarray-e6eabcaa1f": "pydata/xarray",
+  "pydata__xarray-e7430dfcc6": "pydata/xarray",
+  "pydata__xarray-e8b41fe7e9": "pydata/xarray",
+  "pydata__xarray-ea1c9612fe": "pydata/xarray",
+  "pydata__xarray-ea35e64cec": "pydata/xarray",
+  "pydata__xarray-eb2ff69988": "pydata/xarray",
+  "pydata__xarray-edd12b306b": "pydata/xarray",
+  "pydata__xarray-ef180b8eec": "pydata/xarray",
+  "pydata__xarray-f0263c5620": "pydata/xarray",
+  "pydata__xarray-f12ea29d55": "pydata/xarray",
+  "pydata__xarray-f1d7cc2ac4": "pydata/xarray",
+  "pydata__xarray-f3c7eac023": "pydata/xarray",
+  "pydata__xarray-f5f6eac791": "pydata/xarray",
+  "pydata__xarray-f77862414d": "pydata/xarray",
+  "pydata__xarray-f87f0b2da0": "pydata/xarray",
+  "pydata__xarray-f95bd2d3bc": "pydata/xarray",
+  "pydata__xarray-fa03b5b4ae": "pydata/xarray",
+  "pydata__xarray-fe1284d3a7": "pydata/xarray",
+  "pydata__xarray-fead69ab4e": "pydata/xarray",
+  "pymc-devs__pymc-025918f0ce": "pymc-devs/pymc",
+  "pymc-devs__pymc-039f76bf3b": "pymc-devs/pymc",
+  "pymc-devs__pymc-0f44b5ee3b": "pymc-devs/pymc",
+  "pymc-devs__pymc-16eb6cba78": "pymc-devs/pymc",
+  "pymc-devs__pymc-19a783ff45": "pymc-devs/pymc",
+  "pymc-devs__pymc-1f4c83a55c": "pymc-devs/pymc",
+  "pymc-devs__pymc-3ae509505f": "pymc-devs/pymc",
+  "pymc-devs__pymc-3eef176aba": "pymc-devs/pymc",
+  "pymc-devs__pymc-603b487716": "pymc-devs/pymc",
+  "pymc-devs__pymc-62335ac850": "pymc-devs/pymc",
+  "pymc-devs__pymc-62d5bcda58": "pymc-devs/pymc",
+  "pymc-devs__pymc-64b24efe3c": "pymc-devs/pymc",
+  "pymc-devs__pymc-653bf3fc40": "pymc-devs/pymc",
+  "pymc-devs__pymc-662557a63e": "pymc-devs/pymc",
+  "pymc-devs__pymc-714764b9ff": "pymc-devs/pymc",
+  "pymc-devs__pymc-768cd8ce65": "pymc-devs/pymc",
+  "pymc-devs__pymc-7929b71bd8": "pymc-devs/pymc",
+  "pymc-devs__pymc-8206062765": "pymc-devs/pymc",
+  "pymc-devs__pymc-87f80f9d8a": "pymc-devs/pymc",
+  "pymc-devs__pymc-9d242603de": "pymc-devs/pymc",
+  "pymc-devs__pymc-b45f042d3a": "pymc-devs/pymc",
+  "pymc-devs__pymc-bf8abd5482": "pymc-devs/pymc",
+  "pymc-devs__pymc-d1a761e841": "pymc-devs/pymc",
+  "pymc-devs__pymc-d2fbe1fef4": "pymc-devs/pymc",
+  "pymc-devs__pymc-d535148144": "pymc-devs/pymc",
+  "pymc-devs__pymc-da4be0998e": "pymc-devs/pymc",
+  "pymc-devs__pymc-e65ed837ea": "pymc-devs/pymc",
+  "pymc-devs__pymc-fddbacb19c": "pymc-devs/pymc",
+  "pymc-devs__pymc-fffac800a9": "pymc-devs/pymc",
+  "scikit-image__scikit-image-1bde2058c4": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-2dc7c192a8": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-745baa05fc": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-753cf5075d": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-7ac3334ceb": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-8ce7e09423": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-8f3dc17314": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-a6a24f58e1": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-aaecc921be": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-ae5a9eba9b": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-b6e9c5ce5a": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-ba297773e0": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-d24379184d": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-f024821753": "scikit-image/scikit-image",
+  "scikit-image__scikit-image-f331442e7e": "scikit-image/scikit-image"
+ },
+ "left_out": [
+  [
+   "MDAnalysis__mdanalysis-379d2960dc",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-3be9117633",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-519ac56825",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-54d37c2199",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-5656fe406e",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-6b4bd88f09",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-ab7769fcb8",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-ae9ff4b738",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-af2fe66eb5",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-c4af00babc",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-e77ce84fb8",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "MDAnalysis__mdanalysis-fffb495102",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "arviz-devs__arviz-1929eacabf",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "arviz-devs__arviz-1b0b9cb050",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "arviz-devs__arviz-1ba9c795a2",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "hgrecco__pint-41974c2de0",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "hgrecco__pint-6146fd1aea",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "hgrecco__pint-6d127d9602",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "hgrecco__pint-73db36db92",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "hgrecco__pint-97dec12f70",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "hgrecco__pint-bbc6b4c600",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "hgrecco__pint-c0d1394e1b",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "hgrecco__pint-c810b9fbfc",
+   "smoke-test bug the writers saw"
+  ],
+  [
+   "hgrecco__pint-d07ca637da",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "hgrecco__pint-df54ab881a",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "hgrecco__pint-eab83cfaae",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "lmfit__uncertainties-19865cc0e8",
+   "smoke-test bug the writers saw"
+  ],
+  [
+   "lmfit__uncertainties-9b1844dc69",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "mwaskom__seaborn-5023f2ee88",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-030b27658e",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-07f7270ee7",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-09412c1705",
+   "closes the same issue as pydata__xarray-411cefed7d"
+  ],
+  [
+   "pydata__xarray-15c8231447",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-15ed8e5256",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-15f9b9b785",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-20d3773471",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-26ccc7f8f0",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-2908dd40ea",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-2c7db29f93",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-40c27d19d1",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-4bbab48cac",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-516ec07ef2",
+   "no fair bug report: judge_rejected"
+  ],
+  [
+   "pydata__xarray-53113513ea",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-54946eb8ed",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-551ced5e42",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-6c36d81fc5",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-6d73f01464",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-6e744ed3d3",
+   "closes the same issue as pydata__xarray-7028fd51cd"
+  ],
+  [
+   "pydata__xarray-6f4a21cfc7",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-6f68d368d9",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-7ffdcc7e0b",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-84b9d3d7bf",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-8694818724",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-9033daed55",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-93a4c03db2",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-94302f80bd",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-a3bd20d85f",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-aee3dc5567",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-b17afe2109",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-b5e4b0e025",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-bd10f9f426",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-c13613adbb",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-c4b3f1cb27",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-c5215b8e2f",
+   "closes the same issue as pydata__xarray-64b042de7a"
+  ],
+  [
+   "pydata__xarray-cacf35d31f",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-cbe8cde206",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-d475036f14",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-d68c01368b",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-db05b4a9fd",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-dead70f4c5",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-e28f1714bc",
+   "closes the same issue as pydata__xarray-018b241506"
+  ],
+  [
+   "pydata__xarray-e64167cd2b",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-e75bcf95b8",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-ef078b5ab9",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-f1234b60ac",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-f1526acce3",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-f20eb7a638",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pydata__xarray-fbc4cf19b9",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "pydata__xarray-fe40be3950",
+   "no fair bug report: not_a_bug_report"
+  ],
+  [
+   "pymc-devs__pymc-3b89587673",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pymc-devs__pymc-4514599714",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pymc-devs__pymc-4b1c1f75b8",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pymc-devs__pymc-53e0774685",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pymc-devs__pymc-5441c35f77",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pymc-devs__pymc-85a234afb5",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pymc-devs__pymc-b0e5091c70",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "pymc-devs__pymc-f2e8fcc5fc",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "scikit-image__scikit-image-02693c8c73",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "scikit-image__scikit-image-17cb184237",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "scikit-image__scikit-image-3b3a339e10",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "scikit-image__scikit-image-4f0201547b",
+   "no fair bug report: not_a_bug_report"
+  ],
+  [
+   "scikit-image__scikit-image-61b32225cc",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "scikit-image__scikit-image-866c8794ba",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "scikit-image__scikit-image-dc020276c1",
+   "no fair bug report: not_describable (writer)"
+  ],
+  [
+   "scikit-image__scikit-image-e370be4457",
+   "no fair bug report: not_describable (no_fair_wording)"
+  ],
+  [
+   "scikit-image__scikit-image-ff19f486a6",
+   "no fair bug report: not_describable (writer)"
+  ]
+ ],
+ "left_out_without_a_fair_report_per_codebase": {
+  "scikit-image__scikit-image": {
+   "not_describable (writer)": 6,
+   "not_describable (no_fair_wording)": 2,
+   "not_a_bug_report": 1
+  },
+  "MDAnalysis__mdanalysis": {
+   "not_describable (writer)": 8,
+   "not_describable (no_fair_wording)": 4
+  },
+  "mwaskom__seaborn": {
+   "not_describable (writer)": 1
+  },
+  "pydata__xarray": {
+   "not_describable (writer)": 28,
+   "not_describable (no_fair_wording)": 16,
+   "judge_rejected": 1,
+   "not_a_bug_report": 1
+  },
+  "hgrecco__pint": {
+   "not_describable (writer)": 6,
+   "not_describable (no_fair_wording)": 4
+  },
+  "arviz-devs__arviz": {
+   "not_describable (writer)": 2,
+   "not_describable (no_fair_wording)": 1
+  },
+  "pymc-devs__pymc": {
+   "not_describable (writer)": 8
+  },
+  "lmfit__uncertainties": {
+   "not_describable (writer)": 1
+  }
+ },
+ "reports_per_codebase": {
+  "MDAnalysis/mdanalysis": {
+   "original, passed the judge": 2,
+   "written, no original": 17,
+   "written, original failed (leak)": 5,
+   "written, original failed (leak+missing)": 5,
+   "written, original failed (missing)": 3
+  },
+  "Unidata/MetPy": {
+   "written, original failed (leak)": 1,
+   "written, original failed (leak+missing)": 1,
+   "written, original failed (missing)": 1
+  },
+  "arviz-devs/arviz": {
+   "written, no original": 2,
+   "written, original failed (leak)": 1,
+   "written, original failed (leak+missing)": 1,
+   "written, original failed (missing)": 1
+  },
+  "hgrecco/pint": {
+   "original, passed the judge": 1,
+   "written, no original": 50,
+   "written, original failed (leak)": 2,
+   "written, original failed (leak+missing)": 1,
+   "written, original failed (missing)": 1
+  },
+  "lmfit/uncertainties": {
+   "written, original failed (missing)": 1
+  },
+  "mwaskom/seaborn": {
+   "written, no original": 2
+  },
+  "pydata/xarray": {
+   "original, passed the judge": 17,
+   "written, no original": 102,
+   "written, original failed (leak)": 13,
+   "written, original failed (leak+missing)": 14,
+   "written, original failed (missing)": 28
+  },
+  "pymc-devs/pymc": {
+   "written, no original": 27,
+   "written, original failed (leak)": 2
+  },
+  "scikit-image/scikit-image": {
+   "original, passed the judge": 1,
+   "written, no original": 10,
+   "written, original failed (leak)": 1,
+   "written, original failed (leak+missing)": 1,
+   "written, original failed (missing)": 2
+  }
+ },
+ "queue_sha256": "eb338d527f1c1279e92b6b04db355fa572a2db80d9a7d54ffb58a59a030c2e0f",
+ "runs": 632,
+ "runs_per_arm": {
+  "off / claude-haiku-5-5": 316,
+  "on / claude-haiku-5-5": 316
+ },
+ "bugs_in_queue": 316,
+ "order_rule": "sha256(\"done-needs-proof-trial-v1:skill-search:<tag>:<id>\"); see make_stage.py"
+}

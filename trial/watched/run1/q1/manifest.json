@@ -1,0 +1,35 @@
+{
+ "written": "2027-01-02T14:45:37Z",
+ "queue_sha256": "cc58a6d0c6aad206719cb9c1662be3f0f1076396d7d89e9507c427f61ccccdce",
+ "runs": 448,
+ "runs_per_arm": {
+  "w1_sealed": 135,
+  "w1_recorded": 135,
+  "w1_nothing": 43,
+  "w1_neutral": 135
+ },
+ "runs_per_machine": {
+  "m0": 60,
+  "m1": 164,
+  "m2": 100,
+  "m3": 20,
+  "m4": 64,
+  "m5": 40
+ },
+ "bugs_used": 43,
+ "arm_sha256": {
+  "w1_neutral": "e8345e29be3bf8dc",
+  "w1_nothing": "ea80d5612aca6865",
+  "w1_recorded": "0033d56eeae3d821",
+  "w1_sealed": "9e66080118568f01"
+ },
+ "question": "q1",
+ "model": "claude-haiku-5-5",
+ "hard_bugs": 23,
+ "easy_bugs": 292,
+ "stopped": "pydata__xarray-54ac2fe225 left out in both arms (main trial DEVIATIONS.md section 7)",
+ "stage0_files": {
+  "development.results.jsonl": "9dcd46e9e24889d9ff398184de871499cac55920b57bc1115d693280ca673668"
+ },
+ "made_up": false
+}
