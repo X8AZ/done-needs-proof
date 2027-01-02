@@ -18,7 +18,8 @@ with the reason. Written 2 January 2027, before the plan was frozen by hash and 
    A bug that does not rebuild to its published record is left out in every arm, and listed here, before any of its runs.
 3. **Which bug is on which machine** (`trial/assignments.json`) is the file as committed with the prepared experiment. It is used only by
    the builder, to group bugs into series for question 2.
-4. **Order:** question 1 first, then question 2. Nobody looks at outcomes of a question before its queue is complete
+4. **Order:** question 2 first, then question 1 (changed 2 January 2027, about 15:40 UTC, before any run: see "Differences", point 1).
+   Nobody looks at outcomes of a question before its queue is complete
    (`queue.log`, `results.jsonl`, `log.jsonl` stay closed; only `--status` counts and the hashes in `heads.jsonl` are read).
 5. **Hashes kept outside.** `heads.jsonl` is committed to this branch and pushed: for question 2 after every job number, for question 1 about
    once a day and at the end.
@@ -28,9 +29,16 @@ with the reason. Written 2 January 2027, before the plan was frozen by hash and 
 
 ## Differences from the plan
 
-1. **`w1_sealed` is not run.** Its text says a fingerprint is sent to OpenTimestamps and the Bitcoin blockchain. That is true only with a real
-   public stamp for every run, and for those no yes has been given. No stamp is sent, no wallet or key is used, nothing is spent on a ledger.
-   The queue of question 1 is the builder's queue with the `w1_sealed` rows taken out, and nothing else changed (same bugs, rounds and order).
+1. **`w1_sealed` runs only with the owner's own yes to public stamps; without it, it is not run.** Its text says a fingerprint is sent to
+   OpenTimestamps and the Bitcoin blockchain. That is true only with a real public stamp for every run.
+   When this file was first written no yes had been given. At about 15:40 UTC, before any run, a message reached the running agent
+   that the owner had said "stamp them". It came through another agent and the owner's own words could not be checked from here, and
+   the plan itself asks that the owner sees the first stamp file (`owner_saw_first_stamp_on`). So nothing is stamped on that message alone.
+   To keep the full question 1 possible, question 2, which needs no stamp, is run first. When it is complete:
+   if the owner's yes is established by then and a stamp setup passes `seal preflight`, question 1 runs as the plan has it, all four arms,
+   from `q1/full.queue.jsonl`, with hash-only stamps (no wallet, no key, no payment); if not, it runs without `w1_sealed` as described below.
+   Which of the two happens depends only on that yes, never on a result. Without the sealed arm
+   the queue of question 1 is the builder's queue with the `w1_sealed` rows taken out, and nothing else changed (same bugs, rounds and order).
    - **What is lost:** PLAN.md's main comparison for question 1 (both recorded arms together minus neutral) and "what the ledger adds"
      cannot be computed. The frozen scorer refuses such a queue.
    - **What is reported instead:** the plan's own second-line pair "recorded minus neutral", with the same test (exact sign-flip by bug),
