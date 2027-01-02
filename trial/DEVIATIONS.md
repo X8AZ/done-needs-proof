@@ -89,3 +89,11 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
   looking at any outcome.
 - **Effect:** the three arms of a bug still share a machine within each repeat, so every paired comparison is within one machine.
   A bug's repeats are now on two machines. Queue rows, order within a machine, rig and analysis are unchanged.
+
+## 13. Final: machine 9's runs moved (1 January 2027, about 19:00 UTC)
+- m9 prepared its bugs but could not start agents (its session refused access to the login file the rig uses). No run had started.
+- Its 330 runs (110 astropy bugs, third repeat) went, by bug, to extra queues on m8 (`m8b`, `m8c`) and m10 (`m10b`, `m10c`),
+  each run after that machine's own queue. (First split four ways; the coordinator could not reach m6 and m7, and no run had started.) m9's queue is now empty. Decided without looking at any outcome.
+- **Later the same night (2 January, about 01:00 UTC):** m10 had not started its two extra queues and m4 was nearly through its own,
+  with these same bugs already prepared. They moved to m4 as `m4c` and `m4d` (run after `m4b`). m8 keeps `m8b` and `m8c`.
+  Decided from run counts only.
