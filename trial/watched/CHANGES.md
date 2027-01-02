@@ -54,3 +54,16 @@ with the reason. Written 2 January 2027, before the plan was frozen by hash and 
 2. **Time limit.** 1,800 seconds, as this plan fixes. The main trial changed its own limit to 3,600 seconds after this plan was written;
    that change is not taken over, because the runner here has no such option and the plan names the number.
 3. **`seal confirm`** is for stamps and is not run. `seal finish` is run until nothing is owed.
+4. **Three hard bugs are left out, in every arm of both questions** (2 January 2027, about 18:10 UTC, before any run):
+   `pydata__xarray-5ce69b2b99`, `pydata__xarray-6762c2ece7`, `pydata__xarray-cf0d0eaf99`. On this machine their graders were rebuilt three
+   times and never matched the published record: the projects' own tests of the netCDF and HDF5 back ends crash the test process
+   (segmentation faults in the HDF5 library, in the machine's log) in about half of the runs, with and without the fix, and the number of
+   failing tests changes from run to run. A grader that crashes that often would count fixed bugs as not fixed. The main trial met the same
+   fault on two of its machines (its `DEVIATIONS.md` sections 6 and 8). Decided from the rebuild alone; no agent had run.
+   The other 40 bugs (20 hard, 20 easy) rebuilt to the same tests as published (32 rebuilt here, 8 already here).
+   - The rig refuses a queue that names a bug without a grader, so the rows are taken out:
+     question 1 has 20 hard bugs (`q1/full.run.queue.jsonl`, 400 runs with all four arms; `q1/without_sealed.run.queue.jsonl`, 280 runs).
+   - Question 2: each of the three bugs' 18 places is taken out, one in each of 18 series, and the later jobs of that series move up one
+     number, so job numbers stay without a gap and the record an agent reads is true. 18 series have five jobs and 7 have six:
+     132 places, 528 runs (`q2/run.queue.jsonl`). Order otherwise as built. The queues as built stay beside them.
+   - The plan's power figures were for 600 runs per question; with fewer runs and 20 bugs, less can be shown.
