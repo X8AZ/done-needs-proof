@@ -1,0 +1,1 @@
+{"queued": 405, "finished": 405, "timeouts": 1, "infra_errors_other": 0, "runs_without_result": 0, "regraded_section_8": 0, "by_queue": {"m6": {"queued": 333, "finished": 333, "timeouts": 1}, "m6b": {"queued": 72, "finished": 72, "timeouts": 0}}}
