@@ -1,0 +1,8 @@
+First public stamp of the watched experiment (trial/watched in the done-needs-proof repository).
+This file is the test of the stamp command that later stamps every run of the arm w1_sealed.
+Only the SHA-256 fingerprint of this file is sent to a timestamp service. No run has been stamped before it.
+
+Frozen plan (hash of the list of frozen files in FROZEN.json): c064facce65af7990c7f7494d84c88003c43068ccdd3f7c6e50f3d9cbf5fc0e5
+Queue of question 1, all four arms (sha256 of full.queue.jsonl): cc58a6d0c6aad206719cb9c1662be3f0f1076396d7d89e9507c427f61ccccdce
+Model under test: claude-haiku-5-5
+Written: 2027-01-02
