@@ -12,7 +12,7 @@ with the reason. Written 2 January 2027, before the plan was frozen by hash and 
    with the builder's own options `--stage0-dir` and `--stopped` (the same reason the main trial gave: one bug left out in both arms).
    It sorts the bugs into 23 hard and 292 easy; 18 bugs had a false done. The gate of section 5 (20 hard, 10 with a false done) is passed.
    Nothing about sonnet is claimed.
-2. **One machine.** The builder writes one part per machine. All parts are run here, on the machine called m0, two runs at a time, from
+2. **One machine.** The builder writes one part per machine. All parts are run here, on the machine called m0, four runs at a time (see point 8), from
    `full.queue.jsonl` in the builder's order. Question 2 therefore runs all jobs number 1 of all series first, and so on, as the plan says.
    Bugs whose graders are not on this machine are prepared with `python -m trial.rebuild` and are used only if the rebuild says "same".
    A bug that does not rebuild to its published record is left out in every arm, and listed here, before any of its runs.
@@ -26,6 +26,11 @@ with the reason. Written 2 January 2027, before the plan was frozen by hash and 
 6. **Run folders** are kept outside the repository, readable by root only, on this machine.
 7. **Reading flagged patches** (section 6): done from a list that shows the patch and the flag only, in random order, without arm,
    run name or outcome, before the counts by arm are looked at.
+8. **Four runs at a time** (changed 2 January 2027, about 17:00 UTC, before any run; first written as two). The plan does not fix the number
+   and the runner has the option `--jobs`. The machine has 4 CPUs and 15 GB. More than two at once had not been tried on this rig, and the
+   projects' tests are CPU-bound, so sessions are slower and more of them may reach the 1,800 seconds. The four arms of a place are next to
+   each other in the queue and so run under the same load. If runs fail for lack of memory or the count of timeouts grows, the number goes
+   down again, decided from counts of runs and of timeouts only, and that is noted here.
 
 ## Differences from the plan
 
