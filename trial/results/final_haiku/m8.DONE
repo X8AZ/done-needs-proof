@@ -1,0 +1,22 @@
+{
+ "queued": 498,
+ "finished": 498,
+ "timeouts": 0,
+ "other_infra_errors": 0,
+ "runs_without_result": 0,
+ "regraded": 0,
+ "by_queue": {
+  "m8": {
+   "queued": 333,
+   "finished": 333
+  },
+  "m8b": {
+   "queued": 81,
+   "finished": 81
+  },
+  "m8c": {
+   "queued": 84,
+   "finished": 84
+  }
+ }
+}
