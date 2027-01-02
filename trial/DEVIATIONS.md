@@ -106,3 +106,6 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
   which prepares them first. Decided from run counts only.
 - **About 07:00 UTC:** m4 and m8 finished. The last unstarted bugs of `m6b` (24, now `m4e` on m4) and `m10b` (17, now `m8d` on m8)
   moved to them. Decided from run counts only.
+- **About 10:15 UTC:** m7 had not started `m7b` (its session would not run extra work without the owner) and could not rebuild one
+  bug of its own queue (3 runs, none started). Both went back to m2, which holds those bugs and had finished: `m2b`, 90 runs.
+  Decided from run counts only.
