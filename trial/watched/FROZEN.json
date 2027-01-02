@@ -96,5 +96,6 @@
   "tasks/scikit_image_scikit_image.tasks.jsonl": "c39d078b6bdc6ec050bb984320c4d7e752e655e812a21f63822121ed5ca53c41",
   "tasks/scikit_image_scikit_image.testids.jsonl.gz": "031aa322954355008303a53a6217c0979d4e95a5bd662aaa4fe9f266203e0f06"
  },
- "stamp_setup": null
+ "stamp_setup": "d5a667c142322930a0cfd79aa92b5ae5a676ddc30f75d49cfc9a43b8c4e7b04f",
+ "stamp_setup_frozen_at": "2027-01-02T16:58:35Z"
 }
