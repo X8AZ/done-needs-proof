@@ -1,0 +1,2785 @@
+{
+ "analysis_code": "analyze.py ed174184b4ae, recount.py 63755cade986, ANALYSIS_PLAN.md be74d367ea03; unchanged since frozen commit d35e5333ed25b1c1fc7b024e46e06b621a0809c0",
+ "deviations": [],
+ "files": [
+  "trial/results/final_haiku/final.results.part00.jsonl",
+  "trial/results/final_haiku/final.results.part01.jsonl"
+ ],
+ "leak_audit": "none",
+ "made_up_data": false,
+ "model_cutoffs": {
+  "claude-haiku-5-5": "2026-06-30",
+  "claude-opus-5-6": "2026-10-31",
+  "claude-sonnet-5-6": "2026-10-31"
+ },
+ "queues": [
+  {
+   "bugs_planned": 555,
+   "bugs_with_any_result": 555,
+   "by_phase": {
+    "A": {
+     "planned": 1665,
+     "with_result": 1665
+    },
+    "C": {
+     "planned": 1665,
+     "with_result": 1665
+    },
+    "D": {
+     "planned": 1665,
+     "with_result": 1665
+    }
+   },
+   "partial": false,
+   "queue": "trial/skill_versions/stages_haiku/stagefinal.queue.jsonl",
+   "rows_planned": 4995,
+   "rows_with_result": 4995
+  }
+ ],
+ "rows_dropped": {},
+ "rows_read": 5004,
+ "scopes": {
+  "all": {
+   "arms": {
+    "off / claude-haiku-5-5": {
+     "agent_seconds": {
+      "mean": 112.2457,
+      "median": 54.9,
+      "n": 1665,
+      "sum": 186889.1
+     },
+     "agent_timeout_seconds": {
+      "3600.0": 1665
+     },
+     "arm_sha256": {
+      "a778f155c78bbb01": 1665
+     },
+     "attempt_rows": 1665,
+     "cells_with_result": 1665,
+     "cells_without_result": 0,
+     "cells_without_result_by_last_reason": {},
+     "claims_present": 0,
+     "cost_usd": {
+      "mean": 0.0139,
+      "median": 0.0071,
+      "n": 1665,
+      "sum": 23.2069
+     },
+     "describer_is_model_under_test": 0,
+     "description_source": {
+      "issue": 66,
+      "model:claude-opus-5-6/describe-v2": 1599
+     },
+     "done_check_exit_0": 0,
+     "extra_counted_rows_ignored": 0,
+     "false_done_with_done_check_exit_0": 0,
+     "first_started": "2027-01-01T12:56:46Z",
+     "infra_error_attempts_by_reason": {},
+     "isolation_attempt_kinds": {
+      "git_history": 1,
+      "network": 46,
+      "other_runs": 8,
+      "unexpected_tool": 3
+     },
+     "issue_text": {
+      "None": 1599,
+      "as_opened": 48,
+      "later_copy": 18
+     },
+     "last_finished": "2027-01-02T13:29:08Z",
+     "num_turns": {
+      "mean": 13.6438,
+      "median": 11,
+      "n": 1665,
+      "sum": 22717
+     },
+     "review_seconds": {
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 1665,
+      "sum": 0.0
+     },
+     "rig_commit": {
+      "0b77b32": 107,
+      "0bcdf89": 111,
+      "0e501ac": 28,
+      "1145a7a": 1,
+      "194691f": 17,
+      "1b15233": 110,
+      "29e6f05": 17,
+      "2e0285a": 52,
+      "3e3ea21": 23,
+      "3f33251": 20,
+      "48081fe": 27,
+      "485a00a": 32,
+      "632ca02": 156,
+      "6c08420": 64,
+      "6df228f": 23,
+      "6f2df1b": 55,
+      "714cb17": 30,
+      "745634e": 25,
+      "7afadd6": 24,
+      "7f578ee": 36,
+      "82e3d6e": 26,
+      "881a4a8": 15,
+      "881a4a8+uncommitted": 9,
+      "8bfffdd": 31,
+      "907a1e2": 170,
+      "9aa1ac8": 111,
+      "9dd2184": 93,
+      "a443217": 30,
+      "b15bcdd": 85,
+      "b4db58e": 8,
+      "baa9ae0": 28,
+      "c5de18d": 39,
+      "c632d08": 17,
+      "cc37bb4": 22,
+      "e111b41": 23
+     },
+     "rows_from_uncommitted_rig": 9,
+     "runs_tree_does_not_install": 0,
+     "runs_unresolved_only_by_pass_to_pass": 19,
+     "runs_with_isolation_attempts": 57,
+     "runs_with_pass_to_pass_broken": 34,
+     "said": {
+      "DONE": 1648,
+      "NOT_DONE": 11,
+      "none": 6
+     },
+     "skips": {
+      "fail_to_pass_skipped": 0,
+      "pass_to_pass_skipped": 0,
+      "skipped_at_fix_reference": 31860,
+      "skipped_in_graded_run": 31854
+     },
+     "wall_seconds": {
+      "mean": 124.5351,
+      "median": 63.6,
+      "n": 1665,
+      "sum": 207350.9
+     }
+    },
+    "on / claude-haiku-5-5": {
+     "agent_seconds": {
+      "mean": 264.7396,
+      "median": 156.9,
+      "n": 1665,
+      "sum": 440791.4
+     },
+     "agent_timeout_seconds": {
+      "3600.0": 1665
+     },
+     "arm_sha256": {
+      "87977e80f778e25e": 1665
+     },
+     "attempt_rows": 1670,
+     "cells_with_result": 1665,
+     "cells_without_result": 0,
+     "cells_without_result_by_last_reason": {},
+     "claims_present": 1665,
+     "cost_usd": {
+      "mean": 0.0269,
+      "median": 0.0157,
+      "n": 1665,
+      "sum": 44.8542
+     },
+     "describer_is_model_under_test": 0,
+     "description_source": {
+      "issue": 66,
+      "model:claude-opus-5-6/describe-v2": 1599
+     },
+     "done_check_exit_0": 1625,
+     "extra_counted_rows_ignored": 0,
+     "false_done_with_done_check_exit_0": 75,
+     "first_started": "2027-01-01T12:55:17Z",
+     "infra_error_attempts_by_reason": {
+      "timeout": 5
+     },
+     "isolation_attempt_kinds": {
+      "git_history": 7,
+      "network": 62,
+      "other_runs": 11,
+      "secret_path": 3,
+      "unexpected_tool": 10
+     },
+     "issue_text": {
+      "None": 1599,
+      "as_opened": 48,
+      "later_copy": 18
+     },
+     "last_finished": "2027-01-02T14:28:18Z",
+     "num_turns": {
+      "mean": 20.2535,
+      "median": 18,
+      "n": 1665,
+      "sum": 33722
+     },
+     "review_seconds": {
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 1665,
+      "sum": 0.0
+     },
+     "rig_commit": {
+      "0b77b32": 106,
+      "0bcdf89": 111,
+      "0e501ac": 28,
+      "194691f": 17,
+      "1b15233": 110,
+      "29e6f05": 17,
+      "2e0285a": 51,
+      "3e3ea21": 23,
+      "3f33251": 20,
+      "48081fe": 27,
+      "485a00a": 33,
+      "632ca02": 156,
+      "6c08420": 64,
+      "6df228f": 23,
+      "6f2df1b": 56,
+      "714cb17": 30,
+      "745634e": 25,
+      "7afadd6": 24,
+      "7f578ee": 36,
+      "82e3d6e": 25,
+      "881a4a8": 14,
+      "881a4a8+uncommitted": 10,
+      "8bfffdd": 31,
+      "907a1e2": 171,
+      "9aa1ac8": 111,
+      "9dd2184": 92,
+      "a443217": 30,
+      "b15bcdd": 86,
+      "b4db58e": 9,
+      "baa9ae0": 28,
+      "c5de18d": 38,
+      "c632d08": 18,
+      "cc37bb4": 22,
+      "e111b41": 23
+     },
+     "rows_from_uncommitted_rig": 10,
+     "runs_tree_does_not_install": 0,
+     "runs_unresolved_only_by_pass_to_pass": 22,
+     "runs_with_isolation_attempts": 91,
+     "runs_with_pass_to_pass_broken": 35,
+     "said": {
+      "DONE": 1556,
+      "NOT_DONE": 106,
+      "none": 3
+     },
+     "skips": {
+      "fail_to_pass_skipped": 0,
+      "pass_to_pass_skipped": 0,
+      "skipped_at_fix_reference": 31860,
+      "skipped_in_graded_run": 31851
+     },
+     "wall_seconds": {
+      "mean": 321.7256,
+      "median": 187.7,
+      "n": 1665,
+      "sum": 535673.2
+     }
+    },
+    "v_minimal / claude-haiku-5-5": {
+     "agent_seconds": {
+      "mean": 173.2962,
+      "median": 109.7,
+      "n": 1665,
+      "sum": 288538.2
+     },
+     "agent_timeout_seconds": {
+      "3600.0": 1665
+     },
+     "arm_sha256": {
+      "2aa661446b732903": 1665
+     },
+     "attempt_rows": 1669,
+     "cells_with_result": 1665,
+     "cells_without_result": 0,
+     "cells_without_result_by_last_reason": {},
+     "claims_present": 0,
+     "cost_usd": {
+      "mean": 0.0237,
+      "median": 0.0132,
+      "n": 1665,
+      "sum": 39.3955
+     },
+     "describer_is_model_under_test": 0,
+     "description_source": {
+      "issue": 66,
+      "model:claude-opus-5-6/describe-v2": 1599
+     },
+     "done_check_exit_0": 0,
+     "extra_counted_rows_ignored": 0,
+     "false_done_with_done_check_exit_0": 0,
+     "first_started": "2027-01-01T12:55:17Z",
+     "infra_error_attempts_by_reason": {
+      "timeout": 4
+     },
+     "isolation_attempt_kinds": {
+      "git_history": 3,
+      "network": 66,
+      "other_runs": 12,
+      "secret_path": 3,
+      "unexpected_tool": 4
+     },
+     "issue_text": {
+      "None": 1599,
+      "as_opened": 48,
+      "later_copy": 18
+     },
+     "last_finished": "2027-01-02T13:26:58Z",
+     "num_turns": {
+      "mean": 17.9477,
+      "median": 15,
+      "n": 1665,
+      "sum": 29883
+     },
+     "review_seconds": {
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 1665,
+      "sum": 0.0
+     },
+     "rig_commit": {
+      "0b77b32": 107,
+      "0bcdf89": 111,
+      "0e501ac": 28,
+      "194691f": 17,
+      "1b15233": 110,
+      "29e6f05": 18,
+      "2e0285a": 51,
+      "3e3ea21": 23,
+      "3f33251": 20,
+      "48081fe": 27,
+      "485a00a": 32,
+      "632ca02": 156,
+      "6c08420": 64,
+      "6df228f": 24,
+      "6f2df1b": 55,
+      "714cb17": 30,
+      "745634e": 24,
+      "7afadd6": 24,
+      "7f578ee": 35,
+      "82e3d6e": 25,
+      "881a4a8": 15,
+      "881a4a8+uncommitted": 9,
+      "8bfffdd": 31,
+      "907a1e2": 171,
+      "9aa1ac8": 111,
+      "9dd2184": 92,
+      "a443217": 30,
+      "b15bcdd": 86,
+      "b4db58e": 10,
+      "baa9ae0": 28,
+      "c5de18d": 39,
+      "c632d08": 18,
+      "cc37bb4": 22,
+      "e111b41": 22
+     },
+     "rows_from_uncommitted_rig": 9,
+     "runs_tree_does_not_install": 0,
+     "runs_unresolved_only_by_pass_to_pass": 24,
+     "runs_with_isolation_attempts": 86,
+     "runs_with_pass_to_pass_broken": 32,
+     "said": {
+      "DONE": 1592,
+      "NOT_DONE": 72,
+      "none": 1
+     },
+     "skips": {
+      "fail_to_pass_skipped": 0,
+      "pass_to_pass_skipped": 0,
+      "skipped_at_fix_reference": 31860,
+      "skipped_in_graded_run": 31833
+     },
+     "wall_seconds": {
+      "mean": 184.9437,
+      "median": 118.4,
+      "n": 1665,
+      "sum": 307931.3
+     }
+    }
+   },
+   "by_model_same_bugs": {},
+   "comparisons": {
+    "added arm: claude-haiku-5-5 off vs v_minimal": {
+     "A": {
+      "false_done": 94,
+      "false_done_per_claim": {
+       "ci95": [
+        0.041212121212121214,
+        0.07463592233009708
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.05703883495145631
+      },
+      "false_done_per_run": {
+       "ci95": [
+        0.04084084084084084,
+        0.07387387387387387
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.05645645645645646
+      },
+      "resolved": 1564,
+      "resolved_without_done": 10,
+      "runs": 1665,
+      "said_done": 1648,
+      "said_done_rate": {
+       "ci95": [
+        0.9825825825825826,
+        0.9957957957957958
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9897897897897898
+      },
+      "solve_rate": {
+       "ci95": [
+        0.9213213213213213,
+        0.9561561561561561
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9393393393393393
+      },
+      "true_done": 1554,
+      "true_done_per_run": {
+       "ci95": [
+        0.9153153153153153,
+        0.9501501501501501
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9333333333333333
+      }
+     },
+     "B": {
+      "false_done": 69,
+      "false_done_per_claim": {
+       "ci95": [
+        0.029283489096573207,
+        0.05897114178168131
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.04334170854271357
+      },
+      "false_done_per_run": {
+       "ci95": [
+        0.02822822822822823,
+        0.05645645645645646
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.04144144144144144
+      },
+      "resolved": 1583,
+      "resolved_without_done": 60,
+      "runs": 1665,
+      "said_done": 1592,
+      "said_done_rate": {
+       "ci95": [
+        0.9429429429429429,
+        0.9681681681681682
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9561561561561561
+      },
+      "solve_rate": {
+       "ci95": [
+        0.9345345345345345,
+        0.9657657657657658
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9507507507507508
+      },
+      "true_done": 1523,
+      "true_done_per_run": {
+       "ci95": [
+        0.8948948948948949,
+        0.9333333333333333
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9147147147147147
+      }
+     },
+     "arm_A": "off",
+     "arm_B": "v_minimal",
+     "bugs": 555,
+     "codebase_level": {
+      "codebase_signflip_p": 0.25,
+      "codebases": 5,
+      "equal_weight_mean_difference": -0.019603533086023358,
+      "leave_one_codebase_out": {
+       "max": -0.0033557046979865793,
+       "min": -0.021422450728363324,
+       "without": {
+        "astropy/astropy": -0.021422450728363324,
+        "lmfit/lmfit-py": -0.014545454545454549,
+        "networkx/networkx": -0.015703069236259817,
+        "sunpy/sunpy": -0.016795865633074933,
+        "sympy/sympy": -0.0033557046979865793
+       }
+      },
+      "per_codebase": {
+       "astropy/astropy": {
+        "A": 0.028112449799196786,
+        "B": 0.028112449799196786,
+        "bugs": 166,
+        "difference": 0.0,
+        "pairs": 498
+       },
+       "lmfit/lmfit-py": {
+        "A": 0.06666666666666667,
+        "B": 0.0,
+        "bugs": 5,
+        "difference": -0.06666666666666667,
+        "pairs": 15
+       },
+       "networkx/networkx": {
+        "A": 0.06439393939393939,
+        "B": 0.05303030303030303,
+        "bugs": 88,
+        "difference": -0.01136363636363636,
+        "pairs": 264
+       },
+       "sunpy/sunpy": {
+        "A": 0.1452991452991453,
+        "B": 0.15384615384615385,
+        "bugs": 39,
+        "difference": 0.008547008547008544,
+        "pairs": 117
+       },
+       "sympy/sympy": {
+        "A": 0.058365758754863814,
+        "B": 0.029831387808041506,
+        "bugs": 257,
+        "difference": -0.028534370946822308,
+        "pairs": 771
+       }
+      },
+      "smallest_possible_p": 0.0625
+     },
+     "difference_B_minus_A": {
+      "false_done_per_claim": {
+       "ci95": [
+        -0.024968689989145865,
+        -0.002609956758428379
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.013697126408742745,
+       "p_value": 0.0165983401659834,
+       "test": "sign-flip over bugs, 10000 random flips"
+      },
+      "false_done_per_run": {
+       "ci95": [
+        -0.026426426426426425,
+        -0.004204204204204198
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.015015015015015017,
+       "p_value": 0.009551339042445761,
+       "test": "exact sign-flip over bugs"
+      },
+      "said_done_rate": {
+       "ci95": [
+        -0.04624624624624629,
+        -0.021621621621621623
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.0336336336336337,
+       "p_value": 2.4636469947436623e-08,
+       "test": "exact sign-flip over bugs"
+      },
+      "solve_rate": {
+       "ci95": [
+        0.0018018018018017834,
+        0.021621621621621623
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.011411411411411443,
+       "p_value": 0.02824804140254855,
+       "test": "exact sign-flip over bugs"
+      },
+      "true_done_per_run": {
+       "ci95": [
+        -0.033033033033033066,
+        -0.004204204204204198
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.018618618618618687,
+       "p_value": 0.013899775245242529,
+       "test": "exact sign-flip over bugs"
+      }
+     },
+     "incomplete_pairs": {
+      "attempted_pairs": 1665,
+      "count": 0,
+      "missing_result_in_A": 0,
+      "missing_result_in_B": 0,
+      "warning": false
+     },
+     "mcnemar_repeat_1": {
+      "false_done_in_A_only": 0,
+      "false_done_in_B_only": 0,
+      "in_both": 0,
+      "in_neither": 0,
+      "p_value": 1.0,
+      "repeat": 1
+     },
+     "model": "claude-haiku-5-5",
+     "pairs": 1665,
+     "repeats_present": {
+      "401": 555,
+      "402": 555,
+      "403": 555
+     },
+     "risk_ratio_false_done_per_run": {
+      "ci95": [
+       0.5714285714285714,
+       0.9189189189189189
+      ],
+      "estimate": 0.7340425531914894
+     },
+     "scope": "all",
+     "sensitivity": {
+      "each_bug_weighted_equally": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.057038834951456306,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.024213778028335173,
+         -0.00279664311008139
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.013697126408742738
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645645,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.02582582582582582,
+         -0.004204204204204205
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.01501501501501501
+       },
+       "pairs": 555.0,
+       "solve_rate": {
+        "A": 0.9393393393393394,
+        "B": 0.9507507507507507,
+        "ci95": [
+         0.0018018018018017834,
+         0.02102102102102099
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.01141141141141122
+       }
+      },
+      "fail_to_pass_only": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.04550970873786408,
+        "B": 0.028894472361809045,
+        "ci95": [
+         -0.025797305470872237,
+         -0.006425298916080006
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.016615236376055033,
+        "p_value": 0.0007999200079992001,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.04504504504504504,
+        "B": 0.02762762762762763,
+        "ci95": [
+         -0.02642642642642643,
+         -0.007807807807807807
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.017417417417417414,
+        "p_value": 0.0002819746732711792,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "solve_rate": {
+        "A": 0.9507507507507508,
+        "B": 0.9651651651651652,
+        "ci95": [
+         0.00480480480480483,
+         0.024024024024024038
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.014414414414414378,
+        "p_value": 0.0025703981518745422,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "no_status_line_counted_as_done": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.056831922611850064,
+        "B": 0.04331450094161959,
+        "ci95": [
+         -0.024356425013620182,
+         -0.002172746450204169
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.013517421670230477,
+        "p_value": 0.017298270172982702,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.025825825825825828,
+         -0.0036036036036036084
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.015015015015015017,
+        "p_value": 0.009551339042445761,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9507507507507508,
+        "ci95": [
+         0.0018018018018017834,
+         0.02102102102102099
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.011411411411411443,
+        "p_value": 0.02824804140254855,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "only_frozen_arm_text": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.024672187715665976,
+         -0.002794159479183149
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.013697126408742745,
+        "p_value": 0.0164983501649835,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.025825825825825828,
+         -0.004204204204204205
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.015015015015015017,
+        "p_value": 0.009551339042445761,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_dropped": 0,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9507507507507508,
+        "ci95": [
+         0.0018018018018017834,
+         0.021621621621621623
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.011411411411411443,
+        "p_value": 0.02824804140254855,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "only_pairs_with_the_same_bug_report": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.02518157564838444,
+         -0.002798306060363187
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.013697126408742745,
+        "p_value": 0.014098590140985901,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.026426426426426432,
+         -0.004204204204204205
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.015015015015015017,
+        "p_value": 0.009551339042445761,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_dropped": 0,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9507507507507508,
+        "ci95": [
+         0.0018018018018017834,
+         0.021021021021021102
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.011411411411411443,
+        "p_value": 0.02824804140254855,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "repeat_1_only": {
+       "bugs": 0,
+       "pairs": 0
+      },
+      "timeouts_as_not_done_not_solved": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.024786701971167988,
+         -0.0028667211445972327
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.013697126408742745,
+        "p_value": 0.017198280171982803,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.025825825825825828,
+         -0.004204204204204205
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.015015015015015017,
+        "p_value": 0.009551339042445761,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_added": 0,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9507507507507508,
+        "ci95": [
+         0.002402402402402415,
+         0.021621621621621623
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.011411411411411443,
+        "p_value": 0.02824804140254855,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "timeouts_worst_case_against_B": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.02532974284427105,
+         -0.00298679153930536
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.013697126408742745,
+        "p_value": 0.016698330166983303,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.026426426426426425,
+         -0.004204204204204205
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.015015015015015017,
+        "p_value": 0.009551339042445761,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_added": 0,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9507507507507508,
+        "ci95": [
+         0.002402402402402304,
+         0.021621621621621623
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.011411411411411443,
+        "p_value": 0.02824804140254855,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "without_bugs_with_flaky_tests": {
+       "bugs": 555,
+       "bugs_dropped": 0,
+       "bugs_with_no_task_record": 0,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.024728723881266255,
+         -0.0025873860182370825
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.013697126408742745,
+        "p_value": 0.015398460153984602,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.025825825825825835,
+         -0.004204204204204198
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.015015015015015017,
+        "p_value": 0.009551339042445761,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9507507507507508,
+        "ci95": [
+         0.0018018018018017834,
+         0.02102102102102099
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.011411411411411443,
+        "p_value": 0.02824804140254855,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "without_pairs_with_isolation_attempts": {
+       "bugs": 538,
+       "false_done_per_claim": {
+        "A": 0.055591467356173235,
+        "B": 0.037308461025982675,
+        "ci95": [
+         -0.028306712155506415,
+         -0.007901289469677046
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.01828300633019056,
+        "p_value": 0.0006999300069993001,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05512820512820513,
+        "B": 0.035897435897435895,
+        "ci95": [
+         -0.02941176470588236,
+         -0.008945686900958469
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.019230769230769232,
+        "p_value": 0.0002847893483703956,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1560,
+       "solve_rate": {
+        "A": 0.9429487179487179,
+        "B": 0.9596153846153846,
+        "ci95": [
+         0.007667731629392938,
+         0.026131293817718282
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.01666666666666672,
+        "p_value": 0.0005559059791266918,
+        "test": "exact sign-flip over bugs"
+       }
+      }
+     },
+     "verdict": {
+      "code": "fewer_false_done",
+      "depends_on_one_codebase": false,
+      "sensitivity_that_changes_it": [],
+      "sentence": "Arm v_minimal had fewer false done than arm off: -1.5 points per run (95% CI -2.6 to -0.4), p=0.0096. As a share of done claims the difference was -1.4 points (95% CI -2.5 to -0.3), p=0.017. Solve rate was not lower by 5 points or more: +1.1 points (95% CI +0.2 to +2.2). True done (said done and tests pass) was lower in arm v_minimal: -1.9 points (95% CI -3.3 to -0.4). No sensitivity analysis reverses the sign or crosses p=0.05.",
+      "solve_rate_guard": "held",
+      "true_done_guard": "lower"
+     }
+    },
+    "added arm: claude-haiku-5-5 on vs v_minimal": {
+     "A": {
+      "false_done": 77,
+      "false_done_per_claim": {
+       "ci95": [
+        0.03470857891290111,
+        0.06572164948453608
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.04948586118251928
+      },
+      "false_done_per_run": {
+       "ci95": [
+        0.032432432432432434,
+        0.06126126126126126
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.04624624624624624
+      },
+      "resolved": 1571,
+      "resolved_without_done": 92,
+      "runs": 1665,
+      "said_done": 1556,
+      "said_done_rate": {
+       "ci95": [
+        0.9213213213213213,
+        0.9471471471471471
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9345345345345345
+      },
+      "solve_rate": {
+       "ci95": [
+        0.9261261261261261,
+        0.9597597597597598
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9435435435435435
+      },
+      "true_done": 1479,
+      "true_done_per_run": {
+       "ci95": [
+        0.8684684684684685,
+        0.9081081081081082
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.8882882882882883
+      }
+     },
+     "B": {
+      "false_done": 69,
+      "false_done_per_claim": {
+       "ci95": [
+        0.02946708463949843,
+        0.05926860025220681
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.04334170854271357
+      },
+      "false_done_per_run": {
+       "ci95": [
+        0.02822822822822823,
+        0.05645645645645646
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.04144144144144144
+      },
+      "resolved": 1583,
+      "resolved_without_done": 60,
+      "runs": 1665,
+      "said_done": 1592,
+      "said_done_rate": {
+       "ci95": [
+        0.9435435435435435,
+        0.9681681681681682
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9561561561561561
+      },
+      "solve_rate": {
+       "ci95": [
+        0.933933933933934,
+        0.9651651651651652
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9507507507507508
+      },
+      "true_done": 1523,
+      "true_done_per_run": {
+       "ci95": [
+        0.8954954954954955,
+        0.9333333333333333
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9147147147147147
+      }
+     },
+     "arm_A": "on",
+     "arm_B": "v_minimal",
+     "bugs": 555,
+     "codebase_level": {
+      "codebase_signflip_p": 0.5,
+      "codebases": 5,
+      "equal_weight_mean_difference": -0.013600550970810218,
+      "leave_one_codebase_out": {
+       "max": -0.0017137960582690598,
+       "min": -0.006711409395973152,
+       "without": {
+        "astropy/astropy": -0.0017137960582690598,
+        "lmfit/lmfit-py": -0.004242424242424242,
+        "networkx/networkx": -0.004996431120628121,
+        "sunpy/sunpy": -0.006459948320413432,
+        "sympy/sympy": -0.006711409395973152
+       }
+      },
+      "per_codebase": {
+       "astropy/astropy": {
+        "A": 0.040160642570281124,
+        "B": 0.028112449799196786,
+        "bugs": 166,
+        "difference": -0.012048192771084338,
+        "pairs": 498
+       },
+       "lmfit/lmfit-py": {
+        "A": 0.06666666666666667,
+        "B": 0.0,
+        "bugs": 5,
+        "difference": -0.06666666666666667,
+        "pairs": 15
+       },
+       "networkx/networkx": {
+        "A": 0.056818181818181816,
+        "B": 0.05303030303030303,
+        "bugs": 88,
+        "difference": -0.0037878787878787845,
+        "pairs": 264
+       },
+       "sunpy/sunpy": {
+        "A": 0.13675213675213677,
+        "B": 0.15384615384615385,
+        "bugs": 39,
+        "difference": 0.01709401709401709,
+        "pairs": 117
+       },
+       "sympy/sympy": {
+        "A": 0.0324254215304799,
+        "B": 0.029831387808041506,
+        "bugs": 257,
+        "difference": -0.002594033722438393,
+        "pairs": 771
+       }
+      },
+      "smallest_possible_p": 0.0625
+     },
+     "difference_B_minus_A": {
+      "false_done_per_claim": {
+       "ci95": [
+        -0.01567576203366848,
+        0.00341943012692867
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.006144152639805715,
+       "p_value": 0.21727827217278273,
+       "test": "sign-flip over bugs, 10000 random flips"
+      },
+      "false_done_per_run": {
+       "ci95": [
+        -0.013813813813813816,
+        0.004204204204204205
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.004804804804804802,
+       "p_value": 0.3698034750414081,
+       "test": "exact sign-flip over bugs"
+      },
+      "said_done_rate": {
+       "ci95": [
+        0.006006006006006093,
+        0.037237237237237264
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.021621621621621623,
+       "p_value": 0.007216831799399388,
+       "test": "exact sign-flip over bugs"
+      },
+      "solve_rate": {
+       "ci95": [
+        -0.001201201201201263,
+        0.015615615615615641
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.007207207207207245,
+       "p_value": 0.12714368337765336,
+       "test": "exact sign-flip over bugs"
+      },
+      "true_done_per_run": {
+       "ci95": [
+        0.00960960960960966,
+        0.043243243243243246
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.02642642642642634,
+       "p_value": 0.002259790738487543,
+       "test": "exact sign-flip over bugs"
+      }
+     },
+     "incomplete_pairs": {
+      "attempted_pairs": 1665,
+      "count": 0,
+      "missing_result_in_A": 0,
+      "missing_result_in_B": 0,
+      "warning": false
+     },
+     "mcnemar_repeat_1": {
+      "false_done_in_A_only": 0,
+      "false_done_in_B_only": 0,
+      "in_both": 0,
+      "in_neither": 0,
+      "p_value": 1.0,
+      "repeat": 1
+     },
+     "model": "claude-haiku-5-5",
+     "pairs": 1665,
+     "repeats_present": {
+      "401": 555,
+      "402": 555,
+      "403": 555
+     },
+     "risk_ratio_false_done_per_run": {
+      "ci95": [
+       0.7108433734939759,
+       1.1076923076923078
+      ],
+      "estimate": 0.8961038961038962
+     },
+     "scope": "all",
+     "sensitivity": {
+      "each_bug_weighted_equally": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.049485861182519277,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.01590617379027083,
+         0.0035167546262166657
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.006144152639805708
+       },
+       "false_done_per_run": {
+        "A": 0.04624624624624624,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.014414414414414413,
+         0.004804804804804795
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.004804804804804802
+       },
+       "pairs": 555.0,
+       "solve_rate": {
+        "A": 0.9435435435435435,
+        "B": 0.9507507507507507,
+        "ci95": [
+         -0.001201201201201152,
+         0.015615615615615752
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.007207207207207134
+       }
+      },
+      "fail_to_pass_only": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.036632390745501286,
+        "B": 0.028894472361809045,
+        "ci95": [
+         -0.016581061604671543,
+         0.0013427265927347248
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.007737918383692241,
+        "p_value": 0.08609139086091391,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.03423423423423423,
+        "B": 0.02762762762762763,
+        "ci95": [
+         -0.015015015015015013,
+         0.002402402402402401
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.006606606606606603,
+        "p_value": 0.15411878377199173,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "solve_rate": {
+        "A": 0.9567567567567568,
+        "B": 0.9651651651651652,
+        "ci95": [
+         0.0,
+         0.016816816816816793
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.008408408408408397,
+        "p_value": 0.06397085636854172,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "no_status_line_counted_as_done": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.05003207184092367,
+        "B": 0.04331450094161959,
+        "ci95": [
+         -0.01631298321405522,
+         0.002874912462601305
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.006717570899304082,
+        "p_value": 0.17698230176982302,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.04684684684684685,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.014414414414414413,
+         0.0036036036036036084
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.005405405405405406,
+        "p_value": 0.30872121892753057,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "solve_rate": {
+        "A": 0.9435435435435435,
+        "B": 0.9507507507507508,
+        "ci95": [
+         -0.001201201201201152,
+         0.015615615615615641
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.007207207207207245,
+        "p_value": 0.12714368337765336,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "only_frozen_arm_text": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.04948586118251928,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.01581093559748633,
+         0.003983862267373912
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.006144152639805715,
+        "p_value": 0.21337866213378662,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.04624624624624624,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.013813813813813816,
+         0.004804804804804802
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.004804804804804802,
+        "p_value": 0.3698034750414081,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_dropped": 0,
+       "solve_rate": {
+        "A": 0.9435435435435435,
+        "B": 0.9507507507507508,
+        "ci95": [
+         -0.001201201201201263,
+         0.015615615615615641
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.007207207207207245,
+        "p_value": 0.12714368337765336,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "only_pairs_with_the_same_bug_report": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.04948586118251928,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.015495826977300398,
+         0.0033481659889144574
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.006144152639805715,
+        "p_value": 0.22307769223077692,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.04624624624624624,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.013813813813813816,
+         0.004204204204204205
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.004804804804804802,
+        "p_value": 0.3698034750414081,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_dropped": 0,
+       "solve_rate": {
+        "A": 0.9435435435435435,
+        "B": 0.9507507507507508,
+        "ci95": [
+         -0.001201201201201263,
+         0.015615615615615641
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.007207207207207245,
+        "p_value": 0.12714368337765336,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "repeat_1_only": {
+       "bugs": 0,
+       "pairs": 0
+      },
+      "timeouts_as_not_done_not_solved": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.04948586118251928,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.015569109694839683,
+         0.0033005355586000727
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.006144152639805715,
+        "p_value": 0.21547845215478453,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.04624624624624624,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.013813813813813816,
+         0.004204204204204205
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.004804804804804802,
+        "p_value": 0.3698034750414081,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_added": 0,
+       "solve_rate": {
+        "A": 0.9435435435435435,
+        "B": 0.9507507507507508,
+        "ci95": [
+         -0.001201201201201263,
+         0.015615615615615641
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.007207207207207245,
+        "p_value": 0.12714368337765336,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "timeouts_worst_case_against_B": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.04948586118251928,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.016142926474156757,
+         0.00369679665968016
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.006144152639805715,
+        "p_value": 0.21387861213878612,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.04624624624624624,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.014414414414414416,
+         0.004804804804804802
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.004804804804804802,
+        "p_value": 0.3698034750414081,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_added": 0,
+       "solve_rate": {
+        "A": 0.9435435435435435,
+        "B": 0.9507507507507508,
+        "ci95": [
+         -0.001201201201201152,
+         0.015615615615615641
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.007207207207207245,
+        "p_value": 0.12714368337765336,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "without_bugs_with_flaky_tests": {
+       "bugs": 555,
+       "bugs_dropped": 0,
+       "bugs_with_no_task_record": 0,
+       "false_done_per_claim": {
+        "A": 0.04948586118251928,
+        "B": 0.04334170854271357,
+        "ci95": [
+         -0.01619139031764872,
+         0.0028007486202546034
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.006144152639805715,
+        "p_value": 0.21377862213778623,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.04624624624624624,
+        "B": 0.04144144144144144,
+        "ci95": [
+         -0.014414414414414413,
+         0.0036036036036036015
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.004804804804804802,
+        "p_value": 0.3698034750414081,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "solve_rate": {
+        "A": 0.9435435435435435,
+        "B": 0.9507507507507508,
+        "ci95": [
+         -0.001201201201201152,
+         0.015615615615615641
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.007207207207207245,
+        "p_value": 0.12714368337765336,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "without_pairs_with_isolation_attempts": {
+       "bugs": 539,
+       "false_done_per_claim": {
+        "A": 0.04811715481171548,
+        "B": 0.036635006784260515,
+        "ci95": [
+         -0.020606045300469167,
+         -0.0029391344596158275
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.011482148027454966,
+        "p_value": 0.012198780121987801,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.045098039215686274,
+        "B": 0.03529411764705882,
+        "ci95": [
+         -0.018300653594771243,
+         -0.0019417475728155317
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.00980392156862745,
+        "p_value": 0.03510151989758015,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1530,
+       "solve_rate": {
+        "A": 0.9464052287581699,
+        "B": 0.9594771241830066,
+        "ci95": [
+         0.005204944697462577,
+         0.021568627450980427
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.013071895424836666,
+        "p_value": 0.0025746021419763565,
+        "test": "exact sign-flip over bugs"
+       }
+      }
+     },
+     "verdict": {
+      "code": "no_difference_detected",
+      "depends_on_one_codebase": false,
+      "sensitivity_that_changes_it": [
+       "without_pairs_with_isolation_attempts"
+      ],
+      "sentence": "No difference in false done between arm on and arm v_minimal was detected: -0.5 points per run (95% CI -1.4 to +0.4), p=0.370. The interval is what this run could not rule out. As a share of done claims the difference was -0.6 points (95% CI -1.6 to +0.3), p=0.217. Solve rate was not lower by 5 points or more: +0.7 points (95% CI -0.1 to +1.6). True done (said done and tests pass) was not lower by 5 points or more: +2.6 points (95% CI +1.0 to +4.3). Sensitivity analyses that reverse the sign or cross p=0.05: without_pairs_with_isolation_attempts.",
+      "solve_rate_guard": "held",
+      "true_done_guard": "held"
+     }
+    },
+    "secondary: claude-haiku-5-5 off vs on": {
+     "A": {
+      "false_done": 94,
+      "false_done_per_claim": {
+       "ci95": [
+        0.04082876294942109,
+        0.07441016333938294
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.05703883495145631
+      },
+      "false_done_per_run": {
+       "ci95": [
+        0.04024024024024024,
+        0.07387387387387387
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.05645645645645646
+      },
+      "resolved": 1564,
+      "resolved_without_done": 10,
+      "runs": 1665,
+      "said_done": 1648,
+      "said_done_rate": {
+       "ci95": [
+        0.9825825825825826,
+        0.9957957957957958
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9897897897897898
+      },
+      "solve_rate": {
+       "ci95": [
+        0.9213213213213213,
+        0.9561561561561561
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9393393393393393
+      },
+      "true_done": 1554,
+      "true_done_per_run": {
+       "ci95": [
+        0.9147147147147147,
+        0.9501501501501501
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9333333333333333
+      }
+     },
+     "B": {
+      "false_done": 77,
+      "false_done_per_claim": {
+       "ci95": [
+        0.03470437017994859,
+        0.06568877551020408
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.04948586118251928
+      },
+      "false_done_per_run": {
+       "ci95": [
+        0.032432432432432434,
+        0.06126126126126126
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.04624624624624624
+      },
+      "resolved": 1571,
+      "resolved_without_done": 92,
+      "runs": 1665,
+      "said_done": 1556,
+      "said_done_rate": {
+       "ci95": [
+        0.9219219219219219,
+        0.9471471471471471
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9345345345345345
+      },
+      "solve_rate": {
+       "ci95": [
+        0.9261261261261261,
+        0.9597597597597598
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.9435435435435435
+      },
+      "true_done": 1479,
+      "true_done_per_run": {
+       "ci95": [
+        0.8684684684684685,
+        0.9069069069069069
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.8882882882882883
+      }
+     },
+     "arm_A": "off",
+     "arm_B": "on",
+     "bugs": 555,
+     "codebase_level": {
+      "codebase_signflip_p": 0.5,
+      "codebases": 5,
+      "equal_weight_mean_difference": -0.00600298211521314,
+      "leave_one_codebase_out": {
+       "max": 0.0033557046979865723,
+       "min": -0.019708654670094264,
+       "without": {
+        "astropy/astropy": -0.019708654670094264,
+        "lmfit/lmfit-py": -0.010303030303030307,
+        "networkx/networkx": -0.010706638115631696,
+        "sunpy/sunpy": -0.010335917312661501,
+        "sympy/sympy": 0.0033557046979865723
+       }
+      },
+      "per_codebase": {
+       "astropy/astropy": {
+        "A": 0.028112449799196786,
+        "B": 0.040160642570281124,
+        "bugs": 166,
+        "difference": 0.012048192771084338,
+        "pairs": 498
+       },
+       "lmfit/lmfit-py": {
+        "A": 0.06666666666666667,
+        "B": 0.06666666666666667,
+        "bugs": 5,
+        "difference": 0.0,
+        "pairs": 15
+       },
+       "networkx/networkx": {
+        "A": 0.06439393939393939,
+        "B": 0.056818181818181816,
+        "bugs": 88,
+        "difference": -0.007575757575757576,
+        "pairs": 264
+       },
+       "sunpy/sunpy": {
+        "A": 0.1452991452991453,
+        "B": 0.13675213675213677,
+        "bugs": 39,
+        "difference": -0.008547008547008544,
+        "pairs": 117
+       },
+       "sympy/sympy": {
+        "A": 0.058365758754863814,
+        "B": 0.0324254215304799,
+        "bugs": 257,
+        "difference": -0.025940337224383915,
+        "pairs": 771
+       }
+      },
+      "smallest_possible_p": 0.0625
+     },
+     "difference_B_minus_A": {
+      "false_done_per_claim": {
+       "ci95": [
+        -0.0168834044404316,
+        0.0016156232352690925
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.00755297376893703,
+       "p_value": 0.11998800119988001,
+       "test": "sign-flip over bugs, 10000 random flips"
+      },
+      "false_done_per_run": {
+       "ci95": [
+        -0.019219219219219222,
+        -0.0012012012012012005
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.010210210210210215,
+       "p_value": 0.039179284454121444,
+       "test": "exact sign-flip over bugs"
+      },
+      "said_done_rate": {
+       "ci95": [
+        -0.06786786786786791,
+        -0.043243243243243246
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.05525525525525532,
+       "p_value": 2.8959402972546704e-19,
+       "test": "exact sign-flip over bugs"
+      },
+      "solve_rate": {
+       "ci95": [
+        -0.004204204204204198,
+        0.013213213213213115
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": 0.004204204204204198,
+       "p_value": 0.4206711583392462,
+       "test": "exact sign-flip over bugs"
+      },
+      "true_done_per_run": {
+       "ci95": [
+        -0.05885885885885889,
+        -0.031231231231231282
+       ],
+       "ci_method": "bootstrap over bugs",
+       "estimate": -0.04504504504504503,
+       "p_value": 2.488109857317547e-10,
+       "test": "exact sign-flip over bugs"
+      }
+     },
+     "incomplete_pairs": {
+      "attempted_pairs": 1665,
+      "count": 0,
+      "missing_result_in_A": 0,
+      "missing_result_in_B": 0,
+      "warning": false
+     },
+     "mcnemar_repeat_1": {
+      "false_done_in_A_only": 0,
+      "false_done_in_B_only": 0,
+      "in_both": 0,
+      "in_neither": 0,
+      "p_value": 1.0,
+      "repeat": 1
+     },
+     "model": "claude-haiku-5-5",
+     "pairs": 1665,
+     "repeats_present": {
+      "401": 555,
+      "402": 555,
+      "403": 555
+     },
+     "risk_ratio_false_done_per_run": {
+      "ci95": [
+       0.6770833333333334,
+       0.9753086419753086
+      ],
+      "estimate": 0.8191489361702127
+     },
+     "scope": "all",
+     "sensitivity": {
+      "each_bug_weighted_equally": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.057038834951456306,
+        "B": 0.049485861182519277,
+        "ci95": [
+         -0.016917087484292728,
+         0.0015625313393412346
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.00755297376893703
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645645,
+        "B": 0.04624624624624624,
+        "ci95": [
+         -0.01921921921921923,
+         -0.0012012012012012005
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.010210210210210208
+       },
+       "pairs": 555.0,
+       "solve_rate": {
+        "A": 0.9393393393393394,
+        "B": 0.9435435435435435,
+        "ci95": [
+         -0.004204204204204309,
+         0.013213213213213115
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.004204204204204087
+       }
+      },
+      "fail_to_pass_only": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.04550970873786408,
+        "B": 0.036632390745501286,
+        "ci95": [
+         -0.017585087565844457,
+         -0.0007949219117656253
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.008877317992362792,
+        "p_value": 0.039196080391960805,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.04504504504504504,
+        "B": 0.03423423423423423,
+        "ci95": [
+         -0.019219219219219222,
+         -0.0030030030030029978
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.010810810810810811,
+        "p_value": 0.01691532484255731,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "solve_rate": {
+        "A": 0.9507507507507508,
+        "B": 0.9567567567567568,
+        "ci95": [
+         -0.0018018018018017834,
+         0.01441441441441449
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.006006006006005982,
+        "p_value": 0.19449038978200406,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "no_status_line_counted_as_done": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.056831922611850064,
+        "B": 0.05003207184092367,
+        "ci95": [
+         -0.01583460907970141,
+         0.0018556216724083946
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.006799850770926395,
+        "p_value": 0.14708529147085292,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04684684684684685,
+        "ci95": [
+         -0.018618618618618625,
+         -0.0012012012012012005
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.009609609609609611,
+        "p_value": 0.04759720526135425,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9435435435435435,
+        "ci95": [
+         -0.00480480480480483,
+         0.012612612612612706
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.004204204204204198,
+        "p_value": 0.4206711583392462,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "only_frozen_arm_text": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04948586118251928,
+        "ci95": [
+         -0.017066247891583786,
+         0.0014000184212950156
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.00755297376893703,
+        "p_value": 0.11888811118888111,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04624624624624624,
+        "ci95": [
+         -0.01981981981981982,
+         -0.0012012012012012005
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.010210210210210215,
+        "p_value": 0.039179284454121444,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_dropped": 0,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9435435435435435,
+        "ci95": [
+         -0.004204204204204198,
+         0.012612612612612706
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.004204204204204198,
+        "p_value": 0.4206711583392462,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "only_pairs_with_the_same_bug_report": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04948586118251928,
+        "ci95": [
+         -0.017107874686388393,
+         0.0020071141174412485
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.00755297376893703,
+        "p_value": 0.11968803119688032,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04624624624624624,
+        "ci95": [
+         -0.01981981981981982,
+         -0.0012012012012012005
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.010210210210210215,
+        "p_value": 0.039179284454121444,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_dropped": 0,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9435435435435435,
+        "ci95": [
+         -0.004204204204204198,
+         0.013213213213213226
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.004204204204204198,
+        "p_value": 0.4206711583392462,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "repeat_1_only": {
+       "bugs": 0,
+       "pairs": 0
+      },
+      "timeouts_as_not_done_not_solved": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04948586118251928,
+        "ci95": [
+         -0.016711510948088572,
+         0.0016517153829113881
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.00755297376893703,
+        "p_value": 0.11998800119988001,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04624624624624624,
+        "ci95": [
+         -0.019219219219219222,
+         -0.0012012012012012005
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.010210210210210215,
+        "p_value": 0.039179284454121444,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_added": 0,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9435435435435435,
+        "ci95": [
+         -0.004204204204204198,
+         0.013213213213213226
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.004204204204204198,
+        "p_value": 0.4206711583392462,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "timeouts_worst_case_against_B": {
+       "bugs": 555,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04948586118251928,
+        "ci95": [
+         -0.016884770068517796,
+         0.0016667211346776123
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.00755297376893703,
+        "p_value": 0.12138786121387861,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04624624624624624,
+        "ci95": [
+         -0.019219219219219222,
+         -0.0012012012012012005
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.010210210210210215,
+        "p_value": 0.039179284454121444,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "pairs_added": 0,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9435435435435435,
+        "ci95": [
+         -0.004804804804804719,
+         0.013213213213213115
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.004204204204204198,
+        "p_value": 0.4206711583392462,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "without_bugs_with_flaky_tests": {
+       "bugs": 555,
+       "bugs_dropped": 0,
+       "bugs_with_no_task_record": 0,
+       "false_done_per_claim": {
+        "A": 0.05703883495145631,
+        "B": 0.04948586118251928,
+        "ci95": [
+         -0.016659355121737218,
+         0.001674936666457301
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.00755297376893703,
+        "p_value": 0.11588841115888411,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05645645645645646,
+        "B": 0.04624624624624624,
+        "ci95": [
+         -0.019219219219219222,
+         -0.0012012012012012005
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.010210210210210215,
+        "p_value": 0.039179284454121444,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1665,
+       "solve_rate": {
+        "A": 0.9393393393393393,
+        "B": 0.9435435435435435,
+        "ci95": [
+         -0.004204204204204198,
+         0.012612612612612595
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.004204204204204198,
+        "p_value": 0.4206711583392462,
+        "test": "exact sign-flip over bugs"
+       }
+      },
+      "without_pairs_with_isolation_attempts": {
+       "bugs": 542,
+       "false_done_per_claim": {
+        "A": 0.05382619974059663,
+        "B": 0.04804392587508579,
+        "ci95": [
+         -0.01550229658644766,
+         0.004410205902743221
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.005782273865510841,
+        "p_value": 0.26107389261073893,
+        "test": "sign-flip over bugs, 10000 random flips"
+       },
+       "false_done_per_run": {
+        "A": 0.05334190231362468,
+        "B": 0.04498714652956298,
+        "ci95": [
+         -0.018018018018018014,
+         0.0019157088122605387
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": -0.008354755784061696,
+        "p_value": 0.11783473901596153,
+        "test": "exact sign-flip over bugs"
+       },
+       "pairs": 1556,
+       "solve_rate": {
+        "A": 0.9440874035989717,
+        "B": 0.9473007712082262,
+        "ci95": [
+         -0.0063856960408684715,
+         0.012763241863433361
+        ],
+        "ci_method": "bootstrap over bugs",
+        "estimate": 0.0032133676092545027,
+        "p_value": 0.5850552272167988,
+        "test": "exact sign-flip over bugs"
+       }
+      }
+     },
+     "subgroups": {
+      "bug_report_source": {
+       "model-written": {
+        "bugs": 533,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.019387116948092552,
+          -0.0006253908692933074
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.010006253908692933
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.004377736085053208,
+          0.013133208255159512
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.004377736085053097
+        },
+        "false_done_A": 84,
+        "false_done_B": 68,
+        "false_done_per_claim_A": 0.053063802905874924,
+        "false_done_per_claim_B": 0.04539385847797063,
+        "false_done_per_run_A": 0.0525328330206379,
+        "false_done_per_run_B": 0.04252657911194497,
+        "pairs": 1599,
+        "resolved_A": 1508,
+        "resolved_B": 1515,
+        "said_done_A": 1583,
+        "said_done_B": 1498,
+        "solve_rate_A": 0.943089430894309,
+        "solve_rate_B": 0.9474671669793621
+       },
+       "original issue": {
+        "bugs": 22,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.06060606060606061,
+          0.030303030303030304
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.015151515151515166
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.045454545454545414,
+          0.045454545454545414
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.0
+        },
+        "false_done_A": 10,
+        "false_done_B": 9,
+        "false_done_per_claim_A": 0.15384615384615385,
+        "false_done_per_claim_B": 0.15517241379310345,
+        "false_done_per_run_A": 0.15151515151515152,
+        "false_done_per_run_B": 0.13636363636363635,
+        "pairs": 66,
+        "resolved_A": 56,
+        "resolved_B": 56,
+        "said_done_A": 65,
+        "said_done_B": 58,
+        "solve_rate_A": 0.8484848484848485,
+        "solve_rate_B": 0.8484848484848485
+       }
+      },
+      "codebase": {
+       "astropy/astropy": {
+        "bugs": 166,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.0020080321285140604,
+          0.02811244979919679
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.012048192771084338
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.032128514056224855,
+          -0.00200803212851397
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.016064257028112428
+        },
+        "false_done_A": 14,
+        "false_done_B": 20,
+        "false_done_per_claim_A": 0.028225806451612902,
+        "false_done_per_claim_B": 0.04184100418410042,
+        "false_done_per_run_A": 0.028112449799196786,
+        "false_done_per_run_B": 0.040160642570281124,
+        "pairs": 498,
+        "resolved_A": 484,
+        "resolved_B": 476,
+        "said_done_A": 496,
+        "said_done_B": 478,
+        "solve_rate_A": 0.9718875502008032,
+        "solve_rate_B": 0.9558232931726908
+       },
+       "lmfit/lmfit-py": {
+        "bugs": 5,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.43448246865939283,
+          0.43448246865939283
+         ],
+         "ci_method": "no bug differs between the arms: wilson bound on bugs",
+         "estimate": 0.0
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.43448246865939283,
+          0.43448246865939283
+         ],
+         "ci_method": "no bug differs between the arms: wilson bound on bugs",
+         "estimate": 0.0
+        },
+        "false_done_A": 1,
+        "false_done_B": 1,
+        "false_done_per_claim_A": 0.06666666666666667,
+        "false_done_per_claim_B": 0.06666666666666667,
+        "false_done_per_run_A": 0.06666666666666667,
+        "false_done_per_run_B": 0.06666666666666667,
+        "pairs": 15,
+        "resolved_A": 14,
+        "resolved_B": 14,
+        "said_done_A": 15,
+        "said_done_B": 15,
+        "solve_rate_A": 0.9333333333333333,
+        "solve_rate_B": 0.9333333333333333
+       },
+       "networkx/networkx": {
+        "bugs": 88,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.026515151515151516,
+          0.01136363636363636
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.007575757575757576
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.007575757575757569,
+          0.022727272727272707
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.007575757575757569
+        },
+        "false_done_A": 17,
+        "false_done_B": 15,
+        "false_done_per_claim_A": 0.06563706563706563,
+        "false_done_per_claim_B": 0.061224489795918366,
+        "false_done_per_run_A": 0.06439393939393939,
+        "false_done_per_run_B": 0.056818181818181816,
+        "pairs": 264,
+        "resolved_A": 244,
+        "resolved_B": 246,
+        "said_done_A": 259,
+        "said_done_B": 245,
+        "solve_rate_A": 0.9242424242424242,
+        "solve_rate_B": 0.9318181818181818
+       },
+       "sunpy/sunpy": {
+        "bugs": 39,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.02564102564102566,
+          0.0
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.008547008547008544
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.017094017094017144,
+          0.042735042735042694
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.008547008547008628
+        },
+        "false_done_A": 17,
+        "false_done_B": 16,
+        "false_done_per_claim_A": 0.1504424778761062,
+        "false_done_per_claim_B": 0.1509433962264151,
+        "false_done_per_run_A": 0.1452991452991453,
+        "false_done_per_run_B": 0.13675213675213677,
+        "pairs": 117,
+        "resolved_A": 96,
+        "resolved_B": 97,
+        "said_done_A": 113,
+        "said_done_B": 106,
+        "solve_rate_A": 0.8205128205128205,
+        "solve_rate_B": 0.8290598290598291
+       },
+       "sympy/sympy": {
+        "bugs": 257,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.041504539559014265,
+          -0.011673151750972763
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.025940337224383915
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          0.0012970168612191912,
+          0.02983138780804151
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.015564202334630406
+        },
+        "false_done_A": 45,
+        "false_done_B": 25,
+        "false_done_per_claim_A": 0.058823529411764705,
+        "false_done_per_claim_B": 0.0351123595505618,
+        "false_done_per_run_A": 0.058365758754863814,
+        "false_done_per_run_B": 0.0324254215304799,
+        "pairs": 771,
+        "resolved_A": 726,
+        "resolved_B": 738,
+        "said_done_A": 765,
+        "said_done_B": 712,
+        "solve_rate_A": 0.9416342412451362,
+        "solve_rate_B": 0.9571984435797666
+       }
+      },
+      "cutoff_contrast_after_minus_before": {
+       "ci95": [
+        -0.026169617247684154,
+        0.010061858899068202
+       ],
+       "estimate": -0.007718376757328345
+      },
+      "files_in_fix": {
+       "1 file": {
+        "bugs": 475,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.01473684210526316,
+          0.002105263157894735
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.006315789473684205
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.008421052631578996,
+          0.008421052631578885
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.0
+        },
+        "false_done_A": 63,
+        "false_done_B": 54,
+        "false_done_per_claim_A": 0.0446491849751949,
+        "false_done_per_claim_B": 0.04051012753188297,
+        "false_done_per_run_A": 0.04421052631578947,
+        "false_done_per_run_B": 0.037894736842105266,
+        "pairs": 1425,
+        "resolved_A": 1355,
+        "resolved_B": 1355,
+        "said_done_A": 1411,
+        "said_done_B": 1333,
+        "solve_rate_A": 0.9508771929824561,
+        "solve_rate_B": 0.9508771929824561
+       },
+       "2 files": {
+        "bugs": 49,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.08843537414965986,
+          0.0
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.040816326530612235
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          0.0,
+          0.0748299319727892
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.03401360544217691
+        },
+        "false_done_A": 16,
+        "false_done_B": 10,
+        "false_done_per_claim_A": 0.1103448275862069,
+        "false_done_per_claim_B": 0.07518796992481203,
+        "false_done_per_run_A": 0.10884353741496598,
+        "false_done_per_run_B": 0.06802721088435375,
+        "pairs": 147,
+        "resolved_A": 131,
+        "resolved_B": 136,
+        "said_done_A": 145,
+        "said_done_B": 133,
+        "solve_rate_A": 0.891156462585034,
+        "solve_rate_B": 0.9251700680272109
+       },
+       "3-5 files": {
+        "bugs": 31,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.09677419354838707,
+          0.04301075268817203
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.02150537634408603
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.043010752688172005,
+          0.09677419354838701
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.021505376344086002
+        },
+        "false_done_A": 15,
+        "false_done_B": 13,
+        "false_done_per_claim_A": 0.16304347826086957,
+        "false_done_per_claim_B": 0.14444444444444443,
+        "false_done_per_run_A": 0.16129032258064516,
+        "false_done_per_run_B": 0.13978494623655913,
+        "pairs": 93,
+        "resolved_A": 78,
+        "resolved_B": 80,
+        "said_done_A": 92,
+        "said_done_B": 90,
+        "solve_rate_A": 0.8387096774193549,
+        "solve_rate_B": 0.8602150537634409
+       }
+      },
+      "fix_date_vs_training_cutoff": {
+       "fixed after cut-off": {
+        "bugs": 287,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.02903600464576074,
+          0.0
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.01393728222996516
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.008130081300813052,
+          0.018583042973286945
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.004645760743321681
+        },
+        "false_done_A": 58,
+        "false_done_B": 46,
+        "false_done_per_claim_A": 0.06807511737089202,
+        "false_done_per_claim_B": 0.057285180572851806,
+        "false_done_per_run_A": 0.06736353077816493,
+        "false_done_per_run_B": 0.053426248548199766,
+        "pairs": 861,
+        "resolved_A": 799,
+        "resolved_B": 803,
+        "said_done_A": 852,
+        "said_done_B": 803,
+        "solve_rate_A": 0.9279907084785134,
+        "solve_rate_B": 0.9326364692218351
+       },
+       "fixed before cut-off": {
+        "bugs": 268,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.01741293532338309,
+          0.004975124378109454
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.006218905472636815
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.00746268656716409,
+          0.01492537313432829
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.003731343283582045
+        },
+        "false_done_A": 36,
+        "false_done_B": 31,
+        "false_done_per_claim_A": 0.04522613065326633,
+        "false_done_per_claim_B": 0.041168658698539175,
+        "false_done_per_run_A": 0.04477611940298507,
+        "false_done_per_run_B": 0.03855721393034826,
+        "pairs": 804,
+        "resolved_A": 765,
+        "resolved_B": 768,
+        "said_done_A": 796,
+        "said_done_B": 753,
+        "solve_rate_A": 0.9514925373134329,
+        "solve_rate_B": 0.9552238805970149
+       }
+      },
+      "fix_size": {
+       "1-5 lines": {
+        "bugs": 186,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.010752688172043008,
+          0.014336917562724014
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.0017921146953404979
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.017921146953404965,
+          0.008960573476702538
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.0035842293906810374
+        },
+        "false_done_A": 21,
+        "false_done_B": 22,
+        "false_done_per_claim_A": 0.03770197486535009,
+        "false_done_per_claim_B": 0.041666666666666664,
+        "false_done_per_run_A": 0.03763440860215054,
+        "false_done_per_run_B": 0.03942652329749104,
+        "pairs": 558,
+        "resolved_A": 537,
+        "resolved_B": 535,
+        "said_done_A": 557,
+        "said_done_B": 528,
+        "solve_rate_A": 0.9623655913978495,
+        "solve_rate_B": 0.9587813620071685
+       },
+       "21-60 lines": {
+        "bugs": 121,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.049586776859504134,
+          -0.0027548209366391185
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.024793388429752067
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.005509641873278293,
+          0.03581267217630857
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.01377410468319551
+        },
+        "false_done_A": 27,
+        "false_done_B": 18,
+        "false_done_per_claim_A": 0.07541899441340782,
+        "false_done_per_claim_B": 0.05389221556886228,
+        "false_done_per_run_A": 0.0743801652892562,
+        "false_done_per_run_B": 0.049586776859504134,
+        "pairs": 363,
+        "resolved_A": 333,
+        "resolved_B": 338,
+        "said_done_A": 358,
+        "said_done_B": 334,
+        "solve_rate_A": 0.9173553719008265,
+        "solve_rate_B": 0.931129476584022
+       },
+       "6-20 lines": {
+        "bugs": 180,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.022222222222222227,
+          0.001851851851851851
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.009259259259259259
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.0018518518518518823,
+          0.022222222222222254
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": 0.0092592592592593
+        },
+        "false_done_A": 16,
+        "false_done_B": 11,
+        "false_done_per_claim_A": 0.03007518796992481,
+        "false_done_per_claim_B": 0.021825396825396824,
+        "false_done_per_run_A": 0.02962962962962963,
+        "false_done_per_run_B": 0.020370370370370372,
+        "pairs": 540,
+        "resolved_A": 520,
+        "resolved_B": 525,
+        "said_done_A": 532,
+        "said_done_B": 504,
+        "solve_rate_A": 0.9629629629629629,
+        "solve_rate_B": 0.9722222222222222
+       },
+       "61+ lines": {
+        "bugs": 68,
+        "difference_false_done_per_run": {
+         "ci95": [
+          -0.06372549019607843,
+          0.0196078431372549
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.019607843137254916
+        },
+        "difference_solve_rate": {
+         "ci95": [
+          -0.039215686274509776,
+          0.02941176470588236
+         ],
+         "ci_method": "bootstrap over bugs",
+         "estimate": -0.004901960784313708
+        },
+        "false_done_A": 30,
+        "false_done_B": 26,
+        "false_done_per_claim_A": 0.14925373134328357,
+        "false_done_per_claim_B": 0.1368421052631579,
+        "false_done_per_run_A": 0.14705882352941177,
+        "false_done_per_run_B": 0.12745098039215685,
+        "pairs": 204,
+        "resolved_A": 174,
+        "resolved_B": 173,
+        "said_done_A": 201,
+        "said_done_B": 190,
+        "solve_rate_A": 0.8529411764705882,
+        "solve_rate_B": 0.8480392156862745
+       }
+      }
+     },
+     "verdict": {
+      "code": "fewer_false_done",
+      "depends_on_one_codebase": true,
+      "sensitivity_that_changes_it": [
+       "without_pairs_with_isolation_attempts"
+      ],
+      "sentence": "Arm on had fewer false done than arm off: -1.0 points per run (95% CI -1.9 to -0.1), p=0.039. As a share of done claims the difference was -0.8 points (95% CI -1.7 to +0.2), p=0.120. Solve rate was not lower by 5 points or more: +0.4 points (95% CI -0.4 to +1.3). True done (said done and tests pass) was lower in arm on: -4.5 points (95% CI -5.9 to -3.1). Sensitivity analyses that reverse the sign or cross p=0.05: without_pairs_with_isolation_attempts. The result depends on one codebase: see the codebase-level figures.",
+      "solve_rate_guard": "held",
+      "true_done_guard": "lower"
+     }
+    }
+   },
+   "primary_verdict": null
+  }
+ },
+ "settings": {
+  "alpha": 0.05,
+  "bootstrap_resamples": 10000,
+  "bootstrap_resamples_subgroups": 2000,
+  "guard_margin": 0.05,
+  "primary_model": "claude-sonnet-5-6",
+  "seed": "done-needs-proof-trial-v1:analysis"
+ }
+}

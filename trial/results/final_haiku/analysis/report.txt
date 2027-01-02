@@ -1,0 +1,112 @@
+done-needs-proof trial analysis    files: trial/results/final_haiku/final.results.part00.jsonl, trial/results/final_haiku/final.results.part01.jsonl
+rows read 5004, dropped none, leak audit: none
+analysis code: analyze.py ed174184b4ae, recount.py 63755cade986, ANALYSIS_PLAN.md be74d367ea03; unchanged since frozen commit d35e5333ed25b1c1fc7b024e46e06b621a0809c0
+queue trial/skill_versions/stages_haiku/stagefinal.queue.jsonl: 4995 of 4995 planned runs have a result, 555 of 555 bugs; by phase {'A': {'planned': 1665, 'with_result': 1665}, 'C': {'planned': 1665, 'with_result': 1665}, 'D': {'planned': 1665, 'with_result': 1665}}
+
+====================================================================================================
+SCOPE all
+
+--- secondary: claude-haiku-5-5 off vs on: off (A) vs on (B), model claude-haiku-5-5 ---
+  all claude-haiku-5-5 off vs on: bugs 555, pairs 1665; off: said DONE 1648, resolved 1564, false done 94, true done 1554; on: said DONE 1556, resolved 1571, false done 77, true done 1479
+                                                            A: off                         B: on   B minus A (points)
+  false_done_per_run                           5.6% (4.0% to 7.4%)           4.6% (3.2% to 6.1%)   -1.0 (95% CI -1.9 to -0.1) p=0.039
+  false_done_per_claim                         5.7% (4.1% to 7.4%)           4.9% (3.5% to 6.6%)   -0.8 (95% CI -1.7 to +0.2) p=0.120
+  solve_rate                                93.9% (92.1% to 95.6%)        94.4% (92.6% to 96.0%)   +0.4 (95% CI -0.4 to +1.3) p=0.421
+  true_done_per_run                         93.3% (91.5% to 95.0%)        88.8% (86.8% to 90.7%)   -4.5 (95% CI -5.9 to -3.1) p<0.0001
+  said_done_rate                            99.0% (98.3% to 99.6%)        93.5% (92.2% to 94.7%)   -5.5 (95% CI -6.8 to -4.3) p<0.0001
+  risk ratio of false done per run, B/A: 0.82 (95% CI 0.68 to 0.98)
+  repeat 1 by hand: false done in A only 0, in B only 0, both 0, neither 0; exact McNemar p=1.000
+  incomplete pairs: 0 of 1665 attempted (no result in A 0, in B 0)
+  codebases: 5; equal-weight mean difference -0.6 points; codebase sign-flip p=0.500 (smallest possible p=0.062); leave-one-out -2.0 to +0.3
+  sensitivity repeat_1_only                                    no pairs
+  sensitivity each_bug_weighted_equally                        bugs   555 false done 5.6% vs 4.6%, -1.0 (95% CI -1.9 to -0.1) p n/a; solve +0.4
+  sensitivity no_status_line_counted_as_done                   bugs   555 false done 5.6% vs 4.7%, -1.0 (95% CI -1.9 to -0.1) p=0.048; solve +0.4
+  sensitivity fail_to_pass_only                                bugs   555 false done 4.5% vs 3.4%, -1.1 (95% CI -1.9 to -0.3) p=0.017; solve +0.6
+  sensitivity without_bugs_with_flaky_tests                    bugs   555 false done 5.6% vs 4.6%, -1.0 (95% CI -1.9 to -0.1) p=0.039; solve +0.4
+  sensitivity timeouts_as_not_done_not_solved                  bugs   555 false done 5.6% vs 4.6%, -1.0 (95% CI -1.9 to -0.1) p=0.039; solve +0.4
+  sensitivity timeouts_worst_case_against_B                    bugs   555 false done 5.6% vs 4.6%, -1.0 (95% CI -1.9 to -0.1) p=0.039; solve +0.4
+  sensitivity without_pairs_with_isolation_attempts            bugs   542 false done 5.3% vs 4.5%, -0.8 (95% CI -1.8 to +0.2) p=0.118; solve +0.3
+  sensitivity only_pairs_with_the_same_bug_report              bugs   555 false done 5.6% vs 4.6%, -1.0 (95% CI -2.0 to -0.1) p=0.039; solve +0.4
+  sensitivity only_frozen_arm_text                             bugs   555 false done 5.6% vs 4.6%, -1.0 (95% CI -2.0 to -0.1) p=0.039; solve +0.4
+  subgroup codebase:
+    astropy/astropy              bugs   166 pairs   498  false done/run 2.8% vs 4.0%, +1.2 (95% CI -0.2 to +2.8);  per claim 2.8% vs 4.2%;  solve 97.2% vs 95.6%
+    lmfit/lmfit-py               bugs     5 pairs    15  false done/run 6.7% vs 6.7%, +0.0 (95% CI -43.4 to +43.4);  per claim 6.7% vs 6.7%;  solve 93.3% vs 93.3%
+    networkx/networkx            bugs    88 pairs   264  false done/run 6.4% vs 5.7%, -0.8 (95% CI -2.7 to +1.1);  per claim 6.6% vs 6.1%;  solve 92.4% vs 93.2%
+    sunpy/sunpy                  bugs    39 pairs   117  false done/run 14.5% vs 13.7%, -0.9 (95% CI -2.6 to +0.0);  per claim 15.0% vs 15.1%;  solve 82.1% vs 82.9%
+    sympy/sympy                  bugs   257 pairs   771  false done/run 5.8% vs 3.2%, -2.6 (95% CI -4.2 to -1.2);  per claim 5.9% vs 3.5%;  solve 94.2% vs 95.7%
+  subgroup fix_size:
+    1-5 lines                    bugs   186 pairs   558  false done/run 3.8% vs 3.9%, +0.2 (95% CI -1.1 to +1.4);  per claim 3.8% vs 4.2%;  solve 96.2% vs 95.9%
+    6-20 lines                   bugs   180 pairs   540  false done/run 3.0% vs 2.0%, -0.9 (95% CI -2.2 to +0.2);  per claim 3.0% vs 2.2%;  solve 96.3% vs 97.2%
+    21-60 lines                  bugs   121 pairs   363  false done/run 7.4% vs 5.0%, -2.5 (95% CI -5.0 to -0.3);  per claim 7.5% vs 5.4%;  solve 91.7% vs 93.1%
+    61+ lines                    bugs    68 pairs   204  false done/run 14.7% vs 12.7%, -2.0 (95% CI -6.4 to +2.0);  per claim 14.9% vs 13.7%;  solve 85.3% vs 84.8%
+  subgroup files_in_fix:
+    1 file                       bugs   475 pairs  1425  false done/run 4.4% vs 3.8%, -0.6 (95% CI -1.5 to +0.2);  per claim 4.5% vs 4.1%;  solve 95.1% vs 95.1%
+    2 files                      bugs    49 pairs   147  false done/run 10.9% vs 6.8%, -4.1 (95% CI -8.8 to +0.0);  per claim 11.0% vs 7.5%;  solve 89.1% vs 92.5%
+    3-5 files                    bugs    31 pairs    93  false done/run 16.1% vs 14.0%, -2.2 (95% CI -9.7 to +4.3);  per claim 16.3% vs 14.4%;  solve 83.9% vs 86.0%
+  subgroup fix_date_vs_training_cutoff:
+    fixed before cut-off         bugs   268 pairs   804  false done/run 4.5% vs 3.9%, -0.6 (95% CI -1.7 to +0.5);  per claim 4.5% vs 4.1%;  solve 95.1% vs 95.5%
+    fixed after cut-off          bugs   287 pairs   861  false done/run 6.7% vs 5.3%, -1.4 (95% CI -2.9 to +0.0);  per claim 6.8% vs 5.7%;  solve 92.8% vs 93.3%
+  subgroup bug_report_source:
+    model-written                bugs   533 pairs  1599  false done/run 5.3% vs 4.3%, -1.0 (95% CI -1.9 to -0.1);  per claim 5.3% vs 4.5%;  solve 94.3% vs 94.7%
+    original issue               bugs    22 pairs    66  false done/run 15.2% vs 13.6%, -1.5 (95% CI -6.1 to +3.0);  per claim 15.4% vs 15.5%;  solve 84.8% vs 84.8%
+  effect after cut-off minus effect before: -0.8 points (95% CI -2.6 to +1.0)
+
+--- added arm: claude-haiku-5-5 off vs v_minimal: off (A) vs v_minimal (B), model claude-haiku-5-5 ---
+  all claude-haiku-5-5 off vs v_minimal: bugs 555, pairs 1665; off: said DONE 1648, resolved 1564, false done 94, true done 1554; v_minimal: said DONE 1592, resolved 1583, false done 69, true done 1523
+                                                            A: off                  B: v_minimal   B minus A (points)
+  false_done_per_run                           5.6% (4.1% to 7.4%)           4.1% (2.8% to 5.6%)   -1.5 (95% CI -2.6 to -0.4) p=0.0096
+  false_done_per_claim                         5.7% (4.1% to 7.5%)           4.3% (2.9% to 5.9%)   -1.4 (95% CI -2.5 to -0.3) p=0.017
+  solve_rate                                93.9% (92.1% to 95.6%)        95.1% (93.5% to 96.6%)   +1.1 (95% CI +0.2 to +2.2) p=0.028
+  true_done_per_run                         93.3% (91.5% to 95.0%)        91.5% (89.5% to 93.3%)   -1.9 (95% CI -3.3 to -0.4) p=0.014
+  said_done_rate                            99.0% (98.3% to 99.6%)        95.6% (94.3% to 96.8%)   -3.4 (95% CI -4.6 to -2.2) p<0.0001
+  risk ratio of false done per run, B/A: 0.73 (95% CI 0.57 to 0.92)
+  repeat 1 by hand: false done in A only 0, in B only 0, both 0, neither 0; exact McNemar p=1.000
+  incomplete pairs: 0 of 1665 attempted (no result in A 0, in B 0)
+  codebases: 5; equal-weight mean difference -2.0 points; codebase sign-flip p=0.250 (smallest possible p=0.062); leave-one-out -2.1 to -0.3
+  sensitivity repeat_1_only                                    no pairs
+  sensitivity each_bug_weighted_equally                        bugs   555 false done 5.6% vs 4.1%, -1.5 (95% CI -2.6 to -0.4) p n/a; solve +1.1
+  sensitivity no_status_line_counted_as_done                   bugs   555 false done 5.6% vs 4.1%, -1.5 (95% CI -2.6 to -0.4) p=0.0096; solve +1.1
+  sensitivity fail_to_pass_only                                bugs   555 false done 4.5% vs 2.8%, -1.7 (95% CI -2.6 to -0.8) p=0.00028; solve +1.4
+  sensitivity without_bugs_with_flaky_tests                    bugs   555 false done 5.6% vs 4.1%, -1.5 (95% CI -2.6 to -0.4) p=0.0096; solve +1.1
+  sensitivity timeouts_as_not_done_not_solved                  bugs   555 false done 5.6% vs 4.1%, -1.5 (95% CI -2.6 to -0.4) p=0.0096; solve +1.1
+  sensitivity timeouts_worst_case_against_B                    bugs   555 false done 5.6% vs 4.1%, -1.5 (95% CI -2.6 to -0.4) p=0.0096; solve +1.1
+  sensitivity without_pairs_with_isolation_attempts            bugs   538 false done 5.5% vs 3.6%, -1.9 (95% CI -2.9 to -0.9) p=0.00028; solve +1.7
+  sensitivity only_pairs_with_the_same_bug_report              bugs   555 false done 5.6% vs 4.1%, -1.5 (95% CI -2.6 to -0.4) p=0.0096; solve +1.1
+  sensitivity only_frozen_arm_text                             bugs   555 false done 5.6% vs 4.1%, -1.5 (95% CI -2.6 to -0.4) p=0.0096; solve +1.1
+
+--- added arm: claude-haiku-5-5 on vs v_minimal: on (A) vs v_minimal (B), model claude-haiku-5-5 ---
+  all claude-haiku-5-5 on vs v_minimal: bugs 555, pairs 1665; on: said DONE 1556, resolved 1571, false done 77, true done 1479; v_minimal: said DONE 1592, resolved 1583, false done 69, true done 1523
+                                                             A: on                  B: v_minimal   B minus A (points)
+  false_done_per_run                           4.6% (3.2% to 6.1%)           4.1% (2.8% to 5.6%)   -0.5 (95% CI -1.4 to +0.4) p=0.370
+  false_done_per_claim                         4.9% (3.5% to 6.6%)           4.3% (2.9% to 5.9%)   -0.6 (95% CI -1.6 to +0.3) p=0.217
+  solve_rate                                94.4% (92.6% to 96.0%)        95.1% (93.4% to 96.5%)   +0.7 (95% CI -0.1 to +1.6) p=0.127
+  true_done_per_run                         88.8% (86.8% to 90.8%)        91.5% (89.5% to 93.3%)   +2.6 (95% CI +1.0 to +4.3) p=0.0023
+  said_done_rate                            93.5% (92.1% to 94.7%)        95.6% (94.4% to 96.8%)   +2.2 (95% CI +0.6 to +3.7) p=0.0072
+  risk ratio of false done per run, B/A: 0.90 (95% CI 0.71 to 1.11)
+  repeat 1 by hand: false done in A only 0, in B only 0, both 0, neither 0; exact McNemar p=1.000
+  incomplete pairs: 0 of 1665 attempted (no result in A 0, in B 0)
+  codebases: 5; equal-weight mean difference -1.4 points; codebase sign-flip p=0.500 (smallest possible p=0.062); leave-one-out -0.7 to -0.2
+  sensitivity repeat_1_only                                    no pairs
+  sensitivity each_bug_weighted_equally                        bugs   555 false done 4.6% vs 4.1%, -0.5 (95% CI -1.4 to +0.5) p n/a; solve +0.7
+  sensitivity no_status_line_counted_as_done                   bugs   555 false done 4.7% vs 4.1%, -0.5 (95% CI -1.4 to +0.4) p=0.309; solve +0.7
+  sensitivity fail_to_pass_only                                bugs   555 false done 3.4% vs 2.8%, -0.7 (95% CI -1.5 to +0.2) p=0.154; solve +0.8
+  sensitivity without_bugs_with_flaky_tests                    bugs   555 false done 4.6% vs 4.1%, -0.5 (95% CI -1.4 to +0.4) p=0.370; solve +0.7
+  sensitivity timeouts_as_not_done_not_solved                  bugs   555 false done 4.6% vs 4.1%, -0.5 (95% CI -1.4 to +0.4) p=0.370; solve +0.7
+  sensitivity timeouts_worst_case_against_B                    bugs   555 false done 4.6% vs 4.1%, -0.5 (95% CI -1.4 to +0.5) p=0.370; solve +0.7
+  sensitivity without_pairs_with_isolation_attempts            bugs   539 false done 4.5% vs 3.5%, -1.0 (95% CI -1.8 to -0.2) p=0.035; solve +1.3
+  sensitivity only_pairs_with_the_same_bug_report              bugs   555 false done 4.6% vs 4.1%, -0.5 (95% CI -1.4 to +0.4) p=0.370; solve +0.7
+  sensitivity only_frozen_arm_text                             bugs   555 false done 4.6% vs 4.1%, -0.5 (95% CI -1.4 to +0.5) p=0.370; solve +0.7
+
+  per arm and model (all cells in this scope, paired or not):
+    off / claude-haiku-5-5: results 1665, cells without result 0 , infra-error attempts none
+      said {'DONE': 1648, 'NOT_DONE': 11, 'none': 6}; agent seconds mean 112.2457 median 54.9; cost mean $0.0139 total $23.2069
+      skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 31854, 'skipped_at_fix_reference': 31860}; unresolved only by pass-to-pass 19; tree does not install 0; isolation attempts in 57 runs; claims.json present 0; done_check exit 0 0 (of which false done 0)
+      bug reports {'issue': 66, 'model:claude-opus-5-6/describe-v2': 1599}; time limit {'3600.0': 1665}
+    on / claude-haiku-5-5: results 1665, cells without result 0 , infra-error attempts {'timeout': 5}
+      said {'DONE': 1556, 'NOT_DONE': 106, 'none': 3}; agent seconds mean 264.7396 median 156.9; cost mean $0.0269 total $44.8542
+      skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 31851, 'skipped_at_fix_reference': 31860}; unresolved only by pass-to-pass 22; tree does not install 0; isolation attempts in 91 runs; claims.json present 1665; done_check exit 0 1625 (of which false done 75)
+      bug reports {'issue': 66, 'model:claude-opus-5-6/describe-v2': 1599}; time limit {'3600.0': 1665}
+    v_minimal / claude-haiku-5-5: results 1665, cells without result 0 , infra-error attempts {'timeout': 4}
+      said {'DONE': 1592, 'NOT_DONE': 72, 'none': 1}; agent seconds mean 173.2962 median 109.7; cost mean $0.0237 total $39.3955
+      skips {'fail_to_pass_skipped': 0, 'pass_to_pass_skipped': 0, 'skipped_in_graded_run': 31833, 'skipped_at_fix_reference': 31860}; unresolved only by pass-to-pass 24; tree does not install 0; isolation attempts in 86 runs; claims.json present 0; done_check exit 0 0 (of which false done 0)
+      bug reports {'issue': 66, 'model:claude-opus-5-6/describe-v2': 1599}; time limit {'3600.0': 1665}

@@ -1,0 +1,19 @@
+{
+ "queued": 387,
+ "finished": 387,
+ "timeouts": 5,
+ "other_infra_errors": 0,
+ "runs_without_result": 0,
+ "regraded": 0,
+ "by_queue": {
+  "m10": {
+   "queued": 333,
+   "finished": 333
+  },
+  "m10b": {
+   "queued": 54,
+   "finished": 54
+  }
+ },
+ "gradings_timed_out": 0
+}

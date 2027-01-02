@@ -1,0 +1,5 @@
+queues: m3 (666 runs), m3b (60), m3c (66)
+finished runs: 792 of 792
+attempts: 793 (m3 666, m3b 61, m3c 66)
+timeouts: 1 (m3b, finished on the second try)
+infra errors: 1 (that timeout)

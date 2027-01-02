@@ -109,3 +109,11 @@ The plan (`ANALYSIS_PLAN.md`, `skill_versions/PLAN.md`) is not edited. Every lat
 - **About 10:15 UTC:** m7 had not started `m7b` (its session would not run extra work without the owner) and could not rebuild one
   bug of its own queue (3 runs, none started). Both went back to m2, which holds those bugs and had finished: `m2b`, 90 runs.
   Decided from run counts only.
+
+## 15. Final complete (2 January 2027, about 15:00 UTC)
+- All 4,995 runs have a result: 555 bugs, three arms, three repeats. Nine attempts hit the time limit and were run again, as the rig does.
+  No grading was cut short twice, so nothing was regraded. Machines' own notes are in `trial/results/final_haiku/machine_notes/`.
+- Runs moved between machines while it ran (sections 12 to 14); every move was of runs not yet started and was decided from run counts.
+- One bug, sympy__sympy-c994d2ad4a, did not rebuild to its published record on m7 (one test differed). Its third repeat ran on m2,
+  where it had matched. It is counted.
+- Merged rows: `final.results.part00.jsonl` then `final.results.part01.jsonl` (one file cut in two for size; pass both, in that order). Planned report: `score.txt`. Frozen analysis: `analysis/`.

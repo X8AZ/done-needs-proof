@@ -1,0 +1,9 @@
+{
+ "queued": 333,
+ "finished": 330,
+ "timeouts": 0,
+ "other_infra_errors": 0,
+ "runs_without_result": 3,
+ "regraded": 0,
+ "note": "the 3 runs without result belong to sympy__sympy-c994d2ad4a (not rebuilt to match); extra queue m7b was not run here; see m7.note.md"
+}
