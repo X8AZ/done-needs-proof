@@ -1,0 +1,9 @@
+{
+ "name": "opentimestamps",
+ "stamp": ["python3", "trial/watched/stamp_tool/ots_public.py", "--self", "f094838ad040614646177dbfcda380f7f75f1bb1a87290dc18298d64bbb754b7", "stamp", "{file}"],
+ "verify": ["python3", "trial/watched/stamp_tool/ots_public.py", "--self", "f094838ad040614646177dbfcda380f7f75f1bb1a87290dc18298d64bbb754b7", "verify", "{file}", "{proof}"],
+ "proof_suffix": ".ots",
+ "first_stamp_file": "first_stamp/file.txt",
+ "first_stamp_proof": "first_stamp/file.txt.ots",
+ "owner_saw_first_stamp_on": "2027-01-02"
+}

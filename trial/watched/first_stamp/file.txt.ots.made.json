@@ -1,0 +1,12 @@
+{
+ "stamp": [
+  "python3",
+  "trial/watched/stamp_tool/ots_public.py",
+  "--self",
+  "f094838ad040614646177dbfcda380f7f75f1bb1a87290dc18298d64bbb754b7",
+  "stamp",
+  "{file}"
+ ],
+ "file_sha256": "7aad024fb6639110a35953d33668316108a79bd187ac6d3d886ea72cb206c4eb",
+ "at": "2027-01-02T15:57:42Z"
+}
