@@ -67,3 +67,15 @@ with the reason. Written 2 January 2027, before the plan was frozen by hash and 
      number, so job numbers stay without a gap and the record an agent reads is true. 18 series have five jobs and 7 have six:
      132 places, 528 runs (`q2/run.queue.jsonl`). Order otherwise as built. The queues as built stay beside them.
    - The plan's power figures were for 600 runs per question; with fewer runs and 20 bugs, less can be shown.
+
+## Later entries
+
+- **2 January 2027, about 19:30 UTC: question 1 will run with all four arms.** While question 2 was running, the coordinating session reported that
+  the owner had seen `first_stamp/file.txt` that day and said go in the coordinating conversation; another agent set up the stamp tool
+  (`stamp_tool/ots_public.py`, `stamp_config.json`), sent the first stamp and froze the setup (commit 024958a8: Bitcoin block 982792).
+  Checked from here before relying on it: `seal preflight` passes, `freeze --check` says the stamp setup is frozen, and the tool sends one
+  thing only, a SHA-256 of the file's hash with a random number, to public OpenTimestamps calendars: no content, no file name, no wallet, no key, no payment.
+  The running agent did not hear the owner itself; it goes by the coordinating session's account.
+  Question 1 therefore runs as the plan has it, from `q1/full.run.queue.jsonl` (400 runs: 20 hard and 20 easy bugs; the three bugs of point 4 left out),
+  and is scored by the frozen scorer. `run1/score_q1_three_arms.py` is not used. `seal confirm` is run a day after the last run.
+  No outcome of question 2 had been looked at when this was decided.
